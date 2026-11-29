@@ -48,7 +48,13 @@ function leaf(
   g.restore();
 }
 
-function drawFrond(g: CanvasRenderingContext2D, ox: number, oy: number, length: number, rotation: number) {
+function drawFrond(
+  g: CanvasRenderingContext2D,
+  ox: number,
+  oy: number,
+  length: number,
+  rotation: number,
+) {
   const p0 = { x: 0, y: 0 };
   const p1 = { x: length * 0.26, y: -length * 0.3 };
   const p2 = { x: length * -0.08, y: -length * 0.64 };
@@ -176,7 +182,7 @@ export function ParticleField() {
 
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    function paint() {
+    const paint = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       context.setTransform(dpr, 0, 0, dpr, 0, 0);
       context.clearRect(0, 0, width, height);
@@ -189,9 +195,9 @@ export function ParticleField() {
         }
         context.fill();
       }
-    }
+    };
 
-    function settle() {
+    const settle = () => {
       const radius = 128;
       const radiusSq = radius * radius;
       let energy = 0;
@@ -228,15 +234,15 @@ export function ParticleField() {
         paint();
         running = false;
       }
-    }
+    };
 
-    function wake() {
+    const wake = () => {
       if (reduce || running) return;
       running = true;
       frame = window.requestAnimationFrame(settle);
-    }
+    };
 
-    function layout() {
+    const layout = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       width = window.innerWidth;
       height = window.innerHeight;
@@ -244,21 +250,21 @@ export function ParticleField() {
       canvas.height = Math.floor(height * dpr);
       dots = sample(width, height, holes());
       paint();
-    }
+    };
 
-    function onPointer(event: PointerEvent) {
+    const onPointer = (event: PointerEvent) => {
       pointer.x = event.clientX;
       pointer.y = event.clientY;
       pointer.active = true;
       wake();
-    }
+    };
 
-    function onLeave() {
+    const onLeave = () => {
       pointer.active = false;
       wake();
-    }
+    };
 
-    function onScroll() {
+    const onScroll = () => {
       if (running) return;
       const rects = holes();
       for (const dot of dots) {
@@ -271,14 +277,14 @@ export function ParticleField() {
         }
       }
       paint();
-    }
+    };
 
-    function onResize() {
+    const onResize = () => {
       window.clearTimeout(resizeTimer);
       resizeTimer = window.setTimeout(layout, 120);
-    }
+    };
 
-    function onMotion() {
+    const onMotion = () => {
       reduce = motion.matches;
       if (reduce) {
         window.cancelAnimationFrame(frame);
@@ -291,14 +297,14 @@ export function ParticleField() {
         }
       }
       paint();
-    }
+    };
 
-    function onVisibility() {
+    const onVisibility = () => {
       if (document.hidden) {
         window.cancelAnimationFrame(frame);
         running = false;
       }
-    }
+    };
 
     const theme = new MutationObserver(() => paint());
     theme.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
