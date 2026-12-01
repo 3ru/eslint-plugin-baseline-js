@@ -1,3 +1,45 @@
+const iterationMembers = ["@@iterator", "entries", "keys", "values", "forEach"];
+
+/** @typedef {Omit<import("webidl2").IterableDeclarationMemberType, "type"> & {type: "async_iterable"}} AsyncIterableMember */
+
+/** @param {import("webidl2").IDLInterfaceMemberType | AsyncIterableMember} member */
+function* instanceMemberNames(member) {
+  switch (member.type) {
+    case "const":
+      yield member.name;
+      break;
+    case "attribute":
+    case "operation":
+      if (member.special === "static") break;
+      if (member.name) yield member.name;
+      if (member.special === "stringifier") yield "toString";
+      if (member.special === "getter" && member.arguments[0]?.idlType.idlType === "unsigned long") {
+        yield "@@iterator";
+      }
+      break;
+    case "iterable":
+    case "async_iterable":
+      if (member.type === "iterable" && !member.async) {
+        yield* iterationMembers;
+      } else {
+        yield "@@asyncIterator";
+        yield "values";
+        if (member.idlType.length === 2) yield* ["entries", "keys"];
+      }
+      break;
+    case "maplike":
+    case "setlike":
+      yield* iterationMembers;
+      yield* ["size", "has"];
+      if (member.type === "maplike") yield "get";
+      if (!member.readonly) {
+        yield member.type === "maplike" ? "set" : "add";
+        yield* ["delete", "clear"];
+      }
+      break;
+  }
+}
+
 /**
  * @param {Record<string, import("webidl2").IDLRootType[]>} specs
  * @returns {Map<string, ReadonlySet<string>>}
@@ -29,15 +71,7 @@ export function buildWebIdlInstanceMembers(specs) {
       const entry = definitionFor(definition.name);
       if (definition.inheritance) entry.parents.add(definition.inheritance);
       for (const member of definition.members) {
-        if (member.type === "const") {
-          entry.members.add(member.name);
-        } else if (
-          (member.type === "attribute" || member.type === "operation") &&
-          member.special !== "static" &&
-          member.name
-        ) {
-          entry.members.add(member.name);
-        }
+        for (const name of instanceMemberNames(member)) entry.members.add(name);
       }
     }
   }

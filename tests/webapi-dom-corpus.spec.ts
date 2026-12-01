@@ -31,12 +31,28 @@ describe.each([
           ).length,
         });
       }
+      const symbolConstructor = checker.resolveName("Symbol", library, ts.SymbolFlags.Value, false);
+      if (!symbolConstructor) throw new Error("Missing Symbol constructor in corpus library");
+      const symbolKeys = new Map<string, ts.__String>();
+      for (const key of checker
+        .getTypeOfSymbolAtLocation(symbolConstructor, library)
+        .getProperties()) {
+        const type = checker.getTypeOfSymbolAtLocation(key, library);
+        if (type.flags & ts.TypeFlags.UniqueESSymbol) {
+          symbolKeys.set(`@@${key.getName()}`, (type as ts.UniqueESSymbolType).escapedName);
+        }
+      }
+      function hasProperty(type: ts.Type, prop: string): boolean {
+        if (!prop.startsWith("@@")) return !!checker.getPropertyOfType(type, prop);
+        const key = symbolKeys.get(prop);
+        return checker.getPropertiesOfType(type).some((property) => property.escapedName === key);
+      }
       const instanceDescriptors = apiDescriptors.filter(
         (descriptor) => descriptor.kind === "instanceMember",
       );
       const descriptors = instanceDescriptors.filter((descriptor) => {
         const owner = interfaces.get(descriptor.iface);
-        return owner && checker.getPropertyOfType(owner.type, descriptor.prop);
+        return owner && hasProperty(owner.type, descriptor.prop);
       });
       const missingInterface = instanceDescriptors.filter(
         (descriptor) => !interfaces.has(descriptor.iface),
@@ -68,7 +84,7 @@ describe.each([
           if (current.depth > 2) {
             const name = current.type.getSymbol()?.getName() ?? "";
             for (const descriptor of descriptorsByInterface.get(name) ?? []) {
-              if (!checker.getPropertyOfType(owner.type, descriptor.prop)) continue;
+              if (!hasProperty(owner.type, descriptor.prop)) continue;
               const represented = pending.flatMap(({ type, depth }) =>
                 (descriptorsByInterface.get(type.getSymbol()?.getName() ?? "") ?? [])
                   .filter((candidate) => candidate.prop === descriptor.prop)
@@ -97,7 +113,7 @@ describe.each([
         return (
           owner &&
           !descriptor.requiresLibraryDeclaration &&
-          !checker.getPropertyOfType(owner.type, descriptor.prop)
+          !hasProperty(owner.type, descriptor.prop)
         );
       });
       const declaredStart = rows.length;
@@ -115,11 +131,14 @@ describe.each([
           ? `<${Array(owner.requiredTypeArguments).fill("never").join(", ")}>`
           : "";
         const typeName = `${receiver}${typeArguments}`;
+        const key = descriptor.prop.startsWith("@@")
+          ? `Symbol.${descriptor.prop.slice(2)}`
+          : JSON.stringify(descriptor.prop);
         const property = /^[A-Za-z_$][\w$]*$/.test(descriptor.prop)
           ? `.${descriptor.prop}`
-          : `[${JSON.stringify(descriptor.prop)}]`;
+          : `[${key}]`;
         if (form === "intersection") {
-          return `declare var value${index}: ${typeName} & { ${JSON.stringify(descriptor.prop)}: unknown }; value${index}${property};`;
+          return `declare var value${index}: ${typeName} & { [${key}]: unknown }; value${index}${property};`;
         }
         if (form === "generic") {
           return `function probe${index}<T extends ${typeName}>(value: T) { value${property}; }`;
@@ -166,7 +185,7 @@ describe.each([
                   featureId,
                   compatKey,
                   0,
-                  `The '${prop}' member of ${iface} instances`,
+                  `The '${prop.startsWith("@@") ? `[Symbol.${prop.slice(2)}]` : prop}' member of ${iface} instances`,
                 ),
               ],
             ]

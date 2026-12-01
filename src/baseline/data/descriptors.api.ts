@@ -119,7 +119,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "text"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "a",
     "compatKey": "api.HTMLAnchorElement.toString",
     "kind": "instanceMember",
@@ -322,7 +321,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "ViewTransitionTypeSet"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "active-view-transition",
     "compatKey": "api.ViewTransitionTypeSet.@@iterator",
     "kind": "instanceMember",
@@ -330,7 +328,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "@@iterator"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "active-view-transition",
     "compatKey": "api.ViewTransitionTypeSet.add",
     "kind": "instanceMember",
@@ -338,7 +335,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "add"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "active-view-transition",
     "compatKey": "api.ViewTransitionTypeSet.clear",
     "kind": "instanceMember",
@@ -346,7 +342,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "clear"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "active-view-transition",
     "compatKey": "api.ViewTransitionTypeSet.delete",
     "kind": "instanceMember",
@@ -354,7 +349,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "delete"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "active-view-transition",
     "compatKey": "api.ViewTransitionTypeSet.entries",
     "kind": "instanceMember",
@@ -362,7 +356,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "entries"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "active-view-transition",
     "compatKey": "api.ViewTransitionTypeSet.forEach",
     "kind": "instanceMember",
@@ -370,7 +363,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "forEach"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "active-view-transition",
     "compatKey": "api.ViewTransitionTypeSet.has",
     "kind": "instanceMember",
@@ -378,7 +370,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "has"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "active-view-transition",
     "compatKey": "api.ViewTransitionTypeSet.keys",
     "kind": "instanceMember",
@@ -386,7 +377,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "keys"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "active-view-transition",
     "compatKey": "api.ViewTransitionTypeSet.size",
     "kind": "instanceMember",
@@ -394,7 +384,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "size"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "active-view-transition",
     "compatKey": "api.ViewTransitionTypeSet.values",
     "kind": "instanceMember",
@@ -2020,7 +2009,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "permission_clipboard-write"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "async-iterable-streams",
     "compatKey": "api.ReadableStream.@@asyncIterator",
     "kind": "instanceMember",
@@ -2028,7 +2016,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "@@asyncIterator"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "async-iterable-streams",
     "compatKey": "api.ReadableStream.values",
     "kind": "instanceMember",
@@ -6887,7 +6874,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "CSSStyleDeclaration"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "css-object-model",
     "compatKey": "api.CSSStyleDeclaration.@@iterator",
     "kind": "instanceMember",
@@ -7074,7 +7060,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "mediaText"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "css-object-model",
     "compatKey": "api.MediaList.toString",
     "kind": "instanceMember",
@@ -7611,7 +7596,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "CSSNumericArray"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "css-typed-om",
     "compatKey": "api.CSSNumericArray.@@iterator",
     "kind": "instanceMember",
@@ -7619,7 +7603,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "@@iterator"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "css-typed-om",
     "compatKey": "api.CSSNumericArray.entries",
     "kind": "instanceMember",
@@ -7627,7 +7610,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "entries"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "css-typed-om",
     "compatKey": "api.CSSNumericArray.forEach",
     "kind": "instanceMember",
@@ -7635,7 +7617,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "forEach"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "css-typed-om",
     "compatKey": "api.CSSNumericArray.keys",
     "kind": "instanceMember",
@@ -7650,7 +7631,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "length"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "css-typed-om",
     "compatKey": "api.CSSNumericArray.values",
     "kind": "instanceMember",
@@ -7924,7 +7904,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "parse"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "css-typed-om",
     "compatKey": "api.CSSStyleValue.toString",
     "kind": "instanceMember",
@@ -7952,7 +7931,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "toMatrix"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "css-typed-om",
     "compatKey": "api.CSSTransformComponent.toString",
     "kind": "instanceMember",
@@ -7966,7 +7944,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "CSSTransformValue"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "css-typed-om",
     "compatKey": "api.CSSTransformValue.@@iterator",
     "kind": "instanceMember",
@@ -7980,7 +7957,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "CSSTransformValue"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "css-typed-om",
     "compatKey": "api.CSSTransformValue.entries",
     "kind": "instanceMember",
@@ -7988,7 +7964,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "entries"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "css-typed-om",
     "compatKey": "api.CSSTransformValue.forEach",
     "kind": "instanceMember",
@@ -8003,7 +7978,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "is2D"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "css-typed-om",
     "compatKey": "api.CSSTransformValue.keys",
     "kind": "instanceMember",
@@ -8025,7 +7999,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "toMatrix"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "css-typed-om",
     "compatKey": "api.CSSTransformValue.values",
     "kind": "instanceMember",
@@ -8098,7 +8071,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "CSSUnparsedValue"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "css-typed-om",
     "compatKey": "api.CSSUnparsedValue.@@iterator",
     "kind": "instanceMember",
@@ -8112,7 +8084,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "CSSUnparsedValue"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "css-typed-om",
     "compatKey": "api.CSSUnparsedValue.entries",
     "kind": "instanceMember",
@@ -8120,7 +8091,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "entries"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "css-typed-om",
     "compatKey": "api.CSSUnparsedValue.forEach",
     "kind": "instanceMember",
@@ -8128,7 +8098,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "forEach"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "css-typed-om",
     "compatKey": "api.CSSUnparsedValue.keys",
     "kind": "instanceMember",
@@ -8143,7 +8112,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "length"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "css-typed-om",
     "compatKey": "api.CSSUnparsedValue.values",
     "kind": "instanceMember",
@@ -8231,7 +8199,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "StylePropertyMapReadOnly"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "css-typed-om",
     "compatKey": "api.StylePropertyMapReadOnly.@@iterator",
     "kind": "instanceMember",
@@ -8239,7 +8206,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "@@iterator"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "css-typed-om",
     "compatKey": "api.StylePropertyMapReadOnly.entries",
     "kind": "instanceMember",
@@ -8247,7 +8213,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "entries"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "css-typed-om",
     "compatKey": "api.StylePropertyMapReadOnly.forEach",
     "kind": "instanceMember",
@@ -8276,7 +8241,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "has"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "css-typed-om",
     "compatKey": "api.StylePropertyMapReadOnly.keys",
     "kind": "instanceMember",
@@ -8291,7 +8255,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "size"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "css-typed-om",
     "compatKey": "api.StylePropertyMapReadOnly.values",
     "kind": "instanceMember",
@@ -8583,7 +8546,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "search"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "dedicated-workers",
     "compatKey": "api.WorkerLocation.toString",
     "kind": "instanceMember",
@@ -9407,7 +9369,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "DOMTokenList"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "dom",
     "compatKey": "api.DOMTokenList.@@iterator",
     "kind": "instanceMember",
@@ -9429,7 +9390,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "contains"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "dom",
     "compatKey": "api.DOMTokenList.entries",
     "kind": "instanceMember",
@@ -9437,7 +9397,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "entries"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "dom",
     "compatKey": "api.DOMTokenList.forEach",
     "kind": "instanceMember",
@@ -9452,7 +9411,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "item"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "dom",
     "compatKey": "api.DOMTokenList.keys",
     "kind": "instanceMember",
@@ -9496,7 +9454,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "supports"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "dom",
     "compatKey": "api.DOMTokenList.toString",
     "kind": "instanceMember",
@@ -9526,7 +9483,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "value"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "dom",
     "compatKey": "api.DOMTokenList.values",
     "kind": "instanceMember",
@@ -10890,7 +10846,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "NodeList"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "dom",
     "compatKey": "api.NodeList.@@iterator",
     "kind": "instanceMember",
@@ -10898,7 +10853,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "@@iterator"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "dom",
     "compatKey": "api.NodeList.entries",
     "kind": "instanceMember",
@@ -10906,7 +10860,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "entries"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "dom",
     "compatKey": "api.NodeList.forEach",
     "kind": "instanceMember",
@@ -10921,7 +10874,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "item"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "dom",
     "compatKey": "api.NodeList.keys",
     "kind": "instanceMember",
@@ -10936,7 +10888,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "length"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "dom",
     "compatKey": "api.NodeList.values",
     "kind": "instanceMember",
@@ -11665,7 +11616,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "toJSON"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "dom-geometry",
     "compatKey": "api.DOMMatrixReadOnly.toString",
     "kind": "instanceMember",
@@ -12931,7 +12881,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "MediaKeyStatusMap"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "encrypted-media-extensions",
     "compatKey": "api.MediaKeyStatusMap.@@iterator",
     "kind": "instanceMember",
@@ -12939,7 +12888,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "@@iterator"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "encrypted-media-extensions",
     "compatKey": "api.MediaKeyStatusMap.entries",
     "kind": "instanceMember",
@@ -12947,7 +12895,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "entries"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "encrypted-media-extensions",
     "compatKey": "api.MediaKeyStatusMap.forEach",
     "kind": "instanceMember",
@@ -12969,7 +12916,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "has"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "encrypted-media-extensions",
     "compatKey": "api.MediaKeyStatusMap.keys",
     "kind": "instanceMember",
@@ -12984,7 +12930,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "size"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "encrypted-media-extensions",
     "compatKey": "api.MediaKeyStatusMap.values",
     "kind": "instanceMember",
@@ -13066,7 +13011,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "EventCounts"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "event-timing",
     "compatKey": "api.EventCounts.@@iterator",
     "kind": "instanceMember",
@@ -13074,7 +13018,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "@@iterator"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "event-timing",
     "compatKey": "api.EventCounts.entries",
     "kind": "instanceMember",
@@ -13082,7 +13025,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "entries"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "event-timing",
     "compatKey": "api.EventCounts.forEach",
     "kind": "instanceMember",
@@ -13090,7 +13032,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "forEach"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "event-timing",
     "compatKey": "api.EventCounts.get",
     "kind": "instanceMember",
@@ -13098,7 +13039,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "get"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "event-timing",
     "compatKey": "api.EventCounts.has",
     "kind": "instanceMember",
@@ -13106,7 +13046,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "has"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "event-timing",
     "compatKey": "api.EventCounts.keys",
     "kind": "instanceMember",
@@ -13114,7 +13053,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "keys"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "event-timing",
     "compatKey": "api.EventCounts.size",
     "kind": "instanceMember",
@@ -13122,7 +13060,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "size"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "event-timing",
     "compatKey": "api.EventCounts.values",
     "kind": "instanceMember",
@@ -13765,7 +13702,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "Headers"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "fetch",
     "compatKey": "api.Headers.@@iterator",
     "kind": "instanceMember",
@@ -13793,7 +13729,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "delete"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "fetch",
     "compatKey": "api.Headers.entries",
     "kind": "instanceMember",
@@ -13801,7 +13736,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "entries"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "fetch",
     "compatKey": "api.Headers.forEach",
     "kind": "instanceMember",
@@ -13846,7 +13780,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "iterate_lexicographically"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "fetch",
     "compatKey": "api.Headers.keys",
     "kind": "instanceMember",
@@ -13861,7 +13794,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "set"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "fetch",
     "compatKey": "api.Headers.values",
     "kind": "instanceMember",
@@ -14590,7 +14522,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "revokeObjectURL"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "file-system-access",
     "compatKey": "api.FileSystemDirectoryHandle.@@asyncIterator",
     "kind": "instanceMember",
@@ -14881,7 +14812,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "FontFaceSet"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "font-loading",
     "compatKey": "api.FontFaceSet.@@iterator",
     "kind": "instanceMember",
@@ -14917,7 +14847,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "delete"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "font-loading",
     "compatKey": "api.FontFaceSet.entries",
     "kind": "instanceMember",
@@ -14925,7 +14854,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "entries"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "font-loading",
     "compatKey": "api.FontFaceSet.forEach",
     "kind": "instanceMember",
@@ -14933,7 +14861,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "forEach"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "font-loading",
     "compatKey": "api.FontFaceSet.has",
     "kind": "instanceMember",
@@ -14941,7 +14868,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "has"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "font-loading",
     "compatKey": "api.FontFaceSet.keys",
     "kind": "instanceMember",
@@ -14987,7 +14913,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "ready"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "font-loading",
     "compatKey": "api.FontFaceSet.size",
     "kind": "instanceMember",
@@ -15002,7 +14927,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "status"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "font-loading",
     "compatKey": "api.FontFaceSet.values",
     "kind": "instanceMember",
@@ -15113,7 +15037,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "CSSFontFeatureValuesMap"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "font-variant-alternates",
     "compatKey": "api.CSSFontFeatureValuesMap.@@iterator",
     "kind": "instanceMember",
@@ -15121,7 +15044,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "@@iterator"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "font-variant-alternates",
     "compatKey": "api.CSSFontFeatureValuesMap.clear",
     "kind": "instanceMember",
@@ -15129,7 +15051,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "clear"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "font-variant-alternates",
     "compatKey": "api.CSSFontFeatureValuesMap.delete",
     "kind": "instanceMember",
@@ -15137,7 +15058,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "delete"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "font-variant-alternates",
     "compatKey": "api.CSSFontFeatureValuesMap.entries",
     "kind": "instanceMember",
@@ -15145,7 +15065,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "entries"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "font-variant-alternates",
     "compatKey": "api.CSSFontFeatureValuesMap.forEach",
     "kind": "instanceMember",
@@ -15153,7 +15072,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "forEach"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "font-variant-alternates",
     "compatKey": "api.CSSFontFeatureValuesMap.get",
     "kind": "instanceMember",
@@ -15161,7 +15079,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "get"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "font-variant-alternates",
     "compatKey": "api.CSSFontFeatureValuesMap.has",
     "kind": "instanceMember",
@@ -15169,7 +15086,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "has"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "font-variant-alternates",
     "compatKey": "api.CSSFontFeatureValuesMap.keys",
     "kind": "instanceMember",
@@ -15184,7 +15100,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "set"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "font-variant-alternates",
     "compatKey": "api.CSSFontFeatureValuesMap.size",
     "kind": "instanceMember",
@@ -15192,7 +15107,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "size"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "font-variant-alternates",
     "compatKey": "api.CSSFontFeatureValuesMap.values",
     "kind": "instanceMember",
@@ -16417,7 +16331,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "Highlight"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "highlight",
     "compatKey": "api.Highlight.@@iterator",
     "kind": "instanceMember",
@@ -16431,7 +16344,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "Highlight"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "highlight",
     "compatKey": "api.Highlight.add",
     "kind": "instanceMember",
@@ -16439,7 +16351,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "add"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "highlight",
     "compatKey": "api.Highlight.clear",
     "kind": "instanceMember",
@@ -16447,7 +16358,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "clear"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "highlight",
     "compatKey": "api.Highlight.delete",
     "kind": "instanceMember",
@@ -16455,7 +16365,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "delete"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "highlight",
     "compatKey": "api.Highlight.entries",
     "kind": "instanceMember",
@@ -16463,7 +16372,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "entries"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "highlight",
     "compatKey": "api.Highlight.forEach",
     "kind": "instanceMember",
@@ -16471,7 +16379,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "forEach"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "highlight",
     "compatKey": "api.Highlight.has",
     "kind": "instanceMember",
@@ -16479,7 +16386,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "has"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "highlight",
     "compatKey": "api.Highlight.keys",
     "kind": "instanceMember",
@@ -16494,7 +16400,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "priority"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "highlight",
     "compatKey": "api.Highlight.size",
     "kind": "instanceMember",
@@ -16509,7 +16414,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "type"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "highlight",
     "compatKey": "api.Highlight.values",
     "kind": "instanceMember",
@@ -16523,7 +16427,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "HighlightRegistry"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "highlight",
     "compatKey": "api.HighlightRegistry.@@iterator",
     "kind": "instanceMember",
@@ -16531,7 +16434,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "@@iterator"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "highlight",
     "compatKey": "api.HighlightRegistry.clear",
     "kind": "instanceMember",
@@ -16539,7 +16441,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "clear"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "highlight",
     "compatKey": "api.HighlightRegistry.delete",
     "kind": "instanceMember",
@@ -16547,7 +16448,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "delete"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "highlight",
     "compatKey": "api.HighlightRegistry.entries",
     "kind": "instanceMember",
@@ -16555,7 +16455,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "entries"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "highlight",
     "compatKey": "api.HighlightRegistry.forEach",
     "kind": "instanceMember",
@@ -16563,7 +16462,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "forEach"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "highlight",
     "compatKey": "api.HighlightRegistry.get",
     "kind": "instanceMember",
@@ -16571,7 +16469,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "get"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "highlight",
     "compatKey": "api.HighlightRegistry.has",
     "kind": "instanceMember",
@@ -16579,7 +16476,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "has"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "highlight",
     "compatKey": "api.HighlightRegistry.keys",
     "kind": "instanceMember",
@@ -16587,7 +16483,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "keys"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "highlight",
     "compatKey": "api.HighlightRegistry.set",
     "kind": "instanceMember",
@@ -16595,7 +16490,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "set"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "highlight",
     "compatKey": "api.HighlightRegistry.size",
     "kind": "instanceMember",
@@ -16603,7 +16497,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "size"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "highlight",
     "compatKey": "api.HighlightRegistry.values",
     "kind": "instanceMember",
@@ -17394,7 +17287,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "target"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "image-maps",
     "compatKey": "api.HTMLAreaElement.toString",
     "kind": "instanceMember",
@@ -19408,7 +19300,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "KeyboardLayoutMap"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "keyboard-map",
     "compatKey": "api.KeyboardLayoutMap.@@iterator",
     "kind": "instanceMember",
@@ -19416,7 +19307,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "@@iterator"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "keyboard-map",
     "compatKey": "api.KeyboardLayoutMap.entries",
     "kind": "instanceMember",
@@ -19424,7 +19314,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "entries"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "keyboard-map",
     "compatKey": "api.KeyboardLayoutMap.forEach",
     "kind": "instanceMember",
@@ -19432,7 +19321,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "forEach"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "keyboard-map",
     "compatKey": "api.KeyboardLayoutMap.get",
     "kind": "instanceMember",
@@ -19440,7 +19328,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "get"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "keyboard-map",
     "compatKey": "api.KeyboardLayoutMap.has",
     "kind": "instanceMember",
@@ -19448,7 +19335,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "has"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "keyboard-map",
     "compatKey": "api.KeyboardLayoutMap.keys",
     "kind": "instanceMember",
@@ -19456,7 +19342,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "keys"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "keyboard-map",
     "compatKey": "api.KeyboardLayoutMap.size",
     "kind": "instanceMember",
@@ -19464,7 +19349,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "size"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "keyboard-map",
     "compatKey": "api.KeyboardLayoutMap.values",
     "kind": "instanceMember",
@@ -20266,7 +20150,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "search"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "location",
     "compatKey": "api.Location.toString",
     "kind": "instanceMember",
@@ -25151,7 +25034,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "FileSystemDirectoryHandle"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "origin-private-file-system",
     "compatKey": "api.FileSystemDirectoryHandle.entries",
     "kind": "instanceMember",
@@ -25173,7 +25055,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "getFileHandle"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "origin-private-file-system",
     "compatKey": "api.FileSystemDirectoryHandle.keys",
     "kind": "instanceMember",
@@ -25195,7 +25076,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "resolve"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "origin-private-file-system",
     "compatKey": "api.FileSystemDirectoryHandle.values",
     "kind": "instanceMember",
@@ -30425,7 +30305,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "surroundContents"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "selection-api",
     "compatKey": "api.Range.toString",
     "kind": "instanceMember",
@@ -30593,7 +30472,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "setPosition"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "selection-api",
     "compatKey": "api.Selection.toString",
     "kind": "instanceMember",
@@ -33338,7 +33216,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "CustomStateSet"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "state",
     "compatKey": "api.CustomStateSet.@@iterator",
     "kind": "instanceMember",
@@ -33346,7 +33223,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "@@iterator"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "state",
     "compatKey": "api.CustomStateSet.add",
     "kind": "instanceMember",
@@ -33354,7 +33230,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "add"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "state",
     "compatKey": "api.CustomStateSet.clear",
     "kind": "instanceMember",
@@ -33362,7 +33237,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "clear"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "state",
     "compatKey": "api.CustomStateSet.delete",
     "kind": "instanceMember",
@@ -33370,7 +33244,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "delete"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "state",
     "compatKey": "api.CustomStateSet.entries",
     "kind": "instanceMember",
@@ -33378,7 +33251,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "entries"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "state",
     "compatKey": "api.CustomStateSet.forEach",
     "kind": "instanceMember",
@@ -33386,7 +33258,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "forEach"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "state",
     "compatKey": "api.CustomStateSet.has",
     "kind": "instanceMember",
@@ -33394,7 +33265,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "has"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "state",
     "compatKey": "api.CustomStateSet.keys",
     "kind": "instanceMember",
@@ -33402,7 +33272,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "keys"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "state",
     "compatKey": "api.CustomStateSet.size",
     "kind": "instanceMember",
@@ -33410,7 +33279,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "size"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "state",
     "compatKey": "api.CustomStateSet.values",
     "kind": "instanceMember",
@@ -39447,7 +39315,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "toJSON"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "trusted-types",
     "compatKey": "api.TrustedHTML.toString",
     "kind": "instanceMember",
@@ -39468,7 +39335,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "toJSON"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "trusted-types",
     "compatKey": "api.TrustedScript.toString",
     "kind": "instanceMember",
@@ -39489,7 +39355,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "toJSON"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "trusted-types",
     "compatKey": "api.TrustedScriptURL.toString",
     "kind": "instanceMember",
@@ -39780,7 +39645,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "toJSON"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "url",
     "compatKey": "api.URL.toString",
     "kind": "instanceMember",
@@ -39801,7 +39665,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "URLSearchParams"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "url",
     "compatKey": "api.URLSearchParams.@@iterator",
     "kind": "instanceMember",
@@ -39829,7 +39692,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "delete"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "url",
     "compatKey": "api.URLSearchParams.entries",
     "kind": "instanceMember",
@@ -39837,7 +39699,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "entries"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "url",
     "compatKey": "api.URLSearchParams.forEach",
     "kind": "instanceMember",
@@ -39866,7 +39727,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "has"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "url",
     "compatKey": "api.URLSearchParams.keys",
     "kind": "instanceMember",
@@ -39895,7 +39755,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "sort"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "url",
     "compatKey": "api.URLSearchParams.toString",
     "kind": "instanceMember",
@@ -39903,7 +39762,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "toString"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "url",
     "compatKey": "api.URLSearchParams.values",
     "kind": "instanceMember",
@@ -41780,7 +41638,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "AudioParamMap"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "web-audio",
     "compatKey": "api.AudioParamMap.@@iterator",
     "kind": "instanceMember",
@@ -41788,7 +41645,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "@@iterator"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "web-audio",
     "compatKey": "api.AudioParamMap.entries",
     "kind": "instanceMember",
@@ -41796,7 +41652,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "entries"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "web-audio",
     "compatKey": "api.AudioParamMap.forEach",
     "kind": "instanceMember",
@@ -41804,7 +41659,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "forEach"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "web-audio",
     "compatKey": "api.AudioParamMap.get",
     "kind": "instanceMember",
@@ -41812,7 +41666,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "get"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "web-audio",
     "compatKey": "api.AudioParamMap.has",
     "kind": "instanceMember",
@@ -41820,7 +41673,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "has"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "web-audio",
     "compatKey": "api.AudioParamMap.keys",
     "kind": "instanceMember",
@@ -41828,7 +41680,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "keys"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "web-audio",
     "compatKey": "api.AudioParamMap.size",
     "kind": "instanceMember",
@@ -41836,7 +41687,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "size"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "web-audio",
     "compatKey": "api.AudioParamMap.values",
     "kind": "instanceMember",
@@ -43272,7 +43122,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "MIDIInputMap"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "web-midi",
     "compatKey": "api.MIDIInputMap.@@iterator",
     "kind": "instanceMember",
@@ -43280,7 +43129,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "@@iterator"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "web-midi",
     "compatKey": "api.MIDIInputMap.entries",
     "kind": "instanceMember",
@@ -43288,7 +43136,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "entries"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "web-midi",
     "compatKey": "api.MIDIInputMap.forEach",
     "kind": "instanceMember",
@@ -43296,7 +43143,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "forEach"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "web-midi",
     "compatKey": "api.MIDIInputMap.get",
     "kind": "instanceMember",
@@ -43304,7 +43150,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "get"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "web-midi",
     "compatKey": "api.MIDIInputMap.has",
     "kind": "instanceMember",
@@ -43312,7 +43157,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "has"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "web-midi",
     "compatKey": "api.MIDIInputMap.keys",
     "kind": "instanceMember",
@@ -43320,7 +43164,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "keys"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "web-midi",
     "compatKey": "api.MIDIInputMap.size",
     "kind": "instanceMember",
@@ -43328,7 +43171,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "size"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "web-midi",
     "compatKey": "api.MIDIInputMap.values",
     "kind": "instanceMember",
@@ -43381,7 +43223,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "MIDIOutputMap"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "web-midi",
     "compatKey": "api.MIDIOutputMap.@@iterator",
     "kind": "instanceMember",
@@ -43389,7 +43230,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "@@iterator"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "web-midi",
     "compatKey": "api.MIDIOutputMap.entries",
     "kind": "instanceMember",
@@ -43397,7 +43237,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "entries"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "web-midi",
     "compatKey": "api.MIDIOutputMap.forEach",
     "kind": "instanceMember",
@@ -43405,7 +43244,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "forEach"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "web-midi",
     "compatKey": "api.MIDIOutputMap.get",
     "kind": "instanceMember",
@@ -43413,7 +43251,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "get"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "web-midi",
     "compatKey": "api.MIDIOutputMap.has",
     "kind": "instanceMember",
@@ -43421,7 +43258,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "has"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "web-midi",
     "compatKey": "api.MIDIOutputMap.keys",
     "kind": "instanceMember",
@@ -43429,7 +43265,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "keys"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "web-midi",
     "compatKey": "api.MIDIOutputMap.size",
     "kind": "instanceMember",
@@ -43437,7 +43272,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "size"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "web-midi",
     "compatKey": "api.MIDIOutputMap.values",
     "kind": "instanceMember",
@@ -48977,7 +48811,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "GPUSupportedFeatures"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webgpu",
     "compatKey": "api.GPUSupportedFeatures.@@iterator",
     "kind": "instanceMember",
@@ -48985,7 +48818,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "@@iterator"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webgpu",
     "compatKey": "api.GPUSupportedFeatures.entries",
     "kind": "instanceMember",
@@ -49105,7 +48937,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "feature_timestamp-query"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webgpu",
     "compatKey": "api.GPUSupportedFeatures.forEach",
     "kind": "instanceMember",
@@ -49113,7 +48944,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "forEach"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webgpu",
     "compatKey": "api.GPUSupportedFeatures.has",
     "kind": "instanceMember",
@@ -49121,7 +48951,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "has"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webgpu",
     "compatKey": "api.GPUSupportedFeatures.keys",
     "kind": "instanceMember",
@@ -49129,7 +48958,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "keys"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webgpu",
     "compatKey": "api.GPUSupportedFeatures.size",
     "kind": "instanceMember",
@@ -49137,7 +48965,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "size"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webgpu",
     "compatKey": "api.GPUSupportedFeatures.values",
     "kind": "instanceMember",
@@ -49508,7 +49335,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "WGSLLanguageFeatures"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webgpu",
     "compatKey": "api.WGSLLanguageFeatures.@@iterator",
     "kind": "instanceMember",
@@ -49516,7 +49342,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "@@iterator"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webgpu",
     "compatKey": "api.WGSLLanguageFeatures.entries",
     "kind": "instanceMember",
@@ -49548,7 +49373,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "extension_unrestricted_pointer_parameters"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webgpu",
     "compatKey": "api.WGSLLanguageFeatures.forEach",
     "kind": "instanceMember",
@@ -49556,7 +49380,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "forEach"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webgpu",
     "compatKey": "api.WGSLLanguageFeatures.has",
     "kind": "instanceMember",
@@ -49564,7 +49387,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "has"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webgpu",
     "compatKey": "api.WGSLLanguageFeatures.keys",
     "kind": "instanceMember",
@@ -49572,7 +49394,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "keys"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webgpu",
     "compatKey": "api.WGSLLanguageFeatures.size",
     "kind": "instanceMember",
@@ -49580,7 +49401,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "size"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webgpu",
     "compatKey": "api.WGSLLanguageFeatures.values",
     "kind": "instanceMember",
@@ -52115,7 +51935,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "RTCStatsReport"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webrtc-stats",
     "compatKey": "api.RTCStatsReport.@@iterator",
     "kind": "instanceMember",
@@ -52123,7 +51942,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "@@iterator"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webrtc-stats",
     "compatKey": "api.RTCStatsReport.entries",
     "kind": "instanceMember",
@@ -52131,7 +51949,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "entries"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webrtc-stats",
     "compatKey": "api.RTCStatsReport.forEach",
     "kind": "instanceMember",
@@ -52139,7 +51956,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "forEach"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webrtc-stats",
     "compatKey": "api.RTCStatsReport.get",
     "kind": "instanceMember",
@@ -52147,7 +51963,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "get"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webrtc-stats",
     "compatKey": "api.RTCStatsReport.has",
     "kind": "instanceMember",
@@ -52155,7 +51970,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "has"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webrtc-stats",
     "compatKey": "api.RTCStatsReport.keys",
     "kind": "instanceMember",
@@ -52163,7 +51977,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "keys"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webrtc-stats",
     "compatKey": "api.RTCStatsReport.size",
     "kind": "instanceMember",
@@ -52283,7 +52096,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "type_transport"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webrtc-stats",
     "compatKey": "api.RTCStatsReport.values",
     "kind": "instanceMember",
@@ -54150,7 +53962,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "XRAnchorSet"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webxr-anchors",
     "compatKey": "api.XRAnchorSet.@@iterator",
     "kind": "instanceMember",
@@ -54158,7 +53969,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "@@iterator"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webxr-anchors",
     "compatKey": "api.XRAnchorSet.entries",
     "kind": "instanceMember",
@@ -54166,7 +53976,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "entries"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webxr-anchors",
     "compatKey": "api.XRAnchorSet.forEach",
     "kind": "instanceMember",
@@ -54174,7 +53983,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "forEach"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webxr-anchors",
     "compatKey": "api.XRAnchorSet.has",
     "kind": "instanceMember",
@@ -54182,7 +53990,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "has"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webxr-anchors",
     "compatKey": "api.XRAnchorSet.keys",
     "kind": "instanceMember",
@@ -54190,7 +53997,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "keys"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webxr-anchors",
     "compatKey": "api.XRAnchorSet.size",
     "kind": "instanceMember",
@@ -54198,7 +54004,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "size"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webxr-anchors",
     "compatKey": "api.XRAnchorSet.values",
     "kind": "instanceMember",
@@ -54485,7 +54290,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "XRInputSourceArray"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webxr-device",
     "compatKey": "api.XRInputSourceArray.@@iterator",
     "kind": "instanceMember",
@@ -54493,7 +54297,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "@@iterator"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webxr-device",
     "compatKey": "api.XRInputSourceArray.entries",
     "kind": "instanceMember",
@@ -54501,7 +54304,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "entries"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webxr-device",
     "compatKey": "api.XRInputSourceArray.forEach",
     "kind": "instanceMember",
@@ -54509,7 +54311,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "forEach"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webxr-device",
     "compatKey": "api.XRInputSourceArray.keys",
     "kind": "instanceMember",
@@ -54524,7 +54325,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "length"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webxr-device",
     "compatKey": "api.XRInputSourceArray.values",
     "kind": "instanceMember",
@@ -55151,7 +54951,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "XRHand"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webxr-hand-input",
     "compatKey": "api.XRHand.@@iterator",
     "kind": "instanceMember",
@@ -55159,7 +54958,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "@@iterator"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webxr-hand-input",
     "compatKey": "api.XRHand.entries",
     "kind": "instanceMember",
@@ -55167,7 +54965,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "entries"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webxr-hand-input",
     "compatKey": "api.XRHand.forEach",
     "kind": "instanceMember",
@@ -55182,7 +54979,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "get"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webxr-hand-input",
     "compatKey": "api.XRHand.keys",
     "kind": "instanceMember",
@@ -55197,7 +54993,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "size"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webxr-hand-input",
     "compatKey": "api.XRHand.values",
     "kind": "instanceMember",
@@ -56421,7 +56216,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "FormData"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "xhr",
     "compatKey": "api.FormData.@@iterator",
     "kind": "instanceMember",
@@ -56449,7 +56243,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "delete"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "xhr",
     "compatKey": "api.FormData.entries",
     "kind": "instanceMember",
@@ -56457,7 +56250,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "entries"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "xhr",
     "compatKey": "api.FormData.forEach",
     "kind": "instanceMember",
@@ -56486,7 +56278,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "has"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "xhr",
     "compatKey": "api.FormData.keys",
     "kind": "instanceMember",
@@ -56501,7 +56292,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "set"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "xhr",
     "compatKey": "api.FormData.values",
     "kind": "instanceMember",

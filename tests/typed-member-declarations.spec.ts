@@ -148,3 +148,63 @@ it("does not report compatibility labels as Web API properties", async () => {
     await fs.rm(fixture.root, { recursive: true, force: true });
   }
 });
+
+it("reports Web IDL collection members supplied by the program", async () => {
+  const fixture = await createTypedFixture(
+    [
+      "declare global {",
+      "  interface FormData { entries(): IterableIterator<unknown>; }",
+      "  interface ReadableStream<R> { [Symbol.asyncIterator](): AsyncIterator<R>; }",
+      "}",
+      "declare const form: FormData, stream: ReadableStream<string>;",
+      "form.entries();",
+      "stream[Symbol.asyncIterator]();",
+      'declare const label: ReadableStream<string> & { "@@asyncIterator"(): void };',
+      'label["@@asyncIterator"]();',
+      "declare const localKey: unique symbol;",
+      "declare const custom: ReadableStream<string> & { [localKey](): void };",
+      "custom[localKey]();",
+    ].join("\n"),
+    {
+      lib: ["ES2022", "DOM"],
+      libReplacement: true,
+      files: {
+        "node_modules/@typescript/lib-dom/package.json":
+          '{"name":"@typescript/lib-dom","types":"index.d.ts"}',
+        "node_modules/@typescript/lib-dom/index.d.ts":
+          "interface FormData {}\ninterface ReadableStream<R> {}",
+      },
+    },
+  );
+  try {
+    const program = ts.createProgram([fixture.samplePath], fixture.compilerOptions);
+    expect(ts.getPreEmitDiagnostics(program)).toEqual([]);
+    const messages = await lintTypedFixture(fixture, {
+      available: 2017,
+      includeWebApis: { preset: "type-aware", only: ["xhr", "async-iterable-streams"] },
+      includeJsBuiltins: false,
+    });
+    expect(messages.map(({ line, message }) => [line, message])).toEqual([
+      [
+        6,
+        compatYearPolicyMessage(
+          "xhr",
+          "api.FormData.entries",
+          2017,
+          "The 'entries' member of FormData instances",
+        ),
+      ],
+      [
+        7,
+        compatYearPolicyMessage(
+          "async-iterable-streams",
+          "api.ReadableStream.@@asyncIterator",
+          2017,
+          "The '[Symbol.asyncIterator]' member of ReadableStream instances",
+        ),
+      ],
+    ]);
+  } finally {
+    await fs.rm(fixture.root, { recursive: true, force: true });
+  }
+});

@@ -3,7 +3,7 @@
   "generatedAt": "2026-12-01",
   "plugin": "0.7.7",
   "typescript": "6.0.3",
-  "inputs": {"data":"bfc85942125ba20080a0a9c8dc1f4c474d04c118ea5f74673a4ec470b3eed10b"},
+  "inputs": {"data":"261e61db8b58337e42d9aa40f2be3a6f768fc9fc6b01c2ddf287e58930a1085c"},
   "untyped": [
     ["callGlobal","a","HTMLAnchorElement(0);",4,["HTMLAnchorElement"],0,1],
     ["callGlobal","aborting","AbortController(0);",4,["AbortController"],0,1],
