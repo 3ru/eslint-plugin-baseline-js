@@ -162,6 +162,8 @@ For a Web API declared this way, the rule checks that Web IDL defines the member
 
 If TypeScript later declares a member you added in an intersection, remove the local declaration. The rule skips an access when the intersection gives the property competing declarations.
 
+Declarations for native iterator helpers must use `IteratorObject` or a type that extends it. `Iterator` and `IterableIterator` also describe custom iterators and do not establish native helper usage.
+
 Typed instance checks recognize well-known Symbol keys such as `stream[Symbol.asyncIterator]`. The key must retain its unique symbol type from the standard library. Custom keys, aliases widened to `symbol`, and custom member overrides do not establish native API usage. The string `'@@iterator'` is not a Symbol key.
 
 Buffer constructor checks require an object literal with a known final `maxByteLength` value. An explicit non-undefined primitive literal qualifies. An unresolved value, getter, or later spread does not. `ArrayBuffer` options work in `safe` mode. `SharedArrayBuffer` options require type information for JavaScript built-in checks. Options variables remain outside these checks.

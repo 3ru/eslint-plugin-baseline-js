@@ -116,6 +116,58 @@ describe("typed builtins detection (Intl.Locale, Iterator, Uint8Array instance)"
     }
   });
 
+  it("does not treat user-defined iterator protocols as runtime iterator helpers", async () => {
+    const fixture = await createTypedFixture(
+      `
+      interface CustomIterator extends Iterator<number> {
+        map(transform: (value: number) => number): CustomIterator;
+        join(separator: string): string;
+      }
+      const custom: CustomIterator = {
+        next() { return { done: true, value: 0 }; },
+        map() { return this; },
+        join(separator) { return separator; }
+      };
+      custom.map(value => value + 1);
+      custom.join(',');
+      interface CustomIterableIterator extends IterableIterator<number> { join(separator: string): string; }
+      declare const iterable: CustomIterableIterator;
+      iterable.join(',');
+      declare const intersection: Iterator<number> & { join(separator: string): string };
+      intersection.join(',');
+      function read<T extends CustomIterator>(iterator: T) { return iterator.join(','); }
+      declare global {
+        interface IteratorObject<T, TReturn, TNext> { join(separator?: string): string; }
+      }
+      declare const runtime: IteratorObject<number> & Iterator<number>;
+      runtime.join(',');
+      declare const reverse: Iterator<number> & IteratorObject<number>;
+      reverse.join(',');
+      declare const unrelated: IteratorObject<number> & IterableIterator<number>;
+      unrelated.join(',');
+      `,
+      { target: "ESNext" },
+    );
+    try {
+      const program = ts.createProgram([fixture.samplePath], fixture.compilerOptions);
+      expect(ts.getPreEmitDiagnostics(program)).toEqual([]);
+      const messages = await lintTypedFixture(fixture, {
+        available: reportingPolicyFor("iterator-join", "iterator-methods"),
+        includeJsBuiltins: {
+          preset: "type-aware",
+          only: ["iterator-join", "iterator-methods"],
+        },
+        includeWebApis: false,
+      });
+      expect(messages.map((message) => message.line)).toEqual([23, 25, 27]);
+      expect(
+        messages.every((message) => message.message.includes("Feature ID: iterator-join.")),
+      ).toBe(true);
+    } finally {
+      await fs.rm(fixture.root, { recursive: true, force: true });
+    }
+  });
+
   it("reports resizable-buffers (SharedArrayBuffer options) only when typed is available", async () => {
     const tsParser = await ensureTsParser();
     if (!tsParser) {
