@@ -12,7 +12,7 @@ const usage =
 
 describe("typed Web API detection", () => {
   it.each([true, false])(
-    "requires a standard-library member for heading offsets, library = %s",
+    "reports heading offsets that the library or the program declares, library = %s",
     async (library) => {
       const source = library ? usage : `declare global { ${declarations} }\n${usage}`;
       const fixture = await createTypedFixture(source, { libReplacement: library });
@@ -40,7 +40,7 @@ describe("typed Web API detection", () => {
         expect(messages.some((message) => message.fatal)).toBe(false);
         expect(
           messages.map((message) => message.message.match(/Feature ID: ([\w-]+)\./)?.[1]),
-        ).toEqual(library ? ["heading-offset", "heading-offset"] : []);
+        ).toEqual(["heading-offset", "heading-offset"]);
         expect(
           await lintTypedFixture(fixture, { ...options, ignoreFeatures: ["heading-offset"] }),
         ).toEqual([]);

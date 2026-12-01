@@ -146,7 +146,21 @@ Without type information, `auto` and `type-aware` skip instance-member and other
 
 The safe checks include global constructors, static members, and selected constructor options. Instance method arguments, such as Canvas context options and WebGL extension names, require type information and `auto` or `type-aware` mode. These checks verify the receiver's standard-library member before reporting a literal argument. They do not cover every API or usage pattern.
 
-Typed checks use members declared in the program's standard libraries, including compiler-selected replacement libraries. A member added only by a user declaration does not establish native API usage.
+Typed instance checks use the receiver's TypeScript standard library, including compiler-selected replacement libraries. If a browser API is missing from the library, the rule can still report it when your code or a dependency declares it on the native interface. It also recognizes a derived interface or an inline member in an intersection with that interface.
+
+```ts
+type NavigationTiming = PerformanceNavigationTiming & {
+  notRestoredReasons?: unknown;
+};
+
+function readReasons(entry: NavigationTiming) {
+  return entry.notRestoredReasons;
+}
+```
+
+For a Web API declared this way, the rule checks that Web IDL defines the member and uses the member's web-features compatibility data for the report. A same-named local type, a class override, or a separate object mixed into a native instance does not establish that connection. The rule follows the types you supply. If a type annotation hides a custom implementation or a polyfill, the rule can still report the browser API.
+
+If TypeScript later declares a member you added in an intersection, remove the local declaration. The rule skips an access when the intersection gives the property competing declarations.
 
 Typed instance checks recognize well-known Symbol keys such as `stream[Symbol.asyncIterator]`. The key must retain its unique symbol type from the standard library. Custom keys, aliases widened to `symbol`, and custom member overrides do not establish native API usage. The string `'@@iterator'` is not a Symbol key.
 

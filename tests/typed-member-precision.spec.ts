@@ -273,6 +273,11 @@ describe("argument pattern receiver ownership", () => {
       mixed.getContext('2d', { alpha: true });
       declare const anyValue: any;
       anyValue.getContext('2d', { alpha: true });
+      declare const both: HTMLCanvasElement & OffscreenCanvas;
+      both.getContext('2d', { alpha: true });
+      const patch: { getContext(id: string, options?: object): null } = { getContext() { return null; } };
+      declare const canvas: HTMLCanvasElement;
+      Object.assign(canvas, patch).getContext('2d', { alpha: true });
       declare const offscreen: OffscreenCanvas;
       offscreen.getContext('2d', { alpha: true });
       class CustomCanvas extends HTMLCanvasElement { getContext(_contextId: string, _options?: unknown) { return null; } }

@@ -30,6 +30,9 @@ importers:
       '@types/node':
         specifier: ^26.6.6
         version: 26.6.6
+      '@types/webidl2':
+        specifier: 24.4.4
+        version: 24.4.4
       '@typescript-eslint/parser':
         specifier: ^8.72.1
         version: 8.72.1(eslint@10.14.0(jiti@2.6.1))(typescript@6.0.3)
@@ -39,6 +42,9 @@ importers:
       '@typescript-eslint/typescript-estree':
         specifier: ^8.72.1
         version: 8.72.1(typescript@6.0.3)
+      '@webref/idl':
+        specifier: 3.88.0
+        version: 3.88.0(webidl2@24.5.0)
       eslint:
         specifier: ^10.14.0
         version: 10.14.0(jiti@2.6.1)
@@ -60,6 +66,9 @@ importers:
       web-features:
         specifier: 3.44.0
         version: 3.44.0
+      webidl2:
+        specifier: 24.5.0
+        version: 24.5.0
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -598,6 +607,9 @@ packages:
   '@types/normalize-package-data@2.4.4':
     resolution: {integrity: sha512-37i+OaWTh9qeK4LSHPsyRC7NahnGotNuZvjLSgcPzblpHB3rrCJxAOgI5gCdKm7coonsaX1Of0ILiTcnZjbfxA==}
 
+  '@types/webidl2@24.4.4':
+    resolution: {integrity: sha512-V1MjhR7JkQNzvsvaBVOzkKwR29YCQZgTPUtJaMQH6IP7wrvJWB7ZjmtVVNnFQyp2AdvNY+CTptMA9uHVLDOksA==}
+
   '@typescript-eslint/parser@8.72.1':
     resolution: {integrity: sha512-ZGwZP4OCfyA0AQTpEAMWz+rtX01DRhQWW5hB0ucKDEIX5U7jdmPSaMx94rQfaPAQzIYz2BimOgKOJtjfpRFQ9g==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
@@ -648,6 +660,11 @@ packages:
 
   '@vitest/spy@5.0.5':
     resolution: {integrity: sha512-lwJRExuH417257Q5wv9QYugN9IMJkoxcrKrYxGPQkBzl7wlNpTUxD/5yNX4ESKVUIShKPgkGchYPFMWOOk0wzw==}
+
+  '@webref/idl@3.88.0':
+    resolution: {integrity: sha512-jQ6DLwIbG3XYsnzREv9pMbiY7ZjYCo6+DWnvHeUDMDwhsu0TcoCV4voTE4ImXw0asGrkJXxmZPXYZtqyS44AXQ==}
+    peerDependencies:
+      webidl2: ^24.5.0
 
   '@yuku-core/binding-android-arm64@0.19.0':
     resolution: {integrity: sha512-wdL2XmTiZixAOaHk9Z0JJZ8u9Qm8d333Zjpc6gaxXFX+UR5BlsfxZ7a2+2Rm71pamppsPYGUGFq2oVLbh6DISw==}
@@ -2296,6 +2313,10 @@ packages:
   web-worker@1.5.0:
     resolution: {integrity: sha512-RiMReJrTAiA+mBjGONMnjVDP2u3p9R1vkcGz6gDIrOMT3oGuYwX2WRMYI9ipkphSuE5XKEhydbhNEJh4NY9mlw==}
 
+  webidl2@24.5.0:
+    resolution: {integrity: sha512-fxOigKkIem1iAgQ9t4cFOP+kWEA8y6Be/uh50FpJh0FijoeeT/VMrOyJzNLUgjy0rGMEcHeReKDCqj0g9dIe9A==}
+    engines: {node: '>= 18'}
+
   which-command@0.1.0:
     resolution: {integrity: sha512-XZyoF5/5hZtXitIwzrU4NKK+Wtbb9aB9CezUEw2Q0wlYK8NUYQxC1rRXgNueYLtBAJwXIb+/tFVk4dozciNJMA==}
     engines: {node: '>=22'}
@@ -2858,6 +2879,8 @@ snapshots:
 
   '@types/normalize-package-data@2.4.4': {}
 
+  '@types/webidl2@24.4.4': {}
+
   '@typescript-eslint/parser@8.72.1(eslint@10.14.0(jiti@2.6.1))(typescript@6.0.3)':
     dependencies:
       '@typescript-eslint/scope-manager': 8.72.1
@@ -2920,6 +2943,10 @@ snapshots:
       vite: 8.3.5(@types/node@26.6.6)(jiti@2.6.1)
 
   '@vitest/spy@5.0.5': {}
+
+  '@webref/idl@3.88.0(webidl2@24.5.0)':
+    dependencies:
+      webidl2: 24.5.0
 
   '@yuku-core/binding-android-arm64@0.19.0':
     optional: true
@@ -4341,6 +4368,8 @@ snapshots:
   web-features@3.44.0: {}
 
   web-worker@1.5.0: {}
+
+  webidl2@24.5.0: {}
 
   which-command@0.1.0: {}
 

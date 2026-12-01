@@ -17,7 +17,7 @@ async function ensureTsParser(): Promise<unknown | null> {
 }
 
 describe("typed builtins detection (Intl.Locale, Iterator, Uint8Array instance)", () => {
-  it("reports standard builtins and skips user-added iterator members", async () => {
+  it("reports standard builtins and iterator members that the program declares", async () => {
     const fixture = await createTypedFixture(
       `
       new Intl.Locale('en-US').getCalendars();
@@ -71,6 +71,9 @@ describe("typed builtins detection (Intl.Locale, Iterator, Uint8Array instance)"
         [3, "iterator-methods"],
         [4, "uint8array-base64-hex"],
         [8, "iterator-methods"],
+        [8, "iterator-join"],
+        [9, "iterator-join"],
+        [13, "iterator-includes"],
       ]);
     } finally {
       await fs.rm(fixture.root, { recursive: true, force: true });

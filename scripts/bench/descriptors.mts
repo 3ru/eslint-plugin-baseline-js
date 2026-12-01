@@ -53,6 +53,7 @@ const DescriptorSchema = z.discriminatedUnion("kind", [
     kind: z.literal("instanceMember"),
     iface: z.string(),
     prop: z.string(),
+    requiresLibraryDeclaration: z.literal(true).exactOptional(),
   }),
   z.strictObject({
     ...common,

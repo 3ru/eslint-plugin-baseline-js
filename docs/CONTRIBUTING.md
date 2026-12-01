@@ -29,6 +29,8 @@ The descriptor pipeline remains executable JavaScript on the supported Node vers
   - Web APIs / JS builtins: most coverage comes from generated descriptors. Only extend detection patterns if the issue demonstrates a gap or a false positive/negative.
 - Always add or update tests that reflect the mapping or detection change.
 
+For typed instance checks, the generator matches Web API descriptors against the named instance members in the pinned `@webref/idl` package. It follows interface inheritance, mixins and partial definitions. A descriptor without a matching Web IDL member still works when the program's standard library declares the property. This keeps compatibility keys such as `api.ReadableStream.transferable` from identifying an application-defined property as a browser API.
+
 Classify new direct `api.Window.*` members in `scripts/data/classify-web-apis.mjs` against their Web IDL. Generation fails for unclassified members.
 
 ## Tests and checks

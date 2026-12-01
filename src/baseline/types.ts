@@ -97,6 +97,7 @@ export interface InstanceMemberDescriptor extends BaseDescriptor {
   kind: "instanceMember";
   iface: string; // receiver interface/type name, e.g. 'Element', 'Response'
   prop: string; // property/method name, e.g. 'animate', 'arrayBuffer'
+  requiresLibraryDeclaration?: true;
 }
 
 export interface CallMemberWithArgsDescriptor extends BaseDescriptor {

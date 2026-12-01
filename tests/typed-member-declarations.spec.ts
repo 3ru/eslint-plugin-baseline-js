@@ -1,0 +1,150 @@
+import { promises as fs } from "node:fs";
+import ts from "typescript";
+import { expect, it } from "vitest";
+import { compatYearPolicyMessage, reportingPolicyFor } from "./utils/policy";
+import { createTypedFixture, lintTypedFixture } from "./utils/typed-fixture";
+
+it("reports platform members declared in a dependency, a derived interface or an intersection", async () => {
+  const declarations = `
+    import "metrics";
+    declare const timing: PerformanceNavigationTiming;
+    declare const optional: PerformanceNavigationTiming | undefined;
+    type WithReasons = PerformanceNavigationTiming & { notRestoredReasons?: unknown };
+    type Nested = PerformanceNavigationTiming & ({ marker: true } & ({ notRestoredReasons?: unknown }));
+    type Simplified = PerformanceNavigationTiming & ({} & { notRestoredReasons?: unknown });
+    interface Extended extends PerformanceNavigationTiming { notRestoredReasons?: unknown; }
+    declare const extended: Extended;
+    interface Extra { notRestoredReasons?: unknown; }
+    declare const extra: Extra;
+    declare const annotatedPatch: { notRestoredReasons: string };
+    class Custom extends PerformanceNavigationTiming { notRestoredReasons = "custom"; }
+    class Merged extends PerformanceNavigationTiming {}
+    interface Merged { notRestoredReasons?: unknown; }
+    class Inherited extends PerformanceNavigationTiming {}
+    interface HTMLCustomTiming extends PerformanceNavigationTiming { notRestoredReasons: string; }
+    declare var HTMLCustomTiming: { new(): HTMLCustomTiming; prototype: HTMLCustomTiming };
+    declare const lookalike: { activationStart: number; notRestoredReasons?: unknown };
+    declare const event: Event;
+  `;
+  const cases = [
+    ["timing.activationStart", "activationStart", "speculation-rules"],
+    ["optional?.activationStart", "activationStart", "speculation-rules"],
+    ["new Inherited().activationStart", "activationStart", "speculation-rules"],
+    [
+      "(timing as WithReasons).notRestoredReasons",
+      "notRestoredReasons",
+      "bfcache-blocking-reasons",
+    ],
+    ["(timing as Nested).notRestoredReasons", "notRestoredReasons", "bfcache-blocking-reasons"],
+    ["(timing as Simplified).notRestoredReasons", "notRestoredReasons", "bfcache-blocking-reasons"],
+    ["extended['notRestoredReasons']", "notRestoredReasons", "bfcache-blocking-reasons"],
+    ["extra.notRestoredReasons"],
+    ["lookalike.activationStart"],
+    ["new Custom().notRestoredReasons"],
+    ["new Merged().notRestoredReasons"],
+    ["new HTMLCustomTiming().notRestoredReasons"],
+    ["Object.assign(timing, { notRestoredReasons: 'custom' }).notRestoredReasons"],
+    ["Object.assign(timing, annotatedPatch).notRestoredReasons"],
+    ["Object.assign(timing, extra).notRestoredReasons"],
+    ["(event as Event & { activationStart: number }).activationStart"],
+  ] as const;
+  const fixture = await createTypedFixture(
+    [declarations, ...cases.map(([expression]) => `void (${expression});`)].join("\n"),
+    {
+      lib: ["ES2022", "DOM"],
+      libReplacement: true,
+      files: {
+        "node_modules/@typescript/lib-dom/package.json":
+          '{"name":"@typescript/lib-dom","types":"index.d.ts"}',
+        "node_modules/@typescript/lib-dom/index.d.ts": `
+          interface Event {}
+          interface PerformanceNavigationTiming {}
+          declare var PerformanceNavigationTiming: {
+            prototype: PerformanceNavigationTiming;
+            new (): PerformanceNavigationTiming;
+          };
+        `,
+        "node_modules/metrics/index.d.ts": `
+          declare global { interface PerformanceNavigationTiming { activationStart?: number; } }
+          export {};
+        `,
+      },
+    },
+  );
+  try {
+    const program = ts.createProgram([fixture.samplePath], {
+      ...fixture.compilerOptions,
+      skipLibCheck: false,
+      skipDefaultLibCheck: true,
+    });
+    expect(
+      ts
+        .getPreEmitDiagnostics(program)
+        .map((d) => ts.flattenDiagnosticMessageText(d.messageText, "\n")),
+    ).toEqual([]);
+    const features = ["speculation-rules", "bfcache-blocking-reasons"];
+    const available = reportingPolicyFor(...features);
+    const messages = await lintTypedFixture(fixture, {
+      available,
+      includeWebApis: { preset: "type-aware", only: features },
+      includeJsBuiltins: false,
+    });
+    const firstLine = declarations.split("\n").length + 1;
+    expect(messages.map(({ line, message }) => [line, message])).toEqual(
+      cases.flatMap((row, index) => {
+        if (row.length === 1) return [];
+        const [, member, feature] = row;
+        return [
+          [
+            firstLine + index,
+            compatYearPolicyMessage(
+              feature,
+              `api.PerformanceNavigationTiming.${member}`,
+              available,
+              `The '${member}' member of PerformanceNavigationTiming instances`,
+            ),
+          ],
+        ];
+      }),
+    );
+  } finally {
+    await fs.rm(fixture.root, { recursive: true, force: true });
+  }
+});
+
+it("does not report compatibility labels as Web API properties", async () => {
+  const fixture = await createTypedFixture(`
+    declare global {
+      interface AbortSignal { abort_event: boolean; }
+      interface ImageData { worker_support: boolean; }
+      interface DOMTokenList { remove_duplicates: boolean; }
+      interface ReadableStream<R> { transferable: boolean; }
+    }
+    declare var signal: AbortSignal, pixels: ImageData, tokens: DOMTokenList, stream: ReadableStream;
+    signal.abort_event;
+    pixels.worker_support;
+    tokens.remove_duplicates;
+    stream.transferable;
+  `);
+  try {
+    const program = ts.createProgram([fixture.samplePath], {
+      ...fixture.compilerOptions,
+      skipLibCheck: false,
+      skipDefaultLibCheck: true,
+    });
+    expect(
+      ts
+        .getPreEmitDiagnostics(program)
+        .map((d) => ts.flattenDiagnosticMessageText(d.messageText, "\n")),
+    ).toEqual([]);
+    expect(
+      await lintTypedFixture(fixture, {
+        available: 0,
+        includeWebApis: { preset: "type-aware" },
+        includeJsBuiltins: false,
+      }),
+    ).toEqual([]);
+  } finally {
+    await fs.rm(fixture.root, { recursive: true, force: true });
+  }
+});

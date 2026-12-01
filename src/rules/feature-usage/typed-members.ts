@@ -74,20 +74,35 @@ export function createTypedMemberResolver(services: TypedParserServices): TypedM
     return type.isUnion() ? type.types : [type];
   }
 
-  function hasLibraryMember(type: ts.Type, key: MemberKey): boolean {
+  function memberRoot(type: ts.Type, key: MemberKey): ts.Symbol | undefined {
     const symbol =
       key.kind === "string"
         ? checker.getPropertyOfType(type, key.prop)
         : checker
             .getPropertiesOfType(type)
             .find((symbol) => symbol.escapedName === key.escapedName);
-    if (!symbol) return false;
+    if (!symbol) return;
     const roots = checker.getRootSymbols(symbol);
-    return roots.length === 1 && roots.every(isLibrarySymbol);
+    return roots.length === 1 ? roots[0] : undefined;
   }
 
-  function* ownerLevels(type: ts.Type, key: MemberKey): Generator<ReadonlyMap<string, ts.Type>> {
-    if (!hasLibraryMember(type, key)) return;
+  function hasLibraryMember(type: ts.Type, key: MemberKey): boolean {
+    const root = memberRoot(type, key);
+    return !!root && isLibrarySymbol(root);
+  }
+
+  function constructsOwnType(symbol: ts.Symbol): boolean {
+    const declaration = symbol.valueDeclaration;
+    return (
+      !!declaration &&
+      checker
+        .getTypeOfSymbolAtLocation(symbol, declaration)
+        .getConstructSignatures()
+        .some((signature) => signature.getReturnType().getSymbol() === symbol)
+    );
+  }
+
+  function* ownerLevels(type: ts.Type): Generator<ReadonlyMap<string, ts.Type>> {
     const seen = new Set<ts.Type>();
     let level = [type];
     while (level.length) {
@@ -114,6 +129,52 @@ export function createTypedMemberResolver(services: TypedParserServices): TypedM
     }
   }
 
+  function declaredOwners(root: ts.Symbol): ReadonlySet<ts.Symbol> | undefined {
+    const declarations = root.getDeclarations();
+    if (!declarations?.length) return;
+    let common: Set<ts.Symbol> | undefined;
+    for (const declaration of declarations) {
+      const container = declaration.parent;
+      if (!hasMembers(container)) return;
+      const type = checker.getTypeAtLocation(container);
+      const symbol = type.getSymbol();
+      if (
+        !symbol ||
+        symbol.valueDeclaration === container ||
+        (!isLibrarySymbol(symbol) && constructsOwnType(symbol))
+      )
+        return;
+      let declaringType = type;
+      for (let node: ts.Node = container; ; node = node.parent) {
+        const parent = node.parent;
+        if ("types" in parent) {
+          const intersection = checker.getTypeAtLocation(parent);
+          if (intersection !== declaringType && !intersection.isIntersection()) break;
+          declaringType = intersection;
+        } else if (
+          !(
+            "type" in parent &&
+            parent.type === node &&
+            checker.getTypeAtLocation(parent) === declaringType
+          )
+        ) {
+          break;
+        }
+      }
+      const reachable = new Set<ts.Symbol>();
+      for (const owners of ownerLevels(declaringType)) {
+        for (const owner of owners.values()) {
+          const ownerSymbol = owner.getSymbol();
+          if (ownerSymbol) reachable.add(ownerSymbol);
+        }
+      }
+      if (!common) common = reachable;
+      else for (const owner of common) if (!reachable.has(owner)) common.delete(owner);
+      if (!common.size) return;
+    }
+    return common;
+  }
+
   return {
     selectInstanceDescriptors(member) {
       const key = memberKey(member);
@@ -122,11 +183,22 @@ export function createTypedMemberResolver(services: TypedParserServices): TypedM
       if (!candidates) return [];
       const selected = new Set<InstanceMemberDescriptor>();
       for (const branch of receiverBranches(member)) {
-        for (const owners of ownerLevels(branch, key)) {
-          const matches = [...owners.keys()].filter((owner) => candidates.has(owner));
+        const root = memberRoot(branch, key);
+        if (!root) continue;
+        const origin = isLibrarySymbol(root) ? "library" : declaredOwners(root);
+        if (!origin) continue;
+        for (const owners of ownerLevels(branch)) {
+          const matches = [...owners].filter(([name]) => candidates.has(name));
           if (!matches.length) continue;
-          if (matches.length === 1) {
-            for (const descriptor of candidates.get(matches[0]) ?? []) selected.add(descriptor);
+          if (matches.length !== 1) break;
+          const [name, owner] = matches[0];
+          if (origin !== "library") {
+            const symbol = owner.getSymbol();
+            if (!symbol || !origin.has(symbol) || hasLibraryMember(owner, key)) break;
+          }
+          for (const descriptor of candidates.get(name) ?? []) {
+            if (origin === "library" || !descriptor.requiresLibraryDeclaration)
+              selected.add(descriptor);
           }
           break;
         }
@@ -140,7 +212,8 @@ export function createTypedMemberResolver(services: TypedParserServices): TypedM
       return (
         branches.length > 0 &&
         branches.every((branch) => {
-          for (const owners of ownerLevels(branch, key)) {
+          if (!hasLibraryMember(branch, key)) return false;
+          for (const owners of ownerLevels(branch)) {
             const owner = owners.get(iface);
             if (owner && hasLibraryMember(owner, key)) return true;
           }
@@ -157,4 +230,8 @@ function isTypeReference(type: ts.Type): type is ts.TypeReference {
 
 function isUniqueSymbolType(type: ts.Type): type is ts.UniqueESSymbolType {
   return "escapedName" in type;
+}
+
+function hasMembers(node: ts.Node): boolean {
+  return "members" in node;
 }
