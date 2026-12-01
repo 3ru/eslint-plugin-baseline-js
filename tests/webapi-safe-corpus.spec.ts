@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import apiDescriptors from "../src/baseline/data/descriptors.api";
 import builtinDescriptors from "../src/baseline/data/descriptors.jsbi";
 import type { Descriptor } from "../src/baseline/types";
-import { buildListeners } from "../src/rules/feature-usage/builder";
+import { buildListeners, indexDescriptors } from "../src/rules/feature-usage/builder";
 
 type SafeDescriptor = Exclude<Descriptor, { kind: "instanceMember" | "callMemberWithArgs" }>;
 const roots = ["window", "globalThis", "self"];
@@ -111,7 +111,7 @@ describe("safe descriptor AST corpus", () => {
           meta: { schema: [] },
           create(context) {
             return buildListeners(context, {
-              descriptors: [descriptor],
+              descriptors: indexDescriptors([descriptor]),
               onMatch({ node, descriptor }) {
                 context.report({ node, message: descriptor.featureId });
               },
