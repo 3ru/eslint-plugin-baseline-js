@@ -1,8 +1,20 @@
 import { promises as fs } from "node:fs";
 import ts from "typescript";
 import { expect, it } from "vitest";
-import { compatYearPolicyMessage, reportingPolicyFor } from "./utils/policy";
+import {
+  compatYearPolicyMessage,
+  reportingPolicyFor,
+  reportingPolicyForCompat,
+} from "./utils/policy";
 import { createTypedFixture, lintTypedFixture } from "./utils/typed-fixture";
+
+function domLibrary(declarations: string) {
+  return {
+    "node_modules/@typescript/lib-dom/package.json":
+      '{"name":"@typescript/lib-dom","types":"index.d.ts"}',
+    "node_modules/@typescript/lib-dom/index.d.ts": declarations,
+  };
+}
 
 it("reports platform members declared in a dependency, a derived interface or an intersection", async () => {
   const declarations = `
@@ -54,16 +66,14 @@ it("reports platform members declared in a dependency, a derived interface or an
       lib: ["ES2022", "DOM"],
       libReplacement: true,
       files: {
-        "node_modules/@typescript/lib-dom/package.json":
-          '{"name":"@typescript/lib-dom","types":"index.d.ts"}',
-        "node_modules/@typescript/lib-dom/index.d.ts": `
+        ...domLibrary(`
           interface Event {}
           interface PerformanceNavigationTiming {}
           declare var PerformanceNavigationTiming: {
             prototype: PerformanceNavigationTiming;
             new (): PerformanceNavigationTiming;
           };
-        `,
+        `),
         "node_modules/metrics/index.d.ts": `
           declare global { interface PerformanceNavigationTiming { activationStart?: number; } }
           export {};
@@ -168,12 +178,7 @@ it("reports Web IDL collection members supplied by the program", async () => {
     {
       lib: ["ES2022", "DOM"],
       libReplacement: true,
-      files: {
-        "node_modules/@typescript/lib-dom/package.json":
-          '{"name":"@typescript/lib-dom","types":"index.d.ts"}',
-        "node_modules/@typescript/lib-dom/index.d.ts":
-          "interface FormData {}\ninterface ReadableStream<R> {}",
-      },
+      files: domLibrary("interface FormData {}\ninterface ReadableStream<R> {}"),
     },
   );
   try {
@@ -201,6 +206,53 @@ it("reports Web IDL collection members supplied by the program", async () => {
           "api.ReadableStream.@@asyncIterator",
           2017,
           "The '[Symbol.asyncIterator]' member of ReadableStream instances",
+        ),
+      ],
+    ]);
+  } finally {
+    await fs.rm(fixture.root, { recursive: true, force: true });
+  }
+});
+
+it.each([
+  ["before", ""],
+  ["after", "readonly activationStart: number;"],
+])("keeps a merged declaration visible %s the standard library adds it", async (_when, member) => {
+  const fixture = await createTypedFixture(
+    [
+      "declare global { interface PerformanceNavigationTiming { readonly activationStart: number; } }",
+      "interface NavigationEntry extends PerformanceNavigationTiming {}",
+      "declare const entry: NavigationEntry;",
+      "entry.activationStart;",
+    ].join("\n"),
+    {
+      lib: ["ES2022", "DOM"],
+      libReplacement: true,
+      files: domLibrary(`interface PerformanceNavigationTiming { ${member} }`),
+    },
+  );
+  try {
+    const program = ts.createProgram([fixture.samplePath], {
+      ...fixture.compilerOptions,
+      skipLibCheck: false,
+    });
+    expect(ts.getPreEmitDiagnostics(program)).toEqual([]);
+    const feature = "speculation-rules";
+    const key = "api.PerformanceNavigationTiming.activationStart";
+    const available = reportingPolicyForCompat(feature, key);
+    const messages = await lintTypedFixture(fixture, {
+      available,
+      includeWebApis: { preset: "type-aware", only: [feature] },
+      includeJsBuiltins: false,
+    });
+    expect(messages.map(({ line, message }) => [line, message])).toEqual([
+      [
+        4,
+        compatYearPolicyMessage(
+          feature,
+          key,
+          available,
+          "The 'activationStart' member of PerformanceNavigationTiming instances",
         ),
       ],
     ]);

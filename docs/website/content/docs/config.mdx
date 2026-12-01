@@ -160,7 +160,7 @@ function readReasons(entry: NavigationTiming) {
 
 For a Web API declared this way, the rule checks that Web IDL defines the member and uses the member's web-features compatibility data for the report. A same-named local type, a class override, or a separate object mixed into a native instance does not establish that connection. The rule follows the types you supply. If a type annotation hides a custom implementation or a polyfill, the rule can still report the browser API.
 
-If TypeScript later declares a member you added in an intersection, remove the local declaration. The rule skips an access when the intersection gives the property competing declarations.
+When TypeScript adds a member to its standard library, a matching declaration merged into the native interface continues to work. If you redeclared the member in a derived interface or an intersection, remove that declaration and inherit the standard one. The rule skips competing declarations because the access could refer to a custom implementation.
 
 Declarations for native iterator helpers must use `IteratorObject` or a type that extends it. `Iterator` and `IterableIterator` also describe custom iterators and do not establish native helper usage.
 
