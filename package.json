@@ -59,7 +59,7 @@
     "@typescript-eslint/types": "^8.72.1",
     "@typescript-eslint/typescript-estree": "^8.72.1",
     "eslint": "^10.14.0",
-    "semantic-release": "^25.0.9",
+    "semantic-release": "^26.0.1",
     "tsdown": "0.23.4",
     "typescript": "^6.0.3",
     "vitest": "^5.0.5",
