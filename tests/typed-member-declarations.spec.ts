@@ -122,6 +122,52 @@ it("reports platform members declared in a dependency, a derived interface or an
   }
 });
 
+it("distinguishes a platform member from a property supplied by an unrelated library type", async () => {
+  const fixture = await createTypedFixture(
+    [
+      "declare const element: HTMLInputElement;",
+      "declare const settings: CanvasRenderingContext2DSettings;",
+      "declare const mixed: HTMLInputElement & CanvasRenderingContext2DSettings;",
+      "mixed.alpha;",
+      "Object.assign(element, settings).alpha;",
+      "(element as HTMLInputElement & { alpha: boolean }).alpha;",
+    ].join("\n"),
+    {
+      lib: ["ES2022", "DOM"],
+      libReplacement: true,
+      files: domLibrary(`
+        interface HTMLInputElement {}
+        interface CanvasRenderingContext2DSettings { alpha?: boolean; }
+      `),
+    },
+  );
+  try {
+    const program = ts.createProgram([fixture.samplePath], fixture.compilerOptions);
+    expect(ts.getPreEmitDiagnostics(program)).toEqual([]);
+    const feature = "input-color-alpha";
+    const key = "api.HTMLInputElement.alpha";
+    const available = reportingPolicyForCompat(feature, key);
+    const messages = await lintTypedFixture(fixture, {
+      available,
+      includeWebApis: { preset: "type-aware", only: [feature] },
+      includeJsBuiltins: false,
+    });
+    expect(messages.map(({ line, message }) => [line, message])).toEqual([
+      [
+        6,
+        compatYearPolicyMessage(
+          feature,
+          key,
+          available,
+          "The 'alpha' member of HTMLInputElement instances",
+        ),
+      ],
+    ]);
+  } finally {
+    await fs.rm(fixture.root, { recursive: true, force: true });
+  }
+});
+
 it("does not report compatibility labels as Web API properties", async () => {
   const fixture = await createTypedFixture(`
     declare global {

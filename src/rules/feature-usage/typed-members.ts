@@ -192,7 +192,12 @@ export function createTypedMemberResolver(services: TypedParserServices): TypedM
           if (!matches.length) continue;
           if (matches.length !== 1) break;
           const [name, owner] = matches[0];
-          if (origin !== "library") {
+          if (origin === "library") {
+            if (owner !== branch && memberRoot(owner, key) !== root) {
+              const symbol = owner.getSymbol();
+              if (!symbol || !declaredOwners(root)?.has(symbol)) break;
+            }
+          } else {
             if (
               name === "Iterator" &&
               ![...origin].some((declaringOwner) => declaringOwner.getName() === "IteratorObject")
