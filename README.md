@@ -105,13 +105,13 @@ export default [
 
 ## What Gets Reported?
 
-> Features from web‑features (group: `"javascript"`) that exceed your configured Baseline.
+The rule compares the features it recognizes in your source with your browser Baseline target. With Web API checks enabled, a guarded read such as `entry.activationStart ?? 0` can still produce a warning. The fallback determines what happens in browsers that lack the API.
 
 | Baseline setting | Reports when...                     |
 | ---------------- | ----------------------------------- |
 | `"widely"`       | the feature is not in Baseline “high” |
 | `"newly"`        | the feature is marked as limited (`false`) |
-| `year` (number)  | the feature’s Baseline year is greater than `year` |
+| `year` (number)  | the feature has Limited availability or entered Baseline after `year` |
 
 
 ### Demo

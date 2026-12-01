@@ -158,7 +158,7 @@ function readReasons(entry: NavigationTiming) {
 }
 ```
 
-For a Web API declared this way, the rule checks that Web IDL defines the member and uses the member's web-features compatibility data for the report. A same-named local type, a class override, or a separate object mixed into a native instance does not establish that connection. The rule follows the types you supply. If a type annotation hides a custom implementation or a polyfill, the rule can still report the browser API.
+For a Web API declared this way, the rule checks that Web IDL defines the member and uses the member's web-features compatibility data for the report. A same-named local type, a class override, or a separate object mixed into a native instance does not establish that connection. Web IDL supplies property names. TypeScript supplies the signatures visible to your project. If a declaration describes a browser property as a method, or hides a custom implementation behind a browser type, the rule can still report the property.
 
 When TypeScript adds a member to its standard library, a matching declaration merged into the native interface continues to work. If you redeclared the member in a derived interface or an intersection, remove that declaration and inherit the standard one. The rule skips competing declarations because the access could refer to a custom implementation.
 
