@@ -16,7 +16,7 @@ export function baselineConfigs(
   };
   return [
     {
-      files: ["**/*.{js,cjs,mjs,jsx,ts,tsx}"],
+      files: ["**/*.{js,cjs,mjs,jsx,ts,tsx,mts,cts}"],
       rules,
     },
   ];
@@ -80,7 +80,7 @@ export function recommendedTsConfig(
     ],
   };
   return {
-    files: ["**/*.{ts,tsx}"],
+    files: ["**/*.{ts,tsx,mts,cts}"],
     rules,
   } as const;
 }
