@@ -40,6 +40,12 @@ Instance-member descriptors use TypeScript type information to identify the rece
 Use the TypeScript setup for supported instance-member checks, such as methods called on an element or response.
 See [Quick Start](/docs#add-typescript) to connect the parser.
 
+### What a warning tells you
+
+A warning means the source references a feature whose browser support falls below your target. A fallback such as `entry.activationStart ?? 0` still reads the API. Decide whether the fallback meets your project's requirements.
+
+Some compatibility entries cover several behaviors. For example, a browser can support setting a canvas font but only partially support reading it back. A warning about `context.font` uses the status of the whole member. Check the [compatibility notes for canvas fonts](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/font#browser_compatibility) for the behavior you use.
+
 ## Pick a preset
 
 | Your setup | Start with |

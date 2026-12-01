@@ -64,7 +64,7 @@ The [linter compatibility report](/docs/compatibility) shows observed results fo
 
 ## How do I handle a false positive or an exception?
 
-Typed instance checks match interface names and inheritance. A project-defined type with the same name as a Web API interface can produce a false positive.
+Typed instance checks use the native interface in your TypeScript program. If you annotate a custom implementation with a native API type, the rule can report that API. See the [typed detection rules](/docs/config#feature-detection) for details.
 
 Use `ignoreFeatures` for a specific web-features ID.
 Use `ignoreNodeTypes` when you need to suppress reports on an ESTree node type.

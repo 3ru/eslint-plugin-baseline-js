@@ -10,6 +10,7 @@
     "scripts/data/build-descriptors.mjs",
     "scripts/data/descriptor-status.mjs",
     "scripts/data/manual-descriptors.mjs",
+    "scripts/data/webref-idl.d.ts",
     "scripts/qa/check-descriptor-compat.mjs"
   ],
   "exclude": []

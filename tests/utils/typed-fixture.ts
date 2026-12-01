@@ -1,6 +1,6 @@
 import { promises as fs } from "node:fs";
 import os from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { ESLint } from "eslint";
 import ts from "typescript";
 import type { CommonRuleOptions } from "../../src/config";
@@ -11,7 +11,13 @@ export async function createTypedFixture(
     target = "ES2023",
     lib = [target, "DOM"],
     libReplacement,
-  }: { target?: "ES2023" | "ESNext"; lib?: string[]; libReplacement?: boolean } = {},
+    files = {},
+  }: {
+    target?: "ES2023" | "ESNext";
+    lib?: string[];
+    libReplacement?: boolean;
+    files?: Record<string, string>;
+  } = {},
 ) {
   const root = await fs.mkdtemp(join(os.tmpdir(), "baseline-js-typed-fixture-"));
   try {
@@ -32,6 +38,10 @@ export async function createTypedFixture(
       include: ["sample.ts"],
     };
     await fs.writeFile(samplePath, `${source}\nexport {};\n`);
+    for (const [path, contents] of Object.entries(files)) {
+      await fs.mkdir(dirname(join(root, path)), { recursive: true });
+      await fs.writeFile(join(root, path), contents);
+    }
     await fs.writeFile(tsconfigPath, JSON.stringify(config));
     const parsed = ts.parseJsonConfigFileContent(config, ts.sys, root, undefined, tsconfigPath);
     if (parsed.errors.length) {

@@ -146,7 +146,23 @@ Without type information, `auto` and `type-aware` skip instance-member and other
 
 The safe checks include global constructors, static members, and selected constructor options. Instance method arguments, such as Canvas context options and WebGL extension names, require type information and `auto` or `type-aware` mode. These checks verify the receiver's standard-library member before reporting a literal argument. They do not cover every API or usage pattern.
 
-Typed checks use members declared in the program's standard libraries, including compiler-selected replacement libraries. A member added only by a user declaration does not establish native API usage.
+Typed instance checks use the receiver's TypeScript standard library, including compiler-selected replacement libraries. If a browser API is missing from the library, the rule can still report it when your code or a dependency declares it on the native interface. It also recognizes a derived interface or an inline member in an intersection with that interface.
+
+```ts
+type NavigationTiming = PerformanceNavigationTiming & {
+  notRestoredReasons?: unknown;
+};
+
+function readReasons(entry: NavigationTiming) {
+  return entry.notRestoredReasons;
+}
+```
+
+For a Web API declared this way, the rule checks that Web IDL defines the member and uses the member's web-features compatibility data for the report. A same-named local type, a class override, or a separate object mixed into a native instance does not establish that connection. Web IDL supplies property names. TypeScript supplies the signatures visible to your project. If a declaration describes a browser property as a method, or hides a custom implementation behind a browser type, the rule can still report the property.
+
+When TypeScript adds a member to its standard library, a matching declaration merged into the native interface continues to work. If you redeclared the member in a derived interface or an intersection, remove that declaration and inherit the standard one. The rule skips competing declarations because the access could refer to a custom implementation.
+
+Declarations for native iterator helpers must use `IteratorObject` or a type that extends it. `Iterator` and `IterableIterator` also describe custom iterators and do not establish native helper usage.
 
 Typed instance checks recognize well-known Symbol keys such as `stream[Symbol.asyncIterator]`. The key must retain its unique symbol type from the standard library. Custom keys, aliases widened to `symbol`, and custom member overrides do not establish native API usage. The string `'@@iterator'` is not a Symbol key.
 

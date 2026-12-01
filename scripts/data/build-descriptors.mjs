@@ -2,11 +2,13 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { parseAll } from "@webref/idl";
 import { features as wfFeatures } from "web-features";
 import { classifyJsBuiltinCompatFeature } from "./classify-js-builtins.mjs";
 import { classifyWebApiCompatFeature } from "./classify-web-apis.mjs";
 import { buildCompatStatusOverrides, canonicalizeDescriptors } from "./descriptor-status.mjs";
 import { manualApi, manualJsbi } from "./manual-descriptors.mjs";
+import { buildWebIdlInstanceMembers } from "./web-idl-members.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
@@ -102,7 +104,17 @@ function writeTs(outPath, name, arr) {
   writeFileSync(outPath, body, "utf-8");
 }
 
-const dedupedApiDescs = canonicalizeDescriptors(apiDescs);
+const webIdlInstanceMembers = buildWebIdlInstanceMembers(await parseAll());
+/** @type {import("../../src/baseline/types").GeneratedDescriptor[]} */
+const dedupedApiDescs = canonicalizeDescriptors(apiDescs).map((descriptor) => {
+  if (
+    descriptor.kind === "instanceMember" &&
+    !webIdlInstanceMembers.get(descriptor.iface)?.has(descriptor.prop)
+  ) {
+    return { requiresLibraryDeclaration: true, ...descriptor };
+  }
+  return descriptor;
+});
 const dedupedJsbiDescs = canonicalizeDescriptors(jsbiDescs);
 const overrides = buildCompatStatusOverrides([...dedupedApiDescs, ...dedupedJsbiDescs], wfFeatures);
 writeFileSync(

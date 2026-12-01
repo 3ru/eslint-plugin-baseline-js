@@ -17,7 +17,7 @@ async function ensureTsParser(): Promise<unknown | null> {
 }
 
 describe("typed builtins detection (Intl.Locale, Iterator, Uint8Array instance)", () => {
-  it("reports standard builtins and skips user-added iterator members", async () => {
+  it("reports standard builtins and iterator members that the program declares", async () => {
     const fixture = await createTypedFixture(
       `
       new Intl.Locale('en-US').getCalendars();
@@ -71,6 +71,9 @@ describe("typed builtins detection (Intl.Locale, Iterator, Uint8Array instance)"
         [3, "iterator-methods"],
         [4, "uint8array-base64-hex"],
         [8, "iterator-methods"],
+        [8, "iterator-join"],
+        [9, "iterator-join"],
+        [13, "iterator-includes"],
       ]);
     } finally {
       await fs.rm(fixture.root, { recursive: true, force: true });
@@ -108,6 +111,58 @@ describe("typed builtins detection (Intl.Locale, Iterator, Uint8Array instance)"
       expect(
         messages.map((message) => message.message.match(/Feature ID: ([\w-]+)\./)?.[1]),
       ).toEqual(["iterator-join", "iterator-includes"]);
+    } finally {
+      await fs.rm(fixture.root, { recursive: true, force: true });
+    }
+  });
+
+  it("does not treat user-defined iterator protocols as runtime iterator helpers", async () => {
+    const fixture = await createTypedFixture(
+      `
+      interface CustomIterator extends Iterator<number> {
+        map(transform: (value: number) => number): CustomIterator;
+        join(separator: string): string;
+      }
+      const custom: CustomIterator = {
+        next() { return { done: true, value: 0 }; },
+        map() { return this; },
+        join(separator) { return separator; }
+      };
+      custom.map(value => value + 1);
+      custom.join(',');
+      interface CustomIterableIterator extends IterableIterator<number> { join(separator: string): string; }
+      declare const iterable: CustomIterableIterator;
+      iterable.join(',');
+      declare const intersection: Iterator<number> & { join(separator: string): string };
+      intersection.join(',');
+      function read<T extends CustomIterator>(iterator: T) { return iterator.join(','); }
+      declare global {
+        interface IteratorObject<T, TReturn, TNext> { join(separator?: string): string; }
+      }
+      declare const runtime: IteratorObject<number> & Iterator<number>;
+      runtime.join(',');
+      declare const reverse: Iterator<number> & IteratorObject<number>;
+      reverse.join(',');
+      declare const unrelated: IteratorObject<number> & IterableIterator<number>;
+      unrelated.join(',');
+      `,
+      { target: "ESNext" },
+    );
+    try {
+      const program = ts.createProgram([fixture.samplePath], fixture.compilerOptions);
+      expect(ts.getPreEmitDiagnostics(program)).toEqual([]);
+      const messages = await lintTypedFixture(fixture, {
+        available: reportingPolicyFor("iterator-join", "iterator-methods"),
+        includeJsBuiltins: {
+          preset: "type-aware",
+          only: ["iterator-join", "iterator-methods"],
+        },
+        includeWebApis: false,
+      });
+      expect(messages.map((message) => message.line)).toEqual([23, 25, 27]);
+      expect(
+        messages.every((message) => message.message.includes("Feature ID: iterator-join.")),
+      ).toBe(true);
     } finally {
       await fs.rm(fixture.root, { recursive: true, force: true });
     }
