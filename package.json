@@ -57,7 +57,7 @@
     "@types/node": "^26.6.6",
     "@typescript-eslint/parser": "^8.72.1",
     "@typescript-eslint/types": "^8.72.1",
-    "@typescript-eslint/typescript-estree": "^8.72.1",
+    "@typescript-eslint/typescript-estree": "^8.74.0",
     "eslint": "^10.14.0",
     "semantic-release": "^25.0.9",
     "tsdown": "0.23.4",
