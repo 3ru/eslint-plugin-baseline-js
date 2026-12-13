@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 
+export const siteLogo = "/logos/sprig.svg";
+export const repositoryUrl = "https://github.com/3ru/eslint-plugin-baseline-js";
+
 export function createMetadata(override: Metadata): Metadata {
   const defaultImage = "/og.jpg";
   return {
