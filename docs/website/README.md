@@ -43,6 +43,8 @@ When you open `cart.ts`, the browser also loads `/playground-typescript.js`. The
 
 The route resolves the npm `latest` tag, verifies the package tarball, and bundles the published rule with the site's pinned ESLint version. It rechecks the tag after 60 seconds when the playground is used. A release with an unsupported package layout or dependency range requires an update to the browser adapter. No repository-root build is required.
 
+The site uses pnpm's hoisted layout. With the isolated layout, the Next.js file list for the deployed route omits links that ESLint needs to find its dependencies. The browser adapter uses a single copy of the TypeScript compiler from `playground-typescript`.
+
 The illustrated examples use the site's pinned `web-features` data. The editor shows the ESLint and plugin versions for each result.
 
 The setup examples in `app/(home)/integrations.ts` cover ESLint, Oxlint, Vite+, and Bun. The Bun example runs ESLint with `bunx --bun eslint .`. The live editor runs ESLint for all visitors.

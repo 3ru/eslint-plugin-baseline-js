@@ -41,10 +41,7 @@ const enginePackages = [
   "@esbuild/*",
 ];
 
-const engineSources = enginePackages.flatMap((name) => [
-  `./node_modules/${name}/**/*`,
-  `./node_modules/.pnpm/${name.replace("/", "+")}@*/node_modules/${name}/**/*`,
-]);
+const engineSources = enginePackages.map((name) => `./node_modules/${name}/**/*`);
 
 /** @type {import('next').NextConfig} */
 const config = {

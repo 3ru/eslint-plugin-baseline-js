@@ -11,7 +11,8 @@ export async function GET() {
   const require = createRequire(resolve(root, "package.json"));
   const parserEntry = require.resolve("playground-typescript");
   const requireFromParser = createRequire(parserEntry);
-  const libraryRoot = dirname(requireFromParser.resolve("typescript"));
+  const typescriptRoot = dirname(requireFromParser.resolve("typescript/package.json"));
+  const libraryRoot = resolve(typescriptRoot, "lib");
   const libraryNames = (await readdir(libraryRoot))
     .filter((name) => /^lib\..*\.d\.ts$/.test(name))
     .sort();
@@ -44,6 +45,7 @@ export async function GET() {
   const result = await build({
     absWorkingDir: root,
     entryPoints: [parserEntry],
+    alias: { typescript: typescriptRoot },
     bundle: true,
     platform: "browser",
     format: "iife",
