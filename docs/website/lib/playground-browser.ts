@@ -68,10 +68,9 @@ function complete(value: unknown, plugin: string): value is PlaygroundRun {
 }
 
 async function openRuntime(signal: AbortSignal, language: PlaygroundLanguage) {
-  const requestSignal = AbortSignal.any([signal, AbortSignal.timeout(35_000)]);
   const response = await fetch("/api/playground-worker", {
     cache: "no-store",
-    signal: requestSignal,
+    signal,
   });
   if (!response.ok) throw new Error("The latest browser runtime is unavailable.");
 
@@ -92,7 +91,7 @@ async function openRuntime(signal: AbortSignal, language: PlaygroundLanguage) {
   let script = await response.text();
   if (language === "ts") {
     const adapter = await fetch("/playground-typescript.js", {
-      signal: requestSignal,
+      signal,
     }).catch((error: unknown) => {
       signal.throwIfAborted();
       throw new Error(typescriptUnavailable, { cause: error });
@@ -213,10 +212,15 @@ export function createPlaygroundClient() {
     const existing = current[language];
     if (existing) return existing.open;
     const controller = new AbortController();
-    const runtime = openRuntime(controller.signal, language).catch((error: unknown) => {
-      if (current[language]?.controller === controller) retire(language);
-      throw error;
-    });
+    const timeout = window.setTimeout(() => {
+      controller.abort(new Error("The browser runtime timed out."));
+    }, 35_000);
+    const runtime = openRuntime(controller.signal, language)
+      .catch((error: unknown) => {
+        if (current[language]?.controller === controller) retire(language);
+        throw error;
+      })
+      .finally(() => window.clearTimeout(timeout));
     current[language] = { controller, open: runtime };
     return runtime;
   }
