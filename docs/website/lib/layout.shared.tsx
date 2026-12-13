@@ -1,7 +1,7 @@
 import type { BaseLayoutProps } from "fumadocs-ui/layouts/shared";
 import { Book, ExternalLink } from "lucide-react";
 import Image from "next/image";
-import baselineLogo from "@/public/logos/baseline-widely-icon-dark.svg";
+import { repositoryUrl, siteLogo } from "@/lib/metadata";
 
 /**
  * Shared layout configurations
@@ -15,8 +15,17 @@ export function baseOptions(): BaseLayoutProps {
     nav: {
       title: (
         <>
-          <Image src={baselineLogo} alt="Baseline Logo" width={24} height={24} />
-          eslint-plugin-baseline-js
+          <Image
+            src={siteLogo}
+            alt=""
+            width={22}
+            height={22}
+            className="shrink-0 brightness-[0.45] dark:brightness-100"
+            unoptimized
+          />
+          <span className="whitespace-nowrap text-sm font-semibold tracking-tight text-fd-foreground">
+            <span className="font-normal text-fd-muted-foreground">eslint-plugin-</span>baseline-js
+          </span>
         </>
       ),
     },
@@ -36,6 +45,6 @@ export function baseOptions(): BaseLayoutProps {
         active: "url",
       },
     ],
-    githubUrl: "https://github.com/3ru/eslint-plugin-baseline-js",
+    githubUrl: repositoryUrl,
   };
 }
