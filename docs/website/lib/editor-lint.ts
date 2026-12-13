@@ -33,7 +33,6 @@ export type FeatureCompatibility = {
   name: string;
   status: keyof typeof baselineAvailability;
   reference: string;
-  baselineYear: number | null;
   reason: string;
   browsers: ReadonlyArray<{ name: string; logo: string; version: string | null }>;
 };

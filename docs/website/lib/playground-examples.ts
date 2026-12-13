@@ -101,7 +101,7 @@ location.assign(url.href);`,
       reason:
         "This version checks each item with has() and returns the same set of out-of-stock items.",
       code: `export function unavailable(cart: Set<string>, stock: Set<string>) {
-  return new Set([...cart].filter(item => !stock.has(item)));
+  return new Set(Array.from(cart).filter(item => !stock.has(item)));
 }`,
     },
   },
@@ -118,7 +118,6 @@ function compatibility(source: CompatibilitySource): FeatureCompatibility {
     name: source.label,
     status,
     reference: source.reference,
-    baselineYear: member.baseline_low_date ? Number(member.baseline_low_date.slice(0, 4)) : null,
     reason: source.reason,
     browsers: browserOrder.map(([id, logo]) => ({
       name: browsers[id].name,

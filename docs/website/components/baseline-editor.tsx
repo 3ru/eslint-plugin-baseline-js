@@ -200,13 +200,6 @@ export function BaselineEditor({
   const baselineCount = messages.length - syntaxCount;
   const canTryAlternative = alternative != null && code === example?.code && baselineCount > 0;
   const canReset = example != null && code !== example.code;
-  const replacement = alternative?.compatibility;
-  const alternativeFitsTarget =
-    replacement != null &&
-    (typeof available === "number"
-      ? replacement.baselineYear !== null && available >= replacement.baselineYear
-      : replacement.status === "widely" ||
-        (available === "newly" && replacement.status === "newly"));
   const status: PlaygroundStatus =
     analysis.kind === "complete" ? (messages.length ? "issues" : "clean") : analysis.kind;
   const cleanMessage =
@@ -532,8 +525,7 @@ export function BaselineEditor({
                 className={styles.tryButton}
                 onClick={() => loadSource(alternative.code)}
               >
-                {alternativeFitsTarget ? "Try compatible code" : "Try alternative"}{" "}
-                <ArrowRight size={13} aria-hidden="true" />
+                Try alternative <ArrowRight size={13} aria-hidden="true" />
               </button>
             ) : canReset ? (
               <button
