@@ -147,7 +147,7 @@ export default async function HomePage() {
             >
               <div id="targets">
                 <Image
-                  src="/logos/baseline-wordmark-dark.svg"
+                  src="/logos/baseline/wordmark-dark.svg"
                   alt="Baseline"
                   width={120}
                   height={26}
@@ -169,7 +169,7 @@ export default async function HomePage() {
                     <div key={status}>
                       <dt>
                         <Image
-                          src={`/logos/baseline-${status}-icon-dark.svg`}
+                          src={`/logos/baseline/${status}-icon-dark.svg`}
                           alt=""
                           width={31}
                           height={17}
@@ -200,7 +200,7 @@ export default async function HomePage() {
               <InstallCommand tools={tools} />
               <div className={styles.setupLinks}>
                 <Link className={styles.textLink} href="/docs">
-                  <ToolLogo src="/logos/eslint.svg" size={17} />
+                  <ToolLogo src="/logos/ecosystem/eslint.svg" size={17} />
                   ESLint setup <ArrowRight size={15} aria-hidden="true" />
                 </Link>
                 <Link href="/docs#add-typescript">TypeScript</Link>

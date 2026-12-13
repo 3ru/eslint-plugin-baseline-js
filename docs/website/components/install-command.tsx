@@ -179,7 +179,7 @@ export function InstallCommand({ tools }: { tools: Setup[] }) {
                     value={name}
                   />
                   <span>
-                    <ToolLogo src={`/logos/${name}.svg`} size={16} />
+                    <ToolLogo src={`/logos/ecosystem/${name}.svg`} size={16} />
                     {name}
                   </span>
                 </label>

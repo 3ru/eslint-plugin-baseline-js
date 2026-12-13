@@ -426,7 +426,7 @@ export function BaselineEditor({
           <label className={styles.target}>
             {policy !== "year" && (
               <Image
-                src={`/logos/baseline-${policy}-icon-dark.svg`}
+                src={`/logos/baseline/${policy}-icon-dark.svg`}
                 alt=""
                 width={27}
                 height={15}
@@ -568,7 +568,7 @@ export function BaselineEditor({
           <div className={styles.meta}>
             {analysis.kind === "complete" && (
               <span className={styles.version}>
-                <ToolLogo src="/logos/eslint.svg" size={13} />
+                <ToolLogo src="/logos/ecosystem/eslint.svg" size={13} />
                 ESLint {analysis.versions.eslint} · plugin {analysis.versions.plugin}
               </span>
             )}

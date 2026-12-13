@@ -1,7 +1,7 @@
 import type { BaseLayoutProps } from "fumadocs-ui/layouts/shared";
 import { Book, ExternalLink } from "lucide-react";
 import Image from "next/image";
-import baselineLogo from "@/public/logos/baseline-widely-icon-dark.svg";
+import baselineLogo from "@/public/logos/baseline/widely-icon-dark.svg";
 
 /**
  * Shared layout configurations

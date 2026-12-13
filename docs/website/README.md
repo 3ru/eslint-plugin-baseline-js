@@ -49,7 +49,7 @@ The illustrated examples use the site's pinned `web-features` data. The editor s
 
 The setup examples in `app/(home)/integrations.ts` cover ESLint, Oxlint, Vite+, and Bun. The Bun example runs ESLint with `bunx --bun eslint .`. The live editor runs ESLint for all visitors.
 
-The `baseline-*.svg` files in `public/logos` are unmodified [Baseline assets from WebDX](https://web-platform-dx.github.io/name-and-logo-usage-guidelines/), licensed by Google under [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/).
+The SVG files in `public/logos/baseline` are unmodified [Baseline assets from WebDX](https://web-platform-dx.github.io/name-and-logo-usage-guidelines/), licensed by Google under [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/).
 
 See the [logo credits](public/logos/credits.txt) for browser and tool marks. The [Oxc logo policy](https://github.com/oxc-project/oxc-assets/blob/main/LICENSE) requires permission for promotional use.
 

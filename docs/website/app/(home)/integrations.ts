@@ -13,7 +13,7 @@ export default [
 export const integrations = [
   {
     id: "eslint",
-    logo: "/logos/eslint.svg",
+    logo: "/logos/ecosystem/eslint.svg",
     name: "ESLint",
     ...eslintSetup,
     run: "eslint .",
@@ -22,7 +22,7 @@ export const integrations = [
   },
   {
     id: "oxlint",
-    logo: "/logos/oxlint.svg",
+    logo: "/logos/ecosystem/oxlint.svg",
     name: "Oxlint",
     packages: "oxlint eslint eslint-plugin-baseline-js",
     filename: ".oxlintrc.json",
@@ -43,7 +43,7 @@ export const integrations = [
   },
   {
     id: "vite-plus",
-    logo: "/logos/viteplus.svg",
+    logo: "/logos/ecosystem/viteplus.svg",
     name: "Vite+",
     packages: "vite-plus eslint eslint-plugin-baseline-js",
     filename: "vite.config.ts",
@@ -69,7 +69,7 @@ export default defineConfig({
   {
     ...eslintSetup,
     id: "bun",
-    logo: "/logos/bun.svg",
+    logo: "/logos/ecosystem/bun.svg",
     name: "Bun",
     run: "bunx --bun eslint .",
     note: "Run ESLint with Bun. The --bun flag tells bunx to use the Bun runtime.",

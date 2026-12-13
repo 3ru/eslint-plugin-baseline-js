@@ -1,6 +1,6 @@
 export const browserLogos = {
-  chrome: "/logos/chrome.svg",
-  edge: "/logos/edge.svg",
-  firefox: "/logos/firefox.png",
-  safari: "/logos/safari.png",
+  chrome: "/logos/browsers/chrome.svg",
+  edge: "/logos/browsers/edge.svg",
+  firefox: "/logos/browsers/firefox.png",
+  safari: "/logos/browsers/safari.png",
 } as const;

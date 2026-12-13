@@ -159,8 +159,8 @@ function SessionDetails({ runLint }: { runLint: RunLint }) {
         <span>Recorded agent edit · Live ESLint checks</span>
         {session.kind === "complete" && (
           <span>
-            <ToolLogo src="/logos/eslint.svg" size={13} /> ESLint {session.versions.eslint} · plugin{" "}
-            {session.versions.plugin}
+            <ToolLogo src="/logos/ecosystem/eslint.svg" size={13} /> ESLint{" "}
+            {session.versions.eslint} · plugin {session.versions.plugin}
           </span>
         )}
       </footer>

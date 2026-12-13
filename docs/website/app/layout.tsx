@@ -17,7 +17,7 @@ export const metadata: Metadata = createMetadata({
   description:
     "Check JavaScript syntax, built-ins, and Web APIs against Baseline browser support data with eslint-plugin-baseline-js.",
   icons: {
-    icon: "/logos/baseline-widely-icon.svg",
+    icon: "/logos/baseline/widely-icon.svg",
   },
   metadataBase: baseUrl, // ensure absolute URLs in OGP
 });

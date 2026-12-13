@@ -62,7 +62,7 @@ export function BrowserCompatibility({
                 <td className={styles.availability}>
                   <span>
                     <Image
-                      src={`/logos/baseline-${compatibility.status}-icon-dark.svg`}
+                      src={`/logos/baseline/${compatibility.status}-icon-dark.svg`}
                       width={27}
                       height={15}
                       alt=""
