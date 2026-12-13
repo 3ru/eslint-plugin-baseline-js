@@ -24,6 +24,22 @@ pnpm start
 
 The site has its own `package.json` and lockfile. The repository root's `build` and `dev` commands build the plugin, not this site.
 
+## Playground
+
+The editor checks JavaScript and TypeScript in sandboxed Web Workers. The browser fetches the checker from `GET /api/playground-worker`. Source text stays in the browser.
+
+When you open `cart.ts`, the browser also loads `/playground-typescript.js`. The parser uses the code in that tab and the bundled TypeScript libraries to resolve types. ESLint reports syntax errors and browser support issues. The playground does not load project dependencies or run a full type check.
+
+The route resolves the npm `latest` tag, verifies the package tarball, and bundles the published rule with the site's pinned ESLint version. It rechecks the tag after 60 seconds when the playground is used. A release with an unsupported package layout or dependency range requires an update to the browser adapter. No repository-root build is required.
+
+The illustrated examples use the site's pinned `web-features` data. The editor shows the ESLint and plugin versions for each result.
+
+The setup examples in `app/(home)/integrations.ts` cover ESLint, Oxlint, Vite+, and Bun. The Bun example runs ESLint with `bunx --bun eslint .`. The live editor runs ESLint for all visitors.
+
+The `baseline-*.svg` files in `public/logos` are unmodified [Baseline assets from WebDX](https://web-platform-dx.github.io/name-and-logo-usage-guidelines/), licensed by Google under [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/).
+
+See the [logo credits](public/logos/credits.txt) for browser and tool marks. The [Oxc logo policy](https://github.com/oxc-project/oxc-assets/blob/main/LICENSE) requires permission for promotional use.
+
 Production metadata uses `https://baselinejs.vercel.app` by default. Set `NEXT_PUBLIC_SITE_URL` to an absolute URL when hosting the site elsewhere.
 
 ## Project layout
