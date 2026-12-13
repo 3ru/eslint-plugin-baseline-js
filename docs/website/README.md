@@ -24,6 +24,17 @@ pnpm start
 
 The site has its own `package.json` and lockfile. The repository root's `build` and `dev` commands build the plugin, not this site.
 
+## Test the playground
+
+Install the dependencies in the repository root and in `docs/website`. From the repository root, run these commands to test the local plugin in the browser worker.
+
+```bash
+pnpm build
+pnpm test:website
+```
+
+The tests pack the local build and simulate npm responses. They run the same JavaScript worker and TypeScript adapter that the site serves.
+
 ## Playground
 
 The editor checks JavaScript and TypeScript in sandboxed Web Workers. The browser fetches the checker from `GET /api/playground-worker`. Source text stays in the browser.

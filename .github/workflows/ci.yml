@@ -85,6 +85,13 @@ jobs:
       - name: Run tests
         run: pnpm test
 
+      - name: Check the website against the built plugin
+        if: matrix.eslint-version == '10'
+        run: |
+          pnpm --dir docs/website install --frozen-lockfile
+          pnpm --dir docs/website typecheck
+          pnpm test:website
+
   conformance:
     name: Compatibility report tests
     runs-on: ubuntu-latest
