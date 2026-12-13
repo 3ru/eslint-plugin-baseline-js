@@ -7,7 +7,7 @@ import { GithubIcon } from "@/components/github-icon";
 import { InstallCommand } from "@/components/install-command";
 import { ToolLogo } from "@/components/tool-logo";
 import { baselineAvailability } from "@/lib/editor-lint";
-import { createMetadata } from "@/lib/metadata";
+import { createMetadata, repositoryUrl, siteLogo } from "@/lib/metadata";
 import { playgroundExamples } from "@/lib/playground-examples";
 import { FernMotionProvider, Ferns } from "./ascii-ferns";
 import { integrations } from "./integrations";
@@ -15,7 +15,6 @@ import styles from "./landing.module.css";
 import { LandingHero } from "./landing-hero";
 import { projects } from "./projects";
 
-const repository = "https://github.com/3ru/eslint-plugin-baseline-js";
 const baselineGuide = "https://web-platform-dx.github.io/baseline/";
 const stages = [
   { status: "limited", copy: "At least one core browser lacks support." },
@@ -34,7 +33,6 @@ export const metadata: Metadata = createMetadata({
   description:
     "Catch JavaScript features and Web APIs your users’ browsers may not support. Try eslint-plugin-baseline-js in the live editor or add it to your linter.",
   openGraph: { siteName: "eslint-plugin-baseline-js" },
-  icons: { icon: "/logos/sprig.svg" },
 });
 
 export default async function HomePage() {
@@ -70,7 +68,7 @@ export default async function HomePage() {
       <header className={styles.header}>
         <div className={styles.headerInner}>
           <Link className={styles.wordmark} href="/">
-            <Image src="/logos/sprig.svg" width={26} height={26} alt="" unoptimized />
+            <Image src={siteLogo} width={26} height={26} alt="" unoptimized />
             <span>
               <span className={styles.prefix}>eslint-plugin-</span>baseline-js
             </span>
@@ -86,7 +84,7 @@ export default async function HomePage() {
               Setup
             </a>
             <Link href="/docs">Docs</Link>
-            <a aria-label="GitHub" className={styles.github} href={repository}>
+            <a aria-label="GitHub" className={styles.github} href={repositoryUrl}>
               <GithubIcon width="18" height="18" />
               <span>GitHub</span>
               <ArrowUpRight size={14} aria-hidden="true" />
@@ -221,7 +219,7 @@ export default async function HomePage() {
                 <a className={styles.primaryButton} href="#setup">
                   Get started <ArrowRight size={17} aria-hidden="true" />
                 </a>
-                <a className={styles.secondaryButton} href={repository}>
+                <a className={styles.secondaryButton} href={repositoryUrl}>
                   <GithubIcon width="17" height="17" /> Star on GitHub
                 </a>
               </div>
