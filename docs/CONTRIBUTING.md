@@ -29,10 +29,12 @@ The descriptor pipeline remains executable JavaScript on the supported Node vers
   - Web APIs / JS builtins: most coverage comes from generated descriptors. Only extend detection patterns if the issue demonstrates a gap or a false positive/negative.
 - Always add or update tests that reflect the mapping or detection change.
 
+For typed instance checks, the generator matches Web API descriptors against the instance members defined by the pinned `@webref/idl` package. This includes the methods and well-known symbols that Web IDL creates for collections, indexed getters and stringifiers. The generator follows interface inheritance, mixins and partial definitions. A descriptor without a matching Web IDL member still works when the program's standard library declares the property. This keeps compatibility keys such as `api.ReadableStream.transferable` from identifying an application-defined property as a browser API.
+
 Classify new direct `api.Window.*` members in `scripts/data/classify-web-apis.mjs` against their Web IDL. Generation fails for unclassified members.
 
 ## Tests and checks
-- Unit/integration tests: `pnpm test`
+- Run the full suite with TypeScript 6 using `pnpm test`. To run the same tests with [the experimental tsgo backend](https://baselinejs.vercel.app/docs/meta/faq#can-i-use-typescript-7), install the native compiler as described there and run `BASELINE_TEST_BACKEND=tsgo pnpm test`.
 - Type check: `pnpm typecheck`
 - Format check (Biome): `pnpm format:check`
 - Descriptor and compat-key consistency: `pnpm check:descriptor-compat`

@@ -1,6 +1,6 @@
 import type { Rule } from "eslint";
 import type { Node } from "estree";
-import type { Descriptor } from "../../baseline/types";
+import type { Descriptor, InstanceMemberDescriptor } from "../../baseline/types";
 import { getStaticMemberName, stripChain } from "../../util/ast";
 import { getTypedParserServices } from "../../util/typed-parser-services";
 import { addCallMemberWithArgsDetector, addNewWithOptionsDetector } from "./detectors/safe-args";
@@ -14,8 +14,31 @@ import {
 } from "./detectors/safe-core";
 import { createTypedMemberResolver } from "./typed-members";
 
+type DirectDescriptor = Exclude<Descriptor, InstanceMemberDescriptor>;
+
+export interface DescriptorIndex {
+  readonly direct: readonly DirectDescriptor[];
+  readonly instances: ReadonlySet<InstanceMemberDescriptor>;
+  readonly properties: ReadonlySet<string>;
+}
+
+export function indexDescriptors(descriptors: readonly Descriptor[]): DescriptorIndex {
+  const direct: DirectDescriptor[] = [];
+  const instances = new Set<InstanceMemberDescriptor>();
+  const properties = new Set<string>();
+  for (const descriptor of descriptors) {
+    if (descriptor.kind === "instanceMember") {
+      instances.add(descriptor);
+      properties.add(descriptor.prop);
+    } else {
+      direct.push(descriptor);
+    }
+  }
+  return { direct, instances, properties };
+}
+
 export interface BuildOptions {
-  descriptors: ReadonlyArray<Descriptor>;
+  descriptors: DescriptorIndex;
   onMatch: (match: { node: Node; reference: Node; descriptor: Descriptor }) => void;
   typed?: boolean;
 }
@@ -39,10 +62,9 @@ export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Ru
 
   const services = opt.typed ? getTypedParserServices(context) : undefined;
   const typedMembers = services ? createTypedMemberResolver(services) : undefined;
-  const enabledDescriptors = new Set(opt.descriptors);
-  const typedProperties = new Set<string>();
+  const { direct, instances, properties } = opt.descriptors;
 
-  for (const d of opt.descriptors) {
+  for (const d of direct) {
     function onMatch(node: Node, reference: Node) {
       opt.onMatch({ node, reference, descriptor: d });
     }
@@ -65,9 +87,6 @@ export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Ru
         break;
       case "staticMember":
         addHandler(members, d.prop, addStaticMemberDetector(context, d, onMatch).MemberExpression);
-        break;
-      case "instanceMember":
-        if (typedMembers) typedProperties.add(d.prop);
         break;
       case "callMemberWithArgs":
         if (typedMembers) {
@@ -106,9 +125,9 @@ export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Ru
       if (name !== null) {
         for (const handler of members.get(name) ?? []) handler(node);
       }
-      if (name === null ? node.computed && typedProperties.size > 0 : typedProperties.has(name)) {
+      if (name === null ? node.computed && properties.size > 0 : properties.has(name)) {
         for (const descriptor of typedMembers?.selectInstanceDescriptors(node) ?? []) {
-          if (enabledDescriptors.has(descriptor)) {
+          if (instances.has(descriptor)) {
             opt.onMatch({ node: node.property, reference: node, descriptor });
           }
         }
