@@ -44,7 +44,8 @@ jobs:
       fail-fast: false
       matrix:
         eslint-version: ['9.29.0', '10']
-    name: test (eslint@${{ matrix.eslint-version }})
+        backend: [classic, tsgo]
+    name: test (eslint@${{ matrix.eslint-version }}, ${{ matrix.backend }})
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -82,11 +83,20 @@ jobs:
       - name: Type check
         run: pnpm typecheck
 
+      - name: Install tsgo without replacing the project's tsc
+        if: matrix.backend == 'tsgo'
+        run: |
+          mkdir -p "$RUNNER_TEMP/tsgo"
+          pnpm --dir "$RUNNER_TEMP/tsgo" add --ignore-scripts @typescript/native@npm:typescript@7.1.0-dev.20261202.1
+          echo "NODE_PATH=$RUNNER_TEMP/tsgo/node_modules" >> "$GITHUB_ENV"
+
       - name: Run tests
+        env:
+          BASELINE_TEST_BACKEND: ${{ matrix.backend }}
         run: pnpm test
 
       - name: Check the website against the built plugin
-        if: matrix.eslint-version == '10'
+        if: matrix.eslint-version == '10' && matrix.backend == 'classic'
         run: |
           pnpm --dir docs/website install --frozen-lockfile
           pnpm --dir docs/website typecheck

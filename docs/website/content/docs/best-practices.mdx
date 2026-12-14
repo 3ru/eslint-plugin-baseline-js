@@ -18,20 +18,22 @@ It includes type information for TypeScript files and browser globals for JavaSc
 
 ### Install the plugins
 
+This setup uses TypeScript 6 for linting. If you compile with TypeScript 7, see the [TypeScript 7 setup](/docs/meta/faq#can-i-use-typescript-7).
+
 ```bash tab="npm" tab-group="package-manager"
-npm i -D eslint eslint-plugin-baseline-js typescript @typescript-eslint/parser @eslint/css @html-eslint/eslint-plugin globals
+npm i -D eslint eslint-plugin-baseline-js typescript@^6 @typescript-eslint/parser @eslint/css @html-eslint/eslint-plugin globals
 ```
 
 ```bash tab="pnpm"
-pnpm add -D eslint eslint-plugin-baseline-js typescript @typescript-eslint/parser @eslint/css @html-eslint/eslint-plugin globals
+pnpm add -D eslint eslint-plugin-baseline-js typescript@^6 @typescript-eslint/parser @eslint/css @html-eslint/eslint-plugin globals
 ```
 
 ```bash tab="yarn"
-yarn add -D eslint eslint-plugin-baseline-js typescript @typescript-eslint/parser @eslint/css @html-eslint/eslint-plugin globals
+yarn add -D eslint eslint-plugin-baseline-js typescript@^6 @typescript-eslint/parser @eslint/css @html-eslint/eslint-plugin globals
 ```
 
 ```bash tab="bun"
-bun add -D eslint eslint-plugin-baseline-js typescript @typescript-eslint/parser @eslint/css @html-eslint/eslint-plugin globals
+bun add -D eslint eslint-plugin-baseline-js typescript@^6 @typescript-eslint/parser @eslint/css @html-eslint/eslint-plugin globals
 ```
 
 See [Quick Start](/docs) for supported Node.js and ESLint versions.
@@ -96,7 +98,7 @@ export default [
       globals: globals.browser,
       parser: tsParser,
       parserOptions: {
-        project: "./tsconfig.json",
+        projectService: true,
         tsconfigRootDir: import.meta.dirname,
       },
     },

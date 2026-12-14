@@ -1,6 +1,8 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
+import { parse } from "webidl2";
+import { buildWebIdlInstanceMembers } from "../scripts/data/web-idl-members.mjs";
 
 function readDescriptorsApi(): string {
   const p = resolve(process.cwd(), "src/baseline/data/descriptors.api.ts");
@@ -37,4 +39,40 @@ describe("descriptors.api generation (manual + auto WebGL)", () => {
       /(?:"featureId"|featureId):\s*"ext-srgb"[\s\S]*?(?:"prop"|prop):\s*"includes"[\s\S]*?(?:"values"|values):\s*\[\s*"EXT_sRGB"\s*\][\s\S]*?(?:"viaCall"|viaCall):[\s\S]*?"getSupportedExtensions"/,
     );
   });
+});
+
+it("keeps Web IDL collection bindings distinct", () => {
+  const members = buildWebIdlInstanceMembers({
+    collections: parse(`
+      interface Pairs { iterable<DOMString, long>; };
+      interface Values { getter DOMString (unsigned long i); iterable<DOMString>; };
+      interface Indexed { getter DOMString (unsigned long i); };
+      interface Named { getter DOMString (DOMString key); };
+      interface AsyncValues { async_iterable<DOMString>; };
+      interface AsyncPairs { async iterable<DOMString, long>; };
+      interface ReadMap { readonly maplike<DOMString, long>; };
+      interface WriteMap { maplike<DOMString, long>; };
+      interface ReadSet { readonly setlike<DOMString>; };
+      interface WriteSet { setlike<DOMString>; };
+      interface StringValue { stringifier attribute DOMString value; };
+      interface StringForm { stringifier; };
+    `),
+  });
+  const iteration = ["@@iterator", "entries", "forEach", "keys", "values"];
+  for (const [name, expected] of Object.entries({
+    Pairs: iteration,
+    Values: iteration,
+    Indexed: ["@@iterator"],
+    Named: [],
+    AsyncValues: ["@@asyncIterator", "values"],
+    AsyncPairs: ["@@asyncIterator", "keys", "entries", "values"],
+    ReadMap: [...iteration, "size", "get", "has"],
+    WriteMap: [...iteration, "size", "get", "has", "set", "delete", "clear"],
+    ReadSet: [...iteration, "size", "has"],
+    WriteSet: [...iteration, "size", "has", "add", "delete", "clear"],
+    StringValue: ["value", "toString"],
+    StringForm: ["toString"],
+  })) {
+    expect(members.get(name), name).toEqual(new Set(expected));
+  }
 });
