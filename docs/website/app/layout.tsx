@@ -3,7 +3,7 @@ import { RootProvider } from "fumadocs-ui/provider/next";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import type { ReactNode } from "react";
-import { baseUrl, createMetadata } from "@/lib/metadata";
+import { baseUrl, createMetadata, siteLogo } from "@/lib/metadata";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -17,7 +17,7 @@ export const metadata: Metadata = createMetadata({
   description:
     "Check JavaScript syntax, built-ins, and Web APIs against Baseline browser support data with eslint-plugin-baseline-js.",
   icons: {
-    icon: "/logos/baseline-widely-icon.svg",
+    icon: siteLogo,
   },
   metadataBase: baseUrl, // ensure absolute URLs in OGP
 });

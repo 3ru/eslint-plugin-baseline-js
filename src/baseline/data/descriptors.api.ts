@@ -179,6 +179,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "AbortSignal"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "aborting",
     "compatKey": "api.AbortSignal.abort_event",
     "kind": "instanceMember",
@@ -285,6 +286,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "LinearAccelerationSensor"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "accelerometer",
     "compatKey": "api.Permissions.permission_accelerometer",
     "kind": "instanceMember",
@@ -447,6 +449,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "illuminance"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "ambient-light",
     "compatKey": "api.Permissions.permission_ambient-light-sensor",
     "kind": "instanceMember",
@@ -1920,6 +1923,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "readText"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "async-clipboard",
     "compatKey": "api.Clipboard.type_image-png",
     "kind": "instanceMember",
@@ -1927,6 +1931,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "type_image-png"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "async-clipboard",
     "compatKey": "api.Clipboard.type_text-html",
     "kind": "instanceMember",
@@ -1934,6 +1939,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "type_text-html"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "async-clipboard",
     "compatKey": "api.Clipboard.type_text-plain",
     "kind": "instanceMember",
@@ -1995,6 +2001,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "clipboard"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "async-clipboard",
     "compatKey": "api.Permissions.permission_clipboard-write",
     "kind": "instanceMember",
@@ -2016,6 +2023,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "values"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "attribution-reporting",
     "compatKey": "api.HTMLAnchorElement.attributionSrc",
     "kind": "instanceMember",
@@ -2023,6 +2031,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "attributionSrc"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "attribution-reporting",
     "compatKey": "api.HTMLAreaElement.attributionSrc",
     "kind": "instanceMember",
@@ -2030,6 +2039,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "attributionSrc"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "attribution-reporting",
     "compatKey": "api.HTMLImageElement.attributionSrc",
     "kind": "instanceMember",
@@ -2037,6 +2047,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "attributionSrc"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "attribution-reporting",
     "compatKey": "api.HTMLScriptElement.attributionSrc",
     "kind": "instanceMember",
@@ -2044,6 +2055,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "attributionSrc"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "attribution-reporting",
     "compatKey": "api.XMLHttpRequest.setAttributionReporting",
     "kind": "instanceMember",
@@ -2069,6 +2081,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "HTMLMediaElement"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "audio",
     "compatKey": "api.HTMLMediaElement.abort_event",
     "kind": "instanceMember",
@@ -2097,6 +2110,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "canPlayType"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "audio",
     "compatKey": "api.HTMLMediaElement.canplay_event",
     "kind": "instanceMember",
@@ -2104,6 +2118,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "canplay_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "audio",
     "compatKey": "api.HTMLMediaElement.canplaythrough_event",
     "kind": "instanceMember",
@@ -2160,6 +2175,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "duration"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "audio",
     "compatKey": "api.HTMLMediaElement.durationchange_event",
     "kind": "instanceMember",
@@ -2167,6 +2183,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "durationchange_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "audio",
     "compatKey": "api.HTMLMediaElement.emptied_event",
     "kind": "instanceMember",
@@ -2181,6 +2198,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "ended"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "audio",
     "compatKey": "api.HTMLMediaElement.ended_event",
     "kind": "instanceMember",
@@ -2195,6 +2213,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "error"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "audio",
     "compatKey": "api.HTMLMediaElement.error_event",
     "kind": "instanceMember",
@@ -2209,6 +2228,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "load"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "audio",
     "compatKey": "api.HTMLMediaElement.loadeddata_event",
     "kind": "instanceMember",
@@ -2216,6 +2236,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "loadeddata_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "audio",
     "compatKey": "api.HTMLMediaElement.loadedmetadata_event",
     "kind": "instanceMember",
@@ -2223,6 +2244,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "loadedmetadata_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "audio",
     "compatKey": "api.HTMLMediaElement.loadstart_event",
     "kind": "instanceMember",
@@ -2258,6 +2280,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "pause"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "audio",
     "compatKey": "api.HTMLMediaElement.pause_event",
     "kind": "instanceMember",
@@ -2279,6 +2302,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "play"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "audio",
     "compatKey": "api.HTMLMediaElement.play_event",
     "kind": "instanceMember",
@@ -2300,6 +2324,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "played"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "audio",
     "compatKey": "api.HTMLMediaElement.playing_event",
     "kind": "instanceMember",
@@ -2314,6 +2339,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "preload"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "audio",
     "compatKey": "api.HTMLMediaElement.progress_event",
     "kind": "instanceMember",
@@ -2321,6 +2347,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "progress_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "audio",
     "compatKey": "api.HTMLMediaElement.ratechange_event",
     "kind": "instanceMember",
@@ -2342,6 +2369,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "seekable"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "audio",
     "compatKey": "api.HTMLMediaElement.seeked_event",
     "kind": "instanceMember",
@@ -2356,6 +2384,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "seeking"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "audio",
     "compatKey": "api.HTMLMediaElement.seeking_event",
     "kind": "instanceMember",
@@ -2370,6 +2399,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "src"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "audio",
     "compatKey": "api.HTMLMediaElement.stalled_event",
     "kind": "instanceMember",
@@ -2377,6 +2407,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "stalled_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "audio",
     "compatKey": "api.HTMLMediaElement.suspend_event",
     "kind": "instanceMember",
@@ -2384,6 +2415,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "suspend_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "audio",
     "compatKey": "api.HTMLMediaElement.timeupdate_event",
     "kind": "instanceMember",
@@ -2391,6 +2423,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "timeupdate_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "audio",
     "compatKey": "api.HTMLMediaElement.volumechange_event",
     "kind": "instanceMember",
@@ -2398,6 +2431,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "volumechange_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "audio",
     "compatKey": "api.HTMLMediaElement.waiting_event",
     "kind": "instanceMember",
@@ -2472,6 +2506,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "AudioTrackList"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "audio-video-tracks",
     "compatKey": "api.AudioTrackList.addtrack_event",
     "kind": "instanceMember",
@@ -2479,6 +2514,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "addtrack_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "audio-video-tracks",
     "compatKey": "api.AudioTrackList.change_event",
     "kind": "instanceMember",
@@ -2500,6 +2536,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "length"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "audio-video-tracks",
     "compatKey": "api.AudioTrackList.removetrack_event",
     "kind": "instanceMember",
@@ -2568,6 +2605,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "VideoTrackList"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "audio-video-tracks",
     "compatKey": "api.VideoTrackList.addtrack_event",
     "kind": "instanceMember",
@@ -2575,6 +2613,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "addtrack_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "audio-video-tracks",
     "compatKey": "api.VideoTrackList.change_event",
     "kind": "instanceMember",
@@ -2596,6 +2635,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "length"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "audio-video-tracks",
     "compatKey": "api.VideoTrackList.removetrack_event",
     "kind": "instanceMember",
@@ -2683,6 +2723,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "port"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "audio-worklet",
     "compatKey": "api.AudioWorkletNode.processorerror_event",
     "kind": "instanceMember",
@@ -3022,6 +3063,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "matchAll"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "background-fetch",
     "compatKey": "api.BackgroundFetchRegistration.progress_event",
     "kind": "instanceMember",
@@ -3076,6 +3118,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "updateUI"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "background-fetch",
     "compatKey": "api.ServiceWorkerGlobalScope.backgroundfetchabort_event",
     "kind": "instanceMember",
@@ -3083,6 +3126,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "backgroundfetchabort_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "background-fetch",
     "compatKey": "api.ServiceWorkerGlobalScope.backgroundfetchclick_event",
     "kind": "instanceMember",
@@ -3090,6 +3134,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "backgroundfetchclick_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "background-fetch",
     "compatKey": "api.ServiceWorkerGlobalScope.backgroundfetchfail_event",
     "kind": "instanceMember",
@@ -3097,6 +3142,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "backgroundfetchfail_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "background-fetch",
     "compatKey": "api.ServiceWorkerGlobalScope.backgroundfetchsuccess_event",
     "kind": "instanceMember",
@@ -3111,6 +3157,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "backgroundFetch"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "background-sync",
     "compatKey": "api.Permissions.permission_background-sync",
     "kind": "instanceMember",
@@ -3118,6 +3165,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "permission_background-sync"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "background-sync",
     "compatKey": "api.ServiceWorkerGlobalScope.sync_event",
     "kind": "instanceMember",
@@ -3178,6 +3226,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "register"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "background-sync",
     "compatKey": "api.SyncManager.worker_support",
     "kind": "instanceMember",
@@ -3306,6 +3355,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "atob"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "base64encodedecode",
     "compatKey": "api.atob.worker_support",
     "kind": "instanceMember",
@@ -3319,6 +3369,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "btoa"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "base64encodedecode",
     "compatKey": "api.btoa.worker_support",
     "kind": "instanceMember",
@@ -3346,6 +3397,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "chargingTime"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "battery",
     "compatKey": "api.BatteryManager.chargingchange_event",
     "kind": "instanceMember",
@@ -3353,6 +3405,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "chargingchange_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "battery",
     "compatKey": "api.BatteryManager.chargingtimechange_event",
     "kind": "instanceMember",
@@ -3367,6 +3420,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "dischargingTime"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "battery",
     "compatKey": "api.BatteryManager.dischargingtimechange_event",
     "kind": "instanceMember",
@@ -3381,6 +3435,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "level"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "battery",
     "compatKey": "api.BatteryManager.levelchange_event",
     "kind": "instanceMember",
@@ -3388,6 +3443,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "levelchange_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "battery",
     "compatKey": "api.BatteryManager.secure_context_required",
     "kind": "instanceMember",
@@ -3421,6 +3477,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "BeforeInstallPromptEvent"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "beforeinstallprompt",
     "compatKey": "api.BeforeInstallPromptEvent.platforms",
     "kind": "instanceMember",
@@ -3435,6 +3492,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "prompt"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "beforeinstallprompt",
     "compatKey": "api.BeforeInstallPromptEvent.userChoice",
     "kind": "instanceMember",
@@ -3462,6 +3520,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "BeforeUnloadEvent"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "beforeunload",
     "compatKey": "api.BeforeUnloadEvent.user_interaction",
     "kind": "instanceMember",
@@ -3610,6 +3669,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "close"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "broadcast-channel",
     "compatKey": "api.BroadcastChannel.message_event",
     "kind": "instanceMember",
@@ -3617,6 +3677,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "message_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "broadcast-channel",
     "compatKey": "api.BroadcastChannel.messageerror_event",
     "kind": "instanceMember",
@@ -4317,6 +4378,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "width"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "canvas-2d",
     "compatKey": "api.ImageData.worker_support",
     "kind": "instanceMember",
@@ -4510,6 +4572,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "isContextLost"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "canvas-context-lost",
     "compatKey": "api.HTMLCanvasElement.contextlost_event",
     "kind": "instanceMember",
@@ -4517,6 +4580,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "contextlost_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "canvas-context-lost",
     "compatKey": "api.HTMLCanvasElement.contextrestored_event",
     "kind": "instanceMember",
@@ -4524,6 +4588,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "contextrestored_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "canvas-context-lost",
     "compatKey": "api.OffscreenCanvas.contextlost_event",
     "kind": "instanceMember",
@@ -4531,6 +4596,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "contextlost_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "canvas-context-lost",
     "compatKey": "api.OffscreenCanvas.contextrestored_event",
     "kind": "instanceMember",
@@ -4594,6 +4660,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "setCaptureHandleConfig"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "capture-handle",
     "compatKey": "api.MediaStreamTrack.capturehandlechange_event",
     "kind": "instanceMember",
@@ -4675,6 +4742,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "nameList"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "change-event",
     "compatKey": "api.HTMLElement.change_event",
     "kind": "instanceMember",
@@ -4728,6 +4796,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "close"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "channel-messaging",
     "compatKey": "api.MessagePort.message_event",
     "kind": "instanceMember",
@@ -4749,6 +4818,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "start"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "channel-messaging",
     "compatKey": "api.MessagePort.worker_support",
     "kind": "instanceMember",
@@ -4783,6 +4853,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "transform"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "clipboard-custom-format",
     "compatKey": "api.ClipboardItem.type_web",
     "kind": "instanceMember",
@@ -4809,6 +4880,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "clipboardData"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "clipboard-events",
     "compatKey": "api.Element.copy_event",
     "kind": "instanceMember",
@@ -4816,6 +4888,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "copy_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "clipboard-events",
     "compatKey": "api.Element.cut_event",
     "kind": "instanceMember",
@@ -4823,6 +4896,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "cut_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "clipboard-events",
     "compatKey": "api.Element.paste_event",
     "kind": "instanceMember",
@@ -4837,6 +4911,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "supports"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "clipboard-svg",
     "compatKey": "api.ClipboardItem.type_image_svg_xml",
     "kind": "instanceMember",
@@ -4882,6 +4957,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "CloseWatcher"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "closewatcher",
     "compatKey": "api.CloseWatcher.cancel_event",
     "kind": "instanceMember",
@@ -4896,6 +4972,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "close"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "closewatcher",
     "compatKey": "api.CloseWatcher.close_event",
     "kind": "instanceMember",
@@ -4943,6 +5020,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "data"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "composition-events",
     "compatKey": "api.Element.compositionend_event",
     "kind": "instanceMember",
@@ -4950,6 +5028,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "compositionend_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "composition-events",
     "compatKey": "api.Element.compositionstart_event",
     "kind": "instanceMember",
@@ -4957,6 +5036,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "compositionstart_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "composition-events",
     "compatKey": "api.Element.compositionupdate_event",
     "kind": "instanceMember",
@@ -5194,6 +5274,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "log"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "console",
     "compatKey": "api.console.substitution_strings",
     "kind": "instanceMember",
@@ -5243,6 +5324,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "warn"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "console",
     "compatKey": "api.console.worker_support",
     "kind": "instanceMember",
@@ -5913,6 +5995,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "id"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "content-index",
     "compatKey": "api.ServiceWorkerGlobalScope.contentdelete_event",
     "kind": "instanceMember",
@@ -5946,6 +6029,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "skipped"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "content-visibility",
     "compatKey": "api.Element.contentvisibilityautostatechange_event",
     "kind": "instanceMember",
@@ -5967,6 +6051,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "isContentEditable"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "controls-list",
     "compatKey": "api.HTMLMediaElement.controlsList",
     "kind": "instanceMember",
@@ -6013,6 +6098,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "CookieStore"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "cookie-store",
     "compatKey": "api.CookieStore.change_event",
     "kind": "instanceMember",
@@ -6108,6 +6194,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "cookieStore"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "cookie-store",
     "compatKey": "api.ServiceWorkerGlobalScope.cookiechange_event",
     "kind": "instanceMember",
@@ -6252,6 +6339,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "createImageBitmap"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "createimagebitmap",
     "compatKey": "api.createImageBitmap.options_colorSpaceConversion_parameter",
     "kind": "instanceMember",
@@ -6259,6 +6347,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "options_colorSpaceConversion_parameter"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "createimagebitmap",
     "compatKey": "api.createImageBitmap.options_imageOrientation_parameter",
     "kind": "instanceMember",
@@ -6266,6 +6355,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "options_imageOrientation_parameter"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "createimagebitmap",
     "compatKey": "api.createImageBitmap.options_premultiplyAlpha_parameter",
     "kind": "instanceMember",
@@ -6273,6 +6363,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "options_premultiplyAlpha_parameter"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "createimagebitmap",
     "compatKey": "api.createImageBitmap.options_resizeHeight_parameter",
     "kind": "instanceMember",
@@ -6280,6 +6371,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "options_resizeHeight_parameter"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "createimagebitmap",
     "compatKey": "api.createImageBitmap.options_resizeQuality_parameter",
     "kind": "instanceMember",
@@ -6287,6 +6379,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "options_resizeQuality_parameter"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "createimagebitmap",
     "compatKey": "api.createImageBitmap.options_resizeWidth_parameter",
     "kind": "instanceMember",
@@ -6294,6 +6387,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "options_resizeWidth_parameter"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "createimagebitmap",
     "compatKey": "api.createImageBitmap.svgimageelement_as_source_image",
     "kind": "instanceMember",
@@ -6389,6 +6483,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "types"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "csp",
     "compatKey": "api.Document.securitypolicyviolation_event",
     "kind": "instanceMember",
@@ -6396,6 +6491,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "securitypolicyviolation_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "csp",
     "compatKey": "api.Element.securitypolicyviolation_event",
     "kind": "instanceMember",
@@ -6513,6 +6609,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "violatedDirective"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "csp",
     "compatKey": "api.SecurityPolicyViolationEvent.worker_support",
     "kind": "instanceMember",
@@ -6520,6 +6617,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "worker_support"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "csp",
     "compatKey": "api.WorkerGlobalScope.securitypolicyviolation_event",
     "kind": "instanceMember",
@@ -7105,6 +7203,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "CSSPrimitiveValue"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "css-object-model-discouraged",
     "compatKey": "api.CSSPrimitiveValue.getCounterValue",
     "kind": "instanceMember",
@@ -7112,6 +7211,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "getCounterValue"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "css-object-model-discouraged",
     "compatKey": "api.CSSPrimitiveValue.getFloatValue",
     "kind": "instanceMember",
@@ -7119,6 +7219,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "getFloatValue"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "css-object-model-discouraged",
     "compatKey": "api.CSSPrimitiveValue.getRGBColorValue",
     "kind": "instanceMember",
@@ -7126,6 +7227,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "getRGBColorValue"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "css-object-model-discouraged",
     "compatKey": "api.CSSPrimitiveValue.getRectValue",
     "kind": "instanceMember",
@@ -7133,6 +7235,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "getRectValue"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "css-object-model-discouraged",
     "compatKey": "api.CSSPrimitiveValue.getStringValue",
     "kind": "instanceMember",
@@ -7140,6 +7243,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "getStringValue"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "css-object-model-discouraged",
     "compatKey": "api.CSSPrimitiveValue.primitiveType",
     "kind": "instanceMember",
@@ -7147,6 +7251,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "primitiveType"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "css-object-model-discouraged",
     "compatKey": "api.CSSPrimitiveValue.setFloatValue",
     "kind": "instanceMember",
@@ -7154,6 +7259,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "setFloatValue"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "css-object-model-discouraged",
     "compatKey": "api.CSSPrimitiveValue.setStringValue",
     "kind": "instanceMember",
@@ -7167,6 +7273,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "CSSValue"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "css-object-model-discouraged",
     "compatKey": "api.CSSValue.cssText",
     "kind": "instanceMember",
@@ -7174,6 +7281,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "cssText"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "css-object-model-discouraged",
     "compatKey": "api.CSSValue.cssValueType",
     "kind": "instanceMember",
@@ -7187,6 +7295,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "CSSValueList"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "css-object-model-discouraged",
     "compatKey": "api.CSSValueList.item",
     "kind": "instanceMember",
@@ -7194,6 +7303,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "item"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "css-object-model-discouraged",
     "compatKey": "api.CSSValueList.length",
     "kind": "instanceMember",
@@ -7207,6 +7317,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "Counter"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "css-object-model-discouraged",
     "compatKey": "api.Counter.identifier",
     "kind": "instanceMember",
@@ -7214,6 +7325,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "identifier"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "css-object-model-discouraged",
     "compatKey": "api.Counter.listStyle",
     "kind": "instanceMember",
@@ -7221,6 +7333,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "listStyle"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "css-object-model-discouraged",
     "compatKey": "api.Counter.separator",
     "kind": "instanceMember",
@@ -7234,6 +7347,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "Rect"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "css-object-model-discouraged",
     "compatKey": "api.Rect.bottom",
     "kind": "instanceMember",
@@ -7241,6 +7355,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "bottom"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "css-object-model-discouraged",
     "compatKey": "api.Rect.left",
     "kind": "instanceMember",
@@ -7248,6 +7363,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "left"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "css-object-model-discouraged",
     "compatKey": "api.Rect.right",
     "kind": "instanceMember",
@@ -7255,6 +7371,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "right"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "css-object-model-discouraged",
     "compatKey": "api.Rect.top",
     "kind": "instanceMember",
@@ -8151,6 +8268,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "CSSCustomMediaRule"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "customized-built-in-elements",
     "compatKey": "api.CustomElementRegistry.builtin_element_support",
     "kind": "instanceMember",
@@ -8278,6 +8396,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "Worker"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "dedicated-workers",
     "compatKey": "api.Worker.error_event",
     "kind": "instanceMember",
@@ -8292,6 +8411,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "terminate"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "dedicated-workers",
     "compatKey": "api.Worker.worker_support",
     "kind": "instanceMember",
@@ -8305,6 +8425,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "WorkerGlobalScope"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "dedicated-workers",
     "compatKey": "api.WorkerGlobalScope.error_event",
     "kind": "instanceMember",
@@ -8333,6 +8454,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "navigator"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "dedicated-workers",
     "compatKey": "api.WorkerGlobalScope.rejectionhandled_event",
     "kind": "instanceMember",
@@ -8347,6 +8469,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "self"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "dedicated-workers",
     "compatKey": "api.WorkerGlobalScope.unhandledrejection_event",
     "kind": "instanceMember",
@@ -8475,6 +8598,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "open"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "details",
     "compatKey": "api.HTMLElement.toggle_event",
     "kind": "instanceMember",
@@ -8678,6 +8802,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "DevicePosture"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "device-posture",
     "compatKey": "api.DevicePosture.change_event",
     "kind": "instanceMember",
@@ -8712,6 +8837,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "HTMLDialogElement"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "dialog",
     "compatKey": "api.HTMLDialogElement.cancel_event",
     "kind": "instanceMember",
@@ -8726,6 +8852,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "close"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "dialog",
     "compatKey": "api.HTMLDialogElement.close_event",
     "kind": "instanceMember",
@@ -8917,6 +9044,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "DocumentPictureInPicture"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "document-picture-in-picture",
     "compatKey": "api.DocumentPictureInPicture.enter_event",
     "kind": "instanceMember",
@@ -9304,6 +9432,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "remove"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "dom",
     "compatKey": "api.DOMTokenList.remove_duplicates",
     "kind": "instanceMember",
@@ -9339,6 +9468,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "toggle"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "dom",
     "compatKey": "api.DOMTokenList.trim_whitespace",
     "kind": "instanceMember",
@@ -9366,6 +9496,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "Document"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "dom",
     "compatKey": "api.Document.DOMContentLoaded_event",
     "kind": "instanceMember",
@@ -9715,6 +9846,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "readyState"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "dom",
     "compatKey": "api.Document.readystatechange_event",
     "kind": "instanceMember",
@@ -10324,6 +10456,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "HTMLElement"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "dom",
     "compatKey": "api.HTMLElement.error_event",
     "kind": "instanceMember",
@@ -10345,6 +10478,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "innerText"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "dom",
     "compatKey": "api.HTMLElement.load_event",
     "kind": "instanceMember",
@@ -10767,6 +10901,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "ProcessingInstruction"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "dom",
     "compatKey": "api.ProcessingInstruction.doc_xml",
     "kind": "instanceMember",
@@ -11174,6 +11309,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "translateSelf"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "dom-geometry",
     "compatKey": "api.DOMMatrix.worker_support",
     "kind": "instanceMember",
@@ -11501,6 +11637,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "translate"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "dom-geometry",
     "compatKey": "api.DOMMatrixReadOnly.worker_support",
     "kind": "instanceMember",
@@ -11534,6 +11671,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "w"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "dom-geometry",
     "compatKey": "api.DOMPoint.worker_support",
     "kind": "instanceMember",
@@ -11602,6 +11740,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "w"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "dom-geometry",
     "compatKey": "api.DOMPointReadOnly.worker_support",
     "kind": "instanceMember",
@@ -11698,6 +11837,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "toJSON"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "dom-geometry",
     "compatKey": "api.DOMQuad.worker_support",
     "kind": "instanceMember",
@@ -11738,6 +11878,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "width"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "dom-geometry",
     "compatKey": "api.DOMRect.worker_support",
     "kind": "instanceMember",
@@ -11847,6 +11988,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "width"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "dom-geometry",
     "compatKey": "api.DOMRectReadOnly.worker_support",
     "kind": "instanceMember",
@@ -12077,6 +12219,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "dataTransfer"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "draganddrop",
     "compatKey": "api.HTMLElement.drag_event",
     "kind": "instanceMember",
@@ -12084,6 +12227,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "drag_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "draganddrop",
     "compatKey": "api.HTMLElement.dragend_event",
     "kind": "instanceMember",
@@ -12091,6 +12235,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "dragend_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "draganddrop",
     "compatKey": "api.HTMLElement.dragenter_event",
     "kind": "instanceMember",
@@ -12105,6 +12250,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "draggable"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "draganddrop",
     "compatKey": "api.HTMLElement.dragleave_event",
     "kind": "instanceMember",
@@ -12112,6 +12258,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "dragleave_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "draganddrop",
     "compatKey": "api.HTMLElement.dragover_event",
     "kind": "instanceMember",
@@ -12119,6 +12266,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "dragover_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "draganddrop",
     "compatKey": "api.HTMLElement.dragstart_event",
     "kind": "instanceMember",
@@ -12126,6 +12274,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "dragstart_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "draganddrop",
     "compatKey": "api.HTMLElement.drop_event",
     "kind": "instanceMember",
@@ -12192,6 +12341,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "characterBoundsRangeStart"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "edit-context",
     "compatKey": "api.EditContext.characterboundsupdate_event",
     "kind": "instanceMember",
@@ -12199,6 +12349,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "characterboundsupdate_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "edit-context",
     "compatKey": "api.EditContext.compositionend_event",
     "kind": "instanceMember",
@@ -12206,6 +12357,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "compositionend_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "edit-context",
     "compatKey": "api.EditContext.compositionstart_event",
     "kind": "instanceMember",
@@ -12234,6 +12386,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "text"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "edit-context",
     "compatKey": "api.EditContext.textformatupdate_event",
     "kind": "instanceMember",
@@ -12241,6 +12394,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "textformatupdate_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "edit-context",
     "compatKey": "api.EditContext.textupdate_event",
     "kind": "instanceMember",
@@ -12554,6 +12708,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "width"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "encrypted-media-extensions",
     "compatKey": "api.HTMLMediaElement.encrypted_event",
     "kind": "instanceMember",
@@ -12575,6 +12730,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "setMediaKeys"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "encrypted-media-extensions",
     "compatKey": "api.HTMLMediaElement.waitingforkey_event",
     "kind": "instanceMember",
@@ -12675,6 +12831,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "keyStatuses"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "encrypted-media-extensions",
     "compatKey": "api.MediaKeySession.keystatuseschange_event",
     "kind": "instanceMember",
@@ -12689,6 +12846,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "load"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "encrypted-media-extensions",
     "compatKey": "api.MediaKeySession.message_event",
     "kind": "instanceMember",
@@ -12983,6 +13141,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "detail"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "events",
     "compatKey": "api.CustomEvent.worker_support",
     "kind": "instanceMember",
@@ -13334,6 +13493,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "open"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "eyedropper",
     "compatKey": "api.EyeDropper.secure_context_required",
     "kind": "instanceMember",
@@ -13348,6 +13508,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "fastSeek"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "feature-policy",
     "compatKey": "api.Document.featurePolicy",
     "kind": "instanceMember",
@@ -13361,6 +13522,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "FeaturePolicy"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "feature-policy",
     "compatKey": "api.FeaturePolicy.allowedFeatures",
     "kind": "instanceMember",
@@ -13368,6 +13530,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "allowedFeatures"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "feature-policy",
     "compatKey": "api.FeaturePolicy.allowsFeature",
     "kind": "instanceMember",
@@ -13375,6 +13538,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "allowsFeature"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "feature-policy",
     "compatKey": "api.FeaturePolicy.features",
     "kind": "instanceMember",
@@ -13382,6 +13546,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "features"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "feature-policy",
     "compatKey": "api.FeaturePolicy.getAllowlistForFeature",
     "kind": "instanceMember",
@@ -13389,6 +13554,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "getAllowlistForFeature"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "feature-policy",
     "compatKey": "api.HTMLIFrameElement.featurePolicy",
     "kind": "instanceMember",
@@ -13598,6 +13764,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "has"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "fetch",
     "compatKey": "api.Headers.iterate_combined_duplicates",
     "kind": "instanceMember",
@@ -13605,6 +13772,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "iterate_combined_duplicates"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "fetch",
     "compatKey": "api.Headers.iterate_lexicographically",
     "kind": "instanceMember",
@@ -13929,6 +14097,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "fetch"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "fetch",
     "compatKey": "api.fetch.authorization_removed_cross_origin",
     "kind": "instanceMember",
@@ -13936,6 +14105,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "authorization_removed_cross_origin"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "fetch",
     "compatKey": "api.fetch.blob_data_support",
     "kind": "instanceMember",
@@ -13943,6 +14113,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "blob_data_support"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "fetch",
     "compatKey": "api.fetch.options_parameter",
     "kind": "instanceMember",
@@ -14198,6 +14369,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "abort"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "file",
     "compatKey": "api.FileReader.abort_event",
     "kind": "instanceMember",
@@ -14212,6 +14384,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "error"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "file",
     "compatKey": "api.FileReader.error_event",
     "kind": "instanceMember",
@@ -14219,6 +14392,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "error_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "file",
     "compatKey": "api.FileReader.load_event",
     "kind": "instanceMember",
@@ -14226,6 +14400,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "load_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "file",
     "compatKey": "api.FileReader.loadend_event",
     "kind": "instanceMember",
@@ -14233,6 +14408,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "loadend_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "file",
     "compatKey": "api.FileReader.loadstart_event",
     "kind": "instanceMember",
@@ -14240,6 +14416,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "loadstart_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "file",
     "compatKey": "api.FileReader.progress_event",
     "kind": "instanceMember",
@@ -14282,6 +14459,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "result"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "file",
     "compatKey": "api.FileReader.worker_support",
     "kind": "instanceMember",
@@ -14322,6 +14500,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "readAsText"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "file",
     "compatKey": "api.FileReaderSync.worker_support",
     "kind": "instanceMember",
@@ -14437,6 +14616,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "showSaveFilePicker"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "focus-events",
     "compatKey": "api.Element.blur_event",
     "kind": "instanceMember",
@@ -14444,6 +14624,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "blur_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "focus-events",
     "compatKey": "api.Element.focus_event",
     "kind": "instanceMember",
@@ -14451,6 +14632,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "focus_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "focus-events",
     "compatKey": "api.Element.focusin_event",
     "kind": "instanceMember",
@@ -14458,6 +14640,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "focusin_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "focus-events",
     "compatKey": "api.Element.focusout_event",
     "kind": "instanceMember",
@@ -14572,6 +14755,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "status"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "font-loading",
     "compatKey": "api.FontFace.stretch",
     "kind": "instanceMember",
@@ -14614,6 +14798,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "weight"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "font-loading",
     "compatKey": "api.FontFace.worker_support",
     "kind": "instanceMember",
@@ -14697,6 +14882,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "load"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "font-loading",
     "compatKey": "api.FontFaceSet.loading_event",
     "kind": "instanceMember",
@@ -14704,6 +14890,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "loading_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "font-loading",
     "compatKey": "api.FontFaceSet.loadingdone_event",
     "kind": "instanceMember",
@@ -14711,6 +14898,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "loadingdone_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "font-loading",
     "compatKey": "api.FontFaceSet.loadingerror_event",
     "kind": "instanceMember",
@@ -14746,6 +14934,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "values"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "font-loading",
     "compatKey": "api.FontFaceSet.worker_support",
     "kind": "instanceMember",
@@ -14772,6 +14961,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "fontfaces"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "font-loading",
     "compatKey": "api.FontFaceSetLoadEvent.worker_support",
     "kind": "instanceMember",
@@ -15066,6 +15256,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "enctype"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "form",
     "compatKey": "api.HTMLFormElement.formdata_event",
     "kind": "instanceMember",
@@ -15129,6 +15320,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "reset"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "form",
     "compatKey": "api.HTMLFormElement.reset_event",
     "kind": "instanceMember",
@@ -15143,6 +15335,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "submit"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "form",
     "compatKey": "api.HTMLFormElement.submit_event",
     "kind": "instanceMember",
@@ -15286,6 +15479,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "fullscreenEnabled"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "fullscreen",
     "compatKey": "api.Document.fullscreenchange_event",
     "kind": "instanceMember",
@@ -15293,6 +15487,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "fullscreenchange_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "fullscreen",
     "compatKey": "api.Document.fullscreenerror_event",
     "kind": "instanceMember",
@@ -15300,6 +15495,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "fullscreenerror_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "fullscreen",
     "compatKey": "api.Element.fullscreenchange_event",
     "kind": "instanceMember",
@@ -15307,6 +15503,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "fullscreenchange_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "fullscreen",
     "compatKey": "api.Element.fullscreenerror_event",
     "kind": "instanceMember",
@@ -15503,6 +15700,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "gamepaddisconnected_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "gamepad-haptics",
     "compatKey": "api.Gamepad.hapticActuators",
     "kind": "instanceMember",
@@ -15537,6 +15735,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "playEffect"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "gamepad-haptics",
     "compatKey": "api.GamepadHapticActuator.pulse",
     "kind": "instanceMember",
@@ -15558,6 +15757,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "touched"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "gamepad-vr",
     "compatKey": "api.Gamepad.hand",
     "kind": "instanceMember",
@@ -15565,6 +15765,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "hand"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "gamepad-vr",
     "compatKey": "api.Gamepad.pose",
     "kind": "instanceMember",
@@ -15578,6 +15779,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "GamepadPose"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "gamepad-vr",
     "compatKey": "api.GamepadPose.angularAcceleration",
     "kind": "instanceMember",
@@ -15585,6 +15787,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "angularAcceleration"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "gamepad-vr",
     "compatKey": "api.GamepadPose.angularVelocity",
     "kind": "instanceMember",
@@ -15592,6 +15795,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "angularVelocity"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "gamepad-vr",
     "compatKey": "api.GamepadPose.hasOrientation",
     "kind": "instanceMember",
@@ -15599,6 +15803,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "hasOrientation"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "gamepad-vr",
     "compatKey": "api.GamepadPose.hasPosition",
     "kind": "instanceMember",
@@ -15606,6 +15811,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "hasPosition"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "gamepad-vr",
     "compatKey": "api.GamepadPose.linearAcceleration",
     "kind": "instanceMember",
@@ -15613,6 +15819,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "linearAcceleration"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "gamepad-vr",
     "compatKey": "api.GamepadPose.linearVelocity",
     "kind": "instanceMember",
@@ -15620,6 +15827,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "linearVelocity"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "gamepad-vr",
     "compatKey": "api.GamepadPose.orientation",
     "kind": "instanceMember",
@@ -15627,6 +15835,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "orientation"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "gamepad-vr",
     "compatKey": "api.GamepadPose.position",
     "kind": "instanceMember",
@@ -15654,6 +15863,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "getCurrentPosition"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "geolocation",
     "compatKey": "api.Geolocation.secure_context_required",
     "kind": "instanceMember",
@@ -15716,6 +15926,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "longitude"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "geolocation",
     "compatKey": "api.GeolocationCoordinates.secure_context_required",
     "kind": "instanceMember",
@@ -15750,6 +15961,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "coords"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "geolocation",
     "compatKey": "api.GeolocationPosition.secure_context_required",
     "kind": "instanceMember",
@@ -15791,6 +16003,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "message"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "geolocation",
     "compatKey": "api.GeolocationPositionError.secure_context_required",
     "kind": "instanceMember",
@@ -15805,6 +16018,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "geolocation"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "geolocation",
     "compatKey": "api.Permissions.permission_geolocation",
     "kind": "instanceMember",
@@ -15846,6 +16060,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "isValid"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "geolocation-element",
     "compatKey": "api.HTMLGeolocationElement.location_event",
     "kind": "instanceMember",
@@ -15867,6 +16082,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "position"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "geolocation-element",
     "compatKey": "api.HTMLGeolocationElement.promptaction_event",
     "kind": "instanceMember",
@@ -15874,6 +16090,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "promptaction_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "geolocation-element",
     "compatKey": "api.HTMLGeolocationElement.promptdismiss_event",
     "kind": "instanceMember",
@@ -15881,6 +16098,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "promptdismiss_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "geolocation-element",
     "compatKey": "api.HTMLGeolocationElement.validationstatuschange_event",
     "kind": "instanceMember",
@@ -16011,6 +16229,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "z"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "gyroscope",
     "compatKey": "api.Permissions.permission_gyroscope",
     "kind": "instanceMember",
@@ -16091,6 +16310,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "HTMLHeadingElement"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "hidden-until-found",
     "compatKey": "api.Element.beforematch_event",
     "kind": "instanceMember",
@@ -16412,6 +16632,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "capture"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "html-processing-instructions",
     "compatKey": "api.ProcessingInstruction.doc_html",
     "kind": "instanceMember",
@@ -16829,6 +17050,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "IdleDetector"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "idle-detection",
     "compatKey": "api.IdleDetector.change_event",
     "kind": "instanceMember",
@@ -17332,6 +17554,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "update"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "indexeddb",
     "compatKey": "api.IDBCursor.worker_support",
     "kind": "instanceMember",
@@ -17352,6 +17575,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "value"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "indexeddb",
     "compatKey": "api.IDBCursorWithValue.worker_support",
     "kind": "instanceMember",
@@ -17372,6 +17596,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "close"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "indexeddb",
     "compatKey": "api.IDBDatabase.close_event",
     "kind": "instanceMember",
@@ -17421,6 +17646,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "version"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "indexeddb",
     "compatKey": "api.IDBDatabase.versionchange_event",
     "kind": "instanceMember",
@@ -17428,6 +17654,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "versionchange_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "indexeddb",
     "compatKey": "api.IDBDatabase.worker_support",
     "kind": "instanceMember",
@@ -17469,6 +17696,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "open"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "indexeddb",
     "compatKey": "api.IDBFactory.worker_support",
     "kind": "instanceMember",
@@ -17566,6 +17794,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "unique"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "indexeddb",
     "compatKey": "api.IDBIndex.worker_support",
     "kind": "instanceMember",
@@ -17642,6 +17871,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "upperOpen"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "indexeddb",
     "compatKey": "api.IDBKeyRange.worker_support",
     "kind": "instanceMember",
@@ -17788,6 +18018,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "transaction"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "indexeddb",
     "compatKey": "api.IDBObjectStore.worker_support",
     "kind": "instanceMember",
@@ -17801,6 +18032,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "IDBOpenDBRequest"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "indexeddb",
     "compatKey": "api.IDBOpenDBRequest.blocked_event",
     "kind": "instanceMember",
@@ -17808,6 +18040,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "blocked_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "indexeddb",
     "compatKey": "api.IDBOpenDBRequest.upgradeneeded_event",
     "kind": "instanceMember",
@@ -17815,6 +18048,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "upgradeneeded_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "indexeddb",
     "compatKey": "api.IDBOpenDBRequest.worker_support",
     "kind": "instanceMember",
@@ -17835,6 +18069,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "error"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "indexeddb",
     "compatKey": "api.IDBRequest.error_event",
     "kind": "instanceMember",
@@ -17863,6 +18098,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "source"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "indexeddb",
     "compatKey": "api.IDBRequest.success_event",
     "kind": "instanceMember",
@@ -17877,6 +18113,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "transaction"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "indexeddb",
     "compatKey": "api.IDBRequest.worker_support",
     "kind": "instanceMember",
@@ -17897,6 +18134,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "abort"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "indexeddb",
     "compatKey": "api.IDBTransaction.abort_event",
     "kind": "instanceMember",
@@ -17911,6 +18149,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "commit"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "indexeddb",
     "compatKey": "api.IDBTransaction.complete_event",
     "kind": "instanceMember",
@@ -17939,6 +18178,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "error"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "indexeddb",
     "compatKey": "api.IDBTransaction.error_event",
     "kind": "instanceMember",
@@ -17967,6 +18207,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "objectStoreNames"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "indexeddb",
     "compatKey": "api.IDBTransaction.worker_support",
     "kind": "instanceMember",
@@ -18000,6 +18241,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "oldVersion"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "indexeddb",
     "compatKey": "api.IDBVersionChangeEvent.worker_support",
     "kind": "instanceMember",
@@ -18013,6 +18255,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "indexedDB"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "indexeddb",
     "compatKey": "api.indexedDB.worker_support",
     "kind": "instanceMember",
@@ -18094,6 +18337,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "autocomplete"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "input",
     "compatKey": "api.HTMLInputElement.cancel_event",
     "kind": "instanceMember",
@@ -18171,6 +18415,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "height"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "input",
     "compatKey": "api.HTMLInputElement.invalid_event",
     "kind": "instanceMember",
@@ -18248,6 +18493,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "select"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "input",
     "compatKey": "api.HTMLInputElement.select_event",
     "kind": "instanceMember",
@@ -18353,6 +18599,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "valueAsDate"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "input-event",
     "compatKey": "api.Element.beforeinput_event",
     "kind": "instanceMember",
@@ -18360,6 +18607,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "beforeinput_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "input-event",
     "compatKey": "api.Element.input_event",
     "kind": "instanceMember",
@@ -18598,6 +18846,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "toJSON"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "interest-invokers",
     "compatKey": "api.HTMLAnchorElement.interestForElement",
     "kind": "instanceMember",
@@ -18605,6 +18854,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "interestForElement"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "interest-invokers",
     "compatKey": "api.HTMLAreaElement.interestForElement",
     "kind": "instanceMember",
@@ -18612,6 +18862,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "interestForElement"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "interest-invokers",
     "compatKey": "api.HTMLButtonElement.interestForElement",
     "kind": "instanceMember",
@@ -18619,6 +18870,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "interestForElement"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "interest-invokers",
     "compatKey": "api.HTMLElement.interest_event",
     "kind": "instanceMember",
@@ -18626,6 +18878,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "interest_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "interest-invokers",
     "compatKey": "api.HTMLElement.loseinterest_event",
     "kind": "instanceMember",
@@ -18645,6 +18898,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "InterestEvent"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "interest-invokers",
     "compatKey": "api.InterestEvent.source",
     "kind": "instanceMember",
@@ -18652,6 +18906,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "source"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "interest-invokers",
     "compatKey": "api.SVGAElement.interestForElement",
     "kind": "instanceMember",
@@ -18849,6 +19104,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "commandForElement"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "invoker-commands",
     "compatKey": "api.HTMLElement.command_event",
     "kind": "instanceMember",
@@ -18882,6 +19138,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "isSecureContext"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "is-secure-context",
     "compatKey": "api.isSecureContext.worker_support",
     "kind": "instanceMember",
@@ -18889,6 +19146,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "worker_support"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "js-modules",
     "compatKey": "api.Worklet.ecmascript_modules",
     "kind": "instanceMember",
@@ -18896,6 +19154,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "ecmascript_modules"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "js-modules-service-workers",
     "compatKey": "api.ServiceWorker.ecmascript_modules",
     "kind": "instanceMember",
@@ -18903,6 +19162,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "ecmascript_modules"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "keyboard-events",
     "compatKey": "api.Element.keydown_event",
     "kind": "instanceMember",
@@ -18910,6 +19170,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "keydown_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "keyboard-events",
     "compatKey": "api.Element.keyup_event",
     "kind": "instanceMember",
@@ -19156,6 +19417,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "languagechange_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "language",
     "compatKey": "api.WorkerGlobalScope.languagechange_event",
     "kind": "instanceMember",
@@ -19273,6 +19535,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "contextWindow"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "languagemodel",
     "compatKey": "api.LanguageModel.contextoverflow_event",
     "kind": "instanceMember",
@@ -19438,6 +19701,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "previousRect"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "layout-instability",
     "compatKey": "api.LayoutShiftAttribution.toJSON",
     "kind": "instanceMember",
@@ -19629,6 +19893,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "style"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "local-fonts",
     "compatKey": "api.Permissions.permission_local-fonts",
     "kind": "instanceMember",
@@ -19649,6 +19914,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "queryLocalFonts"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "local-network-access",
     "compatKey": "api.Permissions.permission_local-network",
     "kind": "instanceMember",
@@ -19656,6 +19922,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "permission_local-network"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "local-network-access",
     "compatKey": "api.Permissions.permission_local-network-access",
     "kind": "instanceMember",
@@ -20122,6 +20389,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "z"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "magnetometer",
     "compatKey": "api.Permissions.permission_magnetometer",
     "kind": "instanceMember",
@@ -20141,6 +20409,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "ManagedMediaSource"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "managed-media-source",
     "compatKey": "api.ManagedMediaSource.endstreaming_event",
     "kind": "instanceMember",
@@ -20148,6 +20417,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "endstreaming_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "managed-media-source",
     "compatKey": "api.ManagedMediaSource.startstreaming_event",
     "kind": "instanceMember",
@@ -20168,6 +20438,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "ManagedSourceBuffer"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "managed-media-source",
     "compatKey": "api.ManagedSourceBuffer.bufferedchange_event",
     "kind": "instanceMember",
@@ -20181,6 +20452,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "MediaQueryList"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "matchmedia",
     "compatKey": "api.MediaQueryList.EventTarget_inheritance",
     "kind": "instanceMember",
@@ -20188,6 +20460,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "EventTarget_inheritance"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "matchmedia",
     "compatKey": "api.MediaQueryList.change_event",
     "kind": "instanceMember",
@@ -20397,6 +20670,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "MediaDevices"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "media-capture",
     "compatKey": "api.MediaDevices.devicechange_event",
     "kind": "instanceMember",
@@ -20451,6 +20725,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "addTrack"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "media-capture",
     "compatKey": "api.MediaStream.addtrack_event",
     "kind": "instanceMember",
@@ -20507,6 +20782,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "removeTrack"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "media-capture",
     "compatKey": "api.MediaStream.removetrack_event",
     "kind": "instanceMember",
@@ -20541,6 +20817,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "enabled"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "media-capture",
     "compatKey": "api.MediaStreamTrack.ended_event",
     "kind": "instanceMember",
@@ -20590,6 +20867,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "label"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "media-capture",
     "compatKey": "api.MediaStreamTrack.mute_event",
     "kind": "instanceMember",
@@ -20618,6 +20896,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "stop"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "media-capture",
     "compatKey": "api.MediaStreamTrack.unmute_event",
     "kind": "instanceMember",
@@ -20670,6 +20949,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "constraint"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "media-capture",
     "compatKey": "api.Permissions.permission_camera",
     "kind": "instanceMember",
@@ -20677,6 +20957,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "permission_camera"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "media-capture",
     "compatKey": "api.Permissions.permission_microphone",
     "kind": "instanceMember",
@@ -20990,6 +21271,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "sourceBuffers"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "media-source",
     "compatKey": "api.MediaSource.sourceclose_event",
     "kind": "instanceMember",
@@ -20997,6 +21279,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "sourceclose_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "media-source",
     "compatKey": "api.MediaSource.sourceended_event",
     "kind": "instanceMember",
@@ -21004,6 +21287,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "sourceended_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "media-source",
     "compatKey": "api.MediaSource.sourceopen_event",
     "kind": "instanceMember",
@@ -21011,6 +21295,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "sourceopen_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "media-source",
     "compatKey": "api.MediaSource.worker_support",
     "kind": "instanceMember",
@@ -21037,6 +21322,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "abort"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "media-source",
     "compatKey": "api.SourceBuffer.abort_event",
     "kind": "instanceMember",
@@ -21086,6 +21372,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "changeType"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "media-source",
     "compatKey": "api.SourceBuffer.error_event",
     "kind": "instanceMember",
@@ -21121,6 +21408,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "timestampOffset"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "media-source",
     "compatKey": "api.SourceBuffer.update_event",
     "kind": "instanceMember",
@@ -21128,6 +21416,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "update_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "media-source",
     "compatKey": "api.SourceBuffer.updateend_event",
     "kind": "instanceMember",
@@ -21135,6 +21424,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "updateend_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "media-source",
     "compatKey": "api.SourceBuffer.updatestart_event",
     "kind": "instanceMember",
@@ -21162,6 +21452,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "SourceBufferList"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "media-source",
     "compatKey": "api.SourceBufferList.addsourcebuffer_event",
     "kind": "instanceMember",
@@ -21176,6 +21467,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "length"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "media-source",
     "compatKey": "api.SourceBufferList.removesourcebuffer_event",
     "kind": "instanceMember",
@@ -21197,6 +21489,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "sourceBuffer"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "mediacontroller",
     "compatKey": "api.HTMLMediaElement.controller",
     "kind": "instanceMember",
@@ -21216,6 +21509,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "MediaController"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "mediacontroller",
     "compatKey": "api.MediaController.buffered",
     "kind": "instanceMember",
@@ -21223,6 +21517,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "buffered"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "mediacontroller",
     "compatKey": "api.MediaController.currentTime",
     "kind": "instanceMember",
@@ -21230,6 +21525,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "currentTime"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "mediacontroller",
     "compatKey": "api.MediaController.defaultPlaybackRate",
     "kind": "instanceMember",
@@ -21237,6 +21533,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "defaultPlaybackRate"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "mediacontroller",
     "compatKey": "api.MediaController.duration",
     "kind": "instanceMember",
@@ -21244,6 +21541,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "duration"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "mediacontroller",
     "compatKey": "api.MediaController.muted",
     "kind": "instanceMember",
@@ -21251,6 +21549,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "muted"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "mediacontroller",
     "compatKey": "api.MediaController.pause",
     "kind": "instanceMember",
@@ -21258,6 +21557,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "pause"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "mediacontroller",
     "compatKey": "api.MediaController.paused",
     "kind": "instanceMember",
@@ -21265,6 +21565,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "paused"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "mediacontroller",
     "compatKey": "api.MediaController.play",
     "kind": "instanceMember",
@@ -21272,6 +21573,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "play"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "mediacontroller",
     "compatKey": "api.MediaController.playbackRate",
     "kind": "instanceMember",
@@ -21279,6 +21581,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "playbackRate"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "mediacontroller",
     "compatKey": "api.MediaController.playbackState",
     "kind": "instanceMember",
@@ -21286,6 +21589,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "playbackState"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "mediacontroller",
     "compatKey": "api.MediaController.played",
     "kind": "instanceMember",
@@ -21293,6 +21597,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "played"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "mediacontroller",
     "compatKey": "api.MediaController.seekable",
     "kind": "instanceMember",
@@ -21300,6 +21605,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "seekable"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "mediacontroller",
     "compatKey": "api.MediaController.unpause",
     "kind": "instanceMember",
@@ -21307,6 +21613,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "unpause"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "mediacontroller",
     "compatKey": "api.MediaController.volume",
     "kind": "instanceMember",
@@ -21366,6 +21673,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "audioBitsPerSecond"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "mediastream-recording",
     "compatKey": "api.MediaRecorder.dataavailable_event",
     "kind": "instanceMember",
@@ -21373,6 +21681,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "dataavailable_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "mediastream-recording",
     "compatKey": "api.MediaRecorder.error_event",
     "kind": "instanceMember",
@@ -21401,6 +21710,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "pause"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "mediastream-recording",
     "compatKey": "api.MediaRecorder.pause_event",
     "kind": "instanceMember",
@@ -21422,6 +21732,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "resume"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "mediastream-recording",
     "compatKey": "api.MediaRecorder.resume_event",
     "kind": "instanceMember",
@@ -21436,6 +21747,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "start"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "mediastream-recording",
     "compatKey": "api.MediaRecorder.start_event",
     "kind": "instanceMember",
@@ -21457,6 +21769,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "stop"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "mediastream-recording",
     "compatKey": "api.MediaRecorder.stop_event",
     "kind": "instanceMember",
@@ -21484,6 +21797,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "HTMLMenuElement"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "messageerror",
     "compatKey": "api.DedicatedWorkerGlobalScope.messageerror_event",
     "kind": "instanceMember",
@@ -21491,6 +21805,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "messageerror_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "messageerror",
     "compatKey": "api.MessagePort.messageerror_event",
     "kind": "instanceMember",
@@ -21498,6 +21813,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "messageerror_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "messageerror",
     "compatKey": "api.ServiceWorkerContainer.messageerror_event",
     "kind": "instanceMember",
@@ -21505,6 +21821,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "messageerror_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "messageerror",
     "compatKey": "api.ServiceWorkerGlobalScope.messageerror_event",
     "kind": "instanceMember",
@@ -21519,6 +21836,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "messageerror_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "messageerror",
     "compatKey": "api.Worker.messageerror_event",
     "kind": "instanceMember",
@@ -21615,6 +21933,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "value"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "mouse-events",
     "compatKey": "api.Element.auxclick_event",
     "kind": "instanceMember",
@@ -21622,6 +21941,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "auxclick_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "mouse-events",
     "compatKey": "api.Element.click_event",
     "kind": "instanceMember",
@@ -21629,6 +21949,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "click_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "mouse-events",
     "compatKey": "api.Element.contextmenu_event",
     "kind": "instanceMember",
@@ -21636,6 +21957,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "contextmenu_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "mouse-events",
     "compatKey": "api.Element.dblclick_event",
     "kind": "instanceMember",
@@ -21643,6 +21965,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "dblclick_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "mouse-events",
     "compatKey": "api.Element.mousedown_event",
     "kind": "instanceMember",
@@ -21650,6 +21973,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "mousedown_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "mouse-events",
     "compatKey": "api.Element.mouseenter_event",
     "kind": "instanceMember",
@@ -21657,6 +21981,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "mouseenter_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "mouse-events",
     "compatKey": "api.Element.mouseleave_event",
     "kind": "instanceMember",
@@ -21664,6 +21989,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "mouseleave_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "mouse-events",
     "compatKey": "api.Element.mousemove_event",
     "kind": "instanceMember",
@@ -21671,6 +21997,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "mousemove_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "mouse-events",
     "compatKey": "api.Element.mouseout_event",
     "kind": "instanceMember",
@@ -21678,6 +22005,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "mouseout_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "mouse-events",
     "compatKey": "api.Element.mouseover_event",
     "kind": "instanceMember",
@@ -21685,6 +22013,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "mouseover_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "mouse-events",
     "compatKey": "api.Element.mouseup_event",
     "kind": "instanceMember",
@@ -21918,6 +22247,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "MutationEvent"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "mutation-events",
     "compatKey": "api.MutationEvent.attrChange",
     "kind": "instanceMember",
@@ -21925,6 +22255,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "attrChange"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "mutation-events",
     "compatKey": "api.MutationEvent.attrName",
     "kind": "instanceMember",
@@ -21932,6 +22263,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "attrName"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "mutation-events",
     "compatKey": "api.MutationEvent.initMutationEvent",
     "kind": "instanceMember",
@@ -21939,6 +22271,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "initMutationEvent"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "mutation-events",
     "compatKey": "api.MutationEvent.newValue",
     "kind": "instanceMember",
@@ -21946,6 +22279,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "newValue"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "mutation-events",
     "compatKey": "api.MutationEvent.prevValue",
     "kind": "instanceMember",
@@ -21953,6 +22287,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "prevValue"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "mutation-events",
     "compatKey": "api.MutationEvent.relatedNode",
     "kind": "instanceMember",
@@ -22219,6 +22554,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "currentEntry"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "navigation",
     "compatKey": "api.Navigation.currententrychange_event",
     "kind": "instanceMember",
@@ -22247,6 +22583,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "navigate"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "navigation",
     "compatKey": "api.Navigation.navigate_event",
     "kind": "instanceMember",
@@ -22254,6 +22591,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "navigate_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "navigation",
     "compatKey": "api.Navigation.navigateerror_event",
     "kind": "instanceMember",
@@ -22261,6 +22599,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "navigateerror_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "navigation",
     "compatKey": "api.Navigation.navigatesuccess_event",
     "kind": "instanceMember",
@@ -22403,6 +22742,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "NavigationHistoryEntry"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "navigation",
     "compatKey": "api.NavigationHistoryEntry.dispose_event",
     "kind": "instanceMember",
@@ -22690,6 +23030,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "NetworkInformation"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "network-information",
     "compatKey": "api.NetworkInformation.change_event",
     "kind": "instanceMember",
@@ -22732,6 +23073,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "type"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "network-information",
     "compatKey": "api.NetworkInformation.worker_support",
     "kind": "instanceMember",
@@ -22869,6 +23211,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "body"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "notifications",
     "compatKey": "api.Notification.click_event",
     "kind": "instanceMember",
@@ -22883,6 +23226,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "close"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "notifications",
     "compatKey": "api.Notification.close_event",
     "kind": "instanceMember",
@@ -22904,6 +23248,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "dir"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "notifications",
     "compatKey": "api.Notification.error_event",
     "kind": "instanceMember",
@@ -22967,6 +23312,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "requireInteraction"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "notifications",
     "compatKey": "api.Notification.secure_context_required",
     "kind": "instanceMember",
@@ -22974,6 +23320,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "secure_context_required"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "notifications",
     "compatKey": "api.Notification.show_event",
     "kind": "instanceMember",
@@ -23009,6 +23356,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "title"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "notifications",
     "compatKey": "api.Notification.worker_support",
     "kind": "instanceMember",
@@ -23042,6 +23390,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "notification"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "notifications",
     "compatKey": "api.Permissions.permission_notifications",
     "kind": "instanceMember",
@@ -23049,6 +23398,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "permission_notifications"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "notifications",
     "compatKey": "api.ServiceWorkerGlobalScope.notificationclick_event",
     "kind": "instanceMember",
@@ -23056,6 +23406,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "notificationclick_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "notifications",
     "compatKey": "api.ServiceWorkerGlobalScope.notificationclose_event",
     "kind": "instanceMember",
@@ -23907,6 +24258,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "OfflineAudioContext"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "offline-audio-context",
     "compatKey": "api.OfflineAudioContext.complete_event",
     "kind": "instanceMember",
@@ -24485,6 +24837,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "online_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "online",
     "compatKey": "api.WorkerGlobalScope.offline_event",
     "kind": "instanceMember",
@@ -24492,6 +24845,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "offline_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "online",
     "compatKey": "api.WorkerGlobalScope.online_event",
     "kind": "instanceMember",
@@ -24556,6 +24910,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "Sensor"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "orientation-sensor",
     "compatKey": "api.Sensor.activate_event",
     "kind": "instanceMember",
@@ -24570,6 +24925,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "activated"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "orientation-sensor",
     "compatKey": "api.Sensor.error_event",
     "kind": "instanceMember",
@@ -24584,6 +24940,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "hasReading"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "orientation-sensor",
     "compatKey": "api.Sensor.reading_event",
     "kind": "instanceMember",
@@ -24902,6 +25259,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "HTMLParagraphElement"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "page-lifecycle",
     "compatKey": "api.Document.freeze_event",
     "kind": "instanceMember",
@@ -24909,6 +25267,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "freeze_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "page-lifecycle",
     "compatKey": "api.Document.resume_event",
     "kind": "instanceMember",
@@ -24970,6 +25329,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "visibilityState"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "page-visibility",
     "compatKey": "api.Document.visibilitychange_event",
     "kind": "instanceMember",
@@ -25094,6 +25454,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "fillStyle"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "paint",
     "compatKey": "api.PaintRenderingContext2D.filter",
     "kind": "instanceMember",
@@ -25350,6 +25711,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "PerformancePaintTiming"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "paint-timing",
     "compatKey": "api.PerformancePaintTiming.first-contentful-paint",
     "kind": "instanceMember",
@@ -25357,6 +25719,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "first-contentful-paint"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "paint-timing",
     "compatKey": "api.PerformancePaintTiming.first-paint",
     "kind": "instanceMember",
@@ -25443,6 +25806,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "enableDelegations"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "payment-handler",
     "compatKey": "api.PaymentManager.secure_context_required",
     "kind": "instanceMember",
@@ -25560,6 +25924,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "total"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "payment-handler",
     "compatKey": "api.Permissions.permission_payment-handler",
     "kind": "instanceMember",
@@ -25567,6 +25932,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "permission_payment-handler"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "payment-handler",
     "compatKey": "api.ServiceWorkerGlobalScope.canmakepayment_event",
     "kind": "instanceMember",
@@ -25574,6 +25940,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "canmakepayment_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "payment-handler",
     "compatKey": "api.ServiceWorkerGlobalScope.paymentrequest_event",
     "kind": "instanceMember",
@@ -25647,6 +26014,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "id"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "payment-request",
     "compatKey": "api.PaymentRequest.paymentmethodchange_event",
     "kind": "instanceMember",
@@ -25673,6 +26041,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "PaymentRequestUpdateEvent"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "payment-request",
     "compatKey": "api.PaymentRequestUpdateEvent.secure_context_required",
     "kind": "instanceMember",
@@ -25735,6 +26104,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "payerPhone"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "payment-request",
     "compatKey": "api.PaymentResponse.payerdetailchange_event",
     "kind": "instanceMember",
@@ -25908,6 +26278,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "toJSON"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "performance",
     "compatKey": "api.PerformanceEntry.worker_support",
     "kind": "instanceMember",
@@ -25987,6 +26358,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "takeRecords"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "performance",
     "compatKey": "api.PerformanceObserver.worker_support",
     "kind": "instanceMember",
@@ -26027,6 +26399,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "performance"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "performance",
     "compatKey": "api.performance.worker_support",
     "kind": "instanceMember",
@@ -26281,6 +26654,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "unregister"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "periodic-background-sync",
     "compatKey": "api.ServiceWorkerGlobalScope.periodicsync_event",
     "kind": "instanceMember",
@@ -26308,6 +26682,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "PermissionStatus"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "permissions",
     "compatKey": "api.PermissionStatus.change_event",
     "kind": "instanceMember",
@@ -26397,6 +26772,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "disablePictureInPicture"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "picture-in-picture",
     "compatKey": "api.HTMLVideoElement.enterpictureinpicture_event",
     "kind": "instanceMember",
@@ -26404,6 +26780,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "enterpictureinpicture_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "picture-in-picture",
     "compatKey": "api.HTMLVideoElement.leavepictureinpicture_event",
     "kind": "instanceMember",
@@ -26450,6 +26827,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "height"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "picture-in-picture",
     "compatKey": "api.PictureInPictureWindow.resize_event",
     "kind": "instanceMember",
@@ -26492,6 +26870,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "ping"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "pointer-events-api",
     "compatKey": "api.Element.gotpointercapture_event",
     "kind": "instanceMember",
@@ -26506,6 +26885,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "hasPointerCapture"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "pointer-events-api",
     "compatKey": "api.Element.lostpointercapture_event",
     "kind": "instanceMember",
@@ -26513,6 +26893,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "lostpointercapture_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "pointer-events-api",
     "compatKey": "api.Element.pointercancel_event",
     "kind": "instanceMember",
@@ -26520,6 +26901,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "pointercancel_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "pointer-events-api",
     "compatKey": "api.Element.pointerdown_event",
     "kind": "instanceMember",
@@ -26527,6 +26909,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "pointerdown_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "pointer-events-api",
     "compatKey": "api.Element.pointerenter_event",
     "kind": "instanceMember",
@@ -26534,6 +26917,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "pointerenter_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "pointer-events-api",
     "compatKey": "api.Element.pointerleave_event",
     "kind": "instanceMember",
@@ -26541,6 +26925,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "pointerleave_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "pointer-events-api",
     "compatKey": "api.Element.pointermove_event",
     "kind": "instanceMember",
@@ -26548,6 +26933,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "pointermove_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "pointer-events-api",
     "compatKey": "api.Element.pointerout_event",
     "kind": "instanceMember",
@@ -26555,6 +26941,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "pointerout_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "pointer-events-api",
     "compatKey": "api.Element.pointerover_event",
     "kind": "instanceMember",
@@ -26562,6 +26949,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "pointerover_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "pointer-events-api",
     "compatKey": "api.Element.pointerrawupdate_event",
     "kind": "instanceMember",
@@ -26569,6 +26957,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "pointerrawupdate_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "pointer-events-api",
     "compatKey": "api.Element.pointerup_event",
     "kind": "instanceMember",
@@ -26728,6 +27117,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "pointerLockElement"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "pointer-lock",
     "compatKey": "api.Document.pointerlockchange_event",
     "kind": "instanceMember",
@@ -26735,6 +27125,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "pointerlockchange_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "pointer-lock",
     "compatKey": "api.Document.pointerlockerror_event",
     "kind": "instanceMember",
@@ -26763,6 +27154,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "popoverTargetElement"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "popover",
     "compatKey": "api.HTMLElement.beforetoggle_event",
     "kind": "instanceMember",
@@ -26838,6 +27230,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "oldState"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "postmessage",
     "compatKey": "api.DedicatedWorkerGlobalScope.message_event",
     "kind": "instanceMember",
@@ -26912,6 +27305,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "postMessage"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "postmessage",
     "compatKey": "api.Worker.message_event",
     "kind": "instanceMember",
@@ -26979,6 +27373,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "PresentationAvailability"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "presentation-api",
     "compatKey": "api.PresentationAvailability.change_event",
     "kind": "instanceMember",
@@ -27013,6 +27408,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "close"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "presentation-api",
     "compatKey": "api.PresentationConnection.close_event",
     "kind": "instanceMember",
@@ -27020,6 +27416,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "close_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "presentation-api",
     "compatKey": "api.PresentationConnection.connect_event",
     "kind": "instanceMember",
@@ -27034,6 +27431,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "id"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "presentation-api",
     "compatKey": "api.PresentationConnection.message_event",
     "kind": "instanceMember",
@@ -27062,6 +27460,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "terminate"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "presentation-api",
     "compatKey": "api.PresentationConnection.terminate_event",
     "kind": "instanceMember",
@@ -27127,6 +27526,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "PresentationConnectionList"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "presentation-api",
     "compatKey": "api.PresentationConnectionList.connectionavailable_event",
     "kind": "instanceMember",
@@ -27166,6 +27566,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "PresentationRequest"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "presentation-api",
     "compatKey": "api.PresentationRequest.connectionavailable_event",
     "kind": "instanceMember",
@@ -27187,6 +27588,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "reconnect"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "presentation-api",
     "compatKey": "api.PresentationRequest.secure_context_required",
     "kind": "instanceMember",
@@ -27309,6 +27711,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "value"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "protected-audience",
     "compatKey": "api.HTMLIFrameElement.adAuctionHeaders",
     "kind": "instanceMember",
@@ -27392,6 +27795,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "ProtectedAudience"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "protected-audience",
     "compatKey": "api.ProtectedAudience.queryFeatureSupport",
     "kind": "instanceMember",
@@ -27399,6 +27803,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "queryFeatureSupport"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "protected-audience",
     "compatKey": "api.SharedStorageWorkletGlobalScope.interestGroups",
     "kind": "instanceMember",
@@ -27406,6 +27811,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "interestGroups"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "push",
     "compatKey": "api.Permissions.permission_push",
     "kind": "instanceMember",
@@ -27601,6 +28007,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "userVisibleOnly"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "push",
     "compatKey": "api.ServiceWorkerGlobalScope.push_event",
     "kind": "instanceMember",
@@ -27608,6 +28015,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "push_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "push",
     "compatKey": "api.ServiceWorkerGlobalScope.pushsubscriptionchange_event",
     "kind": "instanceMember",
@@ -27762,6 +28170,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "from"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "referencetarget",
     "compatKey": "api.HTMLTemplateElement.shadowRootReferenceTarget",
     "kind": "instanceMember",
@@ -27769,6 +28178,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "shadowRootReferenceTarget"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "referencetarget",
     "compatKey": "api.ShadowRoot.referenceTarget",
     "kind": "instanceMember",
@@ -27913,6 +28323,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "getInstalledRelatedApps"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "related-website-sets",
     "compatKey": "api.Document.requestStorageAccessFor",
     "kind": "instanceMember",
@@ -27920,6 +28331,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "requestStorageAccessFor"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "related-website-sets",
     "compatKey": "api.Permissions.permission_top-level-storage-access",
     "kind": "instanceMember",
@@ -27954,6 +28366,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "cancelWatchAvailability"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "remote-playback",
     "compatKey": "api.RemotePlayback.connect_event",
     "kind": "instanceMember",
@@ -27961,6 +28374,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "connect_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "remote-playback",
     "compatKey": "api.RemotePlayback.connecting_event",
     "kind": "instanceMember",
@@ -27968,6 +28382,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "connecting_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "remote-playback",
     "compatKey": "api.RemotePlayback.disconnect_event",
     "kind": "instanceMember",
@@ -28029,6 +28444,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "takeRecords"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "reporting",
     "compatKey": "api.ReportingObserver.worker_support",
     "kind": "instanceMember",
@@ -28076,6 +28492,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "InterventionReportBody"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "reporting-interventions",
     "compatKey": "api.InterventionReportBody.columnNumber",
     "kind": "instanceMember",
@@ -28083,6 +28500,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "columnNumber"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "reporting-interventions",
     "compatKey": "api.InterventionReportBody.id",
     "kind": "instanceMember",
@@ -28090,6 +28508,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "id"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "reporting-interventions",
     "compatKey": "api.InterventionReportBody.lineNumber",
     "kind": "instanceMember",
@@ -28097,6 +28516,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "lineNumber"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "reporting-interventions",
     "compatKey": "api.InterventionReportBody.message",
     "kind": "instanceMember",
@@ -28104,6 +28524,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "message"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "reporting-interventions",
     "compatKey": "api.InterventionReportBody.sourceFile",
     "kind": "instanceMember",
@@ -28111,6 +28532,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "sourceFile"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "reporting-interventions",
     "compatKey": "api.InterventionReportBody.toJSON",
     "kind": "instanceMember",
@@ -28347,6 +28769,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "clearResourceTimings"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "resource-timing",
     "compatKey": "api.Performance.resourcetimingbufferfull_event",
     "kind": "instanceMember",
@@ -28507,6 +28930,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "workerStart"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "resource-timing",
     "compatKey": "api.PerformanceResourceTiming.worker_support",
     "kind": "instanceMember",
@@ -28695,6 +29119,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "priority"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "scheduler",
     "compatKey": "api.TaskSignal.prioritychange_event",
     "kind": "instanceMember",
@@ -28863,6 +29288,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "angle"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "screen-orientation",
     "compatKey": "api.ScreenOrientation.change_event",
     "kind": "instanceMember",
@@ -28898,6 +29324,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "wakeLock"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "screen-wake-lock",
     "compatKey": "api.Permissions.permission_screen-wake-lock",
     "kind": "instanceMember",
@@ -28931,6 +29358,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "release"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "screen-wake-lock",
     "compatKey": "api.WakeLockSentinel.release_event",
     "kind": "instanceMember",
@@ -29080,6 +29508,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "subject"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "scroll-elements",
     "compatKey": "api.Document.scroll_event",
     "kind": "instanceMember",
@@ -29143,6 +29572,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "scrollWidth"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "scroll-elements",
     "compatKey": "api.Element.scroll_event",
     "kind": "instanceMember",
@@ -29210,6 +29640,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "scrollIntoView"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "scroll-snap-events",
     "compatKey": "api.Document.scrollsnapchange_event",
     "kind": "instanceMember",
@@ -29217,6 +29648,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "scrollsnapchange_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "scroll-snap-events",
     "compatKey": "api.Document.scrollsnapchanging_event",
     "kind": "instanceMember",
@@ -29224,6 +29656,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "scrollsnapchanging_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "scroll-snap-events",
     "compatKey": "api.Element.scrollsnapchange_event",
     "kind": "instanceMember",
@@ -29231,6 +29664,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "scrollsnapchange_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "scroll-snap-events",
     "compatKey": "api.Element.scrollsnapchanging_event",
     "kind": "instanceMember",
@@ -29297,6 +29731,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "AnimationTrigger"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "scrollend",
     "compatKey": "api.Document.scrollend_event",
     "kind": "instanceMember",
@@ -29304,6 +29739,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "scrollend_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "scrollend",
     "compatKey": "api.Element.scrollend_event",
     "kind": "instanceMember",
@@ -29585,6 +30021,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "collapsed"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "selection-api",
     "compatKey": "api.AbstractRange.endContainer",
     "kind": "instanceMember",
@@ -29599,6 +30036,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "endOffset"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "selection-api",
     "compatKey": "api.AbstractRange.startContainer",
     "kind": "instanceMember",
@@ -29627,6 +30065,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "getSelection"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "selection-api",
     "compatKey": "api.Document.selectionchange_event",
     "kind": "instanceMember",
@@ -29634,6 +30073,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "selectionchange_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "selection-api",
     "compatKey": "api.HTMLInputElement.selectionchange_event",
     "kind": "instanceMember",
@@ -29641,6 +30081,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "selectionchange_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "selection-api",
     "compatKey": "api.HTMLTextAreaElement.selectionchange_event",
     "kind": "instanceMember",
@@ -29648,6 +30089,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "selectionchange_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "selection-api",
     "compatKey": "api.Node.selectstart_event",
     "kind": "instanceMember",
@@ -30144,6 +30586,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "close"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "serial",
     "compatKey": "api.SerialPort.connect_event",
     "kind": "instanceMember",
@@ -30158,6 +30601,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "connected"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "serial",
     "compatKey": "api.SerialPort.disconnect_event",
     "kind": "instanceMember",
@@ -30221,6 +30665,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "serial"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "serializable-errors",
     "compatKey": "api.DOMException.serializable_object",
     "kind": "instanceMember",
@@ -30247,6 +30692,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "close"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "server-sent-events",
     "compatKey": "api.EventSource.error_event",
     "kind": "instanceMember",
@@ -30254,6 +30700,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "error_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "server-sent-events",
     "compatKey": "api.EventSource.message_event",
     "kind": "instanceMember",
@@ -30261,6 +30708,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "message_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "server-sent-events",
     "compatKey": "api.EventSource.open_event",
     "kind": "instanceMember",
@@ -30289,6 +30737,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "withCredentials"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "server-sent-events",
     "compatKey": "api.EventSource.worker_support",
     "kind": "instanceMember",
@@ -30392,6 +30841,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "put"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "service-workers",
     "compatKey": "api.Cache.worker_support",
     "kind": "instanceMember",
@@ -30440,6 +30890,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "open"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "service-workers",
     "compatKey": "api.CacheStorage.secure_context_required",
     "kind": "instanceMember",
@@ -30447,6 +30898,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "secure_context_required"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "service-workers",
     "compatKey": "api.CacheStorage.worker_support",
     "kind": "instanceMember",
@@ -30717,6 +31169,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "state"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "service-workers",
     "compatKey": "api.ServiceWorker.statechange_event",
     "kind": "instanceMember",
@@ -30737,6 +31190,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "controller"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "service-workers",
     "compatKey": "api.ServiceWorkerContainer.controllerchange_event",
     "kind": "instanceMember",
@@ -30758,6 +31212,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "getRegistrations"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "service-workers",
     "compatKey": "api.ServiceWorkerContainer.message_event",
     "kind": "instanceMember",
@@ -30786,6 +31241,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "startMessages"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "service-workers",
     "compatKey": "api.ServiceWorkerContainer.worker_support",
     "kind": "instanceMember",
@@ -30799,6 +31255,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "ServiceWorkerGlobalScope"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "service-workers",
     "compatKey": "api.ServiceWorkerGlobalScope.activate_event",
     "kind": "instanceMember",
@@ -30813,6 +31270,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "clients"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "service-workers",
     "compatKey": "api.ServiceWorkerGlobalScope.fetch_event",
     "kind": "instanceMember",
@@ -30820,6 +31278,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "fetch_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "service-workers",
     "compatKey": "api.ServiceWorkerGlobalScope.install_event",
     "kind": "instanceMember",
@@ -30827,6 +31286,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "install_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "service-workers",
     "compatKey": "api.ServiceWorkerGlobalScope.message_event",
     "kind": "instanceMember",
@@ -30904,6 +31364,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "updateViaCache"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "service-workers",
     "compatKey": "api.ServiceWorkerRegistration.updatefound_event",
     "kind": "instanceMember",
@@ -30972,6 +31433,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "caches"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "service-workers",
     "compatKey": "api.caches.secure_context_required",
     "kind": "instanceMember",
@@ -30979,6 +31441,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "secure_context_required"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "service-workers",
     "compatKey": "api.caches.worker_support",
     "kind": "instanceMember",
@@ -31011,6 +31474,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "clearInterval"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "setinterval",
     "compatKey": "api.clearInterval.worker_support",
     "kind": "instanceMember",
@@ -31024,6 +31488,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "setInterval"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "setinterval",
     "compatKey": "api.setInterval.supports_parameters_for_callback",
     "kind": "instanceMember",
@@ -31031,6 +31496,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "supports_parameters_for_callback"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "setinterval",
     "compatKey": "api.setInterval.worker_support",
     "kind": "instanceMember",
@@ -31044,6 +31510,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "clearTimeout"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "settimeout",
     "compatKey": "api.clearTimeout.worker_support",
     "kind": "instanceMember",
@@ -31057,6 +31524,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "setTimeout"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "settimeout",
     "compatKey": "api.setTimeout.supports_parameters_for_callback",
     "kind": "instanceMember",
@@ -31064,6 +31532,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "supports_parameters_for_callback"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "settimeout",
     "compatKey": "api.setTimeout.worker_support",
     "kind": "instanceMember",
@@ -31175,6 +31644,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "share"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "shared-storage",
     "compatKey": "api.HTMLIFrameElement.sharedStorageWritable",
     "kind": "instanceMember",
@@ -31182,6 +31652,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "sharedStorageWritable"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "shared-storage",
     "compatKey": "api.HTMLImageElement.sharedStorageWritable",
     "kind": "instanceMember",
@@ -31195,6 +31666,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "SharedStorage"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "shared-storage",
     "compatKey": "api.SharedStorage.append",
     "kind": "instanceMember",
@@ -31202,6 +31674,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "append"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "shared-storage",
     "compatKey": "api.SharedStorage.clear",
     "kind": "instanceMember",
@@ -31209,6 +31682,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "clear"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "shared-storage",
     "compatKey": "api.SharedStorage.createWorklet",
     "kind": "instanceMember",
@@ -31216,6 +31690,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "createWorklet"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "shared-storage",
     "compatKey": "api.SharedStorage.delete",
     "kind": "instanceMember",
@@ -31223,6 +31698,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "delete"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "shared-storage",
     "compatKey": "api.SharedStorage.get",
     "kind": "instanceMember",
@@ -31230,6 +31706,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "get"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "shared-storage",
     "compatKey": "api.SharedStorage.run",
     "kind": "instanceMember",
@@ -31237,6 +31714,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "run"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "shared-storage",
     "compatKey": "api.SharedStorage.selectURL",
     "kind": "instanceMember",
@@ -31244,6 +31722,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "selectURL"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "shared-storage",
     "compatKey": "api.SharedStorage.set",
     "kind": "instanceMember",
@@ -31251,6 +31730,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "set"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "shared-storage",
     "compatKey": "api.SharedStorage.worklet",
     "kind": "instanceMember",
@@ -31264,6 +31744,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "SharedStorageWorklet"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "shared-storage",
     "compatKey": "api.SharedStorageWorklet.run",
     "kind": "instanceMember",
@@ -31271,6 +31752,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "run"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "shared-storage",
     "compatKey": "api.SharedStorageWorklet.selectURL",
     "kind": "instanceMember",
@@ -31284,6 +31766,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "SharedStorageWorkletGlobalScope"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "shared-storage",
     "compatKey": "api.SharedStorageWorkletGlobalScope.register",
     "kind": "instanceMember",
@@ -31291,6 +31774,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "register"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "shared-storage",
     "compatKey": "api.SharedStorageWorkletGlobalScope.sharedStorage",
     "kind": "instanceMember",
@@ -31305,6 +31789,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "sharedStorage"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "shared-storage-locks",
     "compatKey": "api.SharedStorage.batchUpdate",
     "kind": "instanceMember",
@@ -31378,6 +31863,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "SharedWorker"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "shared-workers",
     "compatKey": "api.SharedWorker.error_event",
     "kind": "instanceMember",
@@ -31405,6 +31891,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "close"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "shared-workers",
     "compatKey": "api.SharedWorkerGlobalScope.connect_event",
     "kind": "instanceMember",
@@ -31486,6 +31973,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "name"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "slot",
     "compatKey": "api.HTMLSlotElement.slotchange_event",
     "kind": "instanceMember",
@@ -31792,6 +32280,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "beginElementAt"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "smil-svg-animations",
     "compatKey": "api.SVGAnimationElement.beginEvent_event",
     "kind": "instanceMember",
@@ -31813,6 +32302,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "endElementAt"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "smil-svg-animations",
     "compatKey": "api.SVGAnimationElement.endEvent_event",
     "kind": "instanceMember",
@@ -31841,6 +32331,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "getStartTime"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "smil-svg-animations",
     "compatKey": "api.SVGAnimationElement.repeatEvent_event",
     "kind": "instanceMember",
@@ -32033,6 +32524,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "prerendering"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "speculation-rules",
     "compatKey": "api.Document.prerenderingchange_event",
     "kind": "instanceMember",
@@ -32066,6 +32558,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "abort"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "speech-recognition",
     "compatKey": "api.SpeechRecognition.audioend_event",
     "kind": "instanceMember",
@@ -32073,6 +32566,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "audioend_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "speech-recognition",
     "compatKey": "api.SpeechRecognition.audiostart_event",
     "kind": "instanceMember",
@@ -32087,6 +32581,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "continuous"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "speech-recognition",
     "compatKey": "api.SpeechRecognition.end_event",
     "kind": "instanceMember",
@@ -32094,6 +32589,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "end_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "speech-recognition",
     "compatKey": "api.SpeechRecognition.error_event",
     "kind": "instanceMember",
@@ -32122,6 +32618,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "maxAlternatives"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "speech-recognition",
     "compatKey": "api.SpeechRecognition.nomatch_event",
     "kind": "instanceMember",
@@ -32129,6 +32626,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "nomatch_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "speech-recognition",
     "compatKey": "api.SpeechRecognition.result_event",
     "kind": "instanceMember",
@@ -32136,6 +32634,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "result_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "speech-recognition",
     "compatKey": "api.SpeechRecognition.soundend_event",
     "kind": "instanceMember",
@@ -32143,6 +32642,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "soundend_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "speech-recognition",
     "compatKey": "api.SpeechRecognition.soundstart_event",
     "kind": "instanceMember",
@@ -32150,6 +32650,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "soundstart_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "speech-recognition",
     "compatKey": "api.SpeechRecognition.speechend_event",
     "kind": "instanceMember",
@@ -32157,6 +32658,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "speechend_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "speech-recognition",
     "compatKey": "api.SpeechRecognition.speechstart_event",
     "kind": "instanceMember",
@@ -32171,6 +32673,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "start"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "speech-recognition",
     "compatKey": "api.SpeechRecognition.start_event",
     "kind": "instanceMember",
@@ -32343,6 +32846,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "addFromString"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "speech-recognition-grammar",
     "compatKey": "api.SpeechGrammarList.addFromURI",
     "kind": "instanceMember",
@@ -32433,6 +32937,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "speaking"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "speech-synthesis",
     "compatKey": "api.SpeechSynthesis.voiceschanged_event",
     "kind": "instanceMember",
@@ -32518,6 +33023,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "SpeechSynthesisUtterance"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "speech-synthesis",
     "compatKey": "api.SpeechSynthesisUtterance.boundary_event",
     "kind": "instanceMember",
@@ -32525,6 +33031,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "boundary_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "speech-synthesis",
     "compatKey": "api.SpeechSynthesisUtterance.end_event",
     "kind": "instanceMember",
@@ -32532,6 +33039,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "end_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "speech-synthesis",
     "compatKey": "api.SpeechSynthesisUtterance.error_event",
     "kind": "instanceMember",
@@ -32546,6 +33054,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "lang"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "speech-synthesis",
     "compatKey": "api.SpeechSynthesisUtterance.mark_event",
     "kind": "instanceMember",
@@ -32553,6 +33062,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "mark_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "speech-synthesis",
     "compatKey": "api.SpeechSynthesisUtterance.pause_event",
     "kind": "instanceMember",
@@ -32574,6 +33084,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "rate"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "speech-synthesis",
     "compatKey": "api.SpeechSynthesisUtterance.resume_event",
     "kind": "instanceMember",
@@ -32581,6 +33092,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "resume_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "speech-synthesis",
     "compatKey": "api.SpeechSynthesisUtterance.start_event",
     "kind": "instanceMember",
@@ -32795,6 +33307,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "requestStorageAccess"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "storage-access",
     "compatKey": "api.Permissions.permission_storage-access",
     "kind": "instanceMember",
@@ -32919,6 +33432,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "storage"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "storage-manager",
     "compatKey": "api.Permissions.permission_persistent-storage",
     "kind": "instanceMember",
@@ -33702,6 +34216,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "blur"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "svg",
     "compatKey": "api.SVGElement.error_event",
     "kind": "instanceMember",
@@ -33716,6 +34231,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "focus"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "svg",
     "compatKey": "api.SVGElement.load_event",
     "kind": "instanceMember",
@@ -33968,6 +34484,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "crossOrigin"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "svg",
     "compatKey": "api.SVGImageElement.decode",
     "kind": "instanceMember",
@@ -33975,6 +34492,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "decode"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "svg",
     "compatKey": "api.SVGImageElement.decoding",
     "kind": "instanceMember",
@@ -34720,6 +35238,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "SVGRect"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "svg",
     "compatKey": "api.SVGRect.height",
     "kind": "instanceMember",
@@ -34727,6 +35246,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "height"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "svg",
     "compatKey": "api.SVGRect.width",
     "kind": "instanceMember",
@@ -34734,6 +35254,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "width"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "svg",
     "compatKey": "api.SVGRect.x",
     "kind": "instanceMember",
@@ -34741,6 +35262,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "x"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "svg",
     "compatKey": "api.SVGRect.y",
     "kind": "instanceMember",
@@ -34976,6 +35498,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "SVGScriptElement"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "svg",
     "compatKey": "api.SVGScriptElement.async",
     "kind": "instanceMember",
@@ -34990,6 +35513,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "crossOrigin"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "svg",
     "compatKey": "api.SVGScriptElement.defer",
     "kind": "instanceMember",
@@ -35554,6 +36078,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "className"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "svg-discouraged",
     "compatKey": "api.SVGPathElement.createSVGPathSegArcAbs",
     "kind": "instanceMember",
@@ -35561,6 +36086,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "createSVGPathSegArcAbs"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "svg-discouraged",
     "compatKey": "api.SVGPathElement.createSVGPathSegArcRel",
     "kind": "instanceMember",
@@ -35568,6 +36094,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "createSVGPathSegArcRel"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "svg-discouraged",
     "compatKey": "api.SVGPathElement.createSVGPathSegClosePath",
     "kind": "instanceMember",
@@ -35575,6 +36102,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "createSVGPathSegClosePath"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "svg-discouraged",
     "compatKey": "api.SVGPathElement.createSVGPathSegCurvetoCubicAbs",
     "kind": "instanceMember",
@@ -35582,6 +36110,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "createSVGPathSegCurvetoCubicAbs"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "svg-discouraged",
     "compatKey": "api.SVGPathElement.createSVGPathSegCurvetoCubicRel",
     "kind": "instanceMember",
@@ -35589,6 +36118,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "createSVGPathSegCurvetoCubicRel"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "svg-discouraged",
     "compatKey": "api.SVGPathElement.createSVGPathSegCurvetoCubicSmoothAbs",
     "kind": "instanceMember",
@@ -35596,6 +36126,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "createSVGPathSegCurvetoCubicSmoothAbs"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "svg-discouraged",
     "compatKey": "api.SVGPathElement.createSVGPathSegCurvetoCubicSmoothRel",
     "kind": "instanceMember",
@@ -35603,6 +36134,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "createSVGPathSegCurvetoCubicSmoothRel"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "svg-discouraged",
     "compatKey": "api.SVGPathElement.createSVGPathSegCurvetoQuadraticAbs",
     "kind": "instanceMember",
@@ -35610,6 +36142,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "createSVGPathSegCurvetoQuadraticAbs"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "svg-discouraged",
     "compatKey": "api.SVGPathElement.createSVGPathSegCurvetoQuadraticRel",
     "kind": "instanceMember",
@@ -35617,6 +36150,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "createSVGPathSegCurvetoQuadraticRel"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "svg-discouraged",
     "compatKey": "api.SVGPathElement.createSVGPathSegCurvetoQuadraticSmoothAbs",
     "kind": "instanceMember",
@@ -35624,6 +36158,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "createSVGPathSegCurvetoQuadraticSmoothAbs"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "svg-discouraged",
     "compatKey": "api.SVGPathElement.createSVGPathSegCurvetoQuadraticSmoothRel",
     "kind": "instanceMember",
@@ -35631,6 +36166,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "createSVGPathSegCurvetoQuadraticSmoothRel"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "svg-discouraged",
     "compatKey": "api.SVGPathElement.createSVGPathSegLinetoAbs",
     "kind": "instanceMember",
@@ -35638,6 +36174,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "createSVGPathSegLinetoAbs"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "svg-discouraged",
     "compatKey": "api.SVGPathElement.createSVGPathSegLinetoHorizontalAbs",
     "kind": "instanceMember",
@@ -35645,6 +36182,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "createSVGPathSegLinetoHorizontalAbs"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "svg-discouraged",
     "compatKey": "api.SVGPathElement.createSVGPathSegLinetoHorizontalRel",
     "kind": "instanceMember",
@@ -35652,6 +36190,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "createSVGPathSegLinetoHorizontalRel"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "svg-discouraged",
     "compatKey": "api.SVGPathElement.createSVGPathSegLinetoRel",
     "kind": "instanceMember",
@@ -35659,6 +36198,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "createSVGPathSegLinetoRel"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "svg-discouraged",
     "compatKey": "api.SVGPathElement.createSVGPathSegLinetoVerticalAbs",
     "kind": "instanceMember",
@@ -35666,6 +36206,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "createSVGPathSegLinetoVerticalAbs"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "svg-discouraged",
     "compatKey": "api.SVGPathElement.createSVGPathSegLinetoVerticalRel",
     "kind": "instanceMember",
@@ -35673,6 +36214,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "createSVGPathSegLinetoVerticalRel"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "svg-discouraged",
     "compatKey": "api.SVGPathElement.createSVGPathSegMovetoAbs",
     "kind": "instanceMember",
@@ -35680,6 +36222,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "createSVGPathSegMovetoAbs"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "svg-discouraged",
     "compatKey": "api.SVGPathElement.createSVGPathSegMovetoRel",
     "kind": "instanceMember",
@@ -35687,6 +36230,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "createSVGPathSegMovetoRel"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "svg-discouraged",
     "compatKey": "api.SVGPathElement.getPathSegAtLength",
     "kind": "instanceMember",
@@ -35700,6 +36244,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "SVGPoint"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "svg-discouraged",
     "compatKey": "api.SVGPoint.matrixTransform",
     "kind": "instanceMember",
@@ -35707,6 +36252,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "matrixTransform"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "svg-discouraged",
     "compatKey": "api.SVGPoint.x",
     "kind": "instanceMember",
@@ -35714,6 +36260,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "x"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "svg-discouraged",
     "compatKey": "api.SVGPoint.y",
     "kind": "instanceMember",
@@ -35721,6 +36268,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "y"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "svg-discouraged",
     "compatKey": "api.SVGSVGElement.currentView",
     "kind": "instanceMember",
@@ -35756,6 +36304,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "unsuspendRedrawAll"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "svg-discouraged",
     "compatKey": "api.SVGSVGElement.useCurrentView",
     "kind": "instanceMember",
@@ -37130,6 +37679,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "height"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "svg-filters",
     "compatKey": "api.SVGFilterElement.href",
     "kind": "instanceMember",
@@ -37702,6 +38252,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "ignoreBOM"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "text-encoding",
     "compatKey": "api.TextDecoder.worker_support",
     "kind": "instanceMember",
@@ -37789,6 +38340,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "encoding"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "text-encoding",
     "compatKey": "api.TextEncoder.worker_support",
     "kind": "instanceMember",
@@ -37849,6 +38401,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "HTMLTrackElement"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "text-tracks",
     "compatKey": "api.HTMLTrackElement.cuechange_event",
     "kind": "instanceMember",
@@ -37925,6 +38478,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "addCue"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "text-tracks",
     "compatKey": "api.TextTrack.cuechange_event",
     "kind": "instanceMember",
@@ -38001,6 +38555,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "endTime"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "text-tracks",
     "compatKey": "api.TextTrackCue.enter_event",
     "kind": "instanceMember",
@@ -38008,6 +38563,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "enter_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "text-tracks",
     "compatKey": "api.TextTrackCue.exit_event",
     "kind": "instanceMember",
@@ -38069,6 +38625,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "TextTrackList"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "text-tracks",
     "compatKey": "api.TextTrackList.addtrack_event",
     "kind": "instanceMember",
@@ -38076,6 +38633,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "addtrack_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "text-tracks",
     "compatKey": "api.TextTrackList.change_event",
     "kind": "instanceMember",
@@ -38097,6 +38655,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "length"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "text-tracks",
     "compatKey": "api.TextTrackList.removetrack_event",
     "kind": "instanceMember",
@@ -38208,6 +38767,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "select"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "textarea",
     "compatKey": "api.HTMLTextAreaElement.select_event",
     "kind": "instanceMember",
@@ -38318,6 +38878,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "source"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "topics",
     "compatKey": "api.Document.browsingTopics",
     "kind": "instanceMember",
@@ -38325,6 +38886,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "browsingTopics"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "topics",
     "compatKey": "api.HTMLIFrameElement.browsingTopics",
     "kind": "instanceMember",
@@ -38332,6 +38894,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "browsingTopics"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "touch-events",
     "compatKey": "api.Element.touchcancel_event",
     "kind": "instanceMember",
@@ -38339,6 +38902,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "touchcancel_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "touch-events",
     "compatKey": "api.Element.touchend_event",
     "kind": "instanceMember",
@@ -38346,6 +38910,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "touchend_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "touch-events",
     "compatKey": "api.Element.touchmove_event",
     "kind": "instanceMember",
@@ -38353,6 +38918,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "touchmove_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "touch-events",
     "compatKey": "api.Element.touchstart_event",
     "kind": "instanceMember",
@@ -38558,6 +39124,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "length"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "transferable-streams",
     "compatKey": "api.ReadableStream.transferable",
     "kind": "instanceMember",
@@ -38565,6 +39132,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "transferable"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "transferable-streams",
     "compatKey": "api.TransformStream.transferable",
     "kind": "instanceMember",
@@ -38572,6 +39140,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "transferable"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "transferable-streams",
     "compatKey": "api.WritableStream.transferable",
     "kind": "instanceMember",
@@ -38592,6 +39161,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "transitionProperty"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "transitions",
     "compatKey": "api.Element.transitioncancel_event",
     "kind": "instanceMember",
@@ -38599,6 +39169,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "transitioncancel_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "transitions",
     "compatKey": "api.Element.transitionend_event",
     "kind": "instanceMember",
@@ -38606,6 +39177,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "transitionend_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "transitions",
     "compatKey": "api.Element.transitionrun_event",
     "kind": "instanceMember",
@@ -38613,6 +39185,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "transitionrun_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "transitions",
     "compatKey": "api.Element.transitionstart_event",
     "kind": "instanceMember",
@@ -38892,6 +39465,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "isScriptURL"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "trusted-types",
     "compatKey": "api.setInterval.code_param_enforces_trusted_types",
     "kind": "instanceMember",
@@ -38899,6 +39473,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "code_param_enforces_trusted_types"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "trusted-types",
     "compatKey": "api.setTimeout.code_param_enforces_trusted_types",
     "kind": "instanceMember",
@@ -39449,6 +40024,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "HTMLMediaElement"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "video",
     "compatKey": "api.HTMLMediaElement.abort_event",
     "kind": "instanceMember",
@@ -39477,6 +40053,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "canPlayType"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "video",
     "compatKey": "api.HTMLMediaElement.canplay_event",
     "kind": "instanceMember",
@@ -39484,6 +40061,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "canplay_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "video",
     "compatKey": "api.HTMLMediaElement.canplaythrough_event",
     "kind": "instanceMember",
@@ -39540,6 +40118,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "duration"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "video",
     "compatKey": "api.HTMLMediaElement.durationchange_event",
     "kind": "instanceMember",
@@ -39547,6 +40126,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "durationchange_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "video",
     "compatKey": "api.HTMLMediaElement.emptied_event",
     "kind": "instanceMember",
@@ -39561,6 +40141,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "ended"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "video",
     "compatKey": "api.HTMLMediaElement.ended_event",
     "kind": "instanceMember",
@@ -39575,6 +40156,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "error"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "video",
     "compatKey": "api.HTMLMediaElement.error_event",
     "kind": "instanceMember",
@@ -39589,6 +40171,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "load"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "video",
     "compatKey": "api.HTMLMediaElement.loadeddata_event",
     "kind": "instanceMember",
@@ -39596,6 +40179,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "loadeddata_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "video",
     "compatKey": "api.HTMLMediaElement.loadedmetadata_event",
     "kind": "instanceMember",
@@ -39603,6 +40187,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "loadedmetadata_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "video",
     "compatKey": "api.HTMLMediaElement.loadstart_event",
     "kind": "instanceMember",
@@ -39638,6 +40223,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "pause"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "video",
     "compatKey": "api.HTMLMediaElement.pause_event",
     "kind": "instanceMember",
@@ -39659,6 +40245,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "play"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "video",
     "compatKey": "api.HTMLMediaElement.play_event",
     "kind": "instanceMember",
@@ -39680,6 +40267,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "played"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "video",
     "compatKey": "api.HTMLMediaElement.playing_event",
     "kind": "instanceMember",
@@ -39694,6 +40282,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "preload"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "video",
     "compatKey": "api.HTMLMediaElement.progress_event",
     "kind": "instanceMember",
@@ -39701,6 +40290,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "progress_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "video",
     "compatKey": "api.HTMLMediaElement.ratechange_event",
     "kind": "instanceMember",
@@ -39722,6 +40312,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "seekable"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "video",
     "compatKey": "api.HTMLMediaElement.seeked_event",
     "kind": "instanceMember",
@@ -39736,6 +40327,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "seeking"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "video",
     "compatKey": "api.HTMLMediaElement.seeking_event",
     "kind": "instanceMember",
@@ -39750,6 +40342,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "src"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "video",
     "compatKey": "api.HTMLMediaElement.stalled_event",
     "kind": "instanceMember",
@@ -39757,6 +40350,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "stalled_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "video",
     "compatKey": "api.HTMLMediaElement.suspend_event",
     "kind": "instanceMember",
@@ -39764,6 +40358,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "suspend_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "video",
     "compatKey": "api.HTMLMediaElement.timeupdate_event",
     "kind": "instanceMember",
@@ -39778,6 +40373,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "volume"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "video",
     "compatKey": "api.HTMLMediaElement.volumechange_event",
     "kind": "instanceMember",
@@ -39785,6 +40381,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "volumechange_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "video",
     "compatKey": "api.HTMLMediaElement.waiting_event",
     "kind": "instanceMember",
@@ -39819,6 +40416,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "poster"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "video",
     "compatKey": "api.HTMLVideoElement.resize_event",
     "kind": "instanceMember",
@@ -40062,6 +40660,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "boundingRect"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "virtual-keyboard",
     "compatKey": "api.VirtualKeyboard.geometrychange_event",
     "kind": "instanceMember",
@@ -40131,6 +40730,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "pageTop"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "visual-viewport",
     "compatKey": "api.VisualViewport.resize_event",
     "kind": "instanceMember",
@@ -40145,6 +40745,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "scale"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "visual-viewport",
     "compatKey": "api.VisualViewport.scroll_event",
     "kind": "instanceMember",
@@ -40152,6 +40753,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "scroll_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "visual-viewport",
     "compatKey": "api.VisualViewport.scrollend_event",
     "kind": "instanceMember",
@@ -40192,6 +40794,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "cancel"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "web-animations",
     "compatKey": "api.Animation.cancel_event",
     "kind": "instanceMember",
@@ -40227,6 +40830,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "finish"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "web-animations",
     "compatKey": "api.Animation.finish_event",
     "kind": "instanceMember",
@@ -40297,6 +40901,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "ready"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "web-animations",
     "compatKey": "api.Animation.remove_event",
     "kind": "instanceMember",
@@ -40304,6 +40909,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "remove_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "web-animations",
     "compatKey": "api.Animation.remove_filling_animation",
     "kind": "instanceMember",
@@ -40452,6 +41058,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "animate"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "web-animations",
     "compatKey": "api.Element.animationcancel_event",
     "kind": "instanceMember",
@@ -40459,6 +41066,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "animationcancel_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "web-animations",
     "compatKey": "api.Element.animationend_event",
     "kind": "instanceMember",
@@ -40466,6 +41074,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "animationend_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "web-animations",
     "compatKey": "api.Element.animationiteration_event",
     "kind": "instanceMember",
@@ -40473,6 +41082,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "animationiteration_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "web-animations",
     "compatKey": "api.Element.animationstart_event",
     "kind": "instanceMember",
@@ -40799,6 +41409,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "createMediaStreamTrackSource"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "web-audio",
     "compatKey": "api.AudioContext.error_event",
     "kind": "instanceMember",
@@ -40841,6 +41452,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "sinkId"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "web-audio",
     "compatKey": "api.AudioContext.sinkchange_event",
     "kind": "instanceMember",
@@ -41088,6 +41700,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "AudioScheduledSourceNode"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "web-audio",
     "compatKey": "api.AudioScheduledSourceNode.ended_event",
     "kind": "instanceMember",
@@ -41289,6 +41902,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "state"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "web-audio",
     "compatKey": "api.BaseAudioContext.statechange_event",
     "kind": "instanceMember",
@@ -41915,6 +42529,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "gatt"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "web-bluetooth",
     "compatKey": "api.BluetoothDevice.gattserverdisconnected_event",
     "kind": "instanceMember",
@@ -41942,6 +42557,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "BluetoothRemoteGATTCharacteristic"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "web-bluetooth",
     "compatKey": "api.BluetoothRemoteGATTCharacteristic.characteristicvaluechanged_event",
     "kind": "instanceMember",
@@ -42320,6 +42936,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "importKey"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "web-cryptography",
     "compatKey": "api.SubtleCrypto.secure_context_required",
     "kind": "instanceMember",
@@ -42348,6 +42965,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "verify"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "web-cryptography",
     "compatKey": "api.SubtleCrypto.worker_support",
     "kind": "instanceMember",
@@ -42368,6 +42986,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "crypto"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "web-cryptography",
     "compatKey": "api.crypto.worker_support",
     "kind": "instanceMember",
@@ -42449,6 +43068,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "outputs"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "web-midi",
     "compatKey": "api.MIDIAccess.statechange_event",
     "kind": "instanceMember",
@@ -42488,6 +43108,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "MIDIInput"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "web-midi",
     "compatKey": "api.MIDIInput.midimessage_event",
     "kind": "instanceMember",
@@ -42713,6 +43334,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "state"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "web-midi",
     "compatKey": "api.MIDIPort.statechange_event",
     "kind": "instanceMember",
@@ -42741,6 +43363,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "requestMIDIAccess"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "web-midi",
     "compatKey": "api.Permissions.permission_midi",
     "kind": "instanceMember",
@@ -42767,6 +43390,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "records"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "web-nfc",
     "compatKey": "api.NDEFMessage.secure_context_required",
     "kind": "instanceMember",
@@ -42793,6 +43417,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "makeReadOnly"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "web-nfc",
     "compatKey": "api.NDEFReader.reading_event",
     "kind": "instanceMember",
@@ -42800,6 +43425,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "reading_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "web-nfc",
     "compatKey": "api.NDEFReader.readingerror_event",
     "kind": "instanceMember",
@@ -42814,6 +43440,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "scan"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "web-nfc",
     "compatKey": "api.NDEFReader.secure_context_required",
     "kind": "instanceMember",
@@ -42847,6 +43474,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "message"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "web-nfc",
     "compatKey": "api.NDEFReadingEvent.secure_context_required",
     "kind": "instanceMember",
@@ -42915,6 +43543,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "recordType"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "web-nfc",
     "compatKey": "api.NDEFRecord.secure_context_required",
     "kind": "instanceMember",
@@ -43242,6 +43871,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "decodeQueueSize"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webcodecs",
     "compatKey": "api.AudioDecoder.dequeue_event",
     "kind": "instanceMember",
@@ -43303,6 +43933,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "configure"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webcodecs",
     "compatKey": "api.AudioEncoder.dequeue_event",
     "kind": "instanceMember",
@@ -43669,6 +44300,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "decodeQueueSize"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webcodecs",
     "compatKey": "api.VideoDecoder.dequeue_event",
     "kind": "instanceMember",
@@ -43730,6 +44362,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "configure"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webcodecs",
     "compatKey": "api.VideoEncoder.dequeue_event",
     "kind": "instanceMember",
@@ -43910,6 +44543,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "webdriver"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webgl",
     "compatKey": "api.HTMLCanvasElement.webglcontextcreationerror_event",
     "kind": "instanceMember",
@@ -43917,6 +44551,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "webglcontextcreationerror_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webgl",
     "compatKey": "api.HTMLCanvasElement.webglcontextlost_event",
     "kind": "instanceMember",
@@ -43924,6 +44559,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "webglcontextlost_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webgl",
     "compatKey": "api.HTMLCanvasElement.webglcontextrestored_event",
     "kind": "instanceMember",
@@ -43958,6 +44594,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "type"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webgl",
     "compatKey": "api.WebGLActiveInfo.worker_support",
     "kind": "instanceMember",
@@ -43971,6 +44608,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "WebGLBuffer"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webgl",
     "compatKey": "api.WebGLBuffer.worker_support",
     "kind": "instanceMember",
@@ -43997,6 +44635,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "statusMessage"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webgl",
     "compatKey": "api.WebGLContextEvent.worker_support",
     "kind": "instanceMember",
@@ -44010,6 +44649,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "WebGLFramebuffer"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webgl",
     "compatKey": "api.WebGLFramebuffer.worker_support",
     "kind": "instanceMember",
@@ -44029,6 +44669,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "WebGLProgram"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webgl",
     "compatKey": "api.WebGLProgram.worker_support",
     "kind": "instanceMember",
@@ -44042,6 +44683,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "WebGLRenderbuffer"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webgl",
     "compatKey": "api.WebGLRenderbuffer.worker_support",
     "kind": "instanceMember",
@@ -45042,6 +45684,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "viewport"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webgl",
     "compatKey": "api.WebGLRenderingContext.worker_support",
     "kind": "instanceMember",
@@ -45055,6 +45698,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "WebGLShader"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webgl",
     "compatKey": "api.WebGLShader.worker_support",
     "kind": "instanceMember",
@@ -45089,6 +45733,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "rangeMin"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webgl",
     "compatKey": "api.WebGLShaderPrecisionFormat.worker_support",
     "kind": "instanceMember",
@@ -45102,6 +45747,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "WebGLTexture"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webgl",
     "compatKey": "api.WebGLTexture.worker_support",
     "kind": "instanceMember",
@@ -45115,6 +45761,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "WebGLUniformLocation"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webgl",
     "compatKey": "api.WebGLUniformLocation.worker_support",
     "kind": "instanceMember",
@@ -47657,6 +48304,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "queue"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webgpu",
     "compatKey": "api.GPUDevice.uncapturederror_event",
     "kind": "instanceMember",
@@ -48177,6 +48825,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "entries"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webgpu",
     "compatKey": "api.GPUSupportedFeatures.feature_bgra8unorm-storage",
     "kind": "instanceMember",
@@ -48184,6 +48833,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "feature_bgra8unorm-storage"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webgpu",
     "compatKey": "api.GPUSupportedFeatures.feature_clip-distances",
     "kind": "instanceMember",
@@ -48191,6 +48841,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "feature_clip-distances"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webgpu",
     "compatKey": "api.GPUSupportedFeatures.feature_depth-clip-control",
     "kind": "instanceMember",
@@ -48198,6 +48849,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "feature_depth-clip-control"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webgpu",
     "compatKey": "api.GPUSupportedFeatures.feature_depth32float-stencil8",
     "kind": "instanceMember",
@@ -48205,6 +48857,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "feature_depth32float-stencil8"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webgpu",
     "compatKey": "api.GPUSupportedFeatures.feature_dual-source-blending",
     "kind": "instanceMember",
@@ -48212,6 +48865,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "feature_dual-source-blending"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webgpu",
     "compatKey": "api.GPUSupportedFeatures.feature_float32-blendable",
     "kind": "instanceMember",
@@ -48219,6 +48873,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "feature_float32-blendable"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webgpu",
     "compatKey": "api.GPUSupportedFeatures.feature_float32-filterable",
     "kind": "instanceMember",
@@ -48226,6 +48881,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "feature_float32-filterable"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webgpu",
     "compatKey": "api.GPUSupportedFeatures.feature_indirect-first-instance",
     "kind": "instanceMember",
@@ -48233,6 +48889,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "feature_indirect-first-instance"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webgpu",
     "compatKey": "api.GPUSupportedFeatures.feature_rg11b10ufloat-renderable",
     "kind": "instanceMember",
@@ -48240,6 +48897,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "feature_rg11b10ufloat-renderable"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webgpu",
     "compatKey": "api.GPUSupportedFeatures.feature_shader-f16",
     "kind": "instanceMember",
@@ -48247,6 +48905,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "feature_shader-f16"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webgpu",
     "compatKey": "api.GPUSupportedFeatures.feature_texture-compression-astc",
     "kind": "instanceMember",
@@ -48254,6 +48913,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "feature_texture-compression-astc"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webgpu",
     "compatKey": "api.GPUSupportedFeatures.feature_texture-compression-bc",
     "kind": "instanceMember",
@@ -48261,6 +48921,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "feature_texture-compression-bc"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webgpu",
     "compatKey": "api.GPUSupportedFeatures.feature_texture-compression-etc2",
     "kind": "instanceMember",
@@ -48268,6 +48929,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "feature_texture-compression-etc2"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webgpu",
     "compatKey": "api.GPUSupportedFeatures.feature_timestamp-query",
     "kind": "instanceMember",
@@ -48687,6 +49349,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "entries"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webgpu",
     "compatKey": "api.WGSLLanguageFeatures.extension_packed_4x8_integer_dot_product",
     "kind": "instanceMember",
@@ -48694,6 +49357,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "extension_packed_4x8_integer_dot_product"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webgpu",
     "compatKey": "api.WGSLLanguageFeatures.extension_readonly_and_readwrite_storage_textures",
     "kind": "instanceMember",
@@ -48701,6 +49365,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "extension_readonly_and_readwrite_storage_textures"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webgpu",
     "compatKey": "api.WGSLLanguageFeatures.extension_unrestricted_pointer_parameters",
     "kind": "instanceMember",
@@ -48750,6 +49415,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "gpu"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webgpu-subgroups",
     "compatKey": "api.GPUSupportedFeatures.feature_subgroups",
     "kind": "instanceMember",
@@ -48763,6 +49429,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "HID"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webhid",
     "compatKey": "api.HID.connect_event",
     "kind": "instanceMember",
@@ -48770,6 +49437,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "connect_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webhid",
     "compatKey": "api.HID.disconnect_event",
     "kind": "instanceMember",
@@ -48791,6 +49459,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "requestDevice"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webhid",
     "compatKey": "api.HID.worker_support",
     "kind": "instanceMember",
@@ -48817,6 +49486,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "device"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webhid",
     "compatKey": "api.HIDConnectionEvent.worker_support",
     "kind": "instanceMember",
@@ -48851,6 +49521,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "forget"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webhid",
     "compatKey": "api.HIDDevice.inputreport_event",
     "kind": "instanceMember",
@@ -48914,6 +49585,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "vendorId"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webhid",
     "compatKey": "api.HIDDevice.worker_support",
     "kind": "instanceMember",
@@ -48948,6 +49620,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "reportId"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webhid",
     "compatKey": "api.HIDInputReportEvent.worker_support",
     "kind": "instanceMember",
@@ -49884,6 +50557,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "toneBuffer"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webrtc",
     "compatKey": "api.RTCDTMFSender.tonechange_event",
     "kind": "instanceMember",
@@ -49937,6 +50611,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "bufferedAmountLowThreshold"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webrtc",
     "compatKey": "api.RTCDataChannel.bufferedamountlow_event",
     "kind": "instanceMember",
@@ -49951,6 +50626,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "close"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webrtc",
     "compatKey": "api.RTCDataChannel.close_event",
     "kind": "instanceMember",
@@ -49958,6 +50634,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "close_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webrtc",
     "compatKey": "api.RTCDataChannel.closing_event",
     "kind": "instanceMember",
@@ -49965,6 +50642,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "closing_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webrtc",
     "compatKey": "api.RTCDataChannel.error_event",
     "kind": "instanceMember",
@@ -50000,6 +50678,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "maxRetransmits"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webrtc",
     "compatKey": "api.RTCDataChannel.message_event",
     "kind": "instanceMember",
@@ -50014,6 +50693,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "negotiated"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webrtc",
     "compatKey": "api.RTCDataChannel.open_event",
     "kind": "instanceMember",
@@ -50042,6 +50722,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "readyState"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webrtc",
     "compatKey": "api.RTCDataChannel.sctp_sdp_21",
     "kind": "instanceMember",
@@ -50056,6 +50737,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "send"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webrtc",
     "compatKey": "api.RTCDataChannel.transferable",
     "kind": "instanceMember",
@@ -50088,6 +50770,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "RTCDtlsTransport"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webrtc",
     "compatKey": "api.RTCDtlsTransport.error_event",
     "kind": "instanceMember",
@@ -50116,6 +50799,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "state"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webrtc",
     "compatKey": "api.RTCDtlsTransport.statechange_event",
     "kind": "instanceMember",
@@ -50333,6 +51017,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "gatheringState"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webrtc",
     "compatKey": "api.RTCIceTransport.gatheringstatechange_event",
     "kind": "instanceMember",
@@ -50382,6 +51067,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "role"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webrtc",
     "compatKey": "api.RTCIceTransport.selectedcandidatepairchange_event",
     "kind": "instanceMember",
@@ -50396,6 +51082,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "state"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webrtc",
     "compatKey": "api.RTCIceTransport.statechange_event",
     "kind": "instanceMember",
@@ -50457,6 +51144,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "connectionState"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webrtc",
     "compatKey": "api.RTCPeerConnection.connectionstatechange_event",
     "kind": "instanceMember",
@@ -50499,6 +51187,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "currentRemoteDescription"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webrtc",
     "compatKey": "api.RTCPeerConnection.datachannel_event",
     "kind": "instanceMember",
@@ -50555,6 +51244,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "iceGatheringState"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webrtc",
     "compatKey": "api.RTCPeerConnection.icecandidate_event",
     "kind": "instanceMember",
@@ -50562,6 +51252,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "icecandidate_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webrtc",
     "compatKey": "api.RTCPeerConnection.icecandidateerror_event",
     "kind": "instanceMember",
@@ -50569,6 +51260,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "icecandidateerror_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webrtc",
     "compatKey": "api.RTCPeerConnection.iceconnectionstatechange_event",
     "kind": "instanceMember",
@@ -50576,6 +51268,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "iceconnectionstatechange_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webrtc",
     "compatKey": "api.RTCPeerConnection.icegatheringstatechange_event",
     "kind": "instanceMember",
@@ -50590,6 +51283,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "localDescription"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webrtc",
     "compatKey": "api.RTCPeerConnection.negotiationneeded_event",
     "kind": "instanceMember",
@@ -50660,6 +51354,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "signalingState"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webrtc",
     "compatKey": "api.RTCPeerConnection.signalingstatechange_event",
     "kind": "instanceMember",
@@ -50667,6 +51362,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "signalingstatechange_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webrtc",
     "compatKey": "api.RTCPeerConnection.track_event",
     "kind": "instanceMember",
@@ -50746,6 +51442,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "RTCRtpReceiver"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webrtc",
     "compatKey": "api.RTCRtpReceiver.createEncodedStreams",
     "kind": "instanceMember",
@@ -50808,6 +51505,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "RTCRtpSender"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webrtc",
     "compatKey": "api.RTCRtpSender.createEncodedStreams",
     "kind": "instanceMember",
@@ -51014,6 +51712,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "transceiver"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webrtc-encoded-transform",
     "compatKey": "api.DedicatedWorkerGlobalScope.rtctransform_event",
     "kind": "instanceMember",
@@ -51194,6 +51893,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "state"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webrtc-sctp",
     "compatKey": "api.RTCSctpTransport.statechange_event",
     "kind": "instanceMember",
@@ -51284,6 +51984,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "size"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webrtc-stats",
     "compatKey": "api.RTCStatsReport.type_candidate-pair",
     "kind": "instanceMember",
@@ -51291,6 +51992,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "type_candidate-pair"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webrtc-stats",
     "compatKey": "api.RTCStatsReport.type_certificate",
     "kind": "instanceMember",
@@ -51298,6 +52000,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "type_certificate"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webrtc-stats",
     "compatKey": "api.RTCStatsReport.type_codec",
     "kind": "instanceMember",
@@ -51305,6 +52008,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "type_codec"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webrtc-stats",
     "compatKey": "api.RTCStatsReport.type_data-channel",
     "kind": "instanceMember",
@@ -51312,6 +52016,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "type_data-channel"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webrtc-stats",
     "compatKey": "api.RTCStatsReport.type_inbound-rtp",
     "kind": "instanceMember",
@@ -51319,6 +52024,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "type_inbound-rtp"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webrtc-stats",
     "compatKey": "api.RTCStatsReport.type_local-candidate",
     "kind": "instanceMember",
@@ -51326,6 +52032,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "type_local-candidate"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webrtc-stats",
     "compatKey": "api.RTCStatsReport.type_media-playout",
     "kind": "instanceMember",
@@ -51333,6 +52040,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "type_media-playout"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webrtc-stats",
     "compatKey": "api.RTCStatsReport.type_media-source",
     "kind": "instanceMember",
@@ -51340,6 +52048,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "type_media-source"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webrtc-stats",
     "compatKey": "api.RTCStatsReport.type_outbound-rtp",
     "kind": "instanceMember",
@@ -51347,6 +52056,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "type_outbound-rtp"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webrtc-stats",
     "compatKey": "api.RTCStatsReport.type_peer-connection",
     "kind": "instanceMember",
@@ -51354,6 +52064,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "type_peer-connection"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webrtc-stats",
     "compatKey": "api.RTCStatsReport.type_remote-candidate",
     "kind": "instanceMember",
@@ -51361,6 +52072,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "type_remote-candidate"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webrtc-stats",
     "compatKey": "api.RTCStatsReport.type_remote-inbound-rtp",
     "kind": "instanceMember",
@@ -51368,6 +52080,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "type_remote-inbound-rtp"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webrtc-stats",
     "compatKey": "api.RTCStatsReport.type_remote-outbound-rtp",
     "kind": "instanceMember",
@@ -51375,6 +52088,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "type_remote-outbound-rtp"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webrtc-stats",
     "compatKey": "api.RTCStatsReport.type_transport",
     "kind": "instanceMember",
@@ -51455,6 +52169,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "close"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "websockets",
     "compatKey": "api.WebSocket.close_event",
     "kind": "instanceMember",
@@ -51462,6 +52177,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "close_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "websockets",
     "compatKey": "api.WebSocket.error_event",
     "kind": "instanceMember",
@@ -51476,6 +52192,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "extensions"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "websockets",
     "compatKey": "api.WebSocket.message_event",
     "kind": "instanceMember",
@@ -51483,6 +52200,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "message_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "websockets",
     "compatKey": "api.WebSocket.open_event",
     "kind": "instanceMember",
@@ -51497,6 +52215,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "protocol"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "websockets",
     "compatKey": "api.WebSocket.protocol_rfc_6455",
     "kind": "instanceMember",
@@ -51525,6 +52244,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "url"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "websockets",
     "compatKey": "api.WebSocket.worker_support",
     "kind": "instanceMember",
@@ -51544,6 +52264,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "WebSocketError"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "websockets",
     "compatKey": "api.WebSocketError.closeCode",
     "kind": "instanceMember",
@@ -51551,6 +52272,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "closeCode"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "websockets",
     "compatKey": "api.WebSocketError.reason",
     "kind": "instanceMember",
@@ -51570,6 +52292,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "WebTransport"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webtransport",
     "compatKey": "api.WebTransport.byob_readers",
     "kind": "instanceMember",
@@ -51680,6 +52403,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "WebTransportDatagramDuplexStream"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webtransport",
     "compatKey": "api.WebTransportDatagramDuplexStream.byob_readers",
     "kind": "instanceMember",
@@ -51794,6 +52518,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "USB"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webusb",
     "compatKey": "api.USB.connect_event",
     "kind": "instanceMember",
@@ -51801,6 +52526,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "connect_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webusb",
     "compatKey": "api.USB.disconnect_event",
     "kind": "instanceMember",
@@ -51822,6 +52548,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "requestDevice"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webusb",
     "compatKey": "api.USB.worker_support",
     "kind": "instanceMember",
@@ -51883,6 +52610,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "interfaceSubclass"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webusb",
     "compatKey": "api.USBAlternateInterface.worker_support",
     "kind": "instanceMember",
@@ -51923,6 +52651,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "interfaces"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webusb",
     "compatKey": "api.USBConfiguration.worker_support",
     "kind": "instanceMember",
@@ -51949,6 +52678,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "device"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webusb",
     "compatKey": "api.USBConnectionEvent.worker_support",
     "kind": "instanceMember",
@@ -52186,6 +52916,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "vendorId"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webusb",
     "compatKey": "api.USBDevice.worker_support",
     "kind": "instanceMember",
@@ -52233,6 +52964,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "type"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webusb",
     "compatKey": "api.USBEndpoint.worker_support",
     "kind": "instanceMember",
@@ -52266,6 +52998,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "status"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webusb",
     "compatKey": "api.USBInTransferResult.worker_support",
     "kind": "instanceMember",
@@ -52313,6 +53046,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "interfaceNumber"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webusb",
     "compatKey": "api.USBInterface.worker_support",
     "kind": "instanceMember",
@@ -52346,6 +53080,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "status"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webusb",
     "compatKey": "api.USBIsochronousInTransferPacket.worker_support",
     "kind": "instanceMember",
@@ -52379,6 +53114,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "packets"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webusb",
     "compatKey": "api.USBIsochronousInTransferResult.worker_support",
     "kind": "instanceMember",
@@ -52412,6 +53148,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "status"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webusb",
     "compatKey": "api.USBIsochronousOutTransferPacket.worker_support",
     "kind": "instanceMember",
@@ -52438,6 +53175,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "packets"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webusb",
     "compatKey": "api.USBIsochronousOutTransferResult.worker_support",
     "kind": "instanceMember",
@@ -52471,6 +53209,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "status"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webusb",
     "compatKey": "api.USBOutTransferResult.worker_support",
     "kind": "instanceMember",
@@ -52485,6 +53224,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "usb"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.Gamepad.displayId",
     "kind": "instanceMember",
@@ -52512,6 +53252,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "PositionSensorVRDevice"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.PositionSensorVRDevice.getImmediateState",
     "kind": "instanceMember",
@@ -52519,6 +53260,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "getImmediateState"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.PositionSensorVRDevice.getState",
     "kind": "instanceMember",
@@ -52526,6 +53268,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "getState"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.PositionSensorVRDevice.resetSensor",
     "kind": "instanceMember",
@@ -52539,6 +53282,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "VRDisplay"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRDisplay.cancelAnimationFrame",
     "kind": "instanceMember",
@@ -52546,6 +53290,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "cancelAnimationFrame"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRDisplay.capabilities",
     "kind": "instanceMember",
@@ -52553,6 +53298,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "capabilities"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRDisplay.depthFar",
     "kind": "instanceMember",
@@ -52560,6 +53306,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "depthFar"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRDisplay.depthNear",
     "kind": "instanceMember",
@@ -52567,6 +53314,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "depthNear"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRDisplay.displayId",
     "kind": "instanceMember",
@@ -52574,6 +53322,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "displayId"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRDisplay.displayName",
     "kind": "instanceMember",
@@ -52581,6 +53330,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "displayName"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRDisplay.exitPresent",
     "kind": "instanceMember",
@@ -52588,6 +53338,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "exitPresent"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRDisplay.getEyeParameters",
     "kind": "instanceMember",
@@ -52595,6 +53346,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "getEyeParameters"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRDisplay.getFrameData",
     "kind": "instanceMember",
@@ -52602,6 +53354,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "getFrameData"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRDisplay.getImmediatePose",
     "kind": "instanceMember",
@@ -52609,6 +53362,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "getImmediatePose"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRDisplay.getLayers",
     "kind": "instanceMember",
@@ -52616,6 +53370,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "getLayers"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRDisplay.getPose",
     "kind": "instanceMember",
@@ -52623,6 +53378,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "getPose"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRDisplay.isConnected",
     "kind": "instanceMember",
@@ -52630,6 +53386,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "isConnected"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRDisplay.isPresenting",
     "kind": "instanceMember",
@@ -52637,6 +53394,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "isPresenting"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRDisplay.requestAnimationFrame",
     "kind": "instanceMember",
@@ -52644,6 +53402,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "requestAnimationFrame"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRDisplay.requestPresent",
     "kind": "instanceMember",
@@ -52651,6 +53410,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "requestPresent"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRDisplay.resetPose",
     "kind": "instanceMember",
@@ -52658,6 +53418,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "resetPose"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRDisplay.stageParameters",
     "kind": "instanceMember",
@@ -52665,6 +53426,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "stageParameters"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRDisplay.submitFrame",
     "kind": "instanceMember",
@@ -52678,6 +53440,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "VRDisplayCapabilities"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRDisplayCapabilities.canPresent",
     "kind": "instanceMember",
@@ -52685,6 +53448,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "canPresent"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRDisplayCapabilities.hasExternalDisplay",
     "kind": "instanceMember",
@@ -52692,6 +53456,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "hasExternalDisplay"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRDisplayCapabilities.hasOrientation",
     "kind": "instanceMember",
@@ -52699,6 +53464,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "hasOrientation"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRDisplayCapabilities.hasPosition",
     "kind": "instanceMember",
@@ -52706,6 +53472,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "hasPosition"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRDisplayCapabilities.maxLayers",
     "kind": "instanceMember",
@@ -52725,6 +53492,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "VRDisplayEvent"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRDisplayEvent.display",
     "kind": "instanceMember",
@@ -52732,6 +53500,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "display"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRDisplayEvent.reason",
     "kind": "instanceMember",
@@ -52745,6 +53514,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "VREyeParameters"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VREyeParameters.fieldOfView",
     "kind": "instanceMember",
@@ -52752,6 +53522,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "fieldOfView"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VREyeParameters.maximumFieldOfView",
     "kind": "instanceMember",
@@ -52759,6 +53530,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "maximumFieldOfView"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VREyeParameters.minimumFieldOfView",
     "kind": "instanceMember",
@@ -52766,6 +53538,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "minimumFieldOfView"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VREyeParameters.offset",
     "kind": "instanceMember",
@@ -52773,6 +53546,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "offset"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VREyeParameters.renderHeight",
     "kind": "instanceMember",
@@ -52780,6 +53554,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "renderHeight"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VREyeParameters.renderWidth",
     "kind": "instanceMember",
@@ -52793,6 +53568,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "VRFieldOfView"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRFieldOfView.downDegrees",
     "kind": "instanceMember",
@@ -52800,6 +53576,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "downDegrees"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRFieldOfView.leftDegrees",
     "kind": "instanceMember",
@@ -52807,6 +53584,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "leftDegrees"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRFieldOfView.rightDegrees",
     "kind": "instanceMember",
@@ -52814,6 +53592,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "rightDegrees"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRFieldOfView.upDegrees",
     "kind": "instanceMember",
@@ -52833,6 +53612,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "VRFrameData"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRFrameData.leftProjectionMatrix",
     "kind": "instanceMember",
@@ -52840,6 +53620,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "leftProjectionMatrix"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRFrameData.leftViewMatrix",
     "kind": "instanceMember",
@@ -52847,6 +53628,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "leftViewMatrix"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRFrameData.pose",
     "kind": "instanceMember",
@@ -52854,6 +53636,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "pose"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRFrameData.rightProjectionMatrix",
     "kind": "instanceMember",
@@ -52861,6 +53644,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "rightProjectionMatrix"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRFrameData.rightViewMatrix",
     "kind": "instanceMember",
@@ -52868,6 +53652,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "rightViewMatrix"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRFrameData.timestamp",
     "kind": "instanceMember",
@@ -52881,6 +53666,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "VRPose"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRPose.angularAcceleration",
     "kind": "instanceMember",
@@ -52888,6 +53674,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "angularAcceleration"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRPose.angularVelocity",
     "kind": "instanceMember",
@@ -52895,6 +53682,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "angularVelocity"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRPose.linearAcceleration",
     "kind": "instanceMember",
@@ -52902,6 +53690,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "linearAcceleration"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRPose.linearVelocity",
     "kind": "instanceMember",
@@ -52909,6 +53698,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "linearVelocity"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRPose.orientation",
     "kind": "instanceMember",
@@ -52916,6 +53706,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "orientation"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRPose.position",
     "kind": "instanceMember",
@@ -52929,6 +53720,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "VRStageParameters"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRStageParameters.sittingToStandingTransform",
     "kind": "instanceMember",
@@ -52936,6 +53728,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "sittingToStandingTransform"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRStageParameters.sizeX",
     "kind": "instanceMember",
@@ -52943,6 +53736,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "sizeX"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRStageParameters.sizeZ",
     "kind": "instanceMember",
@@ -53650,6 +54444,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "getOffsetReferenceSpace"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webxr-device",
     "compatKey": "api.XRReferenceSpace.reset_event",
     "kind": "instanceMember",
@@ -53784,6 +54579,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "end"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webxr-device",
     "compatKey": "api.XRSession.end_event",
     "kind": "instanceMember",
@@ -53798,6 +54594,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "inputSources"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webxr-device",
     "compatKey": "api.XRSession.inputsourceschange_event",
     "kind": "instanceMember",
@@ -53826,6 +54623,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "requestReferenceSpace"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webxr-device",
     "compatKey": "api.XRSession.select_event",
     "kind": "instanceMember",
@@ -53833,6 +54631,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "select_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webxr-device",
     "compatKey": "api.XRSession.selectend_event",
     "kind": "instanceMember",
@@ -53840,6 +54639,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "selectend_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webxr-device",
     "compatKey": "api.XRSession.selectstart_event",
     "kind": "instanceMember",
@@ -53847,6 +54647,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "selectstart_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webxr-device",
     "compatKey": "api.XRSession.squeeze_event",
     "kind": "instanceMember",
@@ -53854,6 +54655,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "squeeze_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webxr-device",
     "compatKey": "api.XRSession.squeezeend_event",
     "kind": "instanceMember",
@@ -53861,6 +54663,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "squeezeend_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webxr-device",
     "compatKey": "api.XRSession.squeezestart_event",
     "kind": "instanceMember",
@@ -53882,6 +54685,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "visibilityState"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webxr-device",
     "compatKey": "api.XRSession.visibilitychange_event",
     "kind": "instanceMember",
@@ -53920,6 +54724,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "XRSystem"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webxr-device",
     "compatKey": "api.XRSystem.devicechange_event",
     "kind": "instanceMember",
@@ -54097,6 +54902,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "ignoreDepthValues"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webxr-dom-overlays",
     "compatKey": "api.Element.beforexrselect_event",
     "kind": "instanceMember",
@@ -54401,6 +55207,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "orientation"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webxr-layers",
     "compatKey": "api.XRCubeLayer.redraw_event",
     "kind": "instanceMember",
@@ -54442,6 +55249,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "radius"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webxr-layers",
     "compatKey": "api.XRCylinderLayer.redraw_event",
     "kind": "instanceMember",
@@ -54490,6 +55298,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "radius"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webxr-layers",
     "compatKey": "api.XREquirectLayer.redraw_event",
     "kind": "instanceMember",
@@ -54624,6 +55433,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "height"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webxr-layers",
     "compatKey": "api.XRQuadLayer.redraw_event",
     "kind": "instanceMember",
@@ -54828,6 +55638,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "probeSpace"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "webxr-lighting-estimation",
     "compatKey": "api.XRLightProbe.reflectionchange_event",
     "kind": "instanceMember",
@@ -54856,6 +55667,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "getReflectionCubeMap"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "wheel-events",
     "compatKey": "api.Element.wheel_event",
     "kind": "instanceMember",
@@ -54903,6 +55715,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "deltaZ"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "wheel-events",
     "compatKey": "api.WheelEvent.pinch_to_zoom_support",
     "kind": "instanceMember",
@@ -55208,6 +56021,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "WindowControlsOverlay"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "window-controls-overlay",
     "compatKey": "api.WindowControlsOverlay.geometrychange_event",
     "kind": "instanceMember",
@@ -55255,6 +56069,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "visible"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "window-management",
     "compatKey": "api.Permissions.permission_window-management",
     "kind": "instanceMember",
@@ -55262,6 +56077,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "permission_window-management"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "window-management",
     "compatKey": "api.Screen.change_event",
     "kind": "instanceMember",
@@ -55351,6 +56167,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "currentScreen"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "window-management",
     "compatKey": "api.ScreenDetails.currentscreenchange_event",
     "kind": "instanceMember",
@@ -55365,6 +56182,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "screens"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "window-management",
     "compatKey": "api.ScreenDetails.screenschange_event",
     "kind": "instanceMember",
@@ -55481,6 +56299,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "values"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "xhr",
     "compatKey": "api.FormData.worker_support",
     "kind": "instanceMember",
@@ -55521,6 +56340,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "total"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "xhr",
     "compatKey": "api.ProgressEvent.worker_support",
     "kind": "instanceMember",
@@ -55547,6 +56367,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "abort"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "xhr",
     "compatKey": "api.XMLHttpRequest.abort_event",
     "kind": "instanceMember",
@@ -55554,6 +56375,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "abort_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "xhr",
     "compatKey": "api.XMLHttpRequest.authorization_removed_cross_origin",
     "kind": "instanceMember",
@@ -55561,6 +56383,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "authorization_removed_cross_origin"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "xhr",
     "compatKey": "api.XMLHttpRequest.error_event",
     "kind": "instanceMember",
@@ -55582,6 +56405,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "getResponseHeader"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "xhr",
     "compatKey": "api.XMLHttpRequest.load_event",
     "kind": "instanceMember",
@@ -55589,6 +56413,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "load_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "xhr",
     "compatKey": "api.XMLHttpRequest.loadend_event",
     "kind": "instanceMember",
@@ -55596,6 +56421,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "loadend_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "xhr",
     "compatKey": "api.XMLHttpRequest.loadstart_event",
     "kind": "instanceMember",
@@ -55617,6 +56443,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "overrideMimeType"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "xhr",
     "compatKey": "api.XMLHttpRequest.progress_event",
     "kind": "instanceMember",
@@ -55631,6 +56458,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "readyState"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "xhr",
     "compatKey": "api.XMLHttpRequest.readystatechange_event",
     "kind": "instanceMember",
@@ -55708,6 +56536,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "timeout"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "xhr",
     "compatKey": "api.XMLHttpRequest.timeout_event",
     "kind": "instanceMember",
@@ -55729,6 +56558,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "withCredentials"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "xhr",
     "compatKey": "api.XMLHttpRequest.worker_support",
     "kind": "instanceMember",
@@ -55748,6 +56578,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "XMLHttpRequestUpload"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "xhr",
     "compatKey": "api.XMLHttpRequestUpload.abort_event",
     "kind": "instanceMember",
@@ -55755,6 +56586,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "abort_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "xhr",
     "compatKey": "api.XMLHttpRequestUpload.error_event",
     "kind": "instanceMember",
@@ -55762,6 +56594,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "error_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "xhr",
     "compatKey": "api.XMLHttpRequestUpload.load_event",
     "kind": "instanceMember",
@@ -55769,6 +56602,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "load_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "xhr",
     "compatKey": "api.XMLHttpRequestUpload.loadend_event",
     "kind": "instanceMember",
@@ -55776,6 +56610,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "loadend_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "xhr",
     "compatKey": "api.XMLHttpRequestUpload.loadstart_event",
     "kind": "instanceMember",
@@ -55783,6 +56618,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "loadstart_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "xhr",
     "compatKey": "api.XMLHttpRequestUpload.progress_event",
     "kind": "instanceMember",
@@ -55790,6 +56626,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "progress_event"
   },
   {
+    "requiresLibraryDeclaration": true,
     "featureId": "xhr",
     "compatKey": "api.XMLHttpRequestUpload.timeout_event",
     "kind": "instanceMember",

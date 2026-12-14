@@ -1,0 +1,9 @@
+{
+  "name": "playground-typescript",
+  "private": true,
+  "main": "parser.mjs",
+  "dependencies": {
+    "@typescript-eslint/parser": "8.75.0",
+    "typescript": "6.0.3"
+  }
+}
