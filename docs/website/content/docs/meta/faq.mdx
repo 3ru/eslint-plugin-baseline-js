@@ -6,6 +6,32 @@ description: Find the right setup and troubleshoot missing or unexpected reports
 Start with the checks below. If you still need help, open a
 [GitHub issue](https://github.com/3ru/eslint-plugin-baseline-js/issues) with your configuration and a small code sample.
 
+## Can I use TypeScript 7?
+
+The plugin supports TypeScript 6 for typed linting. TypeScript 7.0 lacks the compiler API that `@typescript-eslint/parser` needs.
+If you compile with 7.0, use [Microsoft's side-by-side setup](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/#running-side-by-side-with-typescript-6.0) so the parser can load TypeScript 6 as `typescript`.
+
+<details>
+<summary>Try the experimental tsgo backend with a TypeScript 7.1 nightly</summary>
+
+Start with the [TypeScript example](/docs/examples#typescript). Keep `typescript@^6` and install a TypeScript 7.1 nightly under the name `@typescript/native`.
+Both versions provide `tsc`, so the install can change which compiler runs. To run TypeScript 6 explicitly, use `node node_modules/typescript/bin/tsc`.
+
+```bash tab="pnpm" tab-group="package-manager"
+pnpm add -D --save-exact @typescript-eslint/parser@8.75.0 @typescript/native@npm:typescript@7.1.0-dev.20261202.1
+```
+
+```bash tab="npm"
+npm install -D --save-exact @typescript-eslint/parser@8.75.0 @typescript/native@npm:typescript@7.1.0-dev.20261202.1
+```
+
+pnpm 10 can warn about the optional `@typescript/native` peer dependency with this alias.
+
+In `eslint.config.mjs`, replace `projectService: true` with `projectService: { EXPERIMENTAL_backend: 'tsgo' }`.
+The parser's [experimental backend](https://typescript-eslint.io/packages/parser/#experimental-tsgo-backend) does not support `parserOptions.project` or `parserOptions.programs`.
+
+</details>
+
 ## Why is an API not reported?
 
 1. **Check the file scope.** `recommended` covers JavaScript; `recommended-ts` covers `.ts` and `.tsx`.
@@ -39,8 +65,8 @@ Dynamic property names and aliases are not tracked. Bare Window attribute reads 
 
 Event names in `addEventListener(...)` or handler assignments such as `onbeforeunload` do not have general detection. Option values and behavioral subfeatures need their own descriptors.
 
-For typed checks, confirm that the receiver's type contains the member.
-Missing declarations or `any` types can prevent a report.
+For instance checks, the object's type must identify a native interface and include the member.
+Your project or a dependency can [supply a missing declaration](/docs/config#feature-detection). A value typed as `any` or a class override can prevent a report.
 
 </details>
 

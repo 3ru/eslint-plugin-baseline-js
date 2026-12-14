@@ -37,7 +37,7 @@ export default [
 </Tab>
 <Tab value="recommended-ts">
 
-Install `typescript` and `@typescript-eslint/parser`. Include the files you lint in your `tsconfig.json`.
+Install [`typescript@^6` and `@typescript-eslint/parser`](/docs/examples#typescript). Include the files you lint in your `tsconfig.json`.
 
 ```js title="eslint.config.mjs"
 import tsParser from '@typescript-eslint/parser'; // [!code ++]
@@ -50,7 +50,7 @@ export default [
     languageOptions: {
       parser: tsParser, // [!code ++]
       parserOptions: {
-        project: './tsconfig.json', // [!code ++]
+        projectService: true, // [!code ++]
         tsconfigRootDir: import.meta.dirname,
       },
     },
@@ -146,21 +146,25 @@ Without type information, `auto` and `type-aware` skip instance-member and other
 
 The safe checks include global constructors, static members, and selected constructor options. Instance method arguments, such as Canvas context options and WebGL extension names, require type information and `auto` or `type-aware` mode. These checks verify the receiver's standard-library member before reporting a literal argument. They do not cover every API or usage pattern.
 
-Typed instance checks use the receiver's TypeScript standard library, including compiler-selected replacement libraries. If a browser API is missing from the library, the rule can still report it when your code or a dependency declares it on the native interface. It also recognizes a derived interface or an inline member in an intersection with that interface.
+Typed instance checks identify the native interface in TypeScript's standard library, including any replacement library the compiler loads.
+If the library lacks a member, your project or a dependency can declare it on the native interface or an interface that extends it.
+The rule also recognizes intersections with a named or inline type. In JavaScript, these checks can use JSDoc types if the parser provides type information.
 
 ```ts
-type NavigationTiming = PerformanceNavigationTiming & {
+interface ExtraTiming {
   notRestoredReasons?: unknown;
-};
+}
 
-function readReasons(entry: NavigationTiming) {
+function readReasons(entry: PerformanceNavigationTiming & ExtraTiming) {
   return entry.notRestoredReasons;
 }
 ```
 
-For a Web API declared this way, the rule checks that Web IDL defines the member and uses the member's web-features compatibility data for the report. A same-named local type, a class override, or a separate object mixed into a native instance does not establish that connection. Web IDL supplies property names. TypeScript supplies the signatures visible to your project. If a declaration describes a browser property as a method, or hides a custom implementation behind a browser type, the rule can still report the property.
+Here the rule checks `notRestoredReasons` against the web-features data for `PerformanceNavigationTiming`. The check still works if TypeScript later adds the member to its standard library.
+For Web API members missing from the library, the rule requires a matching name in the plugin's Web IDL data.
 
-When TypeScript adds a member to its standard library, a matching declaration merged into the native interface continues to work. If you redeclared the member in a derived interface or an intersection, remove that declaration and inherit the standard one. The rule skips competing declarations because the access could refer to a custom implementation.
+A local interface with the same name as a native one does not qualify. The rule skips class overrides and recognizes common overrides such as `Object.assign(element, { checkVisibility: () => true })`.
+It can still report a custom implementation if you give it a native API type or replace a method in a separate statement.
 
 Declarations for native iterator helpers must use `IteratorObject` or a type that extends it. `Iterator` and `IterableIterator` also describe custom iterators and do not establish native helper usage.
 

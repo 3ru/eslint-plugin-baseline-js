@@ -34,7 +34,7 @@ For typed instance checks, the generator matches Web API descriptors against the
 Classify new direct `api.Window.*` members in `scripts/data/classify-web-apis.mjs` against their Web IDL. Generation fails for unclassified members.
 
 ## Tests and checks
-- Unit/integration tests: `pnpm test`
+- Run the full suite with TypeScript 6 using `pnpm test`. To run the same tests with [the experimental tsgo backend](https://baselinejs.vercel.app/docs/meta/faq#can-i-use-typescript-7), install the native compiler as described there and run `BASELINE_TEST_BACKEND=tsgo pnpm test`.
 - Type check: `pnpm typecheck`
 - Format check (Biome): `pnpm format:check`
 - Descriptor and compat-key consistency: `pnpm check:descriptor-compat`

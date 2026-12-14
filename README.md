@@ -60,12 +60,10 @@ export default [
   // Recommended: enables Web APIs & JS builtins detection with `preset: 'auto'`.
   // Level defaults to 'error'; pass level to change severity
   baselineJs.configs.recommended({ available: "widely", level: "warn" }),
-
-  // TypeScript-aware: requires type info for instance-member checks (`preset: 'type-aware'`).
-  // Works best with @typescript-eslint/parser and a proper tsconfig.
-  // baselineJs.configs["recommended-ts"]({ available: "widely", level: "error" }),
 ];
 ```
+
+The JavaScript preset works without TypeScript. For typed checks, [configure `recommended-ts` with TypeScript 6 and `@typescript-eslint/parser`](https://baselinejs.vercel.app/docs#add-typescript).
 
 Note on plugin key
 - Presets assume the plugin is registered under the key `"baseline-js"`.
