@@ -391,6 +391,27 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "values"
   },
   {
+    "featureId": "ad-selection",
+    "compatKey": "api.Navigator.getInterestGroupAdAuctionData",
+    "kind": "member",
+    "base": "navigator",
+    "prop": "getInterestGroupAdAuctionData"
+  },
+  {
+    "featureId": "ad-selection",
+    "compatKey": "api.Navigator.joinAdInterestGroup",
+    "kind": "member",
+    "base": "navigator",
+    "prop": "joinAdInterestGroup"
+  },
+  {
+    "featureId": "ad-selection",
+    "compatKey": "api.Navigator.runAdAuction",
+    "kind": "member",
+    "base": "navigator",
+    "prop": "runAdAuction"
+  },
+  {
     "featureId": "alerts",
     "compatKey": "api.Window.alert",
     "kind": "member",
@@ -4623,6 +4644,204 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "OffscreenCanvasRenderingContext2D",
     "prop": "createConicGradient"
+  },
+  {
+    "featureId": "canvas-html",
+    "compatKey": "api.CanvasPaintEvent",
+    "kind": "callGlobal",
+    "name": "CanvasPaintEvent"
+  },
+  {
+    "featureId": "canvas-html",
+    "compatKey": "api.CanvasPaintEvent.CanvasPaintEvent",
+    "kind": "newIdent",
+    "name": "CanvasPaintEvent"
+  },
+  {
+    "requiresLibraryDeclaration": true,
+    "featureId": "canvas-html",
+    "compatKey": "api.CanvasPaintEvent.changedElements",
+    "kind": "instanceMember",
+    "iface": "CanvasPaintEvent",
+    "prop": "changedElements"
+  },
+  {
+    "requiresLibraryDeclaration": true,
+    "featureId": "canvas-html",
+    "compatKey": "api.CanvasRenderingContext2D.drawElementImage",
+    "kind": "instanceMember",
+    "iface": "CanvasRenderingContext2D",
+    "prop": "drawElementImage"
+  },
+  {
+    "featureId": "canvas-html",
+    "compatKey": "api.ElementGeometryUpdateEvent",
+    "kind": "callGlobal",
+    "name": "ElementGeometryUpdateEvent"
+  },
+  {
+    "featureId": "canvas-html",
+    "compatKey": "api.ElementGeometryUpdateEvent.ElementGeometryUpdateEvent",
+    "kind": "newIdent",
+    "name": "ElementGeometryUpdateEvent"
+  },
+  {
+    "requiresLibraryDeclaration": true,
+    "featureId": "canvas-html",
+    "compatKey": "api.ElementGeometryUpdateEvent.elements",
+    "kind": "instanceMember",
+    "iface": "ElementGeometryUpdateEvent",
+    "prop": "elements"
+  },
+  {
+    "featureId": "canvas-html",
+    "compatKey": "api.ElementImage",
+    "kind": "callGlobal",
+    "name": "ElementImage"
+  },
+  {
+    "requiresLibraryDeclaration": true,
+    "featureId": "canvas-html",
+    "compatKey": "api.ElementImage.close",
+    "kind": "instanceMember",
+    "iface": "ElementImage",
+    "prop": "close"
+  },
+  {
+    "requiresLibraryDeclaration": true,
+    "featureId": "canvas-html",
+    "compatKey": "api.ElementImage.worker_support",
+    "kind": "instanceMember",
+    "iface": "ElementImage",
+    "prop": "worker_support"
+  },
+  {
+    "requiresLibraryDeclaration": true,
+    "featureId": "canvas-html",
+    "compatKey": "api.GPUQueue.drawElementImageToTexture",
+    "kind": "instanceMember",
+    "iface": "GPUQueue",
+    "prop": "drawElementImageToTexture"
+  },
+  {
+    "requiresLibraryDeclaration": true,
+    "featureId": "canvas-html",
+    "compatKey": "api.HTMLCanvasElement.captureElementImage",
+    "kind": "instanceMember",
+    "iface": "HTMLCanvasElement",
+    "prop": "captureElementImage"
+  },
+  {
+    "requiresLibraryDeclaration": true,
+    "featureId": "canvas-html",
+    "compatKey": "api.HTMLCanvasElement.clearElementGeometry",
+    "kind": "instanceMember",
+    "iface": "HTMLCanvasElement",
+    "prop": "clearElementGeometry"
+  },
+  {
+    "requiresLibraryDeclaration": true,
+    "featureId": "canvas-html",
+    "compatKey": "api.HTMLCanvasElement.content",
+    "kind": "instanceMember",
+    "iface": "HTMLCanvasElement",
+    "prop": "content"
+  },
+  {
+    "requiresLibraryDeclaration": true,
+    "featureId": "canvas-html",
+    "compatKey": "api.HTMLCanvasElement.elementgeometryupdate_event",
+    "kind": "instanceMember",
+    "iface": "HTMLCanvasElement",
+    "prop": "elementgeometryupdate_event"
+  },
+  {
+    "requiresLibraryDeclaration": true,
+    "featureId": "canvas-html",
+    "compatKey": "api.HTMLCanvasElement.getElementImageDefaultSize",
+    "kind": "instanceMember",
+    "iface": "HTMLCanvasElement",
+    "prop": "getElementImageDefaultSize"
+  },
+  {
+    "requiresLibraryDeclaration": true,
+    "featureId": "canvas-html",
+    "compatKey": "api.HTMLCanvasElement.getElementTransform",
+    "kind": "instanceMember",
+    "iface": "HTMLCanvasElement",
+    "prop": "getElementTransform"
+  },
+  {
+    "requiresLibraryDeclaration": true,
+    "featureId": "canvas-html",
+    "compatKey": "api.HTMLCanvasElement.paint_event",
+    "kind": "instanceMember",
+    "iface": "HTMLCanvasElement",
+    "prop": "paint_event"
+  },
+  {
+    "requiresLibraryDeclaration": true,
+    "featureId": "canvas-html",
+    "compatKey": "api.HTMLCanvasElement.requestPaint",
+    "kind": "instanceMember",
+    "iface": "HTMLCanvasElement",
+    "prop": "requestPaint"
+  },
+  {
+    "requiresLibraryDeclaration": true,
+    "featureId": "canvas-html",
+    "compatKey": "api.HTMLCanvasElement.updateElementGeometry",
+    "kind": "instanceMember",
+    "iface": "HTMLCanvasElement",
+    "prop": "updateElementGeometry"
+  },
+  {
+    "requiresLibraryDeclaration": true,
+    "featureId": "canvas-html",
+    "compatKey": "api.OffscreenCanvas.clearElementGeometry",
+    "kind": "instanceMember",
+    "iface": "OffscreenCanvas",
+    "prop": "clearElementGeometry"
+  },
+  {
+    "requiresLibraryDeclaration": true,
+    "featureId": "canvas-html",
+    "compatKey": "api.OffscreenCanvas.getElementImageDefaultSize",
+    "kind": "instanceMember",
+    "iface": "OffscreenCanvas",
+    "prop": "getElementImageDefaultSize"
+  },
+  {
+    "requiresLibraryDeclaration": true,
+    "featureId": "canvas-html",
+    "compatKey": "api.OffscreenCanvas.updateElementGeometry",
+    "kind": "instanceMember",
+    "iface": "OffscreenCanvas",
+    "prop": "updateElementGeometry"
+  },
+  {
+    "requiresLibraryDeclaration": true,
+    "featureId": "canvas-html",
+    "compatKey": "api.OffscreenCanvasRenderingContext2D.drawElementImage",
+    "kind": "instanceMember",
+    "iface": "OffscreenCanvasRenderingContext2D",
+    "prop": "drawElementImage"
+  },
+  {
+    "requiresLibraryDeclaration": true,
+    "featureId": "canvas-html",
+    "compatKey": "api.WebGL2RenderingContext.texElementSubImage2D",
+    "kind": "instanceMember",
+    "iface": "WebGL2RenderingContext",
+    "prop": "texElementSubImage2D"
+  },
+  {
+    "requiresLibraryDeclaration": true,
+    "featureId": "canvas-html",
+    "compatKey": "api.WebGLRenderingContext.texElementSubImage2D",
+    "kind": "instanceMember",
+    "iface": "WebGLRenderingContext",
+    "prop": "texElementSubImage2D"
   },
   {
     "featureId": "canvas-reset",
@@ -14681,6 +14900,38 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "focus"
   },
   {
+    "requiresLibraryDeclaration": true,
+    "featureId": "focusgroup",
+    "compatKey": "api.HTMLElement.focusGroup",
+    "kind": "instanceMember",
+    "iface": "HTMLElement",
+    "prop": "focusGroup"
+  },
+  {
+    "requiresLibraryDeclaration": true,
+    "featureId": "focusgroup",
+    "compatKey": "api.HTMLElement.focusGroupStart",
+    "kind": "instanceMember",
+    "iface": "HTMLElement",
+    "prop": "focusGroupStart"
+  },
+  {
+    "requiresLibraryDeclaration": true,
+    "featureId": "focusgroup",
+    "compatKey": "api.SVGElement.focusGroup",
+    "kind": "instanceMember",
+    "iface": "SVGElement",
+    "prop": "focusGroup"
+  },
+  {
+    "requiresLibraryDeclaration": true,
+    "featureId": "focusgroup",
+    "compatKey": "api.SVGElement.focusGroupStart",
+    "kind": "instanceMember",
+    "iface": "SVGElement",
+    "prop": "focusGroupStart"
+  },
+  {
     "featureId": "font-face",
     "compatKey": "api.CSSFontFaceRule",
     "kind": "callGlobal",
@@ -15700,14 +15951,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "gamepaddisconnected_event"
   },
   {
-    "requiresLibraryDeclaration": true,
-    "featureId": "gamepad-haptics",
-    "compatKey": "api.Gamepad.hapticActuators",
-    "kind": "instanceMember",
-    "iface": "Gamepad",
-    "prop": "hapticActuators"
-  },
-  {
     "featureId": "gamepad-haptics",
     "compatKey": "api.Gamepad.vibrationActuator",
     "kind": "instanceMember",
@@ -15733,14 +15976,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "GamepadHapticActuator",
     "prop": "playEffect"
-  },
-  {
-    "requiresLibraryDeclaration": true,
-    "featureId": "gamepad-haptics",
-    "compatKey": "api.GamepadHapticActuator.pulse",
-    "kind": "instanceMember",
-    "iface": "GamepadHapticActuator",
-    "prop": "pulse"
   },
   {
     "featureId": "gamepad-haptics",
@@ -16802,6 +17037,13 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "html-setters",
+    "compatKey": "api.Element.setHTML",
+    "kind": "instanceMember",
+    "iface": "Element",
+    "prop": "setHTML"
+  },
+  {
+    "featureId": "html-setters",
     "compatKey": "api.Element.setHTMLUnsafe",
     "kind": "instanceMember",
     "iface": "Element",
@@ -16837,6 +17079,13 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "html-setters",
+    "compatKey": "api.ShadowRoot.setHTML",
+    "kind": "instanceMember",
+    "iface": "ShadowRoot",
+    "prop": "setHTML"
+  },
+  {
+    "featureId": "html-setters",
     "compatKey": "api.ShadowRoot.setHTMLUnsafe",
     "kind": "instanceMember",
     "iface": "ShadowRoot",
@@ -16847,6 +17096,13 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.TrustedHTMLParserOptions",
     "kind": "callGlobal",
     "name": "TrustedHTMLParserOptions"
+  },
+  {
+    "featureId": "html-setters",
+    "compatKey": "api.TrustedTypePolicy.createParserOptions",
+    "kind": "instanceMember",
+    "iface": "TrustedTypePolicy",
+    "prop": "createParserOptions"
   },
   {
     "featureId": "html-streaming-setters",
@@ -17036,6 +17292,19 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "ShadowRoot",
     "prop": "streamPrependHTMLUnsafe"
+  },
+  {
+    "featureId": "html-streaming-setters",
+    "compatKey": "api.TrustedHTMLParserOptions",
+    "kind": "callGlobal",
+    "name": "TrustedHTMLParserOptions"
+  },
+  {
+    "featureId": "html-streaming-setters",
+    "compatKey": "api.TrustedTypePolicy.createParserOptions",
+    "kind": "instanceMember",
+    "iface": "TrustedTypePolicy",
+    "prop": "createParserOptions"
   },
   {
     "featureId": "idle-detection",
@@ -18803,6 +19072,83 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "VideoTrackGenerator",
     "prop": "writable"
+  },
+  {
+    "featureId": "install",
+    "compatKey": "api.HTMLInstallElement",
+    "kind": "callGlobal",
+    "name": "HTMLInstallElement"
+  },
+  {
+    "requiresLibraryDeclaration": true,
+    "featureId": "install",
+    "compatKey": "api.HTMLInstallElement.installresult_event",
+    "kind": "instanceMember",
+    "iface": "HTMLInstallElement",
+    "prop": "installresult_event"
+  },
+  {
+    "featureId": "install",
+    "compatKey": "api.HTMLInstallElement.invalidReason",
+    "kind": "instanceMember",
+    "iface": "HTMLInstallElement",
+    "prop": "invalidReason"
+  },
+  {
+    "featureId": "install",
+    "compatKey": "api.HTMLInstallElement.isValid",
+    "kind": "instanceMember",
+    "iface": "HTMLInstallElement",
+    "prop": "isValid"
+  },
+  {
+    "featureId": "install",
+    "compatKey": "api.HTMLInstallElement.manifest",
+    "kind": "instanceMember",
+    "iface": "HTMLInstallElement",
+    "prop": "manifest"
+  },
+  {
+    "featureId": "install",
+    "compatKey": "api.HTMLInstallElement.manifestId",
+    "kind": "instanceMember",
+    "iface": "HTMLInstallElement",
+    "prop": "manifestId"
+  },
+  {
+    "requiresLibraryDeclaration": true,
+    "featureId": "install",
+    "compatKey": "api.HTMLInstallElement.validationstatuschange_event",
+    "kind": "instanceMember",
+    "iface": "HTMLInstallElement",
+    "prop": "validationstatuschange_event"
+  },
+  {
+    "featureId": "install",
+    "compatKey": "api.InstallResultEvent",
+    "kind": "callGlobal",
+    "name": "InstallResultEvent"
+  },
+  {
+    "featureId": "install",
+    "compatKey": "api.InstallResultEvent.InstallResultEvent",
+    "kind": "newIdent",
+    "name": "InstallResultEvent"
+  },
+  {
+    "featureId": "install",
+    "compatKey": "api.InstallResultEvent.result",
+    "kind": "instanceMember",
+    "iface": "InstallResultEvent",
+    "prop": "result"
+  },
+  {
+    "requiresLibraryDeclaration": true,
+    "featureId": "install",
+    "compatKey": "api.Permissions.permission_web-app-installation",
+    "kind": "instanceMember",
+    "iface": "Permissions",
+    "prop": "permission_web-app-installation"
   },
   {
     "featureId": "interaction-contentful-paint",
@@ -21933,6 +22279,19 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "value"
   },
   {
+    "featureId": "mixin",
+    "compatKey": "api.CSSMixinRule",
+    "kind": "callGlobal",
+    "name": "CSSMixinRule"
+  },
+  {
+    "featureId": "mixin",
+    "compatKey": "api.CSSMixinRule.name",
+    "kind": "instanceMember",
+    "iface": "CSSMixinRule",
+    "prop": "name"
+  },
+  {
     "requiresLibraryDeclaration": true,
     "featureId": "mouse-events",
     "compatKey": "api.Element.auxclick_event",
@@ -24292,6 +24651,13 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "OfflineAudioContext",
     "prop": "suspend"
+  },
+  {
+    "featureId": "offline-audio-context-incremental-rendering",
+    "compatKey": "api.OfflineAudioContext.close",
+    "kind": "instanceMember",
+    "iface": "OfflineAudioContext",
+    "prop": "close"
   },
   {
     "featureId": "offscreen-canvas",
@@ -30021,27 +30387,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "collapsed"
   },
   {
-    "requiresLibraryDeclaration": true,
-    "featureId": "selection-api",
-    "compatKey": "api.AbstractRange.endContainer",
-    "kind": "instanceMember",
-    "iface": "AbstractRange",
-    "prop": "endContainer"
-  },
-  {
     "featureId": "selection-api",
     "compatKey": "api.AbstractRange.endOffset",
     "kind": "instanceMember",
     "iface": "AbstractRange",
     "prop": "endOffset"
-  },
-  {
-    "requiresLibraryDeclaration": true,
-    "featureId": "selection-api",
-    "compatKey": "api.AbstractRange.startContainer",
-    "kind": "instanceMember",
-    "iface": "AbstractRange",
-    "prop": "startContainer"
   },
   {
     "featureId": "selection-api",
@@ -32761,6 +33111,32 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "speech-recognition",
+    "compatKey": "api.SpeechRecognitionPhrase",
+    "kind": "callGlobal",
+    "name": "SpeechRecognitionPhrase"
+  },
+  {
+    "featureId": "speech-recognition",
+    "compatKey": "api.SpeechRecognitionPhrase.SpeechRecognitionPhrase",
+    "kind": "newIdent",
+    "name": "SpeechRecognitionPhrase"
+  },
+  {
+    "featureId": "speech-recognition",
+    "compatKey": "api.SpeechRecognitionPhrase.boost",
+    "kind": "instanceMember",
+    "iface": "SpeechRecognitionPhrase",
+    "prop": "boost"
+  },
+  {
+    "featureId": "speech-recognition",
+    "compatKey": "api.SpeechRecognitionPhrase.phrase",
+    "kind": "instanceMember",
+    "iface": "SpeechRecognitionPhrase",
+    "prop": "phrase"
+  },
+  {
+    "featureId": "speech-recognition",
     "compatKey": "api.SpeechRecognitionResult",
     "kind": "callGlobal",
     "name": "SpeechRecognitionResult"
@@ -32814,6 +33190,12 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "speech-recognition-grammar",
+    "compatKey": "api.SpeechGrammar.SpeechGrammar",
+    "kind": "newIdent",
+    "name": "SpeechGrammar"
+  },
+  {
+    "featureId": "speech-recognition-grammar",
     "compatKey": "api.SpeechGrammar.src",
     "kind": "instanceMember",
     "iface": "SpeechGrammar",
@@ -32846,12 +33228,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "addFromString"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "speech-recognition-grammar",
-    "compatKey": "api.SpeechGrammarList.addFromURI",
+    "compatKey": "api.SpeechGrammarList.addFromUri",
     "kind": "instanceMember",
     "iface": "SpeechGrammarList",
-    "prop": "addFromURI"
+    "prop": "addFromUri"
   },
   {
     "featureId": "speech-recognition-grammar",
@@ -48907,6 +49288,14 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   {
     "requiresLibraryDeclaration": true,
     "featureId": "webgpu",
+    "compatKey": "api.GPUSupportedFeatures.feature_subgroup-size-control",
+    "kind": "instanceMember",
+    "iface": "GPUSupportedFeatures",
+    "prop": "feature_subgroup-size-control"
+  },
+  {
+    "requiresLibraryDeclaration": true,
+    "featureId": "webgpu",
     "compatKey": "api.GPUSupportedFeatures.feature_texture-compression-astc",
     "kind": "instanceMember",
     "iface": "GPUSupportedFeatures",
@@ -52361,6 +52750,13 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "WebTransport",
     "prop": "incomingUnidirectionalStreams"
+  },
+  {
+    "featureId": "webtransport",
+    "compatKey": "api.WebTransport.protocol",
+    "kind": "instanceMember",
+    "iface": "WebTransport",
+    "prop": "protocol"
   },
   {
     "featureId": "webtransport",
@@ -56201,6 +56597,58 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Window.getScreenDetails",
     "kind": "callGlobal",
     "name": "getScreenDetails"
+  },
+  {
+    "featureId": "window-management-resizing",
+    "compatKey": "api.Window.maximize",
+    "kind": "member",
+    "base": "window",
+    "prop": "maximize"
+  },
+  {
+    "featureId": "window-management-resizing",
+    "compatKey": "api.Window.maximize",
+    "kind": "callGlobal",
+    "name": "maximize"
+  },
+  {
+    "featureId": "window-management-resizing",
+    "compatKey": "api.Window.minimize",
+    "kind": "member",
+    "base": "window",
+    "prop": "minimize"
+  },
+  {
+    "featureId": "window-management-resizing",
+    "compatKey": "api.Window.minimize",
+    "kind": "callGlobal",
+    "name": "minimize"
+  },
+  {
+    "featureId": "window-management-resizing",
+    "compatKey": "api.Window.restore",
+    "kind": "member",
+    "base": "window",
+    "prop": "restore"
+  },
+  {
+    "featureId": "window-management-resizing",
+    "compatKey": "api.Window.restore",
+    "kind": "callGlobal",
+    "name": "restore"
+  },
+  {
+    "featureId": "window-management-resizing",
+    "compatKey": "api.Window.setResizable",
+    "kind": "member",
+    "base": "window",
+    "prop": "setResizable"
+  },
+  {
+    "featureId": "window-management-resizing",
+    "compatKey": "api.Window.setResizable",
+    "kind": "callGlobal",
+    "name": "setResizable"
   },
   {
     "featureId": "writingsuggestions",

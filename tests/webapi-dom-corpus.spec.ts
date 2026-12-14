@@ -121,22 +121,24 @@ describe.each([
       );
       expect(inheritedRows.length).toBeGreaterThan(0);
       rows.push(...inheritedRows);
-      const declared = instanceDescriptors.filter((descriptor) => {
-        const owner = interfaces.get(descriptor.iface);
-        return (
-          owner &&
-          !descriptor.requiresLibraryDeclaration &&
-          !hasProperty(owner.type, descriptor.prop)
-        );
-      });
+      const featureIds = new Set(rows.map(({ descriptor }) => descriptor.featureId));
       const declaredStart = rows.length;
-      rows.push(
-        ...declared.map((descriptor) => ({
-          form: "intersection",
-          descriptor,
-          receiver: descriptor.iface,
-        })),
-      );
+      const declaredMembers = new Map<string, typeof instanceDescriptors>();
+      for (const descriptor of instanceDescriptors) {
+        const { iface, prop, requiresLibraryDeclaration } = descriptor;
+        const owner = interfaces.get(iface);
+        if (!owner || requiresLibraryDeclaration || hasProperty(owner.type, prop)) continue;
+
+        featureIds.add(descriptor.featureId);
+        const key = `${iface}.${prop}`;
+        const owners = declaredMembers.get(key);
+        if (owners) {
+          owners.push(descriptor);
+          continue;
+        }
+        declaredMembers.set(key, [descriptor]);
+        rows.push({ form: "intersection", descriptor, receiver: iface });
+      }
       const source = rows.map(({ form, descriptor, receiver }, index) => {
         const owner = interfaces.get(receiver);
         // never satisfies required constraints while preserving the interface receiver.
@@ -173,7 +175,7 @@ describe.each([
         available: 0,
         includeWebApis: {
           preset: "type-aware",
-          only: [...new Set(rows.map(({ descriptor }) => descriptor.featureId))],
+          only: [...featureIds],
         },
         includeJsBuiltins: false,
       });
@@ -188,25 +190,22 @@ describe.each([
         featuresByLine.set(message.line, features);
       }
       const declaredMessages = messages.filter((message) => message.line > declaredStart);
-      const expected = declared.flatMap((descriptor, index) => {
-        const { featureId, compatKey, prop, iface } = descriptor;
-        return compatReportedUnder(featureId, compatKey, 0)
-          ? [
-              [
-                declaredStart + index + 1,
-                compatYearPolicyMessage(
-                  featureId,
-                  compatKey,
-                  0,
-                  `The '${prop.startsWith("@@") ? `[Symbol.${prop.slice(2)}]` : prop}' member of ${iface} instances`,
-                ),
-              ],
-            ]
-          : [];
-      });
+      const expected = [...declaredMembers.values()].flatMap((owners, index) =>
+        owners
+          .filter(({ featureId, compatKey }) => compatReportedUnder(featureId, compatKey, 0))
+          .map(({ featureId, compatKey, prop, iface }) => [
+            declaredStart + index + 1,
+            compatYearPolicyMessage(
+              featureId,
+              compatKey,
+              0,
+              `The '${prop.startsWith("@@") ? `[Symbol.${prop.slice(2)}]` : prop}' member of ${iface} instances`,
+            ),
+          ]),
+      );
       expect(declaredMessages.map(({ line, message }) => [line, message])).toEqual(expected);
       console.info(
-        `Web API ${name} corpus: ${declared.length} Web IDL members supplied by an intersection.`,
+        `Web API ${name} corpus: ${declaredMembers.size} Web IDL members supplied by an intersection.`,
       );
       const missing = rows
         .slice(0, declaredStart)

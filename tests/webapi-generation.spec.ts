@@ -39,6 +39,10 @@ const windowOperations = [
   ["window", "resizeTo"],
   ["window", "stop"],
   ["window-management", "getScreenDetails"],
+  ["window-management-resizing", "maximize"],
+  ["window-management-resizing", "minimize"],
+  ["window-management-resizing", "restore"],
+  ["window-management-resizing", "setResizable"],
 ] as const;
 
 // Static readonly attributes from the respective specifications' IDL.
@@ -142,6 +146,11 @@ describe("Web API generation: legacy factories and constructor options", () => {
       expect(await lint(`function ${name}() {} new ${name}();`, featureId)).toEqual([]);
     });
   }
+
+  it("does not count direct HTML constructor calls as customized built-in elements", async () => {
+    const code = "new HTMLElement(); new HTMLButtonElement(); new window.HTMLImageElement();";
+    expect(await lint(code, "customized-built-in-elements")).toEqual([]);
+  });
 
   it("detects SharedWorker extendedLifetime literal options", async () => {
     const featureId = "shared-workers-extended-lifetime";

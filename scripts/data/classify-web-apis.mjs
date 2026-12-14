@@ -43,8 +43,12 @@ const WINDOW_OPERATIONS = new Set([
   "requestResize",
   // https://wicg.github.io/local-font-access/#font-manager
   "queryLocalFonts",
-  // https://www.w3.org/TR/window-management/#api-window-getScreenDetails
+  // https://w3c.github.io/window-management/#api-extensions-to-window
   "getScreenDetails",
+  "maximize",
+  "minimize",
+  "restore",
+  "setResizable",
 ]);
 
 // Reviewed non-operation compat keys. Keep these separate so a new Window

@@ -64,8 +64,8 @@ importers:
         specifier: ^10.4.1
         version: 10.4.1(eslint@10.14.0(jiti@2.6.1))
       web-features:
-        specifier: 3.44.0
-        version: 3.44.0
+        specifier: 3.49.0
+        version: 3.49.0
       webidl2:
         specifier: 24.5.0
         version: 24.5.0
@@ -2324,8 +2324,8 @@ packages:
     peerDependencies:
       eslint: ^8.57.0 || ^9.0.0 || ^10.0.0
 
-  web-features@3.44.0:
-    resolution: {integrity: sha512-K/+YJI7uVE/b4G8SU67/F/4j81/ajJ6MfBCZyuQaqyuPlVXF8cd6dLqBznXIWJI9nwnvuY2dapKK08OHzTjYww==}
+  web-features@3.49.0:
+    resolution: {integrity: sha512-A8ggHU7S/x1ZmgVI3fj+LjrDR7QN1kGWgkm3zhyloZzFFr3DdaOIyedSiX937+R/CoBFcyMJLK9baHAyxbjhWw==}
 
   web-worker@1.5.0:
     resolution: {integrity: sha512-RiMReJrTAiA+mBjGONMnjVDP2u3p9R1vkcGz6gDIrOMT3oGuYwX2WRMYI9ipkphSuE5XKEhydbhNEJh4NY9mlw==}
@@ -4370,7 +4370,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  web-features@3.44.0: {}
+  web-features@3.49.0: {}
 
   web-worker@1.5.0: {}
 

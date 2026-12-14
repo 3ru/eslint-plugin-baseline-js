@@ -155,6 +155,23 @@ export default {
       }
     }
   },
+  "ad-selection": {
+    "id": "ad-selection",
+    "name": "Ad selection",
+    "status": {
+      "baseline": false,
+      "support": {}
+    },
+    "discouraged": {
+      "according_to": [
+        "https://groups.google.com/a/chromium.org/g/blink-dev/c/k_nubsMb97g/m/aAp_5MTXBQAJ",
+        "https://chromestatus.com/feature/6552486106234880"
+      ],
+      "reason": "Following the announcement that Chrome will maintain its current approach to third-party cookies, Chrome decided to withdraw certain Privacy Sandbox features including the protected audience API, which shares some interfaces with the ad selection API.",
+      "reason_html": "Following the announcement that Chrome will maintain its current approach to third-party cookies, Chrome decided to withdraw certain Privacy Sandbox features including the protected audience API, which shares some interfaces with the ad selection API.",
+      "removal_date": "2026-10-27"
+    }
+  },
   "alerts": {
     "id": "alerts",
     "name": "Alerts",
@@ -193,6 +210,9 @@ export default {
     "status": {
       "baseline": false,
       "support": {
+        "chrome": "157",
+        "chrome_android": "157",
+        "edge": "157",
         "safari": "27",
         "safari_ios": "27"
       }
@@ -370,11 +390,7 @@ export default {
     "name": "Attribution reporting",
     "status": {
       "baseline": false,
-      "support": {
-        "chrome": "133",
-        "chrome_android": "133",
-        "edge": "133"
-      }
+      "support": {}
     },
     "discouraged": {
       "according_to": [
@@ -383,7 +399,7 @@ export default {
       ],
       "reason": "Following the announcement that Chrome will maintain its current approach to third-party cookies, Chrome decided to withdraw certain Privacy Sandbox features including the attribution reporting API.",
       "reason_html": "Following the announcement that Chrome will maintain its current approach to third-party cookies, Chrome decided to withdraw certain Privacy Sandbox features including the attribution reporting API.",
-      "removal_date": "2026-06-01"
+      "removal_date": "2026-12-08"
     }
   },
   "audio": {
@@ -1006,6 +1022,24 @@ export default {
       }
     }
   },
+  "canvas-html": {
+    "id": "canvas-html",
+    "name": "HTML-in-canvas",
+    "group": [
+      "html-elements",
+      "canvas",
+      "webgl",
+      "webgpu"
+    ],
+    "status": {
+      "baseline": false,
+      "support": {
+        "chrome": "157",
+        "chrome_android": "157",
+        "edge": "157"
+      }
+    }
+  },
   "canvas-reset": {
     "id": "canvas-reset",
     "name": "Canvas reset()",
@@ -1207,7 +1241,9 @@ export default {
       "support": {
         "chrome": "104",
         "chrome_android": "104",
-        "edge": "104"
+        "edge": "104",
+        "firefox": "161",
+        "firefox_android": "161"
       }
     }
   },
@@ -1863,11 +1899,14 @@ export default {
       "cssom"
     ],
     "status": {
-      "baseline": false,
+      "baseline": "low",
+      "baseline_low_date": "2026-11-24",
       "support": {
         "chrome": "66",
         "chrome_android": "66",
         "edge": "79",
+        "firefox": "161",
+        "firefox_android": "161",
         "safari": "16.4",
         "safari_ios": "16.4"
       }
@@ -2134,13 +2173,16 @@ export default {
     "id": "devicepixelratio",
     "name": "devicePixelRatio",
     "status": {
-      "baseline": false,
+      "baseline": "low",
+      "baseline_low_date": "2026-03-24",
       "support": {
         "chrome": "1",
         "chrome_android": "18",
         "edge": "12",
         "firefox": "18",
-        "firefox_android": "18"
+        "firefox_android": "18",
+        "safari": "26.4",
+        "safari_ios": "26.4"
       }
     }
   },
@@ -2843,11 +2885,14 @@ export default {
       "webgl-extensions"
     ],
     "status": {
-      "baseline": false,
+      "baseline": "low",
+      "baseline_low_date": "2026-10-27",
       "support": {
         "chrome": "87",
         "chrome_android": "87",
         "edge": "87",
+        "firefox": "159",
+        "firefox_android": "159",
         "safari": "16",
         "safari_ios": "16"
       }
@@ -2967,7 +3012,7 @@ export default {
       ],
       "reason": "Following the announcement that Chrome will maintain its current approach to third-party cookies, Chrome decided to withdraw certain Privacy Sandbox features including the <fencedframe> element and related APIs.",
       "reason_html": "Following the announcement that Chrome will maintain its current approach to third-party cookies, Chrome decided to withdraw certain Privacy Sandbox features including the <code>&#x3C;fencedframe></code> element and related APIs.",
-      "removal_date": "2026-09-09"
+      "removal_date": "2026-10-20"
     }
   },
   "fetch": {
@@ -3128,6 +3173,22 @@ export default {
         "firefox_android": "24",
         "safari": "3.1",
         "safari_ios": "2"
+      }
+    }
+  },
+  "focusgroup": {
+    "id": "focusgroup",
+    "name": "focusgroup",
+    "group": [
+      "html",
+      "reading-order"
+    ],
+    "status": {
+      "baseline": false,
+      "support": {
+        "chrome": "150",
+        "chrome_android": "150",
+        "edge": "150"
       }
     }
   },
@@ -3395,6 +3456,14 @@ export default {
         "firefox": "55",
         "firefox_android": "55"
       }
+    },
+    "discouraged": {
+      "according_to": [
+        "https://github.com/w3c/gamepad/commit/789fd6beccaf6b42a1735bf6e8ba21d65e2d9632",
+        "https://github.com/w3c/gamepad/pull/240"
+      ],
+      "reason": "Some single-implementer VR extensions were removed from the specification.",
+      "reason_html": "Some single-implementer VR extensions were removed from the specification."
     }
   },
   "geolocation": {
@@ -3777,7 +3846,11 @@ export default {
     ],
     "status": {
       "baseline": false,
-      "support": {}
+      "support": {
+        "chrome": "157",
+        "chrome_android": "157",
+        "edge": "157"
+      }
     }
   },
   "html-streaming-setters": {
@@ -3788,7 +3861,11 @@ export default {
     ],
     "status": {
       "baseline": false,
-      "support": {}
+      "support": {
+        "chrome": "157",
+        "chrome_android": "157",
+        "edge": "157"
+      }
     }
   },
   "idle-detection": {
@@ -4247,6 +4324,21 @@ export default {
       }
     }
   },
+  "install": {
+    "id": "install",
+    "name": "<install>",
+    "group": [
+      "progressive-web-app"
+    ],
+    "status": {
+      "baseline": false,
+      "support": {
+        "chrome": "158",
+        "chrome_android": "158",
+        "edge": "158"
+      }
+    }
+  },
   "interaction-contentful-paint": {
     "id": "interaction-contentful-paint",
     "name": "Interaction contentful paint performance entries",
@@ -4271,9 +4363,9 @@ export default {
     "status": {
       "baseline": false,
       "support": {
-        "chrome": "142",
-        "chrome_android": "142",
-        "edge": "142"
+        "chrome": "149",
+        "chrome_android": "149",
+        "edge": "149"
       }
     }
   },
@@ -5076,6 +5168,17 @@ export default {
       }
     }
   },
+  "mixin": {
+    "id": "mixin",
+    "name": "@mixin",
+    "group": [
+      "css"
+    ],
+    "status": {
+      "baseline": false,
+      "support": {}
+    }
+  },
   "mouse-events": {
     "id": "mouse-events",
     "name": "Mouse events",
@@ -5180,6 +5283,9 @@ export default {
   "navigation": {
     "id": "navigation",
     "name": "Navigation API",
+    "group": [
+      "navigation"
+    ],
     "status": {
       "baseline": "low",
       "baseline_low_date": "2026-01-13",
@@ -5197,6 +5303,9 @@ export default {
   "navigation-precommit-handlers": {
     "id": "navigation-precommit-handlers",
     "name": "Navigation precommit handlers",
+    "group": [
+      "navigation"
+    ],
     "status": {
       "baseline": false,
       "support": {
@@ -5212,7 +5321,8 @@ export default {
     "id": "navigation-timing",
     "name": "Navigation timing performance entries",
     "group": [
-      "performance"
+      "performance",
+      "navigation"
     ],
     "status": {
       "baseline": "high",
@@ -5232,6 +5342,10 @@ export default {
   "navigation-timing-confidence": {
     "id": "navigation-timing-confidence",
     "name": "Navigation timing confidence",
+    "group": [
+      "performance",
+      "navigation"
+    ],
     "status": {
       "baseline": false,
       "support": {
@@ -5324,11 +5438,14 @@ export default {
       "cssom"
     ],
     "status": {
-      "baseline": false,
+      "baseline": "low",
+      "baseline_low_date": "2026-11-24",
       "support": {
         "chrome": "66",
         "chrome_android": "66",
         "edge": "79",
+        "firefox": "161",
+        "firefox_android": "161",
         "safari": "16.4",
         "safari_ios": "16.4"
       }
@@ -5553,6 +5670,21 @@ export default {
         "firefox_android": "25",
         "safari": "14.1",
         "safari_ios": "14.5"
+      }
+    }
+  },
+  "offline-audio-context-incremental-rendering": {
+    "id": "offline-audio-context-incremental-rendering",
+    "name": "OfflineAudioContext incremental rendering",
+    "group": [
+      "web-audio"
+    ],
+    "status": {
+      "baseline": false,
+      "support": {
+        "chrome": "158",
+        "chrome_android": "158",
+        "edge": "158"
       }
     }
   },
@@ -5985,6 +6117,9 @@ export default {
   "permissions-policy": {
     "id": "permissions-policy",
     "name": "Permissions policy",
+    "group": [
+      "permissions-policy"
+    ],
     "status": {
       "baseline": false,
       "support": {
@@ -6299,10 +6434,7 @@ export default {
     "name": "Protected audience",
     "status": {
       "baseline": false,
-      "support": {
-        "chrome": "134",
-        "chrome_android": "134"
-      }
+      "support": {}
     },
     "discouraged": {
       "according_to": [
@@ -6311,7 +6443,7 @@ export default {
       ],
       "reason": "Following the announcement that Chrome will maintain its current approach to third-party cookies, Chrome decided to withdraw certain Privacy Sandbox features including the protected audience API.",
       "reason_html": "Following the announcement that Chrome will maintain its current approach to third-party cookies, Chrome decided to withdraw certain Privacy Sandbox features including the protected audience API.",
-      "removal_date": "2026-06-01"
+      "removal_date": "2026-10-27"
     }
   },
   "push": {
@@ -6514,7 +6646,7 @@ export default {
       ],
       "reason": "Following the announcement that Chrome will maintain its current approach to third-party cookies, Chrome decided to withdraw certain Privacy Sandbox features including the related website sets.",
       "reason_html": "Following the announcement that Chrome will maintain its current approach to third-party cookies, Chrome decided to withdraw certain Privacy Sandbox features including the related website sets.",
-      "removal_date": "2026-06-01"
+      "removal_date": "2026-09-08"
     }
   },
   "remote-playback": {
@@ -6655,7 +6787,8 @@ export default {
     "id": "reporting-permissions-policy-violations",
     "name": "Permissions policy violation reporting",
     "group": [
-      "reporting"
+      "reporting",
+      "permissions-policy"
     ],
     "status": {
       "baseline": false,
@@ -6886,11 +7019,14 @@ export default {
       "custom-elements"
     ],
     "status": {
-      "baseline": false,
+      "baseline": "low",
+      "baseline_low_date": "2026-10-27",
       "support": {
         "chrome": "146",
         "chrome_android": "146",
         "edge": "146",
+        "firefox": "159",
+        "firefox_android": "159",
         "safari": "26",
         "safari_ios": "26"
       }
@@ -7004,11 +7140,14 @@ export default {
       "animation"
     ],
     "status": {
-      "baseline": false,
+      "baseline": "low",
+      "baseline_low_date": "2026-10-27",
       "support": {
         "chrome": "115",
         "chrome_android": "115",
         "edge": "115",
+        "firefox": "159",
+        "firefox_android": "159",
         "safari": "26",
         "safari_ios": "26"
       }
@@ -7436,7 +7575,7 @@ export default {
       ],
       "reason": "Following the announcement that Chrome will maintain its current approach to third-party cookies, Chrome decided to withdraw certain Privacy Sandbox features including the shared storage.",
       "reason_html": "Following the announcement that Chrome will maintain its current approach to third-party cookies, Chrome decided to withdraw certain Privacy Sandbox features including the shared storage.",
-      "removal_date": "2026-06-01"
+      "removal_date": "2026-08-25"
     }
   },
   "shared-storage-locks": {
@@ -7444,11 +7583,7 @@ export default {
     "name": "Shared storage locks",
     "status": {
       "baseline": false,
-      "support": {
-        "chrome": "134",
-        "chrome_android": "134",
-        "edge": "134"
-      }
+      "support": {}
     },
     "discouraged": {
       "according_to": [
@@ -7457,7 +7592,7 @@ export default {
       ],
       "reason": "Following the announcement that Chrome will maintain its current approach to third-party cookies, Chrome decided to withdraw certain Privacy Sandbox features including shared storage locks.",
       "reason_html": "Following the announcement that Chrome will maintain its current approach to third-party cookies, Chrome decided to withdraw certain Privacy Sandbox features including shared storage locks.",
-      "removal_date": "2026-06-01"
+      "removal_date": "2026-08-25"
     }
   },
   "shared-workers": {
@@ -7676,7 +7811,8 @@ export default {
       "support": {
         "chrome": "139",
         "chrome_android": "139",
-        "edge": "139"
+        "edge": "139",
+        "firefox": "160"
       }
     }
   },
@@ -7688,7 +7824,9 @@ export default {
     ],
     "status": {
       "baseline": false,
-      "support": {}
+      "support": {
+        "firefox": "160"
+      }
     },
     "discouraged": {
       "according_to": [
@@ -7785,8 +7923,9 @@ export default {
       "custom-elements"
     ],
     "status": {
-      "baseline": "low",
+      "baseline": "high",
       "baseline_low_date": "2024-05-17",
+      "baseline_high_date": "2026-11-17",
       "support": {
         "chrome": "125",
         "chrome_android": "125",
@@ -8288,7 +8427,7 @@ export default {
       ],
       "reason": "Following the announcement that Chrome will maintain its current approach to third-party cookies, Chrome decided to withdraw certain Privacy Sandbox features including the topics API.",
       "reason_html": "Following the announcement that Chrome will maintain its current approach to third-party cookies, Chrome decided to withdraw certain Privacy Sandbox features including the topics API.",
-      "removal_date": "2026-06-01"
+      "removal_date": "2026-09-08"
     }
   },
   "touch-events": {
@@ -9732,12 +9871,26 @@ export default {
   "window-management": {
     "id": "window-management",
     "name": "Window management",
+    "group": [
+      "window-management"
+    ],
     "status": {
       "baseline": false,
       "support": {
         "chrome": "111",
         "edge": "111"
       }
+    }
+  },
+  "window-management-resizing": {
+    "id": "window-management-resizing",
+    "name": "Window resizing",
+    "group": [
+      "window-management"
+    ],
+    "status": {
+      "baseline": false,
+      "support": {}
     }
   },
   "writingsuggestions": {
