@@ -122,12 +122,10 @@ function writeTs(outPath, name, arr) {
 const webIdlInstanceMembers = buildWebIdlInstanceMembers(webIdl);
 /** @type {import("../../src/baseline/types").GeneratedDescriptor[]} */
 const dedupedApiDescs = canonicalizeDescriptors(apiDescs).map((descriptor) => {
-  if (
-    descriptor.kind === "instanceMember" &&
-    !webIdlInstanceMembers.get(descriptor.iface)?.has(descriptor.prop)
-  ) {
-    return { requiresLibraryDeclaration: true, ...descriptor };
-  }
+  if (descriptor.kind !== "instanceMember") return descriptor;
+  const placement = webIdlInstanceMembers.get(descriptor.iface)?.get(descriptor.prop);
+  if (!placement) return { requiresLibraryDeclaration: true, ...descriptor };
+  if (placement === "own") return { ownProperty: true, ...descriptor };
   return descriptor;
 });
 const dedupedJsbiDescs = canonicalizeDescriptors(jsbiDescs);

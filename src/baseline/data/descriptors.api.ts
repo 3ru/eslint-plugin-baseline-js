@@ -2683,6 +2683,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "AudioWorkletGlobalScope"
   },
   {
+    "ownProperty": true,
     "featureId": "audio-worklet",
     "compatKey": "api.AudioWorkletGlobalScope.currentFrame",
     "kind": "instanceMember",
@@ -2690,6 +2691,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "currentFrame"
   },
   {
+    "ownProperty": true,
     "featureId": "audio-worklet",
     "compatKey": "api.AudioWorkletGlobalScope.currentTime",
     "kind": "instanceMember",
@@ -2697,6 +2699,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "currentTime"
   },
   {
+    "ownProperty": true,
     "featureId": "audio-worklet",
     "compatKey": "api.AudioWorkletGlobalScope.port",
     "kind": "instanceMember",
@@ -2704,6 +2707,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "port"
   },
   {
+    "ownProperty": true,
     "featureId": "audio-worklet",
     "compatKey": "api.AudioWorkletGlobalScope.registerProcessor",
     "kind": "instanceMember",
@@ -2711,6 +2715,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "registerProcessor"
   },
   {
+    "ownProperty": true,
     "featureId": "audio-worklet",
     "compatKey": "api.AudioWorkletGlobalScope.sampleRate",
     "kind": "instanceMember",
@@ -6406,6 +6411,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "deleted"
   },
   {
+    "ownProperty": true,
     "featureId": "cookie-store",
     "compatKey": "api.ServiceWorkerGlobalScope.cookieStore",
     "kind": "instanceMember",
@@ -8589,6 +8595,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "DedicatedWorkerGlobalScope"
   },
   {
+    "ownProperty": true,
     "featureId": "dedicated-workers",
     "compatKey": "api.DedicatedWorkerGlobalScope.close",
     "kind": "instanceMember",
@@ -8596,6 +8603,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "close"
   },
   {
+    "ownProperty": true,
     "featureId": "dedicated-workers",
     "compatKey": "api.DedicatedWorkerGlobalScope.name",
     "kind": "instanceMember",
@@ -13415,6 +13423,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "eventPhase"
   },
   {
+    "ownProperty": true,
     "featureId": "events",
     "compatKey": "api.Event.isTrusted",
     "kind": "instanceMember",
@@ -20392,6 +20401,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "storage_event"
   },
   {
+    "ownProperty": true,
     "featureId": "location",
     "compatKey": "api.Document.location",
     "kind": "instanceMember",
@@ -20405,6 +20415,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "Location"
   },
   {
+    "ownProperty": true,
     "featureId": "location",
     "compatKey": "api.Location.ancestorOrigins",
     "kind": "instanceMember",
@@ -20412,6 +20423,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "ancestorOrigins"
   },
   {
+    "ownProperty": true,
     "featureId": "location",
     "compatKey": "api.Location.assign",
     "kind": "instanceMember",
@@ -20419,6 +20431,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "assign"
   },
   {
+    "ownProperty": true,
     "featureId": "location",
     "compatKey": "api.Location.hash",
     "kind": "instanceMember",
@@ -20426,6 +20439,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "hash"
   },
   {
+    "ownProperty": true,
     "featureId": "location",
     "compatKey": "api.Location.host",
     "kind": "instanceMember",
@@ -20433,6 +20447,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "host"
   },
   {
+    "ownProperty": true,
     "featureId": "location",
     "compatKey": "api.Location.hostname",
     "kind": "instanceMember",
@@ -20440,6 +20455,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "hostname"
   },
   {
+    "ownProperty": true,
     "featureId": "location",
     "compatKey": "api.Location.href",
     "kind": "instanceMember",
@@ -20447,6 +20463,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "href"
   },
   {
+    "ownProperty": true,
     "featureId": "location",
     "compatKey": "api.Location.origin",
     "kind": "instanceMember",
@@ -20454,6 +20471,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "origin"
   },
   {
+    "ownProperty": true,
     "featureId": "location",
     "compatKey": "api.Location.pathname",
     "kind": "instanceMember",
@@ -20461,6 +20479,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "pathname"
   },
   {
+    "ownProperty": true,
     "featureId": "location",
     "compatKey": "api.Location.port",
     "kind": "instanceMember",
@@ -20468,6 +20487,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "port"
   },
   {
+    "ownProperty": true,
     "featureId": "location",
     "compatKey": "api.Location.protocol",
     "kind": "instanceMember",
@@ -20475,6 +20495,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "protocol"
   },
   {
+    "ownProperty": true,
     "featureId": "location",
     "compatKey": "api.Location.reload",
     "kind": "instanceMember",
@@ -20482,6 +20503,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "reload"
   },
   {
+    "ownProperty": true,
     "featureId": "location",
     "compatKey": "api.Location.replace",
     "kind": "instanceMember",
@@ -20489,6 +20511,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "replace"
   },
   {
+    "ownProperty": true,
     "featureId": "location",
     "compatKey": "api.Location.search",
     "kind": "instanceMember",
@@ -20496,6 +20519,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "search"
   },
   {
+    "ownProperty": true,
     "featureId": "location",
     "compatKey": "api.Location.toString",
     "kind": "instanceMember",
@@ -26057,6 +26081,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "PaintWorkletGlobalScope"
   },
   {
+    "ownProperty": true,
     "featureId": "paint",
     "compatKey": "api.PaintWorkletGlobalScope.devicePixelRatio",
     "kind": "instanceMember",
@@ -26064,6 +26089,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "devicePixelRatio"
   },
   {
+    "ownProperty": true,
     "featureId": "paint",
     "compatKey": "api.PaintWorkletGlobalScope.registerPaint",
     "kind": "instanceMember",
@@ -27604,6 +27630,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "message_event"
   },
   {
+    "ownProperty": true,
     "featureId": "postmessage",
     "compatKey": "api.DedicatedWorkerGlobalScope.postMessage",
     "kind": "instanceMember",
@@ -28932,6 +28959,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "requestAnimationFrame"
   },
   {
+    "ownProperty": true,
     "featureId": "request-animation-frame-workers",
     "compatKey": "api.DedicatedWorkerGlobalScope.cancelAnimationFrame",
     "kind": "instanceMember",
@@ -28939,6 +28967,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "cancelAnimationFrame"
   },
   {
+    "ownProperty": true,
     "featureId": "request-animation-frame-workers",
     "compatKey": "api.DedicatedWorkerGlobalScope.requestAnimationFrame",
     "kind": "instanceMember",
@@ -31613,6 +31642,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "activate_event"
   },
   {
+    "ownProperty": true,
     "featureId": "service-workers",
     "compatKey": "api.ServiceWorkerGlobalScope.clients",
     "kind": "instanceMember",
@@ -31644,6 +31674,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "message_event"
   },
   {
+    "ownProperty": true,
     "featureId": "service-workers",
     "compatKey": "api.ServiceWorkerGlobalScope.registration",
     "kind": "instanceMember",
@@ -31651,6 +31682,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "registration"
   },
   {
+    "ownProperty": true,
     "featureId": "service-workers",
     "compatKey": "api.ServiceWorkerGlobalScope.serviceWorker",
     "kind": "instanceMember",
@@ -31658,6 +31690,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "serviceWorker"
   },
   {
+    "ownProperty": true,
     "featureId": "service-workers",
     "compatKey": "api.ServiceWorkerGlobalScope.skipWaiting",
     "kind": "instanceMember",
@@ -32234,6 +32267,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "SharedWorkerGlobalScope"
   },
   {
+    "ownProperty": true,
     "featureId": "shared-workers",
     "compatKey": "api.SharedWorkerGlobalScope.close",
     "kind": "instanceMember",
@@ -32249,6 +32283,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "connect_event"
   },
   {
+    "ownProperty": true,
     "featureId": "shared-workers",
     "compatKey": "api.SharedWorkerGlobalScope.name",
     "kind": "instanceMember",

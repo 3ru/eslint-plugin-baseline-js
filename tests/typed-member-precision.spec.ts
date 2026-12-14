@@ -236,6 +236,141 @@ describe("typed member compatibility ownership", () => {
     expect(messages.map(({ line }) => line)).toEqual([3, 5, 7, 9]);
   });
 
+  it("reports DOM accessors on the Object.assign target", async () => {
+    const features = ["speculation-rules", "dialog-closedby"];
+    const messages = await lint(
+      `
+      declare global { interface PerformanceNavigationTiming { readonly activationStart: number } }
+      declare const timing: PerformanceNavigationTiming;
+      const defaults: { activationStart: number } = { activationStart: 0 };
+      Object.assign(defaults, timing).activationStart;
+      Object.assign({}, timing).activationStart;
+      Object.assign(timing, { label: "navigation" }).activationStart;
+      const dialog: HTMLDialogElement = Object.assign(document.createElement("dialog"), {
+        closedBy: "any",
+      });
+      dialog.closedBy;
+      function read(value = timing.activationStart) {
+        const timing = Object.assign({}, entry);
+        return [value, timing.activationStart];
+      }
+      declare const entry: PerformanceNavigationTiming;
+      const json: PerformanceNavigationTiming = timing.toJSON();
+      Object.assign({}, json).activationStart;
+      const current = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming;
+      Object.assign({}, current).activationStart;
+      current.activationStart;
+    `,
+      {
+        available: reportingPolicyFor(...features),
+        includeWebApis: { preset: "type-aware", only: features },
+        includeJsBuiltins: false,
+      },
+    );
+    expect(
+      messages.map(({ line, message }) => [line, message.match(/Feature ID: ([\w-]+)\./)?.[1]]),
+    ).toEqual([
+      [7, "speculation-rules"],
+      [11, "dialog-closedby"],
+      [12, "speculation-rules"],
+      [18, "speculation-rules"],
+      [21, "speculation-rules"],
+    ]);
+  });
+
+  it("keeps library members on copies even when the program redeclares them", async () => {
+    const messages = await lint(
+      `
+      interface PageLocation extends Location { readonly ancestorOrigins: DOMStringList }
+      const source: PageLocation = location;
+      Object.assign({}, source).ancestorOrigins;
+
+      interface Visibility { checkVisibility(options?: CheckVisibilityOptions): boolean }
+      interface Panel extends HTMLDivElement, Visibility {}
+      const panel: Panel = document.createElement("div");
+      Object.defineProperty(panel, "checkVisibility", {
+        enumerable: true, value: panel.checkVisibility.bind(panel),
+      });
+      function copy<T extends object>(source: T) { return { ...source }; }
+      copy(panel).checkVisibility();
+      Object.assign({}, panel).checkVisibility();
+      const defaults: { checkVisibility?: () => boolean } = {};
+      function merge<T extends object, U extends object>(a: T, b: U) { return { ...a, ...b }; }
+      merge(defaults, panel).checkVisibility();
+      const fallback: { ancestorOrigins: DOMStringList } = { ancestorOrigins: source.ancestorOrigins };
+      merge(fallback, source).ancestorOrigins;
+      const overrides: Partial<{ checkVisibility(): boolean }> = {};
+      merge(overrides, panel).checkVisibility();
+      const methods: Visibility = { checkVisibility: () => false };
+      merge(methods, panel).checkVisibility();
+      merge(panel, methods).checkVisibility();
+      class Prototype { checkVisibility() { return false; } }
+      const inherited: Visibility = new Prototype();
+      merge(panel, inherited).checkVisibility();
+      merge(panel, overrides).checkVisibility();
+      function bind<T extends HTMLDivElement>(element: T, patch?: Visibility) {
+        const { checkVisibility } = element;
+        const bound = { checkVisibility: checkVisibility.bind(element) };
+        const result: T = { ...element, ...bound, ...patch };
+        return result.checkVisibility();
+      }
+    `,
+      {
+        available: 2020,
+        includeWebApis: { preset: "type-aware", only: ["location", "check-visibility"] },
+        includeJsBuiltins: false,
+      },
+    );
+    expect(messages.map(({ line }) => line)).toEqual([
+      4, 10, 13, 14, 17, 18, 19, 21, 23, 27, 28, 33,
+    ]);
+  });
+
+  it("ignores generic spread copies and reports the original DOM element", async () => {
+    const features = ["html-setters", "sanitizer", "input-color-alpha"];
+    const messages = await lint(
+      `
+      interface Formatter { setHTML(markup: string): string }
+      const formatter: Formatter = { setHTML(markup) { return markup.toUpperCase(); } };
+      function format<T extends HTMLDivElement>(source: T, methods: Formatter) {
+        ({ ...source, ...methods }).setHTML("inline");
+        const snapshot = { ...source, ...methods };
+        snapshot.setHTML("stored");
+        return snapshot;
+      }
+      function copy<T extends object, U extends object>(source: T, extra: U) {
+        return { ...source, ...extra };
+      }
+      copy(document.createElement("div"), formatter).setHTML("copied");
+      type CanvasAlpha = { [K in "alpha"]: CanvasRenderingContext2DSettings[K] };
+      function readAlpha<T extends HTMLInputElement>(source: T, options: CanvasAlpha) {
+        return ({ ...source, ...options }).alpha;
+      }
+      const options: CanvasAlpha = { alpha: true };
+      copy(document.createElement("input"), options).alpha;
+      type Native = HTMLDivElement & { setHTML(markup: string): void };
+      declare const element: Native;
+      function identity<T extends Native>(value: T) { return value; }
+      identity(element).setHTML("native");
+    `,
+      {
+        available: reportingPolicyFor(...features),
+        includeWebApis: { preset: "type-aware", only: features },
+        includeJsBuiltins: false,
+      },
+    );
+    expect(
+      messages.map(({ line, column, message }) => [
+        line,
+        column,
+        message.match(/Feature ID: ([\w-]+)\./)?.[1],
+      ]),
+    ).toEqual([
+      [23, 25, "html-setters"],
+      [23, 25, "sanitizer"],
+    ]);
+  });
+
   it("keeps the literal-argument check when the program augments the native method", async () => {
     const messages = await lint(
       `

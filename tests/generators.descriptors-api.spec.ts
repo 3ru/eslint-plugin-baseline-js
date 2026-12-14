@@ -73,6 +73,28 @@ it("keeps Web IDL collection bindings distinct", () => {
     StringValue: ["value", "toString"],
     StringForm: ["toString"],
   })) {
-    expect(members.get(name), name).toEqual(new Set(expected));
+    expect(new Set(members.get(name)?.keys()), name).toEqual(new Set(expected));
   }
+});
+
+it("preserves own properties across partial interfaces, mixins and inheritance", () => {
+  const members = buildWebIdlInstanceMembers({
+    dom: parse(`
+      interface Entry { readonly attribute long started; };
+      partial interface Entry { [LegacyUnforgeable] readonly attribute long id; };
+      interface Detail : Entry {};
+      interface mixin Links { [LegacyUnforgeable] stringifier attribute USVString href; };
+      Detail includes Links;
+      [Global=Root] interface Root : Entry { readonly attribute long size; };
+      interface mixin Metadata { readonly attribute long version; };
+      Root includes Metadata;
+    `),
+  });
+  expect(members.get("Detail")?.get("started")).toBe("prototype");
+  expect(members.get("Detail")?.get("id")).toBe("own");
+  expect(members.get("Detail")?.get("toString")).toBe("own");
+  expect(members.get("Root")?.get("size")).toBe("own");
+  expect(members.get("Root")?.get("started")).toBe("prototype");
+  expect(members.get("Root")?.get("version")).toBe("own");
+  expect(members.get("Detail")?.get("unknown")).toBeUndefined();
 });

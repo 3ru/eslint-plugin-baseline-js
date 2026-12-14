@@ -61,7 +61,7 @@ export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Ru
   }
 
   const services = opt.typed ? getTypedParserServices(context) : undefined;
-  const typedMembers = services ? createTypedMemberResolver(services) : undefined;
+  const typedMembers = services ? createTypedMemberResolver(services, context) : undefined;
   const { direct, instances, properties } = opt.descriptors;
 
   for (const d of direct) {
