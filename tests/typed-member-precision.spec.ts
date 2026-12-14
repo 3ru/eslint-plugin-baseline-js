@@ -175,6 +175,9 @@ describe("typed member compatibility ownership", () => {
       "const second = patched;",
       "second.checkVisibility();",
       "Object.assign(patched, { id: 'test' }).checkVisibility();",
+      "function update<T extends { checkVisibility(): boolean }>(patch: T) {",
+      "  return Object.assign(element, patch).checkVisibility();",
+      "}",
     ];
     const messages = await lint(code.join("\n"), {
       available: reportingPolicyFor("check-visibility"),
@@ -182,6 +185,33 @@ describe("typed member compatibility ownership", () => {
       includeJsBuiltins: false,
     });
     expect(messages.map(({ line }) => line)).toEqual([4, 6, 8]);
+  });
+
+  it("reports a native method if an Object.assign source only sometimes replaces it", async () => {
+    const messages = await lint(
+      [
+        "declare const enabled: boolean, element: HTMLDivElement;",
+        "const custom = { checkVisibility: () => true };",
+        "Object.assign(element, enabled && custom).checkVisibility();",
+        "Object.assign(element, enabled ? custom : { id: 'test' }).checkVisibility();",
+        "const replacement: Pick<Element, 'checkVisibility'> = custom;",
+        "Object.assign(element, enabled ? replacement : custom).checkVisibility();",
+        "type Patch = { kind: 'custom'; checkVisibility(): boolean } | { kind: 'native'; id: string };",
+        "declare const patch: Patch;",
+        "const result = Object.assign(element, patch);",
+        "result.checkVisibility();",
+        "if (result.kind === 'native') result.checkVisibility();",
+        "if (result.kind === 'custom') result.checkVisibility();",
+        "const args: [Element, typeof replacement] = [element, replacement];",
+        "Object.assign(...args).checkVisibility();",
+      ].join("\n"),
+      {
+        available: reportingPolicyFor("check-visibility"),
+        includeWebApis: { preset: "type-aware", only: ["check-visibility"] },
+        includeJsBuiltins: false,
+      },
+    );
+    expect(messages.map(({ line }) => line)).toEqual([3, 4, 10, 11]);
   });
 
   it("retains the target's native methods when Object.assign only copies data", async () => {
@@ -192,6 +222,10 @@ describe("typed member compatibility ownership", () => {
         "values.toReversed();",
         "declare const div: HTMLDivElement, span: HTMLSpanElement;",
         "Object.assign(div, span).checkVisibility();",
+        "const array: number[] & Pick<number[], 'toReversed'> = [1, 2];",
+        "Object.assign([3], array).toReversed();",
+        "const view: HTMLDivElement & { checkVisibility(): boolean } = div;",
+        "Object.assign(span, view).checkVisibility();",
       ].join("\n"),
       {
         available: reportingPolicyFor("array-by-copy", "check-visibility"),
@@ -199,7 +233,7 @@ describe("typed member compatibility ownership", () => {
         includeJsBuiltins: { preset: "type-aware", only: ["array-by-copy"] },
       },
     );
-    expect(messages.map(({ line }) => line)).toEqual([3, 5]);
+    expect(messages.map(({ line }) => line)).toEqual([3, 5, 7, 9]);
   });
 
   it("keeps the literal-argument check when the program augments the native method", async () => {
@@ -500,11 +534,20 @@ describe("argument pattern receiver ownership", () => {
       conflicted.getContext('2d', { alpha: true });
       const mock: Pick<HTMLCanvasElement, "getContext"> = { getContext: () => null };
       Object.assign(canvas, mock).getContext("2d", { alpha: true });
+      declare const maybeMock: typeof mock | { label: string };
+      Object.assign(canvas, maybeMock).getContext("2d", { alpha: true });
       declare const ambiguous: HTMLCanvasElement & typeof mock;
       ambiguous.getContext("2d", { alpha: true });
       declare const gl: WebGL2RenderingContext;
       const extension: Record<"getExtension", (name: string) => null> = { getExtension: () => null };
       Object.assign(gl, extension).getExtension("EXT_sRGB");
+      declare const base: WebGLRenderingContextBase;
+      const methods: WebGLRenderingContextBase = Object.assign({}, base, {
+        getExtension: () => null,
+        getSupportedExtensions: () => ["EXT_sRGB"],
+      });
+      Object.assign(gl, methods).getExtension("EXT_sRGB");
+      Object.assign(gl, methods).getSupportedExtensions()?.includes("EXT_sRGB");
       declare const offscreen: OffscreenCanvas;
       offscreen.getContext('2d', { alpha: true });
       class CustomCanvas extends HTMLCanvasElement { getContext(_contextId: string, _options?: unknown) { return null; } }

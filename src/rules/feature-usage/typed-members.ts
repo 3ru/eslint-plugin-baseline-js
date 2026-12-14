@@ -93,9 +93,10 @@ export function createTypedMemberResolver(services: TypedParserServices): TypedM
     return { kind: "symbol", prop: `@@${symbol.getName()}`, escapedName: type.escapedName };
   }
 
-  function sourceSupplies(type: ts.Type, key: MemberKey): boolean {
-    if (type.isUnion()) return type.types.some((part) => sourceSupplies(part, key));
-    if (!memberDeclarations(type, key)) return false;
+  function sourceSupplies(type: ts.Type, branch: ts.IntersectionType, key: MemberKey): boolean {
+    const parts = type.isIntersection() ? type.types : [type];
+    if (!parts.every((part) => branch.types.includes(part)) || !memberDeclarations(type, key))
+      return false;
     // Object.assign leaves prototype methods behind. Dictionary types only describe data.
     for (const ancestor of libraryAncestry(type).values()) {
       if (constructsOwnType(ancestor.symbol) && memberDeclarations(ancestor, key)) return false;
@@ -103,35 +104,46 @@ export function createTypedMemberResolver(services: TypedParserServices): TypedM
     return true;
   }
 
-  function assignedMember(node: ts.Node, key: MemberKey): boolean {
+  function assignedMember(node: ts.Node, branch: ts.Type, key: MemberKey): boolean {
+    if (!branch.isIntersection()) return false;
     const seen = new Set<ts.Node>();
     while (!seen.has(node)) {
       seen.add(node);
       const { expression, arguments: args } = node as Partial<ts.CallExpression>;
       if (args && expression) {
-        if (args.length < 2) return false;
         const method = checker.getTypeAtLocation(expression).getSymbol();
-        if (method?.getName() !== "assign" || !isLibraryMemberOf(method, "ObjectConstructor"))
+        if (
+          !args.length ||
+          method?.getName() !== "assign" ||
+          !isLibraryMemberOf(method, "ObjectConstructor")
+        )
           return false;
-        if (args.slice(1).some((source) => sourceSupplies(checker.getTypeAtLocation(source), key)))
-          return true;
+        const signature = checker.getResolvedSignature(node as ts.CallExpression);
+        if (!signature) return false;
+        for (const source of signature.getParameters().slice(1)) {
+          const types = typeBranches(checker.getTypeOfSymbolAtLocation(source, node));
+          if (types.some((type) => sourceSupplies(type, branch, key))) return true;
+        }
         node = args[0];
         continue;
       }
       const declaration = checker.getSymbolAtLocation(node)?.valueDeclaration;
       const initializer = (declaration as ts.HasExpressionInitializer | undefined)?.initializer;
       const next = initializer ?? expression;
-      if (!next || checker.getTypeAtLocation(node) !== checker.getTypeAtLocation(next))
+      if (!next) return false;
+      const type = checker.getTypeAtLocation(next);
+      if (
+        type !== checker.getTypeAtLocation(node) &&
+        !(type.isUnion() && type.types.includes(branch))
+      )
         return false;
       node = next;
     }
     return false;
   }
 
-  function receiverBranches(member: MemberExpression, key: MemberKey): readonly ts.Type[] {
-    const node = esTreeNodeToTSNodeMap.get(member.object);
-    if (!node) return [];
-    let type = checker.getNonNullableType(checker.getTypeAtLocation(node));
+  function typeBranches(input: ts.Type): readonly ts.Type[] {
+    let type = checker.getNonNullableType(input);
     const seen = new Set<ts.Type>();
     while (!seen.has(type)) {
       seen.add(type);
@@ -139,9 +151,7 @@ export function createTypedMemberResolver(services: TypedParserServices): TypedM
       if (!constraint || constraint === type) break;
       type = checker.getNonNullableType(constraint);
     }
-    const branches = type.isUnion() ? type.types : [type];
-    if (branches.some((branch) => branch.isIntersection()) && assignedMember(node, key)) return [];
-    return branches;
+    return type.isUnion() ? type.types : [type];
   }
 
   function memberDeclarations(
@@ -367,23 +377,28 @@ export function createTypedMemberResolver(services: TypedParserServices): TypedM
       if (!key) return [];
       const descriptorsByOwner = instanceDescriptors.get(key.prop);
       if (!descriptorsByOwner) return [];
+      const node = esTreeNodeToTSNodeMap.get(member.object);
+      if (!node) return [];
       const selected = new Set<InstanceMemberDescriptor>();
-      for (const branch of receiverBranches(member, key)) {
-        for (const descriptor of selectForBranch(branch, key, descriptorsByOwner)) {
-          selected.add(descriptor);
-        }
+      for (const branch of typeBranches(checker.getTypeAtLocation(node))) {
+        const descriptors = selectForBranch(branch, key, descriptorsByOwner);
+        if (!descriptors.length) continue;
+        if (assignedMember(node, branch, key)) continue;
+        for (const descriptor of descriptors) selected.add(descriptor);
       }
       return [...selected];
     },
     provesOwner(member, iface) {
       const key = memberKey(member);
-      if (!key) return false;
-      const branches = receiverBranches(member, key);
+      const node = esTreeNodeToTSNodeMap.get(member.object);
+      if (!key || !node) return false;
+      const branches = typeBranches(checker.getTypeAtLocation(node));
       return (
         branches.length > 0 &&
         branches.every((branch) => {
           const native = nativeMember(branch, key, (name) => name === iface);
-          if (!native || native.describedElsewhere) return false;
+          if (!native || native.describedElsewhere || assignedMember(node, branch, key))
+            return false;
           // A mapped type such as Pick can reuse a native declaration for a custom method.
           for (const part of programParts(branch)) {
             if (!extendsLibraryType(part, native.owner) && memberDeclarations(part, key))
