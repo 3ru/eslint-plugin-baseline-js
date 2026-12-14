@@ -3,18 +3,9 @@ import os from "node:os";
 import { join } from "node:path";
 import { ESLint } from "eslint";
 import ts from "typescript";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, onTestFinished } from "vitest";
 import { reportingPolicyFor } from "./utils/policy";
-import { createTypedFixture, lintTypedFixture } from "./utils/typed-fixture";
-
-async function ensureTsParser(): Promise<unknown | null> {
-  try {
-    const p = await import("@typescript-eslint/parser");
-    return p.default;
-  } catch {
-    return null;
-  }
-}
+import { createTypedFixture, lintTypedFixture, typedLanguageOptions } from "./utils/typed-fixture";
 
 describe("typed builtins detection (Intl.Locale, Iterator, Uint8Array instance)", () => {
   it("reports standard builtins and iterator members that the program declares", async () => {
@@ -172,13 +163,8 @@ describe("typed builtins detection (Intl.Locale, Iterator, Uint8Array instance)"
   });
 
   it("reports resizable-buffers (SharedArrayBuffer options) only when typed is available", async () => {
-    const tsParser = await ensureTsParser();
-    if (!tsParser) {
-      expect(true).toBe(true);
-      return;
-    }
-
     const tmp = await fs.mkdtemp(join(os.tmpdir(), "baseline-js-typed-sab-"));
+    onTestFinished(() => fs.rm(tmp, { recursive: true, force: true }));
     const tsconfigPath = join(tmp, "tsconfig.json");
     const srcDir = join(tmp, "src");
     await fs.mkdir(srcDir);
@@ -204,20 +190,14 @@ describe("typed builtins detection (Intl.Locale, Iterator, Uint8Array instance)"
     await fs.writeFile(samplePath, code, "utf8");
 
     const plugin = (await import("../dist/index.mjs")).default;
-    const flatConfigPath = join(tmp, "eslint.config.mjs");
-    await fs.writeFile(flatConfigPath, "export default [{}]\n", "utf8");
-
     // Typed-aware run → should report
     const eslintTyped = new ESLint({
       cwd: tmp,
-      overrideConfigFile: flatConfigPath,
+      overrideConfigFile: true,
       overrideConfig: [
         {
           files: ["**/*.ts"],
-          languageOptions: {
-            parser: tsParser,
-            parserOptions: { project: [tsconfigPath], tsconfigRootDir: tmp },
-          },
+          languageOptions: typedLanguageOptions(tmp),
           plugins: { "baseline-js": plugin },
           rules: {
             "baseline-js/use-baseline": [
@@ -240,7 +220,7 @@ describe("typed builtins detection (Intl.Locale, Iterator, Uint8Array instance)"
     // Non-typed (safe preset) run → should not report due to typedOnly gating
     const eslintUntyped = new ESLint({
       cwd: tmp,
-      overrideConfigFile: flatConfigPath,
+      overrideConfigFile: true,
       overrideConfig: [
         {
           files: ["**/*.ts"],
@@ -268,13 +248,8 @@ describe("typed builtins detection (Intl.Locale, Iterator, Uint8Array instance)"
   }, 20000);
 
   it("reports Map/WeakMap getOrInsert only when typed declarations are available", async () => {
-    const tsParser = await ensureTsParser();
-    if (!tsParser) {
-      expect(true).toBe(true);
-      return;
-    }
-
     const tmp = await fs.mkdtemp(join(os.tmpdir(), "baseline-js-typed-getorinsert-"));
+    onTestFinished(() => fs.rm(tmp, { recursive: true, force: true }));
     const tsconfigPath = join(tmp, "tsconfig.json");
     const srcDir = join(tmp, "src");
     await fs.mkdir(srcDir);
@@ -340,19 +315,13 @@ describe("typed builtins detection (Intl.Locale, Iterator, Uint8Array instance)"
     await fs.writeFile(ambientPath, ambient, "utf8");
 
     const plugin = (await import("../dist/index.mjs")).default;
-    const flatConfigPath = join(tmp, "eslint.config.mjs");
-    await fs.writeFile(flatConfigPath, "export default [{}]\n", "utf8");
-
     const eslintTyped = new ESLint({
       cwd: tmp,
-      overrideConfigFile: flatConfigPath,
+      overrideConfigFile: true,
       overrideConfig: [
         {
           files: ["**/*.ts"],
-          languageOptions: {
-            parser: tsParser,
-            parserOptions: { project: [tsconfigPath], tsconfigRootDir: tmp },
-          },
+          languageOptions: typedLanguageOptions(tmp),
           plugins: { "baseline-js": plugin },
           rules: {
             "baseline-js/use-baseline": [
@@ -374,7 +343,7 @@ describe("typed builtins detection (Intl.Locale, Iterator, Uint8Array instance)"
 
     const eslintUntyped = new ESLint({
       cwd: tmp,
-      overrideConfigFile: flatConfigPath,
+      overrideConfigFile: true,
       overrideConfig: [
         {
           files: ["**/*.js"],

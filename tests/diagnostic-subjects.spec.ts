@@ -1,7 +1,6 @@
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import parser from "@typescript-eslint/parser";
 import { ESLint } from "eslint";
 import ts from "typescript";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
@@ -14,7 +13,7 @@ import {
   reportingPolicyFor,
   reportingPolicyForCompat,
 } from "./utils/policy";
-import { createTypedFixture, lintTypedFixture } from "./utils/typed-fixture";
+import { createTypedFixture, lintTypedFixture, typedLanguageOptions } from "./utils/typed-fixture";
 
 const setCode = [
   "const left = new Set([1, 2]);",
@@ -51,14 +50,7 @@ async function lint(code: string, options: CommonRuleOptions, typed = false) {
       languageOptions: {
         ecmaVersion: "latest",
         sourceType: "script",
-        ...(typed && {
-          parser,
-          parserOptions: {
-            project: "./tsconfig.json",
-            tsconfigRootDir: root,
-            disallowAutomaticSingleRunInference: true,
-          },
-        }),
+        ...(typed && typedLanguageOptions(root)),
       },
       plugins: { "baseline-js": plugin },
       rules: { "baseline-js/use-baseline": ["error", options] },

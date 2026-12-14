@@ -10,7 +10,20 @@ describe.each([
   { name: "Web Worker", lib: "WebWorker", declaration: "lib.webworker.d.ts" },
 ])("Web API $name declaration corpus", ({ name, lib, declaration }) => {
   it("detects declared instance members on direct, nullable, generic and inherited receivers", async () => {
-    const fixture = await createTypedFixture("", { lib: ["ES2023", lib] });
+    // Generate and lint the same declarations even when the compilers bundle different Web APIs.
+    const packageName = `@typescript/lib-${lib.toLowerCase()}`;
+    const libraryFile = new URL(import.meta.resolve(`typescript/lib/${declaration}`));
+    const fixture = await createTypedFixture("", {
+      lib: ["ES2023", lib],
+      libReplacement: true,
+      files: {
+        [`node_modules/${packageName}/package.json`]: JSON.stringify({
+          name: packageName,
+          types: declaration,
+        }),
+        [`node_modules/${packageName}/${declaration}`]: await fs.readFile(libraryFile, "utf8"),
+      },
+    });
     try {
       const declarationProgram = ts.createProgram([fixture.samplePath], fixture.compilerOptions);
       const checker = declarationProgram.getTypeChecker();

@@ -1,9 +1,24 @@
 import { promises as fs } from "node:fs";
 import os from "node:os";
 import { dirname, join } from "node:path";
+import parser, { type ParserOptions } from "@typescript-eslint/parser";
 import { ESLint } from "eslint";
 import ts from "typescript";
 import type { CommonRuleOptions } from "../../src/config";
+
+const backend = process.env.BASELINE_TEST_BACKEND ?? "classic";
+if (backend !== "classic" && backend !== "tsgo") {
+  throw new Error(`Unknown test backend: ${backend}`);
+}
+
+export function typedLanguageOptions(tsconfigRootDir: string) {
+  const parserOptions = {
+    tsconfigRootDir,
+    projectService: backend === "tsgo" ? { EXPERIMENTAL_backend: "tsgo" } : true,
+    disallowAutomaticSingleRunInference: true,
+  } satisfies ParserOptions;
+  return { parser, parserOptions };
+}
 
 export async function createTypedFixture(
   source: string,
@@ -11,19 +26,21 @@ export async function createTypedFixture(
     target = "ES2023",
     lib = [target, "DOM"],
     libReplacement,
-    allowJs,
+    sample = "sample.ts",
+    allowJs = sample === "sample.js",
     files = {},
   }: {
     target?: "ES2023" | "ESNext";
     lib?: string[];
     libReplacement?: boolean;
+    sample?: "sample.ts" | "sample.js";
     allowJs?: boolean;
     files?: Record<string, string>;
   } = {},
 ) {
   const root = await fs.mkdtemp(join(os.tmpdir(), "baseline-js-typed-fixture-"));
   try {
-    const samplePath = join(root, "sample.ts");
+    const samplePath = join(root, sample);
     const tsconfigPath = join(root, "tsconfig.json");
     const config = {
       compilerOptions: {
@@ -38,7 +55,7 @@ export async function createTypedFixture(
         skipLibCheck: true,
         types: [],
       },
-      include: ["sample.ts"],
+      include: [sample],
     };
     await fs.writeFile(samplePath, `${source}\nexport {};\n`);
     for (const [path, contents] of Object.entries(files)) {
@@ -54,7 +71,7 @@ export async function createTypedFixture(
           .join("\n"),
       );
     }
-    return { root, samplePath, tsconfigPath, compilerOptions: parsed.options };
+    return { root, samplePath, compilerOptions: parsed.options };
   } catch (error) {
     await fs.rm(root, { recursive: true, force: true });
     throw error;
@@ -64,23 +81,14 @@ export async function createTypedFixture(
 export type TypedFixture = Awaited<ReturnType<typeof createTypedFixture>>;
 
 export async function lintTypedFixture(fixture: TypedFixture, options: CommonRuleOptions) {
-  const parser = (await import("@typescript-eslint/parser")).default;
   const plugin = (await import("../../dist/index.mjs")).default;
   const eslint = new ESLint({
     cwd: fixture.root,
     overrideConfigFile: true,
     overrideConfig: [
       {
-        files: ["**/*.ts"],
-        languageOptions: {
-          parser,
-          parserOptions: {
-            project: [fixture.tsconfigPath],
-            tsconfigRootDir: fixture.root,
-            // Repeated option checks are separate lint passes, not an autofix cycle.
-            disallowAutomaticSingleRunInference: true,
-          },
-        },
+        files: ["**/*.{js,ts}"],
+        languageOptions: typedLanguageOptions(fixture.root),
         plugins: { "baseline-js": { meta: plugin.meta, rules: plugin.rules } },
         rules: { "baseline-js/use-baseline": ["error", options] },
       },
