@@ -17,6 +17,20 @@ const apiDescs = [];
 /** @type {import('../../src/baseline/types').GeneratedDescriptor[]} */
 const jsbiDescs = [];
 
+const webIdl = await parseAll();
+const htmlConstructors = new Set();
+for (const definition of Object.values(webIdl).flat()) {
+  if (definition.type !== "interface") continue;
+  for (const member of definition.members) {
+    if (
+      member.type === "constructor" &&
+      member.extAttrs.some((attr) => attr.name === "HTMLConstructor")
+    ) {
+      htmlConstructors.add(definition.name);
+    }
+  }
+}
+
 for (const [id, f] of Object.entries(wfFeatures)) {
   if (f.kind !== "feature") continue;
   const cfs = Array.isArray(f.compat_features) ? f.compat_features : [];
@@ -25,6 +39,7 @@ for (const [id, f] of Object.entries(wfFeatures)) {
   // Web API (api.*)
   for (const key of cfs) {
     for (const pattern of classifyWebApiCompatFeature(key)) {
+      if (pattern.kind === "newIdent" && htmlConstructors.has(pattern.name)) continue;
       apiDescs.push({ featureId: id, compatKey: key, ...pattern });
     }
   }
@@ -104,7 +119,7 @@ function writeTs(outPath, name, arr) {
   writeFileSync(outPath, body, "utf-8");
 }
 
-const webIdlInstanceMembers = buildWebIdlInstanceMembers(await parseAll());
+const webIdlInstanceMembers = buildWebIdlInstanceMembers(webIdl);
 /** @type {import("../../src/baseline/types").GeneratedDescriptor[]} */
 const dedupedApiDescs = canonicalizeDescriptors(apiDescs).map((descriptor) => {
   if (

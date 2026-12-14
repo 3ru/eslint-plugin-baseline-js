@@ -147,6 +147,11 @@ describe("Web API generation: legacy factories and constructor options", () => {
     });
   }
 
+  it("does not count direct HTML constructor calls as customized built-in elements", async () => {
+    const code = "new HTMLElement(); new HTMLButtonElement(); new window.HTMLImageElement();";
+    expect(await lint(code, "customized-built-in-elements")).toEqual([]);
+  });
+
   it("detects SharedWorker extendedLifetime literal options", async () => {
     const featureId = "shared-workers-extended-lifetime";
     for (const code of [
