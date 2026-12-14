@@ -1,9 +1,10 @@
 import { promises as fs } from "node:fs";
 import ts from "typescript";
 import { describe, expect, it } from "vitest";
+import { getIncludedDescriptors } from "../src/baseline/loader";
 import type { CommonRuleOptions } from "../src/config";
 import { lintWithBaseline } from "./helpers";
-import { reportingPolicyFor } from "./utils/policy";
+import { compatYearPolicyMessage, reportingPolicyFor } from "./utils/policy";
 import { createTypedFixture, lintTypedFixture } from "./utils/typed-fixture";
 
 async function lint(code: string, options: CommonRuleOptions) {
@@ -69,9 +70,7 @@ describe("typed member compatibility ownership", () => {
   });
 
   it("preserves exact ownership through aliases, inheritance and constraints", async () => {
-    expect(
-      await lint(
-        `
+    const code = `
       type Alias = Range;
       declare const alias: Alias;
       alias.collapsed;
@@ -81,13 +80,24 @@ describe("typed member compatibility ownership", () => {
       class DerivedRange extends Range {}
       new DerivedRange().collapsed;
       function constrained<T extends Range>(range: T) { range.collapsed; }
-    `,
-        {
-          available: 2020,
-          includeWebApis: { preset: "type-aware", only: ["selection-api"] },
-        },
-      ),
-    ).toEqual([]);
+    `;
+    const options: CommonRuleOptions = {
+      available: 0,
+      includeWebApis: { preset: "type-aware", only: ["selection-api"] },
+    };
+    const messages = await lint(code, options);
+    const expected = compatYearPolicyMessage(
+      "selection-api",
+      "api.Range.collapsed",
+      0,
+      "The 'collapsed' member of Range instances",
+    );
+    expect(
+      messages
+        .filter(({ message }) => message.endsWith("Feature ID: selection-api."))
+        .map(({ line, message }) => [line, message]),
+    ).toEqual([4, 7, 9, 10].map((line) => [line, expected]));
+    expect(await lint(code, { ...options, available: 2020 })).toEqual([]);
   });
 
   it("resolves each union branch before applying the target", async () => {
@@ -97,28 +107,29 @@ describe("typed member compatibility ownership", () => {
       concrete.collapsed;
       declare const abstract: Range | AbstractRange;
       abstract.collapsed;
+      function constrained<T extends Range | AbstractRange>(find: () => T) { find().collapsed; }
     `,
       {
         available: 2020,
         includeWebApis: { preset: "type-aware", only: ["selection-api"] },
       },
     );
-    expect(messages).toHaveLength(1);
+    expect(messages.map((message) => message.line)).toEqual([5, 6]);
     expect(messages[0].message).toBe(
       "The 'collapsed' member of AbstractRange instances does not meet your Baseline 2020 target. Its Baseline year is 2021. Feature ID: selection-api.",
     );
-    expect(messages[0].line).toBe(5);
+    expect(messages[1].message).toBe(messages[0].message);
   });
 
-  it("rejects own overrides and conflicting intersections while keeping inherited members", async () => {
+  it("rejects own overrides while keeping inherited and restated members", async () => {
     const messages = await lint(
       `
       class CustomElement extends HTMLElement { checkVisibility() { return true; } }
       declare const element: CustomElement;
       element.checkVisibility();
       element.getRootNode();
-      declare const conflicting: Element & { checkVisibility(): boolean };
-      conflicting.checkVisibility();
+      declare const restated: Element & { checkVisibility(): boolean };
+      restated.checkVisibility();
       declare const harmless: Element & { marker: true };
       harmless.checkVisibility();
     `,
@@ -134,7 +145,93 @@ describe("typed member compatibility ownership", () => {
       ]),
     ).toEqual([
       [5, "shadow-dom"],
+      [7, "check-visibility"],
       [9, "check-visibility"],
+    ]);
+    expect(messages[1]).toMatchObject({ line: 7, column: 16, endLine: 7, endColumn: 31 });
+  });
+
+  it("skips methods supplied by Object.assign even when their types match the native method", async () => {
+    const code = [
+      "declare const element: Element;",
+      "const custom: Pick<Element, 'checkVisibility'> = { checkVisibility: () => true };",
+      "declare const restated: Element & typeof custom;",
+      "restated.checkVisibility();",
+      "Object.assign(element, custom).checkVisibility();",
+      "Object.assign(element, { label: 'custom' }).checkVisibility();",
+      "declare const local: { assign(element: Element, source: typeof custom): Element };",
+      "local.assign(element, custom).checkVisibility();",
+      "const patched = Object.assign(element, custom);",
+      "patched.checkVisibility();",
+      "const assign = Object.assign;",
+      "assign(element, custom).checkVisibility();",
+      "declare const target: HTMLDivElement | HTMLSpanElement;",
+      "Object.assign(target, custom).checkVisibility();",
+      "const alias = (Object.assign(target, custom));",
+      "alias.checkVisibility();",
+      "Object.assign(element, custom)!.checkVisibility();",
+      "const wrapped = Object.assign(element, custom) satisfies Element;",
+      "wrapped.checkVisibility();",
+      "const second = patched;",
+      "second.checkVisibility();",
+      "Object.assign(patched, { id: 'test' }).checkVisibility();",
+    ];
+    const messages = await lint(code.join("\n"), {
+      available: reportingPolicyFor("check-visibility"),
+      includeWebApis: { preset: "type-aware", only: ["check-visibility"] },
+      includeJsBuiltins: false,
+    });
+    expect(messages.map(({ line }) => line)).toEqual([4, 6, 8]);
+  });
+
+  it("retains the target's native methods when Object.assign only copies data", async () => {
+    const messages = await lint(
+      [
+        "class Numbers extends Array<number> {}",
+        "const values = Object.assign([1, 2], new Numbers(3, 4));",
+        "values.toReversed();",
+        "declare const div: HTMLDivElement, span: HTMLSpanElement;",
+        "Object.assign(div, span).checkVisibility();",
+      ].join("\n"),
+      {
+        available: reportingPolicyFor("array-by-copy", "check-visibility"),
+        includeWebApis: { preset: "type-aware", only: ["check-visibility"] },
+        includeJsBuiltins: { preset: "type-aware", only: ["array-by-copy"] },
+      },
+    );
+    expect(messages.map(({ line }) => line)).toEqual([3, 5]);
+  });
+
+  it("keeps the literal-argument check when the program augments the native method", async () => {
+    const messages = await lint(
+      `
+      declare global {
+        interface HTMLCanvasElement {
+          getContext(contextId: "2d", options?: CanvasRenderingContext2DSettings): CanvasRenderingContext2D | null;
+        }
+        interface WebGL2RenderingContext {
+          getExtension(name: "OVR_multiview2"): object | null;
+          getExtension(name: string): any;
+        }
+      }
+      declare var canvas: HTMLCanvasElement;
+      canvas.getContext("2d", { colorSpace: "display-p3" });
+      declare var gl: WebGL2RenderingContext;
+      gl.getExtension("OVR_multiview2");
+    `,
+      {
+        available: 0,
+        includeWebApis: {
+          preset: "type-aware",
+          only: ["canvas-2d-color-management", "ovr-multiview2"],
+        },
+      },
+    );
+    expect(
+      messages.map(({ line, message }) => [line, message.match(/Feature ID: ([\w-]+)\./)?.[1]]),
+    ).toEqual([
+      [12, "canvas-2d-color-management"],
+      [14, "ovr-multiview2"],
     ]);
   });
 
@@ -154,9 +251,20 @@ describe("typed member compatibility ownership", () => {
     expect(messages[0].message).toContain("Feature ID: check-visibility.");
   });
 
-  it("retains native overloads and narrowed inherited properties", async () => {
+  it("retains native overloads, narrowed inherited properties and members that are also globals", async () => {
     const messages = await lint(
-      "declare var anchor: HTMLAnchorElement;\nanchor.addEventListener;\ndeclare var data: CDATASection;\ndata.ownerDocument;\ndata.textContent;",
+      [
+        "declare var anchor: HTMLAnchorElement;",
+        "anchor.addEventListener;",
+        "declare var data: CDATASection;",
+        "data.ownerDocument;",
+        "data.textContent;",
+        "window.addEventListener;",
+        "interface AppState { ready: boolean } declare var AppState: { new (): AppState };",
+        "Object.assign(window, new AppState()).addEventListener;",
+        "declare var link: HTMLAnchorElement & GlobalEventHandlers;",
+        "link.addEventListener;",
+      ].join("\n"),
       {
         available: 0,
         includeWebApis: { preset: "type-aware", only: ["events", "dom"] },
@@ -171,18 +279,110 @@ describe("typed member compatibility ownership", () => {
       [2, "events"],
       [4, "dom"],
       [5, "dom"],
+      [6, "events"],
+      [8, "events"],
+      [10, "events"],
     ]);
+  });
+
+  it("abstains when the interface of a global object also owns the member", async () => {
+    const statements = [
+      "declare var element: Element, scrollTarget: Element & Window;",
+      "element.scrollTo;",
+      "scrollTarget.scrollTo;",
+      "scrollTarget.scrollLeft;",
+      "declare var port: MessagePort, windowPort: MessagePort & Window;",
+      "port.postMessage;",
+      "windowPort.postMessage;",
+      "windowPort.start;",
+      "declare var track: TextTrack, agentTrack: TextTrack & Navigator;",
+      "track.language;",
+      "agentTrack.language;",
+      "agentTrack.mode;",
+    ];
+    const messages = await lint(statements.join("\n"), {
+      available: 0,
+      includeWebApis: {
+        preset: "type-aware",
+        only: ["scroll-elements", "channel-messaging", "text-tracks"],
+      },
+    });
+    expect(messages.map(({ line }) => statements[line - 1])).toEqual([
+      "element.scrollTo;",
+      "scrollTarget.scrollLeft;",
+      "port.postMessage;",
+      "windowPort.start;",
+      "track.language;",
+      "agentTrack.mode;",
+    ]);
+  });
+
+  it("reports a member that has the name of another interface's constructor entry", async () => {
+    const messages = await lint("declare var page: Document & URL;\npage.URL;", {
+      available: 0,
+      includeWebApis: { preset: "type-aware", only: ["dom"] },
+    });
+    expect(messages.map(({ line }) => line)).toEqual([2]);
+  });
+
+  it("lists no member of a global object under an interface that the object extends", async () => {
+    const fixture = await createTypedFixture("", { target: "ESNext" });
+    try {
+      const checker = ts
+        .createProgram([fixture.samplePath], fixture.compilerOptions)
+        .getTypeChecker();
+      const ancestors = new Map<string, Set<string>>();
+      const ancestorsOf = (owner: string) => {
+        let names = ancestors.get(owner);
+        if (names) return names;
+        names = new Set();
+        ancestors.set(owner, names);
+        const symbol = checker.resolveName(owner, undefined, ts.SymbolFlags.Interface, false);
+        const pending = symbol ? [checker.getDeclaredTypeOfSymbol(symbol)] : [];
+        for (const type of pending) {
+          for (const base of type.isClassOrInterface() ? checker.getBaseTypes(type) : []) {
+            if (names.has(base.symbol.name)) continue;
+            names.add(base.symbol.name);
+            pending.push(base);
+          }
+        }
+        return names;
+      };
+      const descriptors = getIncludedDescriptors({ webApis: true, jsBuiltins: true });
+      const hidden = descriptors.flatMap((member) => {
+        if (member.kind !== "member" || !member.compatKey) return [];
+        const extended = ancestorsOf(member.compatKey.split(".")[1]);
+        return descriptors
+          .filter(
+            (entry) =>
+              entry.kind === "instanceMember" &&
+              entry.prop === member.prop &&
+              extended.has(entry.iface),
+          )
+          .map((entry) => `${member.compatKey} hides ${entry.compatKey}`);
+      });
+      expect(ancestors.get("Window")).toContain("EventTarget");
+      expect(hidden).toEqual([]);
+    } finally {
+      await fs.rm(fixture.root, { recursive: true, force: true });
+    }
   });
 
   it("detects native iterator methods independently of the Iterator.from call", async () => {
     const messages = await lint(
-      "var iterator = Iterator.from([1, 2]);\niterator.map(value => value + 1);\n[1, 2].values().map(value => value + 1);",
+      [
+        "var iterator = Iterator.from([1, 2]);",
+        "iterator.map(value => value + 1);",
+        "[1, 2].values().map(value => value + 1);",
+        "class Counter extends Iterator<number> { next(): IteratorResult<number, undefined> { return { value: 1, done: false }; } }",
+        "new Counter().map(value => value + 1);",
+      ].join("\n"),
       {
         available: reportingPolicyFor("iterator-methods"),
         includeJsBuiltins: { preset: "type-aware", only: ["iterator-methods"] },
       },
     );
-    expect(messages.map((message) => message.line)).toEqual([1, 2, 3]);
+    expect(messages.map((message) => message.line)).toEqual([1, 2, 3, 5]);
     expect(
       messages
         .slice(1)
@@ -257,6 +457,20 @@ describe("argument pattern receiver ownership", () => {
     expect(messages[0]).toMatchObject({ column: 1, endColumn: 41, endLine: 2 });
   });
 
+  it("reports a literal argument when every union branch has the native method", async () => {
+    const messages = await lint(
+      [
+        "declare const gl: WebGLRenderingContext | WebGL2RenderingContext;",
+        "gl.getExtension('EXT_sRGB');",
+        "gl.getSupportedExtensions()?.includes('EXT_sRGB');",
+        "declare const canvas: HTMLCanvasElement | (HTMLCanvasElement & { owner: string });",
+        "canvas.getContext('2d', { alpha: true });",
+      ].join("\n"),
+      options,
+    );
+    expect(messages.map((message) => message.line)).toEqual([2, 3, 5]);
+  });
+
   it("rejects custom, uncertain, overridden and wrong native receivers", async () => {
     expect(
       await lint(
@@ -271,6 +485,8 @@ describe("argument pattern receiver ownership", () => {
       custom.getSupportedExtensions().includes('EXT_sRGB');
       declare const mixed: HTMLCanvasElement | typeof custom;
       mixed.getContext('2d', { alpha: true });
+      declare const nativeFirst: HTMLCanvasElement | { getContext(id: string, options?: object): null; owner: string };
+      nativeFirst.getContext('2d', { alpha: true });
       declare const anyValue: any;
       anyValue.getContext('2d', { alpha: true });
       declare const both: HTMLCanvasElement & OffscreenCanvas;
@@ -278,6 +494,17 @@ describe("argument pattern receiver ownership", () => {
       const patch: { getContext(id: string, options?: object): null } = { getContext() { return null; } };
       declare const canvas: HTMLCanvasElement;
       Object.assign(canvas, patch).getContext('2d', { alpha: true });
+      const mapped: Record<"getContext", typeof patch.getContext> = patch;
+      Object.assign(canvas, mapped).getContext('2d', { alpha: true });
+      declare const conflicted: HTMLCanvasElement & typeof mapped;
+      conflicted.getContext('2d', { alpha: true });
+      const mock: Pick<HTMLCanvasElement, "getContext"> = { getContext: () => null };
+      Object.assign(canvas, mock).getContext("2d", { alpha: true });
+      declare const ambiguous: HTMLCanvasElement & typeof mock;
+      ambiguous.getContext("2d", { alpha: true });
+      declare const gl: WebGL2RenderingContext;
+      const extension: Record<"getExtension", (name: string) => null> = { getExtension: () => null };
+      Object.assign(gl, extension).getExtension("EXT_sRGB");
       declare const offscreen: OffscreenCanvas;
       offscreen.getContext('2d', { alpha: true });
       class CustomCanvas extends HTMLCanvasElement { getContext(_contextId: string, _options?: unknown) { return null; } }

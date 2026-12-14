@@ -49,4 +49,38 @@ describe("typed Web API detection", () => {
       }
     },
   );
+
+  it("reports members of a replacement library that splits an interface across referenced files", async () => {
+    const libraryRoot = "node_modules/@typescript/lib-dom";
+    const fixture = await createTypedFixture(usage, {
+      libReplacement: true,
+      files: {
+        [`${libraryRoot}/package.json`]: '{"name":"@typescript/lib-dom","types":"index.d.ts"}',
+        [`${libraryRoot}/index.d.ts`]:
+          '/// <reference path="./iterable.d.ts" />\ninterface HTMLElement { headingOffset: number; id: string; }',
+        [`${libraryRoot}/iterable.d.ts`]: "interface HTMLElement { headingReset: boolean; }",
+      },
+    });
+    try {
+      const program = ts.createProgram([fixture.samplePath], fixture.compilerOptions);
+      expect(ts.getPreEmitDiagnostics(program)).toEqual([]);
+      const split = program.getSourceFile(
+        await fs.realpath(join(fixture.root, libraryRoot, "iterable.d.ts")),
+      );
+      expect(split && program.isSourceFileDefaultLibrary(split)).toBe(false);
+      const element = program
+        .getTypeChecker()
+        .resolveName("HTMLElement", undefined, ts.SymbolFlags.Interface, false);
+      expect(element?.getDeclarations()?.[0]?.getSourceFile()).toBe(split);
+      const messages = await lintTypedFixture(fixture, {
+        available: reportingPolicyFor("heading-offset"),
+        includeWebApis: { preset: "type-aware" as const, only: ["heading-offset"] },
+      });
+      expect(
+        messages.map((message) => message.message.match(/Feature ID: ([\w-]+)\./)?.[1]),
+      ).toEqual(["heading-offset", "heading-offset"]);
+    } finally {
+      await fs.rm(fixture.root, { recursive: true, force: true });
+    }
+  });
 });

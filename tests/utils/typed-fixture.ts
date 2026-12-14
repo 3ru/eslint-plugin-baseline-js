@@ -11,11 +11,13 @@ export async function createTypedFixture(
     target = "ES2023",
     lib = [target, "DOM"],
     libReplacement,
+    allowJs,
     files = {},
   }: {
     target?: "ES2023" | "ESNext";
     lib?: string[];
     libReplacement?: boolean;
+    allowJs?: boolean;
     files?: Record<string, string>;
   } = {},
 ) {
@@ -30,6 +32,7 @@ export async function createTypedFixture(
         moduleResolution: "Bundler",
         lib,
         libReplacement,
+        allowJs,
         noEmit: true,
         strict: true,
         skipLibCheck: true,

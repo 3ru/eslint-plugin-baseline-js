@@ -138,6 +138,7 @@ describe("typed builtins detection (Intl.Locale, Iterator, Uint8Array instance)"
       function read<T extends CustomIterator>(iterator: T) { return iterator.join(','); }
       declare global {
         interface IteratorObject<T, TReturn, TNext> { join(separator?: string): string; }
+        interface Iterator<T, TReturn, TNext> { toArray?(): T[]; }
       }
       declare const runtime: IteratorObject<number> & Iterator<number>;
       runtime.join(',');
@@ -145,6 +146,8 @@ describe("typed builtins detection (Intl.Locale, Iterator, Uint8Array instance)"
       reverse.join(',');
       declare const unrelated: IteratorObject<number> & IterableIterator<number>;
       unrelated.join(',');
+      declare const protocol: Iterator<number>;
+      protocol.toArray?.();
       `,
       { target: "ESNext" },
     );
@@ -159,7 +162,7 @@ describe("typed builtins detection (Intl.Locale, Iterator, Uint8Array instance)"
         },
         includeWebApis: false,
       });
-      expect(messages.map((message) => message.line)).toEqual([23, 25, 27]);
+      expect(messages.map((message) => message.line)).toEqual([24, 26, 28]);
       expect(
         messages.every((message) => message.message.includes("Feature ID: iterator-join.")),
       ).toBe(true);
