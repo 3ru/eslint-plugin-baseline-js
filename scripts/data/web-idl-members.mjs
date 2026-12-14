@@ -42,19 +42,19 @@ function* instanceMemberNames(member) {
 
 /**
  * @param {Record<string, import("webidl2").IDLRootType[]>} specs
- * @returns {Map<string, ReadonlySet<string>>}
+ * @returns {Map<string, ReadonlyMap<string, "own" | "prototype">>}
  */
 export function buildWebIdlInstanceMembers(specs) {
   /** @type {Set<string>} */
   const interfaces = new Set();
-  /** @type {Map<string, { members: Set<string>, parents: Set<string> }>} */
+  /** @type {Map<string, { members: Map<string, "own" | "prototype">, parents: Set<string>, global: boolean }>} */
   const definitions = new Map();
 
   /** @param {string} name */
   function definitionFor(name) {
     let definition = definitions.get(name);
     if (!definition) {
-      definition = { members: new Set(), parents: new Set() };
+      definition = { members: new Map(), parents: new Set(), global: false };
       definitions.set(name, definition);
     }
     return definition;
@@ -69,29 +69,37 @@ export function buildWebIdlInstanceMembers(specs) {
       if (definition.type !== "interface" && definition.type !== "interface mixin") continue;
       if (definition.type === "interface") interfaces.add(definition.name);
       const entry = definitionFor(definition.name);
+      entry.global ||= definition.extAttrs.some((attr) => attr.name === "Global");
       if (definition.inheritance) entry.parents.add(definition.inheritance);
       for (const member of definition.members) {
-        for (const name of instanceMemberNames(member)) entry.members.add(name);
+        const own = member.extAttrs.some((attr) => attr.name === "LegacyUnforgeable");
+        for (const name of instanceMemberNames(member)) {
+          if (own || !entry.members.has(name)) entry.members.set(name, own ? "own" : "prototype");
+        }
       }
     }
   }
 
-  /** @type {Map<string, ReadonlySet<string>>} */
+  /** @type {Map<string, ReadonlyMap<string, "own" | "prototype">>} */
   const instanceMembers = new Map();
   for (const iface of interfaces) {
-    /** @type {Set<string>} */
-    const members = new Set();
+    /** @type {Map<string, "own" | "prototype">} */
+    const members = new Map();
     /** @type {Set<string>} */
     const seen = new Set();
 
     /** @param {string} name */
-    function collectMembers(name) {
+    function collectMembers(name, globalMixin = false) {
       if (seen.has(name)) return;
       seen.add(name);
       const definition = definitions.get(name);
       if (!definition) return;
-      for (const member of definition.members) members.add(member);
-      for (const parent of definition.parents) collectMembers(parent);
+      for (const [member, placement] of definition.members) {
+        if (globalMixin || definition.global || placement === "own") members.set(member, "own");
+        else if (!members.has(member)) members.set(member, "prototype");
+      }
+      for (const parent of definition.parents)
+        collectMembers(parent, definition.global && !interfaces.has(parent));
     }
 
     collectMembers(iface);

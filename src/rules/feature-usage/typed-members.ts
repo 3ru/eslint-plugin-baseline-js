@@ -1,9 +1,11 @@
+import type { Rule } from "eslint";
 import type { MemberExpression } from "estree";
 import type ts from "typescript";
 import { getIncludedDescriptors } from "../../baseline/loader";
 import type { InstanceMemberDescriptor } from "../../baseline/types";
-import { getStaticMemberName } from "../../util/ast";
+import { getStaticMemberName, isGlobalBaseNotShadowed } from "../../util/ast";
 import type { TypedParserServices } from "../../util/typed-parser-services";
+import { createCopySourceResolver } from "./local-values";
 
 const instanceDescriptors = new Map<string, Map<string, InstanceMemberDescriptor[]>>();
 const globalObjectMemberKeys = new Set<string>();
@@ -43,7 +45,10 @@ type LibraryAncestry = ReadonlyMap<ts.Symbol, ts.Type>;
 // data lists under `Iterator` exist only on an `IteratorObject`.
 const nativeInstanceTypes: ReadonlyMap<string, string> = new Map([["Iterator", "IteratorObject"]]);
 
-export function createTypedMemberResolver(services: TypedParserServices): TypedMemberResolver {
+export function createTypedMemberResolver(
+  services: TypedParserServices,
+  context: Rule.RuleContext,
+): TypedMemberResolver {
   const { program, esTreeNodeToTSNodeMap } = services;
   const checker = program.getTypeChecker();
   const libraryAncestries = new Map<ts.Type, LibraryAncestry>();
@@ -104,6 +109,58 @@ export function createTypedMemberResolver(services: TypedParserServices): TypedM
     return true;
   }
 
+  function isObjectAssign(expression: ts.Node): boolean {
+    const method = checker.getTypeAtLocation(expression).getSymbol();
+    return method?.getName() === "assign" && isLibraryMemberOf(method, "ObjectConstructor");
+  }
+
+  const copySource = createCopySourceResolver(context.sourceCode, (call) => {
+    const { callee } = call;
+    if (
+      callee.type !== "MemberExpression" ||
+      getStaticMemberName(callee) !== "assign" ||
+      !isGlobalBaseNotShadowed(context, callee.object, "Object", callee)
+    )
+      return false;
+    const node = esTreeNodeToTSNodeMap.get(callee);
+    return !!node && isObjectAssign(node);
+  });
+
+  function libraryMemberOrigin(
+    type: ts.Type,
+    key: MemberKey,
+  ): "library" | "augmentation" | undefined {
+    let augmented = false;
+    for (const ancestor of libraryAncestry(type).values()) {
+      const declarations = memberDeclarations(ancestor, key);
+      if (!declarations?.length) continue;
+      if (declarations.some(isLibraryDeclaration)) return "library";
+      augmented = true;
+    }
+    return augmented ? "augmentation" : undefined;
+  }
+
+  function copiedMember(member: MemberExpression, branch: ts.Type, key: MemberKey): boolean {
+    const source = copySource(member.object);
+    if (!source) return false;
+    const node = esTreeNodeToTSNodeMap.get(source);
+    if (!node) return false;
+    const type = checker.getTypeAtLocation(node);
+    if (libraryMemberOrigin(type, key) === "augmentation") return true;
+    if (!branch.isIntersection() || !branch.types.includes(type)) return false;
+    return typeBranches(type).every(
+      (part) =>
+        libraryAncestry(part).size === 0 &&
+        !(part.symbol && constructsOwnType(part.symbol)) &&
+        memberDeclarations(part, key)?.every(
+          (declaration) =>
+            !isLibraryDeclaration(declaration) &&
+            !(declaration as ts.PropertySignature).questionToken &&
+            declaringType(declaration, key) === part,
+        ),
+    );
+  }
+
   function assignedMember(node: ts.Node, branch: ts.Type, key: MemberKey): boolean {
     if (!branch.isIntersection()) return false;
     const seen = new Set<ts.Node>();
@@ -111,13 +168,7 @@ export function createTypedMemberResolver(services: TypedParserServices): TypedM
       seen.add(node);
       const { expression, arguments: args } = node as Partial<ts.CallExpression>;
       if (args && expression) {
-        const method = checker.getTypeAtLocation(expression).getSymbol();
-        if (
-          !args.length ||
-          method?.getName() !== "assign" ||
-          !isLibraryMemberOf(method, "ObjectConstructor")
-        )
-          return false;
+        if (!args.length || !isObjectAssign(expression)) return false;
         const signature = checker.getResolvedSignature(node as ts.CallExpression);
         if (!signature) return false;
         for (const source of signature.getParameters().slice(1)) {
@@ -382,9 +433,19 @@ export function createTypedMemberResolver(services: TypedParserServices): TypedM
       const selected = new Set<InstanceMemberDescriptor>();
       for (const branch of typeBranches(checker.getTypeAtLocation(node))) {
         const descriptors = selectForBranch(branch, key, descriptorsByOwner);
-        if (!descriptors.length) continue;
-        if (assignedMember(node, branch, key)) continue;
-        for (const descriptor of descriptors) selected.add(descriptor);
+        if (!descriptors.length || assignedMember(node, branch, key)) continue;
+        let copied: boolean | undefined;
+        for (const descriptor of descriptors) {
+          if (
+            descriptor.compatKey?.startsWith("api.") &&
+            !descriptor.requiresLibraryDeclaration &&
+            !descriptor.ownProperty
+          ) {
+            copied ??= copiedMember(member, branch, key);
+            if (copied) continue;
+          }
+          selected.add(descriptor);
+        }
       }
       return [...selected];
     },
@@ -406,10 +467,7 @@ export function createTypedMemberResolver(services: TypedParserServices): TypedM
           }
           if (native.libraryDeclared) return true;
           // An overload on WebGL2RenderingContext can hide the method on WebGLRenderingContextBase.
-          for (const type of libraryAncestry(native.owner).values()) {
-            if (memberDeclarations(type, key)?.some(isLibraryDeclaration)) return true;
-          }
-          return false;
+          return libraryMemberOrigin(native.owner, key) === "library";
         })
       );
     },

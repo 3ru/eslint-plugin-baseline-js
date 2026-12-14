@@ -165,6 +165,10 @@ For Web API members missing from the library, the rule requires a matching name 
 
 A local interface with the same name as a native one does not qualify. The rule skips class overrides and recognizes common overrides such as `Object.assign(element, { checkVisibility: () => true })`.
 It can still report a custom implementation if you give it a native API type or replace a method in a separate statement.
+For example, a custom element can replace `getHTML` when it connects to the document. If its props use `Pick<HTMLElement, "getHTML">`, TypeScript can point to the same declaration before and after the change.
+
+Object spread and `Object.assign` copy an object's own enumerable properties. For example, reading `entry.activationStart` uses the browser API, but `Object.assign({}, entry)` doesn't copy that getter from the prototype.
+The rule recognizes simple copies. It can miss a method that you replace through an alias or mistake an inherited method for an own property when only the interface is visible.
 
 Declarations for native iterator helpers must use `IteratorObject` or a type that extends it. `Iterator` and `IterableIterator` also describe custom iterators and do not establish native helper usage.
 
