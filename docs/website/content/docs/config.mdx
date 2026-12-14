@@ -37,7 +37,7 @@ export default [
 </Tab>
 <Tab value="recommended-ts">
 
-Install `typescript` and `@typescript-eslint/parser`. Include the files you lint in your `tsconfig.json`.
+Install [`typescript@^6` and `@typescript-eslint/parser`](/docs/examples#typescript). Include the files you lint in your `tsconfig.json`.
 
 ```js title="eslint.config.mjs"
 import tsParser from '@typescript-eslint/parser'; // [!code ++]
@@ -50,7 +50,7 @@ export default [
     languageOptions: {
       parser: tsParser, // [!code ++]
       parserOptions: {
-        project: './tsconfig.json', // [!code ++]
+        projectService: true, // [!code ++]
         tsconfigRootDir: import.meta.dirname,
       },
     },
@@ -146,7 +146,27 @@ Without type information, `auto` and `type-aware` skip instance-member and other
 
 The safe checks include global constructors, static members, and selected constructor options. Instance method arguments, such as Canvas context options and WebGL extension names, require type information and `auto` or `type-aware` mode. These checks verify the receiver's standard-library member before reporting a literal argument. They do not cover every API or usage pattern.
 
-Typed checks use members declared in the program's standard libraries, including compiler-selected replacement libraries. A member added only by a user declaration does not establish native API usage.
+Typed instance checks identify the native interface in TypeScript's standard library, including any replacement library the compiler loads.
+If the library lacks a member, your project or a dependency can declare it on the native interface or an interface that extends it.
+The rule also recognizes intersections with a named or inline type. In JavaScript, these checks can use JSDoc types if the parser provides type information.
+
+```ts
+interface ExtraTiming {
+  notRestoredReasons?: unknown;
+}
+
+function readReasons(entry: PerformanceNavigationTiming & ExtraTiming) {
+  return entry.notRestoredReasons;
+}
+```
+
+Here the rule checks `notRestoredReasons` against the web-features data for `PerformanceNavigationTiming`. The check still works if TypeScript later adds the member to its standard library.
+For Web API members missing from the library, the rule requires a matching name in the plugin's Web IDL data.
+
+A local interface with the same name as a native one does not qualify. The rule skips class overrides and recognizes common overrides such as `Object.assign(element, { checkVisibility: () => true })`.
+It can still report a custom implementation if you give it a native API type or replace a method in a separate statement.
+
+Declarations for native iterator helpers must use `IteratorObject` or a type that extends it. `Iterator` and `IterableIterator` also describe custom iterators and do not establish native helper usage.
 
 Typed instance checks recognize well-known Symbol keys such as `stream[Symbol.asyncIterator]`. The key must retain its unique symbol type from the standard library. Custom keys, aliases widened to `symbol`, and custom member overrides do not establish native API usage. The string `'@@iterator'` is not a Symbol key.
 

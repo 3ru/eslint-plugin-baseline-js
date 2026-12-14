@@ -6,7 +6,11 @@ import { getStaticMemberName } from "../../util/ast";
 import type { TypedParserServices } from "../../util/typed-parser-services";
 
 const instanceDescriptors = new Map<string, Map<string, InstanceMemberDescriptor[]>>();
+const globalObjectMemberKeys = new Set<string>();
 for (const descriptor of getIncludedDescriptors({ webApis: true, jsBuiltins: true })) {
+  if (descriptor.kind === "member" && descriptor.compatKey) {
+    globalObjectMemberKeys.add(descriptor.compatKey);
+  }
   if (descriptor.kind !== "instanceMember") continue;
   let owners = instanceDescriptors.get(descriptor.prop);
   if (!owners) {
@@ -27,14 +31,51 @@ type MemberKey =
   | { kind: "string"; prop: string }
   | { kind: "symbol"; prop: string; escapedName: ts.__String };
 
+interface NativeMember {
+  readonly owner: ts.Type;
+  readonly libraryDeclared: boolean;
+  readonly describedElsewhere: boolean;
+}
+
+type LibraryAncestry = ReadonlyMap<ts.Symbol, ts.Type>;
+
+// TypeScript's `Iterator` is the protocol any object may implement. The built-in helpers that the
+// data lists under `Iterator` exist only on an `IteratorObject`.
+const nativeInstanceTypes: ReadonlyMap<string, string> = new Map([["Iterator", "IteratorObject"]]);
+
 export function createTypedMemberResolver(services: TypedParserServices): TypedMemberResolver {
   const { program, esTreeNodeToTSNodeMap } = services;
   const checker = program.getTypeChecker();
+  const libraryAncestries = new Map<ts.Type, LibraryAncestry>();
+  const programPartLists = new Map<ts.Type, readonly ts.Type[]>();
+  const libraryTypeSymbols = new Map<ts.Symbol, boolean>();
+  const constructedSymbols = new Map<ts.Symbol, boolean>();
+  const selections = new Map<ts.Type, Map<string, readonly InstanceMemberDescriptor[]>>();
 
-  function isLibrarySymbol(symbol: ts.Symbol): boolean {
+  function isLibraryDeclaration(declaration: ts.Declaration): boolean {
+    return program.isSourceFileDefaultLibrary(declaration.getSourceFile());
+  }
+
+  // Mapped aliases such as `Partial<T>` have an unnamed backing type.
+  function isLibraryType(symbol: ts.Symbol): boolean {
+    let library = libraryTypeSymbols.get(symbol);
+    if (library === undefined) {
+      library = !!symbol
+        .getDeclarations()
+        ?.some((declaration) => isNamed(declaration) && isLibraryDeclaration(declaration));
+      libraryTypeSymbols.set(symbol, library);
+    }
+    return library;
+  }
+
+  function isLibraryMemberOf(symbol: ts.Symbol, owner: string): boolean {
     return !!symbol
       .getDeclarations()
-      ?.some((declaration) => program.isSourceFileDefaultLibrary(declaration.getSourceFile()));
+      ?.some(
+        (declaration) =>
+          isLibraryDeclaration(declaration) &&
+          checker.getTypeAtLocation(declaration.parent).getSymbol()?.getName() === owner,
+      );
   }
 
   function memberKey(member: MemberExpression): MemberKey | undefined {
@@ -48,22 +89,61 @@ export function createTypedMemberResolver(services: TypedParserServices): TypedM
     const type = checker.getTypeAtLocation(node);
     if (!isUniqueSymbolType(type)) return;
     const symbol = type.symbol;
-    const isWellKnown = symbol
-      .getDeclarations()
-      ?.some(
-        (declaration) =>
-          program.isSourceFileDefaultLibrary(declaration.getSourceFile()) &&
-          checker.getTypeAtLocation(declaration.parent).getSymbol()?.getName() ===
-            "SymbolConstructor",
-      );
-    if (!isWellKnown) return;
+    if (!isLibraryMemberOf(symbol, "SymbolConstructor")) return;
     return { kind: "symbol", prop: `@@${symbol.getName()}`, escapedName: type.escapedName };
   }
 
-  function receiverBranches(member: MemberExpression): readonly ts.Type[] {
-    const node = esTreeNodeToTSNodeMap.get(member.object);
-    if (!node) return [];
-    let type = checker.getNonNullableType(checker.getTypeAtLocation(node));
+  function sourceSupplies(type: ts.Type, branch: ts.IntersectionType, key: MemberKey): boolean {
+    const parts = type.isIntersection() ? type.types : [type];
+    if (!parts.every((part) => branch.types.includes(part)) || !memberDeclarations(type, key))
+      return false;
+    // Object.assign leaves prototype methods behind. Dictionary types only describe data.
+    for (const ancestor of libraryAncestry(type).values()) {
+      if (constructsOwnType(ancestor.symbol) && memberDeclarations(ancestor, key)) return false;
+    }
+    return true;
+  }
+
+  function assignedMember(node: ts.Node, branch: ts.Type, key: MemberKey): boolean {
+    if (!branch.isIntersection()) return false;
+    const seen = new Set<ts.Node>();
+    while (!seen.has(node)) {
+      seen.add(node);
+      const { expression, arguments: args } = node as Partial<ts.CallExpression>;
+      if (args && expression) {
+        const method = checker.getTypeAtLocation(expression).getSymbol();
+        if (
+          !args.length ||
+          method?.getName() !== "assign" ||
+          !isLibraryMemberOf(method, "ObjectConstructor")
+        )
+          return false;
+        const signature = checker.getResolvedSignature(node as ts.CallExpression);
+        if (!signature) return false;
+        for (const source of signature.getParameters().slice(1)) {
+          const types = typeBranches(checker.getTypeOfSymbolAtLocation(source, node));
+          if (types.some((type) => sourceSupplies(type, branch, key))) return true;
+        }
+        node = args[0];
+        continue;
+      }
+      const declaration = checker.getSymbolAtLocation(node)?.valueDeclaration;
+      const initializer = (declaration as ts.HasExpressionInitializer | undefined)?.initializer;
+      const next = initializer ?? expression;
+      if (!next) return false;
+      const type = checker.getTypeAtLocation(next);
+      if (
+        type !== checker.getTypeAtLocation(node) &&
+        !(type.isUnion() && type.types.includes(branch))
+      )
+        return false;
+      node = next;
+    }
+    return false;
+  }
+
+  function typeBranches(input: ts.Type): readonly ts.Type[] {
+    let type = checker.getNonNullableType(input);
     const seen = new Set<ts.Type>();
     while (!seen.has(type)) {
       seen.add(type);
@@ -74,75 +154,260 @@ export function createTypedMemberResolver(services: TypedParserServices): TypedM
     return type.isUnion() ? type.types : [type];
   }
 
-  function hasLibraryMember(type: ts.Type, key: MemberKey): boolean {
+  function memberDeclarations(
+    type: ts.Type,
+    key: MemberKey,
+  ): readonly ts.Declaration[] | undefined {
     const symbol =
       key.kind === "string"
         ? checker.getPropertyOfType(type, key.prop)
         : checker
             .getPropertiesOfType(type)
             .find((symbol) => symbol.escapedName === key.escapedName);
-    if (!symbol) return false;
-    const roots = checker.getRootSymbols(symbol);
-    return roots.length === 1 && roots.every(isLibrarySymbol);
+    return symbol && (symbol.getDeclarations() ?? []);
   }
 
-  function* ownerLevels(type: ts.Type, key: MemberKey): Generator<ReadonlyMap<string, ts.Type>> {
-    if (!hasLibraryMember(type, key)) return;
-    const seen = new Set<ts.Type>();
-    let level = [type];
-    while (level.length) {
-      const owners = new Map<string, ts.Type>();
-      const bases: ts.Type[] = [];
-      for (const current of level) {
-        if (seen.has(current)) continue;
-        seen.add(current);
-        if (current.isIntersection()) level.push(...current.types);
-        const apparent = checker.getApparentType(current);
-        if (apparent !== current) level.push(apparent);
-        const constraint = checker.getBaseConstraintOfType(current);
-        if (constraint && constraint !== current) level.push(constraint);
-        if (isTypeReference(current) && current.target !== current) level.push(current.target);
-
-        const symbol = current.getSymbol();
-        if (symbol && isLibrarySymbol(symbol)) {
-          owners.set(symbol.getName(), current);
-        }
-        bases.push(...(current.getBaseTypes() ?? []));
-      }
-      yield owners;
-      level = bases;
+  function constructsOwnType(symbol: ts.Symbol): boolean {
+    let constructed = constructedSymbols.get(symbol);
+    if (constructed === undefined) {
+      const declaration = symbol.valueDeclaration;
+      constructed =
+        !!declaration &&
+        checker
+          .getTypeOfSymbolAtLocation(symbol, declaration)
+          .getConstructSignatures()
+          .some((signature) => {
+            // A class that extends a type parameter, as a mixin does, constructs `Class & Base`.
+            const instance = signature.getReturnType();
+            return (instance.isIntersection() ? instance.types : [instance]).some(
+              (type) => type.getSymbol() === symbol,
+            );
+          });
+      constructedSymbols.set(symbol, constructed);
     }
+    return constructed;
+  }
+
+  function underlyingTypes(type: ts.Type): ts.Type[] {
+    const types = type.isIntersection() ? [...type.types] : [];
+    // A primitive such as `string` has its members on the library interface `String`.
+    const apparent = checker.getApparentType(type);
+    if (apparent !== type) types.push(apparent);
+    // An instantiation such as `ArrayIterator<string>` has its base types on the generic type.
+    const generic = genericTarget(type);
+    if (generic && generic !== type) types.push(generic);
+    return types;
+  }
+
+  function libraryAncestry(type: ts.Type): LibraryAncestry {
+    const known = libraryAncestries.get(type);
+    if (known) return known;
+    const ancestry = new Map<ts.Symbol, ts.Type>();
+    const seen = new Set<ts.Type>();
+    const pending = [type];
+    for (const current of pending) {
+      if (seen.has(current)) continue;
+      seen.add(current);
+      const symbol = current.getSymbol();
+      if (symbol && isLibraryType(symbol)) ancestry.set(symbol, current);
+      pending.push(...underlyingTypes(current), ...(current.getBaseTypes() ?? []));
+    }
+    libraryAncestries.set(type, ancestry);
+    return ancestry;
+  }
+
+  function programParts(type: ts.Type): readonly ts.Type[] {
+    const known = programPartLists.get(type);
+    if (known) return known;
+    const parts: ts.Type[] = [];
+    const seen = new Set<ts.Type>();
+    const pending = [type];
+    for (const current of pending) {
+      if (seen.has(current)) continue;
+      seen.add(current);
+      const symbol = current.getSymbol();
+      if (symbol && isLibraryType(symbol)) continue;
+      if (symbol) parts.push(current);
+      pending.push(...underlyingTypes(current), ...(current.getBaseTypes() ?? []));
+    }
+    programPartLists.set(type, parts);
+    return parts;
+  }
+
+  function declaringType(declaration: ts.Declaration, key: MemberKey): ts.Type | undefined {
+    const container: ts.Node | undefined = declaration.parent;
+    // `module.exports` can resolve to a source file that has no parent.
+    if (!container || container === declaration.getSourceFile() || holdsValue(container)) return;
+    const type = isJSDocPropertyList(container)
+      ? jsDocListType(container)
+      : checker.getTypeAtLocation(container);
+    const typeDeclarations: readonly ts.Node[] | undefined = type.getSymbol()?.getDeclarations();
+    if (!typeDeclarations?.includes(container)) return;
+    return memberDeclarations(type, key)?.includes(declaration) ? type : undefined;
+  }
+
+  // JSDoc property lists resolve through their type node. `Object[]` puts members on the element type.
+  function jsDocListType(list: ts.JSDocTypeLiteral): ts.Type {
+    const type = checker.getTypeFromTypeNode(list);
+    return (list.isArrayType && checker.getTypeArguments(type as ts.TypeReference)[0]) || type;
+  }
+
+  function isProgramDeclaration(declaration: ts.Declaration, key: MemberKey): boolean {
+    if (isLibraryDeclaration(declaration)) return false;
+    const declaring = declaringType(declaration, key);
+    return !declaring || !isLibraryType(declaring.symbol);
+  }
+
+  function programSupplies(
+    branch: ts.Type,
+    key: MemberKey,
+    owner: ts.Type,
+    exposedByOwner: ReadonlySet<ts.Declaration>,
+  ): boolean {
+    const parts = programParts(branch);
+    return (
+      parts.some((part) => constructsOwnType(part.symbol) && extendsLibraryType(part, owner)) &&
+      parts.some((part) =>
+        memberDeclarations(part, key)?.every(
+          (declaration) =>
+            !exposedByOwner.has(declaration) && isProgramDeclaration(declaration, key),
+        ),
+      )
+    );
+  }
+
+  function extendsLibraryType(type: ts.Type, ancestor: ts.Type): boolean {
+    return libraryAncestry(type).has(ancestor.symbol);
+  }
+
+  function describesAnotherLibraryType(declaring: ts.Type, owner: ts.Type): boolean {
+    const ownerAncestry = libraryAncestry(owner);
+    return (
+      !extendsLibraryType(declaring, owner) &&
+      [...libraryAncestry(declaring).keys()].some((symbol) => !ownerAncestry.has(symbol))
+    );
+  }
+
+  function memberOrigin(
+    owner: ts.Type,
+    key: MemberKey,
+    declarations: readonly ts.Declaration[],
+    ownerDeclares: boolean,
+  ): Pick<NativeMember, "libraryDeclared" | "describedElsewhere"> | undefined {
+    let libraryDeclared = false;
+    let programDescribed = false;
+    let foreign = false;
+    for (const declaration of declarations) {
+      const library = isLibraryDeclaration(declaration);
+      const declaring = declaringType(declaration, key);
+      if (!declaring) {
+        if (library) continue;
+        return;
+      }
+      const libraryType = isLibraryType(declaring.symbol);
+      if (!libraryType && constructsOwnType(declaring.symbol)) return;
+      if (describesAnotherLibraryType(declaring, owner)) {
+        foreign = true;
+        continue;
+      }
+      libraryDeclared ||= library;
+      programDescribed ||= !library && !libraryType;
+    }
+    if (foreign && !ownerDeclares) return;
+    return { libraryDeclared, describedElsewhere: programDescribed || foreign };
+  }
+
+  function nativeMember(
+    branch: ts.Type,
+    key: MemberKey,
+    canOwn: (name: string) => boolean,
+  ): NativeMember | undefined {
+    const declarations = memberDeclarations(branch, key);
+    if (!declarations) return;
+    const ancestry = libraryAncestry(branch);
+    const possibleOwners = [...ancestry.values()].filter((type) => canOwn(type.symbol.getName()));
+    const owners = possibleOwners.filter(
+      (type) => !possibleOwners.some((other) => other !== type && extendsLibraryType(other, type)),
+    );
+    if (owners.length !== 1) return;
+    const [ownerType] = owners;
+    const owner = ownerType.symbol.getName();
+    const exposedByOwner = new Set(memberDeclarations(ownerType, key));
+    if (programSupplies(branch, key, ownerType, exposedByOwner)) return;
+    const origin = memberOrigin(ownerType, key, declarations, exposedByOwner.size > 0);
+    if (!origin) return;
+    const instanceType = nativeInstanceTypes.get(owner);
+    const isNativeInstance =
+      !instanceType || [...ancestry.keys()].some((symbol) => symbol.getName() === instanceType);
+    if (!origin.libraryDeclared && !isNativeInstance) return;
+    return { owner: ownerType, ...origin };
+  }
+
+  function selectForBranch(
+    branch: ts.Type,
+    key: MemberKey,
+    descriptorsByOwner: ReadonlyMap<string, readonly InstanceMemberDescriptor[]>,
+  ): readonly InstanceMemberDescriptor[] {
+    let known = selections.get(branch);
+    if (!known) {
+      known = new Map();
+      selections.set(branch, known);
+    }
+    let selected = known.get(key.prop);
+    if (!selected) {
+      const native = nativeMember(
+        branch,
+        key,
+        (name) =>
+          descriptorsByOwner.has(name) || globalObjectMemberKeys.has(`api.${name}.${key.prop}`),
+      );
+      selected = native
+        ? (descriptorsByOwner.get(native.owner.symbol.getName()) ?? []).filter(
+            (descriptor) => native.libraryDeclared || !descriptor.requiresLibraryDeclaration,
+          )
+        : [];
+      known.set(key.prop, selected);
+    }
+    return selected;
   }
 
   return {
     selectInstanceDescriptors(member) {
       const key = memberKey(member);
       if (!key) return [];
-      const candidates = instanceDescriptors.get(key.prop);
-      if (!candidates) return [];
+      const descriptorsByOwner = instanceDescriptors.get(key.prop);
+      if (!descriptorsByOwner) return [];
+      const node = esTreeNodeToTSNodeMap.get(member.object);
+      if (!node) return [];
       const selected = new Set<InstanceMemberDescriptor>();
-      for (const branch of receiverBranches(member)) {
-        for (const owners of ownerLevels(branch, key)) {
-          const matches = [...owners.keys()].filter((owner) => candidates.has(owner));
-          if (!matches.length) continue;
-          if (matches.length === 1) {
-            for (const descriptor of candidates.get(matches[0]) ?? []) selected.add(descriptor);
-          }
-          break;
-        }
+      for (const branch of typeBranches(checker.getTypeAtLocation(node))) {
+        const descriptors = selectForBranch(branch, key, descriptorsByOwner);
+        if (!descriptors.length) continue;
+        if (assignedMember(node, branch, key)) continue;
+        for (const descriptor of descriptors) selected.add(descriptor);
       }
       return [...selected];
     },
     provesOwner(member, iface) {
       const key = memberKey(member);
-      if (!key) return false;
-      const branches = receiverBranches(member);
+      const node = esTreeNodeToTSNodeMap.get(member.object);
+      if (!key || !node) return false;
+      const branches = typeBranches(checker.getTypeAtLocation(node));
       return (
         branches.length > 0 &&
         branches.every((branch) => {
-          for (const owners of ownerLevels(branch, key)) {
-            const owner = owners.get(iface);
-            if (owner && hasLibraryMember(owner, key)) return true;
+          const native = nativeMember(branch, key, (name) => name === iface);
+          if (!native || native.describedElsewhere || assignedMember(node, branch, key))
+            return false;
+          // A mapped type such as Pick can reuse a native declaration for a custom method.
+          for (const part of programParts(branch)) {
+            if (!extendsLibraryType(part, native.owner) && memberDeclarations(part, key))
+              return false;
+          }
+          if (native.libraryDeclared) return true;
+          // An overload on WebGL2RenderingContext can hide the method on WebGLRenderingContextBase.
+          for (const type of libraryAncestry(native.owner).values()) {
+            if (memberDeclarations(type, key)?.some(isLibraryDeclaration)) return true;
           }
           return false;
         })
@@ -151,10 +416,27 @@ export function createTypedMemberResolver(services: TypedParserServices): TypedM
   };
 }
 
-function isTypeReference(type: ts.Type): type is ts.TypeReference {
-  return "target" in type;
+// Parser services can expose absent fields as null, so these guards check the field values.
+function genericTarget(type: ts.Type): ts.Type | undefined {
+  return (type as ts.TypeReference).target ?? undefined;
 }
 
 function isUniqueSymbolType(type: ts.Type): type is ts.UniqueESSymbolType {
-  return "escapedName" in type;
+  return (type as ts.UniqueESSymbolType).escapedName != null;
+}
+
+function isNamed(node: ts.Node): boolean {
+  return (node as ts.NamedDeclaration).name != null;
+}
+
+function holdsValue(node: ts.Node): boolean {
+  return (
+    (node as ts.ObjectLiteralExpression).properties != null ||
+    (node as ts.ModuleDeclaration).body != null ||
+    (node as ts.VariableDeclaration).initializer != null
+  );
+}
+
+function isJSDocPropertyList(node: ts.Node): node is ts.JSDocTypeLiteral {
+  return (node as ts.JSDocTypeLiteral).jsDocPropertyTags != null;
 }

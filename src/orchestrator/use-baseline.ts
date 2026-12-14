@@ -6,7 +6,11 @@ import { parseDelegateRuleKey } from "../baseline/plugins";
 import { isBeyondBaseline } from "../baseline/resolve";
 import type { Descriptor } from "../baseline/types";
 import { type CommonRuleOptions, getBaselineValue } from "../config";
-import { buildListeners } from "../rules/feature-usage/builder";
+import {
+  buildListeners,
+  type DescriptorIndex,
+  indexDescriptors,
+} from "../rules/feature-usage/builder";
 import noAtomicsPause from "../rules/no-atomics-pause";
 import noBigint64array from "../rules/no-bigint64array";
 import noFunctionCallerArguments from "../rules/no-function-caller-arguments";
@@ -25,7 +29,7 @@ import { baselineMessage, delegateSubject, descriptorSubject } from "./messages"
 type ListenerMap = Rule.RuleListener;
 
 interface DescriptorPlan {
-  readonly descriptors: readonly Descriptor[];
+  readonly descriptors: DescriptorIndex;
   readonly beyondBaseline: ReadonlySet<Descriptor>;
 }
 
@@ -337,7 +341,7 @@ const rule: Rule.RuleModule = {
       descriptors = descriptors.filter(
         (d) => beyondBaseline.has(d) || mappedFeatureIds.has(d.featureId),
       );
-      plan = { descriptors, beyondBaseline };
+      plan = { descriptors: indexDescriptors(descriptors), beyondBaseline };
       if (cachedPlans?.signature === signature) {
         cachedPlans.variants.set(typedAvailable, plan);
       } else {
@@ -346,7 +350,7 @@ const rule: Rule.RuleModule = {
     }
     const { descriptors, beyondBaseline } = plan;
 
-    if (descriptors.length > 0) {
+    if (descriptors.direct.length > 0 || descriptors.instances.size > 0) {
       const generic = buildListeners(ctx, {
         descriptors,
         typed: typedEnabled,

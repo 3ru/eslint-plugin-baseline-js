@@ -39,6 +39,10 @@ const windowOperations = [
   ["window", "resizeTo"],
   ["window", "stop"],
   ["window-management", "getScreenDetails"],
+  ["window-management-resizing", "maximize"],
+  ["window-management-resizing", "minimize"],
+  ["window-management-resizing", "restore"],
+  ["window-management-resizing", "setResizable"],
 ] as const;
 
 // Static readonly attributes from the respective specifications' IDL.
