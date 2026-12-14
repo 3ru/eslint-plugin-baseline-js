@@ -57,22 +57,22 @@ This checks JavaScript usage in JSX files. It does not check HTML attributes or 
 
 ## TypeScript
 
-Install the parser and TypeScript alongside the plugin:
+Install the parser and TypeScript 6 alongside the plugin. If you compile with TypeScript 7, see the [TypeScript 7 setup](/docs/meta/faq#can-i-use-typescript-7).
 
 ```bash tab="pnpm" tab-group="package-manager"
-pnpm add -D eslint eslint-plugin-baseline-js typescript @typescript-eslint/parser
+pnpm add -D eslint eslint-plugin-baseline-js typescript@^6 @typescript-eslint/parser
 ```
 
 ```bash tab="npm"
-npm install --save-dev eslint eslint-plugin-baseline-js typescript @typescript-eslint/parser
+npm install --save-dev eslint eslint-plugin-baseline-js typescript@^6 @typescript-eslint/parser
 ```
 
 ```bash tab="yarn"
-yarn add -D eslint eslint-plugin-baseline-js typescript @typescript-eslint/parser
+yarn add -D eslint eslint-plugin-baseline-js typescript@^6 @typescript-eslint/parser
 ```
 
 ```bash tab="bun"
-bun add -D eslint eslint-plugin-baseline-js typescript @typescript-eslint/parser
+bun add -D eslint eslint-plugin-baseline-js typescript@^6 @typescript-eslint/parser
 ```
 
 The TypeScript preset targets `ts` and `tsx` files. Configure the parser in the same config object.
@@ -88,7 +88,7 @@ export default [
     languageOptions: {
       parser: tsParser, // [!code ++]
       parserOptions: {
-        project: './tsconfig.json', // [!code ++]
+        projectService: true, // [!code ++]
         tsconfigRootDir: import.meta.dirname,
       },
     },
@@ -100,7 +100,7 @@ export default [
 <summary>Set up a tsconfig.json for these checks</summary>
 
 Your `tsconfig.json` must include the files you lint.
-Its library declarations must include the APIs you use so TypeScript can resolve their types.
+TypeScript needs declarations for the APIs you use. Your project or a dependency can [add missing members](/docs/config#feature-detection) to a standard interface.
 
 For example, a browser project using Iterator helpers can include `DOM` and `ESNext` declarations:
 
@@ -157,7 +157,7 @@ export default [
     languageOptions: {
       parser: tsParser, // [!code ++]
       parserOptions: {
-        project: './tsconfig.json', // [!code ++]
+        projectService: true, // [!code ++]
         tsconfigRootDir: import.meta.dirname,
       },
     },
