@@ -278,6 +278,48 @@ describe("typed member compatibility ownership", () => {
     ]);
   });
 
+  it("reports responseStatus on typed copies of serialized navigation timing", async () => {
+    const feature = "resource-timing";
+    const messages = await lint(
+      `
+      declare global {
+        interface PerformanceEntry { readonly responseStatus?: number }
+        interface PerformanceResourceTiming { readonly responseStatus: number }
+      }
+      declare const timing: PerformanceNavigationTiming;
+      const json: PerformanceEntry = timing.toJSON();
+      const alias = json;
+      function merge<A extends object, B extends object>(a: A, b: B) { return { ...a, ...b }; }
+      const merged: PerformanceNavigationTiming = merge(timing, alias);
+      merged.responseStatus;
+      type Cached = PerformanceNavigationTiming & { cached: boolean };
+      const assigned: Cached = Object.assign({ cached: true }, timing, alias);
+      assigned.responseStatus;
+      timing.responseStatus;
+      const entry: PerformanceEntry = timing;
+      const raw = entry;
+      merge(timing, raw).responseStatus;
+      Object.assign({}, timing, raw).responseStatus;
+      type Snapshot = PerformanceNavigationTiming & Pick<PerformanceNavigationTiming, "responseStatus">;
+      interface Saved extends Snapshot {}
+      const snapshot: Snapshot = merge(timing, raw);
+      const saved: Saved = merge(timing, raw);
+      snapshot.responseStatus;
+      saved.responseStatus;
+    `,
+      {
+        available: reportingPolicyFor(feature),
+        includeWebApis: { preset: "type-aware", only: [feature] },
+        includeJsBuiltins: false,
+      },
+    );
+    expect(
+      messages
+        .filter(({ message }) => message.endsWith(`Feature ID: ${feature}.`))
+        .map(({ line }) => line),
+    ).toEqual([11, 14, 15]);
+  });
+
   it("keeps library members on copies even when the program redeclares them", async () => {
     const messages = await lint(
       `

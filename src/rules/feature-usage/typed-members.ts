@@ -146,7 +146,17 @@ export function createTypedMemberResolver(
     const node = esTreeNodeToTSNodeMap.get(source);
     if (!node) return false;
     const type = checker.getTypeAtLocation(node);
-    if (libraryMemberOrigin(type, key) === "augmentation") return true;
+    if (libraryMemberOrigin(type, key) === "augmentation") {
+      const symbol = memberSymbol(branch, key);
+      if (!symbol?.getDeclarations()?.some(isLibraryDeclaration)) return true;
+      const bases = programParts(branch).flatMap((part) => part.getBaseTypes() ?? []);
+      return [branch, ...bases].some(
+        (type) =>
+          type.isIntersection() &&
+          memberSymbol(type, key) === symbol &&
+          type.types.every((part) => memberSymbol(part, key) !== symbol),
+      );
+    }
     if (!branch.isIntersection() || !branch.types.includes(type)) return false;
     return typeBranches(type).every(
       (part) =>
@@ -205,16 +215,17 @@ export function createTypedMemberResolver(
     return type.isUnion() ? type.types : [type];
   }
 
+  function memberSymbol(type: ts.Type, key: MemberKey): ts.Symbol | undefined {
+    return key.kind === "string"
+      ? checker.getPropertyOfType(type, key.prop)
+      : checker.getPropertiesOfType(type).find((symbol) => symbol.escapedName === key.escapedName);
+  }
+
   function memberDeclarations(
     type: ts.Type,
     key: MemberKey,
   ): readonly ts.Declaration[] | undefined {
-    const symbol =
-      key.kind === "string"
-        ? checker.getPropertyOfType(type, key.prop)
-        : checker
-            .getPropertiesOfType(type)
-            .find((symbol) => symbol.escapedName === key.escapedName);
+    const symbol = memberSymbol(type, key);
     return symbol && (symbol.getDeclarations() ?? []);
   }
 
