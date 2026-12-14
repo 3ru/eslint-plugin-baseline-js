@@ -30,18 +30,17 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v7
         with:
-          node-version: 22.22.2
+          node-version: 26.13.0
           cache: 'pnpm'
 
       - name: Install
         run: pnpm i --frozen-lockfile
 
-      - name: Generate features/descriptors
-        run: |
-          pnpm gen:features
-          pnpm gen:features:api
-          pnpm gen:features:jsbi
-          pnpm gen:descriptors
+      - name: Generate baseline data
+        run: pnpm gen:data
+
+      - name: Check generated data on the release version of Node.js
+        run: pnpm check:generated-data
 
       - name: Verify descriptor ↔ compat key integrity
         run: pnpm check:descriptor-compat
