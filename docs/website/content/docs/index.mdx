@@ -18,7 +18,7 @@ See [Scope & Terms](/docs/concepts) for what each kind of check covers.
 
 ### Install
 
-Add ESLint and the plugin to your project:
+For JavaScript, install ESLint and the plugin. You do not need TypeScript.
 
 ```bash tab="pnpm" tab-group="package-manager"
 pnpm add -D eslint eslint-plugin-baseline-js
@@ -155,22 +155,22 @@ Start with `level: 'warn'` to review existing code. Change it to `'error'` when 
 ## Add TypeScript
 
 Type information lets the rule recognize supported instance members, such as `Set.prototype.difference()`.
-Install the parser and TypeScript:
+The plugin supports TypeScript 6 for typed linting. If you compile with TypeScript 7, see the [TypeScript 7 setup](/docs/meta/faq#can-i-use-typescript-7).
 
 ```bash tab="pnpm" tab-group="package-manager"
-pnpm add -D @typescript-eslint/parser typescript
+pnpm add -D @typescript-eslint/parser typescript@^6
 ```
 
 ```bash tab="npm"
-npm install -D @typescript-eslint/parser typescript
+npm install -D @typescript-eslint/parser typescript@^6
 ```
 
 ```bash tab="yarn"
-yarn add -D @typescript-eslint/parser typescript
+yarn add -D @typescript-eslint/parser typescript@^6
 ```
 
 ```bash tab="bun"
-bun add -D @typescript-eslint/parser typescript
+bun add -D @typescript-eslint/parser typescript@^6
 ```
 
 Add the TypeScript block alongside the JavaScript preset. The green lines mark the parser and type-aware settings:
@@ -187,7 +187,7 @@ export default [
     languageOptions: {
       parser: tsParser, // [!code ++]
       parserOptions: {
-        project: './tsconfig.json', // [!code ++]
+        projectService: true, // [!code ++]
         tsconfigRootDir: import.meta.dirname, // [!code ++]
       },
     },
@@ -196,7 +196,7 @@ export default [
 ```
 
 <Callout title="Point the parser at your project" type="info">
-Your `tsconfig.json` must include the files you lint and the library declarations for the APIs you use.
+The parser uses the nearest `tsconfig.json` for each file. Include the files you lint and the declarations for the APIs you use.
 See the [complete TypeScript example](/docs/examples#typescript) for a starter config.
 </Callout>
 

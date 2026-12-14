@@ -1,9 +1,9 @@
 {
   "version": 3,
-  "generatedAt": "2026-10-31",
-  "plugin": "0.7.6",
+  "generatedAt": "2026-12-01",
+  "plugin": "0.7.7",
   "typescript": "6.0.3",
-  "inputs": {"data":"4b13cd39d43cd283059ede54a2fdff22beb42bd0897652a7bcfae7c442e29619"},
+  "inputs": {"data":"261e61db8b58337e42d9aa40f2be3a6f768fc9fc6b01c2ddf287e58930a1085c"},
   "untyped": [
     ["callGlobal","a","HTMLAnchorElement(0);",4,["HTMLAnchorElement"],0,1],
     ["callGlobal","aborting","AbortController(0);",4,["AbortController"],0,1],

@@ -103,7 +103,7 @@ describe("well-known Symbol instance members", () => {
     ).toEqual(symbolFixtures.map(([, , id], index) => [index + 1, id]));
   });
 
-  it("preserves key identity through native aliases, inheritance, unions and merges", async () => {
+  it("preserves key identity through native aliases, inheritance, unions, merges and restatements", async () => {
     const source = [
       "stream[Symbol.asyncIterator];",
       "stream[Symbol['asyncIterator']];",
@@ -126,18 +126,16 @@ describe("well-known Symbol instance members", () => {
       "stream[alias.asyncIterator];",
       "const frozen = { asyncIterator: Symbol.asyncIterator } as const;",
       "stream[frozen.asyncIterator];",
+      "declare const restated: ReadableStream & { [Symbol.asyncIterator](): number };",
+      "restated[Symbol.asyncIterator];",
     ].join("\n");
     const messages = await lintTyped(source, streamOptions);
     expect(messages.map((message) => message.line)).toEqual([
-      1, 2, 3, 5, 6, 11, 12, 14, 16, 19, 21,
+      1, 2, 3, 5, 6, 11, 12, 14, 16, 19, 21, 23,
     ]);
-    expect(
-      messages.every(
-        (message) =>
-          message.message ===
-          "The '[Symbol.asyncIterator]' member of ReadableStream instances does not meet your Baseline 2023 target. Its Baseline year is 2026. Feature ID: async-iterable-streams.",
-      ),
-    ).toBe(true);
+    const expected =
+      "The '[Symbol.asyncIterator]' member of ReadableStream instances does not meet your Baseline 2023 target. Its Baseline year is 2026. Feature ID: async-iterable-streams.";
+    expect(messages.every((message) => message.message === expected)).toBe(true);
     expect(messages.slice(0, 5)).toMatchObject([
       { line: 1, column: 8, endLine: 1, endColumn: 28 },
       { line: 2, column: 8, endLine: 2, endColumn: 31 },
@@ -145,6 +143,7 @@ describe("well-known Symbol instance members", () => {
       { line: 5, column: 8, endLine: 5, endColumn: 17 },
       { line: 6, column: 12, endLine: 6, endColumn: 32 },
     ]);
+    expect(messages.at(-1)).toMatchObject({ line: 23, column: 10, endLine: 23, endColumn: 30 });
   });
 
   it("rejects custom keys, widened aliases, own overrides and literal @@ strings", async () => {
@@ -168,10 +167,11 @@ describe("well-known Symbol instance members", () => {
       }
       declare const overridden: Overridden;
       overridden[Symbol.asyncIterator];
-      declare const conflicting: ReadableStream & { [Symbol.asyncIterator](): number };
-      conflicting[Symbol.asyncIterator];
       declare const textual: ReadableStream & { '@@asyncIterator': number };
       textual['@@asyncIterator'];
+      declare const asyncIterator: unique symbol;
+      declare const lookalike: ReadableStream & { [asyncIterator](): number };
+      lookalike[asyncIterator];
     `,
         streamOptions,
       ),
