@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, onTestFinished, vi } from "vitest";
 import { features as wfFeatures } from "web-features";
 import {
   classifyJsBuiltinCompatFeature,
@@ -58,6 +58,22 @@ describe("descriptors.jsbi generation (auto builtin classification)", () => {
     );
 
     expect(missing).toEqual([]);
+  });
+
+  it("classifies iterator methods independently of the host runtime", () => {
+    onTestFinished(() => {
+      vi.unstubAllGlobals();
+    });
+    vi.stubGlobal("Iterator", undefined);
+    const concat = classifyJsBuiltinCompatFeature("Iterator", "concat");
+    vi.stubGlobal("Iterator", { concat: () => [] });
+
+    expect(classifyJsBuiltinCompatFeature("Iterator", "concat")).toEqual(concat);
+    expect(classifyJsBuiltinCompatFeature("Iterator", "map")).toEqual({
+      kind: "instanceMember",
+      iface: "Iterator",
+      prop: "map",
+    });
   });
 
   it("classifies representative builtin surfaces by evidence, not by base-local allowlists", () => {
