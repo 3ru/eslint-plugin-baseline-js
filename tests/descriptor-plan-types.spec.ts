@@ -1,11 +1,10 @@
 import { rm } from "node:fs/promises";
-import parser from "@typescript-eslint/parser";
 import { ESLint, type Rule } from "eslint";
 import { expect, it } from "vitest";
 import type { CommonRuleOptions } from "../src/config";
 import rule from "../src/orchestrator/use-baseline";
 import { compatYearPolicyMessage, reportingPolicyForCompat } from "./utils/policy";
-import { createTypedFixture } from "./utils/typed-fixture";
+import { createTypedFixture, typedLanguageOptions } from "./utils/typed-fixture";
 
 it("selects descriptors for each file's type availability with shared options", async () => {
   const code = "const values = new Set([1]); values.union(values);";
@@ -36,14 +35,7 @@ it("selects descriptors for each file's type availability with shared options", 
         },
         {
           files: ["**/*.ts"],
-          languageOptions: {
-            parser,
-            parserOptions: {
-              project: [fixture.tsconfigPath],
-              tsconfigRootDir: fixture.root,
-              disallowAutomaticSingleRunInference: true,
-            },
-          },
+          languageOptions: typedLanguageOptions(fixture.root),
         },
       ],
     });
