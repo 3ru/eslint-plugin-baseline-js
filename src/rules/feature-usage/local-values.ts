@@ -1,12 +1,25 @@
 import type { Rule, Scope } from "eslint";
-import type { CallExpression, Identifier, Node, ObjectExpression } from "estree";
+import type {
+  CallExpression,
+  Identifier,
+  Node,
+  ObjectExpression,
+  SimpleCallExpression,
+} from "estree";
 import {
   getCallObjectArg,
   getCallStringArg,
   getStaticMemberName,
   getStaticPropertyName,
+  isSingleUseConst,
 } from "../../util/ast";
-import { type BindingEffect, createLocalBindings, type NativeMethods } from "./local-bindings";
+import {
+  type BindingEffect,
+  createLocalBindings,
+  type NativeMethods,
+  returnsConstant,
+  unwrap,
+} from "./local-bindings";
 
 type Native = { kind: "native"; receiver: Node };
 type Value = "local" | "unknown" | Native;
@@ -33,51 +46,16 @@ const invalid = { kind: "invalid" } as const;
 const absent = { kind: "known", value: "absent" } as const;
 
 const maxProjectionSteps = 64;
-const wrappers = new Set([
-  "ChainExpression",
-  "TSAsExpression",
-  "TSNonNullExpression",
-  "TSSatisfiesExpression",
-  "TSTypeAssertion",
-]);
-
-function unwrap(node: Node): Node {
-  while ("expression" in node && typeof node.expression === "object" && wrappers.has(node.type))
-    node = node.expression;
-  return node;
-}
 
 function decorated(node: Node) {
   return "decorators" in node && Array.isArray(node.decorators) && node.decorators.length > 0;
 }
 
-function constantResult(node: Node) {
-  return (
-    node.type === "Literal" ||
-    (node.type === "ArrayExpression" &&
-      node.elements.every((entry) => entry === null || entry.type === "Literal"))
-  );
-}
-
 function literalValue(node: Node): StoredValue {
-  if (node.type === "Literal") return "local";
-  if (node.type !== "FunctionExpression" && node.type !== "ArrowFunctionExpression")
-    return "unknown";
-  const { body, params } = node;
-  if (params.some((param) => param.type !== "Identifier")) return "localFunction";
-  if (constantResult(body)) return "local";
-  if (body.type === "BlockStatement") {
-    if (body.body.length === 0) return "local";
-    const [first] = body.body;
-    if (
-      body.body.length === 1 &&
-      first.type === "ReturnStatement" &&
-      first.argument &&
-      constantResult(first.argument)
-    )
-      return "local";
-  }
-  return "localFunction";
+  if (node.type === "Literal" || returnsConstant(node)) return "local";
+  return node.type === "FunctionExpression" || node.type === "ArrowFunctionExpression"
+    ? "localFunction"
+    : "unknown";
 }
 
 function loopContains(node: Node, position: number) {
@@ -166,12 +144,74 @@ export function createMemberProjection(context: Rule.RuleContext, methods: Nativ
       return next;
     }
 
+    function simpleAssignSource(call: CallExpression) {
+      if (call.arguments.length !== 2 || !intrinsic(call, "assign")) return;
+      const source = call.arguments[1];
+      const init = source.type === "Identifier" ? initializer(source) : source;
+      if (init?.type !== "ObjectExpression" || init.properties.length !== 1) return;
+      const [item] = init.properties;
+      if (
+        item.type === "Property" &&
+        item.kind === "init" &&
+        getStaticPropertyName(item.key, item.computed, sourceCode) === prop &&
+        literalValue(item.value) === "local"
+      )
+        return source;
+    }
+
+    function ownLocalValue(state: PropertyState) {
+      return state.kind === "known" && state.own && state.value === "local" ? state : invalid;
+    }
+
+    function previousCopy(
+      target: PropertyState,
+      call: SimpleCallExpression,
+      variable: Scope.Variable,
+    ): PropertyState {
+      const [member, use, statement] = parents(call);
+      if (
+        member.type !== "MemberExpression" ||
+        member.object !== call ||
+        member.optional ||
+        getStaticMemberName(member, sourceCode) !== prop ||
+        use.type !== "CallExpression" ||
+        use.callee !== member ||
+        use.optional ||
+        use.arguments.length ||
+        statement.type !== "ExpressionStatement"
+      )
+        return invalid;
+      const [block] = parents(statement);
+      if (
+        (block.type !== "BlockStatement" && block.type !== "Program") ||
+        !call.range ||
+        call.optional ||
+        variable.scope.through.some((ref) => ref.identifier.name === "eval")
+      )
+        return invalid;
+      const source = simpleAssignSource(call);
+      return source ? ownLocalValue(spread(target, source, call.range[1], call)) : invalid;
+    }
+
     function variableValue(node: Identifier, until: number): PropertyState {
       const variable = binding(node);
       const init = initializer(node);
       if (!variable || !init) return untracked;
 
-      if (variable.scope.variableScope !== sourceCode.getScope(node).variableScope) return invalid;
+      if (variable.scope.variableScope !== sourceCode.getScope(node).variableScope) {
+        if (
+          init.type !== "CallExpression" ||
+          !isSingleUseConst(node, variable, sourceCode) ||
+          !simpleAssignSource(init)
+        )
+          return invalid;
+        const [target] = init.arguments;
+        if (target.type !== "Identifier" || !isSingleUseConst(target, binding(target), sourceCode))
+          return invalid;
+        const origin = initializer(target);
+        if (prop === undefined || !origin || freshMethod(origin, prop) !== "native") return invalid;
+        return ownLocalValue(read(init, until));
+      }
       let state = read(init, until);
       let consumed = 0;
       const harmless = (effect: BindingEffect) => {
@@ -220,14 +260,16 @@ export function createMemberProjection(context: Rule.RuleContext, methods: Nativ
         if (
           parent.type !== "CallExpression" ||
           parent.arguments[0] !== ref.identifier ||
-          host.type !== "ExpressionStatement" ||
-          (block.type !== "Program" && block.type !== "BlockStatement") ||
           ref.from !== variable.scope ||
           !parent.range ||
           parent.range[1] > until
         )
           return invalid;
-        state = defined(state, parent, variable);
+        state =
+          host.type === "ExpressionStatement" &&
+          (block.type === "Program" || block.type === "BlockStatement")
+            ? defined(state, parent, variable)
+            : previousCopy(state, parent, variable);
         if (state.kind === "invalid") return invalid;
         consumed = parent.range[1];
       }

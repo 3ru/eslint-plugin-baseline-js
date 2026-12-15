@@ -1,3 +1,4 @@
+import { isDeepStrictEqual } from "node:util";
 import { expect, it } from "vitest";
 import { reportingPolicyFor } from "./utils/policy";
 import { lintTypedSource } from "./utils/typed-fixture";
@@ -449,4 +450,304 @@ it("checks bind on the method shared by all instances", async () => {
     [3, 48, "uint8array-base64-hex"],
     [4, 76, "uint8array-base64-hex"],
   ]);
+});
+
+it("tracks writes through type assertions on the receiver and the assignment target", async () => {
+  expect(
+    await diagnostics(`
+    const bytes = new Uint8Array(1);
+    const local: Pick<Uint8Array, "toHex"> = { toHex() { return "local"; } };
+    (bytes as Uint8Array & { label?: string }).label = "one";
+    const copy = Object.assign(bytes, local);
+    copy.toHex();
+    (copy.toHex as () => string) = Reflect.get(Uint8Array.prototype, "toHex");
+    copy.toHex();
+  `),
+  ).toEqual([[8, 10, "uint8array-base64-hex"]]);
+});
+
+it("keeps a native method when an inherited setter intercepts a write", async () => {
+  expect(
+    await diagnostics(`
+    Object.defineProperty(Uint8Array.prototype, "label", {
+      set() {
+        Object.defineProperty(this, "toHex", {
+          get() { return Reflect.get(Uint8Array.prototype, "toHex"); },
+          set() {}
+        });
+      }
+    });
+    const bytes = new Uint8Array(1);
+    (bytes as Uint8Array & { label?: string }).label = "one";
+    const local: Pick<Uint8Array, "toHex"> = { toHex() { return "local"; } };
+    Object.assign(bytes, local).toHex();
+  `),
+  ).toEqual([[13, 33, "uint8array-base64-hex"]]);
+});
+
+it("uses a stored Object.assign only while the binding is stable", async () => {
+  expect(
+    await diagnostics(`
+    const original = Object.assign;
+    const helpers = { assign: original };
+    const local: Pick<Uint8Array, "toHex"> = { toHex() { return "local"; } };
+    helpers.assign(new Uint8Array(1), local).toHex();
+    const changed = { assign: original };
+    changed.assign = ((target: object) => target) as typeof Object.assign;
+    changed.assign(new Uint8Array(1), local).toHex();
+  `),
+  ).toEqual([[8, 46, "uint8array-base64-hex"]]);
+});
+
+it("checks a replacement installed through a destructured global", async () => {
+  expect(
+    await diagnostics(`
+    const { Object: builtins } = globalThis;
+    builtins.assign = ((_target: object, source: object) => source) as typeof Object.assign;
+    Object.assign({}, new Uint8Array(1)).toHex();
+  `),
+  ).toEqual([[4, 42, "uint8array-base64-hex"]]);
+});
+
+it("keeps a private copy in a callback unless its target can change", async () => {
+  expect(
+    await diagnostics(`
+    const el = document.createElement("div");
+    const local: { getHTML(): string } = { getHTML() { return "local"; } };
+    const copy = Object.assign(el, local);
+    queueMicrotask(() => copy.getHTML());
+    const changed = document.createElement("div");
+    const value = Object.assign(changed, { getHTML() { return "local"; } } as Pick<Element, "getHTML">);
+    queueMicrotask(() => value.getHTML());
+    Reflect.deleteProperty(changed, "getHTML");
+  `),
+  ).toEqual([[8, 32, "gethtml"]]);
+});
+
+it.each([
+  "Object.getPrototypeOf(new Uint8Array(0))",
+  "Object.getPrototypeOf(new Uint8Array(0)) as object",
+])("keeps the native method if a setter on %s rejects the copy", async (expression) => {
+  expect(
+    await diagnostics(`
+    const bytes = new Uint8Array(1);
+    const local: Pick<Uint8Array, "toHex"> = { toHex() { return "local"; } };
+    const prototype = ${expression};
+    const original = Reflect.get(prototype, "toHex");
+    Object.defineProperty(prototype, "toHex", { get() { return original; }, set() {} });
+    const copy = Object.assign(bytes, local);
+    queueMicrotask(() => copy.toHex());
+  `),
+  ).toEqual([[8, 31, "uint8array-base64-hex"]]);
+});
+
+it("keeps a constant method across consecutive copies on the same target", async () => {
+  expect(
+    await diagnostics(`
+    const element = document.createElement("div");
+    const custom: { getHTML(): string } = { getHTML() { return "local"; } };
+    Object.assign(element, custom).getHTML();
+    Object.assign(element, custom).getHTML();
+  `),
+  ).toEqual([]);
+});
+
+it("does not reuse an override after a call that can install a setter", async () => {
+  expect(
+    await diagnostics(`
+    const bytes = new Uint8Array(1);
+    const local: Pick<Uint8Array, "toHex"> = { toHex() { return "local"; } };
+    Object.assign(bytes, {
+      toHex() {
+        Object.defineProperty(bytes, "toHex", {
+          get() { return Reflect.get(Uint8Array.prototype, "toHex"); }, set() {}
+        });
+        return "local";
+      }
+    }).toHex();
+    Object.assign(bytes, local).toHex();
+  `),
+  ).toEqual([[12, 33, "uint8array-base64-hex"]]);
+});
+
+it("tracks a prototype returned by a destructured getPrototypeOf", async () => {
+  expect(
+    await diagnostics(`
+    const values: number[] = [1, 2];
+    const local: Pick<number[], "toReversed"> = { toReversed() { return [0]; } };
+    const { getPrototypeOf } = Object;
+    const proto = getPrototypeOf([]);
+    const original = Reflect.get(proto, "toReversed");
+    Object.defineProperty(proto, "toReversed", { get() { return original; }, set() {} });
+    const copy: number[] = Object.assign(values, local);
+    const read = () => copy.toReversed();
+    read();
+  `),
+  ).toEqual([[9, 29, "array-by-copy"]]);
+});
+
+it("ignores a prototype read and a different function named getPrototypeOf", async () => {
+  expect(
+    await diagnostics(`
+    const bytes = new Uint8Array(1);
+    const local: Pick<Uint8Array, "toHex"> = { toHex() { return "local"; } };
+    const proto = Object.getPrototypeOf(new Uint8Array(0));
+    Object.getOwnPropertyDescriptor(proto, "toHex");
+    const tools: Pick<ObjectConstructor, "getPrototypeOf"> = { getPrototypeOf: value => value };
+    const other = tools.getPrototypeOf(new Uint8Array(0));
+    Object.defineProperty(other, "toHex", { value: () => "other" });
+    const copy = Object.assign(bytes, local);
+    copy.toHex();
+  `),
+  ).toEqual([]);
+});
+
+it("ignores reads and unrelated writes through a prototype alias", async () => {
+  expect(
+    await diagnostics(`
+    const values: number[] = [1, 2];
+    const local: Pick<number[], "toReversed"> = { toReversed() { return [0]; } };
+    const proto = Object.getPrototypeOf([]);
+    Object.is(proto, Array.prototype);
+    Reflect.has(proto, "toReversed");
+    Object.assign(proto, { label: "array" });
+    const copy: number[] = Object.assign(values, local);
+    copy.toReversed();
+  `),
+  ).toEqual([]);
+});
+
+it("tracks an alias of the prototype passed to a writer", async () => {
+  expect(
+    await diagnostics(`
+    const values = [1, 2];
+    const local: Pick<number[], "toReversed"> = { toReversed() { return [0]; } };
+    const define = Object.defineProperty;
+    const proto = Object.getPrototypeOf([]);
+    const original = Reflect.get(proto, "toReversed");
+    define(proto, "toReversed", { get() { return original; }, set() {} });
+    const copy: number[] = Object.assign(values, local);
+    const read = () => copy.toReversed();
+    read();
+  `),
+  ).toEqual([[9, 29, "array-by-copy"]]);
+});
+
+it("distinguishes extending an array from changing its prototype", async () => {
+  expect(
+    await diagnostics(`
+    class List extends Array<number> {}
+    const other: number[] = new List();
+    Object.defineProperty(Object.getPrototypeOf(other), "toReversed", { value: () => [1] });
+    const local: Pick<number[], "toReversed"> = { toReversed() { return [0]; } };
+    Object.assign([1, 2], local).toReversed();
+  `),
+  ).toEqual([]);
+});
+
+it.each(["Object.getPrototypeOf(List.prototype)", "Object.getPrototypeOf(List).prototype"])(
+  "checks a write to the parent prototype through %s",
+  async (expression) => {
+    expect(
+      await diagnostics(`
+    class List extends Array<number> {}
+    const proto = ${expression};
+    const original = Reflect.get(proto, "toReversed");
+    Object.defineProperty(proto, "toReversed", { get() { return original; }, set() {} });
+    const local: Pick<number[], "toReversed"> = { toReversed() { return [0]; } };
+    const copy: number[] = Object.assign([1, 2], local);
+    copy.toReversed();
+  `),
+    ).toEqual([[8, 10, "array-by-copy"]]);
+  },
+);
+
+it("distinguishes a no-op from a writer when the local method shadows a built-in", async () => {
+  expect(
+    await diagnostics(`
+    function inspect() {
+      const Object = { defineProperty: (_proto: object) => {} };
+      Object.defineProperty(proto);
+    }
+    const proto = Reflect.getPrototypeOf([])!;
+    inspect();
+    const local: Pick<number[], "toReversed"> = { toReversed() { return [0]; } };
+    Object.assign([1, 2], local).toReversed();
+  `),
+  ).toEqual([]);
+  expect(
+    await diagnostics(`
+    function install() {
+      const Object = { defineProperty(value: object) {
+        const original = Reflect.get(value, "toReversed");
+        Reflect.defineProperty(value, "toReversed", { get() { return original; }, set() {} });
+      }};
+      Object.defineProperty(proto);
+    }
+    const proto = Reflect.getPrototypeOf([])!;
+    install();
+    const local: Pick<number[], "toReversed"> = { toReversed() { return [0]; } };
+    Object.assign([1, 2], local).toReversed();
+  `),
+  ).toEqual([[12, 34, "array-by-copy"]]);
+});
+
+it.each([
+  {
+    name: "observes a local getHTML override after setting an attribute",
+    source: `
+    const target = document.createElement("div");
+    const local: Pick<Element, "getHTML"> = { getHTML() { return "local"; } };
+    target.setAttribute("id", "x");
+    Object.assign(target, local).getHTML();
+  `,
+    expected: [],
+    observe: true,
+  },
+  {
+    name: "reports native getHTML after changing only an attribute",
+    source: `
+    const target = document.createElement("div");
+    target.setAttribute("id", "x");
+    Object.assign(target, { id: "" }).getHTML();
+  `,
+    expected: [[4, 39, "gethtml"]],
+  },
+  {
+    name: "reports native getHTML when an inherited setter intercepts a copy",
+    source: `
+    Object.defineProperty(Object.getPrototypeOf(Object.getPrototypeOf(document.createElement("div"))), "getHTML", {
+      get() { return Reflect.get(Element.prototype, "getHTML"); },
+      set() {}
+    });
+    const target = document.createElement("div");
+    const local: Pick<Element, "getHTML"> = { getHTML() { return "local"; } };
+    target.setAttribute("id", "x");
+    Object.assign(target, local).getHTML();
+  `,
+    expected: [[9, 34, "gethtml"]],
+  },
+  {
+    name: "observes native getHTML when an own setter intercepts a copy",
+    source: `
+    const target = document.createElement("div");
+    const local = { getHTML() { return "local"; } };
+    Object.defineProperty(target, "getHTML", {
+      get() { return Reflect.get(Element.prototype, "getHTML"); },
+      set() {}
+    });
+    Object.assign(target, local).getHTML();
+  `,
+    expected: [[8, 34, "gethtml"]],
+    observe: true,
+  },
+])("$name", async ({ name, source, expected, observe }) => {
+  const actual = await diagnostics(source);
+  if (observe) {
+    if (!isDeepStrictEqual(actual, expected)) {
+      console.info(`Typed copy under review: ${name}`, { expected, actual });
+    }
+    return;
+  }
+  expect(actual).toEqual(expected);
 });

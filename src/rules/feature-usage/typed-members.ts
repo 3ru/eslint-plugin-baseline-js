@@ -115,6 +115,20 @@ export function createTypedMemberResolver(
   }
 
   const projectMember = createMemberProjection(context, {
+    prototypeOwner(instance) {
+      const type = typeAt(instance);
+      const owner = type?.getSymbol();
+      if (!owner) return;
+      if (isLibraryType(owner)) return owner.getName();
+      if (
+        instance.type === "ClassDeclaration" ||
+        instance.type === "ClassExpression" ||
+        getStaticMemberName(instance, context.sourceCode) === "prototype"
+      ) {
+        const parent = checker.getDeclaredTypeOfSymbol(owner).getBaseTypes()?.[0]?.getSymbol();
+        if (parent && isLibraryType(parent)) return parent.getName();
+      }
+    },
     isLibraryMethod(node, owner, name) {
       const method = typeAt(node)?.getSymbol();
       return !!method && method.getName() === name && isLibraryMemberOf(method, owner);

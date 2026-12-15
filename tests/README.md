@@ -44,3 +44,5 @@ A match on an ambiguous input such as `any` can be a false positive. Check the r
 ## Check the value behind a typed member
 
 Use [typed-copies.spec.ts](typed-copies.spec.ts) to test a change to copy handling. Keep the runtime value the same and vary the type annotation. Then keep the type the same and change the value. Check the location as well as the feature ID. A call to `bind` can reference a native method even if a later copy drops it.
+
+The copy tests also run two cases under review. A previous method call can lead to a false warning, and an accessor can prevent a copy that TypeScript considers valid. Cases marked `observe: true` print differences without failing CI. Remove the flag once both backends consistently report the expected locations.

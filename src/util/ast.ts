@@ -63,7 +63,7 @@ function localConst(node: Identifier, sourceCode: SourceCode) {
       if (definition.type !== "Variable" || definition.parent.kind !== "const") return null;
       const { id, init, range: declaration } = definition.node;
       if (id.type !== "Identifier" || !init || !declaration || declaration[1] > use[0]) return null;
-      return { init, variable, declaration: definition.parent };
+      return { init, variable };
     }
     scope = scope.upper;
   }
@@ -157,6 +157,42 @@ export function getCallObjectArg(
   return argument?.type === "ObjectExpression" ? argument : null;
 }
 
+export function isSingleUseConst(
+  node: Identifier,
+  variable: Scope.Variable | null | undefined,
+  sourceCode: SourceCode,
+) {
+  const def = variable?.defs[0];
+  if (
+    !variable ||
+    def?.type !== "Variable" ||
+    def.parent.kind !== "const" ||
+    variable.scope.type === "global" ||
+    !variable.scope.isStrict ||
+    variable.references.some((ref) => !ref.init && ref.identifier !== node) ||
+    variable.scope.through.some((ref) => ref.identifier.name === "eval")
+  )
+    return false;
+  const ancestors = sourceCode.getAncestors(def.parent);
+  return ancestors[ancestors.length - 1]?.type !== "ExportNamedDeclaration";
+}
+
+function singleUseObject(argument: Identifier, sourceCode: SourceCode) {
+  const local = localConst(argument, sourceCode);
+  return local?.init.type === "ObjectExpression" &&
+    isSingleUseConst(argument, local.variable, sourceCode)
+    ? local.init
+    : null;
+}
+
+export function getLocalProperty(node: Node, key: string, sourceCode: SourceCode) {
+  if (node.type !== "Identifier") return;
+  const object = singleUseObject(node, sourceCode);
+  if (!object) return;
+  const property = finalObjectProperty(object, key);
+  if (property?.kind === "init") return property.value;
+}
+
 export function getMethodOptions(
   call: CallExpression,
   index: number,
@@ -165,18 +201,8 @@ export function getMethodOptions(
   const argument = argumentAt(call, index);
   if (argument?.type === "ObjectExpression") return argument;
   if (argument?.type !== "Identifier") return null;
-  const local = localConst(argument, sourceCode);
-  if (local?.init.type !== "ObjectExpression") return null;
-  const { declaration, init, variable } = local;
-  if (
-    variable.scope.type === "global" ||
-    !variable.scope.isStrict ||
-    variable.references.some((ref) => !ref.init && ref.identifier !== argument) ||
-    variable.scope.through.some((ref) => ref.identifier.name === "eval")
-  )
-    return null;
-  const ancestors = sourceCode.getAncestors(declaration);
-  if (ancestors[ancestors.length - 1]?.type === "ExportNamedDeclaration") return null;
+  const init = singleUseObject(argument, sourceCode);
+  if (!init) return null;
   return init.properties.every(
     (item) =>
       item.type === "Property" &&
