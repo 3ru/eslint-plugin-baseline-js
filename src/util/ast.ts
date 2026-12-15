@@ -72,7 +72,14 @@ function localConst(node: Identifier, sourceCode: SourceCode) {
 export function getStaticMemberName(node: Node, sourceCode: SourceCode): string | null {
   const member = stripChain(node);
   if (member.type !== "MemberExpression") return null;
-  const { property, computed } = member;
+  return getStaticPropertyName(member.property, member.computed, sourceCode);
+}
+
+export function getStaticPropertyName(
+  property: Node,
+  computed: boolean,
+  sourceCode: SourceCode,
+): string | null {
   if (!computed) return staticPropertyName(property, false);
   if (property.type !== "Identifier") return staticStringValue(property);
   const local = localConst(property, sourceCode);

@@ -4,9 +4,14 @@ import { lintTypedSource } from "./utils/typed-fixture";
 
 async function diagnostics(source: string) {
   const messages = await lintTypedSource(source, {
-    available: reportingPolicyFor("gethtml", "canvas-2d-color-management", "uint8array-base64-hex"),
+    available: reportingPolicyFor(
+      "gethtml",
+      "canvas-2d-color-management",
+      "uint8array-base64-hex",
+      "array-by-copy",
+    ),
     includeWebApis: { preset: "type-aware", only: ["gethtml", "canvas-2d-color-management"] },
-    includeJsBuiltins: { preset: "type-aware", only: ["uint8array-base64-hex"] },
+    includeJsBuiltins: { preset: "type-aware", only: ["uint8array-base64-hex", "array-by-copy"] },
   });
   return messages.map(({ line, column, message }) => [
     line,
@@ -159,4 +164,146 @@ it("keeps the declared receiver on a long chain of aliases", async () => {
   }
   names.push("a3500.toHex();");
   expect(await diagnostics(names.join("\n"))).toEqual([[names.length, 7, "uint8array-base64-hex"]]);
+});
+
+it("keeps repeated reads of absent and constant methods silent", async () => {
+  expect(
+    await diagnostics(`
+    const empty = Object.assign({}, new Uint8Array(0));
+    empty.toHex?.();
+    empty.toHex?.();
+    const local: Pick<Element, "getHTML"> = { getHTML() { return "local"; } };
+    const panel = Object.assign(document.createElement("div"), local);
+    panel.getHTML();
+    panel.getHTML();
+    const same = Object === globalThis.Object;
+    const plain = {} instanceof Object;
+    const proto = Object.prototype;
+    const method = Reflect.get(Element.prototype, "getHTML");
+    const values: number[] = Object.assign([1, 2], { toReversed() { return [0]; } });
+    for (let n = 0; n < 2; n++) values.toReversed();
+  `),
+  ).toEqual([]);
+});
+
+it("accounts for writes in destructuring and later loop iterations", async () => {
+  expect(
+    await diagnostics(`
+    let bytes: Uint8Array = Object.assign(new Uint8Array(0), { toHex() { return "custom"; } });
+    for (let i = 0; i < 2; i++) {
+      bytes.toHex();
+      bytes = new Uint8Array([1]);
+    }
+    const panel: Element = Object.assign(document.createElement("div"), {
+      getHTML() { return "custom"; }
+    });
+    ({ getHTML: panel.getHTML } = document.body);
+    panel.getHTML();
+  `),
+  ).toEqual([
+    [4, 13, "uint8array-base64-hex"],
+    [11, 11, "gethtml"],
+  ]);
+});
+
+it("uses the same key for a local override and the subsequent call", async () => {
+  expect(
+    await diagnostics(`
+    const method = "toHex";
+    const bytes: Uint8Array = Object.assign(new Uint8Array(0), {
+      [method]() { return "local"; }
+    });
+    bytes[method]();
+  `),
+  ).toEqual([]);
+});
+
+it("does not apply an old override after a later write to the same target", async () => {
+  expect(
+    await diagnostics(`
+    const target = document.createElement("div");
+    const panel: Element = Object.assign(target, { getHTML() { return "local"; } });
+    Object.defineProperty(target, "getHTML", { value: Element.prototype.getHTML, writable: true });
+    panel.getHTML();
+  `),
+  ).toEqual([
+    [4, 73, "gethtml"],
+    [5, 11, "gethtml"],
+  ]);
+});
+
+it("rechecks the next call after an installed method runs", async () => {
+  expect(
+    await diagnostics(`
+    const bytes = new Uint8Array([10]);
+    Object.defineProperty(bytes, "toHex", {
+      writable: true,
+      value(this: Uint8Array) {
+        this.toHex = Uint8Array.prototype.toHex;
+        return "local";
+      }
+    });
+    bytes.toHex();
+    bytes.toHex();
+  `),
+  ).toEqual([
+    [6, 14, "uint8array-base64-hex"],
+    [6, 43, "uint8array-base64-hex"],
+    [11, 11, "uint8array-base64-hex"],
+  ]);
+});
+
+it("does not promote a structural copy when bind has been replaced", async () => {
+  expect(
+    await diagnostics(`
+    const bytes = new Uint8Array([10]);
+    const method = bytes.toHex;
+    Object.defineProperty(method, "bind", { value: () => () => "local" });
+    Object.defineProperty(bytes, "toHex", { enumerable: true, value: bytes.toHex.bind(bytes) });
+    const copy: Pick<Uint8Array, "toHex"> = Object.assign({}, bytes);
+    copy.toHex();
+  `),
+  ).toEqual([
+    [3, 26, "uint8array-base64-hex"],
+    [5, 76, "uint8array-base64-hex"],
+  ]);
+});
+
+it("does not assume a write succeeds through a modified prototype", async () => {
+  expect(
+    await diagnostics(`
+    const original = Element.prototype.getHTML;
+    const { defineProperty } = Reflect;
+    defineProperty(Element.prototype, "getHTML", {
+      configurable: true, get() { return original; }, set() {}
+    });
+    const el: Element = Object.assign(document.createElement("div"), {
+      getHTML() { return "local"; }
+    });
+    el.getHTML();
+    const target = document.createElement("div");
+    Object.assign(target, { getHTML() { return "local"; } }).getHTML();
+  `),
+  ).toEqual([
+    [2, 40, "gethtml"],
+    [10, 8, "gethtml"],
+    [12, 62, "gethtml"],
+  ]);
+});
+
+it("checks a method that replaces itself on the next loop iteration", async () => {
+  expect(
+    await diagnostics(`
+    const el: Element = Object.assign(document.createElement("div"), {
+      getHTML(): string {
+        this.getHTML = document.body.getHTML.bind(document.body);
+        return "local";
+      }
+    });
+    for (let n = 0; n < 2; n++) el.getHTML();
+  `),
+  ).toEqual([
+    [4, 38, "gethtml"],
+    [8, 36, "gethtml"],
+  ]);
 });

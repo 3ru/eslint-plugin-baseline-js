@@ -1,4 +1,4 @@
-import type { Rule, Scope, SourceCode } from "eslint";
+import type { Rule, Scope } from "eslint";
 import type { CallExpression, Identifier, Node } from "estree";
 import {
   GLOBAL_OBJECT_NAMES,
@@ -11,15 +11,23 @@ function isTypeQuery(node: { type: string }) {
   return node.type === "TSTypeQuery";
 }
 
-function isWrite(node: Node, parent: Node) {
+function isWrite(node: Node, parent: Node, container: Node | undefined) {
   return (
-    (parent.type === "AssignmentExpression" && parent.left === node) ||
+    ((parent.type === "AssignmentExpression" ||
+      parent.type === "AssignmentPattern" ||
+      parent.type === "ForOfStatement" ||
+      parent.type === "ForInStatement") &&
+      parent.left === node) ||
+    parent.type === "ArrayPattern" ||
+    parent.type === "RestElement" ||
+    (parent.type === "Property" && parent.value === node && container?.type === "ObjectPattern") ||
     (parent.type === "UnaryExpression" && parent.operator === "delete") ||
     parent.type === "UpdateExpression"
   );
 }
 
-function unstableGlobals(sourceCode: SourceCode) {
+function unstableGlobals(context: Rule.RuleContext) {
+  const { sourceCode } = context;
   const modified = new Set<string>();
   const global = sourceCode.scopeManager.globalScope;
   const pending = [
@@ -38,12 +46,10 @@ function unstableGlobals(sourceCode: SourceCode) {
     let root = name;
     let value: Node = ref.identifier;
     let parent = ancestors.pop();
-    while (
-      GLOBAL_OBJECT_NAMES.has(root) &&
-      parent?.type === "MemberExpression" &&
-      parent.object === value
-    ) {
-      root = getStaticMemberName(parent, sourceCode) ?? root;
+    while (parent?.type === "MemberExpression" && parent.object === value) {
+      const key = getStaticMemberName(parent, sourceCode);
+      if (GLOBAL_OBJECT_NAMES.has(root) && key) root = key;
+      else if (key !== "prototype") break;
       value = parent;
       parent = ancestors.pop();
     }
@@ -67,21 +73,20 @@ function unstableGlobals(sourceCode: SourceCode) {
     if (parent.type === "MemberExpression" && parent.object === value) {
       const next = ancestors.pop();
       const key = getStaticMemberName(parent, sourceCode);
-      if (key === "prototype") {
-        if (next?.type === "MemberExpression" && next.object === parent) {
-          const host = ancestors.pop();
-          if (!host || !isWrite(next, host)) continue;
-        }
-      } else {
-        if (!next || !isWrite(parent, next)) continue;
-        if (key !== null && root === "document" && key !== "createElement") continue;
-        if (key !== null && root === "Object" && key !== "assign" && key !== "defineProperty")
-          continue;
-      }
+      if (!next || !isWrite(parent, next, ancestors.pop())) continue;
+      if (key !== null && root === "document" && key !== "createElement") continue;
+      if (key !== null && root === "Object" && key !== "assign" && key !== "defineProperty")
+        continue;
     } else if (
+      parent.type === "BinaryExpression" ||
       (parent.type === "UnaryExpression" && parent.operator !== "delete") ||
       (parent.type === "NewExpression" && parent.callee === value) ||
-      (parent.type === "CallExpression" && parent.callee === value)
+      (parent.type === "CallExpression" &&
+        (parent.callee === value ||
+          (parent.arguments[0] === value &&
+            parent.callee.type === "MemberExpression" &&
+            getStaticMemberName(parent.callee, sourceCode) === "get" &&
+            isGlobalBaseNotShadowed(context, parent.callee.object, "Reflect", parent))))
     )
       continue;
     modified.add(root);
@@ -91,7 +96,11 @@ function unstableGlobals(sourceCode: SourceCode) {
 
 export interface NativeMethods {
   isLibraryMethod(node: Node, owner: string): boolean;
-  isPrototypeMethod(node: Node, prop: string): boolean;
+  prototypeMethod(
+    node: Node,
+    prop: string,
+    mayChange: (name: string) => boolean,
+  ): "native" | "modified" | undefined;
 }
 
 export function createLocalBindings(context: Rule.RuleContext, methods: NativeMethods) {
@@ -136,7 +145,7 @@ export function createLocalBindings(context: Rule.RuleContext, methods: NativeMe
 
   let modified: Set<string> | undefined;
   function globalMayChange(name: string) {
-    modified ??= unstableGlobals(sourceCode);
+    modified ??= unstableGlobals(context);
     return modified.has(name);
   }
 
@@ -153,23 +162,22 @@ export function createLocalBindings(context: Rule.RuleContext, methods: NativeMe
     );
   }
 
-  function fresh(node: Node, prop: string) {
-    if (
-      node.type === "CallExpression" &&
-      node.arguments.length === 1 &&
-      intrinsic(node, "createElement")
-    )
-      return (
-        /^[a-z][a-z0-9]*$/i.test(getCallStringArg(node, 0) ?? "") &&
-        methods.isPrototypeMethod(node, prop)
-      );
-    if (node.type === "NewExpression" && node.callee.type === "Identifier")
-      return (
-        isGlobalBaseNotShadowed(context, node.callee, node.callee.name, node) &&
-        methods.isPrototypeMethod(node, prop) &&
-        !globalMayChange(node.callee.name)
-      );
-    return node.type === "ArrayExpression" && methods.isPrototypeMethod(node, prop);
+  function freshMethod(node: Node, prop: string) {
+    if (node.type === "CallExpression") {
+      if (
+        node.arguments.length !== 1 ||
+        !/^[a-z][a-z0-9]*$/i.test(getCallStringArg(node, 0) ?? "") ||
+        !intrinsic(node, "createElement")
+      )
+        return;
+    } else if (node.type === "NewExpression") {
+      if (
+        node.callee.type !== "Identifier" ||
+        !isGlobalBaseNotShadowed(context, node.callee, node.callee.name, node)
+      )
+        return;
+    } else if (node.type !== "ArrayExpression") return;
+    return methods.prototypeMethod(node, prop, globalMayChange);
   }
 
   function spreadArguments(call: CallExpression): readonly Node[] | undefined {
@@ -201,45 +209,47 @@ export function createLocalBindings(context: Rule.RuleContext, methods: NativeMe
     return sources;
   }
 
-  function isRead(ref: Scope.Reference, prop: string | undefined) {
-    if ("isValueReference" in ref && !ref.isValueReference) return true;
-    if (ref.init || ref.identifier.type !== "Identifier") return true;
-    if (ref.isWrite()) return false;
-    const [parent, host] = parents(ref.identifier);
-    if (isTypeQuery(parent)) return true;
-    if (
-      parent.type === "BinaryExpression" &&
-      parent.operator === "in" &&
-      parent.right === ref.identifier
-    )
-      return true;
-    if (parent.type === "MemberExpression") {
-      if (host.type === "CallExpression" && host.callee === parent)
-        return getStaticMemberName(parent, sourceCode) === prop;
-      return !isWrite(parent, host);
-    }
-    if (parent.type === "SpreadElement" && host.type === "ObjectExpression") return true;
-    return (
-      parent.type === "CallExpression" &&
-      ((parent.arguments[0] !== ref.identifier && intrinsic(parent, "assign")) ||
-        !!spreadArguments(parent)?.includes(ref.identifier))
-    );
-  }
+  type Effect = { ref: Scope.Reference; call: string | null };
+  const effects = new Map<Scope.Variable, Effect[]>();
 
-  const effects = new Map<Scope.Variable, Map<string | undefined, Scope.Reference[]>>();
-  function changes(variable: Scope.Variable, prop: string | undefined) {
-    let cache = effects.get(variable);
-    if (!cache) {
-      cache = new Map();
-      effects.set(variable, cache);
+  function changes(variable: Scope.Variable) {
+    const cached = effects.get(variable);
+    if (cached) return cached;
+    const result: Effect[] = [];
+    for (const ref of variable.references) {
+      if (
+        ref.init ||
+        ref.identifier.type !== "Identifier" ||
+        ("isValueReference" in ref && !ref.isValueReference)
+      )
+        continue;
+      const [parent, host, container] = parents(ref.identifier);
+      if (isTypeQuery(parent)) continue;
+      if (
+        parent.type === "BinaryExpression" &&
+        parent.operator === "in" &&
+        parent.right === ref.identifier
+      )
+        continue;
+      if (parent.type === "MemberExpression") {
+        if (host.type === "CallExpression" && host.callee === parent) {
+          result.push({ ref, call: getStaticMemberName(parent, sourceCode) });
+          continue;
+        }
+        if (!isWrite(parent, host, container)) continue;
+      }
+      if (parent.type === "SpreadElement" && host.type === "ObjectExpression") continue;
+      if (
+        parent.type === "CallExpression" &&
+        ((parent.arguments[0] !== ref.identifier && intrinsic(parent, "assign")) ||
+          spreadArguments(parent)?.includes(ref.identifier))
+      )
+        continue;
+      result.push({ ref, call: null });
     }
-    let result = cache.get(prop);
-    if (!result) {
-      result = variable.references.filter((ref) => !isRead(ref, prop));
-      cache.set(prop, result);
-    }
+    effects.set(variable, result);
     return result;
   }
 
-  return { binding, initializer, parents, intrinsic, fresh, spreadArguments, changes };
+  return { binding, initializer, parents, intrinsic, freshMethod, spreadArguments, changes };
 }

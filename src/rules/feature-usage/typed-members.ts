@@ -123,33 +123,38 @@ export function createTypedMemberResolver(
         isLibraryMemberOf(method, owner)
       );
     },
-    isPrototypeMethod(node, prop) {
+    prototypeMethod(node, prop, mayChange) {
       const type = typeAt(node);
       const owners = instanceDescriptors.get(prop);
-      if (!type || !owners || !type.getSymbol() || !isLibraryType(type.symbol)) return false;
+      if (!type || !owners || !type.getSymbol() || !isLibraryType(type.symbol)) return;
       const key = { kind: "string", prop } as const;
       if (
         node.type === "NewExpression" &&
         (node.callee.type !== "Identifier" || type.symbol.getName() !== node.callee.name)
       )
-        return false;
+        return;
       const descriptors = selectForBranch(type, key, owners);
-      return (
-        descriptors.length > 0 &&
-        descriptors.every(
+      if (
+        !descriptors.length ||
+        !descriptors.every(
           (descriptor) =>
             !descriptor.ownProperty &&
             !descriptor.requiresLibraryDeclaration &&
             (node.type !== "NewExpression" ||
               descriptor.compatKey?.startsWith("javascript.builtins.")),
-        ) &&
-        !!memberDeclarations(type, key)?.some(
+        ) ||
+        !memberDeclarations(type, key)?.some(
           (declaration) =>
             isLibraryDeclaration(declaration) &&
             "parameters" in declaration &&
             declaration.parameters != null,
         )
-      );
+      )
+        return;
+      for (const symbol of libraryAncestry(type).keys()) {
+        if (mayChange(symbol.getName())) return "modified";
+      }
+      return "native";
     },
   });
 
@@ -218,7 +223,7 @@ export function createTypedMemberResolver(
     const value = projectMember(member.object, key.kind === "string" ? key.prop : undefined);
     if (value === "local") return [];
     if (value === "unknown") return branches;
-    if (value.kind === "native") {
+    if (value.kind === "native" || value.kind === "modified") {
       const origin = typeAt(value.receiver);
       return origin && branches.length === 1 && memberDeclarations(branches[0], key)
         ? typeBranches(origin)
