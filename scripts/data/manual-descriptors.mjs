@@ -309,6 +309,12 @@ export const manualJsbi = [
     compatKey: "javascript.builtins.FinalizationRegistry.FinalizationRegistry",
   },
   {
+    featureId: "float16array",
+    kind: "newIdent",
+    name: "Float16Array",
+    compatKey: "javascript.builtins.Float16Array.Float16Array",
+  },
+  {
     featureId: "intl-locale-info",
     kind: "instanceMember",
     iface: "Locale",

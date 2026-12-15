@@ -150,7 +150,7 @@ export const examples: Example[] = [
   ],
   ["report", "promise-try", "Promise.try(() => 1);", "try"],
   ["report", "getorinsert", "new Map<string, number>().getOrInsert('a', 1);", "getOrInsert"],
-  ["observe", "float16array", "new Float16Array(4);"],
+  ["report", "float16array", "new Float16Array(4);", "Float16Array"],
   ["observe", "float16array", "const BufferType = Float16Array; new BufferType(4);"],
   ["report", "uint8array-base64-hex", "new Uint8Array([0]).toHex();", "toHex"],
   [
