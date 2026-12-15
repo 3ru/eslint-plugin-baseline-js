@@ -126,10 +126,18 @@ export function getMemberPropertyNode(node: Node): Node | null {
 }
 
 function argumentAt(call: CallExpression | NewExpression, index: number) {
-  for (let i = 0; i < index; i++) {
-    if (call.arguments[i]?.type === "SpreadElement") return;
+  let position = 0;
+  for (const argument of call.arguments) {
+    if (argument.type !== "SpreadElement") {
+      if (position++ === index) return argument;
+      continue;
+    }
+    if (argument.argument.type !== "ArrayExpression") return;
+    for (const item of argument.argument.elements) {
+      if (item?.type === "SpreadElement") return;
+      if (position++ === index) return item;
+    }
   }
-  return call.arguments[index];
 }
 
 export function getCallStringArg(
@@ -154,7 +162,8 @@ export function getMethodOptions(
   sourceCode: SourceCode,
 ): ObjectExpression | null {
   const argument = argumentAt(call, index);
-  if (argument?.type !== "Identifier") return getCallObjectArg(call, index);
+  if (argument?.type === "ObjectExpression") return argument;
+  if (argument?.type !== "Identifier") return null;
   const local = localConst(argument, sourceCode);
   if (local?.init.type !== "ObjectExpression") return null;
   const { declaration, init, variable } = local;

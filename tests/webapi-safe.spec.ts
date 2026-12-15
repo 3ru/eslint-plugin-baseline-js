@@ -2,9 +2,14 @@ import { describe, expect, it } from "vitest";
 import { lintWithBaseline, reportingPolicyFor } from "./helpers";
 
 describe("Web API safe argument patterns", () => {
-  it("checks constructor options without type services", async () => {
+  it.each([
+    "new Worker('worker.js', { type: 'module' });",
+    "new Worker(...['worker.js'], { type: 'module' });",
+    "new Worker(...['worker.js', { type: 'module' }], { type: 'classic' });",
+    "new Worker(...[], 'worker.js', { type: 'module' });",
+  ])("checks constructor options without type services: %s", async (code) => {
     const messages = await lintWithBaseline(
-      "new Worker('worker.js', { type: 'module' });",
+      code,
       reportingPolicyFor("js-modules-workers"),
       {},
       { includeWebApis: { preset: "safe", only: ["js-modules-workers"] } },
@@ -18,6 +23,8 @@ describe("Web API safe argument patterns", () => {
       "const key = 'Worker'; new globalThis[key](...['w.js', { type: 'classic' }], { type: 'module' });",
       "js-modules-workers",
     ],
+    ["new Worker(...args, { type: 'module' });", "js-modules-workers"],
+    ["new Worker(...[...args], { type: 'module' });", "js-modules-workers"],
     ["const options = { type: 'module' }; new Worker('worker.js', options);", "js-modules-workers"],
     [
       "const canvas = document.createElement('canvas'); canvas.getContext('2d', { alpha: true });",
