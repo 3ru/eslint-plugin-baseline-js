@@ -166,6 +166,7 @@ Linting does not download data or advance availability dates.
 
 The plugin checks source code against browser Baseline data.
 It does not inspect polyfills, transpiler output, or runtime feature guards.
+If a test replaces `globalThis.URL` with a mock, the rule can still flag `URL.parse(input)` or `URL[key](input)` when `key` is the string `"parse"`.
 Setting ESLint globals does not change that policy.
 
 Use a narrow exception after you verify support for your targets.

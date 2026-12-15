@@ -146,6 +146,8 @@ Without type information, `auto` and `type-aware` skip instance-member and other
 
 The safe checks include global constructors, static members, and selected constructor options. Instance method arguments, such as Canvas context options and WebGL extension names, require type information and `auto` or `type-aware` mode. These checks verify that the method belongs to a standard library interface.
 
+The rule can find an option after a spread of a fixed array literal, as in `new Worker(...["worker.js"], { type: "module" })`. It skips the option if an earlier spread has an unknown length.
+
 For method calls, the rule checks inline options. In strict mode it also follows a local `const` initialized directly with an object literal and used only at that call in the same function or module. The variable must have fixed, noncomputed keys and literal values. The rule skips exported variables and variables in scopes that can use `eval` to change the object.
 
 The rule recognizes fixed property names in brackets, including template literals without substitutions. For example, `const key = "parse"; URL[key](input)` gets the same check as `URL.parse(input)`. The rule follows a local `const` initialized with a string literal before the access in the same function or module. It skips mutable keys and keys captured from another function.
@@ -181,7 +183,7 @@ Object.assign({}, element).getHTML?.();
 
 The rule checks the first call. The second one has no method to call because `getHTML` lives on the prototype. If a copy includes an enumerable method, the order of the sources matters. A later method can replace an earlier one.
 
-The rule follows simple local copies. When an object escapes to another function, a method changes through an alias, or the chain gets too long, the rule relies on the declared type. That can produce a false alarm or miss a use.
+The rule follows simple local copies. When an object escapes to another function, a method changes through an alias, or the chain gets too long, the rule may fall back to type information. That can produce a false alarm or miss a use.
 
 Declarations for native iterator helpers must use `IteratorObject` or a type that extends it. `Iterator` and `IterableIterator` also describe custom iterators and do not establish native helper usage.
 
