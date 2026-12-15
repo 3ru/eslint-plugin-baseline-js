@@ -9,9 +9,13 @@ async function diagnostics(source: string) {
       "canvas-2d-color-management",
       "uint8array-base64-hex",
       "array-by-copy",
+      "array-at",
     ),
     includeWebApis: { preset: "type-aware", only: ["gethtml", "canvas-2d-color-management"] },
-    includeJsBuiltins: { preset: "type-aware", only: ["uint8array-base64-hex", "array-by-copy"] },
+    includeJsBuiltins: {
+      preset: "type-aware",
+      only: ["uint8array-base64-hex", "array-by-copy", "array-at"],
+    },
   });
   return messages.map(({ line, column, message }) => [
     line,
@@ -102,27 +106,45 @@ it("stops trusting a method after it can replace itself", async () => {
   ]);
 });
 
-it("keeps the same decision through inference and a native annotation", async () => {
-  const lines: string[] = [];
-  const expected: [number, number, string][] = [];
-  const builtin = "new Uint8Array(0)";
-  const local = '{ toHex() { return "local"; } }';
-  for (const [target, source, reports] of [
-    [builtin, builtin, true],
-    [builtin, local, false],
-    ["{}", builtin, false],
-    [local, builtin, false],
+it("matches the methods copied at runtime with and without an annotation", async () => {
+  const bound = [1, 2];
+  const boundMethod = bound.at.bind(bound);
+  Object.defineProperty(bound, "at", { enumerable: true, value: boundMethod });
+  const array = { code: "[1, 2]", create: () => [1, 2] };
+  const empty = { code: "{}", create: () => ({}) };
+  const local = {
+    code: "{ at() { return 0; } }",
+    create: () => ({ at: () => 0 }),
+  };
+  const installed = { code: "bound", create: () => bound };
+  const lines = [
+    "const bound = [1, 2];",
+    'Object.defineProperty(bound, "at", { enumerable: true, value: bound.at.bind(bound) });',
+  ];
+  const expected: [number, number, string][] = [[2, lines[1].lastIndexOf("at") + 1, "array-at"]];
+
+  for (const [target, ...sources] of [
+    [array, array],
+    [array, local],
+    [empty, array],
+    [local, array],
+    [array, local, installed],
+    [array, installed, local],
+    [empty, installed, array],
   ] as const) {
-    const copy = `Object.assign(${target}, ${source})`;
-    for (const expression of [
-      copy,
-      `const result = ${copy}; result`,
-      `const result: Uint8Array = ${copy}; result`,
+    const result = Object.assign(target.create(), ...sources.map((source) => source.create()));
+    const method: unknown = Reflect.get(result, "at");
+    const args = [target, ...sources].map(({ code }) => code).join(", ");
+    const copy = `Object.assign(${args})`;
+    for (const line of [
+      `{ ${copy}.at?.(0); }`,
+      `{ const result = ${copy}; result.at?.(0); }`,
+      `{ const result: number[] = ${copy}; result.at?.(0); }`,
     ]) {
-      const line = `{ ${expression}.toHex?.(); }`;
       lines.push(line);
-      if (reports)
-        expected.push([lines.length, line.lastIndexOf("toHex") + 1, "uint8array-base64-hex"]);
+      if (method === Array.prototype.at || method === boundMethod) {
+        expected.push([lines.length, line.lastIndexOf("at") + 1, "array-at"]);
+      }
     }
   }
   expect(await diagnostics(lines.join("\n"))).toEqual(expected);
