@@ -699,6 +699,10 @@ it("distinguishes a no-op from a writer when the local method shadows a built-in
   ).toEqual([[12, 34, "array-by-copy"]]);
 });
 
+const interceptToHex = `const proto = new Uint8Array(0).constructor.prototype;
+    const original = Reflect.get(proto, "toHex");
+    Object.defineProperty(proto, "toHex", { get() { return original; }, set() {} });`;
+
 it.each([
   {
     name: "observes a local getHTML override after setting an attribute",
@@ -746,6 +750,70 @@ it.each([
     Object.assign(target, local).getHTML();
   `,
     expected: [[8, 34, "gethtml"]],
+    observe: true,
+  },
+  {
+    name: "observes native toHex when a setter on the constructor prototype blocks the copy",
+    source: `
+    ${interceptToHex}
+    const copy: Uint8Array = Object.assign(new Uint8Array([42]), { toHex() { return "local"; } });
+    copy.toHex();
+  `,
+    expected: [[6, 10, "uint8array-base64-hex"]],
+    observe: true,
+  },
+  {
+    name: "keeps a method copied before the prototype changed",
+    source: `
+    const copy: Uint8Array = Object.assign(new Uint8Array([42]), { toHex() { return "local"; } });
+    ${interceptToHex}
+    copy.toHex();
+  `,
+    expected: [],
+  },
+  {
+    name: "keeps a local method when the setter belongs to a subclass",
+    source: `
+    class Packet extends Uint8Array {}
+    Uint8Array.prototype.constructor = Packet;
+    ${interceptToHex}
+    const copy: Uint8Array = Object.assign(new Uint8Array([42]), { toHex() { return "local"; } });
+    copy.toHex();
+  `,
+    expected: [],
+  },
+  {
+    name: "observes a local getHTML installed in a separate statement",
+    source: `
+    const element: Element & { getHTML(): string } = document.createElement("div");
+    Object.assign(element, { getHTML() { return "local"; } });
+    element.getHTML();
+  `,
+    expected: [],
+    observe: true,
+  },
+  {
+    name: "observes a local toHex when the target is declared after the function",
+    source: `
+    const local: Pick<Uint8Array, "toHex"> = { toHex() { return "local"; } };
+    function run() {
+      const copy = Object.assign(target, local);
+      queueMicrotask(() => copy.toHex());
+    }
+    const target = new Uint8Array([42]);
+    run();
+  `,
+    expected: [],
+    observe: true,
+  },
+  {
+    name: "observes a local toReversed after logging the prototype",
+    source: `
+    console.log(Object.getPrototypeOf([]));
+    const local: Pick<number[], "toReversed"> = { toReversed() { return [0]; } };
+    Object.assign([1, 2], local).toReversed();
+  `,
+    expected: [],
     observe: true,
   },
 ])("$name", async ({ name, source, expected, observe }) => {

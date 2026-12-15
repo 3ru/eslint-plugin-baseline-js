@@ -45,4 +45,4 @@ A match on an ambiguous input such as `any` can be a false positive. Check the r
 
 Use [typed-copies.spec.ts](typed-copies.spec.ts) to test a change to copy handling. Keep the runtime value the same and vary the type annotation. Then keep the type the same and change the value. Check the location as well as the feature ID. A call to `bind` can reference a native method even if a later copy drops it.
 
-The copy tests track a false report on a custom method after `setAttribute` and a missed native method when a setter intercepts a property write. Cases marked `observe: true` log differences from the expected diagnostics. Remove the flag when both backends produce the expected result.
+The copy suite also checks cases where a method can change outside the current expression. These include a setter that intercepts an assignment and a local replacement that survives a later prototype change. Rows marked `observe: true` log differences without failing the test. Check which method runs, then remove the flag once both backends report the expected result.
