@@ -1,0 +1,24 @@
+{
+  "run": {
+    "repository": "3ru/eslint-plugin-baseline-js",
+    "id": "49468592060",
+    "number": 16,
+    "attempt": 1,
+    "commit": "9350778ca8e2e221d358a63ebddee92c04b4d761",
+    "startedAt": "2026-12-15T05:08:41Z"
+  },
+  "profile": "latest",
+  "subject": {
+    "kind": "npm",
+    "version": "0.7.7",
+    "tarball": "https://registry.npmjs.org/eslint-plugin-baseline-js/-/eslint-plugin-baseline-js-0.7.7.tgz",
+    "integrity": "sha512-BACS9mwBXmtZaGzVeIlfKxjAw0KlJkZ9fBH3YYp6jKE6ZUMNkzrIwixuWnYtPEfDsD8EswCaK9FQLXKIMUuwgQ==",
+    "resolvedAt": "2026-12-15T05:09:08.999Z"
+  },
+  "paths": {
+    "repository": "<repository>",
+    "output": "<profile>",
+    "home": "<home>",
+    "node": "<node>"
+  }
+}

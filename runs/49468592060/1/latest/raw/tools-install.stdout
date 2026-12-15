@@ -1,0 +1,15 @@
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Progress: resolved 103, reused 66, downloaded 6, added 0
+Packages: +93
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 122, reused 75, downloaded 17, added 92
+Progress: resolved 122, reused 75, downloaded 18, added 93, done
+
+devDependencies:
++ @typescript-eslint/parser 8.76.0
++ bun 1.4.5-canary.20261214.1 (1.4.5 is available)
++ eslint 10.17.0
++ oxlint 1.98.0
++ typescript 6.0.3 (7.0.2 is available)
+
+Done in 2.8s using pnpm v10.34.5
