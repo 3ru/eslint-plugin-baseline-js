@@ -6,28 +6,31 @@ import {
   getStaticMemberName,
   getStaticPropertyName,
 } from "../../util/ast";
-import { createLocalBindings, type NativeMethods } from "./local-bindings";
+import { type BindingEffect, createLocalBindings, type NativeMethods } from "./local-bindings";
 
-type Value = "local" | "unknown" | { kind: "native"; receiver: Node };
+type Native = { kind: "native"; receiver: Node };
+type Value = "local" | "unknown" | Native;
 type StoredValue = Value | "localFunction";
 type Declared =
   | { kind: "declared"; source: Node; assign?: CallExpression }
   | { kind: "declared"; source?: never; assign: CallExpression };
 type Modified = { kind: "modified"; receiver: Node };
+type OwnProperty = {
+  kind: "known";
+  value: StoredValue;
+  own: { enumerable: boolean; writable: boolean };
+};
 type PropertyState =
   | Modified
   | Declared
   | typeof untracked
-  | { kind: "invalid" }
-  | {
-      kind: "known";
-      value: StoredValue;
-      own?: { enumerable: boolean; writable: boolean };
-    };
+  | typeof invalid
+  | { kind: "known"; value: "absent" | Native; own?: never }
+  | OwnProperty;
 
 const untracked = { kind: "untracked" } as const;
 const invalid = { kind: "invalid" } as const;
-const absent = { kind: "known", value: "local" } as const;
+const absent = { kind: "known", value: "absent" } as const;
 
 const maxProjectionSteps = 64;
 const wrappers = new Set([
@@ -42,6 +45,10 @@ function unwrap(node: Node): Node {
   while ("expression" in node && typeof node.expression === "object" && wrappers.has(node.type))
     node = node.expression;
   return node;
+}
+
+function decorated(node: Node) {
+  return "decorators" in node && Array.isArray(node.decorators) && node.decorators.length > 0;
 }
 
 function constantResult(node: Node) {
@@ -86,14 +93,22 @@ function loopContains(node: Node, position: number) {
   );
 }
 
-function data(value: StoredValue, enumerable = true, writable = true) {
-  return { kind: "known" as const, value, own: { enumerable, writable } };
+function data(value: StoredValue, enumerable = true, writable = true): OwnProperty {
+  return { kind: "known", value, own: { enumerable, writable } };
 }
 
 export function createMemberProjection(context: Rule.RuleContext, methods: NativeMethods) {
   const { sourceCode } = context;
-  const { binding, initializer, parents, intrinsic, freshMethod, spreadArguments, changes } =
-    createLocalBindings(context, methods);
+  const {
+    binding,
+    initializer,
+    parents,
+    intrinsic,
+    freshMethod,
+    spreadArguments,
+    changes,
+    globalMayChange,
+  } = createLocalBindings(context, methods);
 
   return function project(receiver: Node, prop: string | undefined): Value | Declared | Modified {
     let remaining = maxProjectionSteps;
@@ -106,7 +121,8 @@ export function createMemberProjection(context: Rule.RuleContext, methods: Nativ
         binding(node.arguments[0]) !== variable ||
         node.callee.type !== "MemberExpression" ||
         node.callee.object.type !== "MemberExpression" ||
-        getStaticMemberName(node.callee, sourceCode) !== "bind"
+        getStaticMemberName(node.callee, sourceCode) !== "bind" ||
+        globalMayChange("Function", "bind")
       )
         return false;
       const first = variable.references.find(({ identifier }) => {
@@ -140,7 +156,7 @@ export function createMemberProjection(context: Rule.RuleContext, methods: Nativ
         const rhs = property.value;
         if (name === "value") {
           next.value =
-            current.kind === "known" && current !== absent && bindsMember(rhs, variable)
+            current.kind === "known" && current.value !== "absent" && bindsMember(rhs, variable)
               ? current.value
               : literalValue(rhs);
         } else if (rhs.type !== "Literal" || typeof rhs.value !== "boolean") return invalid;
@@ -158,15 +174,27 @@ export function createMemberProjection(context: Rule.RuleContext, methods: Nativ
       if (variable.scope.variableScope !== sourceCode.getScope(node).variableScope) return invalid;
       let state = read(init, until);
       let consumed = 0;
-      const harmless = (call: string | null) =>
-        call === prop &&
-        (state.kind !== "known" || state.value === "local" || typeof state.value === "object");
+      const harmless = (effect: BindingEffect) => {
+        if (effect.kind === "escape") return false;
+        if (effect.kind === "write")
+          return (
+            state.kind === "known" &&
+            effect.key !== null &&
+            effect.key !== "__proto__" &&
+            effect.key !== prop
+          );
+        return (
+          effect.key === prop &&
+          (state.kind !== "known" || (state.value !== "unknown" && state.value !== "localFunction"))
+        );
+      };
       const effects = changes(variable);
       remaining -= effects.length;
       if (remaining < 0) return invalid;
-      for (const { ref, call } of effects) {
-        if (harmless(call)) continue;
-        if (ref.identifier === node && call === null) continue;
+      for (const effect of effects) {
+        if (harmless(effect)) continue;
+        const { ref } = effect;
+        if (ref.identifier === node && effect.kind !== "call") continue;
         if (
           ref.from.variableScope !== variable.scope.variableScope ||
           ref.identifier.type !== "Identifier" ||
@@ -186,9 +214,7 @@ export function createMemberProjection(context: Rule.RuleContext, methods: Nativ
           parent.type === "VariableDeclarator" &&
           parent.init === ref.identifier &&
           parent.id.type === "Identifier" &&
-          sourceCode
-            .getDeclaredVariables(parent)
-            .every((alias) => changes(alias).every(({ call }) => harmless(call)))
+          sourceCode.getDeclaredVariables(parent).every((alias) => changes(alias).every(harmless))
         )
           continue;
         if (
@@ -256,9 +282,13 @@ export function createMemberProjection(context: Rule.RuleContext, methods: Nativ
         if (
           cls?.type === "ClassDeclaration" &&
           !cls.superClass &&
+          !decorated(cls) &&
           cls.body.body.every(
             (field) =>
-              field.type === "MethodDefinition" && field.kind === "method" && !field.computed,
+              field.type === "MethodDefinition" &&
+              field.kind === "method" &&
+              !field.computed &&
+              !decorated(field),
           )
         )
           return absent;
@@ -278,6 +308,6 @@ export function createMemberProjection(context: Rule.RuleContext, methods: Nativ
     const result = read(receiver, receiver.range?.[1] ?? 0);
     if (remaining < 0 || result.kind === "invalid" || result.kind === "untracked") return "unknown";
     if (result.kind === "declared" || result.kind === "modified") return result;
-    return result.value === "localFunction" ? "local" : result.value;
+    return result.value === "absent" || result.value === "localFunction" ? "local" : result.value;
   };
 }

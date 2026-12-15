@@ -307,3 +307,124 @@ it("checks a method that replaces itself on the next loop iteration", async () =
     [8, 36, "gethtml"],
   ]);
 });
+
+it("keeps local overrides through stable aliases of Object.assign", async () => {
+  expect(
+    await diagnostics(`
+    const { keys } = Object;
+    const O = Object;
+    const { assign: copy } = O;
+    const local: Pick<Element, "getHTML"> = { getHTML() { return "local"; } };
+    const panel = document.createElement("div");
+    panel.id = "panel";
+    Object.assign(panel, local).getHTML();
+    O.assign(document.createElement("div"), local).getHTML();
+    copy(document.createElement("div"), local).getHTML();
+    const alsoCopy = copy;
+    alsoCopy({}, document.createElement("div")).getHTML?.();
+    copy(document.createElement("div"), {}).getHTML();
+  `),
+  ).toEqual([[13, 45, "gethtml"]]);
+});
+
+it("rejects a custom function with the type of Object.assign", async () => {
+  expect(
+    await diagnostics(`
+    const helpers = {
+      assign: ((_target: object, source: object) => source) as typeof Object.assign
+    };
+    const { assign } = helpers;
+    assign({}, document.createElement("div")).getHTML();
+  `),
+  ).toEqual([[6, 47, "gethtml"]]);
+});
+
+it("preserves the native method when a setter intercepts a later copy", async () => {
+  expect(
+    await diagnostics(`
+    const target = new Uint8Array([42]);
+    const local: Pick<Uint8Array, "toHex"> = { toHex() { return "local"; } };
+    if (target.length) Object.defineProperty(target, "toHex", {
+      get() { return Reflect.get(Uint8Array.prototype, "toHex"); }, set() {}
+    });
+    Object.assign(target, local).toHex();
+  `),
+  ).toEqual([[7, 34, "uint8array-base64-hex"]]);
+});
+
+it("keeps a local override when another property changes", async () => {
+  expect(
+    await diagnostics(`
+    const bytes = Object.assign(new Uint8Array(0), { toHex() { return "local"; } });
+    bytes.toHex();
+    const { from } = Uint8Array;
+    Uint8Array.prototype.set = Uint8Array.prototype.set;
+  `),
+  ).toEqual([]);
+});
+
+it("does not assume a replacement for Function.prototype.bind returns a native method", async () => {
+  expect(
+    await diagnostics(`
+    Function.prototype.bind = (() => () => "local") as typeof Function.prototype.bind;
+    const bytes = new Uint8Array([10]);
+    Object.defineProperty(bytes, "toHex", { enumerable: true, value: bytes.toHex.bind(bytes) });
+    const copy: Pick<Uint8Array, "toHex"> = Object.assign({}, bytes);
+    copy.toHex();
+  `),
+  ).toEqual([[4, 76, "uint8array-base64-hex"]]);
+});
+
+it("keeps the type of an instance created by a decorated class", async () => {
+  expect(
+    await diagnostics(`
+    function replace(_target: typeof Bytes) { return Uint8Array; }
+    @replace
+    class Bytes { toHex() { return "local"; } }
+    const bytes: Uint8Array = new Bytes() as Uint8Array;
+    bytes.toHex();
+  `),
+  ).toEqual([[6, 11, "uint8array-base64-hex"]]);
+});
+
+it("keeps the method of a customized element constructed with spread arguments", async () => {
+  expect(
+    await diagnostics(`
+    class Action extends HTMLButtonElement {
+      getHTML = document.body.getHTML.bind(document.body);
+    }
+    customElements.define("x-action", Action, { extends: "button" });
+    const button = document.createElement(...["button", { is: "x-action" }]);
+    Object.assign({}, button).getHTML();
+  `),
+  ).toEqual([
+    [3, 31, "gethtml"],
+    [7, 31, "gethtml"],
+  ]);
+});
+
+it("distinguishes an indexed write from replacing a method", async () => {
+  expect(
+    await diagnostics(`
+    const bytes = new Uint8Array([2]);
+    const local: Pick<Uint8Array, "toHex"> = { toHex: () => "local" };
+    bytes[0] = 3;
+    Object.assign(bytes, local).toHex();
+  `),
+  ).toEqual([]);
+});
+
+it("checks bind on the method shared by all instances", async () => {
+  expect(
+    await diagnostics(`
+    const bytes = new Uint8Array([10]);
+    Object.defineProperty(Uint8Array.prototype.toHex, "bind", { value: () => () => "local" });
+    Object.defineProperty(bytes, "toHex", { enumerable: true, value: bytes.toHex.bind(bytes) });
+    const copy: Pick<Uint8Array, "toHex"> = Object.assign({}, bytes);
+    copy.toHex();
+  `),
+  ).toEqual([
+    [3, 48, "uint8array-base64-hex"],
+    [4, 76, "uint8array-base64-hex"],
+  ]);
+});

@@ -115,13 +115,9 @@ export function createTypedMemberResolver(
   }
 
   const projectMember = createMemberProjection(context, {
-    isLibraryMethod(node, owner) {
+    isLibraryMethod(node, owner, name) {
       const method = typeAt(node)?.getSymbol();
-      return (
-        !!method &&
-        method.getName() === getStaticMemberName(node, context.sourceCode) &&
-        isLibraryMemberOf(method, owner)
-      );
+      return !!method && method.getName() === name && isLibraryMemberOf(method, owner);
     },
     prototypeMethod(node, prop, mayChange) {
       const type = typeAt(node);
@@ -152,7 +148,7 @@ export function createTypedMemberResolver(
       )
         return;
       for (const symbol of libraryAncestry(type).keys()) {
-        if (mayChange(symbol.getName())) return "modified";
+        if (mayChange(symbol.getName(), prop)) return "modified";
       }
       return "native";
     },

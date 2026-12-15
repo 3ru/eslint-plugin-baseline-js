@@ -4,6 +4,7 @@ import {
   GLOBAL_OBJECT_NAMES,
   getCallStringArg,
   getStaticMemberName,
+  getStaticPropertyName,
   isGlobalBaseNotShadowed,
 } from "../../util/ast";
 
@@ -28,7 +29,7 @@ function isWrite(node: Node, parent: Node, container: Node | undefined) {
 
 function unstableGlobals(context: Rule.RuleContext) {
   const { sourceCode } = context;
-  const modified = new Set<string>();
+  const modified = new Map<string, Set<string | null>>();
   const global = sourceCode.scopeManager.globalScope;
   const pending = [
     ...(global?.through ?? []),
@@ -54,29 +55,42 @@ function unstableGlobals(context: Rule.RuleContext) {
       parent = ancestors.pop();
     }
     if (!parent || isTypeQuery(parent)) continue;
-    if (
-      parent.type === "VariableDeclarator" &&
-      parent.init === value &&
-      parent.id.type === "Identifier"
-    ) {
-      const [alias] = sourceCode.getDeclaredVariables(parent);
-      const end = parent.range?.[1];
+    if (parent.type === "VariableDeclarator" && parent.init === value) {
       if (
-        alias?.defs.length === 1 &&
-        end !== undefined &&
-        alias.references.every((use) => use.init || (use.identifier.range?.[0] ?? 0) >= end)
-      ) {
-        for (const use of alias.references) pending.push({ ref: use, name: root });
+        parent.id.type === "ObjectPattern" &&
+        parent.id.properties.every((entry) => {
+          if (entry.type !== "Property") return false;
+          const key = getStaticPropertyName(entry.key, entry.computed, sourceCode);
+          return key !== null && key !== "prototype";
+        })
+      )
         continue;
+      if (parent.id.type === "Identifier") {
+        const [alias] = sourceCode.getDeclaredVariables(parent);
+        const end = parent.range?.[1];
+        if (
+          alias?.defs.length === 1 &&
+          end !== undefined &&
+          alias.references.every((use) => use.init || (use.identifier.range?.[0] ?? 0) >= end)
+        ) {
+          for (const use of alias.references) pending.push({ ref: use, name: root });
+          continue;
+        }
       }
     }
+    let key: string | null = null;
     if (parent.type === "MemberExpression" && parent.object === value) {
-      const next = ancestors.pop();
-      const key = getStaticMemberName(parent, sourceCode);
-      if (!next || !isWrite(parent, next, ancestors.pop())) continue;
-      if (key !== null && root === "document" && key !== "createElement") continue;
-      if (key !== null && root === "Object" && key !== "assign" && key !== "defineProperty")
-        continue;
+      key = getStaticMemberName(parent, sourceCode);
+      let next = ancestors.pop();
+      while (next?.type === "MemberExpression" && next.object === parent) {
+        parent = next;
+        next = ancestors.pop();
+      }
+      if (!next) continue;
+      if (next.type === "CallExpression" && next.arguments[0] === parent) {
+        const name = getStaticMemberName(next.callee, sourceCode);
+        if (name !== "defineProperty" && name !== "defineProperties" && name !== "assign") continue;
+      } else if (!isWrite(parent, next, ancestors.pop())) continue;
     } else if (
       parent.type === "BinaryExpression" ||
       (parent.type === "UnaryExpression" && parent.operator !== "delete") ||
@@ -89,17 +103,24 @@ function unstableGlobals(context: Rule.RuleContext) {
             isGlobalBaseNotShadowed(context, parent.callee.object, "Reflect", parent))))
     )
       continue;
-    modified.add(root);
+    const properties = modified.get(root);
+    if (properties) properties.add(key);
+    else modified.set(root, new Set([key]));
   }
   return modified;
 }
 
+export type BindingEffect = { ref: Scope.Reference } & (
+  | { kind: "escape" }
+  | { kind: "call" | "write"; key: string | null }
+);
+
 export interface NativeMethods {
-  isLibraryMethod(node: Node, owner: string): boolean;
+  isLibraryMethod(node: Node, owner: string, name: string): boolean;
   prototypeMethod(
     node: Node,
     prop: string,
-    mayChange: (name: string) => boolean,
+    mayChange: (name: string, key: string) => boolean,
   ): "native" | "modified" | undefined;
 }
 
@@ -123,15 +144,17 @@ export function createLocalBindings(context: Rule.RuleContext, methods: NativeMe
     let value = node;
     while (value.type === "Identifier") {
       const variable = binding(value);
+      if (fixed && !variable?.defs.length) return value;
       if (variable?.defs.length !== 1) return;
       const [def] = variable.defs;
       if (fixed) {
         if (variable.references.some((ref) => ref.isWrite() && !ref.init)) return;
         if (def.type === "FunctionName" || def.type === "ClassName") return def.node;
       }
-      const init =
-        def.type === "Variable" && def.node.id.type === "Identifier" ? def.node.init : undefined;
+      if (def.type !== "Variable") return;
+      const { id, init } = def.node;
       if (!init?.range || !value.range || init.range[1] > value.range[0]) return;
+      if (id.type !== "Identifier") return fixed ? value : undefined;
       value = init;
       if (!fixed) break;
     }
@@ -143,22 +166,42 @@ export function createLocalBindings(context: Rule.RuleContext, methods: NativeMe
     return [path[path.length - 1], path[path.length - 2], path[path.length - 3]];
   }
 
-  let modified: Set<string> | undefined;
-  function globalMayChange(name: string) {
+  let modified: ReturnType<typeof unstableGlobals> | undefined;
+  function globalMayChange(name: string, key: string) {
     modified ??= unstableGlobals(context);
-    return modified.has(name);
+    const changes = modified.get(name);
+    return !!changes && (changes.has(null) || changes.has(key));
+  }
+
+  function destructuredBase(node: Identifier, name: string) {
+    const def = binding(node)?.defs[0];
+    if (def?.type !== "Variable" || def.node.id.type !== "ObjectPattern") return;
+    const [property, pattern] = parents(def.name);
+    if (
+      pattern === def.node.id &&
+      property.type === "Property" &&
+      property.value === def.name &&
+      getStaticPropertyName(property.key, property.computed, sourceCode) === name
+    )
+      return def.node.init;
   }
 
   function intrinsic(call: CallExpression, name: "assign" | "defineProperty" | "createElement") {
     const dom = name === "createElement";
     const root = dom ? "document" : "Object";
     const callee = dom ? call.callee : initializer(call.callee, true);
+    if (!callee) return false;
+    let base: Node | null | undefined;
+    if (callee.type === "MemberExpression" && getStaticMemberName(callee, sourceCode) === name)
+      base = callee.object;
+    else if (!dom && callee.type === "Identifier") base = destructuredBase(callee, name);
+    if (!base) return false;
+    const object = dom ? base : initializer(base, true);
     return (
-      callee?.type === "MemberExpression" &&
-      getStaticMemberName(callee, sourceCode) === name &&
-      isGlobalBaseNotShadowed(context, callee.object, root, callee) &&
-      methods.isLibraryMethod(callee, dom ? "Document" : "ObjectConstructor") &&
-      !globalMayChange(root)
+      !!object &&
+      isGlobalBaseNotShadowed(context, object, root, object) &&
+      methods.isLibraryMethod(callee, dom ? "Document" : "ObjectConstructor", name) &&
+      !globalMayChange(root, name)
     );
   }
 
@@ -166,6 +209,7 @@ export function createLocalBindings(context: Rule.RuleContext, methods: NativeMe
     if (node.type === "CallExpression") {
       if (
         node.arguments.length !== 1 ||
+        node.arguments[0].type === "SpreadElement" ||
         !/^[a-z][a-z0-9]*$/i.test(getCallStringArg(node, 0) ?? "") ||
         !intrinsic(node, "createElement")
       )
@@ -209,13 +253,12 @@ export function createLocalBindings(context: Rule.RuleContext, methods: NativeMe
     return sources;
   }
 
-  type Effect = { ref: Scope.Reference; call: string | null };
-  const effects = new Map<Scope.Variable, Effect[]>();
+  const effects = new Map<Scope.Variable, BindingEffect[]>();
 
   function changes(variable: Scope.Variable) {
     const cached = effects.get(variable);
     if (cached) return cached;
-    const result: Effect[] = [];
+    const result: BindingEffect[] = [];
     for (const ref of variable.references) {
       if (
         ref.init ||
@@ -231,12 +274,15 @@ export function createLocalBindings(context: Rule.RuleContext, methods: NativeMe
         parent.right === ref.identifier
       )
         continue;
-      if (parent.type === "MemberExpression") {
-        if (host.type === "CallExpression" && host.callee === parent) {
-          result.push({ ref, call: getStaticMemberName(parent, sourceCode) });
-          continue;
-        }
-        if (!isWrite(parent, host, container)) continue;
+      if (parent.type === "MemberExpression" && parent.object === ref.identifier) {
+        const call = host.type === "CallExpression" && host.callee === parent;
+        if (call || isWrite(parent, host, container))
+          result.push({
+            ref,
+            kind: call ? "call" : "write",
+            key: getStaticMemberName(parent, sourceCode),
+          });
+        continue;
       }
       if (parent.type === "SpreadElement" && host.type === "ObjectExpression") continue;
       if (
@@ -245,11 +291,20 @@ export function createLocalBindings(context: Rule.RuleContext, methods: NativeMe
           spreadArguments(parent)?.includes(ref.identifier))
       )
         continue;
-      result.push({ ref, call: null });
+      result.push({ ref, kind: "escape" });
     }
     effects.set(variable, result);
     return result;
   }
 
-  return { binding, initializer, parents, intrinsic, freshMethod, spreadArguments, changes };
+  return {
+    binding,
+    initializer,
+    parents,
+    intrinsic,
+    freshMethod,
+    spreadArguments,
+    changes,
+    globalMayChange,
+  };
 }

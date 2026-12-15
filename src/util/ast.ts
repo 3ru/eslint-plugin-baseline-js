@@ -42,7 +42,8 @@ export function stripChain(node: Node): Node {
   return node.type === "ChainExpression" ? node.expression : node;
 }
 
-function staticStringValue(node: Node): string | null {
+function staticKeyValue(node: Node): string | null {
+  if (node.type === "Literal" && typeof node.value === "number") return String(node.value);
   if (node.type === "TemplateLiteral" && node.expressions.length === 0)
     return node.quasis[0].value.cooked ?? null;
   return staticPropertyName(node, true);
@@ -81,9 +82,9 @@ export function getStaticPropertyName(
   sourceCode: SourceCode,
 ): string | null {
   if (!computed) return staticPropertyName(property, false);
-  if (property.type !== "Identifier") return staticStringValue(property);
+  if (property.type !== "Identifier") return staticKeyValue(property);
   const local = localConst(property, sourceCode);
-  return local && staticStringValue(local.init);
+  return local && staticKeyValue(local.init);
 }
 
 function globalObjectRoot(node: Node, sourceCode: SourceCode): string | null {
