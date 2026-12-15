@@ -29,15 +29,17 @@ beforeAll(async () => {
   ).toEqual([]);
 });
 
-const matches: string[] = [];
+const observations: string[] = [];
+let matched = 0;
 let observed = 0;
 
 afterAll(async () => {
   if (fixture) await fs.rm(fixture.root, { recursive: true, force: true });
   if (observed > 0) {
     console.info(
-      `Typed API examples under review: ${matches.length} of ${observed} matched`,
-      ...matches,
+      [`Typed API examples under review: ${matched} of ${observed} matched`, ...observations].join(
+        "\n",
+      ),
     );
   }
 });
@@ -60,7 +62,10 @@ it.each(cases)("$title", async ({ name, example }) => {
   const ids = messages.map(({ message }) => message.match(/Feature ID: ([\w-]+)\.$/)?.[1]);
   if (expectation === "observe") {
     observed++;
-    if (ids.includes(feature)) matches.push(`[${feature}] ${source}`);
+    if (ids.includes(feature)) matched++;
+    for (const [i, message] of messages.entries()) {
+      observations.push(`[${ids[i]} at ${message.line}:${message.column}] ${source}`);
+    }
     return;
   }
   expect(ids).toEqual([feature].flat());
