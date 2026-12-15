@@ -30,7 +30,7 @@ export function isGlobalNotShadowed(
   return true;
 }
 
-const GLOBAL_OBJECT_NAMES = new Set(["window", "globalThis", "self"]);
+export const GLOBAL_OBJECT_NAMES: ReadonlySet<string> = new Set(["window", "globalThis", "self"]);
 
 function staticPropertyName(node: Node, computed: boolean): string | null {
   if (!computed && node.type === "Identifier") return node.name;

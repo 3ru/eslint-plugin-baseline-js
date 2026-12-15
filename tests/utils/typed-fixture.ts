@@ -4,6 +4,7 @@ import { dirname, join } from "node:path";
 import parser, { type ParserOptions } from "@typescript-eslint/parser";
 import { ESLint } from "eslint";
 import ts from "typescript";
+import { expect } from "vitest";
 import type { CommonRuleOptions } from "../../src/config";
 
 const backend = process.env.BASELINE_TEST_BACKEND ?? "classic";
@@ -96,4 +97,21 @@ export async function lintTypedFixture(fixture: TypedFixture, options: CommonRul
   });
   const results = await eslint.lintFiles([fixture.samplePath]);
   return results.flatMap((result) => result.messages);
+}
+
+export async function lintTypedSource(code: string, options: CommonRuleOptions) {
+  const fixture = await createTypedFixture(code, { target: "ESNext" });
+  try {
+    const program = ts.createProgram([fixture.samplePath], fixture.compilerOptions);
+    expect(
+      ts
+        .getPreEmitDiagnostics(program)
+        .map((diagnostic) => ts.flattenDiagnosticMessageText(diagnostic.messageText, "\n")),
+    ).toEqual([]);
+    const messages = await lintTypedFixture(fixture, options);
+    expect(messages.some((message) => message.fatal)).toBe(false);
+    return messages;
+  } finally {
+    await fs.rm(fixture.root, { recursive: true, force: true });
+  }
 }
