@@ -77,6 +77,25 @@ export function returnsConstant(node: Node) {
   );
 }
 
+const inspections = new Set([
+  "Array.isArray",
+  "Object.getOwnPropertyDescriptor",
+  "Object.getOwnPropertyDescriptors",
+  "Object.getOwnPropertyNames",
+  "Object.getOwnPropertySymbols",
+  "Object.hasOwn",
+  "Object.is",
+  "Object.isExtensible",
+  "Object.isFrozen",
+  "Object.isSealed",
+  "Object.keys",
+  "Reflect.get",
+  "Reflect.getOwnPropertyDescriptor",
+  "Reflect.has",
+  "Reflect.isExtensible",
+  "Reflect.ownKeys",
+]);
+
 const getPrototype = Symbol("getPrototypeOf");
 type GlobalRoot = string | typeof getPrototype;
 
@@ -93,31 +112,40 @@ function unstableGlobals(
 ) {
   const { sourceCode } = context;
   const modified = new Map<string, Set<string | null>>();
+  const reads: { owner: string; method: string; target: string }[] = [];
   function record(name: string, key: string | null) {
     const properties = modified.get(name);
     if (properties) properties.add(key);
     else modified.set(name, new Set([key]));
   }
 
-  function recordCall(root: string, value: Node, call: CallExpression) {
+  function recordCall(root: string, value: Node, call: CallExpression, parent: Node | undefined) {
     const { callee, arguments: args } = call;
     if (callee === value) return;
     if (callee.type !== "MemberExpression") return record(root, null);
     const method = getStaticMemberName(callee, sourceCode);
-    const object = isGlobalBaseNotShadowed(context, callee.object, "Object", callee);
-    if (object && method === "is") return;
-    if (args[0] !== value) return record(root, null);
-    const reflect = isGlobalBaseNotShadowed(context, callee.object, "Reflect", callee);
-    if (!object && !reflect) {
+    const owner = ["Object", "Reflect", "Array"].find((name) =>
+      isGlobalBaseNotShadowed(context, callee.object, name, callee),
+    );
+    if (!owner) {
       const local = method && getLocalProperty(callee.object, method, sourceCode);
       if (local && returnsConstant(local)) return;
       return record(root, null);
     }
+    if (method === null) return record(root, null);
+    const operation = `${owner}.${method}`;
+    if (args[0] !== value && operation !== "Object.is") return record(root, null);
     if (
-      method === "getOwnPropertyDescriptor" ||
-      (object ? method === "getOwnPropertyNames" : method === "get" || method === "has")
-    )
+      inspections.has(operation) ||
+      (parent?.type === "ExpressionStatement" &&
+        (operation === "Object.getPrototypeOf" ||
+          operation === "Reflect.getPrototypeOf" ||
+          operation === "Object.create"))
+    ) {
+      reads.push({ owner, method, target: root });
       return;
+    }
+    if (owner === "Array") return record(root, null);
     if (method === "defineProperty") {
       const descriptor = args[2];
       if (
@@ -132,7 +160,7 @@ function unstableGlobals(
         return record(root, null);
       return record(root, getCallStringArg(call, 1));
     }
-    if (!object || method !== "assign") return record(root, null);
+    if (owner !== "Object" || method !== "assign") return record(root, null);
     for (const source of args.slice(1)) {
       if (source.type !== "ObjectExpression") return record(root, null);
       for (const entry of source.properties) {
@@ -232,17 +260,23 @@ function unstableGlobals(
         if (name !== "defineProperty" && name !== "defineProperties" && name !== "assign") continue;
       } else if (!isWrite(parent, next, ancestors.pop())) continue;
     } else if (parent.type === "CallExpression") {
-      recordCall(root, value, parent);
+      recordCall(root, value, parent, ancestors.pop());
       continue;
     } else if (
       ((parent.type === "ClassExpression" || parent.type === "ClassDeclaration") &&
         parent.superClass === value) ||
+      parent.type === "ExpressionStatement" ||
+      ("test" in parent && parent.test === value) ||
       parent.type === "BinaryExpression" ||
       (parent.type === "UnaryExpression" && parent.operator !== "delete") ||
       (parent.type === "NewExpression" && parent.callee === value)
     )
       continue;
     record(root, key);
+  }
+  for (const { owner, method, target } of reads) {
+    const changes = modified.get(owner);
+    if (changes?.has(method) || changes?.has(null)) record(target, null);
   }
   return modified;
 }

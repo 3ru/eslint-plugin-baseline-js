@@ -608,8 +608,14 @@ it("ignores reads and unrelated writes through a prototype alias", async () => {
     const values: number[] = [1, 2];
     const local: Pick<number[], "toReversed"> = { toReversed() { return [0]; } };
     const proto = Object.getPrototypeOf([]);
-    Object.is(proto, Array.prototype);
-    Reflect.has(proto, "toReversed");
+    if (proto) {
+      Object.is(proto, Array.prototype);
+      Array.isArray(proto);
+      Object.keys(proto);
+      Object.getOwnPropertyDescriptors(proto);
+      Reflect.ownKeys(proto);
+      Reflect.has(proto, "toReversed");
+    }
     Object.assign(proto, { label: "array" });
     const copy: number[] = Object.assign(values, local);
     copy.toReversed();
@@ -637,6 +643,7 @@ it("distinguishes extending an array from changing its prototype", async () => {
   expect(
     await diagnostics(`
     class List extends Array<number> {}
+    Object.getPrototypeOf(List.prototype);
     const other: number[] = new List();
     Object.defineProperty(Object.getPrototypeOf(other), "toReversed", { value: () => [1] });
     const local: Pick<number[], "toReversed"> = { toReversed() { return [0]; } };
@@ -750,4 +757,19 @@ it.each([
     return;
   }
   expect(actual).toEqual(expected);
+});
+
+it("keeps a write made by a replacement for an inspection method", async () => {
+  expect(
+    await diagnostics(`
+    Object.keys = (value: object) => {
+      const method = Reflect.get(value, "toReversed");
+      Object.defineProperty(value, "toReversed", { get() { return method; }, set() {} });
+      return [];
+    };
+    Object.keys(Object.getPrototypeOf([]));
+    const copy: number[] = Object.assign([1, 2], { toReversed() { return [0]; } });
+    copy.toReversed();
+  `),
+  ).toEqual([[9, 10, "array-by-copy"]]);
 });

@@ -150,7 +150,7 @@ The rule can find an option after a spread of a fixed array literal, as in `new 
 
 For method calls, the rule checks inline options. In strict mode it also follows a local `const` initialized directly with an object literal and used only at that call in the same function or module. The variable must have fixed, noncomputed keys and literal values. The rule skips exported variables and variables in scopes that can use `eval` to change the object.
 
-The rule recognizes fixed property names in brackets, including template literals without substitutions. For example, `const key = "parse"; URL[key](input)` gets the same check as `URL.parse(input)`. The rule follows a local `const` initialized with a string literal before the access in the same function or module. It skips mutable keys and keys captured from another function.
+The rule recognizes fixed property names in brackets, including template literals without substitutions. For example, `const key = "parse"; URL[key](input)` gets the same check as `URL.parse(input)`. The rule follows a local `const` initialized before the access with a string literal or a template literal without substitutions. The declaration and access must be in the same function or at the top level of the same file. It skips mutable keys and keys captured from another function.
 
 Typed instance checks identify the native interface in TypeScript's standard library, including any replacement library the compiler loads.
 If the library lacks a member, your project or a dependency can declare it on the native interface or an interface that extends it.
