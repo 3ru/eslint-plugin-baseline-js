@@ -28,3 +28,13 @@ Welcome! A quick note on how tests are organized and how to read them.
     - `pnpm test`
   - Run a single file:
     - `pnpm test tests/core.spec.ts`
+
+## Track typed API detection
+
+Run `pnpm test tests/typed-detection.spec.ts --reporter=default` to see new matches. Each example in [typed-detection.ts](fixtures/typed-detection.ts) runs in a separate module. The suite uses Baseline 2020 so you can compare the same API uses across changes.
+
+- `report` requires the listed feature IDs at the last occurrence of the specified token.
+- `silent` rejects any diagnostic on a lookalike.
+- `observe` runs the rule and lists matches for review. A missing report here does not fail CI.
+
+A match on an ambiguous input such as `any` can be a false positive. Check the reported range and add a lookalike that must stay silent. Once both parser backends agree, change the confirmed example to `report` and specify its token.
