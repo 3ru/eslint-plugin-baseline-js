@@ -146,6 +146,8 @@ Without type information, `auto` and `type-aware` skip instance-member and other
 
 The safe checks include global constructors, static members, and selected constructor options. Instance method arguments, such as Canvas context options and WebGL extension names, require type information and `auto` or `type-aware` mode. These checks verify the receiver's standard-library member before reporting a literal argument. They do not cover every API or usage pattern.
 
+The rule recognizes fixed property names in brackets, including template literals without substitutions. For example, `const key = "parse"; URL[key](input)` gets the same check as `URL.parse(input)`. The rule follows a local `const` initialized with a string literal before the access in the same function or module. It skips mutable keys and keys captured from another function.
+
 Typed instance checks identify the native interface in TypeScript's standard library, including any replacement library the compiler loads.
 If the library lacks a member, your project or a dependency can declare it on the native interface or an interface that extends it.
 The rule also recognizes intersections with a named or inline type. In JavaScript, these checks can use JSDoc types if the parser provides type information.

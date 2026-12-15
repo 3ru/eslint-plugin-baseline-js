@@ -1,6 +1,11 @@
 import type { Rule, Scope } from "eslint";
 import type { Node } from "estree";
-import { getStaticMemberName, isGlobalBaseNotShadowed, stripChain } from "../../util/ast";
+import {
+  getStaticMemberName,
+  isGlobalBaseNotShadowed,
+  isWithScopeActive,
+  stripChain,
+} from "../../util/ast";
 
 const rule: Rule.RuleModule = {
   meta: {
@@ -13,15 +18,6 @@ const rule: Rule.RuleModule = {
     schema: [],
   },
   create(context) {
-    function isWithScopeActive(scope: Scope.Scope, node: Node): boolean {
-      if (scope.type !== "with") return false;
-      if (scope.block.type !== "WithStatement") return true;
-      return (
-        scope.block.object !== node &&
-        !context.sourceCode.getAncestors(node).includes(scope.block.object)
-      );
-    }
-
     function isFunctionObject(node: Node): boolean {
       const receiver = stripChain(node);
       switch (receiver.type) {
@@ -29,15 +25,8 @@ const rule: Rule.RuleModule = {
         case "ArrowFunctionExpression":
           return true;
         case "MemberExpression":
-          for (
-            let scope: Scope.Scope | null = context.sourceCode.getScope(receiver);
-            scope;
-            scope = scope.upper
-          ) {
-            if (isWithScopeActive(scope, receiver)) return false;
-          }
           return (
-            getStaticMemberName(receiver) === "prototype" &&
+            getStaticMemberName(receiver, context.sourceCode) === "prototype" &&
             isGlobalBaseNotShadowed(context, receiver.object, "Function", receiver)
           );
         case "Identifier":
@@ -48,7 +37,7 @@ const rule: Rule.RuleModule = {
 
       let scope: Scope.Scope | null = context.sourceCode.getScope(receiver);
       while (scope) {
-        if (isWithScopeActive(scope, receiver)) return false;
+        if (isWithScopeActive(context.sourceCode, scope, receiver)) return false;
         const variable = scope.set.get(receiver.name);
         if (variable) {
           if (

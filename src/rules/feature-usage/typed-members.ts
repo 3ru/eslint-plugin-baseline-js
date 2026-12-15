@@ -84,7 +84,7 @@ export function createTypedMemberResolver(
   }
 
   function memberKey(member: MemberExpression): MemberKey | undefined {
-    const prop = getStaticMemberName(member);
+    const prop = getStaticMemberName(member, context.sourceCode);
     if (prop !== null) {
       return prop.startsWith("@@") ? undefined : { kind: "string", prop };
     }
@@ -118,7 +118,7 @@ export function createTypedMemberResolver(
     const { callee } = call;
     if (
       callee.type !== "MemberExpression" ||
-      getStaticMemberName(callee) !== "assign" ||
+      getStaticMemberName(callee, context.sourceCode) !== "assign" ||
       !isGlobalBaseNotShadowed(context, callee.object, "Object", callee)
     )
       return false;

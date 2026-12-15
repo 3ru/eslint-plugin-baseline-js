@@ -36,6 +36,7 @@ function matchesObjectArg(
 }
 
 export function addCallMemberWithArgsDetector(
+  context: Rule.RuleContext,
   typedMembers: TypedMemberResolver,
   descriptor: CallMemberWithArgsDescriptor,
   onMatch: MatchReporter,
@@ -43,8 +44,7 @@ export function addCallMemberWithArgsDetector(
   return {
     CallExpression(node) {
       const callee = stripChain(node.callee);
-      if (callee.type !== "MemberExpression" || getStaticMemberName(callee) !== descriptor.prop)
-        return;
+      if (callee.type !== "MemberExpression") return;
       let ownedMember = callee;
       if (descriptor.viaCall) {
         const call = stripChain(callee.object);
@@ -52,7 +52,7 @@ export function addCallMemberWithArgsDetector(
         const member = stripChain(call.callee);
         if (
           member.type !== "MemberExpression" ||
-          getStaticMemberName(member) !== descriptor.viaCall.prop
+          getStaticMemberName(member, context.sourceCode) !== descriptor.viaCall.prop
         )
           return;
         ownedMember = member;

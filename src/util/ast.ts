@@ -1,5 +1,18 @@
-import type { Rule, Scope } from "eslint";
-import type { CallExpression, NewExpression, Node, ObjectExpression, Property } from "estree";
+import type { Rule, Scope, SourceCode } from "eslint";
+import type {
+  CallExpression,
+  Identifier,
+  NewExpression,
+  Node,
+  ObjectExpression,
+  Property,
+} from "estree";
+
+export function isWithScopeActive(sourceCode: SourceCode, scope: Scope.Scope, node: Node): boolean {
+  if (scope.type !== "with") return false;
+  if (scope.block.type !== "WithStatement") return true;
+  return scope.block.object !== node && !sourceCode.getAncestors(node).includes(scope.block.object);
+}
 
 /** Built-in globals have no definitions; explicit declarations shadow them. */
 export function isGlobalNotShadowed(
@@ -9,6 +22,7 @@ export function isGlobalNotShadowed(
 ): boolean {
   let scope: Scope.Scope | null = context.sourceCode.getScope(reference);
   while (scope) {
+    if (isWithScopeActive(context.sourceCode, scope, reference)) return false;
     const variable = scope.set.get(name);
     if (variable) return scope.type === "global" && variable.defs.length === 0;
     scope = scope.upper;
@@ -28,17 +42,47 @@ export function stripChain(node: Node): Node {
   return node.type === "ChainExpression" ? node.expression : node;
 }
 
-export function getStaticMemberName(node: Node): string | null {
-  const member = stripChain(node);
-  return member.type === "MemberExpression"
-    ? staticPropertyName(member.property, member.computed)
-    : null;
+function staticStringValue(node: Node): string | null {
+  if (node.type === "TemplateLiteral" && node.expressions.length === 0)
+    return node.quasis[0].value.cooked ?? null;
+  return staticPropertyName(node, true);
 }
 
-function globalObjectRoot(node: Node): string | null {
+function localConstString(node: Identifier, sourceCode: SourceCode): string | null {
+  const use = node.range;
+  if (!use) return null;
+  let scope: Scope.Scope | null = sourceCode.getScope(node);
+  const { variableScope } = scope;
+  while (scope?.variableScope === variableScope) {
+    if (isWithScopeActive(sourceCode, scope, node)) return null;
+    const variable = scope.set.get(node.name);
+    if (variable) {
+      if (scope.type === "switch" || variable.defs.length !== 1) return null;
+      const [definition] = variable.defs;
+      if (definition.type !== "Variable" || definition.parent.kind !== "const") return null;
+      const { id, init, range: declaration } = definition.node;
+      if (id.type !== "Identifier" || !init || !declaration || declaration[1] > use[0]) return null;
+      return staticStringValue(init);
+    }
+    scope = scope.upper;
+  }
+  return null;
+}
+
+export function getStaticMemberName(node: Node, sourceCode: SourceCode): string | null {
+  const member = stripChain(node);
+  if (member.type !== "MemberExpression") return null;
+  const { property, computed } = member;
+  if (!computed) return staticPropertyName(property, false);
+  return property.type === "Identifier"
+    ? localConstString(property, sourceCode)
+    : staticStringValue(property);
+}
+
+function globalObjectRoot(node: Node, sourceCode: SourceCode): string | null {
   let current = stripChain(node);
   while (current.type === "MemberExpression") {
-    const name = getStaticMemberName(current);
+    const name = getStaticMemberName(current, sourceCode);
     if (name === null || !GLOBAL_OBJECT_NAMES.has(name)) return null;
     current = stripChain(current.object);
   }
@@ -47,15 +91,16 @@ function globalObjectRoot(node: Node): string | null {
     : null;
 }
 
-function globalBaseRoot(node: Node, baseName: string): string | null {
+function globalBaseRoot(node: Node, baseName: string, sourceCode: SourceCode): string | null {
   const base = stripChain(node);
   if (base.type === "Identifier" && base.name === baseName) return baseName;
   if (baseName === "window") {
-    const root = globalObjectRoot(base);
+    const root = globalObjectRoot(base, sourceCode);
     if (root !== null) return root;
   }
-  if (base.type !== "MemberExpression" || getStaticMemberName(base) !== baseName) return null;
-  return globalObjectRoot(base.object);
+  if (base.type !== "MemberExpression" || getStaticMemberName(base, sourceCode) !== baseName)
+    return null;
+  return globalObjectRoot(base.object, sourceCode);
 }
 
 export function isGlobalBaseNotShadowed(
@@ -64,7 +109,7 @@ export function isGlobalBaseNotShadowed(
   baseName: string,
   reference: Node,
 ): boolean {
-  const root = globalBaseRoot(node, baseName);
+  const root = globalBaseRoot(node, baseName, context.sourceCode);
   return root !== null && isGlobalNotShadowed(context, root, reference);
 }
 

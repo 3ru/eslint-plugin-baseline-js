@@ -11,8 +11,8 @@ export const examples: Example[] = [
     "function run(value: Set<number>) { value.difference(new Set([2])); }",
     "difference",
   ],
-  ["observe", "set-methods", "const key = 'difference'; new Set([1])[key](new Set([2]));"],
-  ["observe", "set-methods", "new Set([1])[`difference`](new Set([2]));"],
+  ["report", "set-methods", "const key = 'difference'; new Set([1])[key](new Set([2]));", "key"],
+  ["report", "set-methods", "new Set([1])[`difference`](new Set([2]));", "`difference`"],
   [
     "observe",
     "set-methods",
@@ -47,11 +47,11 @@ export const examples: Example[] = [
   ],
   ["report", "url", "URL.parse('https://example.com');", "parse"],
   ["observe", "url", "const Address = URL; Address.parse('https://example.com');"],
-  ["observe", "url", "const key = 'parse'; URL[key]('https://example.com');"],
+  ["report", "url", "const key = 'parse'; URL[key]('https://example.com');", "key"],
   ["observe", "url", "const { parse } = URL; parse('https://example.com');"],
   ["observe", "url", "const parse = URL.parse; parse('https://example.com');"],
   ["observe", "webgpu", "const nav = navigator; nav.gpu;"],
-  ["observe", "webgpu", "const key = 'gpu'; navigator[key];"],
+  ["report", "webgpu", "const key = 'gpu'; navigator[key];", "key"],
   [
     "report",
     "web-cryptography",
@@ -64,7 +64,7 @@ export const examples: Example[] = [
     "check-visibility",
     "const { checkVisibility } = document.body; checkVisibility.call(document.body);",
   ],
-  ["observe", "check-visibility", "const key = 'checkVisibility'; document.body[key]();"],
+  ["report", "check-visibility", "const key = 'checkVisibility'; document.body[key]();", "key"],
   [
     "observe",
     "check-visibility",
