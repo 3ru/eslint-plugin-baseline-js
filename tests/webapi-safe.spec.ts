@@ -14,6 +14,10 @@ describe("Web API safe argument patterns", () => {
   });
 
   it.each([
+    [
+      "const key = 'Worker'; new globalThis[key](...['w.js', { type: 'classic' }], { type: 'module' });",
+      "js-modules-workers",
+    ],
     ["const options = { type: 'module' }; new Worker('worker.js', options);", "js-modules-workers"],
     [
       "const canvas = document.createElement('canvas'); canvas.getContext('2d', { alpha: true });",

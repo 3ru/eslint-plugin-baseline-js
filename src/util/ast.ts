@@ -118,11 +118,18 @@ export function getMemberPropertyNode(node: Node): Node | null {
   return member.type === "MemberExpression" ? member.property : null;
 }
 
+function argumentAt(call: CallExpression | NewExpression, index: number) {
+  for (let i = 0; i < index; i++) {
+    if (call.arguments[i]?.type === "SpreadElement") return;
+  }
+  return call.arguments[index];
+}
+
 export function getCallStringArg(
   call: CallExpression | NewExpression,
   index: number,
 ): string | null {
-  const argument = call.arguments[index];
+  const argument = argumentAt(call, index);
   return argument?.type === "Literal" && typeof argument.value === "string" ? argument.value : null;
 }
 
@@ -130,7 +137,7 @@ export function getCallObjectArg(
   call: CallExpression | NewExpression,
   index: number,
 ): ObjectExpression | null {
-  const argument = call.arguments[index];
+  const argument = argumentAt(call, index);
   return argument?.type === "ObjectExpression" ? argument : null;
 }
 
