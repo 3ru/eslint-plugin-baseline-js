@@ -8,6 +8,7 @@ import {
   getCallObjectArg,
   getCallStringArg,
   getMemberPropertyNode,
+  getMethodOptions,
   getStaticMemberName,
   isGlobalBaseNotShadowed,
   objectHasKey,
@@ -64,7 +65,10 @@ export function addCallMemberWithArgsDetector(
       }
       if (
         descriptor.objectArg &&
-        !matchesObjectArg(getCallObjectArg(node, descriptor.objectArg.index), descriptor.objectArg)
+        !matchesObjectArg(
+          getMethodOptions(node, descriptor.objectArg.index, context.sourceCode),
+          descriptor.objectArg,
+        )
       )
         return;
 

@@ -61,7 +61,7 @@ For TypeScript, use `recommended-ts` and configure the parser as shown in [Quick
 <summary>The settings look right, but the report is still missing</summary>
 
 Check the [coverage report](/docs/meta/coverage) for a matching rule or descriptor.
-Dynamic property names and aliases are not tracked. Bare Window attribute reads and bare Window function references are also outside the current detectors. For example, `window.cookieStore` has a descriptor, while `cookieStore` alone does not.
+The rule can resolve [fixed string keys](/docs/config#feature-detection) in brackets. It skips keys computed at runtime and can miss calls through aliases. Bare Window attribute reads and bare Window function references are also outside the current detectors. For example, `window.cookieStore` has a descriptor, while `cookieStore` alone does not.
 
 Event names in `addEventListener(...)` or handler assignments such as `onbeforeunload` do not have general detection. Option values and behavioral subfeatures need their own descriptors.
 

@@ -144,7 +144,9 @@ type Include = boolean | {
 
 Without type information, `auto` and `type-aware` skip instance-member and other type-dependent checks. They still run the remaining checks and do not throw an error.
 
-The safe checks include global constructors, static members, and selected constructor options. Instance method arguments, such as Canvas context options and WebGL extension names, require type information and `auto` or `type-aware` mode. These checks verify the receiver's standard-library member before reporting a literal argument. They do not cover every API or usage pattern.
+The safe checks include global constructors, static members, and selected constructor options. Instance method arguments, such as Canvas context options and WebGL extension names, require type information and `auto` or `type-aware` mode. These checks verify that the method belongs to a standard library interface.
+
+For method calls, the rule checks inline options. In strict mode it also follows a local `const` initialized directly with an object literal and used only at that call in the same function or module. The variable must have fixed, noncomputed keys and literal values. The rule skips exported variables and variables in scopes that can use `eval` to change the object.
 
 The rule recognizes fixed property names in brackets, including template literals without substitutions. For example, `const key = "parse"; URL[key](input)` gets the same check as `URL.parse(input)`. The rule follows a local `const` initialized with a string literal before the access in the same function or module. It skips mutable keys and keys captured from another function.
 

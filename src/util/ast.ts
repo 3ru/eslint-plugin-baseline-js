@@ -48,7 +48,7 @@ function staticStringValue(node: Node): string | null {
   return staticPropertyName(node, true);
 }
 
-function localConstString(node: Identifier, sourceCode: SourceCode): string | null {
+function localConst(node: Identifier, sourceCode: SourceCode) {
   const use = node.range;
   if (!use) return null;
   let scope: Scope.Scope | null = sourceCode.getScope(node);
@@ -62,7 +62,7 @@ function localConstString(node: Identifier, sourceCode: SourceCode): string | nu
       if (definition.type !== "Variable" || definition.parent.kind !== "const") return null;
       const { id, init, range: declaration } = definition.node;
       if (id.type !== "Identifier" || !init || !declaration || declaration[1] > use[0]) return null;
-      return staticStringValue(init);
+      return { init, variable, declaration: definition.parent };
     }
     scope = scope.upper;
   }
@@ -74,9 +74,9 @@ export function getStaticMemberName(node: Node, sourceCode: SourceCode): string 
   if (member.type !== "MemberExpression") return null;
   const { property, computed } = member;
   if (!computed) return staticPropertyName(property, false);
-  return property.type === "Identifier"
-    ? localConstString(property, sourceCode)
-    : staticStringValue(property);
+  if (property.type !== "Identifier") return staticStringValue(property);
+  const local = localConst(property, sourceCode);
+  return local && staticStringValue(local.init);
 }
 
 function globalObjectRoot(node: Node, sourceCode: SourceCode): string | null {
@@ -139,6 +139,36 @@ export function getCallObjectArg(
 ): ObjectExpression | null {
   const argument = argumentAt(call, index);
   return argument?.type === "ObjectExpression" ? argument : null;
+}
+
+export function getMethodOptions(
+  call: CallExpression,
+  index: number,
+  sourceCode: SourceCode,
+): ObjectExpression | null {
+  const argument = argumentAt(call, index);
+  if (argument?.type !== "Identifier") return getCallObjectArg(call, index);
+  const local = localConst(argument, sourceCode);
+  if (local?.init.type !== "ObjectExpression") return null;
+  const { declaration, init, variable } = local;
+  if (
+    variable.scope.type === "global" ||
+    !variable.scope.isStrict ||
+    variable.references.some((ref) => !ref.init && ref.identifier !== argument) ||
+    variable.scope.through.some((ref) => ref.identifier.name === "eval")
+  )
+    return null;
+  const ancestors = sourceCode.getAncestors(declaration);
+  if (ancestors[ancestors.length - 1]?.type === "ExportNamedDeclaration") return null;
+  return init.properties.every(
+    (item) =>
+      item.type === "Property" &&
+      item.kind === "init" &&
+      !item.computed &&
+      item.value.type === "Literal",
+  )
+    ? init
+    : null;
 }
 
 export function objectHasKey(object: ObjectExpression, key: string): boolean {

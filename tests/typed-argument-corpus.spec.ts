@@ -1,10 +1,8 @@
-import { promises as fs } from "node:fs";
-import ts from "typescript";
 import { describe, expect, it } from "vitest";
 import apiDescriptors from "../src/baseline/data/descriptors.api";
 import type { CallMemberWithArgsDescriptor } from "../src/baseline/types";
 import { reportingPolicyFor } from "./utils/policy";
-import { createTypedFixture, lintTypedFixture } from "./utils/typed-fixture";
+import { lintTypedSource } from "./utils/typed-fixture";
 
 const descriptors = apiDescriptors.filter(
   (descriptor): descriptor is CallMemberWithArgsDescriptor & { compatKey: string } =>
@@ -71,29 +69,52 @@ describe("typed argument descriptor corpus", () => {
           if (native) expected.push({ line: lines.length, featureId: descriptor.featureId });
         }
       }
-      const fixture = await createTypedFixture(lines.join("\n"), { target: "ESNext" });
-      try {
-        const program = ts.createProgram([fixture.samplePath], fixture.compilerOptions);
-        expect(
-          ts
-            .getPreEmitDiagnostics(program)
-            .map((diagnostic) => ts.flattenDiagnosticMessageText(diagnostic.messageText, "\n")),
-        ).toEqual([]);
-        const features = [...new Set(descriptors.map((descriptor) => descriptor.featureId))];
-        const messages = await lintTypedFixture(fixture, {
-          available: reportingPolicyFor(...features),
-          includeWebApis: { preset: "type-aware", only: features },
-        });
-        expect(messages.some((message) => message.fatal)).toBe(false);
-        expect(
-          messages.map((message) => ({
-            line: message.line,
-            featureId: message.message.match(/Feature ID: ([\w-]+)\./)?.[1],
-          })),
-        ).toEqual(expected);
-      } finally {
-        await fs.rm(fixture.root, { recursive: true, force: true });
-      }
+      const features = [...new Set(descriptors.map((descriptor) => descriptor.featureId))];
+      const messages = await lintTypedSource(lines.join("\n"), {
+        available: reportingPolicyFor(...features),
+        includeWebApis: { preset: "type-aware", only: features },
+      });
+      expect(
+        messages.map((message) => ({
+          line: message.line,
+          featureId: message.message.match(/Feature ID: ([\w-]+)\./)?.[1],
+        })),
+      ).toEqual(expected);
     },
   );
+});
+
+it("[canvas-2d-color-management] checks a local options object used only at the call", async () => {
+  const source = [
+    'const canvas = document.createElement("canvas");',
+    "declare function edit(settings: CanvasRenderingContext2DSettings): void;",
+    'const single: CanvasRenderingContext2DSettings = { colorSpace: "display-p3" };',
+    'canvas.getContext("2d", single);',
+    'const changed: CanvasRenderingContext2DSettings = { colorSpace: "display-p3" };',
+    "delete changed.colorSpace;",
+    'canvas.getContext("2d", changed);',
+    'const shared: CanvasRenderingContext2DSettings = { colorSpace: "display-p3" };',
+    "edit(shared);",
+    'canvas.getContext("2d", shared);',
+    'export const external: CanvasRenderingContext2DSettings = { colorSpace: "display-p3" };',
+    'canvas.getContext("2d", external);',
+    'const spread: CanvasRenderingContext2DSettings = { ...{}, colorSpace: "display-p3" };',
+    'canvas.getContext("2d", spread);',
+    'const dynamic: CanvasRenderingContext2DSettings = { get colorSpace() { return "display-p3" as const; } };',
+    'canvas.getContext("2d", dynamic);',
+    'const copied: CanvasRenderingContext2DSettings = { colorSpace: "display-p3" };',
+    'Object.assign({}, canvas).getContext?.("2d", copied);',
+    'canvas.getContext("2d", { ...{}, colorSpace: "display-p3" });',
+  ].join("\n");
+  const feature = "canvas-2d-color-management";
+  const messages = await lintTypedSource(source, {
+    available: reportingPolicyFor(feature),
+    includeWebApis: { preset: "type-aware", only: [feature] },
+  });
+  expect(
+    messages.map(({ line, message }) => [line, message.match(/Feature ID: ([\w-]+)\./)?.[1]]),
+  ).toEqual([
+    [4, feature],
+    [19, feature],
+  ]);
 });

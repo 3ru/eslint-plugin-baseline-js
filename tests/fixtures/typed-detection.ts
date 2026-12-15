@@ -80,9 +80,10 @@ export const examples: Example[] = [
     "document.createElement('canvas').getContext('2d', { colorSpace: 'display-p3' })",
   ],
   [
-    "observe",
+    "report",
     "canvas-2d-color-management",
     "const opts: CanvasRenderingContext2DSettings = { colorSpace: 'display-p3' }; document.createElement('canvas').getContext('2d', opts);",
+    "document.createElement('canvas').getContext('2d', opts)",
   ],
   ["observe", "set-methods", "declare const value: any; value.difference(new Set());"],
   [
