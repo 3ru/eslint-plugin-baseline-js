@@ -17,6 +17,7 @@ import { createAssignmentEffects } from "./assignment-effects";
 import {
   type BindingEffect,
   createLocalBindings,
+  hasDecorators,
   maxProjectionSteps,
   type NativeMethods,
   returnsConstant,
@@ -55,10 +56,6 @@ const descriptorOperations = new Set([
   "__defineGetter__",
   "__defineSetter__",
 ]);
-
-function decorated(node: Node) {
-  return "decorators" in node && Array.isArray(node.decorators) && node.decorators.length > 0;
-}
 
 function literalValue(node: Node): StoredValue {
   if (node.type === "Literal" || returnsConstant(node)) return "local";
@@ -393,7 +390,8 @@ export function createMemberProjection(context: Rule.RuleContext, methods: Nativ
 
     function variableValue(node: Identifier, until: number): PropertyState {
       const variable = binding(node);
-      if (!variable) return untracked;
+      const def = variable?.defs[0];
+      if (!variable || def?.type !== "Variable" || !def.node.init) return untracked;
       const init = initializer(node);
       const scope = sourceCode.getScope(node).variableScope;
 
@@ -604,13 +602,13 @@ export function createMemberProjection(context: Rule.RuleContext, methods: Nativ
         if (
           cls?.type === "ClassDeclaration" &&
           !cls.superClass &&
-          !decorated(cls) &&
+          !hasDecorators(cls) &&
           cls.body.body.every(
             (field) =>
               field.type === "MethodDefinition" &&
               field.kind === "method" &&
               !field.computed &&
-              !decorated(field),
+              !hasDecorators(field),
           )
         )
           return absent;

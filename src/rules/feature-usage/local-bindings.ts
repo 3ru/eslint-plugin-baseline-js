@@ -64,6 +64,10 @@ function constantResult(node: Node) {
   );
 }
 
+export function hasDecorators(node: Node) {
+  return "decorators" in node && Array.isArray(node.decorators) && node.decorators.length > 0;
+}
+
 export function returnsConstant(node: Node) {
   if (
     node.type !== "FunctionDeclaration" &&
@@ -128,10 +132,6 @@ function unstableGlobals(
     const properties = modified.get(name);
     if (properties) properties.add(key);
     else modified.set(name, new Set([key]));
-  }
-
-  function hasDecorators(node: Node) {
-    return "decorators" in node && Array.isArray(node.decorators) && node.decorators.length > 0;
   }
 
   function isUnusedClassMethod(ancestors: Node[]) {
@@ -505,13 +505,6 @@ export function createLocalBindings(context: Rule.RuleContext, methods: NativeMe
   }
 
   function intrinsic(call: CallExpression, name: "assign" | "defineProperty" | "createElement") {
-    const { firstEval } = globalEffects();
-    if (
-      firstEval !== Infinity &&
-      (sourceCode.getScope(call).variableScope.type !== "module" ||
-        firstEval <= (call.range?.[0] ?? Infinity))
-    )
-      return false;
     const dom = name === "createElement";
     const root = dom ? "document" : "Object";
     let callee = dom ? call.callee : initializer(call.callee, true);
@@ -529,6 +522,13 @@ export function createLocalBindings(context: Rule.RuleContext, methods: NativeMe
       base = callee.object;
     else if (!dom && callee.type === "Identifier") base = destructuredBase(callee, name);
     if (!base) return false;
+    const { firstEval } = globalEffects();
+    if (
+      firstEval !== Infinity &&
+      (sourceCode.getScope(call).variableScope.type !== "module" ||
+        firstEval <= (call.range?.[0] ?? Infinity))
+    )
+      return false;
     const object = dom ? base : initializer(base, true);
     return (
       !!object &&
