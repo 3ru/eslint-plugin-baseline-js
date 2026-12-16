@@ -32,6 +32,7 @@ describe("Function receiver precision through use-baseline", () => {
     ["direct arrow expressions", "(() => {}).arguments;", 1, 12, 21],
     ["optional function access", "const f = () => {};\nf?.caller;", 2, 4, 10],
     ["named function expressions", "(function f() { f.caller; });", 1, 19, 25],
+    ["constant prototype key", "const key = 'prototype';\nFunction[key].caller;", 2, 15, 21],
     ["Function.prototype", "Function.prototype.caller;", 1, 20, 26],
     ["qualified Function.prototype", "globalThis.Function.prototype.arguments;", 1, 31, 40],
     ["window.Function.prototype", "window.Function.prototype.caller;", 1, 27, 33],

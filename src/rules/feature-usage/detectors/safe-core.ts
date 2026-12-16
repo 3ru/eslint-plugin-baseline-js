@@ -8,12 +8,7 @@ import type {
   NewMemberDescriptor,
   StaticMemberDescriptor,
 } from "../../../baseline/types";
-import {
-  getMemberPropertyNode,
-  getStaticMemberName,
-  isGlobalBaseNotShadowed,
-  stripChain,
-} from "../../../util/ast";
+import { getMemberPropertyNode, isGlobalBaseNotShadowed, stripChain } from "../../../util/ast";
 
 export type MatchReporter = (node: Node, reference: Node) => void;
 
@@ -38,13 +33,12 @@ export function addNewMemberDetector(
   descriptor: NewMemberDescriptor,
   onMatch: MatchReporter,
 ): Rule.RuleListener {
-  const { base, prop } = descriptor;
+  const { base } = descriptor;
   return {
     NewExpression(node) {
       const callee = stripChain(node.callee);
       if (
         callee.type === "MemberExpression" &&
-        getStaticMemberName(callee) === prop &&
         isGlobalBaseNotShadowed(context, callee.object, base, node)
       ) {
         onMatch(callee.property, callee);
@@ -58,13 +52,12 @@ export function addCallStaticDetector(
   descriptor: CallStaticDescriptor,
   onMatch: MatchReporter,
 ): Rule.RuleListener {
-  const { base, prop } = descriptor;
+  const { base } = descriptor;
   return {
     CallExpression(node) {
       const callee = stripChain(node.callee);
       if (
         callee.type === "MemberExpression" &&
-        getStaticMemberName(callee) === prop &&
         isGlobalBaseNotShadowed(context, callee.object, base, node)
       ) {
         onMatch(callee.property, callee);
@@ -94,23 +87,12 @@ export function addMemberDetector(
   descriptor: MemberDescriptor | StaticMemberDescriptor,
   onMatch: MatchReporter,
 ): Rule.RuleListener {
-  const { base, prop } = descriptor;
+  const { base } = descriptor;
   return {
     MemberExpression(node) {
-      if (
-        getStaticMemberName(node) === prop &&
-        isGlobalBaseNotShadowed(context, node.object, base, node)
-      ) {
+      if (isGlobalBaseNotShadowed(context, node.object, base, node)) {
         onMatch(node.property, node);
       }
     },
   };
-}
-
-export function addStaticMemberDetector(
-  context: Rule.RuleContext,
-  descriptor: StaticMemberDescriptor,
-  onMatch: MatchReporter,
-): Rule.RuleListener {
-  return addMemberDetector(context, descriptor, onMatch);
 }

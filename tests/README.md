@@ -28,3 +28,21 @@ Welcome! A quick note on how tests are organized and how to read them.
     - `pnpm test`
   - Run a single file:
     - `pnpm test tests/core.spec.ts`
+
+## Track typed API detection
+
+Run `pnpm test tests/typed-detection.spec.ts --reporter=default` to see new matches. Each example in [typed-detection.ts](fixtures/typed-detection.ts) runs in a separate module. The suite uses Baseline 2020 so you can compare the same API uses across changes.
+
+- `report` requires the listed feature IDs at the last occurrence of the specified token.
+- `silent` rejects any diagnostic on a lookalike.
+- `observe` runs the rule and lists matches for review. A missing report here does not fail CI.
+
+Each row represents one use. A use can report more than one feature. The observed cases include computed names, aliases, destructuring, event handlers, options, and types that may describe a custom implementation. Use them to investigate those specific patterns. Overall recall requires a representative sample of real API uses.
+
+A match on an ambiguous input such as `any` can be a false positive. Check the reported range and add a lookalike that must stay silent. Once both parser backends agree, change the confirmed example to `report` and specify its token.
+
+## Check the value behind a typed member
+
+Use [typed-copies.spec.ts](typed-copies.spec.ts) to test a change to copy handling. Keep the runtime value the same and vary the type annotation. Then keep the type the same and change the value. Check the location as well as the feature ID. A call to `bind` can reference a native method even if a later copy drops it.
+
+[typed-method-writes.spec.ts](typed-method-writes.spec.ts) checks when a method can change outside the current expression. A setter can intercept a copy. A local method installed before a prototype change can survive that change. Each case asserts the complete list of diagnostics.

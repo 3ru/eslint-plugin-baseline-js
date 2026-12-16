@@ -1,9 +1,9 @@
 {
   "version": 3,
-  "generatedAt": "2026-12-14",
+  "generatedAt": "2026-12-15",
   "plugin": "0.7.7",
   "typescript": "6.0.3",
-  "inputs": {"data":"6efc6845d3eab7887470592f62e277af2d2934c2cc3d543834a2be9d91e1c561"},
+  "inputs": {"data":"0bc2bbf488104d224b9c1fa7f340a0207f376efef05686ca63d12f398871b248"},
   "untyped": [
     ["callGlobal","a","HTMLAnchorElement(0);",4,["HTMLAnchorElement"],0,1],
     ["callGlobal","aborting","AbortController(0);",4,["AbortController"],0,1],
@@ -472,6 +472,7 @@
     ["member","file-system-access","void window.showOpenFilePicker;",5,["window"],0,1],
     ["member","file-system-access","void window.showSaveFilePicker;",5,["window"],0,1],
     ["callStatic","float16array","Math.f16round(0);",6,["Math"],0,1],
+    ["newIdent","float16array","new Float16Array(0);",4,["Float16Array"],0,1],
     ["callGlobal","focus-events","FocusEvent(0);",4,["FocusEvent"],0,1],
     ["newIdent","focus-events","new FocusEvent(0);",4,["FocusEvent"],0,1],
     ["callGlobal","font-face","CSSFontFaceRule(0);",4,["CSSFontFaceRule"],0,1],

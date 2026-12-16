@@ -18,6 +18,7 @@
     "resizable-buffers",
     "uint8array-base64-hex",
     "weak-references",
+    "float16array",
     "intl-locale-info",
     "iterator-methods",
     "iterator-concat",

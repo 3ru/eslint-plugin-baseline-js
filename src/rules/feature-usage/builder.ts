@@ -10,7 +10,6 @@ import {
   addMemberDetector,
   addNewIdentDetector,
   addNewMemberDetector,
-  addStaticMemberDetector,
 } from "./detectors/safe-core";
 import { createTypedMemberResolver } from "./typed-members";
 
@@ -57,7 +56,7 @@ export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Ru
 
   function calleeName(callee: Node): string | null {
     const node = stripChain(callee);
-    return node.type === "Identifier" ? node.name : getStaticMemberName(node);
+    return node.type === "Identifier" ? node.name : getStaticMemberName(node, context.sourceCode);
   }
 
   const services = opt.typed ? getTypedParserServices(context) : undefined;
@@ -83,17 +82,15 @@ export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Ru
         addHandler(calls, d.name, addCallGlobalDetector(context, d, onMatch).CallExpression);
         break;
       case "member":
-        addHandler(members, d.prop, addMemberDetector(context, d, onMatch).MemberExpression);
-        break;
       case "staticMember":
-        addHandler(members, d.prop, addStaticMemberDetector(context, d, onMatch).MemberExpression);
+        addHandler(members, d.prop, addMemberDetector(context, d, onMatch).MemberExpression);
         break;
       case "callMemberWithArgs":
         if (typedMembers) {
           addHandler(
             calls,
             d.prop,
-            addCallMemberWithArgsDetector(typedMembers, d, onMatch).CallExpression,
+            addCallMemberWithArgsDetector(context, typedMembers, d, onMatch).CallExpression,
           );
         }
         break;
@@ -121,7 +118,7 @@ export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Ru
       for (const handler of constructions.get(name) ?? []) handler(node);
     },
     MemberExpression(node) {
-      const name = getStaticMemberName(node);
+      const name = getStaticMemberName(node, context.sourceCode);
       if (name !== null) {
         for (const handler of members.get(name) ?? []) handler(node);
       }

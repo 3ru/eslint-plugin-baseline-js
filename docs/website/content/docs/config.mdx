@@ -144,7 +144,13 @@ type Include = boolean | {
 
 Without type information, `auto` and `type-aware` skip instance-member and other type-dependent checks. They still run the remaining checks and do not throw an error.
 
-The safe checks include global constructors, static members, and selected constructor options. Instance method arguments, such as Canvas context options and WebGL extension names, require type information and `auto` or `type-aware` mode. These checks verify the receiver's standard-library member before reporting a literal argument. They do not cover every API or usage pattern.
+The safe checks include global constructors, static members, and selected constructor options. Instance method arguments, such as Canvas context options and WebGL extension names, require type information and `auto` or `type-aware` mode. These checks verify that the method belongs to a standard library interface.
+
+The rule can find an option after a spread of a fixed array literal, as in `new Worker(...["worker.js"], { type: "module" })`. It skips the option if an earlier spread has an unknown length.
+
+For method calls, the rule checks inline options. In strict mode it also follows a local `const` initialized directly with an object literal and used only at that call in the same function or module. The variable must have fixed, noncomputed keys and literal values. The rule skips exported variables and variables in scopes that can use `eval` to change the object.
+
+The rule recognizes fixed property names in brackets, including template literals without substitutions. For example, `const key = "parse"; URL[key](input)` gets the same check as `URL.parse(input)`. The rule follows a local `const` initialized before the access with a string literal or a template literal without substitutions. The declaration and access must be in the same function or at the top level of the same file. It skips mutable keys and keys captured from another function.
 
 Typed instance checks identify the native interface in TypeScript's standard library, including any replacement library the compiler loads.
 If the library lacks a member, your project or a dependency can declare it on the native interface or an interface that extends it.
@@ -167,8 +173,17 @@ A local interface with the same name as a native one does not qualify. The rule 
 It can still report a custom implementation if you give it a native API type or replace a method in a separate statement.
 For example, a custom element can replace `getHTML` when it connects to the document. If its props use `Pick<HTMLElement, "getHTML">`, TypeScript can point to the same declaration before and after the change.
 
-Object spread and `Object.assign` copy an object's own enumerable properties. For example, reading `entry.activationStart` uses the browser API, but `Object.assign({}, entry)` doesn't copy that getter from the prototype.
-The rule recognizes simple copies. It can miss a method that you replace through an alias or mistake an inherited method for an own property when only the interface is visible.
+Object spread and `Object.assign` copy only an object's own enumerable properties. A type annotation can still list a method that the copy never received.
+
+```ts
+const element = document.createElement("div");
+element.getHTML();
+Object.assign({}, element).getHTML?.();
+```
+
+The rule checks the first call. The second one has no method to call because `getHTML` lives on the prototype. If a copy includes an enumerable method, the order of the sources matters. A later method can replace an earlier one.
+
+The rule follows simple local copies. When an object escapes to another function, a method changes through an alias, or the chain gets too long, the rule may fall back to type information. That can produce a false alarm or miss a use.
 
 Declarations for native iterator helpers must use `IteratorObject` or a type that extends it. `Iterator` and `IterableIterator` also describe custom iterators and do not establish native helper usage.
 

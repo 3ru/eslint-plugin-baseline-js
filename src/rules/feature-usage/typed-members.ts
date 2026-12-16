@@ -1,11 +1,11 @@
 import type { Rule } from "eslint";
-import type { MemberExpression } from "estree";
+import type { CallExpression, MemberExpression, Node } from "estree";
 import type ts from "typescript";
 import { getIncludedDescriptors } from "../../baseline/loader";
 import type { InstanceMemberDescriptor } from "../../baseline/types";
-import { getStaticMemberName, isGlobalBaseNotShadowed } from "../../util/ast";
+import { getStaticMemberName } from "../../util/ast";
 import type { TypedParserServices } from "../../util/typed-parser-services";
-import { createCopySourceResolver } from "./local-values";
+import { createMemberProjection } from "./local-values";
 
 const instanceDescriptors = new Map<string, Map<string, InstanceMemberDescriptor[]>>();
 const globalObjectMemberKeys = new Set<string>();
@@ -84,7 +84,7 @@ export function createTypedMemberResolver(
   }
 
   function memberKey(member: MemberExpression): MemberKey | undefined {
-    const prop = getStaticMemberName(member);
+    const prop = getStaticMemberName(member, context.sourceCode);
     if (prop !== null) {
       return prop.startsWith("@@") ? undefined : { kind: "string", prop };
     }
@@ -109,21 +109,71 @@ export function createTypedMemberResolver(
     return true;
   }
 
-  function isObjectAssign(expression: ts.Node): boolean {
-    const method = checker.getTypeAtLocation(expression).getSymbol();
-    return method?.getName() === "assign" && isLibraryMemberOf(method, "ObjectConstructor");
+  function typeAt(expression: Node) {
+    const node = esTreeNodeToTSNodeMap.get(expression);
+    return node && checker.getTypeAtLocation(node);
   }
 
-  const copySource = createCopySourceResolver(context.sourceCode, (call) => {
-    const { callee } = call;
-    if (
-      callee.type !== "MemberExpression" ||
-      getStaticMemberName(callee) !== "assign" ||
-      !isGlobalBaseNotShadowed(context, callee.object, "Object", callee)
-    )
+  const projectMember = createMemberProjection(context, {
+    hasMember: (key) => instanceDescriptors.has(key),
+    hasPrototype(instance, owner) {
+      const type = typeAt(instance);
+      if (!type) return false;
+      for (const symbol of libraryAncestry(type).keys())
+        if (symbol.getName() === owner) return true;
       return false;
-    const node = esTreeNodeToTSNodeMap.get(callee);
-    return !!node && isObjectAssign(node);
+    },
+    prototypeOwner(instance) {
+      const type = typeAt(instance);
+      const owner = type?.getSymbol();
+      if (!owner) return;
+      if (isLibraryType(owner)) return owner.getName();
+      if (
+        instance.type === "ClassDeclaration" ||
+        instance.type === "ClassExpression" ||
+        getStaticMemberName(instance, context.sourceCode) === "prototype"
+      ) {
+        const parent = checker.getDeclaredTypeOfSymbol(owner).getBaseTypes()?.[0]?.getSymbol();
+        if (parent && isLibraryType(parent)) return parent.getName();
+      }
+    },
+    isLibraryMethod(node, owner, name) {
+      const method = typeAt(node)?.getSymbol();
+      return !!method && method.getName() === name && isLibraryMemberOf(method, owner);
+    },
+    prototypeMethod(node, prop, mayChange) {
+      const type = typeAt(node);
+      const owners = instanceDescriptors.get(prop);
+      if (!type || !owners || !type.getSymbol() || !isLibraryType(type.symbol)) return;
+      const key = { kind: "string", prop } as const;
+      if (
+        node.type === "NewExpression" &&
+        (node.callee.type !== "Identifier" || type.symbol.getName() !== node.callee.name)
+      )
+        return;
+      const descriptors = selectForBranch(type, key, owners);
+      if (
+        !descriptors.length ||
+        !descriptors.every(
+          (descriptor) =>
+            !descriptor.ownProperty &&
+            !descriptor.requiresLibraryDeclaration &&
+            (node.type !== "NewExpression" ||
+              descriptor.compatKey?.startsWith("javascript.builtins.")),
+        ) ||
+        !memberDeclarations(type, key)?.some(
+          (declaration) =>
+            isLibraryDeclaration(declaration) &&
+            "parameters" in declaration &&
+            declaration.parameters != null,
+        )
+      )
+        return;
+      for (const symbol of libraryAncestry(type).keys()) {
+        if (mayChange(symbol.getName(), prop)) return "modified";
+      }
+      return "native";
+    },
   });
 
   function libraryMemberOrigin(
@@ -140,12 +190,9 @@ export function createTypedMemberResolver(
     return augmented ? "augmentation" : undefined;
   }
 
-  function copiedMember(member: MemberExpression, branch: ts.Type, key: MemberKey): boolean {
-    const source = copySource(member.object);
-    if (!source) return false;
-    const node = esTreeNodeToTSNodeMap.get(source);
-    if (!node) return false;
-    const type = checker.getTypeAtLocation(node);
+  function copiedMember(source: Node, branch: ts.Type, key: MemberKey): boolean {
+    const type = typeAt(source);
+    if (!type) return false;
     if (libraryMemberOrigin(type, key) === "augmentation") {
       const symbol = memberSymbol(branch, key);
       if (!symbol?.getDeclarations()?.some(isLibraryDeclaration)) return true;
@@ -171,36 +218,52 @@ export function createTypedMemberResolver(
     );
   }
 
-  function assignedMember(node: ts.Node, branch: ts.Type, key: MemberKey): boolean {
+  function assignedMember(call: CallExpression, branch: ts.Type, key: MemberKey): boolean {
     if (!branch.isIntersection()) return false;
-    const seen = new Set<ts.Node>();
-    while (!seen.has(node)) {
-      seen.add(node);
-      const { expression, arguments: args } = node as Partial<ts.CallExpression>;
-      if (args && expression) {
-        if (!args.length || !isObjectAssign(expression)) return false;
-        const signature = checker.getResolvedSignature(node as ts.CallExpression);
-        if (!signature) return false;
-        for (const source of signature.getParameters().slice(1)) {
-          const types = typeBranches(checker.getTypeOfSymbolAtLocation(source, node));
-          if (types.some((type) => sourceSupplies(type, branch, key))) return true;
-        }
-        node = args[0];
-        continue;
-      }
-      const declaration = checker.getSymbolAtLocation(node)?.valueDeclaration;
-      const initializer = (declaration as ts.HasExpressionInitializer | undefined)?.initializer;
-      const next = initializer ?? expression;
-      if (!next) return false;
-      const type = checker.getTypeAtLocation(next);
-      if (
-        type !== checker.getTypeAtLocation(node) &&
-        !(type.isUnion() && type.types.includes(branch))
-      )
-        return false;
-      node = next;
+    const node = esTreeNodeToTSNodeMap.get(call);
+    if (!node) return false;
+    const signature = checker.getResolvedSignature(node as ts.CallExpression);
+    if (!signature) return false;
+    for (const source of signature.getParameters().slice(1)) {
+      const types = typeBranches(checker.getTypeOfSymbolAtLocation(source, node));
+      if (types.some((type) => sourceSupplies(type, branch, key))) return true;
     }
     return false;
+  }
+
+  function receiverBranches(
+    member: MemberExpression,
+    key: MemberKey,
+  ): readonly (ts.Type | undefined)[] {
+    const type = typeAt(member.object);
+    if (!type) return [];
+    const branches = typeBranches(type);
+    const value = projectMember(member.object, key.kind === "string" ? key.prop : undefined);
+    if (value === "local") return [];
+    if (value === "unknown") return branches;
+    if (value.kind === "native" || value.kind === "modified") {
+      const origin = typeAt(value.receiver);
+      return origin && branches.length === 1 && memberDeclarations(branches[0], key)
+        ? typeBranches(origin)
+        : branches;
+    }
+    const owners = instanceDescriptors.get(key.prop);
+    return branches.map((branch) => {
+      if (value.assign && assignedMember(value.assign, branch, key)) return undefined;
+      if (
+        value.source &&
+        owners &&
+        selectForBranch(branch, key, owners).some(
+          (descriptor) =>
+            descriptor.compatKey?.startsWith("api.") &&
+            !descriptor.requiresLibraryDeclaration &&
+            !descriptor.ownProperty,
+        ) &&
+        copiedMember(value.source, branch, key)
+      )
+        return undefined;
+      return branch;
+    });
   }
 
   function typeBranches(input: ts.Type): readonly ts.Type[] {
@@ -439,38 +502,24 @@ export function createTypedMemberResolver(
       if (!key) return [];
       const descriptorsByOwner = instanceDescriptors.get(key.prop);
       if (!descriptorsByOwner) return [];
-      const node = esTreeNodeToTSNodeMap.get(member.object);
-      if (!node) return [];
       const selected = new Set<InstanceMemberDescriptor>();
-      for (const branch of typeBranches(checker.getTypeAtLocation(node))) {
-        const descriptors = selectForBranch(branch, key, descriptorsByOwner);
-        if (!descriptors.length || assignedMember(node, branch, key)) continue;
-        let copied: boolean | undefined;
-        for (const descriptor of descriptors) {
-          if (
-            descriptor.compatKey?.startsWith("api.") &&
-            !descriptor.requiresLibraryDeclaration &&
-            !descriptor.ownProperty
-          ) {
-            copied ??= copiedMember(member, branch, key);
-            if (copied) continue;
-          }
+      for (const branch of receiverBranches(member, key)) {
+        if (!branch) continue;
+        for (const descriptor of selectForBranch(branch, key, descriptorsByOwner))
           selected.add(descriptor);
-        }
       }
       return [...selected];
     },
     provesOwner(member, iface) {
       const key = memberKey(member);
-      const node = esTreeNodeToTSNodeMap.get(member.object);
-      if (!key || !node) return false;
-      const branches = typeBranches(checker.getTypeAtLocation(node));
+      if (!key) return false;
+      const branches = receiverBranches(member, key);
       return (
         branches.length > 0 &&
         branches.every((branch) => {
+          if (!branch) return false;
           const native = nativeMember(branch, key, (name) => name === iface);
-          if (!native || native.describedElsewhere || assignedMember(node, branch, key))
-            return false;
+          if (!native || native.describedElsewhere) return false;
           // A mapped type such as Pick can reuse a native declaration for a custom method.
           for (const part of programParts(branch)) {
             if (!extendsLibraryType(part, native.owner) && memberDeclarations(part, key))

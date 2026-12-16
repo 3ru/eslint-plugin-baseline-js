@@ -2,7 +2,11 @@ import type { Rule } from "eslint";
 import { RuleTester } from "eslint";
 import { describe, it } from "vitest";
 import plugin from "../dist/index.mjs";
-import { reportingPolicyFor } from "./utils/policy";
+import {
+  compatYearPolicyMessage,
+  reportingPolicyFor,
+  reportingPolicyForCompat,
+} from "./utils/policy";
 
 const rule = (plugin as unknown as { rules: Record<string, Rule.RuleModule> }).rules[
   "use-baseline"
@@ -107,5 +111,36 @@ describe("use-baseline: JS builtins safe arg-based patterns", () => {
         },
       ],
     });
+  });
+});
+
+it("[float16array] reports unshadowed construction", () => {
+  const featureId = "float16array";
+  const compatKey = "javascript.builtins.Float16Array.Float16Array";
+  const available = reportingPolicyForCompat(featureId, compatKey);
+  const options = [{ available, includeJsBuiltins: safe }];
+  const message = compatYearPolicyMessage(featureId, compatKey, available, "'Float16Array'");
+
+  tester.run("baseline-js/use-baseline (Float16Array)", rule, {
+    valid: [
+      { code: "class Float16Array {} new Float16Array();", options },
+      {
+        code: "const globalThis = { Float16Array: class {} }; new globalThis.Float16Array();",
+        options,
+      },
+      { code: "typeof Float16Array; typeof globalThis.Float16Array;", options },
+    ],
+    invalid: [
+      {
+        code: "new Float16Array(4);",
+        options,
+        errors: [{ message, line: 1, column: 5, endLine: 1, endColumn: 17 }],
+      },
+      {
+        code: "new globalThis.Float16Array(4);",
+        options,
+        errors: [{ message, line: 1, column: 16, endLine: 1, endColumn: 28 }],
+      },
+    ],
   });
 });

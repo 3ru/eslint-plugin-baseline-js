@@ -5,24 +5,7 @@ import { getIncludedDescriptors } from "../src/baseline/loader";
 import type { CommonRuleOptions } from "../src/config";
 import { lintWithBaseline } from "./helpers";
 import { compatYearPolicyMessage, reportingPolicyFor } from "./utils/policy";
-import { createTypedFixture, lintTypedFixture } from "./utils/typed-fixture";
-
-async function lint(code: string, options: CommonRuleOptions) {
-  const fixture = await createTypedFixture(code, { target: "ESNext" });
-  try {
-    const program = ts.createProgram([fixture.samplePath], fixture.compilerOptions);
-    expect(
-      ts
-        .getPreEmitDiagnostics(program)
-        .map((diagnostic) => ts.flattenDiagnosticMessageText(diagnostic.messageText, "\n")),
-    ).toEqual([]);
-    const messages = await lintTypedFixture(fixture, options);
-    expect(messages.some((message) => message.fatal)).toBe(false);
-    return messages;
-  } finally {
-    await fs.rm(fixture.root, { recursive: true, force: true });
-  }
-}
+import { createTypedFixture, lintTypedSource as lint } from "./utils/typed-fixture";
 
 describe("typed member compatibility ownership", () => {
   it("uses the concrete Range and StaticRange histories for inherited fields", async () => {
