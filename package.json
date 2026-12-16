@@ -1,6 +1,6 @@
 {
   "name": "eslint-plugin-baseline-js",
-  "version": "0.7.7",
+  "version": "0.7.8",
   "description": "Check JavaScript syntax, built-ins, and Web APIs against your project's browser Baseline target with ESLint.",
   "license": "MIT",
   "type": "module",

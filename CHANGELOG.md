@@ -1,3 +1,12 @@
+## [0.7.8](https://github.com/3ru/eslint-plugin-baseline-js/compare/v0.7.7...v0.7.8) (2026-12-16)
+
+### Bug Fixes
+
+* check copied API methods and fixed property names ([#212](https://github.com/3ru/eslint-plugin-baseline-js/issues/212)) ([17237a1](https://github.com/3ru/eslint-plugin-baseline-js/commit/17237a1b5545d14f11388cb4ccda964325ceaf08))
+* detect platform members declared outside TypeScript's standard library ([#205](https://github.com/3ru/eslint-plugin-baseline-js/issues/205)) ([99e7d4d](https://github.com/3ru/eslint-plugin-baseline-js/commit/99e7d4d63fd522dab18349973f980922ebd1ece5)), closes [#193](https://github.com/3ru/eslint-plugin-baseline-js/issues/193)
+* distinguish copied properties from native API members ([#210](https://github.com/3ru/eslint-plugin-baseline-js/issues/210)) ([7c91774](https://github.com/3ru/eslint-plugin-baseline-js/commit/7c917743c01499b5bb339151f4fe967875bf91e0))
+* retain native member checks on typed copies ([#211](https://github.com/3ru/eslint-plugin-baseline-js/issues/211)) ([9350778](https://github.com/3ru/eslint-plugin-baseline-js/commit/9350778ca8e2e221d358a63ebddee92c04b4d761))
+
 ## [0.7.7](https://github.com/3ru/eslint-plugin-baseline-js/compare/v0.7.6...v0.7.7) (2026-11-01)
 
 
