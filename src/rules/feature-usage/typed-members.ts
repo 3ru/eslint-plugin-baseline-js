@@ -115,6 +115,14 @@ export function createTypedMemberResolver(
   }
 
   const projectMember = createMemberProjection(context, {
+    hasMember: (key) => instanceDescriptors.has(key),
+    hasPrototype(instance, owner) {
+      const type = typeAt(instance);
+      if (!type) return false;
+      for (const symbol of libraryAncestry(type).keys())
+        if (symbol.getName() === owner) return true;
+      return false;
+    },
     prototypeOwner(instance) {
       const type = typeAt(instance);
       const owner = type?.getSymbol();

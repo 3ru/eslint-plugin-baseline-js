@@ -1,5 +1,5 @@
 import type { Rule, Scope } from "eslint";
-import type { CallExpression, Identifier, Node } from "estree";
+import type { CallExpression, Identifier, MemberExpression, Node } from "estree";
 import {
   GLOBAL_OBJECT_NAMES,
   getCallStringArg,
@@ -8,6 +8,8 @@ import {
   getStaticPropertyName,
   isGlobalBaseNotShadowed,
 } from "../../util/ast";
+
+export const maxProjectionSteps = 64;
 
 const wrappers = new Set([
   "ChainExpression",
@@ -63,18 +65,23 @@ function constantResult(node: Node) {
 }
 
 export function returnsConstant(node: Node) {
-  if (node.type !== "FunctionExpression" && node.type !== "ArrowFunctionExpression") return false;
+  if (
+    node.type !== "FunctionDeclaration" &&
+    node.type !== "FunctionExpression" &&
+    node.type !== "ArrowFunctionExpression"
+  )
+    return false;
   if (node.params.some((param) => param.type !== "Identifier")) return false;
-  const { body } = node;
-  if (body.type !== "BlockStatement") return constantResult(body);
-  if (body.body.length === 0) return true;
-  const [first] = body.body;
-  return (
-    body.body.length === 1 &&
-    first.type === "ReturnStatement" &&
-    !!first.argument &&
-    constantResult(first.argument)
-  );
+  if (node.body.type === "BlockStatement" && node.body.body.length === 0) return true;
+  const result = singleReturn(node);
+  return !!result && constantResult(result);
+}
+
+export function singleReturn(fn?: Node) {
+  if (!fn || !("params" in fn) || !fn.body) return;
+  if (fn.body.type !== "BlockStatement") return fn.body;
+  const [first] = fn.body.body;
+  if (fn.body.body.length === 1 && first.type === "ReturnStatement") return first.argument;
 }
 
 const inspections = new Set([
@@ -108,10 +115,14 @@ function globalProperty(root: GlobalRoot, key: string) {
 
 function unstableGlobals(
   context: Rule.RuleContext,
-  prototypeOwner: (instance: Node) => string | undefined,
+  resolve: (instance: Node) => Node,
+  prototypeOwner: NativeMethods["prototypeOwner"],
 ) {
   const { sourceCode } = context;
   const modified = new Map<string, Set<string | null>>();
+  let unresolvedPrototype = false;
+  let firstEval = Infinity;
+  const logged = new Set<string>();
   const reads: { owner: string; method: string; target: string }[] = [];
   function record(name: string, key: string | null) {
     const properties = modified.get(name);
@@ -119,11 +130,54 @@ function unstableGlobals(
     else modified.set(name, new Set([key]));
   }
 
+  function hasDecorators(node: Node) {
+    return "decorators" in node && Array.isArray(node.decorators) && node.decorators.length > 0;
+  }
+
+  function isUnusedClassMethod(ancestors: Node[]) {
+    const [container, owner, body, method] = ancestors.slice(-6);
+    if (
+      method?.type !== "MethodDefinition" ||
+      owner?.type !== "ClassDeclaration" ||
+      owner.body !== body ||
+      container?.type === "ExportNamedDeclaration" ||
+      container?.type === "ExportDefaultDeclaration" ||
+      hasDecorators(owner) ||
+      owner.body.body.some(
+        (member) =>
+          member.type !== "MethodDefinition" ||
+          member.computed ||
+          hasDecorators(member) ||
+          member.value.params.some(hasDecorators),
+      )
+    )
+      return false;
+    const binding = sourceCode
+      .getDeclaredVariables(owner)
+      .find(({ scope }) => scope.type !== "class");
+    return (
+      binding?.defs.length === 1 &&
+      binding.scope.type !== "global" &&
+      binding.scope.isStrict &&
+      binding.references.every((ref) => "isValueReference" in ref && !ref.isValueReference) &&
+      !binding.scope.through.some((ref) => ref.identifier.name === "eval")
+    );
+  }
+
   function recordCall(root: string, value: Node, call: CallExpression, parent: Node | undefined) {
     const { callee, arguments: args } = call;
     if (callee === value) return;
     if (callee.type !== "MemberExpression") return record(root, null);
     const method = getStaticMemberName(callee, sourceCode);
+    if (
+      method === "log" &&
+      args.length === 1 &&
+      args[0] === value &&
+      isGlobalBaseNotShadowed(context, callee.object, "console", callee)
+    ) {
+      logged.add(root);
+      return;
+    }
     const owner = ["Object", "Reflect", "Array"].find((name) =>
       isGlobalBaseNotShadowed(context, callee.object, name, callee),
     );
@@ -170,22 +224,57 @@ function unstableGlobals(
     }
   }
 
+  function storedPropertyUse(value: Node, ancestors: Node[]) {
+    const object = ancestors.pop();
+    const declaration = ancestors.pop();
+    if (
+      object?.type !== "ObjectExpression" ||
+      declaration?.type !== "VariableDeclarator" ||
+      declaration.init !== object
+    )
+      return;
+    const [holder] = sourceCode.getDeclaredVariables(declaration);
+    const ref = holder?.references.find((use) => !use.init);
+    if (ref?.identifier.type !== "Identifier") return;
+    const { identifier } = ref;
+    const path = sourceCode.getAncestors(identifier);
+    const member = path[path.length - 1];
+    if (member?.type !== "MemberExpression" || member.object !== identifier) return;
+    const key = getStaticMemberName(member, sourceCode);
+    if (
+      key !== null &&
+      key !== "__proto__" &&
+      getLocalProperty(identifier, key, sourceCode) === value
+    )
+      return { ref, member };
+  }
+
   const global = sourceCode.scopeManager.globalScope;
-  const pending: { ref: Scope.Reference; name: GlobalRoot }[] = [
+  const pending: { ref: Scope.Reference; name: GlobalRoot; member?: MemberExpression }[] = [
     ...(global?.through ?? []),
     ...(global?.variables.flatMap((variable) => variable.references) ?? []),
   ].map((ref) => ({ ref, name: ref.identifier.name }));
 
-  for (const { ref, name } of pending) {
+  for (const { ref, name, member } of pending) {
     if (
       ref.init ||
       ref.identifier.type !== "Identifier" ||
       ("isValueReference" in ref && !ref.isValueReference)
     )
       continue;
-    const ancestors = sourceCode.getAncestors(ref.identifier);
+    if (
+      name === "eval" &&
+      !member &&
+      sourceCode.getAncestors(ref.identifier).pop()?.type === "CallExpression"
+    )
+      firstEval = Math.min(
+        firstEval,
+        ref.from.variableScope.type === "module" ? (ref.identifier.range?.[0] ?? 0) : 0,
+      );
+    const expression = member ?? ref.identifier;
+    const ancestors = sourceCode.getAncestors(expression);
     let root = name;
-    let value = outerExpression(ref.identifier, ancestors);
+    let value = outerExpression(expression, ancestors);
     let parent = ancestors.pop();
     while (parent) {
       if (parent.type === "MemberExpression" && parent.object === value) {
@@ -198,8 +287,9 @@ function unstableGlobals(
         parent.type === "CallExpression" &&
         parent.callee === value
       ) {
-        const instance = parent.arguments[0];
+        const instance = parent.arguments[0] && resolve(parent.arguments[0]);
         const owner = instance && prototypeOwner(instance);
+        unresolvedPrototype ||= !owner || getStaticMemberName(instance, sourceCode) === "prototype";
         if (!owner) break;
         root = owner;
       } else break;
@@ -245,6 +335,13 @@ function unstableGlobals(
         continue;
     }
     if (root === getPrototype) continue;
+    if (parent.type === "Property" && parent.value === value) {
+      const stored = storedPropertyUse(value, ancestors);
+      if (stored) {
+        pending.push({ ...stored, name: root });
+        continue;
+      }
+    }
     let key: string | null = null;
     if (parent.type === "MemberExpression" && parent.object === value) {
       key = getStaticMemberName(parent, sourceCode);
@@ -266,6 +363,10 @@ function unstableGlobals(
       ((parent.type === "ClassExpression" || parent.type === "ClassDeclaration") &&
         parent.superClass === value) ||
       parent.type === "ExpressionStatement" ||
+      (parent.type === "ConditionalExpression" &&
+        parent.test.type === "Literal" &&
+        (parent.test.value ? parent.alternate : parent.consequent) === value) ||
+      (parent.type === "ReturnStatement" && isUnusedClassMethod(ancestors)) ||
       ("test" in parent && parent.test === value) ||
       parent.type === "BinaryExpression" ||
       (parent.type === "UnaryExpression" && parent.operator !== "delete") ||
@@ -278,7 +379,19 @@ function unstableGlobals(
     const changes = modified.get(owner);
     if (changes?.has(method) || changes?.has(null)) record(target, null);
   }
-  return modified;
+  if (
+    logged.size &&
+    (unresolvedPrototype ||
+      modified.get("Object")?.has(null) ||
+      modified.get("console")?.has("log") ||
+      modified.get("console")?.has(null) ||
+      [...GLOBAL_OBJECT_NAMES].some(
+        (name) => modified.get(name)?.has("console") || modified.get(name)?.has(null),
+      ))
+  ) {
+    for (const target of logged) record(target, null);
+  }
+  return { modified, unresolvedPrototype, firstEval };
 }
 
 export type BindingEffect = { ref: Scope.Reference } & (
@@ -286,7 +399,13 @@ export type BindingEffect = { ref: Scope.Reference } & (
   | { kind: "call" | "write"; key: string | null }
 );
 
+type LocalCallReturn =
+  | { kind: "identity"; argument: Node }
+  | { kind: "spread"; sources: readonly Node[] };
+
 export interface NativeMethods {
+  hasMember(key: string): boolean;
+  hasPrototype(instance: Node, owner: string): boolean;
   prototypeOwner(instance: Node): string | undefined;
   isLibraryMethod(node: Node, owner: string, name: string): boolean;
   prototypeMethod(
@@ -302,6 +421,15 @@ export function createLocalBindings(context: Rule.RuleContext, methods: NativeMe
     Scope.Scope,
     Map<Scope.Reference["identifier"], Scope.Variable | null>
   >();
+  const evalScopes = new Map<Scope.Scope, boolean>();
+  function hasEval(scope: Scope.Scope) {
+    let found = evalScopes.get(scope);
+    if (found === undefined) {
+      found = scope.through.some((ref) => ref.identifier.name === "eval");
+      evalScopes.set(scope, found);
+    }
+    return found;
+  }
   function binding(node: Identifier) {
     const scope = sourceCode.getScope(node);
     let locals = references.get(scope);
@@ -333,17 +461,33 @@ export function createLocalBindings(context: Rule.RuleContext, methods: NativeMe
     return value;
   }
 
+  function globalName(node: Node) {
+    if (node.type === "Identifier" && isGlobalBaseNotShadowed(context, node, node.name, node))
+      return node.name;
+  }
+
+  function propertyName(input?: Node) {
+    const key = input && initializer(input, true);
+    return key ? getStaticPropertyName(key, true, sourceCode) : null;
+  }
+
   function parents(node: Node) {
     const path = sourceCode.getAncestors(node);
     return [path[path.length - 1], path[path.length - 2], path[path.length - 3]];
   }
 
-  let modified: ReturnType<typeof unstableGlobals> | undefined;
-  function globalMayChange(name: string, key: string) {
-    modified ??= unstableGlobals(context, (instance) =>
-      methods.prototypeOwner(initializer(unwrap(instance), true) ?? instance),
+  let globals: ReturnType<typeof unstableGlobals> | undefined;
+  function globalEffects() {
+    globals ??= unstableGlobals(
+      context,
+      (instance) => initializer(unwrap(instance), true) ?? instance,
+      methods.prototypeOwner,
     );
-    const changes = modified.get(name);
+    return globals;
+  }
+
+  function globalMayChange(name: string, key: string) {
+    const changes = globalEffects().modified.get(name);
     return !!changes && (changes.has(null) || changes.has(key));
   }
 
@@ -361,6 +505,13 @@ export function createLocalBindings(context: Rule.RuleContext, methods: NativeMe
   }
 
   function intrinsic(call: CallExpression, name: "assign" | "defineProperty" | "createElement") {
+    const { firstEval } = globalEffects();
+    if (
+      firstEval !== Infinity &&
+      (sourceCode.getScope(call).variableScope.type !== "module" ||
+        firstEval <= (call.range?.[0] ?? Infinity))
+    )
+      return false;
     const dom = name === "createElement";
     const root = dom ? "document" : "Object";
     let callee = dom ? call.callee : initializer(call.callee, true);
@@ -406,7 +557,21 @@ export function createLocalBindings(context: Rule.RuleContext, methods: NativeMe
     return methods.prototypeMethod(node, prop, globalMayChange);
   }
 
-  function spreadArguments(call: CallExpression): readonly Node[] | undefined {
+  function hasOriginalMethod(node: Node, key: string) {
+    if (node.type === "CallExpression") {
+      if (
+        !intrinsic(node, "createElement") ||
+        globalMayChange("Document", "createElement") ||
+        globalMayChange("HTMLDocument", "createElement") ||
+        node.arguments.length !== 1 ||
+        getCallStringArg(node, 0) === null
+      )
+        return false;
+    } else if (node.type !== "NewExpression") return false;
+    return methods.prototypeMethod(node, key, globalMayChange) === "native";
+  }
+
+  function localCallReturn(call: CallExpression): LocalCallReturn | undefined {
     const fn = initializer(call.callee, true);
     if (
       fn?.type !== "FunctionDeclaration" &&
@@ -416,12 +581,25 @@ export function createLocalBindings(context: Rule.RuleContext, methods: NativeMe
       return;
     if (fn.async || fn.generator || !fn.params.every((param) => param.type === "Identifier"))
       return;
-    let result: Node = fn.body;
-    if (result.type === "BlockStatement") {
-      const [statement] = result.body;
-      if (result.body.length !== 1 || statement?.type !== "ReturnStatement" || !statement.argument)
-        return;
-      result = statement.argument;
+    const result = singleReturn(fn);
+    if (!result) return;
+    if (result.type === "Identifier") {
+      const variable = call.callee.type === "Identifier" && binding(call.callee);
+      const [argument] = call.arguments;
+      if (
+        fn.type === "FunctionDeclaration" &&
+        variable &&
+        variable.defs[0]?.node === fn &&
+        variable.scope.isStrict &&
+        variable.scope.type !== "global" &&
+        fn.params.length === 1 &&
+        fn.params[0].name === result.name &&
+        call.arguments.length === 1 &&
+        argument.type !== "SpreadElement" &&
+        !hasEval(variable.scope)
+      )
+        return { kind: "identity", argument };
+      return;
     }
     if (result.type !== "ObjectExpression") return;
     const positions = new Map(fn.params.map((param, index) => [param.name, index]));
@@ -432,7 +610,7 @@ export function createLocalBindings(context: Rule.RuleContext, methods: NativeMe
       if (index === undefined || !call.arguments[index]) return;
       sources.push(call.arguments[index]);
     }
-    return sources;
+    return { kind: "spread", sources };
   }
 
   const effects = new Map<Scope.Variable, BindingEffect[]>();
@@ -468,12 +646,22 @@ export function createLocalBindings(context: Rule.RuleContext, methods: NativeMe
         continue;
       }
       if (parent.type === "SpreadElement" && ancestors.pop()?.type === "ObjectExpression") continue;
-      if (
-        parent.type === "CallExpression" &&
-        ((parent.arguments[0] !== value && intrinsic(parent, "assign")) ||
-          spreadArguments(parent)?.includes(value))
-      )
-        continue;
+      if (parent.type === "CallExpression") {
+        if (parent.arguments[0] !== value && intrinsic(parent, "assign")) continue;
+        if (
+          parent.arguments.length === 2 &&
+          parent.arguments[0] === value &&
+          parent.callee.type === "MemberExpression" &&
+          getStaticMemberName(parent.callee, sourceCode) === "deleteProperty" &&
+          isGlobalBaseNotShadowed(context, parent.callee.object, "Reflect", parent.callee) &&
+          !globalMayChange("Reflect", "deleteProperty")
+        ) {
+          result.push({ ref, kind: "write", key: getCallStringArg(parent, 1) });
+          continue;
+        }
+        const returned = localCallReturn(parent);
+        if (returned?.kind === "spread" && returned.sources.includes(value)) continue;
+      }
       result.push({ ref, kind: "escape" });
     }
     effects.set(variable, result);
@@ -482,11 +670,17 @@ export function createLocalBindings(context: Rule.RuleContext, methods: NativeMe
 
   return {
     binding,
+    globalName,
+    propertyName,
+    destructuredBase,
+    hasEval,
     initializer,
     parents,
     intrinsic,
     freshMethod,
-    spreadArguments,
+    hasOriginalMethod,
+    globalEffects,
+    localCallReturn,
     changes,
     globalMayChange,
   };
