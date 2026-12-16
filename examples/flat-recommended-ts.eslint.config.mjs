@@ -12,7 +12,7 @@ export default [
 
   // TypeScript parsing setup
   {
-    files: ["**/*.{ts,tsx}"],
+    files: ["**/*.{ts,tsx,mts,cts}"],
     languageOptions: {
       parser: tsParser,
       parserOptions: {

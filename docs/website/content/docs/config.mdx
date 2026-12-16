@@ -11,9 +11,9 @@ They also accept `baseline` as an alias for `available`.
 
 | Helper | Return value | File scope | Additional detection |
 | --- | --- | --- | --- |
-| `configs.baseline()` | Config array | `js`, `cjs`, `mjs`, `jsx`, `ts`, `tsx` | Off |
+| `configs.baseline()` | Config array | `js`, `cjs`, `mjs`, `jsx`, `ts`, `tsx`, `mts`, `cts` | Off |
 | `configs.recommended()` | Config object | `js`, `cjs`, `mjs`, `jsx` | `auto` for Web APIs and built-ins |
-| `configs['recommended-ts']()` | Config object | `ts`, `tsx` | `type-aware` for Web APIs and built-ins |
+| `configs['recommended-ts']()` | Config object | `ts`, `tsx`, `mts`, `cts` | `type-aware` for Web APIs and built-ins |
 
 <Callout type="info" title="Choose a starting point">
 Use `recommended` for JavaScript. Choose `recommended-ts` for TypeScript with type information.
