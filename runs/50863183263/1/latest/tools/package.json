@@ -1,0 +1,12 @@
+{
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.34.5",
+  "devDependencies": {
+    "@typescript-eslint/parser": "8.77.0",
+    "bun": "1.5.0-canary.20261221.1",
+    "eslint": "10.17.0",
+    "oxlint": "1.98.0",
+    "typescript": "6.0.3"
+  }
+}

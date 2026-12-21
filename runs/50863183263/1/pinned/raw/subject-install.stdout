@@ -1,0 +1,11 @@
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +81
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 81, reused 0, downloaded 81, added 81, done
+
+dependencies:
++ eslint 10.13.0
++ eslint-plugin-baseline-js 0.7.8
+
+Done in 708ms using pnpm v10.34.5
