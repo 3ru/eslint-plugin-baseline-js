@@ -4,7 +4,7 @@ import {
   getStaticMemberName,
   isGlobalBaseNotShadowed,
   isWithScopeActive,
-  stripChain,
+  unwrap,
 } from "../../util/ast";
 
 const rule: Rule.RuleModule = {
@@ -19,7 +19,7 @@ const rule: Rule.RuleModule = {
   },
   create(context) {
     function isFunctionObject(node: Node): boolean {
-      const receiver = stripChain(node);
+      const receiver = unwrap(node);
       switch (receiver.type) {
         case "FunctionExpression":
         case "ArrowFunctionExpression":
@@ -27,7 +27,7 @@ const rule: Rule.RuleModule = {
         case "MemberExpression":
           return (
             getStaticMemberName(receiver, context.sourceCode) === "prototype" &&
-            isGlobalBaseNotShadowed(context, receiver.object, "Function", receiver)
+            isGlobalBaseNotShadowed(context, receiver.object, "Function")
           );
         case "Identifier":
           break;

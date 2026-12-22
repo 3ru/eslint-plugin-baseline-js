@@ -10,7 +10,7 @@ import noFunctionCallerArguments from "../rules/no-function-caller-arguments";
 import noMathSumPrecise from "../rules/no-math-sum-precise";
 import noTemporal from "../rules/no-temporal";
 import regexpFlag from "../rules/regexp-flag";
-import { stripChain } from "../util/ast";
+import { unwrap } from "../util/ast";
 import { createErasedCheck, isDeclarationFile } from "../util/erased-code";
 import { getTypedParserServices } from "../util/typed-parser-services";
 import { listResolverPlugins, registerSelfRules } from "../utils/delegate-resolver";
@@ -127,7 +127,7 @@ const rule: Rule.RuleModule = {
     }
 
     function claimReference(reference: Node, featureId: string) {
-      const node = stripChain(reference);
+      const node = unwrap(reference);
       if (node.type !== "Identifier" && node.type !== "MemberExpression") return;
       addFeature(claimedFeatures, node, featureId);
       if (node.type === "MemberExpression") {
@@ -160,8 +160,10 @@ const rule: Rule.RuleModule = {
     const descriptorListeners = buildListeners(ctx, {
       descriptors: plan.descriptors,
       typed: plan.typed,
-      onMatch({ node, reference, descriptor }) {
+      onMatch({ node, reference, descriptor, isAlias }) {
         if (mappedFeatureIds.has(descriptor.featureId)) {
+          // The delegate already reports the global where the alias reads it.
+          if (isAlias) return;
           claimReference(reference, descriptor.featureId);
         }
         if (!beyondBaseline.has(descriptor)) return;

@@ -16,7 +16,7 @@ const rule: Rule.RuleModule = {
 
     function checkConstruction(node: CallExpression | NewExpression) {
       if (node.arguments.length < 2) return;
-      if (!isGlobalBaseNotShadowed(context, node.callee, "RegExp", node)) return;
+      if (!isGlobalBaseNotShadowed(context, node.callee, "RegExp")) return;
       if (getConstantStringArg(node, 1, context.sourceCode)?.includes(flag)) {
         context.report({ node, messageId: "forbidden" });
       }

@@ -6,8 +6,8 @@ import type {
   Node,
   ObjectExpression,
   Property,
+  SpreadElement,
 } from "estree";
-import type { GlobalPath } from "../baseline/types";
 
 export function isWithScopeActive(sourceCode: SourceCode, scope: Scope.Scope, node: Node): boolean {
   if (scope.type !== "with") return false;
@@ -15,20 +15,28 @@ export function isWithScopeActive(sourceCode: SourceCode, scope: Scope.Scope, no
   return scope.block.object !== node && !sourceCode.getAncestors(node).includes(scope.block.object);
 }
 
-/** Built-in globals have no definitions; explicit declarations shadow them. */
-export function isGlobalNotShadowed(
-  context: Rule.RuleContext,
-  name: string,
-  reference: Node,
-): boolean {
-  let scope: Scope.Scope | null = context.sourceCode.getScope(reference);
-  while (scope) {
-    if (isWithScopeActive(context.sourceCode, scope, reference)) return false;
-    const variable = scope.set.get(name);
-    if (variable) return scope.type === "global" && variable.defs.length === 0;
-    scope = scope.upper;
+interface Binding {
+  readonly variable?: Scope.Variable;
+  readonly scope?: Scope.Scope;
+  /** Whether the function that reads the name declares it. */
+  readonly isLocal?: boolean;
+}
+
+/** The variable that a name reads. Null if the object of a `with` statement may have the name. */
+function resolveName(node: Identifier, sourceCode: SourceCode): Binding | null {
+  let scope: Scope.Scope | null = sourceCode.getScope(node);
+  const { variableScope } = scope;
+  for (; scope; scope = scope.upper) {
+    if (isWithScopeActive(sourceCode, scope, node)) return null;
+    const variable = scope.set.get(node.name);
+    if (variable) return { variable, scope, isLocal: scope.variableScope === variableScope };
   }
-  return true;
+  return {};
+}
+
+/** Built-in globals have no definitions. Explicit declarations shadow them. */
+function isUnshadowed({ variable, scope }: Binding): boolean {
+  return !variable || (scope?.type === "global" && variable.defs.length === 0);
 }
 
 export const GLOBAL_OBJECT_NAMES: ReadonlySet<string> = new Set(["window", "globalThis", "self"]);
@@ -39,29 +47,53 @@ function staticPropertyName(node: Node, computed: boolean): string | null {
   return null;
 }
 
-export function stripChain(node: Node): Node {
-  return node.type === "ChainExpression" ? node.expression : node;
-}
-
-const TRANSPARENT_NODES: ReadonlySet<string> = new Set([
+const wrappers = new Set([
   "ChainExpression",
   "TSAsExpression",
+  "TSInstantiationExpression",
   "TSNonNullExpression",
   "TSSatisfiesExpression",
   "TSTypeAssertion",
 ]);
 
+/** The expression inside syntax that does not change its value. */
+export function unwrap(node: Node): Node {
+  let inner = node;
+  while (wrappers.has(inner.type) && "expression" in inner) inner = inner.expression as Node;
+  return inner;
+}
+
+/** The TypeScript syntax that becomes JavaScript. The rest describes types. */
+const RUNTIME_SYNTAX: ReadonlySet<string> = new Set([
+  "TSAsExpression",
+  "TSEnumBody",
+  "TSEnumDeclaration",
+  "TSEnumMember",
+  "TSExportAssignment",
+  "TSExternalModuleReference",
+  "TSImportEqualsDeclaration",
+  "TSInstantiationExpression",
+  "TSModuleBlock",
+  "TSModuleDeclaration",
+  "TSNonNullExpression",
+  "TSParameterProperty",
+  "TSQualifiedName",
+  "TSSatisfiesExpression",
+  "TSTypeAssertion",
+]);
+
+/** Whether TypeScript erases the node. */
+export function isTypeSyntax({ type }: { readonly type: string }): boolean {
+  return type.startsWith("TS") && !RUNTIME_SYNTAX.has(type);
+}
+
 /** Follows type assertions, and variables that are set only once, to the expression behind them. */
 export function getValueSource(node: Node, sourceCode: SourceCode): Node {
   const seen = new Set<Node>();
-  let current = node;
-  while (!seen.has(current)) {
+  let current = unwrap(node);
+  while (current.type === "Identifier" && !seen.has(current)) {
     seen.add(current);
-    if (TRANSPARENT_NODES.has(current.type)) {
-      current = (current as Node & { expression: Node }).expression;
-    } else if (current.type === "Identifier") {
-      current = getOnlyValue(current, sourceCode) ?? current;
-    }
+    current = unwrap(getOnlyValue(current, sourceCode) ?? current);
   }
   return current;
 }
@@ -69,9 +101,7 @@ export function getValueSource(node: Node, sourceCode: SourceCode): Node {
 const onlyValues = new WeakMap<Scope.Variable, Node | null>();
 
 function getOnlyValue(node: Identifier, sourceCode: SourceCode): Node | null {
-  let scope: Scope.Scope | null = sourceCode.getScope(node);
-  while (scope && !scope.set.has(node.name)) scope = scope.upper;
-  const variable = scope?.set.get(node.name);
+  const variable = resolveName(node, sourceCode)?.variable;
   if (!variable) return null;
   let value = onlyValues.get(variable);
   if (value === undefined) {
@@ -96,35 +126,44 @@ function staticKeyValue(node: Node): string | null {
   return staticPropertyName(node, true);
 }
 
+/** The one `const` declaration of a name that ends before the use, if that is what the name has. */
+function constantDefinition(node: Identifier, binding: Binding | null) {
+  const { variable, scope, isLocal } = binding ?? {};
+  if (!variable || scope?.type === "switch" || variable.defs.length !== 1) return null;
+  const [definition] = variable.defs;
+  if (definition.type !== "Variable" || definition.parent.kind !== "const") return null;
+  const { id, init, range } = definition.node;
+  if (!init || !range || !node.range || range[1] > node.range[0]) return null;
+  return { id, init, variable, isLocal };
+}
+
+/** What the name in an expression holds, if one `const` declares it. */
+function getConstantValue(node: Node, sourceCode: SourceCode) {
+  const reference = unwrap(node);
+  if (reference.type !== "Identifier") return null;
+  const definition = constantDefinition(reference, resolveName(reference, sourceCode));
+  return definition?.id.type === "Identifier" ? { id: definition.id, init: definition.init } : null;
+}
+
+/** The value of an unannotated `const`, whose declared type is only what its value shows. */
+export function getInferredInitializer(node: Node, sourceCode: SourceCode): Node | undefined {
+  const constant = getConstantValue(node, sourceCode);
+  return constant && !("typeAnnotation" in constant.id) ? constant.init : undefined;
+}
+
 function localConst(node: Identifier, sourceCode: SourceCode) {
-  const use = node.range;
-  if (!use) return null;
-  let scope: Scope.Scope | null = sourceCode.getScope(node);
-  const { variableScope } = scope;
-  while (scope?.variableScope === variableScope) {
-    if (isWithScopeActive(sourceCode, scope, node)) return null;
-    const variable = scope.set.get(node.name);
-    if (variable) {
-      if (scope.type === "switch" || variable.defs.length !== 1) return null;
-      const [definition] = variable.defs;
-      if (definition.type !== "Variable" || definition.parent.kind !== "const") return null;
-      const { id, init, range: declaration } = definition.node;
-      if (id.type !== "Identifier" || !init || !declaration || declaration[1] > use[0]) return null;
-      return { init, variable };
-    }
-    scope = scope.upper;
-  }
-  return null;
+  const definition = constantDefinition(node, resolveName(node, sourceCode));
+  return definition?.isLocal && definition.id.type === "Identifier" ? definition : null;
 }
 
 export function getStaticMemberName(node: Node, sourceCode: SourceCode): string | null {
-  const member = stripChain(node);
+  const member = unwrap(node);
   if (member.type !== "MemberExpression") return null;
   return getStaticPropertyName(member.property, member.computed, sourceCode);
 }
 
 export function getCalleeName(callee: Node, sourceCode: SourceCode): string | null {
-  const node = stripChain(callee);
+  const node = unwrap(callee);
   return node.type === "Identifier" ? node.name : getStaticMemberName(node, sourceCode);
 }
 
@@ -139,42 +178,86 @@ export function getStaticPropertyName(
   return local && staticKeyValue(local.init);
 }
 
-function globalObjectRoot(node: Node, sourceCode: SourceCode): string | null {
-  let current = stripChain(node);
-  while (current.type === "MemberExpression") {
-    const name = getStaticMemberName(current, sourceCode);
-    if (name === null || !GLOBAL_OBJECT_NAMES.has(name)) return null;
-    current = stripChain(current.object);
-  }
-  return current.type === "Identifier" && GLOBAL_OBJECT_NAMES.has(current.name)
-    ? current.name
-    : null;
+export interface GlobalPath {
+  /** The property names from the global object, such as `["URL", "parse"]`. */
+  readonly names: readonly string[];
+  /** Every place that reads a part of the path. */
+  readonly reads: readonly Node[];
+  /** Whether a part of the path goes through a `const`. */
+  readonly isAlias?: boolean;
 }
 
-function globalBaseRoot(node: Node, baseName: string, sourceCode: SourceCode): string | null {
-  const base = stripChain(node);
-  if (base.type === "Identifier" && base.name === baseName) return baseName;
-  if (baseName === "window") {
-    const root = globalObjectRoot(base, sourceCode);
-    if (root !== null) return root;
+/** The paths of `const` initializers, so that a chain of aliases is followed once. */
+const constantPaths = new WeakMap<Node, GlobalPath | null>();
+
+function getConstantPath(init: Node, sourceCode: SourceCode): GlobalPath | null {
+  const links: Node[] = [];
+  let end = init;
+  while (!constantPaths.has(end)) {
+    links.push(end);
+    const target = getConstantValue(end, sourceCode);
+    if (!target) break;
+    end = target.init;
   }
-  if (base.type !== "MemberExpression") return null;
-  const name = getStaticMemberName(base, sourceCode);
-  const dot = baseName.lastIndexOf(".");
-  if (name !== baseName.slice(dot + 1)) return null;
-  return dot === -1
-    ? globalObjectRoot(base.object, sourceCode)
-    : globalBaseRoot(base.object, baseName.slice(0, dot), sourceCode);
+  const known = constantPaths.get(end);
+  const path = known === undefined ? getGlobalPath(end, sourceCode) : known;
+  for (const link of links) constantPaths.set(link, path);
+  return path && { ...path, isAlias: true };
 }
 
+/** Follows members, `const` aliases and `const` patterns from an expression to a platform global. */
+export function getGlobalPath(node: Node, sourceCode: SourceCode): GlobalPath | null {
+  const reference = unwrap(node);
+  if (reference.type === "MemberExpression") {
+    const name = getStaticMemberName(reference, sourceCode);
+    return name === null ? null : extendPath(reference.object, name, reference, sourceCode);
+  }
+  if (reference.type !== "Identifier") return null;
+  const binding = resolveName(reference, sourceCode);
+  if (!binding) return null;
+  const definition = constantDefinition(reference, binding);
+  if (definition?.id.type === "Identifier") return getConstantPath(definition.init, sourceCode);
+  if (definition?.id.type === "ObjectPattern") {
+    const [name] = definition.variable.identifiers;
+    const property = definition.id.properties.find(
+      (entry) => "value" in entry && entry.value === name,
+    );
+    if (property?.type !== "Property") return null;
+    const path = getPatternPath(property, definition.init, sourceCode);
+    return path && { ...path, isAlias: true };
+  }
+  if (!isUnshadowed(binding)) return null;
+  return { names: [reference.name], reads: [reference] };
+}
+
+/** The path that a property of an object pattern reads from its source. */
+export function getPatternPath(
+  property: { key: Node; computed: boolean } & Node,
+  source: Node,
+  sourceCode: SourceCode,
+): GlobalPath | null {
+  const name = getStaticPropertyName(property.key, property.computed, sourceCode);
+  return name === null ? null : extendPath(source, name, property, sourceCode);
+}
+
+function extendPath(object: Node, name: string, read: Node, sourceCode: SourceCode) {
+  const path = getGlobalPath(object, sourceCode);
+  if (!path) return null;
+  // `window.URL` and `self.window.URL` are the global `URL`.
+  const [root] = path.names;
+  const isOfGlobalObject = path.names.length === 1 && GLOBAL_OBJECT_NAMES.has(root);
+  const names = isOfGlobalObject ? [name] : [...path.names, name];
+  return { ...path, names, reads: [...path.reads, read] };
+}
+
+/** Whether an expression names a platform global directly. */
 export function isGlobalBaseNotShadowed(
   context: Rule.RuleContext,
   node: Node,
   baseName: string,
-  reference: Node,
 ): boolean {
-  const root = globalBaseRoot(node, baseName, context.sourceCode);
-  return root !== null && isGlobalNotShadowed(context, root, reference);
+  const path = getGlobalPath(node, context.sourceCode);
+  return !!path && !path.isAlias && path.names.length === 1 && path.names[0] === baseName;
 }
 
 /** Every reference to a name that the file does not declare. */
@@ -185,67 +268,36 @@ export function getGlobalReferences(sourceCode: SourceCode): readonly Scope.Refe
   return [...scope.through, ...builtIns.flatMap((variable) => variable.references)];
 }
 
-const assignedGlobals = new WeakMap<SourceCode, ReadonlySet<string>>();
-
-/** The globals that the file assigns, as in `navigation = ...` or `window.navigation = ...`. */
-function getAssignedGlobals(sourceCode: SourceCode): ReadonlySet<string> {
-  const known = assignedGlobals.get(sourceCode);
-  if (known) return known;
-  const names = new Set<string>();
-  for (const reference of getGlobalReferences(sourceCode)) {
-    const { name, parent } = reference.identifier as Identifier & Rule.NodeParentExtension;
-    if (reference.isWrite()) names.add(name);
-    if (!GLOBAL_OBJECT_NAMES.has(name) || parent.type !== "MemberExpression") continue;
-    if (parent.parent.type !== "AssignmentExpression" || parent.parent.left !== parent) continue;
-    const property = getStaticMemberName(parent, sourceCode);
-    if (property !== null) names.add(property);
-  }
-  assignedGlobals.set(sourceCode, names);
-  return names;
-}
-
-/**
- * The path of an expression that starts at a global, without the global object in front of it:
- * `document.body` for `window.document.body`. The global object itself is `window`, or `self` when
- * the name can also mean a worker's scope.
- */
-export function getGlobalPath(context: Rule.RuleContext, node: Node): GlobalPath | null {
-  const path: string[] = [];
-  let current = stripChain(node);
-  while (current.type === "MemberExpression") {
-    const name = getStaticMemberName(current, context.sourceCode);
-    if (name === null) return null;
-    path.unshift(name);
-    current = stripChain(current.object);
-  }
-  if (current.type !== "Identifier" || !isGlobalNotShadowed(context, current.name, node))
-    return null;
-  path.unshift(current.name);
-  const start = path.findIndex((name) => !GLOBAL_OBJECT_NAMES.has(name));
-  const globals = start < 0 ? path : path.slice(0, start + 1);
-  const assigned = getAssignedGlobals(context.sourceCode);
-  if (globals.some((name) => assigned.has(name))) return null;
-  if (start >= 0) return path.slice(start).join(".");
-  return path.includes("window") ? "window" : "self";
-}
-
 export function getMemberPropertyNode(node: Node): Node | null {
-  const member = stripChain(node);
+  const member = unwrap(node);
   return member.type === "MemberExpression" ? member.property : null;
 }
 
-function argumentAt(call: CallExpression | NewExpression, index: number) {
+/** The number of arguments that a spread of an expression gives, if that is known. */
+export type SpreadLength = (spread: SpreadElement) => number | undefined;
+
+function argumentAt(
+  call: CallExpression | NewExpression,
+  index: number,
+  spreadLength?: SpreadLength,
+): Node | null | undefined {
   let position = 0;
   for (const argument of call.arguments) {
     if (argument.type !== "SpreadElement") {
       if (position++ === index) return argument;
       continue;
     }
-    if (argument.argument.type !== "ArrayExpression") return;
-    for (const item of argument.argument.elements) {
-      if (item?.type === "SpreadElement") return;
-      if (position++ === index) return item;
+    const array = unwrap(argument.argument);
+    if (array.type === "ArrayExpression") {
+      for (const item of array.elements) {
+        if (item?.type === "SpreadElement") return;
+        if (position++ === index) return item;
+      }
+      continue;
     }
+    const length = spreadLength?.(argument);
+    if (length === undefined || index < position + length) return;
+    position += length;
   }
 }
 
@@ -270,12 +322,14 @@ export function getCallStringArg(
 export function getCallObjectArg(
   call: CallExpression | NewExpression,
   index: number,
+  spreadLength?: SpreadLength,
 ): ObjectExpression | null {
-  const argument = argumentAt(call, index);
-  return argument?.type === "ObjectExpression" ? argument : null;
+  const argument = argumentAt(call, index, spreadLength);
+  const object = argument && unwrap(argument);
+  return object?.type === "ObjectExpression" ? object : null;
 }
 
-export function isSingleUseConst(
+function isSingleUseConst(
   node: Identifier,
   variable: Scope.Variable | null | undefined,
   sourceCode: SourceCode,
@@ -295,41 +349,19 @@ export function isSingleUseConst(
   return ancestors[ancestors.length - 1]?.type !== "ExportNamedDeclaration";
 }
 
-function singleUseObject(argument: Identifier, sourceCode: SourceCode) {
-  const local = localConst(argument, sourceCode);
-  return local?.init.type === "ObjectExpression" &&
-    isSingleUseConst(argument, local.variable, sourceCode)
-    ? local.init
-    : null;
-}
-
-export function getLocalProperty(node: Node, key: string, sourceCode: SourceCode) {
-  if (node.type !== "Identifier") return;
-  const object = singleUseObject(node, sourceCode);
-  if (!object) return;
-  const property = finalObjectProperty(object, key);
-  if (property?.kind === "init") return property.value;
-}
-
 export function getMethodOptions(
   call: CallExpression,
   index: number,
   sourceCode: SourceCode,
 ): ObjectExpression | null {
-  const argument = argumentAt(call, index);
-  if (argument?.type === "ObjectExpression") return argument;
-  if (argument?.type !== "Identifier") return null;
-  const init = singleUseObject(argument, sourceCode);
-  if (!init) return null;
-  return init.properties.every(
-    (item) =>
-      item.type === "Property" &&
-      item.kind === "init" &&
-      !item.computed &&
-      item.value.type === "Literal",
-  )
-    ? init
-    : null;
+  const given = argumentAt(call, index);
+  let options = given && unwrap(given);
+  if (options?.type === "Identifier") {
+    const local = localConst(options, sourceCode);
+    if (!local || !isSingleUseConst(options, local.variable, sourceCode)) return null;
+    options = unwrap(local.init);
+  }
+  return options?.type === "ObjectExpression" ? options : null;
 }
 
 function isUndefined(node: Node): boolean {

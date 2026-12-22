@@ -1,18 +1,25 @@
 import type { Rule, SourceCode } from "eslint";
-import type { Node } from "estree";
+import type { Node, Property } from "estree";
 import type ts from "typescript";
 import type { ReceiverDescriptor } from "../../baseline/types";
 import {
+  GLOBAL_OBJECT_NAMES,
+  type GlobalPath,
+  getCalleeName,
   getGlobalPath,
   getStaticMemberName,
   getStaticPropertyName,
   getValueSource,
-  stripChain,
+  unwrap,
 } from "../../util/ast";
 import type { TypedParserServices } from "../../util/typed-parser-services";
-import type { TypedMemberResolver } from "./typed-members";
+import { getPatternSource } from "./detectors/safe-core";
+import type { MemberResolver } from "./typed-members";
 
-/** The receiver of `el.onscroll` is `el`. The receiver of a bare name is the running scope. */
+/**
+ * The receiver of `el.onscroll` is `el`, also when a pattern reads it. The receiver of a bare name is
+ * the running scope.
+ */
 export interface PlatformReceivers {
   /** Whether the browser provides the receiver as one of the globals that the descriptor lists. */
   isListedGlobal(reference: Node, descriptor: ReceiverDescriptor): boolean;
@@ -30,33 +37,51 @@ export interface PlatformReceivers {
   interfacesOf(reference: Node): readonly (readonly string[])[];
 }
 
+function receiverOf(reference: Node): Node | undefined {
+  if (reference.type === "MemberExpression") return reference.object;
+  if (reference.type !== "Property") return;
+  return getPatternSource((reference as Property & Rule.NodeParentExtension).parent);
+}
+
+/** The name that descriptors list a global by. The `self` of a window is that window. */
+function listedName({ names, reads }: GlobalPath, sourceCode: SourceCode): string {
+  const name = names.join(".");
+  if (!GLOBAL_OBJECT_NAMES.has(name)) return name;
+  return reads.some((read) => getCalleeName(read, sourceCode) === "window") ? "window" : "self";
+}
+
+export function globalNameOf(node: Node, sourceCode: SourceCode): string | undefined {
+  const path = getGlobalPath(node, sourceCode);
+  return path ? listedName(path, sourceCode) : undefined;
+}
+
 export function createPlatformReceivers(
-  context: Rule.RuleContext,
-  typed: { services: TypedParserServices; members: TypedMemberResolver } | undefined,
+  sourceCode: SourceCode,
+  members: MemberResolver,
+  services: TypedParserServices | undefined,
 ): PlatformReceivers {
-  const { sourceCode } = context;
-  const types = typed && createReceiverTypes(typed.services, sourceCode);
+  const types = services && createReceiverTypes(services, sourceCode);
 
   return {
     isListedGlobal(reference, { globals }) {
       if (!globals) return false;
-      const isMember = reference.type === "MemberExpression";
-      const receiver = isMember ? reference.object : reference;
-      const path = getGlobalPath(context, receiver);
-      if (path === null || !globals.includes(isMember ? path : "self")) return false;
-      return !types || types.isPlatformGlobal(receiver);
+      const isBare = reference.type === "Identifier";
+      const receiver = isBare ? reference : receiverOf(reference);
+      const path = receiver && getGlobalPath(receiver, sourceCode);
+      if (!path || !globals.includes(isBare ? "self" : listedName(path, sourceCode))) return false;
+      return !members.isReplaced(path.reads) && (!types || types.isPlatformGlobal(receiver));
     },
     trustsType(reference, { iface, globals }) {
-      if (iface !== "Window" || reference.type !== "MemberExpression") return true;
-      if (globals?.includes("self")) return true;
-      return getGlobalPath(context, getValueSource(reference.object, sourceCode)) !== "self";
+      const receiver = receiverOf(reference);
+      if (iface !== "Window" || !receiver || globals?.includes("self")) return true;
+      return globalNameOf(getValueSource(receiver, sourceCode), sourceCode) !== "self";
     },
     interfacesOf(reference) {
       if (
         !types ||
         reference.type !== "MemberExpression" ||
         isCustomElementRequest(reference.object, sourceCode) ||
-        !typed.members.selectInstanceDescriptors(reference).length
+        members.isReplaced([reference])
       )
         return [];
       return types.lineagesOf(reference.object);
@@ -115,7 +140,7 @@ function createReceiverTypes(
   }
 
   function isPlatformGlobal(node: Node): boolean {
-    const expression = stripChain(node);
+    const expression = unwrap(node);
     if (expression.type === "MemberExpression") {
       const name = getStaticMemberName(expression, sourceCode);
       return (

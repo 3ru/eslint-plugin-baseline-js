@@ -7,6 +7,7 @@ import type {
   ImportDeclaration,
   Node,
 } from "estree";
+import { isTypeSyntax } from "./ast";
 
 /** What TypeScript parsers add to ESTree. */
 interface TypeScriptNode {
@@ -31,25 +32,6 @@ const MODULE_STATEMENTS: ReadonlySet<string> = new Set([
   "ImportDeclaration",
 ]);
 
-/** The TypeScript syntax that becomes JavaScript. The rest describes types. */
-const RUNTIME_SYNTAX: ReadonlySet<string> = new Set([
-  "TSAsExpression",
-  "TSEnumBody",
-  "TSEnumDeclaration",
-  "TSEnumMember",
-  "TSExportAssignment",
-  "TSExternalModuleReference",
-  "TSImportEqualsDeclaration",
-  "TSInstantiationExpression",
-  "TSModuleBlock",
-  "TSModuleDeclaration",
-  "TSNonNullExpression",
-  "TSParameterProperty",
-  "TSQualifiedName",
-  "TSSatisfiesExpression",
-  "TSTypeAssertion",
-]);
-
 export function isDeclarationFile(filename: string): boolean {
   return DECLARATION_FILE.test(filename);
 }
@@ -59,10 +41,6 @@ type ModuleStatement = (ImportDeclaration | ExportNamedDeclaration | ExportAllDe
 
 function isModuleStatement(node: TypeScriptNode): node is ModuleStatement {
   return MODULE_STATEMENTS.has(node.type);
-}
-
-function isTypeSyntax({ type }: TypeScriptNode): boolean {
-  return type.startsWith("TS") && !RUNTIME_SYNTAX.has(type);
 }
 
 function isOverloadSignature({ value }: TypeScriptNode): boolean {

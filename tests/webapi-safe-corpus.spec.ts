@@ -122,7 +122,7 @@ describe("safe descriptor AST corpus", () => {
         meta: { schema: [] },
         create(context) {
           return buildListeners(context, {
-            descriptors: indexDescriptors([descriptor]),
+            descriptors: indexDescriptors([descriptor], () => false),
             onMatch({ node, descriptor }) {
               context.report({ node, message: descriptor.featureId });
             },

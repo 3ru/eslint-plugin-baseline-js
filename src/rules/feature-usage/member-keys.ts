@@ -1,21 +1,22 @@
 import type { Rule, Scope, SourceCode } from "eslint";
 import type { Expression, Node, Pattern } from "estree";
 
-const nonSymbolAnnotations: ReadonlySet<string> = new Set([
+const OPEN_KEYWORDS: ReadonlySet<string> = new Set([
   "TSBigIntKeyword",
   "TSNumberKeyword",
   "TSStringKeyword",
 ]);
 
-function isNeverSymbol(value: Node): boolean {
+function hasOpenType(value: Node): boolean {
   switch (value.type) {
     case "BinaryExpression":
-    case "TemplateLiteral":
     case "UnaryExpression":
     case "UpdateExpression":
       return true;
+    case "TemplateLiteral":
+      return value.expressions.length > 0;
     case "Literal":
-      return typeof value.value === "number" || typeof value.value === "string";
+      return typeof value.value === "number";
     default:
       return false;
   }
@@ -29,23 +30,27 @@ function annotation(pattern: Pattern): string | undefined {
   return typeAnnotation?.typeAnnotation.type;
 }
 
-function neverHoldsSymbol({ defs }: Scope.Variable): boolean {
+function holdsOpenType({ defs }: Scope.Variable): boolean {
   const [definition] = defs;
   if (defs.length !== 1 || definition.name.type !== "Identifier") return false;
   const declared = annotation(definition.name);
-  if (declared) return nonSymbolAnnotations.has(declared);
+  if (declared) return OPEN_KEYWORDS.has(declared);
   if (definition.type !== "Variable" || definition.node.id !== definition.name) return false;
   const { init } = definition.node;
-  if (init) return isNeverSymbol(init);
+  if (init) return hasOpenType(init);
   const loop = (definition.parent as Rule.Node).parent as Node | null;
   return loop?.type === "ForInStatement" && loop.left === definition.parent;
 }
 
-export function canBeSymbol(key: Expression, sourceCode: SourceCode): boolean {
-  if (key.type !== "Identifier") return !isNeverSymbol(key);
+/**
+ * Whether the type of a computed key can name a member: a well-known symbol, or one of a few strings.
+ * Syntax shows that most keys, such as `rows[index + 1]`, are any number or any string.
+ */
+export function canNameMember(key: Expression, sourceCode: SourceCode): boolean {
+  if (key.type !== "Identifier") return !hasOpenType(key);
   for (let scope: Scope.Scope | null = sourceCode.getScope(key); scope; scope = scope.upper) {
     const variable = scope.set.get(key.name);
-    if (variable) return !neverHoldsSymbol(variable);
+    if (variable) return !holdsOpenType(variable);
   }
   return true;
 }

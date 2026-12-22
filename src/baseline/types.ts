@@ -76,7 +76,15 @@ export interface StaticMemberDescriptor extends BaseDescriptor {
   prop: string; // e.g. 'EPSILON'
 }
 
-export interface MemberDescriptor extends BaseDescriptor {
+/** What Web IDL and the data say about a member of an interface. */
+interface MemberTraits {
+  /** The key may only label a behavior, so the program's own declaration is no evidence. */
+  requiresLibraryDeclaration?: true;
+  /** Objects have the member themselves instead of inheriting it. */
+  ownProperty?: true;
+}
+
+export interface MemberDescriptor extends BaseDescriptor, MemberTraits {
   kind: "member";
   base: string; // e.g. 'navigator'
   prop: string; // e.g. 'userActivation'
@@ -94,28 +102,25 @@ export type Descriptor =
   | NewWithOptionsDescriptor
   | EventDescriptor;
 
-/**
- * A global expression without the global object in front, e.g. 'document.body'. 'self' stands for the
- * running scope, which can be a window or any kind of worker.
- */
-export type GlobalPath = string;
-
 /** A use that counts only on an instance of one interface. */
 export interface ReceiverDescriptor extends BaseDescriptor {
   iface: string; // interface of the receiver, e.g. 'Element', 'Response'
   /**
-   * The globals that hold such an instance. Every other receiver needs types. 'self' is listed only
-   * when no other kind of scope has the same member or hears the same event.
+   * The globals that hold such an instance, without the global object in front, e.g. 'document.body'.
+   * Every other receiver needs types. 'self' stands for the running scope, which can be a window or
+   * any kind of worker. It is listed only when no other kind of scope has the same member or hears
+   * the same event.
    */
-  globals?: [GlobalPath, ...GlobalPath[]];
+  globals?: [string, ...string[]];
 }
 
-export interface InstanceMemberDescriptor extends ReceiverDescriptor {
+export interface InstanceMemberDescriptor extends ReceiverDescriptor, MemberTraits {
   kind: "instanceMember";
   prop: string; // property/method name, e.g. 'animate', 'arrayBuffer'
-  requiresLibraryDeclaration?: true;
-  ownProperty?: true;
 }
+
+/** A member that objects of an interface have. A global object has the members of its interface. */
+export type TypedDescriptor = InstanceMemberDescriptor | MemberDescriptor;
 
 export interface CallMemberWithArgsDescriptor extends ReceiverDescriptor {
   kind: "callMemberWithArgs";

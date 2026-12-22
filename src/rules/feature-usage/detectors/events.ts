@@ -2,14 +2,8 @@ import type { Rule, SourceCode } from "eslint";
 import type { CallExpression, Identifier, Node } from "estree";
 import { getIncludedDescriptors } from "../../../baseline/loader";
 import type { EventDescriptor } from "../../../baseline/types";
-import {
-  getCalleeName,
-  getCallStringArg,
-  getGlobalPath,
-  getGlobalReferences,
-  stripChain,
-} from "../../../util/ast";
-import type { PlatformReceivers } from "../platform-receivers";
+import { getCalleeName, getCallStringArg, getGlobalReferences, unwrap } from "../../../util/ast";
+import { globalNameOf, type PlatformReceivers } from "../platform-receivers";
 import type { DescriptorMatch } from "./safe-core";
 
 const interfacesByType = new Map<string, Set<string>>();
@@ -20,17 +14,16 @@ for (const descriptor of getIncludedDescriptors({ webApis: true })) {
   else interfacesByType.set(descriptor.type, new Set([descriptor.iface]));
 }
 
-function receiverName(context: Rule.RuleContext, callee: Node): string {
+function receiverName(sourceCode: SourceCode, callee: Node): string {
   if (callee.type !== "MemberExpression") return "window";
-  const path = getGlobalPath(context, callee.object);
-  return path === "self" ? "window" : (path ?? context.sourceCode.getText(callee.object));
+  const name = globalNameOf(callee.object, sourceCode);
+  return name === "self" ? "window" : (name ?? sourceCode.getText(callee.object));
 }
 
 const dispatchTargets = new WeakMap<SourceCode, ReadonlyMap<string, ReadonlySet<string>>>();
 
 /** The receivers that the file dispatches its own events on, by event name. */
-function getDispatchTargets(context: Rule.RuleContext): ReadonlyMap<string, ReadonlySet<string>> {
-  const { sourceCode } = context;
+function getDispatchTargets(sourceCode: SourceCode): ReadonlyMap<string, ReadonlySet<string>> {
   const known = dispatchTargets.get(sourceCode);
   if (known) return known;
   const targets = new Map<string, Set<string>>();
@@ -42,7 +35,7 @@ function getDispatchTargets(context: Rule.RuleContext): ReadonlyMap<string, Read
     const { parent: dispatch } = creation;
     if (type === null || dispatch.type !== "CallExpression") continue;
     if (getCalleeName(dispatch.callee, sourceCode) !== "dispatchEvent") continue;
-    const target = receiverName(context, stripChain(dispatch.callee));
+    const target = receiverName(sourceCode, unwrap(dispatch.callee));
     const sameType = targets.get(type);
     if (sameType) sameType.add(target);
     else targets.set(type, new Set([target]));
@@ -53,17 +46,17 @@ function getDispatchTargets(context: Rule.RuleContext): ReadonlyMap<string, Read
 
 // An event that the file dispatches reaches its target, the document and the window.
 // https://dom.spec.whatwg.org/#concept-event-dispatch
-function hearsOwnEvent(context: Rule.RuleContext, callee: Node, type: string): boolean {
-  const targets = getDispatchTargets(context).get(type);
+function hearsOwnEvent(sourceCode: SourceCode, callee: Node, type: string): boolean {
+  const targets = getDispatchTargets(sourceCode).get(type);
   if (!targets) return false;
-  const listener = receiverName(context, callee);
+  const listener = receiverName(sourceCode, callee);
   if (listener === "window" || targets.has(listener)) return true;
   return listener === "document" && Array.from(targets).some((target) => target !== "window");
 }
 
 /** Finds the listener that `addEventListener` registers for a literal event name. */
 export function matchEventListener(
-  context: Rule.RuleContext,
+  sourceCode: SourceCode,
   receivers: PlatformReceivers,
   node: CallExpression,
   events: ReadonlyMap<string, readonly EventDescriptor[]>,
@@ -74,7 +67,7 @@ export function matchEventListener(
   const interfaces = interfacesByType.get(type.value);
   if (!candidates || !interfaces) return [];
 
-  const callee = stripChain(node.callee);
+  const callee = unwrap(node.callee);
   const heardOn = receivers
     .interfacesOf(callee)
     .map((lineage) => lineage.find((name) => interfaces.has(name)));
@@ -83,6 +76,6 @@ export function matchEventListener(
       receivers.isListedGlobal(callee, descriptor) ||
       (heardOn.includes(descriptor.iface) && receivers.trustsType(callee, descriptor)),
   );
-  if (matches.length === 0 || hearsOwnEvent(context, callee, type.value)) return [];
+  if (matches.length === 0 || hearsOwnEvent(sourceCode, callee, type.value)) return [];
   return matches.map((descriptor) => ({ node: type, reference: callee, descriptor }));
 }

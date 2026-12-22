@@ -1,0 +1,314 @@
+import { promises as fs } from "node:fs";
+import { describe, expect, it } from "vitest";
+import type { CommonRuleOptions } from "../src/config";
+import { reportingPolicyFor } from "./utils/policy";
+import { lintTypedCopyDiagnostics as diagnostics } from "./utils/typed-copy-diagnostics";
+import { createTypedFixture, lintTypedFixture, lintTypedSource } from "./utils/typed-fixture";
+
+async function reportedLines(feature: string, source: string) {
+  const options: CommonRuleOptions = {
+    available: reportingPolicyFor(feature),
+    includeWebApis: { preset: "type-aware", only: [feature] },
+    includeJsBuiltins: { preset: "type-aware", only: [feature] },
+  };
+  const messages = await lintTypedSource(source, options);
+  return messages
+    .filter(({ message }) => message.endsWith(`Feature ID: ${feature}.`))
+    .map(({ line }) => line);
+}
+
+const element = 'const element: Element = document.createElement("div");';
+const local = 'const local: Pick<Element, "getHTML"> = { getHTML() { return "local"; } };';
+
+describe("equal programs", () => {
+  const installs = [
+    "Object.assign(element, local);",
+    "const { assign } = Object; assign(element, local);",
+    "const tools = Object; tools.assign(element, local);",
+    "const assign = Object.assign; assign(element, local);",
+    "Object.assign.call(null, element, local);",
+    "Reflect.apply(Object.assign, null, [element, local]);",
+    "const target = element; Object.assign(target, local);",
+    "function install(target: Element) { Object.assign(target, local); } install(element);",
+    "((target: Element) => Object.assign(target, local))(element);",
+    "for (const target of [element]) Object.assign(target, local);",
+    "[element].forEach((target) => Object.assign(target, local));",
+    "try { Object.assign(element, local); } finally { void 0; }",
+    "element.getHTML = local.getHTML;",
+    'element["getHTML"] = () => "local";',
+    'const key = "getHTML"; element[key] = local[key];',
+    'Reflect.set(element, "getHTML", local.getHTML);',
+    'Object.defineProperty(element, "getHTML", { value: local.getHTML, configurable: true });',
+    'Object.defineProperty(element, "getHTML", { get: () => local.getHTML, configurable: true });',
+    "const holder = { element }; Object.assign(holder.element, local);",
+  ];
+
+  it.each(installs)("keeps a method installed by %s", async (install) => {
+    expect(await diagnostics([element, local, install, "element.getHTML();"].join("\n"))).toEqual(
+      [],
+    );
+  });
+
+  it.each(installs)("reports the native method after a delete undoes %s", async (install) => {
+    const restore = 'Reflect.deleteProperty(element, "getHTML");';
+    expect(
+      await diagnostics([element, local, install, restore, "element.getHTML();"].join("\n")),
+    ).toEqual([[5, 9, "gethtml"]]);
+  });
+
+  it.each([
+    'const element: Element = Object.assign(document.createElement("div"), { id: "x" });',
+    'const element: Element = document.createElement("div"); element.id = "x";',
+    'const element: Element = document.createElement("div"); Object.assign({ element }, { getHTML: 1 });',
+    'const element: Element = document.createElement("div"); ({ getHTML() { return "other"; } }).getHTML();',
+  ])("reports a native method that nothing replaced: %s", async (setup) => {
+    expect(await diagnostics(`${setup}\nelement.getHTML();`)).toEqual([[2, 9, "gethtml"]]);
+  });
+});
+
+describe("classes in the file", () => {
+  const widget = `class Widget extends HTMLElement {}
+interface Widget { getHTML(): string }
+class Serializable { getHTML() { return "mixed"; } }`;
+  const reads = `declare const widget: Widget;
+widget.getHTML();
+new Widget().getHTML();
+export const serialize = (value: Widget) => value.getHTML();`;
+
+  it.each([
+    "Object.assign(Widget.prototype, { getHTML() { return 'mixed'; } });",
+    "Widget.prototype.getHTML = Serializable.prototype.getHTML;",
+    // The mixin helper from the TypeScript handbook.
+    `function applyMixins(derived: any, constructors: any[]) {
+  constructors.forEach((base) => {
+    Object.getOwnPropertyNames(base.prototype).forEach((name) => {
+      Object.defineProperty(
+        derived.prototype,
+        name,
+        Object.getOwnPropertyDescriptor(base.prototype, name) || Object.create(null),
+      );
+    });
+  });
+}
+applyMixins(Widget, [Serializable]);`,
+  ])("stays silent for a member mixed into the class: %s", async (mixin) => {
+    expect(await reportedLines("gethtml", [widget, mixin, reads].join("\n"))).toEqual([]);
+  });
+
+  it("reports an inherited member that only an interface announces", async () => {
+    expect(
+      await reportedLines(
+        "gethtml",
+        [widget, "Object.assign(Serializable.prototype, { getHTML: () => 'x' });", reads].join(
+          "\n",
+        ),
+      ),
+    ).toEqual([6, 7, 8]);
+  });
+});
+
+it("lets a cast to a class decide, and looks behind every other cast", async () => {
+  expect(
+    await reportedLines(
+      "gethtml",
+      `class Panel extends HTMLElement { getHTML() { return "panel"; } }
+      class Report { getHTML() { return "report"; } }
+      interface Shape { getHTML(): string }
+      const helper = { getHTML: () => "helper" };
+      declare const el: HTMLElement;
+      (el as Panel).getHTML();
+      (el as unknown as Report).getHTML();
+      (el as HTMLElement & typeof helper).getHTML();
+      (el as any).getHTML();
+      (el as unknown as Shape).getHTML();
+      el!.getHTML();
+      (el satisfies Element).getHTML();`,
+    ),
+  ).toEqual([9, 10, 11, 12]);
+});
+
+it.each([
+  [
+    "read-only views of platform collections",
+    "set-methods",
+    `declare const names: ReadonlySet<string>;
+    names.union(new Set<string>());
+    class Names { union(_other: Set<string>) { return this; } }
+    declare const custom: Readonly<Names>, view: Readonly<Set<string>>;
+    custom.union(new Set<string>());
+    view.union(new Set<string>());`,
+    [2, 6],
+  ],
+  [
+    "tuples and read-only arrays",
+    "array-by-copy",
+    `declare const pair: [number, number], list: readonly number[];
+    const sizes = [3, 1, 2] as const;
+    pair.toSorted();
+    list.toSorted();
+    sizes.toSorted();
+    const custom = { length: 2, toSorted() { return []; } } as const;
+    custom.toSorted();`,
+    [3, 4, 5],
+  ],
+  [
+    "a source that may lack the method",
+    "gethtml",
+    `declare const options: { getHTML?(): string }, patch: { getHTML(): string };
+    Object.assign(document.createElement("p"), options).getHTML();
+    Object.assign(document.createElement("p"), patch).getHTML();`,
+    [2],
+  ],
+  [
+    "a pattern that takes a member out of a platform object",
+    "gethtml",
+    `const { getHTML } = document.body;
+    const { getHTML: custom } = { getHTML() { return "local"; } };
+    export { getHTML, custom };`,
+    [1],
+  ],
+  [
+    "a key whose every value belongs to one feature",
+    "set-methods",
+    `declare const same: "union" | "difference", mixed: "union" | "add";
+    const set = new Set([1]);
+    set[same](new Set([1]));
+    set[mixed];`,
+    [3],
+  ],
+  [
+    "an attribute that a library type does not declare",
+    "attribution-reporting",
+    `declare const anchor: HTMLAnchorElement & { attributionSrc: string };
+    anchor.attributionSrc = "";
+    declare const custom: { attributionSrc: string };
+    custom.attributionSrc = "";`,
+    [2],
+  ],
+  [
+    "worker options after a spread of known length",
+    "js-modules-workers",
+    `const fixed = ["worker.js"] as const;
+    new Worker(...fixed, { type: "module" });
+    declare const open: string[];
+    // @ts-expect-error The position of the options is unknown.
+    new Worker(...open, { type: "module" });`,
+    [2],
+  ],
+  [
+    "options in a constant that has an assertion or other values",
+    "canvas-2d-color-management",
+    `declare const canvas: HTMLCanvasElement, alpha: boolean, given: CanvasRenderingContext2DSettings;
+    const asserted = { colorSpace: "display-p3" } as const;
+    canvas.getContext("2d", asserted);
+    const mixed = { alpha, colorSpace: "display-p3" } satisfies CanvasRenderingContext2DSettings;
+    canvas.getContext("2d", mixed);
+    const replaced: CanvasRenderingContext2DSettings = { colorSpace: "display-p3", ...given };
+    canvas.getContext("2d", replaced);`,
+    [3, 5],
+  ],
+  [
+    "a global that the file replaces",
+    "url",
+    `URL.parse("a:");
+    class Address { static parse(_value: string) { return null; } }
+    Object.assign(globalThis, { URL: Address });
+    URL.parse("a:");`,
+    [1],
+  ],
+] as const)("tells the platform from a look-alike: %s", async (_name, feature, source, lines) => {
+  expect(await reportedLines(feature, source)).toEqual(lines);
+});
+
+it("reads the initializer of a constant whose type is an inference cycle", async () => {
+  const options: CommonRuleOptions = {
+    available: reportingPolicyFor("url"),
+    includeWebApis: { preset: "type-aware", only: ["url"] },
+    includeJsBuiltins: false,
+  };
+  const fixture = await createTypedFixture(
+    `declare const done: boolean;
+follow()?.at(0);
+function follow() {
+  let next;
+  while (!done) {
+    const parsed = new URL(next ?? "a:");
+    next = parsed.hostname;
+  }
+  return next;
+}
+const declared: any = new URL("a:");
+declared.hostname;`,
+  );
+  try {
+    const messages = await lintTypedFixture(fixture, options);
+    const members = messages.filter(({ message }) => message.includes("hostname"));
+    expect(members.map(({ line }) => line)).toEqual([7]);
+  } finally {
+    await fs.rm(fixture.root, { recursive: true, force: true });
+  }
+});
+
+it("checks a custom element whose class has only an index signature", async () => {
+  expect(
+    await diagnostics(`
+    customElements.define("x-a", class extends HTMLElement { [key: string]: unknown });
+    const bytes: Uint8Array = Object.assign(new Uint8Array(1), { toHex: () => "" });
+    bytes.toHex();
+    new Uint8Array(1).toHex();
+  `),
+  ).toEqual([[5, 23, "uint8array-base64-hex"]]);
+});
+
+it("reports members that the loaded library is too old to declare", async () => {
+  const fixture = await createTypedFixture(
+    `[1].at(0);
+new Uint8Array(1).toHex();
+class List { at() { return 0; } }
+new List().at(0);
+/** @type {Record<string, any>} */
+const record = {};
+record.at(0);
+/** @type {any} */
+const unknown = [];
+unknown.at(0);`,
+    { lib: ["ES2015"], sample: "sample.js" },
+  );
+  try {
+    const features = ["array-at", "uint8array-base64-hex"];
+    const messages = await lintTypedFixture(fixture, {
+      available: reportingPolicyFor(...features),
+      includeWebApis: false,
+      includeJsBuiltins: { preset: "type-aware", only: features },
+    });
+    expect(messages.map(({ line }) => line)).toEqual([1, 2]);
+  } finally {
+    await fs.rm(fixture.root, { recursive: true, force: true });
+  }
+});
+
+it("reads the DOM types that a project loads from @types/web", async () => {
+  const fixture = await createTypedFixture(
+    `/// <reference types="web" />
+declare const element: Element;
+element.getHTML();
+declare const custom: { getHTML(): string };
+custom.getHTML();`,
+    {
+      lib: ["ES2022"],
+      files: {
+        "node_modules/@types/web/index.d.ts": "interface Element { getHTML(): string; }\n",
+      },
+    },
+  );
+  try {
+    const messages = await lintTypedFixture(fixture, {
+      available: reportingPolicyFor("gethtml"),
+      includeWebApis: { preset: "type-aware", only: ["gethtml"] },
+      includeJsBuiltins: false,
+    });
+    expect(messages.map(({ line }) => line)).toEqual([3]);
+  } finally {
+    await fs.rm(fixture.root, { recursive: true, force: true });
+  }
+});

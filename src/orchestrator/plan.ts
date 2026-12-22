@@ -82,10 +82,10 @@ function compilePlan(options: CommonRuleOptions, typesAvailable: boolean): RuleP
       (descriptor) => (typed || !needsTypes(descriptor)) && !ignoresFeature(descriptor.featureId),
     );
   }
-  const candidates = [
-    ...enabled(getIncludedDescriptors({ webApis }), typedWeb),
-    ...enabled(getIncludedDescriptors({ jsBuiltins }), typedJs),
-  ];
+  const web = enabled(getIncludedDescriptors({ webApis }), typedWeb);
+  const builtIns = enabled(getIncludedDescriptors({ jsBuiltins }), typedJs);
+  const typed = new Set([...(typedWeb ? web : []), ...(typedJs ? builtIns : [])]);
+  const candidates = [...web, ...builtIns];
   const beyondBaseline = new Set(
     candidates.filter((d) => isBeyondBaseline(d.featureId, target, d.compatKey)),
   );
@@ -95,6 +95,7 @@ function compilePlan(options: CommonRuleOptions, typesAvailable: boolean): RuleP
     mappedFeatureIds,
     descriptors: indexDescriptors(
       candidates.filter((d) => beyondBaseline.has(d) || mappedFeatureIds.has(d.featureId)),
+      (d) => typed.has(d),
     ),
     beyondBaseline,
     typed: typedWeb || typedJs ? { webApis: typedWeb } : undefined,

@@ -106,15 +106,6 @@ export const UNDETECTED_KEYS = [
     keys: ["javascript.builtins.AsyncIterator"],
   },
   {
-    reason:
-      "Reported only when the TypeScript library or the project declares the member. TypeScript 6.0 does not.",
-    keys: [
-      "javascript.builtins.Intl.PluralRules.selectRange",
-      "javascript.builtins.Iterator.includes",
-      "javascript.builtins.Iterator.join",
-    ],
-  },
-  {
     reason: "Not checked yet: the key is about an argument of an older method or constructor.",
     keys: [
       "javascript.builtins.Array.toLocaleString.locales_parameter",

@@ -20,7 +20,7 @@ const rule: Rule.RuleModule = {
       MemberExpression(node) {
         const { property } = node;
         if (node.computed || property.type !== "Identifier" || property.name !== "pause") return;
-        if (!isGlobalBaseNotShadowed(context, node.object, "Atomics", node)) return;
+        if (!isGlobalBaseNotShadowed(context, node.object, "Atomics")) return;
         context.report({ node: property, messageId: "forbidden" });
       },
     };

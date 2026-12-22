@@ -1,5 +1,8 @@
 import { expect, it } from "vitest";
-import { lintTypedCopyDiagnostics as diagnostics } from "./utils/typed-copy-diagnostics";
+import {
+  lintTypedCopyDiagnostics as diagnostics,
+  inertStatements,
+} from "./utils/typed-copy-diagnostics";
 
 it("keeps the target's method when the source inherits it", async () => {
   expect(
@@ -165,9 +168,10 @@ it("keeps the declared receiver on a long chain of aliases", async () => {
   expect(await diagnostics(names.join("\n"))).toEqual([[names.length, 7, "uint8array-base64-hex"]]);
 });
 
-it("keeps repeated reads of absent and constant methods silent", async () => {
+it.each(inertStatements)("keeps repeated reads of local methods silent: %s", async (inert) => {
   expect(
     await diagnostics(`
+    ${inert}
     const empty = Object.assign({}, new Uint8Array(0));
     empty.toHex?.();
     empty.toHex?.();
@@ -175,10 +179,6 @@ it("keeps repeated reads of absent and constant methods silent", async () => {
     const panel = Object.assign(document.createElement("div"), local);
     panel.getHTML();
     panel.getHTML();
-    const same = Object === globalThis.Object;
-    const plain = {} instanceof Object;
-    const proto = Object.prototype;
-    const method = Reflect.get(Element.prototype, "getHTML");
     const values: number[] = Object.assign([1, 2], { toReversed() { return [0]; } });
     for (let n = 0; n < 2; n++) values.toReversed();
   `),
@@ -201,6 +201,7 @@ it("accounts for writes in destructuring and later loop iterations", async () =>
   `),
   ).toEqual([
     [4, 13, "uint8array-base64-hex"],
+    [10, 8, "gethtml"],
     [11, 11, "gethtml"],
   ]);
 });
@@ -246,7 +247,6 @@ it("rechecks the next call after an installed method runs", async () => {
     bytes.toHex();
   `),
   ).toEqual([
-    [6, 14, "uint8array-base64-hex"],
     [6, 43, "uint8array-base64-hex"],
     [11, 11, "uint8array-base64-hex"],
   ]);
@@ -578,26 +578,22 @@ it("ignores a prototype read and a different function named getPrototypeOf", asy
   ).toEqual([]);
 });
 
-it("ignores reads and unrelated writes through a prototype alias", async () => {
-  expect(
-    await diagnostics(`
+it.each(inertStatements)(
+  "ignores unrelated writes through a prototype alias: %s",
+  async (inert) => {
+    expect(
+      await diagnostics(`
     const values: number[] = [1, 2];
     const local: Pick<number[], "toReversed"> = { toReversed() { return [0]; } };
     const proto = Object.getPrototypeOf([]);
-    if (proto) {
-      Object.is(proto, Array.prototype);
-      Array.isArray(proto);
-      Object.keys(proto);
-      Object.getOwnPropertyDescriptors(proto);
-      Reflect.ownKeys(proto);
-      Reflect.has(proto, "toReversed");
-    }
+    ${inert}
     Object.assign(proto, { label: "array" });
     const copy: number[] = Object.assign(values, local);
     copy.toReversed();
   `),
-  ).toEqual([]);
-});
+    ).toEqual([]);
+  },
+);
 
 it("tracks an alias of the prototype passed to a writer", async () => {
   expect(

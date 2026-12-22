@@ -117,6 +117,7 @@ it("[canvas-2d-color-management] checks a local options object used only at the 
     messages.map(({ line, message }) => [line, message.match(/Feature ID: ([\w-]+)\./)?.[1]]),
   ).toEqual([
     [4, feature],
+    [14, feature],
     [19, feature],
   ]);
 });

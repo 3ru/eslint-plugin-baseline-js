@@ -136,14 +136,14 @@ describe("typed member compatibility ownership", () => {
 
   it("skips methods supplied by Object.assign even when their types match the native method", async () => {
     const code = [
-      "declare const element: Element;",
+      "declare const element: Element, untouched: Element;",
       "const custom: Pick<Element, 'checkVisibility'> = { checkVisibility: () => true };",
       "declare const restated: Element & typeof custom;",
       "restated.checkVisibility();",
       "Object.assign(element, custom).checkVisibility();",
-      "Object.assign(element, { label: 'custom' }).checkVisibility();",
+      "Object.assign(untouched, { label: 'custom' }).checkVisibility();",
       "declare const local: { assign(element: Element, source: typeof custom): Element };",
-      "local.assign(element, custom).checkVisibility();",
+      "local.assign(untouched, custom).checkVisibility();",
       "const patched = Object.assign(element, custom);",
       "patched.checkVisibility();",
       "const assign = Object.assign;",
@@ -173,7 +173,7 @@ describe("typed member compatibility ownership", () => {
   it("reports a native method if an Object.assign source only sometimes replaces it", async () => {
     const messages = await lint(
       [
-        "declare const enabled: boolean, element: HTMLDivElement;",
+        "declare const enabled: boolean, element: HTMLDivElement, other: HTMLDivElement;",
         "const custom = { checkVisibility: () => true };",
         "Object.assign(element, enabled && custom).checkVisibility();",
         "Object.assign(element, enabled ? custom : { id: 'test' }).checkVisibility();",
@@ -181,7 +181,7 @@ describe("typed member compatibility ownership", () => {
         "Object.assign(element, enabled ? replacement : custom).checkVisibility();",
         "type Patch = { kind: 'custom'; checkVisibility(): boolean } | { kind: 'native'; id: string };",
         "declare const patch: Patch;",
-        "const result = Object.assign(element, patch);",
+        "const result = Object.assign(other, patch);",
         "result.checkVisibility();",
         "if (result.kind === 'native') result.checkVisibility();",
         "if (result.kind === 'custom') result.checkVisibility();",
@@ -347,7 +347,7 @@ describe("typed member compatibility ownership", () => {
       },
     );
     expect(messages.map(({ line }) => line)).toEqual([
-      4, 10, 13, 14, 17, 18, 19, 21, 23, 27, 28, 33,
+      4, 10, 13, 14, 17, 18, 19, 21, 23, 27, 28, 30, 33,
     ]);
   });
 

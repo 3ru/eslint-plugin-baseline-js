@@ -1,4 +1,4 @@
-import type { Rule } from "eslint";
+import type { SourceCode } from "eslint";
 import type { CallExpression, NewExpression, ObjectExpression } from "estree";
 import type {
   CallMemberWithArgsDescriptor,
@@ -13,10 +13,11 @@ import {
   objectHasKeyWithValues,
   objectHasKnownDefinedKey,
   objectHasName,
-  stripChain,
+  type SpreadLength,
+  unwrap,
 } from "../../../util/ast";
 import type { PlatformReceivers } from "../platform-receivers";
-import type { TypedMemberResolver } from "../typed-members";
+import type { MemberResolver } from "../typed-members";
 import { type Match, matchGlobalReference } from "./safe-core";
 
 function matchesObjectArg(
@@ -40,22 +41,22 @@ function matchesObjectArg(
 }
 
 export function matchMethodCall(
-  context: Rule.RuleContext,
+  sourceCode: SourceCode,
   receivers: PlatformReceivers,
-  typedMembers: TypedMemberResolver | undefined,
+  typedMembers: MemberResolver | undefined,
   node: CallExpression,
   descriptor: CallMemberWithArgsDescriptor,
 ): Match | undefined {
-  const callee = stripChain(node.callee);
+  const callee = unwrap(node.callee);
   if (callee.type !== "MemberExpression") return;
   let ownedMember = callee;
   if (descriptor.viaCall) {
-    const call = stripChain(callee.object);
+    const call = unwrap(callee.object);
     if (call.type !== "CallExpression") return;
-    const member = stripChain(call.callee);
+    const member = unwrap(call.callee);
     if (
       member.type !== "MemberExpression" ||
-      getStaticMemberName(member, context.sourceCode) !== descriptor.viaCall.prop
+      getStaticMemberName(member, sourceCode) !== descriptor.viaCall.prop
     )
       return;
     ownedMember = member;
@@ -68,7 +69,7 @@ export function matchMethodCall(
   if (
     descriptor.objectArg &&
     !matchesObjectArg(
-      getMethodOptions(node, descriptor.objectArg.index, context.sourceCode),
+      getMethodOptions(node, descriptor.objectArg.index, sourceCode),
       descriptor.objectArg,
     )
   )
@@ -84,12 +85,13 @@ export function matchMethodCall(
 }
 
 export function matchConstructorOptions(
-  context: Rule.RuleContext,
+  sourceCode: SourceCode,
   node: NewExpression,
   { name, objectArg }: NewWithOptionsDescriptor,
+  spreadLength: SpreadLength,
 ): Match | undefined {
-  const match = matchGlobalReference(context, node.callee, name);
-  return match && matchesObjectArg(getCallObjectArg(node, objectArg.index), objectArg)
+  const match = matchGlobalReference(sourceCode, node.callee, name);
+  return match && matchesObjectArg(getCallObjectArg(node, objectArg.index, spreadLength), objectArg)
     ? match
     : undefined;
 }

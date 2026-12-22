@@ -153,21 +153,28 @@ it.each(libraryStates)(
       ["lookalike.activationStart"],
       ["new Custom().notRestoredReasons"],
       ["picked.notRestoredReasons"],
-      ["(new Inherited() as Inherited & Reasons).notRestoredReasons"],
-      ["(new Inherited() as Reasons & Inherited).notRestoredReasons"],
-      ["new Merged().notRestoredReasons"],
+      ["(new Inherited() as Inherited & Reasons).notRestoredReasons", ...notRestoredReasons],
+      ["(new Inherited() as Reasons & Inherited).notRestoredReasons", ...notRestoredReasons],
+      ["new Merged().notRestoredReasons", ...notRestoredReasons],
       ["new HTMLCustomTiming().notRestoredReasons"],
       ["new HTMLGeneratedTiming().notRestoredReasons"],
-      ["new Announced().notRestoredReasons"],
-      ["new GenericAnnounced<string>().notRestoredReasons"],
+      ["new Announced().notRestoredReasons", ...notRestoredReasons],
+      ["new GenericAnnounced<string>().notRestoredReasons", ...notRestoredReasons],
       ["new (Reasoned(PerformanceNavigationTiming))().notRestoredReasons"],
       ["new (ReasonedInline(PerformanceNavigationTiming))().notRestoredReasons"],
       ["new HTMLOmittedTiming().notRestoredReasons"],
-      ["(new Inherited() as Inherited & Partial<NamedReasons>).notRestoredReasons"],
+      [
+        "(new Inherited() as Inherited & Partial<NamedReasons>).notRestoredReasons",
+        ...notRestoredReasons,
+      ],
       [
         "(new Inherited() as Inherited & WithProperties<{ notRestoredReasons: string }>).notRestoredReasons",
+        ...notRestoredReasons,
       ],
-      ["(new Inherited() as Inherited & Record<'notRestoredReasons', unknown>).notRestoredReasons"],
+      [
+        "(new Inherited() as Inherited & Record<'notRestoredReasons', unknown>).notRestoredReasons",
+        ...notRestoredReasons,
+      ],
       ["flagged.notRestoredReasons"],
       ["(timing as PerformanceNavigationTiming & typeof selfAssigned).notRestoredReasons"],
       ["(timing as PerformanceNavigationTiming & typeof castAssigned).notRestoredReasons"],
@@ -282,7 +289,8 @@ const alphaStatements: ReadonlyArray<readonly [string, ("described" | "declared"
   ["declare const settings: CanvasRenderingContext2DSettings;"],
   ["declare const mixed: HTMLInputElement & CanvasRenderingContext2DSettings;"],
   ["mixed.alpha;", "declared"],
-  ["Object.assign(element, settings).alpha;"],
+  // The native setter takes the copied value.
+  ["Object.assign(element, settings).alpha;", "declared"],
   ["(element as HTMLInputElement & { alpha: boolean }).alpha;", "described"],
   ["declare global { interface ImageBitmapOptions { alpha?: boolean; } }"],
   ["declare const augmented: HTMLInputElement & ImageBitmapOptions;"],
@@ -734,7 +742,7 @@ it("reports collection members that the program declares on a native interface",
   }
 });
 
-it("stays silent for a module export that has the name of a platform member", async () => {
+it("tells a native attribute from a module export that has its name", async () => {
   const fixture = await createTypedFixture(
     [
       'import * as helpers from "./helpers.js";',
@@ -769,16 +777,16 @@ it("stays silent for a module export that has the name of a platform member", as
       includeWebApis: { preset: "type-aware", only: [feature] },
       includeJsBuiltins: false,
     });
+    const message = compatYearPolicyMessage(
+      feature,
+      key,
+      available,
+      "The 'alpha' member of HTMLInputElement instances",
+    );
+    // The native setter on line 3 takes the function, and the native getter answers the read.
     expect(messages.map(({ line, message }) => [line, message])).toEqual([
-      [
-        6,
-        compatYearPolicyMessage(
-          feature,
-          key,
-          available,
-          "The 'alpha' member of HTMLInputElement instances",
-        ),
-      ],
+      [3, message],
+      [6, message],
     ]);
   } finally {
     await fs.rm(fixture.root, { recursive: true, force: true });

@@ -22,10 +22,10 @@ const rule: Rule.RuleModule = {
     }
 
     function resolveBigIntArrayBase(node: Node, parentNode: Node): string | null {
-      if (isGlobalBaseNotShadowed(context, node, "BigInt64Array", parentNode)) {
+      if (isGlobalBaseNotShadowed(context, node, "BigInt64Array")) {
         return "BigInt64Array";
       }
-      if (isGlobalBaseNotShadowed(context, node, "BigUint64Array", parentNode)) {
+      if (isGlobalBaseNotShadowed(context, node, "BigUint64Array")) {
         return "BigUint64Array";
       }
       return null;

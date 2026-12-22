@@ -21,7 +21,7 @@ const rule: Rule.RuleModule = {
         const { property } = node;
         if (node.computed || property.type !== "Identifier" || property.name !== "sumPrecise")
           return;
-        if (!isGlobalBaseNotShadowed(context, node.object, "Math", node)) return;
+        if (!isGlobalBaseNotShadowed(context, node.object, "Math")) return;
         context.report({ node: property, messageId: "forbidden" });
       },
     };

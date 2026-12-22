@@ -1,34 +1,56 @@
-import type { Rule } from "eslint";
-import type { Node } from "estree";
+import type { Rule, SourceCode } from "eslint";
+import type { Node, Property } from "estree";
 import type { Descriptor } from "../../../baseline/types";
-import { getMemberPropertyNode, isGlobalBaseNotShadowed, stripChain } from "../../../util/ast";
+import {
+  type GlobalPath,
+  getGlobalPath,
+  getMemberPropertyNode,
+  getPatternPath,
+  unwrap,
+} from "../../../util/ast";
 
 export interface Match {
   readonly node: Node;
   readonly reference: Node;
+  /** The path to the global, if the names in the code make the match. */
+  readonly path?: GlobalPath;
 }
 
 export interface DescriptorMatch extends Match {
   readonly descriptor: Descriptor;
 }
 
+/** The dotted name of a member. The base `window` stands for the global object. */
+export function nameOf({ base, prop }: { readonly base: string; readonly prop: string }): string {
+  return base === "window" ? prop : `${base}.${prop}`;
+}
+
+/** Matches an expression that reads a global such as `structuredClone` or `Intl.Segmenter`. */
 export function matchGlobalReference(
-  context: Rule.RuleContext,
+  sourceCode: SourceCode,
   node: Node,
   name: string,
 ): Match | undefined {
-  const reference = stripChain(node);
-  if (!isGlobalBaseNotShadowed(context, reference, name, reference)) return;
-  return { node: getMemberPropertyNode(reference) ?? reference, reference };
+  const reference = unwrap(node);
+  const path = getGlobalPath(reference, sourceCode);
+  if (path?.names.join(".") !== name) return;
+  return { node: getMemberPropertyNode(reference) ?? reference, reference, path };
 }
 
-export function matchGlobalMember(
-  context: Rule.RuleContext,
-  node: Node,
-  base: string,
+/** Matches a property of an object pattern that reads such a global. */
+export function matchPatternProperty(
+  sourceCode: SourceCode,
+  node: Property & Rule.NodeParentExtension,
+  name: string,
 ): Match | undefined {
-  const member = stripChain(node);
-  if (member.type !== "MemberExpression") return;
-  if (!isGlobalBaseNotShadowed(context, member.object, base, member)) return;
-  return { node: member.property, reference: member };
+  const source = getPatternSource(node.parent);
+  const path = source && getPatternPath(node, source, sourceCode);
+  if (path?.names.join(".") === name) return { node: node.key, reference: node, path };
+}
+
+/** The expression that a pattern takes apart, if a declaration or an assignment gives it. */
+export function getPatternSource(pattern: Rule.Node): Node | undefined {
+  const parent: Node | null = pattern.parent;
+  if (parent?.type === "VariableDeclarator") return parent.init ?? undefined;
+  return parent?.type === "AssignmentExpression" ? parent.right : undefined;
 }
