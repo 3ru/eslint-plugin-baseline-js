@@ -3,7 +3,7 @@
   "generatedAt": "2026-12-22",
   "plugin": "0.7.8",
   "typescript": "6.0.3",
-  "inputs": {"data":"7d76474d92315e606e82eba3a60a6c11929f2984b60570b46c49b4cb345a61cd"},
+  "inputs": {"data":"c43588189a5f7063cc2244109f60919ebe9a45e4de3d7877a1040deb203c6107"},
   "untyped": [
     ["callStatic","aborting","AbortSignal.abort(0);",6,["AbortSignal"],0,1],
     ["newIdent","aborting","new AbortController(0);",4,["AbortController"],0,1],
