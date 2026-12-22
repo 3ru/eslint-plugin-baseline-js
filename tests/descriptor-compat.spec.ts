@@ -62,6 +62,19 @@ describe("descriptor compatibility validation", () => {
     ).toEqual([]);
   });
 
+  it.each([
+    ["Map", "bogus", "map", "javascript.builtins.Map", false],
+    ["Float16Array", "frm", "float16array", "javascript.builtins.Float16Array", false],
+    ["Float16Array", "from", "float16array", "javascript.builtins.Float16Array", true],
+    ["Uint8Array", "from", "array-from", "javascript.builtins.TypedArray.from", true],
+    ["Map", "from", "array-from", "javascript.builtins.TypedArray.from", false],
+  ])("checks the key of %s.%s in %s", (base, prop, featureId, compatKey, valid) => {
+    const descriptor = { featureId, kind: "callStatic", base, prop, compatKey };
+    expect(checkDescriptors([descriptor], webFeatures, "javascript.builtins.")).toHaveLength(
+      valid ? 0 : 1,
+    );
+  });
+
   it("accepts an explicitly keyed constructor option", () => {
     expect(
       checkDescriptors(

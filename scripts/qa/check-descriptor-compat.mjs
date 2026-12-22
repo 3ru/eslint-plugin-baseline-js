@@ -1,13 +1,13 @@
 #!/usr/bin/env node
-import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseAll } from "@webref/idl";
 import { features as wfFeatures } from "web-features";
 import { createEventKeyFinder, parseEventKey } from "../data/classify-events.mjs";
-import { REGEXP_ALIASES, TYPED_ARRAYS } from "../data/classify-js-builtins.mjs";
 import { classifyWindowMember, LEGACY_FACTORY_COMPAT_KEYS } from "../data/classify-web-apis.mjs";
 import { buildWebIdlInstanceMembers, readDefinitions } from "../data/web-idl-members.mjs";
+import { REGEXP_PROPERTIES, TYPED_ARRAYS } from "./key-uses.mjs";
+import { readDescriptors } from "./read-descriptors.mjs";
 
 /** @typedef {import("../../src/baseline/types").GeneratedDescriptor} GeneratedDescriptor */
 /** @typedef {typeof import("web-features").features} SourceFeatures */
@@ -26,15 +26,6 @@ const findEventKey = createEventKeyFinder(
   definitions,
   Object.values(wfFeatures).flatMap((f) => (f.kind === "feature" ? (f.compat_features ?? []) : [])),
 );
-
-/** @param {string} pathFromRoot @returns {GeneratedDescriptor[]} */
-function parseGeneratedDescriptorFile(pathFromRoot) {
-  const abs = resolve(process.cwd(), pathFromRoot);
-  const src = readFileSync(abs, "utf8");
-  const m = src.match(/=\s*(\[[\s\S]*\]);\s*export default /m);
-  if (!m) throw new Error(`Failed to parse descriptor array: ${pathFromRoot}`);
-  return JSON.parse(m[1]);
-}
 
 /** @param {GeneratedDescriptor} desc @param {Set<string>} keys @param {SourceFeatures[string]} feature */
 function matchesApiDescriptor(desc, keys, feature) {
@@ -95,11 +86,19 @@ function matchesApiDescriptor(desc, keys, feature) {
   }
 }
 
+/** Inherited static methods whose own key is older than the constructor they are called on. */
+const DATED_BY_CONSTRUCTOR = new Set(["Float16Array.from", "Float16Array.of"]);
+
 /** @param {string} owner @param {string} prop */
 function builtinMemberKeys(owner, prop) {
-  const name = (owner === "RegExp" && REGEXP_ALIASES.get(prop)) || prop;
+  const [name = prop] =
+    owner === "RegExp"
+      ? ([...REGEXP_PROPERTIES].find(([, properties]) => properties.includes(prop)) ?? [])
+      : [];
   const owners = TYPED_ARRAYS.includes(owner) ? [owner, "TypedArray"] : [owner];
-  return owners.map((base) => `javascript.builtins.${base}.${name}`);
+  const keys = owners.map((base) => `javascript.builtins.${base}.${name}`);
+  if (DATED_BY_CONSTRUCTOR.has(`${owner}.${prop}`)) keys.push(`javascript.builtins.${owner}`);
+  return keys;
 }
 
 /** @param {GeneratedDescriptor} desc @param {Set<string>} keys */
@@ -116,11 +115,7 @@ function matchesJsbiDescriptor(desc, keys) {
     case "callStatic":
     case "staticMember":
     case "member":
-      // An inherited static method can be older than the constructor it is called on.
-      return (
-        builtinMemberKeys(desc.base, desc.prop).some(hasKey) ||
-        hasKey(`javascript.builtins.${desc.base}`)
-      );
+      return builtinMemberKeys(desc.base, desc.prop).some(hasKey);
     case "newIdent":
       return (
         hasKey(`javascript.builtins.${desc.name}.${desc.name}`) ||
@@ -223,8 +218,8 @@ function main() {
     }
   }
 
-  const api = parseGeneratedDescriptorFile("src/baseline/data/descriptors.api.ts");
-  const jsbi = parseGeneratedDescriptorFile("src/baseline/data/descriptors.jsbi.ts");
+  const api = readDescriptors("api");
+  const jsbi = readDescriptors("jsbi");
   const all = [
     ...checkDescriptors(api, wfFeatures, "api."),
     ...checkDescriptors(jsbi, wfFeatures, "javascript.builtins."),
