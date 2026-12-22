@@ -35,7 +35,7 @@ describe("JavaScript modules", () => {
   const modules = ["js-modules", "javascript.statements.import"] as const;
 
   it.each([
-    'import value from "./module.js";',
+    'String(value); import value from "./module.js";',
     'import "./module.js";',
     "const value = 1; export { value };",
     "export const value = 1;",
@@ -74,27 +74,25 @@ describe("attributes on module requests", () => {
   ])("tells %s from other module types", (featureId, compatKey, type) => {
     for (const parser of [espree, typescript]) {
       const texts = (code: string) => reportedText(featureId, compatKey, code, parser);
-      expect(texts(`import data from "./data" with { type: "${type}" };`)).toEqual([
-        `type: "${type}"`,
-      ]);
+      expect(texts(`import "./data" with { type: "${type}" };`)).toEqual([`type: "${type}"`]);
       expect(texts(`export { default } from "./data" with { "type": "${type}" };`)).toEqual([
         `"type": "${type}"`,
       ]);
       expect(texts(`import("./data", { with: { type: "${type}" } });`)).toEqual([
         `with: { type: "${type}" }`,
       ]);
-      expect(texts('import data from "./data" with { type: "other" };')).toEqual([]);
+      expect(texts('import "./data" with { type: "other" };')).toEqual([]);
       expect(
         reportedText("js-modules", attribute, `import "./data" with { type: "${type}" };`, parser),
       ).toEqual([]);
-      expect(texts(`import data from "./data" with { kind: "${type}" };`)).toEqual([]);
+      expect(texts(`import "./data" with { kind: "${type}" };`)).toEqual([]);
       expect(texts('import("./data", { with: { type: "other" } });')).toEqual([]);
       expect(texts(`const request = { with: { type: "${type}" } };`)).toEqual([]);
     }
   });
 
   it("tells import assertions from import attributes", () => {
-    const code = 'import data from "./data.json" assert { type: "json" };';
+    const code = 'import "./data.json" assert { type: "json" };';
     expect(reportedText("import-assertions", assertion, code, typescript)).toEqual([
       'type: "json"',
     ]);
@@ -124,7 +122,7 @@ describe("deferred module evaluation", () => {
 
   it("reports import defer and import.defer()", () => {
     const statement = 'import defer * as module from "./module.js";';
-    expect(reportedText(...defer, statement, typescript)).toEqual([statement]);
+    expect(reportedText(...defer, `${statement} module.run();`, typescript)).toEqual([statement]);
     expect(reportedText(...defer, 'import.defer("./module.js");', typescript)).toEqual([
       'import.defer("./module.js")',
     ]);

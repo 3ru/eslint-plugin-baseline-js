@@ -10,6 +10,7 @@ import noFunctionCallerArguments from "../rules/no-function-caller-arguments";
 import noMathSumPrecise from "../rules/no-math-sum-precise";
 import noTemporal from "../rules/no-temporal";
 import { stripChain } from "../util/ast";
+import { createErasedCheck, isDeclarationFile } from "../util/erased-code";
 import { getTypedParserServices } from "../util/typed-parser-services";
 import { listResolverPlugins, registerSelfRules } from "../utils/delegate-resolver";
 import { combineListeners } from "../utils/listeners";
@@ -93,6 +94,7 @@ const rule: Rule.RuleModule = {
     const ast = sourceCode.ast as { type?: string } | undefined;
     // Avoid running when the parser did not produce a JS Program (eg, non-ESTree processors)
     if (ast?.type && ast.type !== "Program") return {};
+    if (isDeclarationFile(ctx.filename)) return {};
     const plan = planFor(
       ctx.options[0] ?? EMPTY_OPTIONS,
       getTypedParserServices(ctx) !== undefined,
@@ -103,6 +105,7 @@ const rule: Rule.RuleModule = {
       delegate: Delegate;
       report: Rule.ReportDescriptor;
     }> = [];
+    const isErased = createErasedCheck(ctx);
     const claimedFeatures = new WeakMap<object, Set<string>>();
     const reportedFeatures = new WeakMap<Node, Set<string>>();
 
@@ -145,6 +148,7 @@ const rule: Rule.RuleModule = {
         options: delegate.options ?? [],
         report(report: Rule.ReportDescriptor) {
           if ("node" in report && plan.ignoresNodeType(report.node.type)) return;
+          if ("node" in report && isErased(report.node as Node)) return;
           pendingDelegates.push({ featureId, delegate, report });
         },
       };
@@ -159,7 +163,7 @@ const rule: Rule.RuleModule = {
           claimReference(reference, descriptor.featureId);
         }
         if (!beyondBaseline.has(descriptor)) return;
-        if (plan.ignoresNodeType(node.type)) return;
+        if (plan.ignoresNodeType(node.type) || isErased(node)) return;
         if (!addFeature(reportedFeatures, node, descriptor.featureId)) return;
 
         ctx.report({

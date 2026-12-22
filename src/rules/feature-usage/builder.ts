@@ -179,8 +179,8 @@ export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Ru
       const name = getCalleeName(node.callee, context.sourceCode);
       if (name !== null) reportMatches(node, constructions.get(name), matchConstruction);
     };
-    const checkSuperclass = ({ superClass, declare }: Class & { declare?: boolean }) => {
-      if (!superClass || declare) return;
+    const checkSuperclass = ({ superClass }: Class) => {
+      if (!superClass) return;
       const name = getCalleeName(superClass, context.sourceCode);
       if (name !== null) reportMatches(superClass, constructions.get(name), matchSuperclass);
     };

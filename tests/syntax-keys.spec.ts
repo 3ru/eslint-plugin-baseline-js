@@ -165,7 +165,7 @@ const examples: readonly Example[] = [
     featureId: "js-modules",
     compatKey: "javascript.statements.import.arbitrary_module_namespace_identifier_names",
     subject: "String import names",
-    use: 'import { «"a name"» as importedName } from "./module.js";',
+    use: 'import { «"a name"» as importedName } from "./module.js"; importedName();',
     lookalikes: ['import { name as renamed } from "./module.js";'],
   },
   {
@@ -179,7 +179,7 @@ const examples: readonly Example[] = [
     featureId: "js-modules",
     compatKey: "javascript.statements.import.import_attributes",
     subject: "Import attributes",
-    use: 'import data from "./data.bin" with { «type: "bytes"» };',
+    use: 'import "./data.bin" with { «type: "bytes"» };',
     lookalikes: ['import code from "./module.js";', 'import("./module.js", { signal: 1 });'],
   },
   {
@@ -352,7 +352,7 @@ describe("syntax keys", () => {
     ["Static class fields", "(class { static typed: string; });"],
     ["Namespace re-exports", 'export type * as types from "./module.js";'],
     ["Import attributes", 'import type { A } from "./a.js" with { "resolution-mode": "import" };'],
-    ["Import attributes", 'import data from "./data.json" assert { type: "json" };'],
+    ["Import attributes", 'import "./data.json" assert { type: "json" };'],
     ["Rest parameters", "declare function ambient(...values: string[]): void;"],
   ])("does not report %s in %s", (subject, code) => {
     expect(reportsOf(subject, lint(code, BEFORE_BASELINE, typescript))).toEqual([]);

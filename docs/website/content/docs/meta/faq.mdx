@@ -161,6 +161,13 @@ Your project or a dependency can [supply a missing declaration](/docs/config#fea
 No. The plugin keeps other checks active and skips the checks that need types when the parser provides no type information.
 To stop with an error instead, set [`useTypes: 'require'`](/docs/config#feature-detection) in both detection options.
 
+## Does it report code that TypeScript removes?
+
+It skips declaration files, `declare` blocks, and import or export statements that this file uses only as types. They never reach a browser.
+
+- Compiler options such as `verbatimModuleSyntax`, `preserveConstEnums`, `emitDecoratorMetadata`, and `jsx` can keep some of these statements. The plugin does not read the options and stays silent.
+- Only the other file shows that an imported name is a type or a `const enum`. The plugin reports `export { Shape } from "./shape"` even if `Shape` is an interface. Write `export type` for types.
+
 ## Can I use oxlint?
 
 Yes, through its JS plugin support. See [Use with oxlint](/docs/oxlint) for a complete config.

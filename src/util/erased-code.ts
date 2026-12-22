@@ -1,0 +1,149 @@
+import type { Rule, Scope } from "eslint";
+import type {
+  ExportSpecifier,
+  Identifier,
+  ImportDeclaration,
+  ModuleDeclaration,
+  Node,
+} from "estree";
+
+/** What TypeScript parsers add to ESTree. */
+interface TypeScriptNode {
+  type: string;
+  parent?: TypeScriptNode | null;
+  body?: TypeScriptNode | TypeScriptNode[];
+  const?: boolean;
+  declaration?: TypeScriptNode | null;
+  declare?: boolean;
+  exportKind?: "type" | "value";
+  importKind?: "type" | "value";
+}
+
+/** Includes `.d.css.ts`, the declarations of a file in another language. */
+const DECLARATION_FILE = /\.d(?:\.[cm]?ts|\.[^/\\]+\.ts)$/;
+const JAVASCRIPT_FILE = /\.[cm]?jsx?$/;
+
+const MODULE_STATEMENTS: ReadonlySet<string> = new Set([
+  "ExportAllDeclaration",
+  "ExportDefaultDeclaration",
+  "ExportNamedDeclaration",
+  "ImportDeclaration",
+]);
+
+/** The type syntax that can refer to a value: `typeof value` and `[value]: string`. */
+const TYPES_OF_VALUES: ReadonlySet<string> = new Set([
+  "TSInterfaceDeclaration",
+  "TSTypeLiteral",
+  "TSTypeQuery",
+]);
+
+export function isDeclarationFile(filename: string): boolean {
+  return DECLARATION_FILE.test(filename);
+}
+
+function isModuleStatement(node: TypeScriptNode): node is ModuleDeclaration & TypeScriptNode {
+  return MODULE_STATEMENTS.has(node.type);
+}
+
+/** TypeScript removes a declared field and still calls its legacy decorators. */
+function isDeclared(node: TypeScriptNode, child: TypeScriptNode | undefined): boolean {
+  return node.declare === true && child?.type !== "Decorator";
+}
+
+function isErasedDeclaration(declaration: TypeScriptNode): boolean {
+  switch (declaration.type) {
+    case "TSDeclareFunction":
+    case "TSInterfaceDeclaration":
+    case "TSTypeAliasDeclaration":
+      return true;
+    case "TSEnumDeclaration":
+      return declaration.const === true;
+    case "TSModuleDeclaration":
+      return isErasedDeclaration(declaration.body as TypeScriptNode);
+    case "TSModuleBlock":
+      return (declaration.body as TypeScriptNode[]).every((member) =>
+        isErasedDeclaration(member.declaration ?? member),
+      );
+    default:
+      return false;
+  }
+}
+
+/**
+ * Finds code that TypeScript leaves out of the JavaScript it writes, from syntax and scopes alone.
+ *
+ * The compiler options `verbatimModuleSyntax`, `preserveConstEnums`, `isolatedModules`,
+ * `emitDecoratorMetadata` and `jsx` can keep some of these statements. One file does not show the
+ * options, so the statements that depend on them count as erased. An imported name counts as a
+ * value, because only the other file shows that it is a type or a `const enum`.
+ */
+export function createErasedCheck({ filename, sourceCode }: Rule.RuleContext) {
+  const usedDeclarations = new Map<Node, boolean>();
+
+  function runs(reference: Scope.Reference & { isValueReference?: boolean }): boolean {
+    if (reference.isValueReference === false) return false;
+    let child: TypeScriptNode | undefined;
+    let node: TypeScriptNode | null | undefined = reference.identifier;
+    for (; node; child = node, node = node.parent) {
+      if (isDeclared(node, child) || TYPES_OF_VALUES.has(node.type)) return false;
+      // The scope of a file with JSX refers to the factory at its own import.
+      if (node.type === "ImportDeclaration") return false;
+      if (node.type === "TSImportEqualsDeclaration") return isUsed(node as Node);
+    }
+    return true;
+  }
+
+  function isUsed(declaration: Node): boolean {
+    let used = usedDeclarations.get(declaration);
+    if (used === undefined) {
+      // `import A = B.C` and `import B = A.D` use each other, but no expression uses them.
+      usedDeclarations.set(declaration, false);
+      const variables = sourceCode.getDeclaredVariables(declaration);
+      used = variables.some(({ references }) => references.some(runs));
+      usedDeclarations.set(declaration, used);
+    }
+    return used;
+  }
+
+  function isErasedImport(statement: ImportDeclaration & TypeScriptNode): boolean {
+    if (statement.importKind === "type") return true;
+    if (statement.importKind === undefined || JAVASCRIPT_FILE.test(filename)) return false;
+    const importsNames = sourceCode.getTokenBefore(statement.source)?.value === "from";
+    return importsNames && !isUsed(statement);
+  }
+
+  function namesOnlyTypes(name: TypeScriptNode): boolean {
+    if (name.type !== "Identifier") return false;
+    const { name: text } = name as Identifier;
+    const definitions = sourceCode.getScope(name as Identifier).set.get(text)?.defs ?? [];
+    return definitions.length > 0 && definitions.every(({ node }) => isErasedDeclaration(node));
+  }
+
+  function isErasedStatement(statement: ModuleDeclaration & TypeScriptNode): boolean {
+    if (statement.type === "ImportDeclaration") return isErasedImport(statement);
+    if (statement.exportKind === "type") return true;
+    if (statement.type === "ExportAllDeclaration") return false;
+    const { declaration } = statement;
+    if (declaration) return isErasedDeclaration(declaration) || namesOnlyTypes(declaration);
+    if (statement.type === "ExportDefaultDeclaration") return false;
+    const { source, specifiers } = statement;
+    if (specifiers.length === 0) return Boolean(source);
+    return specifiers.every(
+      (specifier: ExportSpecifier & Pick<TypeScriptNode, "exportKind">) =>
+        specifier.exportKind === "type" || (!source && namesOnlyTypes(specifier.local)),
+    );
+  }
+
+  return function isErased(node: Node): boolean {
+    let child: TypeScriptNode | undefined;
+    let current: TypeScriptNode | null | undefined = node;
+    for (; current; child = current, current = current.parent) {
+      if (isDeclared(current, child)) return true;
+      // A declaration means the same with and without `export`.
+      if (isModuleStatement(current) && !(child && child === current.declaration)) {
+        return isErasedStatement(current);
+      }
+    }
+    return false;
+  };
+}

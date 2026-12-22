@@ -34,7 +34,7 @@ export async function createTypedFixture(
     target?: "ES2023" | "ESNext";
     lib?: string[];
     libReplacement?: boolean;
-    sample?: "sample.ts" | "sample.js";
+    sample?: "sample.ts" | "sample.d.ts" | "sample.js";
     allowJs?: boolean;
     files?: Record<string, string>;
   } = {},

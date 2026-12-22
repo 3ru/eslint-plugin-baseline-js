@@ -8,10 +8,7 @@ import type {
 } from "estree";
 import { finalObjectProperty } from "../../util/ast";
 
-type ModuleRequest = (ImportDeclaration | ExportNamedDeclaration | ExportAllDeclaration) & {
-  importKind?: "type" | "value";
-  exportKind?: "type" | "value";
-};
+type ModuleRequest = ImportDeclaration | ExportNamedDeclaration | ExportAllDeclaration;
 
 interface Options {
   /** `assert` is the withdrawn import assertions syntax. */
@@ -53,7 +50,6 @@ const rule: Rule.RuleModule = {
 
     function checkDeclaration(request: ModuleRequest) {
       if (!request.source || !request.attributes?.length) return;
-      if (request.importKind === "type" || request.exportKind === "type") return;
       if (context.sourceCode.getTokenAfter(request.source)?.value !== keyword) return;
       for (const attribute of request.attributes) {
         const { key, value } = attribute;
