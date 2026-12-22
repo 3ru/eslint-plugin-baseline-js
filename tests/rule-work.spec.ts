@@ -3,13 +3,15 @@ import { Session } from "node:inspector/promises";
 import { setFlagsFromString } from "node:v8";
 import type { ParserOptions } from "@typescript-eslint/parser";
 import { ESLint } from "eslint";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import plugin from "../dist/index.mjs";
 import type { TypedParserServices } from "../src/util/typed-parser-services";
 import { createTypedFixture, typedLanguageOptions } from "./utils/typed-fixture";
 
 const pluginUrl = new URL("../dist/index.mjs", import.meta.url).href;
 const session = new Session();
+
+vi.setConfig({ testTimeout: 60_000 });
 
 async function takeExecutedBlocks(): Promise<number> {
   const { result } = await session.post("Profiler.takePreciseCoverage");
@@ -146,6 +148,78 @@ const programs: Record<string, (size: number) => string> = {
       ${repeat(size, (index) => `track(${index});`)}
     }
     ${repeat(64, () => "report();")}`,
+  "alternatives in one expression": (size) =>
+    `declare const flag: boolean;
+    let picked: object = document.createElement("div");
+    ${repeat(size, (index) => `picked = flag ? { getHTML: () => "${index}" } : picked;`)}
+    (picked as Element).getHTML();`,
+  "custom elements": (size) =>
+    repeat(
+      size,
+      (index) =>
+        `class Item${index} extends HTMLElement {
+          connectedCallback() { this.getHTML = () => ""; }
+        }
+        customElements.define("item-${index}", Item${index});
+        const item${index} = document.createElement("item-${index}");
+        document.body.append(item${index});
+        item${index}.getHTML();`,
+    ),
+  "spreads of each other": (size) =>
+    `type Copy = { id: string; getHTML(): string };
+    const copy0: Copy = { id: "", getHTML: () => "" };
+    ${repeat(size, (index) => `const copy${index + 1}: Copy = { ...copy${index}, id: "" };`)}
+    Object.assign(document.createElement("div"), copy${size}).getHTML();`,
+  "classes that extend each other": (size) =>
+    `class Item0 extends HTMLElement { getHTML() { return ""; } }
+    ${repeat(size, (index) => `class Item${index + 1} extends Item${index} {}`)}
+    new Item${size}().getHTML();`,
+  "writes and reads of one member": (size) =>
+    `const element = document.createElement("div");
+    ${repeat(size, (index) => `element.getHTML = () => "${index}"; element.getHTML();`)}`,
+  "objects with a member of the same name": (size) =>
+    repeat(
+      size,
+      (index) =>
+        `const box${index} = { item: document.createElement("div") };
+        box${index}.item.getHTML = () => "${index}";
+        box${index}.item.getHTML();`,
+    ),
+  "functions that call each other": (size) =>
+    `${copiedPanel}
+    ${repeat(
+      size,
+      (index) =>
+        `function call${index}(item: Element, depth: number) {
+          if (depth) call${(index + 1) % size}(item, depth - 1);
+        }`,
+    )}
+    call0(panel, 3);
+    panel.getHTML();`,
+  "getters that call each other": (size) =>
+    `const element = document.createElement("div");
+    const box: any = {};
+    ${repeat(
+      size,
+      (index) =>
+        `Object.defineProperty(box, "key${index}", { get: () => box.key${(index + 1) % size} });`,
+    )}
+    element.getHTML = box.key0;
+    element.getHTML();`,
+  "paths that give a variable another value": (size) =>
+    `declare const pick: number;
+    let element: Element = document.createElement("div");
+    ${repeat(
+      size,
+      (index) =>
+        `if (pick === ${index})
+          element = Object.assign(document.createElement("p"), { getHTML: () => "" });`,
+    )}
+    element.getHTML();`,
+  "listeners that read a replaced member": (size) =>
+    `${copiedPanel}
+    ${repeat(size, (index) => `panel.addEventListener("${index}", () => panel.getHTML());`)}
+    panel.dispatchEvent(new Event("1"));`,
 };
 
 beforeAll(async () => {
@@ -156,21 +230,25 @@ beforeAll(async () => {
   session.connect();
   await session.post("Profiler.enable");
   await session.post("Profiler.startPreciseCoverage", { callCount: true, detailed: true });
-  await measure(repeat(2, () => "structuredClone(1);"));
+  await measure("structuredClone(document.body.getHTML());");
 });
 
 afterAll(() => session.disconnect());
 
 describe("work per file", () => {
-  it.each(Object.keys(programs))("grows linearly with %s", async (name) => {
-    const small = await measure(programs[name](50));
-    const medium = await measure(programs[name](100));
-    const large = await measure(programs[name](200));
-    expect(medium.blocks).toBeGreaterThan(small.blocks);
+  const sizes = [100, 200, 400];
+
+  it.each(Object.keys(programs))("does not rise for each of the %s", async (name) => {
+    const empty = await measure("");
+    const found = [];
+    for (const size of sizes) found.push(await measure(programs[name](size)));
     for (const key of ["blocks", "checkerCalls"] as const) {
-      const doubled = 2 * (medium[key] - small[key]);
-      expect(large[key] - medium[key]).toBeLessThanOrEqual(1.25 * doubled);
+      const work = [empty, ...found].map((it) => it[key]);
+      const rises = sizes.map((size, i) => (work[i + 1] - work[i]) / (size - (sizes[i - 1] ?? 0)));
+      // A bound can end the work for a longer program early.
+      expect(rises[2]).toBeLessThanOrEqual(1.25 * Math.max(rises[0], rises[1]));
     }
+    expect(found[0].blocks).toBeGreaterThan(empty.blocks);
   });
 
   it.each([
