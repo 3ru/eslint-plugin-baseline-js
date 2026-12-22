@@ -111,6 +111,22 @@ function classifyConstructor(owner) {
 }
 
 /**
+ * browser-compat-data and TypeScript's library both call this constructor parameter `options`.
+ *
+ * @param {string} owner @param {string} option @returns {DescriptorPattern[]}
+ */
+function classifyConstructorOption(owner, option) {
+  const symbol = librarySymbol(owner);
+  if (!symbol) return [];
+  const signatures = checker.getTypeOfSymbolAtLocation(symbol, location).getConstructSignatures();
+  const index = Math.max(
+    ...signatures.map(({ parameters }) => parameters.findIndex(({ name }) => name === "options")),
+  );
+  if (index < 0) return [];
+  return [{ kind: "newWithOptions", name: owner, objectArg: { index, hasKeys: [option] } }];
+}
+
+/**
  * Convert a built-in compat key into the patterns that use it. A key that TypeScript's library
  * cannot place returns no pattern, and `check:mapping` then asks for a manual row or a reason.
  *
@@ -123,8 +139,8 @@ export function classifyJsBuiltinCompatFeature(compatKey) {
       compatKey,
     );
   if (constructorOption) {
-    const [, name, , option] = constructorOption;
-    return [{ kind: "newWithOptions", name, objectArg: { index: 1, hasKeys: [option] } }];
+    const [, owner, , option] = constructorOption;
+    return classifyConstructorOption(owner, option);
   }
 
   const member = /^javascript\.builtins\.((?:\w+\.)?(\w+))\.(\w+)$/.exec(compatKey);
