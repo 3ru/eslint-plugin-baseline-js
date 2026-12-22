@@ -9,6 +9,7 @@ export async function lintTypedCopyDiagnostics(source: string) {
     available: reportingPolicyFor(...webApis, ...jsBuiltins),
     includeWebApis: { preset: "type-aware", only: webApis },
     includeJsBuiltins: { preset: "type-aware", only: jsBuiltins },
+    ignoreFeatures: ["class-syntax"],
   });
   return messages.map(({ line, column, message }) => [
     line,

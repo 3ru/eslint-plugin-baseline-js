@@ -234,6 +234,7 @@ describe("diagnostic subjects", () => {
       available: reportingPolicyFor(id),
       includeJsBuiltins: false,
       includeWebApis: { preset: "type-aware", only: [id] },
+      ignoreFeatures: ["object-object"],
     };
     const fixture = await createTypedFixture(
       `declare const canvas: HTMLCanvasElement; declare const gl: WebGLRenderingContext;\n${code}`,
@@ -277,6 +278,7 @@ describe("diagnostic subjects", () => {
                 {
                   available: policy,
                   includeWebApis: { preset: "type-aware", only: ["dom"] },
+                  ignoreFeatures: ["js-modules"],
                 },
               ],
             },

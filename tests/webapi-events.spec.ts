@@ -184,7 +184,11 @@ describe("events on global objects without type information", () => {
         code,
         NO_BASELINE,
         { sourceType: "module" },
-        { includeWebApis: { preset: "auto", only: [featureId] }, includeJsBuiltins: false },
+        {
+          includeWebApis: { preset: "auto", only: [featureId] },
+          includeJsBuiltins: false,
+          ignoreFeatures: ["js-modules"],
+        },
       ),
     ).toEqual([]);
   });
@@ -402,7 +406,11 @@ navigator.usb.onconnect = null;`,
         document.createElement("div").addEventListener("scrollend", () => {});
         document.createElement("div").onscrollend = null;
       `,
-      { available: NO_BASELINE, includeWebApis: { preset: "type-aware", only: ["scrollend"] } },
+      {
+        available: NO_BASELINE,
+        includeWebApis: { preset: "type-aware", only: ["scrollend"] },
+        ignoreFeatures: ["functions"],
+      },
     );
     expect(messages.map(({ message }) => message.split(" does not meet")[0])).toEqual([
       "The 'scrollend' event on Window",
@@ -424,6 +432,7 @@ navigator.usb.onconnect = null;`,
         available: NO_BASELINE,
         includeWebApis: { preset: "safe", only: ["scrollend", "customized-built-in-elements"] },
         includeJsBuiltins: { preset: "type-aware" },
+        ignoreFeatures: ["functions"],
       },
     );
     expect(messages.map(({ line, message }) => [line, featureIdOf(message)])).toEqual([

@@ -350,7 +350,7 @@ export function objectHasName(object: ObjectExpression, key: string): boolean {
   return value?.type === "Literal" && typeof value.value === "string" && value.value !== "";
 }
 
-function finalObjectProperty(object: ObjectExpression, name: string): Property | undefined {
+export function finalObjectProperty(object: ObjectExpression, name: string): Property | undefined {
   for (let index = object.properties.length - 1; index >= 0; index--) {
     const property = object.properties[index];
     if (property.type !== "Property") return;

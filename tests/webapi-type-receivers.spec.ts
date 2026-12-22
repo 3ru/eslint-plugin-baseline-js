@@ -105,6 +105,7 @@ describe("typed Web API receivers", () => {
             preset: "type-aware",
             only: ["check-visibility", "shadow-dom"],
           },
+          ignoreFeatures: ["object-object"],
           includeJsBuiltins: false,
         });
         expect(messages.some((message) => message.fatal)).toBe(false);

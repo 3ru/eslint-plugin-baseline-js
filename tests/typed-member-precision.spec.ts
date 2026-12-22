@@ -619,6 +619,7 @@ describe("argument pattern receiver ownership", () => {
   const options: CommonRuleOptions = {
     available: reportingPolicyFor(...features),
     includeWebApis: { preset: "type-aware", only: features },
+    ignoreFeatures: ["object-object"],
   };
 
   it("preserves native Canvas and WebGL call forms and ranges", async () => {

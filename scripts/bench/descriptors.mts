@@ -131,9 +131,8 @@ export function loadFeatures(): FeatureMap {
 
 export function syntaxMappingIds(): string[] {
   // Each two-space-indented line opens an entry, so one the pattern cannot read fails loudly.
-  const entries = readFileSync(SYNTAX_MAPPING, "utf8")
-    .split(/^(?= {2}[^\s\]])/m)
-    .slice(1);
+  const [, table = ""] = readFileSync(SYNTAX_MAPPING, "utf8").split("const mapping");
+  const entries = table.split(/^(?= {2}[^\s\]])/m).slice(1);
 
   if (entries.length === 0) throw new Error("syntax.ts: no mapping entries found");
 

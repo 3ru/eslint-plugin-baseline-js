@@ -15,6 +15,7 @@ async function messages(
     {
       includeWebApis: { preset: "safe", only: [featureId] },
       includeJsBuiltins: false,
+      ignoreFeatures: ["object-object"],
     },
   );
 }

@@ -4,6 +4,7 @@
     "rootDir": ".",
     "noEmit": true,
     "checkJs": true,
+    "allowImportingTsExtensions": true,
     "lib": ["ES2022"]
   },
   "include": [

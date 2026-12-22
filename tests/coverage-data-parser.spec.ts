@@ -25,10 +25,11 @@ describe("generated feature data parser", () => {
       [
         "src/baseline/data/features.javascript.ts",
         entries
-          .filter(([, feature]) => {
-            const group = feature.group;
-            return Array.isArray(group) ? group.includes("javascript") : group === "javascript";
-          })
+          .filter(
+            ([, feature]) =>
+              feature.group?.includes("javascript") ||
+              feature.compat_features?.some((key) => /^javascript\.(?!builtins\.)/.test(key)),
+          )
           .map(([id]) => id),
       ],
       [

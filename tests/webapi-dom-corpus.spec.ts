@@ -164,7 +164,7 @@ describe.each([
         }
         return `declare const value${index}: ${typeName}; value${index}${property};`;
       });
-      await fs.writeFile(fixture.samplePath, `${source.join("\n")}\nexport {};\n`);
+      await fs.writeFile(fixture.samplePath, `${source.join("\n")}\n`);
       const program = ts.createProgram([fixture.samplePath], fixture.compilerOptions);
       expect(
         ts

@@ -1,7 +1,9 @@
 import type { Rule } from "eslint";
 import type { Node } from "estree";
+import type { Delegate } from "../baseline/mapping/types";
 import { type CommonRuleOptions, RULE_SCHEMA } from "../config";
 import { buildListeners } from "../rules/feature-usage/builder";
+import importAttributes from "../rules/import-attributes";
 import noAtomicsPause from "../rules/no-atomics-pause";
 import noBigint64array from "../rules/no-bigint64array";
 import noFunctionCallerArguments from "../rules/no-function-caller-arguments";
@@ -68,6 +70,7 @@ function delegateHost(ctx: Rule.RuleContext) {
 
 // Register project-local rules once so they can be resolved via the 'self' plugin.
 const SELF_RULES: Record<string, Rule.RuleModule> = {
+  "import-attributes": importAttributes,
   "no-atomics-pause": noAtomicsPause,
   "no-bigint64array": noBigint64array,
   "no-function-caller-arguments": noFunctionCallerArguments,
@@ -95,7 +98,11 @@ const rule: Rule.RuleModule = {
       getTypedParserServices(ctx) !== undefined,
     );
     const { target, delegates, mappedFeatureIds, beyondBaseline } = plan;
-    const pendingDelegates: Array<{ featureId: string; report: Rule.ReportDescriptor }> = [];
+    const pendingDelegates: Array<{
+      featureId: string;
+      delegate: Delegate;
+      report: Rule.ReportDescriptor;
+    }> = [];
     const claimedFeatures = new WeakMap<object, Set<string>>();
     const reportedFeatures = new WeakMap<Node, Set<string>>();
 
@@ -132,16 +139,16 @@ const rule: Rule.RuleModule = {
     }
 
     const host = delegateHost(ctx);
-    const delegateListeners = delegates.map(({ featureId, rule: delegate, options }) => {
+    const delegateListeners = delegates.map(({ featureId, delegate, rule: delegateRule }) => {
       const delegateContext = {
         ...host,
-        options,
+        options: delegate.options ?? [],
         report(report: Rule.ReportDescriptor) {
           if ("node" in report && plan.ignoresNodeType(report.node.type)) return;
-          pendingDelegates.push({ featureId, report });
+          pendingDelegates.push({ featureId, delegate, report });
         },
       };
-      return delegate.create(delegateContext as unknown as Rule.RuleContext);
+      return delegateRule.create(delegateContext as unknown as Rule.RuleContext);
     });
 
     const descriptorListeners = buildListeners(ctx, {
@@ -168,12 +175,13 @@ const rule: Rule.RuleModule = {
     });
 
     function reportDelegates() {
-      for (const { featureId, report } of pendingDelegates.splice(0)) {
+      for (const { featureId, delegate, report } of pendingDelegates.splice(0)) {
         if ("node" in report) {
           if (claimedFeatures.get(delegateReference(report.node))?.has(featureId)) continue;
         }
-        const subject = report.data?.name ? delegateSubject(String(report.data.name)) : undefined;
-        const message = baselineMessage(featureId, target, subject);
+        const name = delegate.subject ?? report.data?.name;
+        const subject = name ? delegateSubject(String(name)) : undefined;
+        const message = baselineMessage(featureId, target, subject, delegate.compatKey);
         if ("node" in report) ctx.report({ node: report.node, message });
         else ctx.report({ loc: report.loc, message });
       }

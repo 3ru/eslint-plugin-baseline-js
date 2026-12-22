@@ -72,15 +72,15 @@ function projectStatus(source) {
 }
 
 /**
- * Runtime projection: only exact descriptor statuses differing from the feature headline.
- * @param {GeneratedDescriptor[]} descriptors
+ * Runtime projection: only exact key statuses differing from the feature headline.
+ * @param {Pick<GeneratedDescriptor, "featureId" | "compatKey">[]} detections
  * @param {SourceFeatures} features
  * @returns {import("../../src/baseline/types").CompatStatusOverrides}
  */
-export function buildCompatStatusOverrides(descriptors, features) {
+export function buildCompatStatusOverrides(detections, features) {
   /** @type {Record<string, Record<string, CompatStatus>>} */
   const overrides = {};
-  for (const { featureId, compatKey } of descriptors) {
+  for (const { featureId, compatKey } of detections) {
     const feature = features[featureId];
     if (
       !feature ||

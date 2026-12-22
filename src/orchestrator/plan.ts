@@ -17,15 +17,15 @@ import {
 } from "../rules/feature-usage/builder";
 import { resolveDelegateRule } from "../utils/delegate-resolver";
 
-interface ResolvedDelegate {
+interface PlannedDelegate {
   readonly featureId: string;
+  readonly delegate: Delegate;
   readonly rule: Rule.RuleModule;
-  readonly options: readonly unknown[];
 }
 
 export interface RulePlan {
   readonly target: BaselineOption;
-  readonly delegates: readonly ResolvedDelegate[];
+  readonly delegates: readonly PlannedDelegate[];
   readonly mappedFeatureIds: ReadonlySet<string>;
   readonly descriptors: DescriptorIndex;
   readonly beyondBaseline: ReadonlySet<Descriptor>;
@@ -58,14 +58,15 @@ function compilePlan(options: CommonRuleOptions, typesAvailable: boolean): RuleP
   const { target, webApis, jsBuiltins, ignoresFeature, ignoresNodeType } =
     parseRuleOptions(options);
 
-  const delegates: ResolvedDelegate[] = [];
+  const delegates: PlannedDelegate[] = [];
   const mappedFeatureIds = new Set<string>();
-  for (const [featureId, entries] of Object.entries<readonly Delegate[]>(mapping)) {
-    if (ignoresFeature(featureId) || !isBeyondBaseline(featureId, target)) continue;
-    mappedFeatureIds.add(featureId);
-    for (const { plugin, rule: name, options: delegateOptions } of entries) {
-      const rule = resolveDelegateRule(plugin, name);
-      if (rule) delegates.push({ featureId, rule, options: delegateOptions ?? [] });
+  for (const [featureId, entries] of Object.entries(mapping)) {
+    if (ignoresFeature(featureId)) continue;
+    for (const delegate of entries) {
+      if (!isBeyondBaseline(featureId, target, delegate.compatKey)) continue;
+      if (!delegate.compatKey) mappedFeatureIds.add(featureId);
+      const rule = resolveDelegateRule(delegate.plugin, delegate.rule);
+      if (rule) delegates.push({ featureId, delegate, rule });
     }
   }
 

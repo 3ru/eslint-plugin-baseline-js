@@ -74,6 +74,7 @@ describe("typed argument descriptor corpus", () => {
       const messages = await lintTypedSource(lines.join("\n"), {
         available: reportingPolicyFor(...features),
         includeWebApis: { preset: "type-aware", only: features },
+        ignoreFeatures: ["functions", "object-object"],
       });
       expect(
         messages.map((message) => ({

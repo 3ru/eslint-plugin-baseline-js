@@ -48,6 +48,7 @@ export async function createTypedFixture(
         target,
         module: "ESNext",
         moduleResolution: "Bundler",
+        moduleDetection: "force",
         lib,
         libReplacement,
         allowJs,
@@ -58,7 +59,7 @@ export async function createTypedFixture(
       },
       include: [sample],
     };
-    await fs.writeFile(samplePath, `${source}\nexport {};\n`);
+    await fs.writeFile(samplePath, `${source}\n`);
     for (const [path, contents] of Object.entries(files)) {
       await fs.mkdir(dirname(join(root, path)), { recursive: true });
       await fs.writeFile(join(root, path), contents);
