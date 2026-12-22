@@ -9,12 +9,6 @@ import type { GeneratedDescriptor } from "../types";
 const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   {
     "featureId": "a",
-    "compatKey": "api.HTMLAnchorElement",
-    "kind": "callGlobal",
-    "name": "HTMLAnchorElement"
-  },
-  {
-    "featureId": "a",
     "compatKey": "api.HTMLAnchorElement.hash",
     "kind": "instanceMember",
     "iface": "HTMLAnchorElement",
@@ -148,12 +142,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "aborting",
-    "compatKey": "api.AbortController",
-    "kind": "callGlobal",
-    "name": "AbortController"
-  },
-  {
-    "featureId": "aborting",
     "compatKey": "api.AbortController.AbortController",
     "kind": "newIdent",
     "name": "AbortController"
@@ -171,12 +159,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "AbortController",
     "prop": "signal"
-  },
-  {
-    "featureId": "aborting",
-    "compatKey": "api.AbortSignal",
-    "kind": "callGlobal",
-    "name": "AbortSignal"
   },
   {
     "requiresLibraryDeclaration": true,
@@ -230,12 +212,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "accelerometer",
-    "compatKey": "api.Accelerometer",
-    "kind": "callGlobal",
-    "name": "Accelerometer"
-  },
-  {
-    "featureId": "accelerometer",
     "compatKey": "api.Accelerometer.Accelerometer",
     "kind": "newIdent",
     "name": "Accelerometer"
@@ -263,21 +239,9 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "accelerometer",
-    "compatKey": "api.GravitySensor",
-    "kind": "callGlobal",
-    "name": "GravitySensor"
-  },
-  {
-    "featureId": "accelerometer",
     "compatKey": "api.GravitySensor.GravitySensor",
     "kind": "newIdent",
     "name": "GravitySensor"
-  },
-  {
-    "featureId": "accelerometer",
-    "compatKey": "api.LinearAccelerationSensor",
-    "kind": "callGlobal",
-    "name": "LinearAccelerationSensor"
   },
   {
     "featureId": "accelerometer",
@@ -313,12 +277,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "ViewTransition",
     "prop": "types"
-  },
-  {
-    "featureId": "active-view-transition",
-    "compatKey": "api.ViewTransitionTypeSet",
-    "kind": "callGlobal",
-    "name": "ViewTransitionTypeSet"
   },
   {
     "featureId": "active-view-transition",
@@ -452,12 +410,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "ambient-light",
-    "compatKey": "api.AmbientLightSensor",
-    "kind": "callGlobal",
-    "name": "AmbientLightSensor"
-  },
-  {
-    "featureId": "ambient-light",
     "compatKey": "api.AmbientLightSensor.AmbientLightSensor",
     "kind": "newIdent",
     "name": "AmbientLightSensor"
@@ -476,12 +428,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "Permissions",
     "prop": "permission_ambient-light-sensor"
-  },
-  {
-    "featureId": "anchor-positioning",
-    "compatKey": "api.CSSPositionTryDescriptors",
-    "kind": "callGlobal",
-    "name": "CSSPositionTryDescriptors"
   },
   {
     "featureId": "anchor-positioning",
@@ -975,12 +921,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "anchor-positioning",
-    "compatKey": "api.CSSPositionTryRule",
-    "kind": "callGlobal",
-    "name": "CSSPositionTryRule"
-  },
-  {
-    "featureId": "anchor-positioning",
     "compatKey": "api.CSSPositionTryRule.name",
     "kind": "instanceMember",
     "iface": "CSSPositionTryRule",
@@ -992,12 +932,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "CSSPositionTryRule",
     "prop": "style"
-  },
-  {
-    "featureId": "angle-instanced-arrays",
-    "compatKey": "api.ANGLE_instanced_arrays",
-    "kind": "callGlobal",
-    "name": "ANGLE_instanced_arrays"
   },
   {
     "featureId": "angle-instanced-arrays",
@@ -1019,12 +953,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "ANGLE_instanced_arrays",
     "prop": "vertexAttribDivisorANGLE"
-  },
-  {
-    "featureId": "animations-css",
-    "compatKey": "api.AnimationEvent",
-    "kind": "callGlobal",
-    "name": "AnimationEvent"
   },
   {
     "featureId": "animations-css",
@@ -1055,22 +983,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "animations-css",
-    "compatKey": "api.CSSAnimation",
-    "kind": "callGlobal",
-    "name": "CSSAnimation"
-  },
-  {
-    "featureId": "animations-css",
     "compatKey": "api.CSSAnimation.animationName",
     "kind": "instanceMember",
     "iface": "CSSAnimation",
     "prop": "animationName"
-  },
-  {
-    "featureId": "animations-css",
-    "compatKey": "api.CSSKeyframeRule",
-    "kind": "callGlobal",
-    "name": "CSSKeyframeRule"
   },
   {
     "featureId": "animations-css",
@@ -1085,12 +1001,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "CSSKeyframeRule",
     "prop": "style"
-  },
-  {
-    "featureId": "animations-css",
-    "compatKey": "api.CSSKeyframesRule",
-    "kind": "callGlobal",
-    "name": "CSSKeyframesRule"
   },
   {
     "featureId": "animations-css",
@@ -1157,22 +1067,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "app-launch-handler",
-    "compatKey": "api.LaunchParams",
-    "kind": "callGlobal",
-    "name": "LaunchParams"
-  },
-  {
-    "featureId": "app-launch-handler",
     "compatKey": "api.LaunchParams.targetURL",
     "kind": "instanceMember",
     "iface": "LaunchParams",
     "prop": "targetURL"
-  },
-  {
-    "featureId": "app-launch-handler",
-    "compatKey": "api.LaunchQueue",
-    "kind": "callGlobal",
-    "name": "LaunchQueue"
   },
   {
     "featureId": "app-launch-handler",
@@ -1925,12 +1823,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "async-clipboard",
-    "compatKey": "api.Clipboard",
-    "kind": "callGlobal",
-    "name": "Clipboard"
-  },
-  {
-    "featureId": "async-clipboard",
     "compatKey": "api.Clipboard.read",
     "kind": "instanceMember",
     "iface": "Clipboard",
@@ -1980,12 +1872,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "Clipboard",
     "prop": "writeText"
-  },
-  {
-    "featureId": "async-clipboard",
-    "compatKey": "api.ClipboardItem",
-    "kind": "callGlobal",
-    "name": "ClipboardItem"
   },
   {
     "featureId": "async-clipboard",
@@ -2085,21 +1971,9 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "audio",
-    "compatKey": "api.HTMLAudioElement",
-    "kind": "callGlobal",
-    "name": "HTMLAudioElement"
-  },
-  {
-    "featureId": "audio",
     "compatKey": "api.HTMLAudioElement.Audio",
     "kind": "newIdent",
     "name": "Audio"
-  },
-  {
-    "featureId": "audio",
-    "compatKey": "api.HTMLMediaElement",
-    "kind": "callGlobal",
-    "name": "HTMLMediaElement"
   },
   {
     "requiresLibraryDeclaration": true,
@@ -2461,12 +2335,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "audio-session",
-    "compatKey": "api.AudioSession",
-    "kind": "callGlobal",
-    "name": "AudioSession"
-  },
-  {
-    "featureId": "audio-session",
     "compatKey": "api.AudioSession.type",
     "kind": "instanceMember",
     "iface": "AudioSession",
@@ -2478,12 +2346,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "member",
     "base": "navigator",
     "prop": "audioSession"
-  },
-  {
-    "featureId": "audio-video-tracks",
-    "compatKey": "api.AudioTrack",
-    "kind": "callGlobal",
-    "name": "AudioTrack"
   },
   {
     "featureId": "audio-video-tracks",
@@ -2519,12 +2381,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "AudioTrack",
     "prop": "language"
-  },
-  {
-    "featureId": "audio-video-tracks",
-    "compatKey": "api.AudioTrackList",
-    "kind": "callGlobal",
-    "name": "AudioTrackList"
   },
   {
     "requiresLibraryDeclaration": true,
@@ -2580,12 +2436,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "audio-video-tracks",
-    "compatKey": "api.VideoTrack",
-    "kind": "callGlobal",
-    "name": "VideoTrack"
-  },
-  {
-    "featureId": "audio-video-tracks",
     "compatKey": "api.VideoTrack.id",
     "kind": "instanceMember",
     "iface": "VideoTrack",
@@ -2618,12 +2468,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "VideoTrack",
     "prop": "selected"
-  },
-  {
-    "featureId": "audio-video-tracks",
-    "compatKey": "api.VideoTrackList",
-    "kind": "callGlobal",
-    "name": "VideoTrackList"
   },
   {
     "requiresLibraryDeclaration": true,
@@ -2671,18 +2515,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "selectedIndex"
   },
   {
-    "featureId": "audio-worklet",
-    "compatKey": "api.AudioWorklet",
-    "kind": "callGlobal",
-    "name": "AudioWorklet"
-  },
-  {
-    "featureId": "audio-worklet",
-    "compatKey": "api.AudioWorkletGlobalScope",
-    "kind": "callGlobal",
-    "name": "AudioWorkletGlobalScope"
-  },
-  {
     "ownProperty": true,
     "featureId": "audio-worklet",
     "compatKey": "api.AudioWorkletGlobalScope.currentFrame",
@@ -2724,12 +2556,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "audio-worklet",
-    "compatKey": "api.AudioWorkletNode",
-    "kind": "callGlobal",
-    "name": "AudioWorkletNode"
-  },
-  {
-    "featureId": "audio-worklet",
     "compatKey": "api.AudioWorkletNode.AudioWorkletNode",
     "kind": "newIdent",
     "name": "AudioWorkletNode"
@@ -2758,12 +2584,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "audio-worklet",
-    "compatKey": "api.AudioWorkletProcessor",
-    "kind": "callGlobal",
-    "name": "AudioWorkletProcessor"
-  },
-  {
-    "featureId": "audio-worklet",
     "compatKey": "api.AudioWorkletProcessor.AudioWorkletProcessor",
     "kind": "newIdent",
     "name": "AudioWorkletProcessor"
@@ -2784,28 +2604,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "audio-worklet",
-    "compatKey": "api.Worklet",
-    "kind": "callGlobal",
-    "name": "Worklet"
-  },
-  {
-    "featureId": "audio-worklet",
     "compatKey": "api.Worklet.addModule",
     "kind": "instanceMember",
     "iface": "Worklet",
     "prop": "addModule"
-  },
-  {
-    "featureId": "audio-worklet",
-    "compatKey": "api.WorkletGlobalScope",
-    "kind": "callGlobal",
-    "name": "WorkletGlobalScope"
-  },
-  {
-    "featureId": "audiolistener",
-    "compatKey": "api.AudioListener",
-    "kind": "callGlobal",
-    "name": "AudioListener"
   },
   {
     "featureId": "audiolistener",
@@ -2921,12 +2723,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "autonomous-custom-elements",
-    "compatKey": "api.CustomElementRegistry",
-    "kind": "callGlobal",
-    "name": "CustomElementRegistry"
-  },
-  {
-    "featureId": "autonomous-custom-elements",
     "compatKey": "api.CustomElementRegistry.define",
     "kind": "instanceMember",
     "iface": "CustomElementRegistry",
@@ -2969,12 +2765,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "background-fetch",
-    "compatKey": "api.BackgroundFetchEvent",
-    "kind": "callGlobal",
-    "name": "BackgroundFetchEvent"
-  },
-  {
-    "featureId": "background-fetch",
     "compatKey": "api.BackgroundFetchEvent.BackgroundFetchEvent",
     "kind": "newIdent",
     "name": "BackgroundFetchEvent"
@@ -2985,12 +2775,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "BackgroundFetchEvent",
     "prop": "registration"
-  },
-  {
-    "featureId": "background-fetch",
-    "compatKey": "api.BackgroundFetchManager",
-    "kind": "callGlobal",
-    "name": "BackgroundFetchManager"
   },
   {
     "featureId": "background-fetch",
@@ -3015,12 +2799,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "background-fetch",
-    "compatKey": "api.BackgroundFetchRecord",
-    "kind": "callGlobal",
-    "name": "BackgroundFetchRecord"
-  },
-  {
-    "featureId": "background-fetch",
     "compatKey": "api.BackgroundFetchRecord.request",
     "kind": "instanceMember",
     "iface": "BackgroundFetchRecord",
@@ -3032,12 +2810,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "BackgroundFetchRecord",
     "prop": "responseReady"
-  },
-  {
-    "featureId": "background-fetch",
-    "compatKey": "api.BackgroundFetchRegistration",
-    "kind": "callGlobal",
-    "name": "BackgroundFetchRegistration"
   },
   {
     "featureId": "background-fetch",
@@ -3126,12 +2898,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "background-fetch",
-    "compatKey": "api.BackgroundFetchUpdateUIEvent",
-    "kind": "callGlobal",
-    "name": "BackgroundFetchUpdateUIEvent"
-  },
-  {
-    "featureId": "background-fetch",
     "compatKey": "api.BackgroundFetchUpdateUIEvent.BackgroundFetchUpdateUIEvent",
     "kind": "newIdent",
     "name": "BackgroundFetchUpdateUIEvent"
@@ -3207,12 +2973,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "background-sync",
-    "compatKey": "api.SyncEvent",
-    "kind": "callGlobal",
-    "name": "SyncEvent"
-  },
-  {
-    "featureId": "background-sync",
     "compatKey": "api.SyncEvent.SyncEvent",
     "kind": "newIdent",
     "name": "SyncEvent"
@@ -3230,12 +2990,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "SyncEvent",
     "prop": "tag"
-  },
-  {
-    "featureId": "background-sync",
-    "compatKey": "api.SyncManager",
-    "kind": "callGlobal",
-    "name": "SyncManager"
   },
   {
     "featureId": "background-sync",
@@ -3275,12 +3029,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "barcode",
-    "compatKey": "api.BarcodeDetector",
-    "kind": "callGlobal",
-    "name": "BarcodeDetector"
-  },
-  {
-    "featureId": "barcode",
     "compatKey": "api.BarcodeDetector.BarcodeDetector",
     "kind": "newIdent",
     "name": "BarcodeDetector"
@@ -3298,12 +3046,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "callStatic",
     "base": "BarcodeDetector",
     "prop": "getSupportedFormats"
-  },
-  {
-    "featureId": "barprop",
-    "compatKey": "api.BarProp",
-    "kind": "callGlobal",
-    "name": "BarProp"
   },
   {
     "featureId": "barprop",
@@ -3356,12 +3098,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "base",
-    "compatKey": "api.HTMLBaseElement",
-    "kind": "callGlobal",
-    "name": "HTMLBaseElement"
-  },
-  {
-    "featureId": "base",
     "compatKey": "api.HTMLBaseElement.href",
     "kind": "instanceMember",
     "iface": "HTMLBaseElement",
@@ -3401,12 +3137,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "btoa",
     "prop": "worker_support"
-  },
-  {
-    "featureId": "battery",
-    "compatKey": "api.BatteryManager",
-    "kind": "callGlobal",
-    "name": "BatteryManager"
   },
   {
     "featureId": "battery",
@@ -3492,12 +3222,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "beforeinstallprompt",
-    "compatKey": "api.BeforeInstallPromptEvent",
-    "kind": "callGlobal",
-    "name": "BeforeInstallPromptEvent"
-  },
-  {
-    "featureId": "beforeinstallprompt",
     "compatKey": "api.BeforeInstallPromptEvent.BeforeInstallPromptEvent",
     "kind": "newIdent",
     "name": "BeforeInstallPromptEvent"
@@ -3540,12 +3264,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "beforeinstallprompt_event"
   },
   {
-    "featureId": "beforeunload",
-    "compatKey": "api.BeforeUnloadEvent",
-    "kind": "callGlobal",
-    "name": "BeforeUnloadEvent"
-  },
-  {
     "requiresLibraryDeclaration": true,
     "featureId": "beforeunload",
     "compatKey": "api.BeforeUnloadEvent.user_interaction",
@@ -3562,12 +3280,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "bfcache-blocking-reasons",
-    "compatKey": "api.NotRestoredReasonDetails",
-    "kind": "callGlobal",
-    "name": "NotRestoredReasonDetails"
-  },
-  {
-    "featureId": "bfcache-blocking-reasons",
     "compatKey": "api.NotRestoredReasonDetails.reason",
     "kind": "instanceMember",
     "iface": "NotRestoredReasonDetails",
@@ -3579,12 +3291,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "NotRestoredReasonDetails",
     "prop": "toJSON"
-  },
-  {
-    "featureId": "bfcache-blocking-reasons",
-    "compatKey": "api.NotRestoredReasons",
-    "kind": "callGlobal",
-    "name": "NotRestoredReasons"
   },
   {
     "featureId": "bfcache-blocking-reasons",
@@ -3664,24 +3370,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "blocking"
   },
   {
-    "featureId": "body",
-    "compatKey": "api.HTMLBodyElement",
-    "kind": "callGlobal",
-    "name": "HTMLBodyElement"
-  },
-  {
-    "featureId": "br",
-    "compatKey": "api.HTMLBRElement",
-    "kind": "callGlobal",
-    "name": "HTMLBRElement"
-  },
-  {
-    "featureId": "broadcast-channel",
-    "compatKey": "api.BroadcastChannel",
-    "kind": "callGlobal",
-    "name": "BroadcastChannel"
-  },
-  {
     "featureId": "broadcast-channel",
     "compatKey": "api.BroadcastChannel.BroadcastChannel",
     "kind": "newIdent",
@@ -3723,12 +3411,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "BroadcastChannel",
     "prop": "postMessage"
-  },
-  {
-    "featureId": "button",
-    "compatKey": "api.HTMLButtonElement",
-    "kind": "callGlobal",
-    "name": "HTMLButtonElement"
   },
   {
     "featureId": "button",
@@ -3809,12 +3491,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "canvas",
-    "compatKey": "api.HTMLCanvasElement",
-    "kind": "callGlobal",
-    "name": "HTMLCanvasElement"
-  },
-  {
-    "featureId": "canvas",
     "compatKey": "api.HTMLCanvasElement.getContext",
     "kind": "instanceMember",
     "iface": "HTMLCanvasElement",
@@ -3850,12 +3526,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "canvas-2d",
-    "compatKey": "api.CanvasGradient",
-    "kind": "callGlobal",
-    "name": "CanvasGradient"
-  },
-  {
-    "featureId": "canvas-2d",
     "compatKey": "api.CanvasGradient.addColorStop",
     "kind": "instanceMember",
     "iface": "CanvasGradient",
@@ -3863,22 +3533,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "canvas-2d",
-    "compatKey": "api.CanvasPattern",
-    "kind": "callGlobal",
-    "name": "CanvasPattern"
-  },
-  {
-    "featureId": "canvas-2d",
     "compatKey": "api.CanvasPattern.setTransform",
     "kind": "instanceMember",
     "iface": "CanvasPattern",
     "prop": "setTransform"
-  },
-  {
-    "featureId": "canvas-2d",
-    "compatKey": "api.CanvasRenderingContext2D",
-    "kind": "callGlobal",
-    "name": "CanvasRenderingContext2D"
   },
   {
     "featureId": "canvas-2d",
@@ -4365,12 +4023,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "canvas-2d",
-    "compatKey": "api.ImageData",
-    "kind": "callGlobal",
-    "name": "ImageData"
-  },
-  {
-    "featureId": "canvas-2d",
     "compatKey": "api.ImageData.ImageData",
     "kind": "newIdent",
     "name": "ImageData"
@@ -4410,12 +4062,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "ImageData",
     "prop": "worker_support"
-  },
-  {
-    "featureId": "canvas-2d",
-    "compatKey": "api.Path2D",
-    "kind": "callGlobal",
-    "name": "Path2D"
   },
   {
     "featureId": "canvas-2d",
@@ -4499,12 +4145,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "Path2D",
     "prop": "roundRect"
-  },
-  {
-    "featureId": "canvas-2d",
-    "compatKey": "api.TextMetrics",
-    "kind": "callGlobal",
-    "name": "TextMetrics"
   },
   {
     "featureId": "canvas-2d",
@@ -4652,12 +4292,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "canvas-html",
-    "compatKey": "api.CanvasPaintEvent",
-    "kind": "callGlobal",
-    "name": "CanvasPaintEvent"
-  },
-  {
-    "featureId": "canvas-html",
     "compatKey": "api.CanvasPaintEvent.CanvasPaintEvent",
     "kind": "newIdent",
     "name": "CanvasPaintEvent"
@@ -4680,12 +4314,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "canvas-html",
-    "compatKey": "api.ElementGeometryUpdateEvent",
-    "kind": "callGlobal",
-    "name": "ElementGeometryUpdateEvent"
-  },
-  {
-    "featureId": "canvas-html",
     "compatKey": "api.ElementGeometryUpdateEvent.ElementGeometryUpdateEvent",
     "kind": "newIdent",
     "name": "ElementGeometryUpdateEvent"
@@ -4697,12 +4325,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "ElementGeometryUpdateEvent",
     "prop": "elements"
-  },
-  {
-    "featureId": "canvas-html",
-    "compatKey": "api.ElementImage",
-    "kind": "callGlobal",
-    "name": "ElementImage"
   },
   {
     "requiresLibraryDeclaration": true,
@@ -4907,12 +4529,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "capture-stream-canvas",
-    "compatKey": "api.CanvasCaptureMediaStreamTrack",
-    "kind": "callGlobal",
-    "name": "CanvasCaptureMediaStreamTrack"
-  },
-  {
-    "featureId": "capture-stream-canvas",
     "compatKey": "api.CanvasCaptureMediaStreamTrack.canvas",
     "kind": "instanceMember",
     "iface": "CanvasCaptureMediaStreamTrack",
@@ -4941,22 +4557,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "cascade-layers",
-    "compatKey": "api.CSSLayerBlockRule",
-    "kind": "callGlobal",
-    "name": "CSSLayerBlockRule"
-  },
-  {
-    "featureId": "cascade-layers",
     "compatKey": "api.CSSLayerBlockRule.name",
     "kind": "instanceMember",
     "iface": "CSSLayerBlockRule",
     "prop": "name"
-  },
-  {
-    "featureId": "cascade-layers",
-    "compatKey": "api.CSSLayerStatementRule",
-    "kind": "callGlobal",
-    "name": "CSSLayerStatementRule"
   },
   {
     "featureId": "cascade-layers",
@@ -4972,12 +4576,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "HTMLElement",
     "prop": "change_event"
-  },
-  {
-    "featureId": "channel-messaging",
-    "compatKey": "api.MessageChannel",
-    "kind": "callGlobal",
-    "name": "MessageChannel"
   },
   {
     "featureId": "channel-messaging",
@@ -5005,12 +4603,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "MessageEvent",
     "prop": "ports"
-  },
-  {
-    "featureId": "channel-messaging",
-    "compatKey": "api.MessagePort",
-    "kind": "callGlobal",
-    "name": "MessagePort"
   },
   {
     "featureId": "channel-messaging",
@@ -5058,12 +4650,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "clip-path",
-    "compatKey": "api.SVGClipPathElement",
-    "kind": "callGlobal",
-    "name": "SVGClipPathElement"
-  },
-  {
-    "featureId": "clip-path",
     "compatKey": "api.SVGClipPathElement.clipPathUnits",
     "kind": "instanceMember",
     "iface": "SVGClipPathElement",
@@ -5083,12 +4669,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "ClipboardItem",
     "prop": "type_web"
-  },
-  {
-    "featureId": "clipboard-events",
-    "compatKey": "api.ClipboardEvent",
-    "kind": "callGlobal",
-    "name": "ClipboardEvent"
   },
   {
     "featureId": "clipboard-events",
@@ -5144,12 +4724,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "clipboardchange",
-    "compatKey": "api.ClipboardChangeEvent",
-    "kind": "callGlobal",
-    "name": "ClipboardChangeEvent"
-  },
-  {
-    "featureId": "clipboardchange",
     "compatKey": "api.ClipboardChangeEvent.ClipboardChangeEvent",
     "kind": "newIdent",
     "name": "ClipboardChangeEvent"
@@ -5167,12 +4741,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "ClipboardChangeEvent",
     "prop": "types"
-  },
-  {
-    "featureId": "closewatcher",
-    "compatKey": "api.CloseWatcher",
-    "kind": "callGlobal",
-    "name": "CloseWatcher"
   },
   {
     "featureId": "closewatcher",
@@ -5226,12 +4794,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "composition-events",
-    "compatKey": "api.CompositionEvent",
-    "kind": "callGlobal",
-    "name": "CompositionEvent"
-  },
-  {
-    "featureId": "composition-events",
     "compatKey": "api.CompositionEvent.CompositionEvent",
     "kind": "newIdent",
     "name": "CompositionEvent"
@@ -5269,12 +4831,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "compression-streams",
-    "compatKey": "api.CompressionStream",
-    "kind": "callGlobal",
-    "name": "CompressionStream"
-  },
-  {
-    "featureId": "compression-streams",
     "compatKey": "api.CompressionStream.CompressionStream",
     "kind": "newIdent",
     "name": "CompressionStream"
@@ -5295,12 +4851,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "compression-streams",
-    "compatKey": "api.DecompressionStream",
-    "kind": "callGlobal",
-    "name": "DecompressionStream"
-  },
-  {
-    "featureId": "compression-streams",
     "compatKey": "api.DecompressionStream.DecompressionStream",
     "kind": "newIdent",
     "name": "DecompressionStream"
@@ -5318,12 +4868,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "DecompressionStream",
     "prop": "writable"
-  },
-  {
-    "featureId": "compute-pressure",
-    "compatKey": "api.PressureObserver",
-    "kind": "callGlobal",
-    "name": "PressureObserver"
   },
   {
     "featureId": "compute-pressure",
@@ -5368,12 +4912,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "compute-pressure",
-    "compatKey": "api.PressureRecord",
-    "kind": "callGlobal",
-    "name": "PressureRecord"
-  },
-  {
-    "featureId": "compute-pressure",
     "compatKey": "api.PressureRecord.source",
     "kind": "instanceMember",
     "iface": "PressureRecord",
@@ -5399,12 +4937,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "PressureRecord",
     "prop": "toJSON"
-  },
-  {
-    "featureId": "console",
-    "compatKey": "api.console",
-    "kind": "callGlobal",
-    "name": "console"
   },
   {
     "featureId": "console",
@@ -5865,12 +5397,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "constraint-validation",
-    "compatKey": "api.ValidityState",
-    "kind": "callGlobal",
-    "name": "ValidityState"
-  },
-  {
-    "featureId": "constraint-validation",
     "compatKey": "api.ValidityState.badInput",
     "kind": "instanceMember",
     "iface": "ValidityState",
@@ -5982,12 +5508,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "contact-picker",
-    "compatKey": "api.ContactAddress",
-    "kind": "callGlobal",
-    "name": "ContactAddress"
-  },
-  {
-    "featureId": "contact-picker",
     "compatKey": "api.ContactAddress.addressLine",
     "kind": "instanceMember",
     "iface": "ContactAddress",
@@ -6065,12 +5585,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "contact-picker",
-    "compatKey": "api.ContactsManager",
-    "kind": "callGlobal",
-    "name": "ContactsManager"
-  },
-  {
-    "featureId": "contact-picker",
     "compatKey": "api.ContactsManager.getProperties",
     "kind": "instanceMember",
     "iface": "ContactsManager",
@@ -6089,12 +5603,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "member",
     "base": "navigator",
     "prop": "contacts"
-  },
-  {
-    "featureId": "container-queries",
-    "compatKey": "api.CSSContainerRule",
-    "kind": "callGlobal",
-    "name": "CSSContainerRule"
   },
   {
     "featureId": "container-queries",
@@ -6123,12 +5631,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "HTMLElement",
     "prop": "containerTimingIgnore"
-  },
-  {
-    "featureId": "container-timing",
-    "compatKey": "api.PerformanceContainerTiming",
-    "kind": "callGlobal",
-    "name": "PerformanceContainerTiming"
   },
   {
     "featureId": "container-timing",
@@ -6174,12 +5676,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "content-index",
-    "compatKey": "api.ContentIndex",
-    "kind": "callGlobal",
-    "name": "ContentIndex"
-  },
-  {
-    "featureId": "content-index",
     "compatKey": "api.ContentIndex.add",
     "kind": "instanceMember",
     "iface": "ContentIndex",
@@ -6198,12 +5694,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "ContentIndex",
     "prop": "getAll"
-  },
-  {
-    "featureId": "content-index",
-    "compatKey": "api.ContentIndexEvent",
-    "kind": "callGlobal",
-    "name": "ContentIndexEvent"
   },
   {
     "featureId": "content-index",
@@ -6232,12 +5722,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "ServiceWorkerRegistration",
     "prop": "index"
-  },
-  {
-    "featureId": "content-visibility",
-    "compatKey": "api.ContentVisibilityAutoStateChangeEvent",
-    "kind": "callGlobal",
-    "name": "ContentVisibilityAutoStateChangeEvent"
   },
   {
     "featureId": "content-visibility",
@@ -6291,12 +5775,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "cookie-store",
-    "compatKey": "api.CookieChangeEvent",
-    "kind": "callGlobal",
-    "name": "CookieChangeEvent"
-  },
-  {
-    "featureId": "cookie-store",
     "compatKey": "api.CookieChangeEvent.CookieChangeEvent",
     "kind": "newIdent",
     "name": "CookieChangeEvent"
@@ -6314,12 +5792,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "CookieChangeEvent",
     "prop": "deleted"
-  },
-  {
-    "featureId": "cookie-store",
-    "compatKey": "api.CookieStore",
-    "kind": "callGlobal",
-    "name": "CookieStore"
   },
   {
     "requiresLibraryDeclaration": true,
@@ -6359,12 +5831,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "cookie-store",
-    "compatKey": "api.CookieStoreManager",
-    "kind": "callGlobal",
-    "name": "CookieStoreManager"
-  },
-  {
-    "featureId": "cookie-store",
     "compatKey": "api.CookieStoreManager.getSubscriptions",
     "kind": "instanceMember",
     "iface": "CookieStoreManager",
@@ -6383,12 +5849,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "CookieStoreManager",
     "prop": "unsubscribe"
-  },
-  {
-    "featureId": "cookie-store",
-    "compatKey": "api.ExtendableCookieChangeEvent",
-    "kind": "callGlobal",
-    "name": "ExtendableCookieChangeEvent"
   },
   {
     "featureId": "cookie-store",
@@ -6446,12 +5906,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "Document",
     "prop": "cookie"
-  },
-  {
-    "featureId": "counter-style",
-    "compatKey": "api.CSSCounterStyleRule",
-    "kind": "callGlobal",
-    "name": "CSSCounterStyleRule"
   },
   {
     "featureId": "counter-style",
@@ -6529,12 +5983,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "CSSCounterStyleRule",
     "prop": "system"
-  },
-  {
-    "featureId": "createimagebitmap",
-    "compatKey": "api.ImageBitmap",
-    "kind": "callGlobal",
-    "name": "ImageBitmap"
   },
   {
     "featureId": "createimagebitmap",
@@ -6621,12 +6069,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "credential-management",
-    "compatKey": "api.Credential",
-    "kind": "callGlobal",
-    "name": "Credential"
-  },
-  {
-    "featureId": "credential-management",
     "compatKey": "api.Credential.id",
     "kind": "instanceMember",
     "iface": "Credential",
@@ -6645,12 +6087,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "Credential",
     "prop": "type"
-  },
-  {
-    "featureId": "credential-management",
-    "compatKey": "api.CredentialsContainer",
-    "kind": "callGlobal",
-    "name": "CredentialsContainer"
   },
   {
     "featureId": "credential-management",
@@ -6686,12 +6122,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "member",
     "base": "navigator",
     "prop": "credentials"
-  },
-  {
-    "featureId": "cross-document-view-transitions",
-    "compatKey": "api.CSSViewTransitionRule",
-    "kind": "callGlobal",
-    "name": "CSSViewTransitionRule"
   },
   {
     "featureId": "cross-document-view-transitions",
@@ -6736,12 +6166,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "HTMLIFrameElement",
     "prop": "csp"
-  },
-  {
-    "featureId": "csp",
-    "compatKey": "api.SecurityPolicyViolationEvent",
-    "kind": "callGlobal",
-    "name": "SecurityPolicyViolationEvent"
   },
   {
     "featureId": "csp",
@@ -6858,28 +6282,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "css-object-model",
-    "compatKey": "api.CSS",
-    "kind": "callGlobal",
-    "name": "CSS"
-  },
-  {
-    "featureId": "css-object-model",
-    "compatKey": "api.CSSConditionRule",
-    "kind": "callGlobal",
-    "name": "CSSConditionRule"
-  },
-  {
-    "featureId": "css-object-model",
     "compatKey": "api.CSSConditionRule.conditionText",
     "kind": "instanceMember",
     "iface": "CSSConditionRule",
     "prop": "conditionText"
-  },
-  {
-    "featureId": "css-object-model",
-    "compatKey": "api.CSSGroupingRule",
-    "kind": "callGlobal",
-    "name": "CSSGroupingRule"
   },
   {
     "featureId": "css-object-model",
@@ -6904,12 +6310,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "css-object-model",
-    "compatKey": "api.CSSMarginRule",
-    "kind": "callGlobal",
-    "name": "CSSMarginRule"
-  },
-  {
-    "featureId": "css-object-model",
     "compatKey": "api.CSSMarginRule.name",
     "kind": "instanceMember",
     "iface": "CSSMarginRule",
@@ -6924,22 +6324,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "css-object-model",
-    "compatKey": "api.CSSMediaRule",
-    "kind": "callGlobal",
-    "name": "CSSMediaRule"
-  },
-  {
-    "featureId": "css-object-model",
     "compatKey": "api.CSSMediaRule.media",
     "kind": "instanceMember",
     "iface": "CSSMediaRule",
     "prop": "media"
-  },
-  {
-    "featureId": "css-object-model",
-    "compatKey": "api.CSSPageDescriptors",
-    "kind": "callGlobal",
-    "name": "CSSPageDescriptors"
   },
   {
     "featureId": "css-object-model",
@@ -7027,12 +6415,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "css-object-model",
-    "compatKey": "api.CSSPageRule",
-    "kind": "callGlobal",
-    "name": "CSSPageRule"
-  },
-  {
-    "featureId": "css-object-model",
     "compatKey": "api.CSSPageRule.selectorText",
     "kind": "instanceMember",
     "iface": "CSSPageRule",
@@ -7044,12 +6426,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "CSSPageRule",
     "prop": "style"
-  },
-  {
-    "featureId": "css-object-model",
-    "compatKey": "api.CSSRule",
-    "kind": "callGlobal",
-    "name": "CSSRule"
   },
   {
     "featureId": "css-object-model",
@@ -7074,12 +6450,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "css-object-model",
-    "compatKey": "api.CSSRuleList",
-    "kind": "callGlobal",
-    "name": "CSSRuleList"
-  },
-  {
-    "featureId": "css-object-model",
     "compatKey": "api.CSSRuleList.item",
     "kind": "instanceMember",
     "iface": "CSSRuleList",
@@ -7091,12 +6461,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "CSSRuleList",
     "prop": "length"
-  },
-  {
-    "featureId": "css-object-model",
-    "compatKey": "api.CSSStyleDeclaration",
-    "kind": "callGlobal",
-    "name": "CSSStyleDeclaration"
   },
   {
     "featureId": "css-object-model",
@@ -7163,12 +6527,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "css-object-model",
-    "compatKey": "api.CSSStyleRule",
-    "kind": "callGlobal",
-    "name": "CSSStyleRule"
-  },
-  {
-    "featureId": "css-object-model",
     "compatKey": "api.CSSStyleRule.selectorText",
     "kind": "instanceMember",
     "iface": "CSSStyleRule",
@@ -7180,12 +6538,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "CSSStyleRule",
     "prop": "style"
-  },
-  {
-    "featureId": "css-object-model",
-    "compatKey": "api.CSSStyleSheet",
-    "kind": "callGlobal",
-    "name": "CSSStyleSheet"
   },
   {
     "featureId": "css-object-model",
@@ -7245,12 +6597,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "css-object-model",
-    "compatKey": "api.MediaList",
-    "kind": "callGlobal",
-    "name": "MediaList"
-  },
-  {
-    "featureId": "css-object-model",
     "compatKey": "api.MediaList.appendMedium",
     "kind": "instanceMember",
     "iface": "MediaList",
@@ -7307,12 +6653,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "css-object-model",
-    "compatKey": "api.StyleSheet",
-    "kind": "callGlobal",
-    "name": "StyleSheet"
-  },
-  {
-    "featureId": "css-object-model",
     "compatKey": "api.StyleSheet.disabled",
     "kind": "instanceMember",
     "iface": "StyleSheet",
@@ -7362,12 +6702,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "css-object-model",
-    "compatKey": "api.StyleSheetList",
-    "kind": "callGlobal",
-    "name": "StyleSheetList"
-  },
-  {
-    "featureId": "css-object-model",
     "compatKey": "api.StyleSheetList.item",
     "kind": "instanceMember",
     "iface": "StyleSheetList",
@@ -7379,12 +6713,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "StyleSheetList",
     "prop": "length"
-  },
-  {
-    "featureId": "css-object-model-csspseudoelement",
-    "compatKey": "api.CSSPseudoElement",
-    "kind": "callGlobal",
-    "name": "CSSPseudoElement"
   },
   {
     "featureId": "css-object-model-csspseudoelement",
@@ -7420,12 +6748,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "Element",
     "prop": "pseudo"
-  },
-  {
-    "featureId": "css-object-model-discouraged",
-    "compatKey": "api.CSSPrimitiveValue",
-    "kind": "callGlobal",
-    "name": "CSSPrimitiveValue"
   },
   {
     "requiresLibraryDeclaration": true,
@@ -7492,12 +6814,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "setStringValue"
   },
   {
-    "featureId": "css-object-model-discouraged",
-    "compatKey": "api.CSSValue",
-    "kind": "callGlobal",
-    "name": "CSSValue"
-  },
-  {
     "requiresLibraryDeclaration": true,
     "featureId": "css-object-model-discouraged",
     "compatKey": "api.CSSValue.cssText",
@@ -7514,12 +6830,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "cssValueType"
   },
   {
-    "featureId": "css-object-model-discouraged",
-    "compatKey": "api.CSSValueList",
-    "kind": "callGlobal",
-    "name": "CSSValueList"
-  },
-  {
     "requiresLibraryDeclaration": true,
     "featureId": "css-object-model-discouraged",
     "compatKey": "api.CSSValueList.item",
@@ -7534,12 +6844,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "CSSValueList",
     "prop": "length"
-  },
-  {
-    "featureId": "css-object-model-discouraged",
-    "compatKey": "api.Counter",
-    "kind": "callGlobal",
-    "name": "Counter"
   },
   {
     "requiresLibraryDeclaration": true,
@@ -7564,12 +6868,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "Counter",
     "prop": "separator"
-  },
-  {
-    "featureId": "css-object-model-discouraged",
-    "compatKey": "api.Rect",
-    "kind": "callGlobal",
-    "name": "Rect"
   },
   {
     "requiresLibraryDeclaration": true,
@@ -7612,18 +6910,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "css-typed-om",
-    "compatKey": "api.CSSImageValue",
-    "kind": "callGlobal",
-    "name": "CSSImageValue"
-  },
-  {
-    "featureId": "css-typed-om",
-    "compatKey": "api.CSSKeywordValue",
-    "kind": "callGlobal",
-    "name": "CSSKeywordValue"
-  },
-  {
-    "featureId": "css-typed-om",
     "compatKey": "api.CSSKeywordValue.CSSKeywordValue",
     "kind": "newIdent",
     "name": "CSSKeywordValue"
@@ -7634,12 +6920,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "CSSKeywordValue",
     "prop": "value"
-  },
-  {
-    "featureId": "css-typed-om",
-    "compatKey": "api.CSSMathClamp",
-    "kind": "callGlobal",
-    "name": "CSSMathClamp"
   },
   {
     "featureId": "css-typed-om",
@@ -7670,12 +6950,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "css-typed-om",
-    "compatKey": "api.CSSMathInvert",
-    "kind": "callGlobal",
-    "name": "CSSMathInvert"
-  },
-  {
-    "featureId": "css-typed-om",
     "compatKey": "api.CSSMathInvert.CSSMathInvert",
     "kind": "newIdent",
     "name": "CSSMathInvert"
@@ -7686,12 +6960,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "CSSMathInvert",
     "prop": "value"
-  },
-  {
-    "featureId": "css-typed-om",
-    "compatKey": "api.CSSMathMax",
-    "kind": "callGlobal",
-    "name": "CSSMathMax"
   },
   {
     "featureId": "css-typed-om",
@@ -7708,12 +6976,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "css-typed-om",
-    "compatKey": "api.CSSMathMin",
-    "kind": "callGlobal",
-    "name": "CSSMathMin"
-  },
-  {
-    "featureId": "css-typed-om",
     "compatKey": "api.CSSMathMin.CSSMathMin",
     "kind": "newIdent",
     "name": "CSSMathMin"
@@ -7724,12 +6986,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "CSSMathMin",
     "prop": "values"
-  },
-  {
-    "featureId": "css-typed-om",
-    "compatKey": "api.CSSMathNegate",
-    "kind": "callGlobal",
-    "name": "CSSMathNegate"
   },
   {
     "featureId": "css-typed-om",
@@ -7746,12 +7002,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "css-typed-om",
-    "compatKey": "api.CSSMathProduct",
-    "kind": "callGlobal",
-    "name": "CSSMathProduct"
-  },
-  {
-    "featureId": "css-typed-om",
     "compatKey": "api.CSSMathProduct.CSSMathProduct",
     "kind": "newIdent",
     "name": "CSSMathProduct"
@@ -7762,12 +7012,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "CSSMathProduct",
     "prop": "values"
-  },
-  {
-    "featureId": "css-typed-om",
-    "compatKey": "api.CSSMathSum",
-    "kind": "callGlobal",
-    "name": "CSSMathSum"
   },
   {
     "featureId": "css-typed-om",
@@ -7784,22 +7028,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "css-typed-om",
-    "compatKey": "api.CSSMathValue",
-    "kind": "callGlobal",
-    "name": "CSSMathValue"
-  },
-  {
-    "featureId": "css-typed-om",
     "compatKey": "api.CSSMathValue.operator",
     "kind": "instanceMember",
     "iface": "CSSMathValue",
     "prop": "operator"
-  },
-  {
-    "featureId": "css-typed-om",
-    "compatKey": "api.CSSMatrixComponent",
-    "kind": "callGlobal",
-    "name": "CSSMatrixComponent"
   },
   {
     "featureId": "css-typed-om",
@@ -7813,12 +7045,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "CSSMatrixComponent",
     "prop": "matrix"
-  },
-  {
-    "featureId": "css-typed-om",
-    "compatKey": "api.CSSNumericArray",
-    "kind": "callGlobal",
-    "name": "CSSNumericArray"
   },
   {
     "featureId": "css-typed-om",
@@ -7861,12 +7087,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "CSSNumericArray",
     "prop": "values"
-  },
-  {
-    "featureId": "css-typed-om",
-    "compatKey": "api.CSSNumericValue",
-    "kind": "callGlobal",
-    "name": "CSSNumericValue"
   },
   {
     "featureId": "css-typed-om",
@@ -7947,12 +7167,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "css-typed-om",
-    "compatKey": "api.CSSPerspective",
-    "kind": "callGlobal",
-    "name": "CSSPerspective"
-  },
-  {
-    "featureId": "css-typed-om",
     "compatKey": "api.CSSPerspective.CSSPerspective",
     "kind": "newIdent",
     "name": "CSSPerspective"
@@ -7963,12 +7177,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "CSSPerspective",
     "prop": "length"
-  },
-  {
-    "featureId": "css-typed-om",
-    "compatKey": "api.CSSRotate",
-    "kind": "callGlobal",
-    "name": "CSSRotate"
   },
   {
     "featureId": "css-typed-om",
@@ -8006,12 +7214,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "css-typed-om",
-    "compatKey": "api.CSSScale",
-    "kind": "callGlobal",
-    "name": "CSSScale"
-  },
-  {
-    "featureId": "css-typed-om",
     "compatKey": "api.CSSScale.CSSScale",
     "kind": "newIdent",
     "name": "CSSScale"
@@ -8039,12 +7241,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "css-typed-om",
-    "compatKey": "api.CSSSkew",
-    "kind": "callGlobal",
-    "name": "CSSSkew"
-  },
-  {
-    "featureId": "css-typed-om",
     "compatKey": "api.CSSSkew.CSSSkew",
     "kind": "newIdent",
     "name": "CSSSkew"
@@ -8065,12 +7261,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "css-typed-om",
-    "compatKey": "api.CSSSkewX",
-    "kind": "callGlobal",
-    "name": "CSSSkewX"
-  },
-  {
-    "featureId": "css-typed-om",
     "compatKey": "api.CSSSkewX.CSSSkewX",
     "kind": "newIdent",
     "name": "CSSSkewX"
@@ -8081,12 +7271,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "CSSSkewX",
     "prop": "ax"
-  },
-  {
-    "featureId": "css-typed-om",
-    "compatKey": "api.CSSSkewY",
-    "kind": "callGlobal",
-    "name": "CSSSkewY"
   },
   {
     "featureId": "css-typed-om",
@@ -8107,12 +7291,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "CSSStyleRule",
     "prop": "styleMap"
-  },
-  {
-    "featureId": "css-typed-om",
-    "compatKey": "api.CSSStyleValue",
-    "kind": "callGlobal",
-    "name": "CSSStyleValue"
   },
   {
     "featureId": "css-typed-om",
@@ -8137,12 +7315,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "css-typed-om",
-    "compatKey": "api.CSSTransformComponent",
-    "kind": "callGlobal",
-    "name": "CSSTransformComponent"
-  },
-  {
-    "featureId": "css-typed-om",
     "compatKey": "api.CSSTransformComponent.is2D",
     "kind": "instanceMember",
     "iface": "CSSTransformComponent",
@@ -8161,12 +7333,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "CSSTransformComponent",
     "prop": "toString"
-  },
-  {
-    "featureId": "css-typed-om",
-    "compatKey": "api.CSSTransformValue",
-    "kind": "callGlobal",
-    "name": "CSSTransformValue"
   },
   {
     "featureId": "css-typed-om",
@@ -8232,12 +7398,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "css-typed-om",
-    "compatKey": "api.CSSTranslate",
-    "kind": "callGlobal",
-    "name": "CSSTranslate"
-  },
-  {
-    "featureId": "css-typed-om",
     "compatKey": "api.CSSTranslate.CSSTranslate",
     "kind": "newIdent",
     "name": "CSSTranslate"
@@ -8265,12 +7425,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "css-typed-om",
-    "compatKey": "api.CSSUnitValue",
-    "kind": "callGlobal",
-    "name": "CSSUnitValue"
-  },
-  {
-    "featureId": "css-typed-om",
     "compatKey": "api.CSSUnitValue.CSSUnitValue",
     "kind": "newIdent",
     "name": "CSSUnitValue"
@@ -8288,12 +7442,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "CSSUnitValue",
     "prop": "value"
-  },
-  {
-    "featureId": "css-typed-om",
-    "compatKey": "api.CSSUnparsedValue",
-    "kind": "callGlobal",
-    "name": "CSSUnparsedValue"
   },
   {
     "featureId": "css-typed-om",
@@ -8345,12 +7493,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "css-typed-om",
-    "compatKey": "api.CSSVariableReferenceValue",
-    "kind": "callGlobal",
-    "name": "CSSVariableReferenceValue"
-  },
-  {
-    "featureId": "css-typed-om",
     "compatKey": "api.CSSVariableReferenceValue.CSSVariableReferenceValue",
     "kind": "newIdent",
     "name": "CSSVariableReferenceValue"
@@ -8385,12 +7527,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "css-typed-om",
-    "compatKey": "api.StylePropertyMap",
-    "kind": "callGlobal",
-    "name": "StylePropertyMap"
-  },
-  {
-    "featureId": "css-typed-om",
     "compatKey": "api.StylePropertyMap.append",
     "kind": "instanceMember",
     "iface": "StylePropertyMap",
@@ -8416,12 +7552,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "StylePropertyMap",
     "prop": "set"
-  },
-  {
-    "featureId": "css-typed-om",
-    "compatKey": "api.StylePropertyMapReadOnly",
-    "kind": "callGlobal",
-    "name": "StylePropertyMapReadOnly"
   },
   {
     "featureId": "css-typed-om",
@@ -8487,24 +7617,12 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "values"
   },
   {
-    "featureId": "custom-media-queries",
-    "compatKey": "api.CSSCustomMediaRule",
-    "kind": "callGlobal",
-    "name": "CSSCustomMediaRule"
-  },
-  {
     "requiresLibraryDeclaration": true,
     "featureId": "customized-built-in-elements",
     "compatKey": "api.CustomElementRegistry.builtin_element_support",
     "kind": "instanceMember",
     "iface": "CustomElementRegistry",
     "prop": "builtin_element_support"
-  },
-  {
-    "featureId": "data",
-    "compatKey": "api.HTMLDataElement",
-    "kind": "callGlobal",
-    "name": "HTMLDataElement"
   },
   {
     "featureId": "data",
@@ -8515,22 +7633,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "datalist",
-    "compatKey": "api.HTMLDataListElement",
-    "kind": "callGlobal",
-    "name": "HTMLDataListElement"
-  },
-  {
-    "featureId": "datalist",
     "compatKey": "api.HTMLDataListElement.options",
     "kind": "instanceMember",
     "iface": "HTMLDataListElement",
     "prop": "options"
-  },
-  {
-    "featureId": "dataset",
-    "compatKey": "api.DOMStringMap",
-    "kind": "callGlobal",
-    "name": "DOMStringMap"
   },
   {
     "featureId": "dataset",
@@ -8589,12 +7695,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "shadowRootSlotAssignment"
   },
   {
-    "featureId": "dedicated-workers",
-    "compatKey": "api.DedicatedWorkerGlobalScope",
-    "kind": "callGlobal",
-    "name": "DedicatedWorkerGlobalScope"
-  },
-  {
     "ownProperty": true,
     "featureId": "dedicated-workers",
     "compatKey": "api.DedicatedWorkerGlobalScope.close",
@@ -8609,12 +7709,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "DedicatedWorkerGlobalScope",
     "prop": "name"
-  },
-  {
-    "featureId": "dedicated-workers",
-    "compatKey": "api.Worker",
-    "kind": "callGlobal",
-    "name": "Worker"
   },
   {
     "featureId": "dedicated-workers",
@@ -8644,12 +7738,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "Worker",
     "prop": "worker_support"
-  },
-  {
-    "featureId": "dedicated-workers",
-    "compatKey": "api.WorkerGlobalScope",
-    "kind": "callGlobal",
-    "name": "WorkerGlobalScope"
   },
   {
     "requiresLibraryDeclaration": true,
@@ -8702,12 +7790,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "WorkerGlobalScope",
     "prop": "unhandledrejection_event"
-  },
-  {
-    "featureId": "dedicated-workers",
-    "compatKey": "api.WorkerLocation",
-    "kind": "callGlobal",
-    "name": "WorkerLocation"
   },
   {
     "featureId": "dedicated-workers",
@@ -8780,18 +7862,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "toString"
   },
   {
-    "featureId": "dedicated-workers",
-    "compatKey": "api.WorkerNavigator",
-    "kind": "callGlobal",
-    "name": "WorkerNavigator"
-  },
-  {
-    "featureId": "del",
-    "compatKey": "api.HTMLModElement",
-    "kind": "callGlobal",
-    "name": "HTMLModElement"
-  },
-  {
     "featureId": "del",
     "compatKey": "api.HTMLModElement.cite",
     "kind": "instanceMember",
@@ -8804,18 +7874,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "HTMLModElement",
     "prop": "dateTime"
-  },
-  {
-    "featureId": "description-list",
-    "compatKey": "api.HTMLDListElement",
-    "kind": "callGlobal",
-    "name": "HTMLDListElement"
-  },
-  {
-    "featureId": "details",
-    "compatKey": "api.HTMLDetailsElement",
-    "kind": "callGlobal",
-    "name": "HTMLDetailsElement"
   },
   {
     "featureId": "details",
@@ -8852,12 +7910,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "WorkerNavigator",
     "prop": "deviceMemory"
-  },
-  {
-    "featureId": "device-orientation-events",
-    "compatKey": "api.DeviceMotionEvent",
-    "kind": "callGlobal",
-    "name": "DeviceMotionEvent"
   },
   {
     "featureId": "device-orientation-events",
@@ -8902,12 +7954,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "device-orientation-events",
-    "compatKey": "api.DeviceMotionEventAcceleration",
-    "kind": "callGlobal",
-    "name": "DeviceMotionEventAcceleration"
-  },
-  {
-    "featureId": "device-orientation-events",
     "compatKey": "api.DeviceMotionEventAcceleration.x",
     "kind": "instanceMember",
     "iface": "DeviceMotionEventAcceleration",
@@ -8929,12 +7975,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "device-orientation-events",
-    "compatKey": "api.DeviceMotionEventRotationRate",
-    "kind": "callGlobal",
-    "name": "DeviceMotionEventRotationRate"
-  },
-  {
-    "featureId": "device-orientation-events",
     "compatKey": "api.DeviceMotionEventRotationRate.alpha",
     "kind": "instanceMember",
     "iface": "DeviceMotionEventRotationRate",
@@ -8953,12 +7993,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "DeviceMotionEventRotationRate",
     "prop": "gamma"
-  },
-  {
-    "featureId": "device-orientation-events",
-    "compatKey": "api.DeviceOrientationEvent",
-    "kind": "callGlobal",
-    "name": "DeviceOrientationEvent"
   },
   {
     "featureId": "device-orientation-events",
@@ -9023,12 +8057,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "deviceorientationabsolute_event"
   },
   {
-    "featureId": "device-posture",
-    "compatKey": "api.DevicePosture",
-    "kind": "callGlobal",
-    "name": "DevicePosture"
-  },
-  {
     "requiresLibraryDeclaration": true,
     "featureId": "device-posture",
     "compatKey": "api.DevicePosture.change_event",
@@ -9056,12 +8084,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "member",
     "base": "window",
     "prop": "devicePixelRatio"
-  },
-  {
-    "featureId": "dialog",
-    "compatKey": "api.HTMLDialogElement",
-    "kind": "callGlobal",
-    "name": "HTMLDialogElement"
   },
   {
     "requiresLibraryDeclaration": true,
@@ -9120,12 +8142,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "HTMLDialogElement",
     "prop": "closedBy"
-  },
-  {
-    "featureId": "digital-credentials",
-    "compatKey": "api.DigitalCredential",
-    "kind": "callGlobal",
-    "name": "DigitalCredential"
   },
   {
     "featureId": "digital-credentials",
@@ -9188,18 +8204,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "HTMLTextAreaElement",
     "prop": "dirName"
-  },
-  {
-    "featureId": "div",
-    "compatKey": "api.HTMLDivElement",
-    "kind": "callGlobal",
-    "name": "HTMLDivElement"
-  },
-  {
-    "featureId": "document-caretpositionfrompoint",
-    "compatKey": "api.CaretPosition",
-    "kind": "callGlobal",
-    "name": "CaretPosition"
   },
   {
     "featureId": "document-caretpositionfrompoint",
@@ -9265,12 +8269,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "vlinkColor"
   },
   {
-    "featureId": "document-picture-in-picture",
-    "compatKey": "api.DocumentPictureInPicture",
-    "kind": "callGlobal",
-    "name": "DocumentPictureInPicture"
-  },
-  {
     "requiresLibraryDeclaration": true,
     "featureId": "document-picture-in-picture",
     "compatKey": "api.DocumentPictureInPicture.enter_event",
@@ -9291,12 +8289,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "DocumentPictureInPicture",
     "prop": "window"
-  },
-  {
-    "featureId": "document-picture-in-picture",
-    "compatKey": "api.DocumentPictureInPictureEvent",
-    "kind": "callGlobal",
-    "name": "DocumentPictureInPictureEvent"
   },
   {
     "featureId": "document-picture-in-picture",
@@ -9348,12 +8340,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "dom",
-    "compatKey": "api.Attr",
-    "kind": "callGlobal",
-    "name": "Attr"
-  },
-  {
-    "featureId": "dom",
     "compatKey": "api.Attr.localName",
     "kind": "instanceMember",
     "iface": "Attr",
@@ -9393,18 +8379,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "Attr",
     "prop": "value"
-  },
-  {
-    "featureId": "dom",
-    "compatKey": "api.CDATASection",
-    "kind": "callGlobal",
-    "name": "CDATASection"
-  },
-  {
-    "featureId": "dom",
-    "compatKey": "api.CharacterData",
-    "kind": "callGlobal",
-    "name": "CharacterData"
   },
   {
     "featureId": "dom",
@@ -9499,21 +8473,9 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "dom",
-    "compatKey": "api.Comment",
-    "kind": "callGlobal",
-    "name": "Comment"
-  },
-  {
-    "featureId": "dom",
     "compatKey": "api.Comment.Comment",
     "kind": "newIdent",
     "name": "Comment"
-  },
-  {
-    "featureId": "dom",
-    "compatKey": "api.DOMException",
-    "kind": "callGlobal",
-    "name": "DOMException"
   },
   {
     "featureId": "dom",
@@ -9534,12 +8496,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "DOMException",
     "prop": "name"
-  },
-  {
-    "featureId": "dom",
-    "compatKey": "api.DOMImplementation",
-    "kind": "callGlobal",
-    "name": "DOMImplementation"
   },
   {
     "featureId": "dom",
@@ -9564,12 +8520,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "dom",
-    "compatKey": "api.DOMStringList",
-    "kind": "callGlobal",
-    "name": "DOMStringList"
-  },
-  {
-    "featureId": "dom",
     "compatKey": "api.DOMStringList.contains",
     "kind": "instanceMember",
     "iface": "DOMStringList",
@@ -9588,12 +8538,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "DOMStringList",
     "prop": "length"
-  },
-  {
-    "featureId": "dom",
-    "compatKey": "api.DOMTokenList",
-    "kind": "callGlobal",
-    "name": "DOMTokenList"
   },
   {
     "featureId": "dom",
@@ -9715,12 +8659,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "DOMTokenList",
     "prop": "values"
-  },
-  {
-    "featureId": "dom",
-    "compatKey": "api.Document",
-    "kind": "callGlobal",
-    "name": "Document"
   },
   {
     "requiresLibraryDeclaration": true,
@@ -10110,12 +9048,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "dom",
-    "compatKey": "api.DocumentFragment",
-    "kind": "callGlobal",
-    "name": "DocumentFragment"
-  },
-  {
-    "featureId": "dom",
     "compatKey": "api.DocumentFragment.DocumentFragment",
     "kind": "newIdent",
     "name": "DocumentFragment"
@@ -10192,12 +9124,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "dom",
-    "compatKey": "api.DocumentType",
-    "kind": "callGlobal",
-    "name": "DocumentType"
-  },
-  {
-    "featureId": "dom",
     "compatKey": "api.DocumentType.after",
     "kind": "instanceMember",
     "iface": "DocumentType",
@@ -10244,12 +9170,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "DocumentType",
     "prop": "systemId"
-  },
-  {
-    "featureId": "dom",
-    "compatKey": "api.Element",
-    "kind": "callGlobal",
-    "name": "Element"
   },
   {
     "featureId": "dom",
@@ -10645,12 +9565,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "dom",
-    "compatKey": "api.HTMLCollection",
-    "kind": "callGlobal",
-    "name": "HTMLCollection"
-  },
-  {
-    "featureId": "dom",
     "compatKey": "api.HTMLCollection.item",
     "kind": "instanceMember",
     "iface": "HTMLCollection",
@@ -10669,18 +9583,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "HTMLCollection",
     "prop": "namedItem"
-  },
-  {
-    "featureId": "dom",
-    "compatKey": "api.HTMLDocument",
-    "kind": "callGlobal",
-    "name": "HTMLDocument"
-  },
-  {
-    "featureId": "dom",
-    "compatKey": "api.HTMLElement",
-    "kind": "callGlobal",
-    "name": "HTMLElement"
   },
   {
     "requiresLibraryDeclaration": true,
@@ -10756,12 +9658,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "dom",
-    "compatKey": "api.NamedNodeMap",
-    "kind": "callGlobal",
-    "name": "NamedNodeMap"
-  },
-  {
-    "featureId": "dom",
     "compatKey": "api.NamedNodeMap.getNamedItem",
     "kind": "instanceMember",
     "iface": "NamedNodeMap",
@@ -10815,12 +9711,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "NamedNodeMap",
     "prop": "setNamedItemNS"
-  },
-  {
-    "featureId": "dom",
-    "compatKey": "api.Node",
-    "kind": "callGlobal",
-    "name": "Node"
   },
   {
     "featureId": "dom",
@@ -11013,12 +9903,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "dom",
-    "compatKey": "api.NodeIterator",
-    "kind": "callGlobal",
-    "name": "NodeIterator"
-  },
-  {
-    "featureId": "dom",
     "compatKey": "api.NodeIterator.filter",
     "kind": "instanceMember",
     "iface": "NodeIterator",
@@ -11065,12 +9949,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "NodeIterator",
     "prop": "whatToShow"
-  },
-  {
-    "featureId": "dom",
-    "compatKey": "api.NodeList",
-    "kind": "callGlobal",
-    "name": "NodeList"
   },
   {
     "featureId": "dom",
@@ -11122,12 +10000,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "values"
   },
   {
-    "featureId": "dom",
-    "compatKey": "api.ProcessingInstruction",
-    "kind": "callGlobal",
-    "name": "ProcessingInstruction"
-  },
-  {
     "requiresLibraryDeclaration": true,
     "featureId": "dom",
     "compatKey": "api.ProcessingInstruction.doc_xml",
@@ -11141,12 +10013,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "ProcessingInstruction",
     "prop": "target"
-  },
-  {
-    "featureId": "dom",
-    "compatKey": "api.Text",
-    "kind": "callGlobal",
-    "name": "Text"
   },
   {
     "featureId": "dom",
@@ -11167,12 +10033,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "Text",
     "prop": "wholeText"
-  },
-  {
-    "featureId": "dom",
-    "compatKey": "api.TreeWalker",
-    "kind": "callGlobal",
-    "name": "TreeWalker"
   },
   {
     "featureId": "dom",
@@ -11257,18 +10117,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "member",
     "base": "window",
     "prop": "document"
-  },
-  {
-    "featureId": "dom",
-    "compatKey": "api.XMLDocument",
-    "kind": "callGlobal",
-    "name": "XMLDocument"
-  },
-  {
-    "featureId": "dom-geometry",
-    "compatKey": "api.DOMMatrix",
-    "kind": "callGlobal",
-    "name": "DOMMatrix"
   },
   {
     "featureId": "dom-geometry",
@@ -11542,12 +10390,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "DOMMatrix",
     "prop": "worker_support"
-  },
-  {
-    "featureId": "dom-geometry",
-    "compatKey": "api.DOMMatrixReadOnly",
-    "kind": "callGlobal",
-    "name": "DOMMatrixReadOnly"
   },
   {
     "featureId": "dom-geometry",
@@ -11873,12 +10715,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "dom-geometry",
-    "compatKey": "api.DOMPoint",
-    "kind": "callGlobal",
-    "name": "DOMPoint"
-  },
-  {
-    "featureId": "dom-geometry",
     "compatKey": "api.DOMPoint.DOMPoint",
     "kind": "newIdent",
     "name": "DOMPoint"
@@ -11925,12 +10761,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "DOMPoint",
     "prop": "z"
-  },
-  {
-    "featureId": "dom-geometry",
-    "compatKey": "api.DOMPointReadOnly",
-    "kind": "callGlobal",
-    "name": "DOMPointReadOnly"
   },
   {
     "featureId": "dom-geometry",
@@ -11994,12 +10824,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "DOMPointReadOnly",
     "prop": "z"
-  },
-  {
-    "featureId": "dom-geometry",
-    "compatKey": "api.DOMQuad",
-    "kind": "callGlobal",
-    "name": "DOMQuad"
   },
   {
     "featureId": "dom-geometry",
@@ -12073,12 +10897,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "dom-geometry",
-    "compatKey": "api.DOMRect",
-    "kind": "callGlobal",
-    "name": "DOMRect"
-  },
-  {
-    "featureId": "dom-geometry",
     "compatKey": "api.DOMRect.DOMRect",
     "kind": "newIdent",
     "name": "DOMRect"
@@ -12128,12 +10946,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "dom-geometry",
-    "compatKey": "api.DOMRectList",
-    "kind": "callGlobal",
-    "name": "DOMRectList"
-  },
-  {
-    "featureId": "dom-geometry",
     "compatKey": "api.DOMRectList.item",
     "kind": "instanceMember",
     "iface": "DOMRectList",
@@ -12145,12 +10957,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "DOMRectList",
     "prop": "length"
-  },
-  {
-    "featureId": "dom-geometry",
-    "compatKey": "api.DOMRectReadOnly",
-    "kind": "callGlobal",
-    "name": "DOMRectReadOnly"
   },
   {
     "featureId": "dom-geometry",
@@ -12238,12 +11044,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "domparser",
-    "compatKey": "api.DOMParser",
-    "kind": "callGlobal",
-    "name": "DOMParser"
-  },
-  {
-    "featureId": "domparser",
     "compatKey": "api.DOMParser.DOMParser",
     "kind": "newIdent",
     "name": "DOMParser"
@@ -12275,12 +11075,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "SVGAElement",
     "prop": "download"
-  },
-  {
-    "featureId": "draganddrop",
-    "compatKey": "api.DataTransfer",
-    "kind": "callGlobal",
-    "name": "DataTransfer"
   },
   {
     "featureId": "draganddrop",
@@ -12353,12 +11147,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "draganddrop",
-    "compatKey": "api.DataTransferItem",
-    "kind": "callGlobal",
-    "name": "DataTransferItem"
-  },
-  {
-    "featureId": "draganddrop",
     "compatKey": "api.DataTransferItem.getAsFile",
     "kind": "instanceMember",
     "iface": "DataTransferItem",
@@ -12394,12 +11182,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "draganddrop",
-    "compatKey": "api.DataTransferItemList",
-    "kind": "callGlobal",
-    "name": "DataTransferItemList"
-  },
-  {
-    "featureId": "draganddrop",
     "compatKey": "api.DataTransferItemList.add",
     "kind": "instanceMember",
     "iface": "DataTransferItemList",
@@ -12425,12 +11207,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "DataTransferItemList",
     "prop": "remove"
-  },
-  {
-    "featureId": "draganddrop",
-    "compatKey": "api.DragEvent",
-    "kind": "callGlobal",
-    "name": "DragEvent"
   },
   {
     "featureId": "draganddrop",
@@ -12510,12 +11286,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "edit-context",
-    "compatKey": "api.CharacterBoundsUpdateEvent",
-    "kind": "callGlobal",
-    "name": "CharacterBoundsUpdateEvent"
-  },
-  {
-    "featureId": "edit-context",
     "compatKey": "api.CharacterBoundsUpdateEvent.CharacterBoundsUpdateEvent",
     "kind": "newIdent",
     "name": "CharacterBoundsUpdateEvent"
@@ -12533,12 +11303,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "CharacterBoundsUpdateEvent",
     "prop": "rangeStart"
-  },
-  {
-    "featureId": "edit-context",
-    "compatKey": "api.EditContext",
-    "kind": "callGlobal",
-    "name": "EditContext"
   },
   {
     "featureId": "edit-context",
@@ -12672,12 +11436,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "edit-context",
-    "compatKey": "api.TextFormat",
-    "kind": "callGlobal",
-    "name": "TextFormat"
-  },
-  {
-    "featureId": "edit-context",
     "compatKey": "api.TextFormat.TextFormat",
     "kind": "newIdent",
     "name": "TextFormat"
@@ -12712,12 +11470,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "edit-context",
-    "compatKey": "api.TextFormatUpdateEvent",
-    "kind": "callGlobal",
-    "name": "TextFormatUpdateEvent"
-  },
-  {
-    "featureId": "edit-context",
     "compatKey": "api.TextFormatUpdateEvent.TextFormatUpdateEvent",
     "kind": "newIdent",
     "name": "TextFormatUpdateEvent"
@@ -12728,12 +11480,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "TextFormatUpdateEvent",
     "prop": "getTextFormats"
-  },
-  {
-    "featureId": "edit-context",
-    "compatKey": "api.TextUpdateEvent",
-    "kind": "callGlobal",
-    "name": "TextUpdateEvent"
   },
   {
     "featureId": "edit-context",
@@ -12785,12 +11531,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "element-capture",
-    "compatKey": "api.RestrictionTarget",
-    "kind": "callGlobal",
-    "name": "RestrictionTarget"
-  },
-  {
-    "featureId": "element-capture",
     "compatKey": "api.RestrictionTarget.fromElement_static",
     "kind": "callStatic",
     "base": "RestrictionTarget",
@@ -12816,12 +11556,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "Element",
     "prop": "elementTiming"
-  },
-  {
-    "featureId": "element-timing",
-    "compatKey": "api.PerformanceElementTiming",
-    "kind": "callGlobal",
-    "name": "PerformanceElementTiming"
   },
   {
     "featureId": "element-timing",
@@ -12895,12 +11629,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "embed",
-    "compatKey": "api.HTMLEmbedElement",
-    "kind": "callGlobal",
-    "name": "HTMLEmbedElement"
-  },
-  {
-    "featureId": "embed",
     "compatKey": "api.HTMLEmbedElement.getSVGDocument",
     "kind": "instanceMember",
     "iface": "HTMLEmbedElement",
@@ -12966,12 +11694,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "encrypted-media-extensions",
-    "compatKey": "api.MediaEncryptedEvent",
-    "kind": "callGlobal",
-    "name": "MediaEncryptedEvent"
-  },
-  {
-    "featureId": "encrypted-media-extensions",
     "compatKey": "api.MediaEncryptedEvent.MediaEncryptedEvent",
     "kind": "newIdent",
     "name": "MediaEncryptedEvent"
@@ -12992,12 +11714,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "encrypted-media-extensions",
-    "compatKey": "api.MediaKeyMessageEvent",
-    "kind": "callGlobal",
-    "name": "MediaKeyMessageEvent"
-  },
-  {
-    "featureId": "encrypted-media-extensions",
     "compatKey": "api.MediaKeyMessageEvent.MediaKeyMessageEvent",
     "kind": "newIdent",
     "name": "MediaKeyMessageEvent"
@@ -13015,12 +11731,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "MediaKeyMessageEvent",
     "prop": "messageType"
-  },
-  {
-    "featureId": "encrypted-media-extensions",
-    "compatKey": "api.MediaKeySession",
-    "kind": "callGlobal",
-    "name": "MediaKeySession"
   },
   {
     "featureId": "encrypted-media-extensions",
@@ -13103,12 +11813,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "encrypted-media-extensions",
-    "compatKey": "api.MediaKeyStatusMap",
-    "kind": "callGlobal",
-    "name": "MediaKeyStatusMap"
-  },
-  {
-    "featureId": "encrypted-media-extensions",
     "compatKey": "api.MediaKeyStatusMap.@@iterator",
     "kind": "instanceMember",
     "iface": "MediaKeyStatusMap",
@@ -13165,12 +11869,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "encrypted-media-extensions",
-    "compatKey": "api.MediaKeySystemAccess",
-    "kind": "callGlobal",
-    "name": "MediaKeySystemAccess"
-  },
-  {
-    "featureId": "encrypted-media-extensions",
     "compatKey": "api.MediaKeySystemAccess.createMediaKeys",
     "kind": "instanceMember",
     "iface": "MediaKeySystemAccess",
@@ -13189,12 +11887,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "MediaKeySystemAccess",
     "prop": "keySystem"
-  },
-  {
-    "featureId": "encrypted-media-extensions",
-    "compatKey": "api.MediaKeys",
-    "kind": "callGlobal",
-    "name": "MediaKeys"
   },
   {
     "featureId": "encrypted-media-extensions",
@@ -13230,12 +11922,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "HTMLElement",
     "prop": "enterKeyHint"
-  },
-  {
-    "featureId": "event-timing",
-    "compatKey": "api.EventCounts",
-    "kind": "callGlobal",
-    "name": "EventCounts"
   },
   {
     "featureId": "event-timing",
@@ -13302,12 +11988,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "event-timing",
-    "compatKey": "api.PerformanceEventTiming",
-    "kind": "callGlobal",
-    "name": "PerformanceEventTiming"
-  },
-  {
-    "featureId": "event-timing",
     "compatKey": "api.PerformanceEventTiming.cancelable",
     "kind": "instanceMember",
     "iface": "PerformanceEventTiming",
@@ -13350,12 +12030,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "events",
-    "compatKey": "api.CustomEvent",
-    "kind": "callGlobal",
-    "name": "CustomEvent"
-  },
-  {
-    "featureId": "events",
     "compatKey": "api.CustomEvent.CustomEvent",
     "kind": "newIdent",
     "name": "CustomEvent"
@@ -13374,12 +12048,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "CustomEvent",
     "prop": "worker_support"
-  },
-  {
-    "featureId": "events",
-    "compatKey": "api.Event",
-    "kind": "callGlobal",
-    "name": "Event"
   },
   {
     "featureId": "events",
@@ -13474,12 +12142,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "events",
-    "compatKey": "api.EventTarget",
-    "kind": "callGlobal",
-    "name": "EventTarget"
-  },
-  {
-    "featureId": "events",
     "compatKey": "api.EventTarget.EventTarget",
     "kind": "newIdent",
     "name": "EventTarget"
@@ -13548,30 +12210,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "queryCommandValue"
   },
   {
-    "featureId": "ext-blend-minmax",
-    "compatKey": "api.EXT_blend_minmax",
-    "kind": "callGlobal",
-    "name": "EXT_blend_minmax"
-  },
-  {
-    "featureId": "ext-color-buffer-float",
-    "compatKey": "api.EXT_color_buffer_float",
-    "kind": "callGlobal",
-    "name": "EXT_color_buffer_float"
-  },
-  {
-    "featureId": "ext-color-buffer-half-float",
-    "compatKey": "api.EXT_color_buffer_half_float",
-    "kind": "callGlobal",
-    "name": "EXT_color_buffer_half_float"
-  },
-  {
-    "featureId": "ext-disjoint-timer-query",
-    "compatKey": "api.EXT_disjoint_timer_query",
-    "kind": "callGlobal",
-    "name": "EXT_disjoint_timer_query"
-  },
-  {
     "featureId": "ext-disjoint-timer-query",
     "compatKey": "api.EXT_disjoint_timer_query.beginQueryEXT",
     "kind": "instanceMember",
@@ -13628,66 +12266,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "queryCounterEXT"
   },
   {
-    "featureId": "ext-disjoint-timer-query",
-    "compatKey": "api.WebGLTimerQueryEXT",
-    "kind": "callGlobal",
-    "name": "WebGLTimerQueryEXT"
-  },
-  {
-    "featureId": "ext-float-blend",
-    "compatKey": "api.EXT_float_blend",
-    "kind": "callGlobal",
-    "name": "EXT_float_blend"
-  },
-  {
-    "featureId": "ext-frag-depth",
-    "compatKey": "api.EXT_frag_depth",
-    "kind": "callGlobal",
-    "name": "EXT_frag_depth"
-  },
-  {
-    "featureId": "ext-shader-texture-lod",
-    "compatKey": "api.EXT_shader_texture_lod",
-    "kind": "callGlobal",
-    "name": "EXT_shader_texture_lod"
-  },
-  {
-    "featureId": "ext-srgb",
-    "compatKey": "api.EXT_sRGB",
-    "kind": "callGlobal",
-    "name": "EXT_sRGB"
-  },
-  {
-    "featureId": "ext-texture-compression-bptc",
-    "compatKey": "api.EXT_texture_compression_bptc",
-    "kind": "callGlobal",
-    "name": "EXT_texture_compression_bptc"
-  },
-  {
-    "featureId": "ext-texture-compression-rgtc",
-    "compatKey": "api.EXT_texture_compression_rgtc",
-    "kind": "callGlobal",
-    "name": "EXT_texture_compression_rgtc"
-  },
-  {
-    "featureId": "ext-texture-filter-anisotropic",
-    "compatKey": "api.EXT_texture_filter_anisotropic",
-    "kind": "callGlobal",
-    "name": "EXT_texture_filter_anisotropic"
-  },
-  {
-    "featureId": "ext-texture-norm16",
-    "compatKey": "api.EXT_texture_norm16",
-    "kind": "callGlobal",
-    "name": "EXT_texture_norm16"
-  },
-  {
-    "featureId": "external",
-    "compatKey": "api.External",
-    "kind": "callGlobal",
-    "name": "External"
-  },
-  {
     "featureId": "external",
     "compatKey": "api.External.AddSearchProvider",
     "kind": "instanceMember",
@@ -13700,12 +12278,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "External",
     "prop": "IsSearchProviderInstalled"
-  },
-  {
-    "featureId": "eyedropper",
-    "compatKey": "api.EyeDropper",
-    "kind": "callGlobal",
-    "name": "EyeDropper"
   },
   {
     "featureId": "eyedropper",
@@ -13742,12 +12314,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "Document",
     "prop": "featurePolicy"
-  },
-  {
-    "featureId": "feature-policy",
-    "compatKey": "api.FeaturePolicy",
-    "kind": "callGlobal",
-    "name": "FeaturePolicy"
   },
   {
     "requiresLibraryDeclaration": true,
@@ -13791,22 +12357,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "fedcm",
-    "compatKey": "api.IdentityCredential",
-    "kind": "callGlobal",
-    "name": "IdentityCredential"
-  },
-  {
-    "featureId": "fedcm",
     "compatKey": "api.IdentityCredential.token",
     "kind": "instanceMember",
     "iface": "IdentityCredential",
     "prop": "token"
-  },
-  {
-    "featureId": "federated-credentials",
-    "compatKey": "api.FederatedCredential",
-    "kind": "callGlobal",
-    "name": "FederatedCredential"
   },
   {
     "featureId": "federated-credentials",
@@ -13827,12 +12381,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "FederatedCredential",
     "prop": "provider"
-  },
-  {
-    "featureId": "fencedframe",
-    "compatKey": "api.Fence",
-    "kind": "callGlobal",
-    "name": "Fence"
   },
   {
     "featureId": "fencedframe",
@@ -13857,22 +12405,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "fencedframe",
-    "compatKey": "api.FencedFrameConfig",
-    "kind": "callGlobal",
-    "name": "FencedFrameConfig"
-  },
-  {
-    "featureId": "fencedframe",
     "compatKey": "api.FencedFrameConfig.setSharedStorageContext",
     "kind": "instanceMember",
     "iface": "FencedFrameConfig",
     "prop": "setSharedStorageContext"
-  },
-  {
-    "featureId": "fencedframe",
-    "compatKey": "api.HTMLFencedFrameElement",
-    "kind": "callGlobal",
-    "name": "HTMLFencedFrameElement"
   },
   {
     "featureId": "fencedframe",
@@ -13922,12 +12458,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "member",
     "base": "window",
     "prop": "fence"
-  },
-  {
-    "featureId": "fetch",
-    "compatKey": "api.Headers",
-    "kind": "callGlobal",
-    "name": "Headers"
   },
   {
     "featureId": "fetch",
@@ -14027,12 +12557,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "Headers",
     "prop": "values"
-  },
-  {
-    "featureId": "fetch",
-    "compatKey": "api.Request",
-    "kind": "callGlobal",
-    "name": "Request"
   },
   {
     "featureId": "fetch",
@@ -14179,12 +12703,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "Request",
     "prop": "url"
-  },
-  {
-    "featureId": "fetch",
-    "compatKey": "api.Response",
-    "kind": "callGlobal",
-    "name": "Response"
   },
   {
     "featureId": "fetch",
@@ -14392,12 +12910,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "fetchlater",
-    "compatKey": "api.FetchLaterResult",
-    "kind": "callGlobal",
-    "name": "FetchLaterResult"
-  },
-  {
-    "featureId": "fetchlater",
     "compatKey": "api.FetchLaterResult.activated",
     "kind": "instanceMember",
     "iface": "FetchLaterResult",
@@ -14415,12 +12927,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Window.fetchLater",
     "kind": "callGlobal",
     "name": "fetchLater"
-  },
-  {
-    "featureId": "fieldset",
-    "compatKey": "api.HTMLFieldSetElement",
-    "kind": "callGlobal",
-    "name": "HTMLFieldSetElement"
   },
   {
     "featureId": "fieldset",
@@ -14459,22 +12965,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "fieldset",
-    "compatKey": "api.HTMLLegendElement",
-    "kind": "callGlobal",
-    "name": "HTMLLegendElement"
-  },
-  {
-    "featureId": "fieldset",
     "compatKey": "api.HTMLLegendElement.form",
     "kind": "instanceMember",
     "iface": "HTMLLegendElement",
     "prop": "form"
-  },
-  {
-    "featureId": "file",
-    "compatKey": "api.Blob",
-    "kind": "callGlobal",
-    "name": "Blob"
   },
   {
     "featureId": "file",
@@ -14533,12 +13027,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "file",
-    "compatKey": "api.File",
-    "kind": "callGlobal",
-    "name": "File"
-  },
-  {
-    "featureId": "file",
     "compatKey": "api.File.File",
     "kind": "newIdent",
     "name": "File"
@@ -14559,12 +13047,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "file",
-    "compatKey": "api.FileList",
-    "kind": "callGlobal",
-    "name": "FileList"
-  },
-  {
-    "featureId": "file",
     "compatKey": "api.FileList.item",
     "kind": "instanceMember",
     "iface": "FileList",
@@ -14576,12 +13058,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "FileList",
     "prop": "length"
-  },
-  {
-    "featureId": "file",
-    "compatKey": "api.FileReader",
-    "kind": "callGlobal",
-    "name": "FileReader"
   },
   {
     "featureId": "file",
@@ -14696,12 +13172,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "file",
-    "compatKey": "api.FileReaderSync",
-    "kind": "callGlobal",
-    "name": "FileReaderSync"
-  },
-  {
-    "featureId": "file",
     "compatKey": "api.FileReaderSync.FileReaderSync",
     "kind": "newIdent",
     "name": "FileReaderSync"
@@ -14776,12 +13246,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "FileSystemHandle",
     "prop": "requestPermission"
-  },
-  {
-    "featureId": "file-system-access",
-    "compatKey": "api.FileSystemWritableFileStream",
-    "kind": "callGlobal",
-    "name": "FileSystemWritableFileStream"
   },
   {
     "featureId": "file-system-access",
@@ -14877,12 +13341,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "focus-events",
-    "compatKey": "api.FocusEvent",
-    "kind": "callGlobal",
-    "name": "FocusEvent"
-  },
-  {
-    "featureId": "focus-events",
     "compatKey": "api.FocusEvent.FocusEvent",
     "kind": "newIdent",
     "name": "FocusEvent"
@@ -14942,12 +13400,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "font-face",
-    "compatKey": "api.CSSFontFaceRule",
-    "kind": "callGlobal",
-    "name": "CSSFontFaceRule"
-  },
-  {
-    "featureId": "font-face",
     "compatKey": "api.CSSFontFaceRule.style",
     "kind": "instanceMember",
     "iface": "CSSFontFaceRule",
@@ -14959,12 +13411,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "Document",
     "prop": "fonts"
-  },
-  {
-    "featureId": "font-loading",
-    "compatKey": "api.FontFace",
-    "kind": "callGlobal",
-    "name": "FontFace"
   },
   {
     "featureId": "font-loading",
@@ -15064,12 +13510,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "FontFace",
     "prop": "worker_support"
-  },
-  {
-    "featureId": "font-loading",
-    "compatKey": "api.FontFaceSet",
-    "kind": "callGlobal",
-    "name": "FontFaceSet"
   },
   {
     "featureId": "font-loading",
@@ -15203,12 +13643,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "font-loading",
-    "compatKey": "api.FontFaceSetLoadEvent",
-    "kind": "callGlobal",
-    "name": "FontFaceSetLoadEvent"
-  },
-  {
-    "featureId": "font-loading",
     "compatKey": "api.FontFaceSetLoadEvent.FontFaceSetLoadEvent",
     "kind": "newIdent",
     "name": "FontFaceSetLoadEvent"
@@ -15258,12 +13692,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "font-palette",
-    "compatKey": "api.CSSFontPaletteValuesRule",
-    "kind": "callGlobal",
-    "name": "CSSFontPaletteValuesRule"
-  },
-  {
-    "featureId": "font-palette",
     "compatKey": "api.CSSFontPaletteValuesRule.basePalette",
     "kind": "instanceMember",
     "iface": "CSSFontPaletteValuesRule",
@@ -15289,12 +13717,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "CSSFontPaletteValuesRule",
     "prop": "overrideColors"
-  },
-  {
-    "featureId": "font-variant-alternates",
-    "compatKey": "api.CSSFontFeatureValuesMap",
-    "kind": "callGlobal",
-    "name": "CSSFontFeatureValuesMap"
   },
   {
     "featureId": "font-variant-alternates",
@@ -15375,12 +13797,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "font-variant-alternates",
-    "compatKey": "api.CSSFontFeatureValuesRule",
-    "kind": "callGlobal",
-    "name": "CSSFontFeatureValuesRule"
-  },
-  {
-    "featureId": "font-variant-alternates",
     "compatKey": "api.CSSFontFeatureValuesRule.annotation",
     "kind": "instanceMember",
     "iface": "CSSFontFeatureValuesRule",
@@ -15437,12 +13853,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "form",
-    "compatKey": "api.FormDataEvent",
-    "kind": "callGlobal",
-    "name": "FormDataEvent"
-  },
-  {
-    "featureId": "form",
     "compatKey": "api.FormDataEvent.FormDataEvent",
     "kind": "newIdent",
     "name": "FormDataEvent"
@@ -15456,22 +13866,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "form",
-    "compatKey": "api.HTMLFormControlsCollection",
-    "kind": "callGlobal",
-    "name": "HTMLFormControlsCollection"
-  },
-  {
-    "featureId": "form",
     "compatKey": "api.HTMLFormControlsCollection.namedItem",
     "kind": "instanceMember",
     "iface": "HTMLFormControlsCollection",
     "prop": "namedItem"
-  },
-  {
-    "featureId": "form",
-    "compatKey": "api.HTMLFormElement",
-    "kind": "callGlobal",
-    "name": "HTMLFormElement"
   },
   {
     "featureId": "form",
@@ -15611,12 +14009,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "form",
-    "compatKey": "api.SubmitEvent",
-    "kind": "callGlobal",
-    "name": "SubmitEvent"
-  },
-  {
-    "featureId": "form",
     "compatKey": "api.SubmitEvent.SubmitEvent",
     "kind": "newIdent",
     "name": "SubmitEvent"
@@ -15627,12 +14019,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "SubmitEvent",
     "prop": "submitter"
-  },
-  {
-    "featureId": "form-associated-custom-elements",
-    "compatKey": "api.ElementInternals",
-    "kind": "callGlobal",
-    "name": "ElementInternals"
   },
   {
     "featureId": "form-associated-custom-elements",
@@ -15793,12 +14179,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "function",
-    "compatKey": "api.CSSFunctionDeclarations",
-    "kind": "callGlobal",
-    "name": "CSSFunctionDeclarations"
-  },
-  {
-    "featureId": "function",
     "compatKey": "api.CSSFunctionDeclarations.style",
     "kind": "instanceMember",
     "iface": "CSSFunctionDeclarations",
@@ -15806,22 +14186,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "function",
-    "compatKey": "api.CSSFunctionDescriptors",
-    "kind": "callGlobal",
-    "name": "CSSFunctionDescriptors"
-  },
-  {
-    "featureId": "function",
     "compatKey": "api.CSSFunctionDescriptors.result",
     "kind": "instanceMember",
     "iface": "CSSFunctionDescriptors",
     "prop": "result"
-  },
-  {
-    "featureId": "function",
-    "compatKey": "api.CSSFunctionRule",
-    "kind": "callGlobal",
-    "name": "CSSFunctionRule"
   },
   {
     "featureId": "function",
@@ -15843,12 +14211,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "CSSFunctionRule",
     "prop": "returnType"
-  },
-  {
-    "featureId": "gamepad",
-    "compatKey": "api.Gamepad",
-    "kind": "callGlobal",
-    "name": "Gamepad"
   },
   {
     "featureId": "gamepad",
@@ -15901,12 +14263,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "gamepad",
-    "compatKey": "api.GamepadButton",
-    "kind": "callGlobal",
-    "name": "GamepadButton"
-  },
-  {
-    "featureId": "gamepad",
     "compatKey": "api.GamepadButton.pressed",
     "kind": "instanceMember",
     "iface": "GamepadButton",
@@ -15918,12 +14274,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "GamepadButton",
     "prop": "value"
-  },
-  {
-    "featureId": "gamepad",
-    "compatKey": "api.GamepadEvent",
-    "kind": "callGlobal",
-    "name": "GamepadEvent"
   },
   {
     "featureId": "gamepad",
@@ -15968,12 +14318,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "gamepad-haptics",
-    "compatKey": "api.GamepadHapticActuator",
-    "kind": "callGlobal",
-    "name": "GamepadHapticActuator"
-  },
-  {
-    "featureId": "gamepad-haptics",
     "compatKey": "api.GamepadHapticActuator.effects",
     "kind": "instanceMember",
     "iface": "GamepadHapticActuator",
@@ -16015,12 +14359,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "Gamepad",
     "prop": "pose"
-  },
-  {
-    "featureId": "gamepad-vr",
-    "compatKey": "api.GamepadPose",
-    "kind": "callGlobal",
-    "name": "GamepadPose"
   },
   {
     "requiresLibraryDeclaration": true,
@@ -16088,12 +14426,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "geolocation",
-    "compatKey": "api.Geolocation",
-    "kind": "callGlobal",
-    "name": "Geolocation"
-  },
-  {
-    "featureId": "geolocation",
     "compatKey": "api.Geolocation.clearWatch",
     "kind": "instanceMember",
     "iface": "Geolocation",
@@ -16120,12 +14452,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "Geolocation",
     "prop": "watchPosition"
-  },
-  {
-    "featureId": "geolocation",
-    "compatKey": "api.GeolocationCoordinates",
-    "kind": "callGlobal",
-    "name": "GeolocationCoordinates"
   },
   {
     "featureId": "geolocation",
@@ -16193,12 +14519,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "geolocation",
-    "compatKey": "api.GeolocationPosition",
-    "kind": "callGlobal",
-    "name": "GeolocationPosition"
-  },
-  {
-    "featureId": "geolocation",
     "compatKey": "api.GeolocationPosition.coords",
     "kind": "instanceMember",
     "iface": "GeolocationPosition",
@@ -16225,12 +14545,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "GeolocationPosition",
     "prop": "toJSON"
-  },
-  {
-    "featureId": "geolocation",
-    "compatKey": "api.GeolocationPositionError",
-    "kind": "callGlobal",
-    "name": "GeolocationPositionError"
   },
   {
     "featureId": "geolocation",
@@ -16268,12 +14582,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "Permissions",
     "prop": "permission_geolocation"
-  },
-  {
-    "featureId": "geolocation-element",
-    "compatKey": "api.HTMLGeolocationElement",
-    "kind": "callGlobal",
-    "name": "HTMLGeolocationElement"
   },
   {
     "featureId": "geolocation-element",
@@ -16441,12 +14749,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "gyroscope",
-    "compatKey": "api.Gyroscope",
-    "kind": "callGlobal",
-    "name": "Gyroscope"
-  },
-  {
-    "featureId": "gyroscope",
     "compatKey": "api.Gyroscope.Gyroscope",
     "kind": "newIdent",
     "name": "Gyroscope"
@@ -16496,12 +14798,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "hashchange",
-    "compatKey": "api.HashChangeEvent",
-    "kind": "callGlobal",
-    "name": "HashChangeEvent"
-  },
-  {
-    "featureId": "hashchange",
     "compatKey": "api.HashChangeEvent.HashChangeEvent",
     "kind": "newIdent",
     "name": "HashChangeEvent"
@@ -16528,12 +14824,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "hashchange_event"
   },
   {
-    "featureId": "head",
-    "compatKey": "api.HTMLHeadElement",
-    "kind": "callGlobal",
-    "name": "HTMLHeadElement"
-  },
-  {
     "featureId": "heading-offset",
     "compatKey": "api.HTMLElement.headingOffset",
     "kind": "instanceMember",
@@ -16546,12 +14836,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "HTMLElement",
     "prop": "headingReset"
-  },
-  {
-    "featureId": "headings",
-    "compatKey": "api.HTMLHeadingElement",
-    "kind": "callGlobal",
-    "name": "HTMLHeadingElement"
   },
   {
     "requiresLibraryDeclaration": true,
@@ -16567,12 +14851,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "staticMember",
     "base": "CSS",
     "prop": "highlights"
-  },
-  {
-    "featureId": "highlight",
-    "compatKey": "api.Highlight",
-    "kind": "callGlobal",
-    "name": "Highlight"
   },
   {
     "featureId": "highlight",
@@ -16666,12 +14944,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "highlight",
-    "compatKey": "api.HighlightRegistry",
-    "kind": "callGlobal",
-    "name": "HighlightRegistry"
-  },
-  {
-    "featureId": "highlight",
     "compatKey": "api.HighlightRegistry.@@iterator",
     "kind": "instanceMember",
     "iface": "HighlightRegistry",
@@ -16756,12 +15028,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "history",
-    "compatKey": "api.History",
-    "kind": "callGlobal",
-    "name": "History"
-  },
-  {
-    "featureId": "history",
     "compatKey": "api.History.back",
     "kind": "instanceMember",
     "iface": "History",
@@ -16818,12 +15084,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "history",
-    "compatKey": "api.PopStateEvent",
-    "kind": "callGlobal",
-    "name": "PopStateEvent"
-  },
-  {
-    "featureId": "history",
     "compatKey": "api.PopStateEvent.PopStateEvent",
     "kind": "newIdent",
     "name": "PopStateEvent"
@@ -16855,18 +15115,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "member",
     "base": "window",
     "prop": "popstate_event"
-  },
-  {
-    "featureId": "hr",
-    "compatKey": "api.HTMLHRElement",
-    "kind": "callGlobal",
-    "name": "HTMLHRElement"
-  },
-  {
-    "featureId": "html",
-    "compatKey": "api.HTMLHtmlElement",
-    "kind": "callGlobal",
-    "name": "HTMLHtmlElement"
   },
   {
     "featureId": "html-media-capture",
@@ -17102,12 +15350,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "html-setters",
-    "compatKey": "api.TrustedHTMLParserOptions",
-    "kind": "callGlobal",
-    "name": "TrustedHTMLParserOptions"
-  },
-  {
-    "featureId": "html-setters",
     "compatKey": "api.TrustedTypePolicy.createParserOptions",
     "kind": "instanceMember",
     "iface": "TrustedTypePolicy",
@@ -17304,22 +15546,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "html-streaming-setters",
-    "compatKey": "api.TrustedHTMLParserOptions",
-    "kind": "callGlobal",
-    "name": "TrustedHTMLParserOptions"
-  },
-  {
-    "featureId": "html-streaming-setters",
     "compatKey": "api.TrustedTypePolicy.createParserOptions",
     "kind": "instanceMember",
     "iface": "TrustedTypePolicy",
     "prop": "createParserOptions"
-  },
-  {
-    "featureId": "idle-detection",
-    "compatKey": "api.IdleDetector",
-    "kind": "callGlobal",
-    "name": "IdleDetector"
   },
   {
     "featureId": "idle-detection",
@@ -17362,12 +15592,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "IdleDetector",
     "prop": "userState"
-  },
-  {
-    "featureId": "iframe",
-    "compatKey": "api.HTMLIFrameElement",
-    "kind": "callGlobal",
-    "name": "HTMLIFrameElement"
   },
   {
     "featureId": "iframe",
@@ -17445,12 +15669,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "HTMLIFrameElement",
     "prop": "srcdoc"
-  },
-  {
-    "featureId": "image-maps",
-    "compatKey": "api.HTMLAreaElement",
-    "kind": "callGlobal",
-    "name": "HTMLAreaElement"
   },
   {
     "featureId": "image-maps",
@@ -17594,12 +15812,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "image-maps",
-    "compatKey": "api.HTMLMapElement",
-    "kind": "callGlobal",
-    "name": "HTMLMapElement"
-  },
-  {
-    "featureId": "image-maps",
     "compatKey": "api.HTMLMapElement.areas",
     "kind": "instanceMember",
     "iface": "HTMLMapElement",
@@ -17614,12 +15826,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "imagebitmaprenderingcontext",
-    "compatKey": "api.ImageBitmapRenderingContext",
-    "kind": "callGlobal",
-    "name": "ImageBitmapRenderingContext"
-  },
-  {
-    "featureId": "imagebitmaprenderingcontext",
     "compatKey": "api.ImageBitmapRenderingContext.canvas",
     "kind": "instanceMember",
     "iface": "ImageBitmapRenderingContext",
@@ -17631,12 +15837,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "ImageBitmapRenderingContext",
     "prop": "transferFromImageBitmap"
-  },
-  {
-    "featureId": "img",
-    "compatKey": "api.HTMLImageElement",
-    "kind": "callGlobal",
-    "name": "HTMLImageElement"
   },
   {
     "featureId": "img",
@@ -17730,12 +15930,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "import",
-    "compatKey": "api.CSSImportRule",
-    "kind": "callGlobal",
-    "name": "CSSImportRule"
-  },
-  {
-    "featureId": "import",
     "compatKey": "api.CSSImportRule.href",
     "kind": "instanceMember",
     "iface": "CSSImportRule",
@@ -17754,12 +15948,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "CSSImportRule",
     "prop": "styleSheet"
-  },
-  {
-    "featureId": "indexeddb",
-    "compatKey": "api.IDBCursor",
-    "kind": "callGlobal",
-    "name": "IDBCursor"
   },
   {
     "featureId": "indexeddb",
@@ -17841,12 +16029,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "indexeddb",
-    "compatKey": "api.IDBCursorWithValue",
-    "kind": "callGlobal",
-    "name": "IDBCursorWithValue"
-  },
-  {
-    "featureId": "indexeddb",
     "compatKey": "api.IDBCursorWithValue.value",
     "kind": "instanceMember",
     "iface": "IDBCursorWithValue",
@@ -17859,12 +16041,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "IDBCursorWithValue",
     "prop": "worker_support"
-  },
-  {
-    "featureId": "indexeddb",
-    "compatKey": "api.IDBDatabase",
-    "kind": "callGlobal",
-    "name": "IDBDatabase"
   },
   {
     "featureId": "indexeddb",
@@ -17941,12 +16117,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "indexeddb",
-    "compatKey": "api.IDBFactory",
-    "kind": "callGlobal",
-    "name": "IDBFactory"
-  },
-  {
-    "featureId": "indexeddb",
     "compatKey": "api.IDBFactory.cmp",
     "kind": "instanceMember",
     "iface": "IDBFactory",
@@ -17980,12 +16150,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "IDBFactory",
     "prop": "worker_support"
-  },
-  {
-    "featureId": "indexeddb",
-    "compatKey": "api.IDBIndex",
-    "kind": "callGlobal",
-    "name": "IDBIndex"
   },
   {
     "featureId": "indexeddb",
@@ -18081,12 +16245,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "indexeddb",
-    "compatKey": "api.IDBKeyRange",
-    "kind": "callGlobal",
-    "name": "IDBKeyRange"
-  },
-  {
-    "featureId": "indexeddb",
     "compatKey": "api.IDBKeyRange.bound_static",
     "kind": "callStatic",
     "base": "IDBKeyRange",
@@ -18155,12 +16313,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "IDBKeyRange",
     "prop": "worker_support"
-  },
-  {
-    "featureId": "indexeddb",
-    "compatKey": "api.IDBObjectStore",
-    "kind": "callGlobal",
-    "name": "IDBObjectStore"
   },
   {
     "featureId": "indexeddb",
@@ -18304,12 +16456,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "worker_support"
   },
   {
-    "featureId": "indexeddb",
-    "compatKey": "api.IDBOpenDBRequest",
-    "kind": "callGlobal",
-    "name": "IDBOpenDBRequest"
-  },
-  {
     "requiresLibraryDeclaration": true,
     "featureId": "indexeddb",
     "compatKey": "api.IDBOpenDBRequest.blocked_event",
@@ -18332,12 +16478,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "IDBOpenDBRequest",
     "prop": "worker_support"
-  },
-  {
-    "featureId": "indexeddb",
-    "compatKey": "api.IDBRequest",
-    "kind": "callGlobal",
-    "name": "IDBRequest"
   },
   {
     "featureId": "indexeddb",
@@ -18397,12 +16537,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "IDBRequest",
     "prop": "worker_support"
-  },
-  {
-    "featureId": "indexeddb",
-    "compatKey": "api.IDBTransaction",
-    "kind": "callGlobal",
-    "name": "IDBTransaction"
   },
   {
     "featureId": "indexeddb",
@@ -18494,12 +16628,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "indexeddb",
-    "compatKey": "api.IDBVersionChangeEvent",
-    "kind": "callGlobal",
-    "name": "IDBVersionChangeEvent"
-  },
-  {
-    "featureId": "indexeddb",
     "compatKey": "api.IDBVersionChangeEvent.IDBVersionChangeEvent",
     "kind": "newIdent",
     "name": "IDBVersionChangeEvent"
@@ -18527,12 +16655,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "worker_support"
   },
   {
-    "featureId": "indexeddb",
-    "compatKey": "api.indexedDB",
-    "kind": "callGlobal",
-    "name": "indexedDB"
-  },
-  {
     "requiresLibraryDeclaration": true,
     "featureId": "indexeddb",
     "compatKey": "api.indexedDB.worker_support",
@@ -18546,12 +16668,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "HTMLElement",
     "prop": "inert"
-  },
-  {
-    "featureId": "ink",
-    "compatKey": "api.DelegatedInkTrailPresenter",
-    "kind": "callGlobal",
-    "name": "DelegatedInkTrailPresenter"
   },
   {
     "featureId": "ink",
@@ -18569,12 +16685,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "ink",
-    "compatKey": "api.Ink",
-    "kind": "callGlobal",
-    "name": "Ink"
-  },
-  {
-    "featureId": "ink",
     "compatKey": "api.Ink.requestPresenter",
     "kind": "instanceMember",
     "iface": "Ink",
@@ -18586,12 +16696,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "member",
     "base": "navigator",
     "prop": "ink"
-  },
-  {
-    "featureId": "input",
-    "compatKey": "api.HTMLInputElement",
-    "kind": "callGlobal",
-    "name": "HTMLInputElement"
   },
   {
     "featureId": "input",
@@ -18894,12 +16998,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "input-event",
-    "compatKey": "api.InputEvent",
-    "kind": "callGlobal",
-    "name": "InputEvent"
-  },
-  {
-    "featureId": "input-event",
     "compatKey": "api.InputEvent.InputEvent",
     "kind": "newIdent",
     "name": "InputEvent"
@@ -19032,12 +17130,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "insertable-streams",
-    "compatKey": "api.MediaStreamTrackProcessor",
-    "kind": "callGlobal",
-    "name": "MediaStreamTrackProcessor"
-  },
-  {
-    "featureId": "insertable-streams",
     "compatKey": "api.MediaStreamTrackProcessor.MediaStreamTrackProcessor",
     "kind": "newIdent",
     "name": "MediaStreamTrackProcessor"
@@ -19048,12 +17140,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "MediaStreamTrackProcessor",
     "prop": "readable"
-  },
-  {
-    "featureId": "insertable-streams",
-    "compatKey": "api.VideoTrackGenerator",
-    "kind": "callGlobal",
-    "name": "VideoTrackGenerator"
   },
   {
     "featureId": "insertable-streams",
@@ -19081,12 +17167,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "VideoTrackGenerator",
     "prop": "writable"
-  },
-  {
-    "featureId": "install",
-    "compatKey": "api.HTMLInstallElement",
-    "kind": "callGlobal",
-    "name": "HTMLInstallElement"
   },
   {
     "requiresLibraryDeclaration": true,
@@ -19134,12 +17214,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "install",
-    "compatKey": "api.InstallResultEvent",
-    "kind": "callGlobal",
-    "name": "InstallResultEvent"
-  },
-  {
-    "featureId": "install",
     "compatKey": "api.InstallResultEvent.InstallResultEvent",
     "kind": "newIdent",
     "name": "InstallResultEvent"
@@ -19158,12 +17232,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "Permissions",
     "prop": "permission_web-app-installation"
-  },
-  {
-    "featureId": "interaction-contentful-paint",
-    "compatKey": "api.InteractionContentfulPaint",
-    "kind": "callGlobal",
-    "name": "InteractionContentfulPaint"
   },
   {
     "featureId": "interaction-contentful-paint",
@@ -19242,12 +17310,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "interest-invokers",
-    "compatKey": "api.InterestEvent",
-    "kind": "callGlobal",
-    "name": "InterestEvent"
-  },
-  {
-    "featureId": "interest-invokers",
     "compatKey": "api.InterestEvent.InterestEvent",
     "kind": "newIdent",
     "name": "InterestEvent"
@@ -19267,12 +17329,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "SVGAElement",
     "prop": "interestForElement"
-  },
-  {
-    "featureId": "intersection-observer",
-    "compatKey": "api.IntersectionObserver",
-    "kind": "callGlobal",
-    "name": "IntersectionObserver"
   },
   {
     "featureId": "intersection-observer",
@@ -19352,12 +17408,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "intersection-observer",
-    "compatKey": "api.IntersectionObserverEntry",
-    "kind": "callGlobal",
-    "name": "IntersectionObserverEntry"
-  },
-  {
-    "featureId": "intersection-observer",
     "compatKey": "api.IntersectionObserverEntry.IntersectionObserverEntry",
     "kind": "newIdent",
     "name": "IntersectionObserverEntry"
@@ -19420,12 +17470,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "invoker-commands",
-    "compatKey": "api.CommandEvent",
-    "kind": "callGlobal",
-    "name": "CommandEvent"
-  },
-  {
-    "featureId": "invoker-commands",
     "compatKey": "api.CommandEvent.CommandEvent",
     "kind": "newIdent",
     "name": "CommandEvent"
@@ -19475,22 +17519,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "is-input-pending",
-    "compatKey": "api.Scheduling",
-    "kind": "callGlobal",
-    "name": "Scheduling"
-  },
-  {
-    "featureId": "is-input-pending",
     "compatKey": "api.Scheduling.isInputPending",
     "kind": "instanceMember",
     "iface": "Scheduling",
     "prop": "isInputPending"
-  },
-  {
-    "featureId": "is-secure-context",
-    "compatKey": "api.isSecureContext",
-    "kind": "callGlobal",
-    "name": "isSecureContext"
   },
   {
     "requiresLibraryDeclaration": true,
@@ -19531,12 +17563,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "Element",
     "prop": "keyup_event"
-  },
-  {
-    "featureId": "keyboard-events",
-    "compatKey": "api.KeyboardEvent",
-    "kind": "callGlobal",
-    "name": "KeyboardEvent"
   },
   {
     "featureId": "keyboard-events",
@@ -19616,12 +17642,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "keyboard-lock",
-    "compatKey": "api.Keyboard",
-    "kind": "callGlobal",
-    "name": "Keyboard"
-  },
-  {
-    "featureId": "keyboard-lock",
     "compatKey": "api.Keyboard.lock",
     "kind": "instanceMember",
     "iface": "Keyboard",
@@ -19647,12 +17667,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "Keyboard",
     "prop": "getLayoutMap"
-  },
-  {
-    "featureId": "keyboard-map",
-    "compatKey": "api.KeyboardLayoutMap",
-    "kind": "callGlobal",
-    "name": "KeyboardLayoutMap"
   },
   {
     "featureId": "keyboard-map",
@@ -19709,18 +17723,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "KeyboardLayoutMap",
     "prop": "values"
-  },
-  {
-    "featureId": "khr-parallel-shader-compile",
-    "compatKey": "api.KHR_parallel_shader_compile",
-    "kind": "callGlobal",
-    "name": "KHR_parallel_shader_compile"
-  },
-  {
-    "featureId": "label",
-    "compatKey": "api.HTMLLabelElement",
-    "kind": "callGlobal",
-    "name": "HTMLLabelElement"
   },
   {
     "featureId": "label",
@@ -19795,12 +17797,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "languagedetector",
-    "compatKey": "api.LanguageDetector",
-    "kind": "callGlobal",
-    "name": "LanguageDetector"
-  },
-  {
-    "featureId": "languagedetector",
     "compatKey": "api.LanguageDetector.availability_static",
     "kind": "callStatic",
     "base": "LanguageDetector",
@@ -19847,12 +17843,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "LanguageDetector",
     "prop": "measureInputUsage"
-  },
-  {
-    "featureId": "languagemodel",
-    "compatKey": "api.LanguageModel",
-    "kind": "callGlobal",
-    "name": "LanguageModel"
   },
   {
     "featureId": "languagemodel",
@@ -19934,12 +17924,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "largest-contentful-paint",
-    "compatKey": "api.LargestContentfulPaint",
-    "kind": "callGlobal",
-    "name": "LargestContentfulPaint"
-  },
-  {
-    "featureId": "largest-contentful-paint",
     "compatKey": "api.LargestContentfulPaint.element",
     "kind": "instanceMember",
     "iface": "LargestContentfulPaint",
@@ -19989,12 +17973,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "layout-instability",
-    "compatKey": "api.LayoutShift",
-    "kind": "callGlobal",
-    "name": "LayoutShift"
-  },
-  {
-    "featureId": "layout-instability",
     "compatKey": "api.LayoutShift.hadRecentInput",
     "kind": "instanceMember",
     "iface": "LayoutShift",
@@ -20030,12 +18008,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "layout-instability",
-    "compatKey": "api.LayoutShiftAttribution",
-    "kind": "callGlobal",
-    "name": "LayoutShiftAttribution"
-  },
-  {
-    "featureId": "layout-instability",
     "compatKey": "api.LayoutShiftAttribution.currentRect",
     "kind": "instanceMember",
     "iface": "LayoutShiftAttribution",
@@ -20062,12 +18034,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "LayoutShiftAttribution",
     "prop": "toJSON"
-  },
-  {
-    "featureId": "link",
-    "compatKey": "api.HTMLLinkElement",
-    "kind": "callGlobal",
-    "name": "HTMLLinkElement"
   },
   {
     "featureId": "link",
@@ -20141,22 +18107,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "list-elements",
-    "compatKey": "api.HTMLLIElement",
-    "kind": "callGlobal",
-    "name": "HTMLLIElement"
-  },
-  {
-    "featureId": "list-elements",
     "compatKey": "api.HTMLLIElement.value",
     "kind": "instanceMember",
     "iface": "HTMLLIElement",
     "prop": "value"
-  },
-  {
-    "featureId": "list-elements",
-    "compatKey": "api.HTMLOListElement",
-    "kind": "callGlobal",
-    "name": "HTMLOListElement"
   },
   {
     "featureId": "list-elements",
@@ -20180,12 +18134,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "type"
   },
   {
-    "featureId": "list-elements",
-    "compatKey": "api.HTMLUListElement",
-    "kind": "callGlobal",
-    "name": "HTMLUListElement"
-  },
-  {
     "featureId": "loading-lazy",
     "compatKey": "api.HTMLIFrameElement.loading",
     "kind": "instanceMember",
@@ -20205,12 +18153,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "HTMLMediaElement",
     "prop": "loading"
-  },
-  {
-    "featureId": "local-fonts",
-    "compatKey": "api.FontData",
-    "kind": "callGlobal",
-    "name": "FontData"
   },
   {
     "featureId": "local-fonts",
@@ -20286,12 +18228,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "localstorage",
-    "compatKey": "api.Storage",
-    "kind": "callGlobal",
-    "name": "Storage"
-  },
-  {
-    "featureId": "localstorage",
     "compatKey": "api.Storage.clear",
     "kind": "instanceMember",
     "iface": "Storage",
@@ -20331,12 +18267,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "Storage",
     "prop": "setItem"
-  },
-  {
-    "featureId": "localstorage",
-    "compatKey": "api.StorageEvent",
-    "kind": "callGlobal",
-    "name": "StorageEvent"
   },
   {
     "featureId": "localstorage",
@@ -20407,12 +18337,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "Document",
     "prop": "location"
-  },
-  {
-    "featureId": "location",
-    "compatKey": "api.Location",
-    "kind": "callGlobal",
-    "name": "Location"
   },
   {
     "ownProperty": true,
@@ -20535,12 +18459,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "long-animation-frames",
-    "compatKey": "api.PerformanceLongAnimationFrameTiming",
-    "kind": "callGlobal",
-    "name": "PerformanceLongAnimationFrameTiming"
-  },
-  {
-    "featureId": "long-animation-frames",
     "compatKey": "api.PerformanceLongAnimationFrameTiming.blockingDuration",
     "kind": "instanceMember",
     "iface": "PerformanceLongAnimationFrameTiming",
@@ -20580,12 +18498,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "PerformanceLongAnimationFrameTiming",
     "prop": "toJSON"
-  },
-  {
-    "featureId": "long-animation-frames",
-    "compatKey": "api.PerformanceScriptTiming",
-    "kind": "callGlobal",
-    "name": "PerformanceScriptTiming"
   },
   {
     "featureId": "long-animation-frames",
@@ -20666,12 +18578,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "longtasks",
-    "compatKey": "api.PerformanceLongTaskTiming",
-    "kind": "callGlobal",
-    "name": "PerformanceLongTaskTiming"
-  },
-  {
-    "featureId": "longtasks",
     "compatKey": "api.PerformanceLongTaskTiming.attribution",
     "kind": "instanceMember",
     "iface": "PerformanceLongTaskTiming",
@@ -20683,12 +18589,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "PerformanceLongTaskTiming",
     "prop": "toJSON"
-  },
-  {
-    "featureId": "longtasks",
-    "compatKey": "api.TaskAttributionTiming",
-    "kind": "callGlobal",
-    "name": "TaskAttributionTiming"
   },
   {
     "featureId": "longtasks",
@@ -20727,12 +18627,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "magnetometer",
-    "compatKey": "api.Magnetometer",
-    "kind": "callGlobal",
-    "name": "Magnetometer"
-  },
-  {
-    "featureId": "magnetometer",
     "compatKey": "api.Magnetometer.Magnetometer",
     "kind": "newIdent",
     "name": "Magnetometer"
@@ -20768,12 +18662,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "managed-media-source",
-    "compatKey": "api.ManagedMediaSource",
-    "kind": "callGlobal",
-    "name": "ManagedMediaSource"
-  },
-  {
-    "featureId": "managed-media-source",
     "compatKey": "api.ManagedMediaSource.ManagedMediaSource",
     "kind": "newIdent",
     "name": "ManagedMediaSource"
@@ -20802,24 +18690,12 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "streaming"
   },
   {
-    "featureId": "managed-media-source",
-    "compatKey": "api.ManagedSourceBuffer",
-    "kind": "callGlobal",
-    "name": "ManagedSourceBuffer"
-  },
-  {
     "requiresLibraryDeclaration": true,
     "featureId": "managed-media-source",
     "compatKey": "api.ManagedSourceBuffer.bufferedchange_event",
     "kind": "instanceMember",
     "iface": "ManagedSourceBuffer",
     "prop": "bufferedchange_event"
-  },
-  {
-    "featureId": "matchmedia",
-    "compatKey": "api.MediaQueryList",
-    "kind": "callGlobal",
-    "name": "MediaQueryList"
   },
   {
     "requiresLibraryDeclaration": true,
@@ -20853,12 +18729,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "matchmedia",
-    "compatKey": "api.MediaQueryListEvent",
-    "kind": "callGlobal",
-    "name": "MediaQueryListEvent"
-  },
-  {
-    "featureId": "matchmedia",
     "compatKey": "api.MediaQueryListEvent.MediaQueryListEvent",
     "kind": "newIdent",
     "name": "MediaQueryListEvent"
@@ -20889,12 +18759,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Window.matchMedia",
     "kind": "callGlobal",
     "name": "matchMedia"
-  },
-  {
-    "featureId": "mathml",
-    "compatKey": "api.MathMLElement",
-    "kind": "callGlobal",
-    "name": "MathMLElement"
   },
   {
     "featureId": "mathml",
@@ -20947,12 +18811,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "media-capabilities",
-    "compatKey": "api.MediaCapabilities",
-    "kind": "callGlobal",
-    "name": "MediaCapabilities"
-  },
-  {
-    "featureId": "media-capabilities",
     "compatKey": "api.MediaCapabilities.decodingInfo",
     "kind": "instanceMember",
     "iface": "MediaCapabilities",
@@ -20981,22 +18839,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "media-capture",
-    "compatKey": "api.InputDeviceInfo",
-    "kind": "callGlobal",
-    "name": "InputDeviceInfo"
-  },
-  {
-    "featureId": "media-capture",
     "compatKey": "api.InputDeviceInfo.getCapabilities",
     "kind": "instanceMember",
     "iface": "InputDeviceInfo",
     "prop": "getCapabilities"
-  },
-  {
-    "featureId": "media-capture",
-    "compatKey": "api.MediaDeviceInfo",
-    "kind": "callGlobal",
-    "name": "MediaDeviceInfo"
   },
   {
     "featureId": "media-capture",
@@ -21034,12 +18880,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "toJSON"
   },
   {
-    "featureId": "media-capture",
-    "compatKey": "api.MediaDevices",
-    "kind": "callGlobal",
-    "name": "MediaDevices"
-  },
-  {
     "requiresLibraryDeclaration": true,
     "featureId": "media-capture",
     "compatKey": "api.MediaDevices.devicechange_event",
@@ -21067,12 +18907,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "MediaDevices",
     "prop": "getUserMedia"
-  },
-  {
-    "featureId": "media-capture",
-    "compatKey": "api.MediaStream",
-    "kind": "callGlobal",
-    "name": "MediaStream"
   },
   {
     "featureId": "media-capture",
@@ -21158,12 +18992,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "MediaStream",
     "prop": "removetrack_event"
-  },
-  {
-    "featureId": "media-capture",
-    "compatKey": "api.MediaStreamTrack",
-    "kind": "callGlobal",
-    "name": "MediaStreamTrack"
   },
   {
     "featureId": "media-capture",
@@ -21275,12 +19103,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "media-capture",
-    "compatKey": "api.MediaStreamTrackEvent",
-    "kind": "callGlobal",
-    "name": "MediaStreamTrackEvent"
-  },
-  {
-    "featureId": "media-capture",
     "compatKey": "api.MediaStreamTrackEvent.MediaStreamTrackEvent",
     "kind": "newIdent",
     "name": "MediaStreamTrackEvent"
@@ -21298,12 +19120,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "member",
     "base": "navigator",
     "prop": "mediaDevices"
-  },
-  {
-    "featureId": "media-capture",
-    "compatKey": "api.OverconstrainedError",
-    "kind": "callGlobal",
-    "name": "OverconstrainedError"
   },
   {
     "featureId": "media-capture",
@@ -21343,12 +19159,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "media-playback-quality",
-    "compatKey": "api.VideoPlaybackQuality",
-    "kind": "callGlobal",
-    "name": "VideoPlaybackQuality"
-  },
-  {
-    "featureId": "media-playback-quality",
     "compatKey": "api.VideoPlaybackQuality.creationTime",
     "kind": "instanceMember",
     "iface": "VideoPlaybackQuality",
@@ -21370,12 +19180,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "media-session",
-    "compatKey": "api.ChapterInformation",
-    "kind": "callGlobal",
-    "name": "ChapterInformation"
-  },
-  {
-    "featureId": "media-session",
     "compatKey": "api.ChapterInformation.artwork",
     "kind": "instanceMember",
     "iface": "ChapterInformation",
@@ -21394,12 +19198,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "ChapterInformation",
     "prop": "title"
-  },
-  {
-    "featureId": "media-session",
-    "compatKey": "api.MediaMetadata",
-    "kind": "callGlobal",
-    "name": "MediaMetadata"
   },
   {
     "featureId": "media-session",
@@ -21441,12 +19239,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "MediaMetadata",
     "prop": "title"
-  },
-  {
-    "featureId": "media-session",
-    "compatKey": "api.MediaSession",
-    "kind": "callGlobal",
-    "name": "MediaSession"
   },
   {
     "featureId": "media-session",
@@ -21513,12 +19305,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "media-source",
-    "compatKey": "api.BufferedChangeEvent",
-    "kind": "callGlobal",
-    "name": "BufferedChangeEvent"
-  },
-  {
-    "featureId": "media-source",
     "compatKey": "api.BufferedChangeEvent.BufferedChangeEvent",
     "kind": "newIdent",
     "name": "BufferedChangeEvent"
@@ -21543,12 +19329,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "HTMLMediaElement",
     "prop": "srcObject"
-  },
-  {
-    "featureId": "media-source",
-    "compatKey": "api.MediaSource",
-    "kind": "callGlobal",
-    "name": "MediaSource"
   },
   {
     "featureId": "media-source",
@@ -21671,18 +19451,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "MediaSource",
     "prop": "worker_support"
-  },
-  {
-    "featureId": "media-source",
-    "compatKey": "api.MediaSourceHandle",
-    "kind": "callGlobal",
-    "name": "MediaSourceHandle"
-  },
-  {
-    "featureId": "media-source",
-    "compatKey": "api.SourceBuffer",
-    "kind": "callGlobal",
-    "name": "SourceBuffer"
   },
   {
     "featureId": "media-source",
@@ -21816,12 +19584,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "videoTracks"
   },
   {
-    "featureId": "media-source",
-    "compatKey": "api.SourceBufferList",
-    "kind": "callGlobal",
-    "name": "SourceBufferList"
-  },
-  {
     "requiresLibraryDeclaration": true,
     "featureId": "media-source",
     "compatKey": "api.SourceBufferList.addsourcebuffer_event",
@@ -21865,12 +19627,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "HTMLMediaElement",
     "prop": "controller"
-  },
-  {
-    "featureId": "mediacontroller",
-    "compatKey": "api.MediaController",
-    "kind": "callGlobal",
-    "name": "MediaController"
   },
   {
     "featureId": "mediacontroller",
@@ -21992,12 +19748,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "mediastream-recording",
-    "compatKey": "api.BlobEvent",
-    "kind": "callGlobal",
-    "name": "BlobEvent"
-  },
-  {
-    "featureId": "mediastream-recording",
     "compatKey": "api.BlobEvent.BlobEvent",
     "kind": "newIdent",
     "name": "BlobEvent"
@@ -22015,12 +19765,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "BlobEvent",
     "prop": "timecode"
-  },
-  {
-    "featureId": "mediastream-recording",
-    "compatKey": "api.MediaRecorder",
-    "kind": "callGlobal",
-    "name": "MediaRecorder"
   },
   {
     "featureId": "mediastream-recording",
@@ -22161,12 +19905,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "videoBitsPerSecond"
   },
   {
-    "featureId": "menu",
-    "compatKey": "api.HTMLMenuElement",
-    "kind": "callGlobal",
-    "name": "HTMLMenuElement"
-  },
-  {
     "requiresLibraryDeclaration": true,
     "featureId": "messageerror",
     "compatKey": "api.DedicatedWorkerGlobalScope.messageerror_event",
@@ -22215,12 +19953,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "meta",
-    "compatKey": "api.HTMLMetaElement",
-    "kind": "callGlobal",
-    "name": "HTMLMetaElement"
-  },
-  {
-    "featureId": "meta",
     "compatKey": "api.HTMLMetaElement.content",
     "kind": "instanceMember",
     "iface": "HTMLMetaElement",
@@ -22246,12 +19978,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "HTMLMetaElement",
     "prop": "name"
-  },
-  {
-    "featureId": "meter",
-    "compatKey": "api.HTMLMeterElement",
-    "kind": "callGlobal",
-    "name": "HTMLMeterElement"
   },
   {
     "featureId": "meter",
@@ -22301,12 +20027,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "HTMLMeterElement",
     "prop": "value"
-  },
-  {
-    "featureId": "mixin",
-    "compatKey": "api.CSSMixinRule",
-    "kind": "callGlobal",
-    "name": "CSSMixinRule"
   },
   {
     "featureId": "mixin",
@@ -22409,12 +20129,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "HTMLElement",
     "prop": "click"
-  },
-  {
-    "featureId": "mouse-events",
-    "compatKey": "api.MouseEvent",
-    "kind": "callGlobal",
-    "name": "MouseEvent"
   },
   {
     "featureId": "mouse-events",
@@ -22578,12 +20292,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "mouse-events",
-    "compatKey": "api.UIEvent",
-    "kind": "callGlobal",
-    "name": "UIEvent"
-  },
-  {
-    "featureId": "mouse-events",
     "compatKey": "api.UIEvent.UIEvent",
     "kind": "newIdent",
     "name": "UIEvent"
@@ -22622,12 +20330,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "Element",
     "prop": "moveBefore"
-  },
-  {
-    "featureId": "mutation-events",
-    "compatKey": "api.MutationEvent",
-    "kind": "callGlobal",
-    "name": "MutationEvent"
   },
   {
     "requiresLibraryDeclaration": true,
@@ -22679,12 +20381,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "mutationobserver",
-    "compatKey": "api.MutationObserver",
-    "kind": "callGlobal",
-    "name": "MutationObserver"
-  },
-  {
-    "featureId": "mutationobserver",
     "compatKey": "api.MutationObserver.MutationObserver",
     "kind": "newIdent",
     "name": "MutationObserver"
@@ -22709,12 +20405,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "MutationObserver",
     "prop": "takeRecords"
-  },
-  {
-    "featureId": "mutationobserver",
-    "compatKey": "api.MutationRecord",
-    "kind": "callGlobal",
-    "name": "MutationRecord"
   },
   {
     "featureId": "mutationobserver",
@@ -22781,12 +20471,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "namespace",
-    "compatKey": "api.CSSNamespaceRule",
-    "kind": "callGlobal",
-    "name": "CSSNamespaceRule"
-  },
-  {
-    "featureId": "namespace",
     "compatKey": "api.CSSNamespaceRule.namespaceURI",
     "kind": "instanceMember",
     "iface": "CSSNamespaceRule",
@@ -22798,12 +20482,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "CSSNamespaceRule",
     "prop": "prefix"
-  },
-  {
-    "featureId": "navigation",
-    "compatKey": "api.NavigateEvent",
-    "kind": "callGlobal",
-    "name": "NavigateEvent"
   },
   {
     "featureId": "navigation",
@@ -22894,12 +20572,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "NavigateEvent",
     "prop": "userInitiated"
-  },
-  {
-    "featureId": "navigation",
-    "compatKey": "api.Navigation",
-    "kind": "callGlobal",
-    "name": "Navigation"
   },
   {
     "featureId": "navigation",
@@ -23019,12 +20691,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "navigation",
-    "compatKey": "api.NavigationActivation",
-    "kind": "callGlobal",
-    "name": "NavigationActivation"
-  },
-  {
-    "featureId": "navigation",
     "compatKey": "api.NavigationActivation.entry",
     "kind": "instanceMember",
     "iface": "NavigationActivation",
@@ -23046,12 +20712,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "navigation",
-    "compatKey": "api.NavigationCurrentEntryChangeEvent",
-    "kind": "callGlobal",
-    "name": "NavigationCurrentEntryChangeEvent"
-  },
-  {
-    "featureId": "navigation",
     "compatKey": "api.NavigationCurrentEntryChangeEvent.NavigationCurrentEntryChangeEvent",
     "kind": "newIdent",
     "name": "NavigationCurrentEntryChangeEvent"
@@ -23069,12 +20729,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "NavigationCurrentEntryChangeEvent",
     "prop": "navigationType"
-  },
-  {
-    "featureId": "navigation",
-    "compatKey": "api.NavigationDestination",
-    "kind": "callGlobal",
-    "name": "NavigationDestination"
   },
   {
     "featureId": "navigation",
@@ -23117,12 +20771,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "NavigationDestination",
     "prop": "url"
-  },
-  {
-    "featureId": "navigation",
-    "compatKey": "api.NavigationHistoryEntry",
-    "kind": "callGlobal",
-    "name": "NavigationHistoryEntry"
   },
   {
     "requiresLibraryDeclaration": true,
@@ -23176,12 +20824,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "navigation",
-    "compatKey": "api.NavigationTransition",
-    "kind": "callGlobal",
-    "name": "NavigationTransition"
-  },
-  {
-    "featureId": "navigation",
     "compatKey": "api.NavigationTransition.finished",
     "kind": "instanceMember",
     "iface": "NavigationTransition",
@@ -23210,12 +20852,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "navigation-precommit-handlers",
-    "compatKey": "api.NavigationPrecommitController",
-    "kind": "callGlobal",
-    "name": "NavigationPrecommitController"
-  },
-  {
-    "featureId": "navigation-precommit-handlers",
     "compatKey": "api.NavigationPrecommitController.addHandler",
     "kind": "instanceMember",
     "iface": "NavigationPrecommitController",
@@ -23227,12 +20863,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "NavigationPrecommitController",
     "prop": "redirect"
-  },
-  {
-    "featureId": "navigation-timing",
-    "compatKey": "api.PerformanceNavigationTiming",
-    "kind": "callGlobal",
-    "name": "PerformanceNavigationTiming"
   },
   {
     "featureId": "navigation-timing",
@@ -23327,12 +20957,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "navigation-timing-confidence",
-    "compatKey": "api.PerformanceTimingConfidence",
-    "kind": "callGlobal",
-    "name": "PerformanceTimingConfidence"
-  },
-  {
-    "featureId": "navigation-timing-confidence",
     "compatKey": "api.PerformanceTimingConfidence.randomizedTriggerRate",
     "kind": "instanceMember",
     "iface": "PerformanceTimingConfidence",
@@ -23354,22 +20978,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "navigator",
-    "compatKey": "api.Navigator",
-    "kind": "callGlobal",
-    "name": "Navigator"
-  },
-  {
-    "featureId": "navigator",
     "compatKey": "api.Window.navigator",
     "kind": "member",
     "base": "window",
     "prop": "navigator"
-  },
-  {
-    "featureId": "nesting",
-    "compatKey": "api.CSSNestedDeclarations",
-    "kind": "callGlobal",
-    "name": "CSSNestedDeclarations"
   },
   {
     "featureId": "nesting",
@@ -23405,12 +21017,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "member",
     "base": "navigator",
     "prop": "connection"
-  },
-  {
-    "featureId": "network-information",
-    "compatKey": "api.NetworkInformation",
-    "kind": "callGlobal",
-    "name": "NetworkInformation"
   },
   {
     "requiresLibraryDeclaration": true,
@@ -23476,12 +21082,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "Document",
     "prop": "hasUnpartitionedCookieAccess"
-  },
-  {
-    "featureId": "non-cookie-storage-access",
-    "compatKey": "api.StorageAccessHandle",
-    "kind": "callGlobal",
-    "name": "StorageAccessHandle"
   },
   {
     "featureId": "non-cookie-storage-access",
@@ -23559,12 +21159,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "StorageAccessHandle",
     "prop": "sessionStorage"
-  },
-  {
-    "featureId": "notifications",
-    "compatKey": "api.Notification",
-    "kind": "callGlobal",
-    "name": "Notification"
   },
   {
     "featureId": "notifications",
@@ -23745,12 +21339,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "Notification",
     "prop": "worker_support"
-  },
-  {
-    "featureId": "notifications",
-    "compatKey": "api.NotificationEvent",
-    "kind": "callGlobal",
-    "name": "NotificationEvent"
   },
   {
     "featureId": "notifications",
@@ -24253,12 +21841,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "object",
-    "compatKey": "api.HTMLObjectElement",
-    "kind": "callGlobal",
-    "name": "HTMLObjectElement"
-  },
-  {
-    "featureId": "object",
     "compatKey": "api.HTMLObjectElement.contentDocument",
     "kind": "instanceMember",
     "iface": "HTMLObjectElement",
@@ -24326,12 +21908,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "EventTarget",
     "prop": "when"
-  },
-  {
-    "featureId": "observable",
-    "compatKey": "api.Observable",
-    "kind": "callGlobal",
-    "name": "Observable"
   },
   {
     "featureId": "observable",
@@ -24481,12 +22057,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "observable",
-    "compatKey": "api.Subscriber",
-    "kind": "callGlobal",
-    "name": "Subscriber"
-  },
-  {
-    "featureId": "observable",
     "compatKey": "api.Subscriber.active",
     "kind": "instanceMember",
     "iface": "Subscriber",
@@ -24528,54 +22098,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "signal"
   },
   {
-    "featureId": "oes-element-index-uint",
-    "compatKey": "api.OES_element_index_uint",
-    "kind": "callGlobal",
-    "name": "OES_element_index_uint"
-  },
-  {
-    "featureId": "oes-fbo-render-mipmap",
-    "compatKey": "api.OES_fbo_render_mipmap",
-    "kind": "callGlobal",
-    "name": "OES_fbo_render_mipmap"
-  },
-  {
-    "featureId": "oes-standard-derivatives",
-    "compatKey": "api.OES_standard_derivatives",
-    "kind": "callGlobal",
-    "name": "OES_standard_derivatives"
-  },
-  {
-    "featureId": "oes-texture-float",
-    "compatKey": "api.OES_texture_float",
-    "kind": "callGlobal",
-    "name": "OES_texture_float"
-  },
-  {
-    "featureId": "oes-texture-float-linear",
-    "compatKey": "api.OES_texture_float_linear",
-    "kind": "callGlobal",
-    "name": "OES_texture_float_linear"
-  },
-  {
-    "featureId": "oes-texture-half-float",
-    "compatKey": "api.OES_texture_half_float",
-    "kind": "callGlobal",
-    "name": "OES_texture_half_float"
-  },
-  {
-    "featureId": "oes-texture-half-float-linear",
-    "compatKey": "api.OES_texture_half_float_linear",
-    "kind": "callGlobal",
-    "name": "OES_texture_half_float_linear"
-  },
-  {
-    "featureId": "oes-vertex-array-object",
-    "compatKey": "api.OES_vertex_array_object",
-    "kind": "callGlobal",
-    "name": "OES_vertex_array_object"
-  },
-  {
     "featureId": "oes-vertex-array-object",
     "compatKey": "api.OES_vertex_array_object.bindVertexArrayOES",
     "kind": "instanceMember",
@@ -24604,18 +22126,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "isVertexArrayOES"
   },
   {
-    "featureId": "oes-vertex-array-object",
-    "compatKey": "api.WebGLVertexArrayObjectOES",
-    "kind": "callGlobal",
-    "name": "WebGLVertexArrayObjectOES"
-  },
-  {
-    "featureId": "offline-audio-context",
-    "compatKey": "api.OfflineAudioCompletionEvent",
-    "kind": "callGlobal",
-    "name": "OfflineAudioCompletionEvent"
-  },
-  {
     "featureId": "offline-audio-context",
     "compatKey": "api.OfflineAudioCompletionEvent.OfflineAudioCompletionEvent",
     "kind": "newIdent",
@@ -24627,12 +22137,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "OfflineAudioCompletionEvent",
     "prop": "renderedBuffer"
-  },
-  {
-    "featureId": "offline-audio-context",
-    "compatKey": "api.OfflineAudioContext",
-    "kind": "callGlobal",
-    "name": "OfflineAudioContext"
   },
   {
     "featureId": "offline-audio-context",
@@ -24692,12 +22196,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "offscreen-canvas",
-    "compatKey": "api.OffscreenCanvas",
-    "kind": "callGlobal",
-    "name": "OffscreenCanvas"
-  },
-  {
-    "featureId": "offscreen-canvas",
     "compatKey": "api.OffscreenCanvas.OffscreenCanvas",
     "kind": "newIdent",
     "name": "OffscreenCanvas"
@@ -24736,12 +22234,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "OffscreenCanvas",
     "prop": "width"
-  },
-  {
-    "featureId": "offscreen-canvas",
-    "compatKey": "api.OffscreenCanvasRenderingContext2D",
-    "kind": "callGlobal",
-    "name": "OffscreenCanvasRenderingContext2D"
   },
   {
     "featureId": "offscreen-canvas",
@@ -25251,21 +22743,9 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "orientation-sensor",
-    "compatKey": "api.AbsoluteOrientationSensor",
-    "kind": "callGlobal",
-    "name": "AbsoluteOrientationSensor"
-  },
-  {
-    "featureId": "orientation-sensor",
     "compatKey": "api.AbsoluteOrientationSensor.AbsoluteOrientationSensor",
     "kind": "newIdent",
     "name": "AbsoluteOrientationSensor"
-  },
-  {
-    "featureId": "orientation-sensor",
-    "compatKey": "api.OrientationSensor",
-    "kind": "callGlobal",
-    "name": "OrientationSensor"
   },
   {
     "featureId": "orientation-sensor",
@@ -25283,21 +22763,9 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "orientation-sensor",
-    "compatKey": "api.RelativeOrientationSensor",
-    "kind": "callGlobal",
-    "name": "RelativeOrientationSensor"
-  },
-  {
-    "featureId": "orientation-sensor",
     "compatKey": "api.RelativeOrientationSensor.RelativeOrientationSensor",
     "kind": "newIdent",
     "name": "RelativeOrientationSensor"
-  },
-  {
-    "featureId": "orientation-sensor",
-    "compatKey": "api.Sensor",
-    "kind": "callGlobal",
-    "name": "Sensor"
   },
   {
     "requiresLibraryDeclaration": true,
@@ -25360,12 +22828,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "orientation-sensor",
-    "compatKey": "api.SensorErrorEvent",
-    "kind": "callGlobal",
-    "name": "SensorErrorEvent"
-  },
-  {
-    "featureId": "orientation-sensor",
     "compatKey": "api.SensorErrorEvent.SensorErrorEvent",
     "kind": "newIdent",
     "name": "SensorErrorEvent"
@@ -25376,12 +22838,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "SensorErrorEvent",
     "prop": "error"
-  },
-  {
-    "featureId": "origin",
-    "compatKey": "api.Origin",
-    "kind": "callGlobal",
-    "name": "Origin"
   },
   {
     "featureId": "origin",
@@ -25416,12 +22872,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "Origin",
     "prop": "opaque"
-  },
-  {
-    "featureId": "origin-private-file-system",
-    "compatKey": "api.FileSystemDirectoryHandle",
-    "kind": "callGlobal",
-    "name": "FileSystemDirectoryHandle"
   },
   {
     "featureId": "origin-private-file-system",
@@ -25474,12 +22924,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "origin-private-file-system",
-    "compatKey": "api.FileSystemFileHandle",
-    "kind": "callGlobal",
-    "name": "FileSystemFileHandle"
-  },
-  {
-    "featureId": "origin-private-file-system",
     "compatKey": "api.FileSystemFileHandle.createSyncAccessHandle",
     "kind": "instanceMember",
     "iface": "FileSystemFileHandle",
@@ -25491,12 +22935,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "FileSystemFileHandle",
     "prop": "getFile"
-  },
-  {
-    "featureId": "origin-private-file-system",
-    "compatKey": "api.FileSystemHandle",
-    "kind": "callGlobal",
-    "name": "FileSystemHandle"
   },
   {
     "featureId": "origin-private-file-system",
@@ -25518,12 +22956,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "FileSystemHandle",
     "prop": "name"
-  },
-  {
-    "featureId": "origin-private-file-system",
-    "compatKey": "api.FileSystemSyncAccessHandle",
-    "kind": "callGlobal",
-    "name": "FileSystemSyncAccessHandle"
   },
   {
     "featureId": "origin-private-file-system",
@@ -25576,12 +23008,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "output",
-    "compatKey": "api.HTMLOutputElement",
-    "kind": "callGlobal",
-    "name": "HTMLOutputElement"
-  },
-  {
-    "featureId": "output",
     "compatKey": "api.HTMLOutputElement.defaultValue",
     "kind": "instanceMember",
     "iface": "HTMLOutputElement",
@@ -25631,22 +23057,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "ovr-multiview2",
-    "compatKey": "api.OVR_multiview2",
-    "kind": "callGlobal",
-    "name": "OVR_multiview2"
-  },
-  {
-    "featureId": "ovr-multiview2",
     "compatKey": "api.OVR_multiview2.framebufferTextureMultiviewOVR",
     "kind": "instanceMember",
     "iface": "OVR_multiview2",
     "prop": "framebufferTextureMultiviewOVR"
-  },
-  {
-    "featureId": "p",
-    "compatKey": "api.HTMLParagraphElement",
-    "kind": "callGlobal",
-    "name": "HTMLParagraphElement"
   },
   {
     "requiresLibraryDeclaration": true,
@@ -25670,12 +23084,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "Document",
     "prop": "wasDiscarded"
-  },
-  {
-    "featureId": "page-transition-events",
-    "compatKey": "api.PageTransitionEvent",
-    "kind": "callGlobal",
-    "name": "PageTransitionEvent"
   },
   {
     "featureId": "page-transition-events",
@@ -25728,12 +23136,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "page-visibility-state",
-    "compatKey": "api.VisibilityStateEntry",
-    "kind": "callGlobal",
-    "name": "VisibilityStateEntry"
-  },
-  {
-    "featureId": "page-visibility-state",
     "compatKey": "api.VisibilityStateEntry.duration",
     "kind": "instanceMember",
     "iface": "VisibilityStateEntry",
@@ -25766,12 +23168,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "staticMember",
     "base": "CSS",
     "prop": "paintWorklet"
-  },
-  {
-    "featureId": "paint",
-    "compatKey": "api.PaintRenderingContext2D",
-    "kind": "callGlobal",
-    "name": "PaintRenderingContext2D"
   },
   {
     "featureId": "paint",
@@ -26056,12 +23452,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "paint",
-    "compatKey": "api.PaintSize",
-    "kind": "callGlobal",
-    "name": "PaintSize"
-  },
-  {
-    "featureId": "paint",
     "compatKey": "api.PaintSize.height",
     "kind": "instanceMember",
     "iface": "PaintSize",
@@ -26073,12 +23463,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "PaintSize",
     "prop": "width"
-  },
-  {
-    "featureId": "paint",
-    "compatKey": "api.PaintWorkletGlobalScope",
-    "kind": "callGlobal",
-    "name": "PaintWorkletGlobalScope"
   },
   {
     "ownProperty": true,
@@ -26095,12 +23479,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "PaintWorkletGlobalScope",
     "prop": "registerPaint"
-  },
-  {
-    "featureId": "paint-timing",
-    "compatKey": "api.PerformancePaintTiming",
-    "kind": "callGlobal",
-    "name": "PerformancePaintTiming"
   },
   {
     "requiresLibraryDeclaration": true,
@@ -26134,12 +23512,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "password-credentials",
-    "compatKey": "api.PasswordCredential",
-    "kind": "callGlobal",
-    "name": "PasswordCredential"
-  },
-  {
-    "featureId": "password-credentials",
     "compatKey": "api.PasswordCredential.PasswordCredential",
     "kind": "newIdent",
     "name": "PasswordCredential"
@@ -26167,12 +23539,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "payment-handler",
-    "compatKey": "api.CanMakePaymentEvent",
-    "kind": "callGlobal",
-    "name": "CanMakePaymentEvent"
-  },
-  {
-    "featureId": "payment-handler",
     "compatKey": "api.CanMakePaymentEvent.CanMakePaymentEvent",
     "kind": "newIdent",
     "name": "CanMakePaymentEvent"
@@ -26183,12 +23549,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "CanMakePaymentEvent",
     "prop": "respondWith"
-  },
-  {
-    "featureId": "payment-handler",
-    "compatKey": "api.PaymentManager",
-    "kind": "callGlobal",
-    "name": "PaymentManager"
   },
   {
     "featureId": "payment-handler",
@@ -26211,12 +23571,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "PaymentManager",
     "prop": "userHint"
-  },
-  {
-    "featureId": "payment-handler",
-    "compatKey": "api.PaymentRequestEvent",
-    "kind": "callGlobal",
-    "name": "PaymentRequestEvent"
   },
   {
     "featureId": "payment-handler",
@@ -26348,12 +23702,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "payment-request",
-    "compatKey": "api.PaymentMethodChangeEvent",
-    "kind": "callGlobal",
-    "name": "PaymentMethodChangeEvent"
-  },
-  {
-    "featureId": "payment-request",
     "compatKey": "api.PaymentMethodChangeEvent.PaymentMethodChangeEvent",
     "kind": "newIdent",
     "name": "PaymentMethodChangeEvent"
@@ -26371,12 +23719,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "PaymentMethodChangeEvent",
     "prop": "methodName"
-  },
-  {
-    "featureId": "payment-request",
-    "compatKey": "api.PaymentRequest",
-    "kind": "callGlobal",
-    "name": "PaymentRequest"
   },
   {
     "featureId": "payment-request",
@@ -26422,12 +23764,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "payment-request",
-    "compatKey": "api.PaymentRequestUpdateEvent",
-    "kind": "callGlobal",
-    "name": "PaymentRequestUpdateEvent"
-  },
-  {
-    "featureId": "payment-request",
     "compatKey": "api.PaymentRequestUpdateEvent.PaymentRequestUpdateEvent",
     "kind": "newIdent",
     "name": "PaymentRequestUpdateEvent"
@@ -26446,12 +23782,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "PaymentRequestUpdateEvent",
     "prop": "updateWith"
-  },
-  {
-    "featureId": "payment-request",
-    "compatKey": "api.PaymentResponse",
-    "kind": "callGlobal",
-    "name": "PaymentResponse"
   },
   {
     "featureId": "payment-request",
@@ -26554,12 +23884,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "performance",
-    "compatKey": "api.Performance",
-    "kind": "callGlobal",
-    "name": "Performance"
-  },
-  {
-    "featureId": "performance",
     "compatKey": "api.Performance.clearMarks",
     "kind": "instanceMember",
     "iface": "Performance",
@@ -26630,12 +23954,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "performance",
-    "compatKey": "api.PerformanceEntry",
-    "kind": "callGlobal",
-    "name": "PerformanceEntry"
-  },
-  {
-    "featureId": "performance",
     "compatKey": "api.PerformanceEntry.duration",
     "kind": "instanceMember",
     "iface": "PerformanceEntry",
@@ -26679,12 +23997,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "performance",
-    "compatKey": "api.PerformanceMark",
-    "kind": "callGlobal",
-    "name": "PerformanceMark"
-  },
-  {
-    "featureId": "performance",
     "compatKey": "api.PerformanceMark.PerformanceMark",
     "kind": "newIdent",
     "name": "PerformanceMark"
@@ -26698,22 +24010,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "performance",
-    "compatKey": "api.PerformanceMeasure",
-    "kind": "callGlobal",
-    "name": "PerformanceMeasure"
-  },
-  {
-    "featureId": "performance",
     "compatKey": "api.PerformanceMeasure.detail",
     "kind": "instanceMember",
     "iface": "PerformanceMeasure",
     "prop": "detail"
-  },
-  {
-    "featureId": "performance",
-    "compatKey": "api.PerformanceObserver",
-    "kind": "callGlobal",
-    "name": "PerformanceObserver"
   },
   {
     "featureId": "performance",
@@ -26759,12 +24059,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "performance",
-    "compatKey": "api.PerformanceObserverEntryList",
-    "kind": "callGlobal",
-    "name": "PerformanceObserverEntryList"
-  },
-  {
-    "featureId": "performance",
     "compatKey": "api.PerformanceObserverEntryList.getEntries",
     "kind": "instanceMember",
     "iface": "PerformanceObserverEntryList",
@@ -26783,12 +24077,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "PerformanceObserverEntryList",
     "prop": "getEntriesByType"
-  },
-  {
-    "featureId": "performance",
-    "compatKey": "api.performance",
-    "kind": "callGlobal",
-    "name": "performance"
   },
   {
     "requiresLibraryDeclaration": true,
@@ -26814,12 +24102,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "performancetiming",
-    "compatKey": "api.PerformanceNavigation",
-    "kind": "callGlobal",
-    "name": "PerformanceNavigation"
-  },
-  {
-    "featureId": "performancetiming",
     "compatKey": "api.PerformanceNavigation.redirectCount",
     "kind": "instanceMember",
     "iface": "PerformanceNavigation",
@@ -26838,12 +24120,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "PerformanceNavigation",
     "prop": "type"
-  },
-  {
-    "featureId": "performancetiming",
-    "compatKey": "api.PerformanceTiming",
-    "kind": "callGlobal",
-    "name": "PerformanceTiming"
   },
   {
     "featureId": "performancetiming",
@@ -27001,12 +24277,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "periodic-background-sync",
-    "compatKey": "api.PeriodicSyncEvent",
-    "kind": "callGlobal",
-    "name": "PeriodicSyncEvent"
-  },
-  {
-    "featureId": "periodic-background-sync",
     "compatKey": "api.PeriodicSyncEvent.PeriodicSyncEvent",
     "kind": "newIdent",
     "name": "PeriodicSyncEvent"
@@ -27017,12 +24287,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "PeriodicSyncEvent",
     "prop": "tag"
-  },
-  {
-    "featureId": "periodic-background-sync",
-    "compatKey": "api.PeriodicSyncManager",
-    "kind": "callGlobal",
-    "name": "PeriodicSyncManager"
   },
   {
     "featureId": "periodic-background-sync",
@@ -27068,12 +24332,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "permissions"
   },
   {
-    "featureId": "permissions",
-    "compatKey": "api.PermissionStatus",
-    "kind": "callGlobal",
-    "name": "PermissionStatus"
-  },
-  {
     "requiresLibraryDeclaration": true,
     "featureId": "permissions",
     "compatKey": "api.PermissionStatus.change_event",
@@ -27094,12 +24352,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "PermissionStatus",
     "prop": "state"
-  },
-  {
-    "featureId": "permissions",
-    "compatKey": "api.Permissions",
-    "kind": "callGlobal",
-    "name": "Permissions"
   },
   {
     "featureId": "permissions",
@@ -27128,12 +24380,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "HTMLIFrameElement",
     "prop": "allow"
-  },
-  {
-    "featureId": "picture",
-    "compatKey": "api.HTMLPictureElement",
-    "kind": "callGlobal",
-    "name": "HTMLPictureElement"
   },
   {
     "featureId": "picture-in-picture",
@@ -27188,12 +24434,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "picture-in-picture",
-    "compatKey": "api.PictureInPictureEvent",
-    "kind": "callGlobal",
-    "name": "PictureInPictureEvent"
-  },
-  {
-    "featureId": "picture-in-picture",
     "compatKey": "api.PictureInPictureEvent.PictureInPictureEvent",
     "kind": "newIdent",
     "name": "PictureInPictureEvent"
@@ -27204,12 +24444,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "PictureInPictureEvent",
     "prop": "pictureInPictureWindow"
-  },
-  {
-    "featureId": "picture-in-picture",
-    "compatKey": "api.PictureInPictureWindow",
-    "kind": "callGlobal",
-    "name": "PictureInPictureWindow"
   },
   {
     "featureId": "picture-in-picture",
@@ -27376,12 +24610,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "member",
     "base": "navigator",
     "prop": "maxTouchPoints"
-  },
-  {
-    "featureId": "pointer-events-api",
-    "compatKey": "api.PointerEvent",
-    "kind": "callGlobal",
-    "name": "PointerEvent"
   },
   {
     "featureId": "pointer-events-api",
@@ -27597,12 +24825,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "popover",
-    "compatKey": "api.ToggleEvent",
-    "kind": "callGlobal",
-    "name": "ToggleEvent"
-  },
-  {
-    "featureId": "popover",
     "compatKey": "api.ToggleEvent.ToggleEvent",
     "kind": "newIdent",
     "name": "ToggleEvent"
@@ -27636,12 +24858,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "DedicatedWorkerGlobalScope",
     "prop": "postMessage"
-  },
-  {
-    "featureId": "postmessage",
-    "compatKey": "api.MessageEvent",
-    "kind": "callGlobal",
-    "name": "MessageEvent"
   },
   {
     "featureId": "postmessage",
@@ -27713,12 +24929,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "postMessage"
   },
   {
-    "featureId": "pre",
-    "compatKey": "api.HTMLPreElement",
-    "kind": "callGlobal",
-    "name": "HTMLPreElement"
-  },
-  {
     "featureId": "preloading-responsive-images",
     "compatKey": "api.HTMLLinkElement.imageSizes",
     "kind": "instanceMember",
@@ -27741,12 +24951,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "presentation-api",
-    "compatKey": "api.Presentation",
-    "kind": "callGlobal",
-    "name": "Presentation"
-  },
-  {
-    "featureId": "presentation-api",
     "compatKey": "api.Presentation.defaultRequest",
     "kind": "instanceMember",
     "iface": "Presentation",
@@ -27758,12 +24962,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "Presentation",
     "prop": "receiver"
-  },
-  {
-    "featureId": "presentation-api",
-    "compatKey": "api.PresentationAvailability",
-    "kind": "callGlobal",
-    "name": "PresentationAvailability"
   },
   {
     "requiresLibraryDeclaration": true,
@@ -27779,12 +24977,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "PresentationAvailability",
     "prop": "value"
-  },
-  {
-    "featureId": "presentation-api",
-    "compatKey": "api.PresentationConnection",
-    "kind": "callGlobal",
-    "name": "PresentationConnection"
   },
   {
     "featureId": "presentation-api",
@@ -27869,12 +25061,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "presentation-api",
-    "compatKey": "api.PresentationConnectionAvailableEvent",
-    "kind": "callGlobal",
-    "name": "PresentationConnectionAvailableEvent"
-  },
-  {
-    "featureId": "presentation-api",
     "compatKey": "api.PresentationConnectionAvailableEvent.PresentationConnectionAvailableEvent",
     "kind": "newIdent",
     "name": "PresentationConnectionAvailableEvent"
@@ -27885,12 +25071,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "PresentationConnectionAvailableEvent",
     "prop": "connection"
-  },
-  {
-    "featureId": "presentation-api",
-    "compatKey": "api.PresentationConnectionCloseEvent",
-    "kind": "callGlobal",
-    "name": "PresentationConnectionCloseEvent"
   },
   {
     "featureId": "presentation-api",
@@ -27913,12 +25093,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "reason"
   },
   {
-    "featureId": "presentation-api",
-    "compatKey": "api.PresentationConnectionList",
-    "kind": "callGlobal",
-    "name": "PresentationConnectionList"
-  },
-  {
     "requiresLibraryDeclaration": true,
     "featureId": "presentation-api",
     "compatKey": "api.PresentationConnectionList.connectionavailable_event",
@@ -27935,22 +25109,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "presentation-api",
-    "compatKey": "api.PresentationReceiver",
-    "kind": "callGlobal",
-    "name": "PresentationReceiver"
-  },
-  {
-    "featureId": "presentation-api",
     "compatKey": "api.PresentationReceiver.connectionList",
     "kind": "instanceMember",
     "iface": "PresentationReceiver",
     "prop": "connectionList"
-  },
-  {
-    "featureId": "presentation-api",
-    "compatKey": "api.PresentationRequest",
-    "kind": "callGlobal",
-    "name": "PresentationRequest"
   },
   {
     "featureId": "presentation-api",
@@ -28038,12 +25200,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "profiler",
-    "compatKey": "api.Profiler",
-    "kind": "callGlobal",
-    "name": "Profiler"
-  },
-  {
-    "featureId": "profiler",
     "compatKey": "api.Profiler.Profiler",
     "kind": "newIdent",
     "name": "Profiler"
@@ -28068,12 +25224,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "Profiler",
     "prop": "stopped"
-  },
-  {
-    "featureId": "progress",
-    "compatKey": "api.HTMLProgressElement",
-    "kind": "callGlobal",
-    "name": "HTMLProgressElement"
   },
   {
     "featureId": "progress",
@@ -28182,12 +25332,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "updateAdInterestGroups"
   },
   {
-    "featureId": "protected-audience",
-    "compatKey": "api.ProtectedAudience",
-    "kind": "callGlobal",
-    "name": "ProtectedAudience"
-  },
-  {
     "requiresLibraryDeclaration": true,
     "featureId": "protected-audience",
     "compatKey": "api.ProtectedAudience.queryFeatureSupport",
@@ -28213,12 +25357,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "push",
-    "compatKey": "api.PushEvent",
-    "kind": "callGlobal",
-    "name": "PushEvent"
-  },
-  {
-    "featureId": "push",
     "compatKey": "api.PushEvent.PushEvent",
     "kind": "newIdent",
     "name": "PushEvent"
@@ -28229,12 +25367,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "PushEvent",
     "prop": "data"
-  },
-  {
-    "featureId": "push",
-    "compatKey": "api.PushManager",
-    "kind": "callGlobal",
-    "name": "PushManager"
   },
   {
     "featureId": "push",
@@ -28263,12 +25395,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "staticMember",
     "base": "PushManager",
     "prop": "supportedContentEncodings"
-  },
-  {
-    "featureId": "push",
-    "compatKey": "api.PushMessageData",
-    "kind": "callGlobal",
-    "name": "PushMessageData"
   },
   {
     "featureId": "push",
@@ -28304,12 +25430,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "PushMessageData",
     "prop": "text"
-  },
-  {
-    "featureId": "push",
-    "compatKey": "api.PushSubscription",
-    "kind": "callGlobal",
-    "name": "PushSubscription"
   },
   {
     "featureId": "push",
@@ -28355,12 +25475,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "push",
-    "compatKey": "api.PushSubscriptionChangeEvent",
-    "kind": "callGlobal",
-    "name": "PushSubscriptionChangeEvent"
-  },
-  {
-    "featureId": "push",
     "compatKey": "api.PushSubscriptionChangeEvent.PushSubscriptionChangeEvent",
     "kind": "newIdent",
     "name": "PushSubscriptionChangeEvent"
@@ -28378,12 +25492,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "PushSubscriptionChangeEvent",
     "prop": "oldSubscription"
-  },
-  {
-    "featureId": "push",
-    "compatKey": "api.PushSubscriptionOptions",
-    "kind": "callGlobal",
-    "name": "PushSubscriptionOptions"
   },
   {
     "featureId": "push",
@@ -28417,22 +25525,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "push",
-    "compatKey": "api.ServiceWorkerRegistration",
-    "kind": "callGlobal",
-    "name": "ServiceWorkerRegistration"
-  },
-  {
-    "featureId": "push",
     "compatKey": "api.ServiceWorkerRegistration.pushManager",
     "kind": "instanceMember",
     "iface": "ServiceWorkerRegistration",
     "prop": "pushManager"
-  },
-  {
-    "featureId": "q",
-    "compatKey": "api.HTMLQuoteElement",
-    "kind": "callGlobal",
-    "name": "HTMLQuoteElement"
   },
   {
     "featureId": "q",
@@ -28446,12 +25542,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.queueMicrotask",
     "kind": "callGlobal",
     "name": "queueMicrotask"
-  },
-  {
-    "featureId": "readable-byte-streams",
-    "compatKey": "api.ReadableByteStreamController",
-    "kind": "callGlobal",
-    "name": "ReadableByteStreamController"
   },
   {
     "featureId": "readable-byte-streams",
@@ -28490,12 +25580,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "readable-byte-streams",
-    "compatKey": "api.ReadableStreamBYOBReader",
-    "kind": "callGlobal",
-    "name": "ReadableStreamBYOBReader"
-  },
-  {
-    "featureId": "readable-byte-streams",
     "compatKey": "api.ReadableStreamBYOBReader.ReadableStreamBYOBReader",
     "kind": "newIdent",
     "name": "ReadableStreamBYOBReader"
@@ -28527,12 +25611,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "ReadableStreamBYOBReader",
     "prop": "releaseLock"
-  },
-  {
-    "featureId": "readable-byte-streams",
-    "compatKey": "api.ReadableStreamBYOBRequest",
-    "kind": "callGlobal",
-    "name": "ReadableStreamBYOBRequest"
   },
   {
     "featureId": "readable-byte-streams",
@@ -28622,12 +25700,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "region-capture",
-    "compatKey": "api.BrowserCaptureMediaStreamTrack",
-    "kind": "callGlobal",
-    "name": "BrowserCaptureMediaStreamTrack"
-  },
-  {
-    "featureId": "region-capture",
     "compatKey": "api.BrowserCaptureMediaStreamTrack.clone",
     "kind": "instanceMember",
     "iface": "BrowserCaptureMediaStreamTrack",
@@ -28642,12 +25714,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "region-capture",
-    "compatKey": "api.CropTarget",
-    "kind": "callGlobal",
-    "name": "CropTarget"
-  },
-  {
-    "featureId": "region-capture",
     "compatKey": "api.CropTarget.fromElement_static",
     "kind": "callStatic",
     "base": "CropTarget",
@@ -28659,12 +25725,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "callStatic",
     "base": "CSS",
     "prop": "registerProperty"
-  },
-  {
-    "featureId": "registered-custom-properties",
-    "compatKey": "api.CSSPropertyRule",
-    "kind": "callGlobal",
-    "name": "CSSPropertyRule"
   },
   {
     "featureId": "registered-custom-properties",
@@ -28747,12 +25807,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "remote-playback",
-    "compatKey": "api.RemotePlayback",
-    "kind": "callGlobal",
-    "name": "RemotePlayback"
-  },
-  {
-    "featureId": "remote-playback",
     "compatKey": "api.RemotePlayback.cancelWatchAvailability",
     "kind": "instanceMember",
     "iface": "RemotePlayback",
@@ -28805,12 +25859,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "reporting",
-    "compatKey": "api.ReportingObserver",
-    "kind": "callGlobal",
-    "name": "ReportingObserver"
-  },
-  {
-    "featureId": "reporting",
     "compatKey": "api.ReportingObserver.ReportingObserver",
     "kind": "newIdent",
     "name": "ReportingObserver"
@@ -28846,12 +25894,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "reporting-crashes-storage",
-    "compatKey": "api.CrashReportContext",
-    "kind": "callGlobal",
-    "name": "CrashReportContext"
-  },
-  {
-    "featureId": "reporting-crashes-storage",
     "compatKey": "api.CrashReportContext.delete",
     "kind": "instanceMember",
     "iface": "CrashReportContext",
@@ -28877,12 +25919,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "member",
     "base": "window",
     "prop": "crashReport"
-  },
-  {
-    "featureId": "reporting-interventions",
-    "compatKey": "api.InterventionReportBody",
-    "kind": "callGlobal",
-    "name": "InterventionReportBody"
   },
   {
     "requiresLibraryDeclaration": true,
@@ -28997,12 +26033,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "requestidlecallback",
-    "compatKey": "api.IdleDeadline",
-    "kind": "callGlobal",
-    "name": "IdleDeadline"
-  },
-  {
-    "featureId": "requestidlecallback",
     "compatKey": "api.IdleDeadline.didTimeout",
     "kind": "instanceMember",
     "iface": "IdleDeadline",
@@ -29043,12 +26073,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "resize-observer",
-    "compatKey": "api.ResizeObserver",
-    "kind": "callGlobal",
-    "name": "ResizeObserver"
-  },
-  {
-    "featureId": "resize-observer",
     "compatKey": "api.ResizeObserver.ResizeObserver",
     "kind": "newIdent",
     "name": "ResizeObserver"
@@ -29073,12 +26097,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "ResizeObserver",
     "prop": "unobserve"
-  },
-  {
-    "featureId": "resize-observer",
-    "compatKey": "api.ResizeObserverEntry",
-    "kind": "callGlobal",
-    "name": "ResizeObserverEntry"
   },
   {
     "featureId": "resize-observer",
@@ -29114,12 +26132,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "ResizeObserverEntry",
     "prop": "target"
-  },
-  {
-    "featureId": "resize-observer",
-    "compatKey": "api.ResizeObserverSize",
-    "kind": "callGlobal",
-    "name": "ResizeObserverSize"
   },
   {
     "featureId": "resize-observer",
@@ -29177,12 +26189,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "Performance",
     "prop": "setResourceTimingBufferSize"
-  },
-  {
-    "featureId": "resource-timing",
-    "compatKey": "api.PerformanceResourceTiming",
-    "kind": "callGlobal",
-    "name": "PerformanceResourceTiming"
   },
   {
     "featureId": "resource-timing",
@@ -29348,12 +26354,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "sanitizer",
-    "compatKey": "api.Sanitizer",
-    "kind": "callGlobal",
-    "name": "Sanitizer"
-  },
-  {
-    "featureId": "sanitizer",
     "compatKey": "api.Sanitizer.Sanitizer",
     "kind": "newIdent",
     "name": "Sanitizer"
@@ -29437,12 +26437,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "scheduler",
-    "compatKey": "api.Scheduler",
-    "kind": "callGlobal",
-    "name": "Scheduler"
-  },
-  {
-    "featureId": "scheduler",
     "compatKey": "api.Scheduler.postTask",
     "kind": "instanceMember",
     "iface": "Scheduler",
@@ -29454,12 +26448,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "Scheduler",
     "prop": "yield"
-  },
-  {
-    "featureId": "scheduler",
-    "compatKey": "api.TaskController",
-    "kind": "callGlobal",
-    "name": "TaskController"
   },
   {
     "featureId": "scheduler",
@@ -29476,12 +26464,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "scheduler",
-    "compatKey": "api.TaskPriorityChangeEvent",
-    "kind": "callGlobal",
-    "name": "TaskPriorityChangeEvent"
-  },
-  {
-    "featureId": "scheduler",
     "compatKey": "api.TaskPriorityChangeEvent.TaskPriorityChangeEvent",
     "kind": "newIdent",
     "name": "TaskPriorityChangeEvent"
@@ -29492,12 +26474,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "TaskPriorityChangeEvent",
     "prop": "previousPriority"
-  },
-  {
-    "featureId": "scheduler",
-    "compatKey": "api.TaskSignal",
-    "kind": "callGlobal",
-    "name": "TaskSignal"
   },
   {
     "featureId": "scheduler",
@@ -29520,18 +26496,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "TaskSignal",
     "prop": "prioritychange_event"
-  },
-  {
-    "featureId": "scheduler",
-    "compatKey": "api.scheduler",
-    "kind": "callGlobal",
-    "name": "scheduler"
-  },
-  {
-    "featureId": "scope",
-    "compatKey": "api.CSSScopeRule",
-    "kind": "callGlobal",
-    "name": "CSSScopeRule"
   },
   {
     "featureId": "scope",
@@ -29590,12 +26554,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "screen",
-    "compatKey": "api.Screen",
-    "kind": "callGlobal",
-    "name": "Screen"
-  },
-  {
-    "featureId": "screen",
     "compatKey": "api.Screen.availHeight",
     "kind": "instanceMember",
     "iface": "Screen",
@@ -29638,12 +26596,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "screen-capture",
-    "compatKey": "api.CaptureController",
-    "kind": "callGlobal",
-    "name": "CaptureController"
-  },
-  {
-    "featureId": "screen-capture",
     "compatKey": "api.CaptureController.CaptureController",
     "kind": "newIdent",
     "name": "CaptureController"
@@ -29668,12 +26620,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "Screen",
     "prop": "orientation"
-  },
-  {
-    "featureId": "screen-orientation",
-    "compatKey": "api.ScreenOrientation",
-    "kind": "callGlobal",
-    "name": "ScreenOrientation"
   },
   {
     "featureId": "screen-orientation",
@@ -29728,22 +26674,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "screen-wake-lock",
-    "compatKey": "api.WakeLock",
-    "kind": "callGlobal",
-    "name": "WakeLock"
-  },
-  {
-    "featureId": "screen-wake-lock",
     "compatKey": "api.WakeLock.request",
     "kind": "instanceMember",
     "iface": "WakeLock",
     "prop": "request"
-  },
-  {
-    "featureId": "screen-wake-lock",
-    "compatKey": "api.WakeLockSentinel",
-    "kind": "callGlobal",
-    "name": "WakeLockSentinel"
   },
   {
     "featureId": "screen-wake-lock",
@@ -29773,12 +26707,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "WakeLockSentinel",
     "prop": "type"
-  },
-  {
-    "featureId": "script",
-    "compatKey": "api.HTMLScriptElement",
-    "kind": "callGlobal",
-    "name": "HTMLScriptElement"
   },
   {
     "featureId": "script",
@@ -29845,12 +26773,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "scroll-driven-animations",
-    "compatKey": "api.ScrollTimeline",
-    "kind": "callGlobal",
-    "name": "ScrollTimeline"
-  },
-  {
-    "featureId": "scroll-driven-animations",
     "compatKey": "api.ScrollTimeline.ScrollTimeline",
     "kind": "newIdent",
     "name": "ScrollTimeline"
@@ -29868,12 +26790,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "ScrollTimeline",
     "prop": "source"
-  },
-  {
-    "featureId": "scroll-driven-animations",
-    "compatKey": "api.ViewTimeline",
-    "kind": "callGlobal",
-    "name": "ViewTimeline"
   },
   {
     "featureId": "scroll-driven-animations",
@@ -30068,12 +26984,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "scroll-snap-events",
-    "compatKey": "api.SnapEvent",
-    "kind": "callGlobal",
-    "name": "SnapEvent"
-  },
-  {
-    "featureId": "scroll-snap-events",
     "compatKey": "api.SnapEvent.SnapEvent",
     "kind": "newIdent",
     "name": "SnapEvent"
@@ -30114,18 +27024,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "fragmentDirective"
   },
   {
-    "featureId": "scroll-to-text-fragment",
-    "compatKey": "api.FragmentDirective",
-    "kind": "callGlobal",
-    "name": "FragmentDirective"
-  },
-  {
-    "featureId": "scroll-triggered-animations",
-    "compatKey": "api.AnimationTrigger",
-    "kind": "callGlobal",
-    "name": "AnimationTrigger"
-  },
-  {
     "requiresLibraryDeclaration": true,
     "featureId": "scrollend",
     "compatKey": "api.Document.scrollend_event",
@@ -30150,12 +27048,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "select",
-    "compatKey": "api.HTMLOptGroupElement",
-    "kind": "callGlobal",
-    "name": "HTMLOptGroupElement"
-  },
-  {
-    "featureId": "select",
     "compatKey": "api.HTMLOptGroupElement.disabled",
     "kind": "instanceMember",
     "iface": "HTMLOptGroupElement",
@@ -30167,12 +27059,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "HTMLOptGroupElement",
     "prop": "label"
-  },
-  {
-    "featureId": "select",
-    "compatKey": "api.HTMLOptionElement",
-    "kind": "callGlobal",
-    "name": "HTMLOptionElement"
   },
   {
     "featureId": "select",
@@ -30238,12 +27124,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "select",
-    "compatKey": "api.HTMLOptionsCollection",
-    "kind": "callGlobal",
-    "name": "HTMLOptionsCollection"
-  },
-  {
-    "featureId": "select",
     "compatKey": "api.HTMLOptionsCollection.add",
     "kind": "instanceMember",
     "iface": "HTMLOptionsCollection",
@@ -30269,12 +27149,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "HTMLOptionsCollection",
     "prop": "selectedIndex"
-  },
-  {
-    "featureId": "select",
-    "compatKey": "api.HTMLSelectElement",
-    "kind": "callGlobal",
-    "name": "HTMLSelectElement"
   },
   {
     "featureId": "select",
@@ -30404,12 +27278,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "selection-api",
-    "compatKey": "api.AbstractRange",
-    "kind": "callGlobal",
-    "name": "AbstractRange"
-  },
-  {
-    "featureId": "selection-api",
     "compatKey": "api.AbstractRange.collapsed",
     "kind": "instanceMember",
     "iface": "AbstractRange",
@@ -30474,12 +27342,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "Node",
     "prop": "selectstart_event"
-  },
-  {
-    "featureId": "selection-api",
-    "compatKey": "api.Range",
-    "kind": "callGlobal",
-    "name": "Range"
   },
   {
     "featureId": "selection-api",
@@ -30692,12 +27554,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "selection-api",
-    "compatKey": "api.Selection",
-    "kind": "callGlobal",
-    "name": "Selection"
-  },
-  {
-    "featureId": "selection-api",
     "compatKey": "api.Selection.addRange",
     "kind": "instanceMember",
     "iface": "Selection",
@@ -30866,12 +27722,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "selection-api",
-    "compatKey": "api.StaticRange",
-    "kind": "callGlobal",
-    "name": "StaticRange"
-  },
-  {
-    "featureId": "selection-api",
     "compatKey": "api.StaticRange.StaticRange",
     "kind": "newIdent",
     "name": "StaticRange"
@@ -30933,12 +27783,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "serial",
-    "compatKey": "api.Serial",
-    "kind": "callGlobal",
-    "name": "Serial"
-  },
-  {
-    "featureId": "serial",
     "compatKey": "api.Serial.getPorts",
     "kind": "instanceMember",
     "iface": "Serial",
@@ -30950,12 +27794,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "Serial",
     "prop": "requestPort"
-  },
-  {
-    "featureId": "serial",
-    "compatKey": "api.SerialPort",
-    "kind": "callGlobal",
-    "name": "SerialPort"
   },
   {
     "featureId": "serial",
@@ -31053,12 +27891,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "server-sent-events",
-    "compatKey": "api.EventSource",
-    "kind": "callGlobal",
-    "name": "EventSource"
-  },
-  {
-    "featureId": "server-sent-events",
     "compatKey": "api.EventSource.EventSource",
     "kind": "newIdent",
     "name": "EventSource"
@@ -31132,12 +27964,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "server-timing",
-    "compatKey": "api.PerformanceServerTiming",
-    "kind": "callGlobal",
-    "name": "PerformanceServerTiming"
-  },
-  {
-    "featureId": "server-timing",
     "compatKey": "api.PerformanceServerTiming.description",
     "kind": "instanceMember",
     "iface": "PerformanceServerTiming",
@@ -31163,12 +27989,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "PerformanceServerTiming",
     "prop": "toJSON"
-  },
-  {
-    "featureId": "service-workers",
-    "compatKey": "api.Cache",
-    "kind": "callGlobal",
-    "name": "Cache"
   },
   {
     "featureId": "service-workers",
@@ -31229,12 +28049,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "service-workers",
-    "compatKey": "api.CacheStorage",
-    "kind": "callGlobal",
-    "name": "CacheStorage"
-  },
-  {
-    "featureId": "service-workers",
     "compatKey": "api.CacheStorage.delete",
     "kind": "instanceMember",
     "iface": "CacheStorage",
@@ -31286,12 +28100,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "service-workers",
-    "compatKey": "api.Client",
-    "kind": "callGlobal",
-    "name": "Client"
-  },
-  {
-    "featureId": "service-workers",
     "compatKey": "api.Client.frameType",
     "kind": "instanceMember",
     "iface": "Client",
@@ -31327,12 +28135,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "service-workers",
-    "compatKey": "api.Clients",
-    "kind": "callGlobal",
-    "name": "Clients"
-  },
-  {
-    "featureId": "service-workers",
     "compatKey": "api.Clients.claim",
     "kind": "instanceMember",
     "iface": "Clients",
@@ -31361,12 +28163,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "service-workers",
-    "compatKey": "api.ExtendableEvent",
-    "kind": "callGlobal",
-    "name": "ExtendableEvent"
-  },
-  {
-    "featureId": "service-workers",
     "compatKey": "api.ExtendableEvent.ExtendableEvent",
     "kind": "newIdent",
     "name": "ExtendableEvent"
@@ -31377,12 +28173,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "ExtendableEvent",
     "prop": "waitUntil"
-  },
-  {
-    "featureId": "service-workers",
-    "compatKey": "api.ExtendableMessageEvent",
-    "kind": "callGlobal",
-    "name": "ExtendableMessageEvent"
   },
   {
     "featureId": "service-workers",
@@ -31424,12 +28214,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "ExtendableMessageEvent",
     "prop": "source"
-  },
-  {
-    "featureId": "service-workers",
-    "compatKey": "api.FetchEvent",
-    "kind": "callGlobal",
-    "name": "FetchEvent"
   },
   {
     "featureId": "service-workers",
@@ -31481,12 +28265,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "service-workers",
-    "compatKey": "api.NavigationPreloadManager",
-    "kind": "callGlobal",
-    "name": "NavigationPreloadManager"
-  },
-  {
-    "featureId": "service-workers",
     "compatKey": "api.NavigationPreloadManager.disable",
     "kind": "instanceMember",
     "iface": "NavigationPreloadManager",
@@ -31522,12 +28300,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "service-workers",
-    "compatKey": "api.ServiceWorker",
-    "kind": "callGlobal",
-    "name": "ServiceWorker"
-  },
-  {
-    "featureId": "service-workers",
     "compatKey": "api.ServiceWorker.postMessage",
     "kind": "instanceMember",
     "iface": "ServiceWorker",
@@ -31554,12 +28326,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "ServiceWorker",
     "prop": "statechange_event"
-  },
-  {
-    "featureId": "service-workers",
-    "compatKey": "api.ServiceWorkerContainer",
-    "kind": "callGlobal",
-    "name": "ServiceWorkerContainer"
   },
   {
     "featureId": "service-workers",
@@ -31626,12 +28392,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "ServiceWorkerContainer",
     "prop": "worker_support"
-  },
-  {
-    "featureId": "service-workers",
-    "compatKey": "api.ServiceWorkerGlobalScope",
-    "kind": "callGlobal",
-    "name": "ServiceWorkerGlobalScope"
   },
   {
     "requiresLibraryDeclaration": true,
@@ -31763,12 +28523,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "service-workers",
-    "compatKey": "api.WindowClient",
-    "kind": "callGlobal",
-    "name": "WindowClient"
-  },
-  {
-    "featureId": "service-workers",
     "compatKey": "api.WindowClient.ancestorOrigins",
     "kind": "instanceMember",
     "iface": "WindowClient",
@@ -31810,12 +28564,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "serviceWorker"
   },
   {
-    "featureId": "service-workers",
-    "compatKey": "api.caches",
-    "kind": "callGlobal",
-    "name": "caches"
-  },
-  {
     "requiresLibraryDeclaration": true,
     "featureId": "service-workers",
     "compatKey": "api.caches.secure_context_required",
@@ -31830,12 +28578,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "caches",
     "prop": "worker_support"
-  },
-  {
-    "featureId": "service-workers-static-routes",
-    "compatKey": "api.InstallEvent",
-    "kind": "callGlobal",
-    "name": "InstallEvent"
   },
   {
     "featureId": "service-workers-static-routes",
@@ -31966,12 +28708,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "shadow-dom",
-    "compatKey": "api.ShadowRoot",
-    "kind": "callGlobal",
-    "name": "ShadowRoot"
-  },
-  {
-    "featureId": "shadow-dom",
     "compatKey": "api.ShadowRoot.clonable",
     "kind": "instanceMember",
     "iface": "ShadowRoot",
@@ -32041,12 +28777,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "HTMLImageElement",
     "prop": "sharedStorageWritable"
-  },
-  {
-    "featureId": "shared-storage",
-    "compatKey": "api.SharedStorage",
-    "kind": "callGlobal",
-    "name": "SharedStorage"
   },
   {
     "requiresLibraryDeclaration": true,
@@ -32121,12 +28851,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "worklet"
   },
   {
-    "featureId": "shared-storage",
-    "compatKey": "api.SharedStorageWorklet",
-    "kind": "callGlobal",
-    "name": "SharedStorageWorklet"
-  },
-  {
     "requiresLibraryDeclaration": true,
     "featureId": "shared-storage",
     "compatKey": "api.SharedStorageWorklet.run",
@@ -32141,12 +28865,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "SharedStorageWorklet",
     "prop": "selectURL"
-  },
-  {
-    "featureId": "shared-storage",
-    "compatKey": "api.SharedStorageWorkletGlobalScope",
-    "kind": "callGlobal",
-    "name": "SharedStorageWorkletGlobalScope"
   },
   {
     "requiresLibraryDeclaration": true,
@@ -32181,21 +28899,9 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "shared-storage-locks",
-    "compatKey": "api.SharedStorageAppendMethod",
-    "kind": "callGlobal",
-    "name": "SharedStorageAppendMethod"
-  },
-  {
-    "featureId": "shared-storage-locks",
     "compatKey": "api.SharedStorageAppendMethod.SharedStorageAppendMethod",
     "kind": "newIdent",
     "name": "SharedStorageAppendMethod"
-  },
-  {
-    "featureId": "shared-storage-locks",
-    "compatKey": "api.SharedStorageClearMethod",
-    "kind": "callGlobal",
-    "name": "SharedStorageClearMethod"
   },
   {
     "featureId": "shared-storage-locks",
@@ -32205,39 +28911,15 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "shared-storage-locks",
-    "compatKey": "api.SharedStorageDeleteMethod",
-    "kind": "callGlobal",
-    "name": "SharedStorageDeleteMethod"
-  },
-  {
-    "featureId": "shared-storage-locks",
     "compatKey": "api.SharedStorageDeleteMethod.SharedStorageDeleteMethod",
     "kind": "newIdent",
     "name": "SharedStorageDeleteMethod"
   },
   {
     "featureId": "shared-storage-locks",
-    "compatKey": "api.SharedStorageModifierMethod",
-    "kind": "callGlobal",
-    "name": "SharedStorageModifierMethod"
-  },
-  {
-    "featureId": "shared-storage-locks",
-    "compatKey": "api.SharedStorageSetMethod",
-    "kind": "callGlobal",
-    "name": "SharedStorageSetMethod"
-  },
-  {
-    "featureId": "shared-storage-locks",
     "compatKey": "api.SharedStorageSetMethod.SharedStorageSetMethod",
     "kind": "newIdent",
     "name": "SharedStorageSetMethod"
-  },
-  {
-    "featureId": "shared-workers",
-    "compatKey": "api.SharedWorker",
-    "kind": "callGlobal",
-    "name": "SharedWorker"
   },
   {
     "featureId": "shared-workers",
@@ -32259,12 +28941,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "SharedWorker",
     "prop": "port"
-  },
-  {
-    "featureId": "shared-workers",
-    "compatKey": "api.SharedWorkerGlobalScope",
-    "kind": "callGlobal",
-    "name": "SharedWorkerGlobalScope"
   },
   {
     "ownProperty": true,
@@ -32332,12 +29008,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "slot",
-    "compatKey": "api.HTMLSlotElement",
-    "kind": "callGlobal",
-    "name": "HTMLSlotElement"
-  },
-  {
-    "featureId": "slot",
     "compatKey": "api.HTMLSlotElement.assignedElements",
     "kind": "instanceMember",
     "iface": "HTMLSlotElement",
@@ -32388,30 +29058,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "smil-svg-animations",
-    "compatKey": "api.SVGAnimateElement",
-    "kind": "callGlobal",
-    "name": "SVGAnimateElement"
-  },
-  {
-    "featureId": "smil-svg-animations",
-    "compatKey": "api.SVGAnimateMotionElement",
-    "kind": "callGlobal",
-    "name": "SVGAnimateMotionElement"
-  },
-  {
-    "featureId": "smil-svg-animations",
-    "compatKey": "api.SVGAnimateTransformElement",
-    "kind": "callGlobal",
-    "name": "SVGAnimateTransformElement"
-  },
-  {
-    "featureId": "smil-svg-animations",
-    "compatKey": "api.SVGAnimatedAngle",
-    "kind": "callGlobal",
-    "name": "SVGAnimatedAngle"
-  },
-  {
-    "featureId": "smil-svg-animations",
     "compatKey": "api.SVGAnimatedAngle.animVal",
     "kind": "instanceMember",
     "iface": "SVGAnimatedAngle",
@@ -32423,12 +29069,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "SVGAnimatedAngle",
     "prop": "baseVal"
-  },
-  {
-    "featureId": "smil-svg-animations",
-    "compatKey": "api.SVGAnimatedBoolean",
-    "kind": "callGlobal",
-    "name": "SVGAnimatedBoolean"
   },
   {
     "featureId": "smil-svg-animations",
@@ -32446,12 +29086,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "smil-svg-animations",
-    "compatKey": "api.SVGAnimatedEnumeration",
-    "kind": "callGlobal",
-    "name": "SVGAnimatedEnumeration"
-  },
-  {
-    "featureId": "smil-svg-animations",
     "compatKey": "api.SVGAnimatedEnumeration.animVal",
     "kind": "instanceMember",
     "iface": "SVGAnimatedEnumeration",
@@ -32463,12 +29097,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "SVGAnimatedEnumeration",
     "prop": "baseVal"
-  },
-  {
-    "featureId": "smil-svg-animations",
-    "compatKey": "api.SVGAnimatedInteger",
-    "kind": "callGlobal",
-    "name": "SVGAnimatedInteger"
   },
   {
     "featureId": "smil-svg-animations",
@@ -32486,12 +29114,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "smil-svg-animations",
-    "compatKey": "api.SVGAnimatedLength",
-    "kind": "callGlobal",
-    "name": "SVGAnimatedLength"
-  },
-  {
-    "featureId": "smil-svg-animations",
     "compatKey": "api.SVGAnimatedLength.animVal",
     "kind": "instanceMember",
     "iface": "SVGAnimatedLength",
@@ -32503,12 +29125,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "SVGAnimatedLength",
     "prop": "baseVal"
-  },
-  {
-    "featureId": "smil-svg-animations",
-    "compatKey": "api.SVGAnimatedLengthList",
-    "kind": "callGlobal",
-    "name": "SVGAnimatedLengthList"
   },
   {
     "featureId": "smil-svg-animations",
@@ -32526,12 +29142,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "smil-svg-animations",
-    "compatKey": "api.SVGAnimatedNumber",
-    "kind": "callGlobal",
-    "name": "SVGAnimatedNumber"
-  },
-  {
-    "featureId": "smil-svg-animations",
     "compatKey": "api.SVGAnimatedNumber.animVal",
     "kind": "instanceMember",
     "iface": "SVGAnimatedNumber",
@@ -32543,12 +29153,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "SVGAnimatedNumber",
     "prop": "baseVal"
-  },
-  {
-    "featureId": "smil-svg-animations",
-    "compatKey": "api.SVGAnimatedNumberList",
-    "kind": "callGlobal",
-    "name": "SVGAnimatedNumberList"
   },
   {
     "featureId": "smil-svg-animations",
@@ -32566,12 +29170,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "smil-svg-animations",
-    "compatKey": "api.SVGAnimatedPreserveAspectRatio",
-    "kind": "callGlobal",
-    "name": "SVGAnimatedPreserveAspectRatio"
-  },
-  {
-    "featureId": "smil-svg-animations",
     "compatKey": "api.SVGAnimatedPreserveAspectRatio.animVal",
     "kind": "instanceMember",
     "iface": "SVGAnimatedPreserveAspectRatio",
@@ -32583,12 +29181,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "SVGAnimatedPreserveAspectRatio",
     "prop": "baseVal"
-  },
-  {
-    "featureId": "smil-svg-animations",
-    "compatKey": "api.SVGAnimatedRect",
-    "kind": "callGlobal",
-    "name": "SVGAnimatedRect"
   },
   {
     "featureId": "smil-svg-animations",
@@ -32606,12 +29198,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "smil-svg-animations",
-    "compatKey": "api.SVGAnimatedString",
-    "kind": "callGlobal",
-    "name": "SVGAnimatedString"
-  },
-  {
-    "featureId": "smil-svg-animations",
     "compatKey": "api.SVGAnimatedString.animVal",
     "kind": "instanceMember",
     "iface": "SVGAnimatedString",
@@ -32626,12 +29212,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "smil-svg-animations",
-    "compatKey": "api.SVGAnimatedTransformList",
-    "kind": "callGlobal",
-    "name": "SVGAnimatedTransformList"
-  },
-  {
-    "featureId": "smil-svg-animations",
     "compatKey": "api.SVGAnimatedTransformList.animVal",
     "kind": "instanceMember",
     "iface": "SVGAnimatedTransformList",
@@ -32643,12 +29223,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "SVGAnimatedTransformList",
     "prop": "baseVal"
-  },
-  {
-    "featureId": "smil-svg-animations",
-    "compatKey": "api.SVGAnimationElement",
-    "kind": "callGlobal",
-    "name": "SVGAnimationElement"
   },
   {
     "featureId": "smil-svg-animations",
@@ -32781,12 +29355,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "smil-svg-animations",
-    "compatKey": "api.TimeEvent",
-    "kind": "callGlobal",
-    "name": "TimeEvent"
-  },
-  {
-    "featureId": "smil-svg-animations",
     "compatKey": "api.TimeEvent.detail",
     "kind": "instanceMember",
     "iface": "TimeEvent",
@@ -32805,12 +29373,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "TimeEvent",
     "prop": "view"
-  },
-  {
-    "featureId": "soft-navigations",
-    "compatKey": "api.PerformanceSoftNavigation",
-    "kind": "callGlobal",
-    "name": "PerformanceSoftNavigation"
   },
   {
     "featureId": "soft-navigations",
@@ -32856,12 +29418,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "source",
-    "compatKey": "api.HTMLSourceElement",
-    "kind": "callGlobal",
-    "name": "HTMLSourceElement"
-  },
-  {
-    "featureId": "source",
     "compatKey": "api.HTMLSourceElement.height",
     "kind": "instanceMember",
     "iface": "HTMLSourceElement",
@@ -32896,12 +29452,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "width"
   },
   {
-    "featureId": "span",
-    "compatKey": "api.HTMLSpanElement",
-    "kind": "callGlobal",
-    "name": "HTMLSpanElement"
-  },
-  {
     "featureId": "speculation-rules",
     "compatKey": "api.Document.prerendering",
     "kind": "instanceMember",
@@ -32922,12 +29472,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "PerformanceNavigationTiming",
     "prop": "activationStart"
-  },
-  {
-    "featureId": "speech-recognition",
-    "compatKey": "api.SpeechRecognition",
-    "kind": "callGlobal",
-    "name": "SpeechRecognition"
   },
   {
     "featureId": "speech-recognition",
@@ -33074,12 +29618,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "speech-recognition",
-    "compatKey": "api.SpeechRecognitionAlternative",
-    "kind": "callGlobal",
-    "name": "SpeechRecognitionAlternative"
-  },
-  {
-    "featureId": "speech-recognition",
     "compatKey": "api.SpeechRecognitionAlternative.confidence",
     "kind": "instanceMember",
     "iface": "SpeechRecognitionAlternative",
@@ -33091,12 +29629,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "SpeechRecognitionAlternative",
     "prop": "transcript"
-  },
-  {
-    "featureId": "speech-recognition",
-    "compatKey": "api.SpeechRecognitionErrorEvent",
-    "kind": "callGlobal",
-    "name": "SpeechRecognitionErrorEvent"
   },
   {
     "featureId": "speech-recognition",
@@ -33120,12 +29652,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "speech-recognition",
-    "compatKey": "api.SpeechRecognitionEvent",
-    "kind": "callGlobal",
-    "name": "SpeechRecognitionEvent"
-  },
-  {
-    "featureId": "speech-recognition",
     "compatKey": "api.SpeechRecognitionEvent.SpeechRecognitionEvent",
     "kind": "newIdent",
     "name": "SpeechRecognitionEvent"
@@ -33146,12 +29672,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "speech-recognition",
-    "compatKey": "api.SpeechRecognitionPhrase",
-    "kind": "callGlobal",
-    "name": "SpeechRecognitionPhrase"
-  },
-  {
-    "featureId": "speech-recognition",
     "compatKey": "api.SpeechRecognitionPhrase.SpeechRecognitionPhrase",
     "kind": "newIdent",
     "name": "SpeechRecognitionPhrase"
@@ -33169,12 +29689,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "SpeechRecognitionPhrase",
     "prop": "phrase"
-  },
-  {
-    "featureId": "speech-recognition",
-    "compatKey": "api.SpeechRecognitionResult",
-    "kind": "callGlobal",
-    "name": "SpeechRecognitionResult"
   },
   {
     "featureId": "speech-recognition",
@@ -33199,12 +29713,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "speech-recognition",
-    "compatKey": "api.SpeechRecognitionResultList",
-    "kind": "callGlobal",
-    "name": "SpeechRecognitionResultList"
-  },
-  {
-    "featureId": "speech-recognition",
     "compatKey": "api.SpeechRecognitionResultList.item",
     "kind": "instanceMember",
     "iface": "SpeechRecognitionResultList",
@@ -33216,12 +29724,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "SpeechRecognitionResultList",
     "prop": "length"
-  },
-  {
-    "featureId": "speech-recognition-grammar",
-    "compatKey": "api.SpeechGrammar",
-    "kind": "callGlobal",
-    "name": "SpeechGrammar"
   },
   {
     "featureId": "speech-recognition-grammar",
@@ -33242,12 +29744,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "SpeechGrammar",
     "prop": "weight"
-  },
-  {
-    "featureId": "speech-recognition-grammar",
-    "compatKey": "api.SpeechGrammarList",
-    "kind": "callGlobal",
-    "name": "SpeechGrammarList"
   },
   {
     "featureId": "speech-recognition-grammar",
@@ -33289,12 +29785,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "SpeechRecognition",
     "prop": "grammars"
-  },
-  {
-    "featureId": "speech-synthesis",
-    "compatKey": "api.SpeechSynthesis",
-    "kind": "callGlobal",
-    "name": "SpeechSynthesis"
   },
   {
     "featureId": "speech-synthesis",
@@ -33362,12 +29852,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "speech-synthesis",
-    "compatKey": "api.SpeechSynthesisErrorEvent",
-    "kind": "callGlobal",
-    "name": "SpeechSynthesisErrorEvent"
-  },
-  {
-    "featureId": "speech-synthesis",
     "compatKey": "api.SpeechSynthesisErrorEvent.SpeechSynthesisErrorEvent",
     "kind": "newIdent",
     "name": "SpeechSynthesisErrorEvent"
@@ -33378,12 +29862,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "SpeechSynthesisErrorEvent",
     "prop": "error"
-  },
-  {
-    "featureId": "speech-synthesis",
-    "compatKey": "api.SpeechSynthesisEvent",
-    "kind": "callGlobal",
-    "name": "SpeechSynthesisEvent"
   },
   {
     "featureId": "speech-synthesis",
@@ -33425,12 +29903,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "SpeechSynthesisEvent",
     "prop": "utterance"
-  },
-  {
-    "featureId": "speech-synthesis",
-    "compatKey": "api.SpeechSynthesisUtterance",
-    "kind": "callGlobal",
-    "name": "SpeechSynthesisUtterance"
   },
   {
     "featureId": "speech-synthesis",
@@ -33538,12 +30010,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "speech-synthesis",
-    "compatKey": "api.SpeechSynthesisVoice",
-    "kind": "callGlobal",
-    "name": "SpeechSynthesisVoice"
-  },
-  {
-    "featureId": "speech-synthesis",
     "compatKey": "api.SpeechSynthesisVoice.default",
     "kind": "instanceMember",
     "iface": "SpeechSynthesisVoice",
@@ -33618,18 +30084,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "HTMLSourceElement",
     "prop": "srcset"
-  },
-  {
-    "featureId": "starting-style",
-    "compatKey": "api.CSSStartingStyleRule",
-    "kind": "callGlobal",
-    "name": "CSSStartingStyleRule"
-  },
-  {
-    "featureId": "state",
-    "compatKey": "api.CustomStateSet",
-    "kind": "callGlobal",
-    "name": "CustomStateSet"
   },
   {
     "featureId": "state",
@@ -33739,12 +30193,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "storage-buckets",
-    "compatKey": "api.StorageBucket",
-    "kind": "callGlobal",
-    "name": "StorageBucket"
-  },
-  {
-    "featureId": "storage-buckets",
     "compatKey": "api.StorageBucket.caches",
     "kind": "instanceMember",
     "iface": "StorageBucket",
@@ -33808,12 +30256,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "storage-buckets",
-    "compatKey": "api.StorageBucketManager",
-    "kind": "callGlobal",
-    "name": "StorageBucketManager"
-  },
-  {
-    "featureId": "storage-buckets",
     "compatKey": "api.StorageBucketManager.delete",
     "kind": "instanceMember",
     "iface": "StorageBucketManager",
@@ -33857,12 +30299,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "storage-manager",
-    "compatKey": "api.StorageManager",
-    "kind": "callGlobal",
-    "name": "StorageManager"
-  },
-  {
-    "featureId": "storage-manager",
     "compatKey": "api.StorageManager.estimate",
     "kind": "instanceMember",
     "iface": "StorageManager",
@@ -33891,12 +30327,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "streams",
-    "compatKey": "api.ByteLengthQueuingStrategy",
-    "kind": "callGlobal",
-    "name": "ByteLengthQueuingStrategy"
-  },
-  {
-    "featureId": "streams",
     "compatKey": "api.ByteLengthQueuingStrategy.ByteLengthQueuingStrategy",
     "kind": "newIdent",
     "name": "ByteLengthQueuingStrategy"
@@ -33917,12 +30347,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "streams",
-    "compatKey": "api.CountQueuingStrategy",
-    "kind": "callGlobal",
-    "name": "CountQueuingStrategy"
-  },
-  {
-    "featureId": "streams",
     "compatKey": "api.CountQueuingStrategy.CountQueuingStrategy",
     "kind": "newIdent",
     "name": "CountQueuingStrategy"
@@ -33940,12 +30364,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "CountQueuingStrategy",
     "prop": "size"
-  },
-  {
-    "featureId": "streams",
-    "compatKey": "api.ReadableStream",
-    "kind": "callGlobal",
-    "name": "ReadableStream"
   },
   {
     "featureId": "streams",
@@ -33997,12 +30415,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "streams",
-    "compatKey": "api.ReadableStreamDefaultController",
-    "kind": "callGlobal",
-    "name": "ReadableStreamDefaultController"
-  },
-  {
-    "featureId": "streams",
     "compatKey": "api.ReadableStreamDefaultController.close",
     "kind": "instanceMember",
     "iface": "ReadableStreamDefaultController",
@@ -34028,12 +30440,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "ReadableStreamDefaultController",
     "prop": "error"
-  },
-  {
-    "featureId": "streams",
-    "compatKey": "api.ReadableStreamDefaultReader",
-    "kind": "callGlobal",
-    "name": "ReadableStreamDefaultReader"
   },
   {
     "featureId": "streams",
@@ -34071,12 +30477,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "streams",
-    "compatKey": "api.TransformStream",
-    "kind": "callGlobal",
-    "name": "TransformStream"
-  },
-  {
-    "featureId": "streams",
     "compatKey": "api.TransformStream.TransformStream",
     "kind": "newIdent",
     "name": "TransformStream"
@@ -34094,12 +30494,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "TransformStream",
     "prop": "writable"
-  },
-  {
-    "featureId": "streams",
-    "compatKey": "api.TransformStreamDefaultController",
-    "kind": "callGlobal",
-    "name": "TransformStreamDefaultController"
   },
   {
     "featureId": "streams",
@@ -34128,12 +30522,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "TransformStreamDefaultController",
     "prop": "terminate"
-  },
-  {
-    "featureId": "streams",
-    "compatKey": "api.WritableStream",
-    "kind": "callGlobal",
-    "name": "WritableStream"
   },
   {
     "featureId": "streams",
@@ -34171,12 +30559,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "streams",
-    "compatKey": "api.WritableStreamDefaultController",
-    "kind": "callGlobal",
-    "name": "WritableStreamDefaultController"
-  },
-  {
-    "featureId": "streams",
     "compatKey": "api.WritableStreamDefaultController.error",
     "kind": "instanceMember",
     "iface": "WritableStreamDefaultController",
@@ -34188,12 +30570,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "WritableStreamDefaultController",
     "prop": "signal"
-  },
-  {
-    "featureId": "streams",
-    "compatKey": "api.WritableStreamDefaultWriter",
-    "kind": "callGlobal",
-    "name": "WritableStreamDefaultWriter"
   },
   {
     "featureId": "streams",
@@ -34258,12 +30634,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "style",
-    "compatKey": "api.HTMLStyleElement",
-    "kind": "callGlobal",
-    "name": "HTMLStyleElement"
-  },
-  {
-    "featureId": "style",
     "compatKey": "api.HTMLStyleElement.disabled",
     "kind": "instanceMember",
     "iface": "HTMLStyleElement",
@@ -34296,12 +30666,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "Request",
     "prop": "integrity"
-  },
-  {
-    "featureId": "summarizer",
-    "compatKey": "api.Summarizer",
-    "kind": "callGlobal",
-    "name": "Summarizer"
   },
   {
     "featureId": "summarizer",
@@ -34409,18 +30773,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "supportsText"
   },
   {
-    "featureId": "supports",
-    "compatKey": "api.CSSSupportsRule",
-    "kind": "callGlobal",
-    "name": "CSSSupportsRule"
-  },
-  {
-    "featureId": "svg",
-    "compatKey": "api.SVGAElement",
-    "kind": "callGlobal",
-    "name": "SVGAElement"
-  },
-  {
     "featureId": "svg",
     "compatKey": "api.SVGAElement.href",
     "kind": "instanceMember",
@@ -34471,12 +30823,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "svg",
-    "compatKey": "api.SVGAngle",
-    "kind": "callGlobal",
-    "name": "SVGAngle"
-  },
-  {
-    "featureId": "svg",
     "compatKey": "api.SVGAngle.convertToSpecifiedUnits",
     "kind": "instanceMember",
     "iface": "SVGAngle",
@@ -34519,12 +30865,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "svg",
-    "compatKey": "api.SVGCircleElement",
-    "kind": "callGlobal",
-    "name": "SVGCircleElement"
-  },
-  {
-    "featureId": "svg",
     "compatKey": "api.SVGCircleElement.cx",
     "kind": "instanceMember",
     "iface": "SVGCircleElement",
@@ -34543,12 +30883,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "SVGCircleElement",
     "prop": "r"
-  },
-  {
-    "featureId": "svg",
-    "compatKey": "api.SVGComponentTransferFunctionElement",
-    "kind": "callGlobal",
-    "name": "SVGComponentTransferFunctionElement"
   },
   {
     "featureId": "svg",
@@ -34598,24 +30932,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "SVGComponentTransferFunctionElement",
     "prop": "type"
-  },
-  {
-    "featureId": "svg",
-    "compatKey": "api.SVGDefsElement",
-    "kind": "callGlobal",
-    "name": "SVGDefsElement"
-  },
-  {
-    "featureId": "svg",
-    "compatKey": "api.SVGDescElement",
-    "kind": "callGlobal",
-    "name": "SVGDescElement"
-  },
-  {
-    "featureId": "svg",
-    "compatKey": "api.SVGElement",
-    "kind": "callGlobal",
-    "name": "SVGElement"
   },
   {
     "featureId": "svg",
@@ -34691,12 +31007,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "svg",
-    "compatKey": "api.SVGEllipseElement",
-    "kind": "callGlobal",
-    "name": "SVGEllipseElement"
-  },
-  {
-    "featureId": "svg",
     "compatKey": "api.SVGEllipseElement.cx",
     "kind": "instanceMember",
     "iface": "SVGEllipseElement",
@@ -34725,12 +31035,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "svg",
-    "compatKey": "api.SVGForeignObjectElement",
-    "kind": "callGlobal",
-    "name": "SVGForeignObjectElement"
-  },
-  {
-    "featureId": "svg",
     "compatKey": "api.SVGForeignObjectElement.height",
     "kind": "instanceMember",
     "iface": "SVGForeignObjectElement",
@@ -34756,18 +31060,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "SVGForeignObjectElement",
     "prop": "y"
-  },
-  {
-    "featureId": "svg",
-    "compatKey": "api.SVGGElement",
-    "kind": "callGlobal",
-    "name": "SVGGElement"
-  },
-  {
-    "featureId": "svg",
-    "compatKey": "api.SVGGeometryElement",
-    "kind": "callGlobal",
-    "name": "SVGGeometryElement"
   },
   {
     "featureId": "svg",
@@ -34806,12 +31098,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "svg",
-    "compatKey": "api.SVGGradientElement",
-    "kind": "callGlobal",
-    "name": "SVGGradientElement"
-  },
-  {
-    "featureId": "svg",
     "compatKey": "api.SVGGradientElement.gradientTransform",
     "kind": "instanceMember",
     "iface": "SVGGradientElement",
@@ -34837,12 +31123,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "SVGGradientElement",
     "prop": "spreadMethod"
-  },
-  {
-    "featureId": "svg",
-    "compatKey": "api.SVGGraphicsElement",
-    "kind": "callGlobal",
-    "name": "SVGGraphicsElement"
   },
   {
     "featureId": "svg",
@@ -34885,12 +31165,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "SVGGraphicsElement",
     "prop": "transform"
-  },
-  {
-    "featureId": "svg",
-    "compatKey": "api.SVGImageElement",
-    "kind": "callGlobal",
-    "name": "SVGImageElement"
   },
   {
     "featureId": "svg",
@@ -34959,12 +31233,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "svg",
-    "compatKey": "api.SVGLength",
-    "kind": "callGlobal",
-    "name": "SVGLength"
-  },
-  {
-    "featureId": "svg",
     "compatKey": "api.SVGLength.convertToSpecifiedUnits",
     "kind": "instanceMember",
     "iface": "SVGLength",
@@ -35004,12 +31272,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "SVGLength",
     "prop": "valueInSpecifiedUnits"
-  },
-  {
-    "featureId": "svg",
-    "compatKey": "api.SVGLengthList",
-    "kind": "callGlobal",
-    "name": "SVGLengthList"
   },
   {
     "featureId": "svg",
@@ -35076,12 +31338,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "svg",
-    "compatKey": "api.SVGLineElement",
-    "kind": "callGlobal",
-    "name": "SVGLineElement"
-  },
-  {
-    "featureId": "svg",
     "compatKey": "api.SVGLineElement.x1",
     "kind": "instanceMember",
     "iface": "SVGLineElement",
@@ -35107,12 +31363,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "SVGLineElement",
     "prop": "y2"
-  },
-  {
-    "featureId": "svg",
-    "compatKey": "api.SVGLinearGradientElement",
-    "kind": "callGlobal",
-    "name": "SVGLinearGradientElement"
   },
   {
     "featureId": "svg",
@@ -35144,22 +31394,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "svg",
-    "compatKey": "api.SVGMPathElement",
-    "kind": "callGlobal",
-    "name": "SVGMPathElement"
-  },
-  {
-    "featureId": "svg",
     "compatKey": "api.SVGMPathElement.href",
     "kind": "instanceMember",
     "iface": "SVGMPathElement",
     "prop": "href"
-  },
-  {
-    "featureId": "svg",
-    "compatKey": "api.SVGMarkerElement",
-    "kind": "callGlobal",
-    "name": "SVGMarkerElement"
   },
   {
     "featureId": "svg",
@@ -35247,12 +31485,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "svg",
-    "compatKey": "api.SVGMaskElement",
-    "kind": "callGlobal",
-    "name": "SVGMaskElement"
-  },
-  {
-    "featureId": "svg",
     "compatKey": "api.SVGMaskElement.height",
     "kind": "instanceMember",
     "iface": "SVGMaskElement",
@@ -35295,28 +31527,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "svg",
-    "compatKey": "api.SVGMetadataElement",
-    "kind": "callGlobal",
-    "name": "SVGMetadataElement"
-  },
-  {
-    "featureId": "svg",
-    "compatKey": "api.SVGNumber",
-    "kind": "callGlobal",
-    "name": "SVGNumber"
-  },
-  {
-    "featureId": "svg",
     "compatKey": "api.SVGNumber.value",
     "kind": "instanceMember",
     "iface": "SVGNumber",
     "prop": "value"
-  },
-  {
-    "featureId": "svg",
-    "compatKey": "api.SVGNumberList",
-    "kind": "callGlobal",
-    "name": "SVGNumberList"
   },
   {
     "featureId": "svg",
@@ -35383,12 +31597,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "svg",
-    "compatKey": "api.SVGPathElement",
-    "kind": "callGlobal",
-    "name": "SVGPathElement"
-  },
-  {
-    "featureId": "svg",
     "compatKey": "api.SVGPathElement.getPointAtLength",
     "kind": "instanceMember",
     "iface": "SVGPathElement",
@@ -35407,12 +31615,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "SVGPathElement",
     "prop": "pathLength"
-  },
-  {
-    "featureId": "svg",
-    "compatKey": "api.SVGPatternElement",
-    "kind": "callGlobal",
-    "name": "SVGPatternElement"
   },
   {
     "featureId": "svg",
@@ -35486,12 +31688,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "svg",
-    "compatKey": "api.SVGPointList",
-    "kind": "callGlobal",
-    "name": "SVGPointList"
-  },
-  {
-    "featureId": "svg",
     "compatKey": "api.SVGPointList.appendItem",
     "kind": "instanceMember",
     "iface": "SVGPointList",
@@ -35555,12 +31751,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "svg",
-    "compatKey": "api.SVGPolygonElement",
-    "kind": "callGlobal",
-    "name": "SVGPolygonElement"
-  },
-  {
-    "featureId": "svg",
     "compatKey": "api.SVGPolygonElement.points",
     "kind": "instanceMember",
     "iface": "SVGPolygonElement",
@@ -35568,22 +31758,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "svg",
-    "compatKey": "api.SVGPolylineElement",
-    "kind": "callGlobal",
-    "name": "SVGPolylineElement"
-  },
-  {
-    "featureId": "svg",
     "compatKey": "api.SVGPolylineElement.points",
     "kind": "instanceMember",
     "iface": "SVGPolylineElement",
     "prop": "points"
-  },
-  {
-    "featureId": "svg",
-    "compatKey": "api.SVGPreserveAspectRatio",
-    "kind": "callGlobal",
-    "name": "SVGPreserveAspectRatio"
   },
   {
     "featureId": "svg",
@@ -35598,12 +31776,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "SVGPreserveAspectRatio",
     "prop": "meetOrSlice"
-  },
-  {
-    "featureId": "svg",
-    "compatKey": "api.SVGRadialGradientElement",
-    "kind": "callGlobal",
-    "name": "SVGRadialGradientElement"
   },
   {
     "featureId": "svg",
@@ -35648,12 +31820,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "r"
   },
   {
-    "featureId": "svg",
-    "compatKey": "api.SVGRect",
-    "kind": "callGlobal",
-    "name": "SVGRect"
-  },
-  {
     "requiresLibraryDeclaration": true,
     "featureId": "svg",
     "compatKey": "api.SVGRect.height",
@@ -35684,12 +31850,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "SVGRect",
     "prop": "y"
-  },
-  {
-    "featureId": "svg",
-    "compatKey": "api.SVGRectElement",
-    "kind": "callGlobal",
-    "name": "SVGRectElement"
   },
   {
     "featureId": "svg",
@@ -35732,12 +31892,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "SVGRectElement",
     "prop": "y"
-  },
-  {
-    "featureId": "svg",
-    "compatKey": "api.SVGSVGElement",
-    "kind": "callGlobal",
-    "name": "SVGSVGElement"
   },
   {
     "featureId": "svg",
@@ -35908,12 +32062,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "y"
   },
   {
-    "featureId": "svg",
-    "compatKey": "api.SVGScriptElement",
-    "kind": "callGlobal",
-    "name": "SVGScriptElement"
-  },
-  {
     "requiresLibraryDeclaration": true,
     "featureId": "svg",
     "compatKey": "api.SVGScriptElement.async",
@@ -35952,28 +32100,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "svg",
-    "compatKey": "api.SVGSetElement",
-    "kind": "callGlobal",
-    "name": "SVGSetElement"
-  },
-  {
-    "featureId": "svg",
-    "compatKey": "api.SVGStopElement",
-    "kind": "callGlobal",
-    "name": "SVGStopElement"
-  },
-  {
-    "featureId": "svg",
     "compatKey": "api.SVGStopElement.offset",
     "kind": "instanceMember",
     "iface": "SVGStopElement",
     "prop": "offset"
-  },
-  {
-    "featureId": "svg",
-    "compatKey": "api.SVGStringList",
-    "kind": "callGlobal",
-    "name": "SVGStringList"
   },
   {
     "featureId": "svg",
@@ -36040,12 +32170,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "svg",
-    "compatKey": "api.SVGStyleElement",
-    "kind": "callGlobal",
-    "name": "SVGStyleElement"
-  },
-  {
-    "featureId": "svg",
     "compatKey": "api.SVGStyleElement.disabled",
     "kind": "instanceMember",
     "iface": "SVGStyleElement",
@@ -36074,18 +32198,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "svg",
-    "compatKey": "api.SVGSwitchElement",
-    "kind": "callGlobal",
-    "name": "SVGSwitchElement"
-  },
-  {
-    "featureId": "svg",
-    "compatKey": "api.SVGSymbolElement",
-    "kind": "callGlobal",
-    "name": "SVGSymbolElement"
-  },
-  {
-    "featureId": "svg",
     "compatKey": "api.SVGSymbolElement.preserveAspectRatio",
     "kind": "instanceMember",
     "iface": "SVGSymbolElement",
@@ -36097,18 +32209,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "SVGSymbolElement",
     "prop": "viewBox"
-  },
-  {
-    "featureId": "svg",
-    "compatKey": "api.SVGTSpanElement",
-    "kind": "callGlobal",
-    "name": "SVGTSpanElement"
-  },
-  {
-    "featureId": "svg",
-    "compatKey": "api.SVGTextContentElement",
-    "kind": "callGlobal",
-    "name": "SVGTextContentElement"
   },
   {
     "featureId": "svg",
@@ -36182,18 +32282,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "svg",
-    "compatKey": "api.SVGTextElement",
-    "kind": "callGlobal",
-    "name": "SVGTextElement"
-  },
-  {
-    "featureId": "svg",
-    "compatKey": "api.SVGTextPathElement",
-    "kind": "callGlobal",
-    "name": "SVGTextPathElement"
-  },
-  {
-    "featureId": "svg",
     "compatKey": "api.SVGTextPathElement.href",
     "kind": "instanceMember",
     "iface": "SVGTextPathElement",
@@ -36219,12 +32307,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "SVGTextPathElement",
     "prop": "startOffset"
-  },
-  {
-    "featureId": "svg",
-    "compatKey": "api.SVGTextPositioningElement",
-    "kind": "callGlobal",
-    "name": "SVGTextPositioningElement"
   },
   {
     "featureId": "svg",
@@ -36260,18 +32342,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "SVGTextPositioningElement",
     "prop": "y"
-  },
-  {
-    "featureId": "svg",
-    "compatKey": "api.SVGTitleElement",
-    "kind": "callGlobal",
-    "name": "SVGTitleElement"
-  },
-  {
-    "featureId": "svg",
-    "compatKey": "api.SVGTransform",
-    "kind": "callGlobal",
-    "name": "SVGTransform"
   },
   {
     "featureId": "svg",
@@ -36335,12 +32405,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "SVGTransform",
     "prop": "type"
-  },
-  {
-    "featureId": "svg",
-    "compatKey": "api.SVGTransformList",
-    "kind": "callGlobal",
-    "name": "SVGTransformList"
   },
   {
     "featureId": "svg",
@@ -36421,18 +32485,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "svg",
-    "compatKey": "api.SVGUnitTypes",
-    "kind": "callGlobal",
-    "name": "SVGUnitTypes"
-  },
-  {
-    "featureId": "svg",
-    "compatKey": "api.SVGUseElement",
-    "kind": "callGlobal",
-    "name": "SVGUseElement"
-  },
-  {
-    "featureId": "svg",
     "compatKey": "api.SVGUseElement.height",
     "kind": "instanceMember",
     "iface": "SVGUseElement",
@@ -36465,12 +32517,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "SVGUseElement",
     "prop": "y"
-  },
-  {
-    "featureId": "svg",
-    "compatKey": "api.SVGViewElement",
-    "kind": "callGlobal",
-    "name": "SVGViewElement"
   },
   {
     "featureId": "svg",
@@ -36654,12 +32700,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "getPathSegAtLength"
   },
   {
-    "featureId": "svg-discouraged",
-    "compatKey": "api.SVGPoint",
-    "kind": "callGlobal",
-    "name": "SVGPoint"
-  },
-  {
     "requiresLibraryDeclaration": true,
     "featureId": "svg-discouraged",
     "compatKey": "api.SVGPoint.matrixTransform",
@@ -36743,12 +32783,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "svg-filters",
-    "compatKey": "api.SVGFEBlendElement",
-    "kind": "callGlobal",
-    "name": "SVGFEBlendElement"
-  },
-  {
-    "featureId": "svg-filters",
     "compatKey": "api.SVGFEBlendElement.height",
     "kind": "instanceMember",
     "iface": "SVGFEBlendElement",
@@ -36802,12 +32836,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "SVGFEBlendElement",
     "prop": "y"
-  },
-  {
-    "featureId": "svg-filters",
-    "compatKey": "api.SVGFEColorMatrixElement",
-    "kind": "callGlobal",
-    "name": "SVGFEColorMatrixElement"
   },
   {
     "featureId": "svg-filters",
@@ -36867,12 +32895,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "svg-filters",
-    "compatKey": "api.SVGFEComponentTransferElement",
-    "kind": "callGlobal",
-    "name": "SVGFEComponentTransferElement"
-  },
-  {
-    "featureId": "svg-filters",
     "compatKey": "api.SVGFEComponentTransferElement.height",
     "kind": "instanceMember",
     "iface": "SVGFEComponentTransferElement",
@@ -36912,12 +32934,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "SVGFEComponentTransferElement",
     "prop": "y"
-  },
-  {
-    "featureId": "svg-filters",
-    "compatKey": "api.SVGFECompositeElement",
-    "kind": "callGlobal",
-    "name": "SVGFECompositeElement"
   },
   {
     "featureId": "svg-filters",
@@ -37002,12 +33018,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "SVGFECompositeElement",
     "prop": "y"
-  },
-  {
-    "featureId": "svg-filters",
-    "compatKey": "api.SVGFEConvolveMatrixElement",
-    "kind": "callGlobal",
-    "name": "SVGFEConvolveMatrixElement"
   },
   {
     "featureId": "svg-filters",
@@ -37130,12 +33140,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "svg-filters",
-    "compatKey": "api.SVGFEDiffuseLightingElement",
-    "kind": "callGlobal",
-    "name": "SVGFEDiffuseLightingElement"
-  },
-  {
-    "featureId": "svg-filters",
     "compatKey": "api.SVGFEDiffuseLightingElement.diffuseConstant",
     "kind": "instanceMember",
     "iface": "SVGFEDiffuseLightingElement",
@@ -37203,12 +33207,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "SVGFEDiffuseLightingElement",
     "prop": "y"
-  },
-  {
-    "featureId": "svg-filters",
-    "compatKey": "api.SVGFEDisplacementMapElement",
-    "kind": "callGlobal",
-    "name": "SVGFEDisplacementMapElement"
   },
   {
     "featureId": "svg-filters",
@@ -37282,12 +33280,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "svg-filters",
-    "compatKey": "api.SVGFEDistantLightElement",
-    "kind": "callGlobal",
-    "name": "SVGFEDistantLightElement"
-  },
-  {
-    "featureId": "svg-filters",
     "compatKey": "api.SVGFEDistantLightElement.azimuth",
     "kind": "instanceMember",
     "iface": "SVGFEDistantLightElement",
@@ -37299,12 +33291,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "SVGFEDistantLightElement",
     "prop": "elevation"
-  },
-  {
-    "featureId": "svg-filters",
-    "compatKey": "api.SVGFEDropShadowElement",
-    "kind": "callGlobal",
-    "name": "SVGFEDropShadowElement"
   },
   {
     "featureId": "svg-filters",
@@ -37385,12 +33371,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "svg-filters",
-    "compatKey": "api.SVGFEFloodElement",
-    "kind": "callGlobal",
-    "name": "SVGFEFloodElement"
-  },
-  {
-    "featureId": "svg-filters",
     "compatKey": "api.SVGFEFloodElement.height",
     "kind": "instanceMember",
     "iface": "SVGFEFloodElement",
@@ -37423,36 +33403,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "SVGFEFloodElement",
     "prop": "y"
-  },
-  {
-    "featureId": "svg-filters",
-    "compatKey": "api.SVGFEFuncAElement",
-    "kind": "callGlobal",
-    "name": "SVGFEFuncAElement"
-  },
-  {
-    "featureId": "svg-filters",
-    "compatKey": "api.SVGFEFuncBElement",
-    "kind": "callGlobal",
-    "name": "SVGFEFuncBElement"
-  },
-  {
-    "featureId": "svg-filters",
-    "compatKey": "api.SVGFEFuncGElement",
-    "kind": "callGlobal",
-    "name": "SVGFEFuncGElement"
-  },
-  {
-    "featureId": "svg-filters",
-    "compatKey": "api.SVGFEFuncRElement",
-    "kind": "callGlobal",
-    "name": "SVGFEFuncRElement"
-  },
-  {
-    "featureId": "svg-filters",
-    "compatKey": "api.SVGFEGaussianBlurElement",
-    "kind": "callGlobal",
-    "name": "SVGFEGaussianBlurElement"
   },
   {
     "featureId": "svg-filters",
@@ -37526,12 +33476,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "svg-filters",
-    "compatKey": "api.SVGFEImageElement",
-    "kind": "callGlobal",
-    "name": "SVGFEImageElement"
-  },
-  {
-    "featureId": "svg-filters",
     "compatKey": "api.SVGFEImageElement.crossOrigin",
     "kind": "instanceMember",
     "iface": "SVGFEImageElement",
@@ -37588,12 +33532,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "svg-filters",
-    "compatKey": "api.SVGFEMergeElement",
-    "kind": "callGlobal",
-    "name": "SVGFEMergeElement"
-  },
-  {
-    "featureId": "svg-filters",
     "compatKey": "api.SVGFEMergeElement.height",
     "kind": "instanceMember",
     "iface": "SVGFEMergeElement",
@@ -37629,22 +33567,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "svg-filters",
-    "compatKey": "api.SVGFEMergeNodeElement",
-    "kind": "callGlobal",
-    "name": "SVGFEMergeNodeElement"
-  },
-  {
-    "featureId": "svg-filters",
     "compatKey": "api.SVGFEMergeNodeElement.in1",
     "kind": "instanceMember",
     "iface": "SVGFEMergeNodeElement",
     "prop": "in1"
-  },
-  {
-    "featureId": "svg-filters",
-    "compatKey": "api.SVGFEMorphologyElement",
-    "kind": "callGlobal",
-    "name": "SVGFEMorphologyElement"
   },
   {
     "featureId": "svg-filters",
@@ -37711,12 +33637,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "svg-filters",
-    "compatKey": "api.SVGFEOffsetElement",
-    "kind": "callGlobal",
-    "name": "SVGFEOffsetElement"
-  },
-  {
-    "featureId": "svg-filters",
     "compatKey": "api.SVGFEOffsetElement.dx",
     "kind": "instanceMember",
     "iface": "SVGFEOffsetElement",
@@ -37773,12 +33693,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "svg-filters",
-    "compatKey": "api.SVGFEPointLightElement",
-    "kind": "callGlobal",
-    "name": "SVGFEPointLightElement"
-  },
-  {
-    "featureId": "svg-filters",
     "compatKey": "api.SVGFEPointLightElement.x",
     "kind": "instanceMember",
     "iface": "SVGFEPointLightElement",
@@ -37797,12 +33711,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "SVGFEPointLightElement",
     "prop": "z"
-  },
-  {
-    "featureId": "svg-filters",
-    "compatKey": "api.SVGFESpecularLightingElement",
-    "kind": "callGlobal",
-    "name": "SVGFESpecularLightingElement"
   },
   {
     "featureId": "svg-filters",
@@ -37883,12 +33791,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "svg-filters",
-    "compatKey": "api.SVGFESpotLightElement",
-    "kind": "callGlobal",
-    "name": "SVGFESpotLightElement"
-  },
-  {
-    "featureId": "svg-filters",
     "compatKey": "api.SVGFESpotLightElement.limitingConeAngle",
     "kind": "instanceMember",
     "iface": "SVGFESpotLightElement",
@@ -37945,12 +33847,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "svg-filters",
-    "compatKey": "api.SVGFETileElement",
-    "kind": "callGlobal",
-    "name": "SVGFETileElement"
-  },
-  {
-    "featureId": "svg-filters",
     "compatKey": "api.SVGFETileElement.height",
     "kind": "instanceMember",
     "iface": "SVGFETileElement",
@@ -37990,12 +33886,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "SVGFETileElement",
     "prop": "y"
-  },
-  {
-    "featureId": "svg-filters",
-    "compatKey": "api.SVGFETurbulenceElement",
-    "kind": "callGlobal",
-    "name": "SVGFETurbulenceElement"
   },
   {
     "featureId": "svg-filters",
@@ -38076,12 +33966,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "svg-filters",
-    "compatKey": "api.SVGFilterElement",
-    "kind": "callGlobal",
-    "name": "SVGFilterElement"
-  },
-  {
-    "featureId": "svg-filters",
     "compatKey": "api.SVGFilterElement.filterUnits",
     "kind": "instanceMember",
     "iface": "SVGFilterElement",
@@ -38139,18 +34023,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "table",
-    "compatKey": "api.HTMLTableCaptionElement",
-    "kind": "callGlobal",
-    "name": "HTMLTableCaptionElement"
-  },
-  {
-    "featureId": "table",
-    "compatKey": "api.HTMLTableCellElement",
-    "kind": "callGlobal",
-    "name": "HTMLTableCellElement"
-  },
-  {
-    "featureId": "table",
     "compatKey": "api.HTMLTableCellElement.abbr",
     "kind": "instanceMember",
     "iface": "HTMLTableCellElement",
@@ -38193,22 +34065,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "table",
-    "compatKey": "api.HTMLTableColElement",
-    "kind": "callGlobal",
-    "name": "HTMLTableColElement"
-  },
-  {
-    "featureId": "table",
     "compatKey": "api.HTMLTableColElement.span",
     "kind": "instanceMember",
     "iface": "HTMLTableColElement",
     "prop": "span"
-  },
-  {
-    "featureId": "table",
-    "compatKey": "api.HTMLTableElement",
-    "kind": "callGlobal",
-    "name": "HTMLTableElement"
   },
   {
     "featureId": "table",
@@ -38310,12 +34170,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "table",
-    "compatKey": "api.HTMLTableRowElement",
-    "kind": "callGlobal",
-    "name": "HTMLTableRowElement"
-  },
-  {
-    "featureId": "table",
     "compatKey": "api.HTMLTableRowElement.cells",
     "kind": "instanceMember",
     "iface": "HTMLTableRowElement",
@@ -38348,12 +34202,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "HTMLTableRowElement",
     "prop": "sectionRowIndex"
-  },
-  {
-    "featureId": "table",
-    "compatKey": "api.HTMLTableSectionElement",
-    "kind": "callGlobal",
-    "name": "HTMLTableSectionElement"
   },
   {
     "featureId": "table",
@@ -38609,12 +34457,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "template",
-    "compatKey": "api.HTMLTemplateElement",
-    "kind": "callGlobal",
-    "name": "HTMLTemplateElement"
-  },
-  {
-    "featureId": "template",
     "compatKey": "api.HTMLTemplateElement.content",
     "kind": "instanceMember",
     "iface": "HTMLTemplateElement",
@@ -38626,12 +34468,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "HTMLTemplateElement",
     "prop": "htmlFor"
-  },
-  {
-    "featureId": "text-encoding",
-    "compatKey": "api.TextDecoder",
-    "kind": "callGlobal",
-    "name": "TextDecoder"
   },
   {
     "featureId": "text-encoding",
@@ -38677,12 +34513,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "text-encoding",
-    "compatKey": "api.TextDecoderStream",
-    "kind": "callGlobal",
-    "name": "TextDecoderStream"
-  },
-  {
-    "featureId": "text-encoding",
     "compatKey": "api.TextDecoderStream.TextDecoderStream",
     "kind": "newIdent",
     "name": "TextDecoderStream"
@@ -38724,12 +34554,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "text-encoding",
-    "compatKey": "api.TextEncoder",
-    "kind": "callGlobal",
-    "name": "TextEncoder"
-  },
-  {
-    "featureId": "text-encoding",
     "compatKey": "api.TextEncoder.TextEncoder",
     "kind": "newIdent",
     "name": "TextEncoder"
@@ -38762,12 +34586,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "TextEncoder",
     "prop": "worker_support"
-  },
-  {
-    "featureId": "text-encoding",
-    "compatKey": "api.TextEncoderStream",
-    "kind": "callGlobal",
-    "name": "TextEncoderStream"
   },
   {
     "featureId": "text-encoding",
@@ -38809,12 +34627,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "HTMLMediaElement",
     "prop": "textTracks"
-  },
-  {
-    "featureId": "text-tracks",
-    "compatKey": "api.HTMLTrackElement",
-    "kind": "callGlobal",
-    "name": "HTMLTrackElement"
   },
   {
     "requiresLibraryDeclaration": true,
@@ -38872,12 +34684,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "HTMLTrackElement",
     "prop": "track"
-  },
-  {
-    "featureId": "text-tracks",
-    "compatKey": "api.TextTrack",
-    "kind": "callGlobal",
-    "name": "TextTrack"
   },
   {
     "featureId": "text-tracks",
@@ -38959,12 +34765,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "text-tracks",
-    "compatKey": "api.TextTrackCue",
-    "kind": "callGlobal",
-    "name": "TextTrackCue"
-  },
-  {
-    "featureId": "text-tracks",
     "compatKey": "api.TextTrackCue.endTime",
     "kind": "instanceMember",
     "iface": "TextTrackCue",
@@ -39016,12 +34816,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "text-tracks",
-    "compatKey": "api.TextTrackCueList",
-    "kind": "callGlobal",
-    "name": "TextTrackCueList"
-  },
-  {
-    "featureId": "text-tracks",
     "compatKey": "api.TextTrackCueList.getCueById",
     "kind": "instanceMember",
     "iface": "TextTrackCueList",
@@ -39033,12 +34827,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "TextTrackCueList",
     "prop": "length"
-  },
-  {
-    "featureId": "text-tracks",
-    "compatKey": "api.TextTrackList",
-    "kind": "callGlobal",
-    "name": "TextTrackList"
   },
   {
     "requiresLibraryDeclaration": true,
@@ -39077,12 +34865,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "TextTrackList",
     "prop": "removetrack_event"
-  },
-  {
-    "featureId": "textarea",
-    "compatKey": "api.HTMLTextAreaElement",
-    "kind": "callGlobal",
-    "name": "HTMLTextAreaElement"
   },
   {
     "featureId": "textarea",
@@ -39255,22 +35037,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "time",
-    "compatKey": "api.HTMLTimeElement",
-    "kind": "callGlobal",
-    "name": "HTMLTimeElement"
-  },
-  {
-    "featureId": "time",
     "compatKey": "api.HTMLTimeElement.dateTime",
     "kind": "instanceMember",
     "iface": "HTMLTimeElement",
     "prop": "dateTime"
-  },
-  {
-    "featureId": "title",
-    "compatKey": "api.HTMLTitleElement",
-    "kind": "callGlobal",
-    "name": "HTMLTitleElement"
   },
   {
     "featureId": "title",
@@ -39340,12 +35110,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "Element",
     "prop": "touchstart_event"
-  },
-  {
-    "featureId": "touch-events",
-    "compatKey": "api.Touch",
-    "kind": "callGlobal",
-    "name": "Touch"
   },
   {
     "featureId": "touch-events",
@@ -39460,12 +35224,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "touch-events",
-    "compatKey": "api.TouchEvent",
-    "kind": "callGlobal",
-    "name": "TouchEvent"
-  },
-  {
-    "featureId": "touch-events",
     "compatKey": "api.TouchEvent.TouchEvent",
     "kind": "newIdent",
     "name": "TouchEvent"
@@ -39521,12 +35279,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "touch-events",
-    "compatKey": "api.TouchList",
-    "kind": "callGlobal",
-    "name": "TouchList"
-  },
-  {
-    "featureId": "touch-events",
     "compatKey": "api.TouchList.item",
     "kind": "instanceMember",
     "iface": "TouchList",
@@ -39562,12 +35314,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "WritableStream",
     "prop": "transferable"
-  },
-  {
-    "featureId": "transitions",
-    "compatKey": "api.CSSTransition",
-    "kind": "callGlobal",
-    "name": "CSSTransition"
   },
   {
     "featureId": "transitions",
@@ -39610,12 +35356,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "transitions",
-    "compatKey": "api.TransitionEvent",
-    "kind": "callGlobal",
-    "name": "TransitionEvent"
-  },
-  {
-    "featureId": "transitions",
     "compatKey": "api.TransitionEvent.TransitionEvent",
     "kind": "newIdent",
     "name": "TransitionEvent"
@@ -39647,12 +35387,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "HTMLElement",
     "prop": "translate"
-  },
-  {
-    "featureId": "translator",
-    "compatKey": "api.Translator",
-    "kind": "callGlobal",
-    "name": "Translator"
   },
   {
     "featureId": "translator",
@@ -39719,12 +35453,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "trusted-types",
-    "compatKey": "api.TrustedHTML",
-    "kind": "callGlobal",
-    "name": "TrustedHTML"
-  },
-  {
-    "featureId": "trusted-types",
     "compatKey": "api.TrustedHTML.toJSON",
     "kind": "instanceMember",
     "iface": "TrustedHTML",
@@ -39736,12 +35464,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "TrustedHTML",
     "prop": "toString"
-  },
-  {
-    "featureId": "trusted-types",
-    "compatKey": "api.TrustedScript",
-    "kind": "callGlobal",
-    "name": "TrustedScript"
   },
   {
     "featureId": "trusted-types",
@@ -39759,12 +35481,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "trusted-types",
-    "compatKey": "api.TrustedScriptURL",
-    "kind": "callGlobal",
-    "name": "TrustedScriptURL"
-  },
-  {
-    "featureId": "trusted-types",
     "compatKey": "api.TrustedScriptURL.toJSON",
     "kind": "instanceMember",
     "iface": "TrustedScriptURL",
@@ -39776,12 +35492,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "TrustedScriptURL",
     "prop": "toString"
-  },
-  {
-    "featureId": "trusted-types",
-    "compatKey": "api.TrustedTypePolicy",
-    "kind": "callGlobal",
-    "name": "TrustedTypePolicy"
   },
   {
     "featureId": "trusted-types",
@@ -39810,12 +35520,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "TrustedTypePolicy",
     "prop": "name"
-  },
-  {
-    "featureId": "trusted-types",
-    "compatKey": "api.TrustedTypePolicyFactory",
-    "kind": "callGlobal",
-    "name": "TrustedTypePolicyFactory"
   },
   {
     "featureId": "trusted-types",
@@ -39897,23 +35601,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "code_param_enforces_trusted_types"
   },
   {
-    "featureId": "trusted-types",
-    "compatKey": "api.trustedTypes",
-    "kind": "callGlobal",
-    "name": "trustedTypes"
-  },
-  {
     "featureId": "ua-client-hints",
     "compatKey": "api.Navigator.userAgentData",
     "kind": "member",
     "base": "navigator",
     "prop": "userAgentData"
-  },
-  {
-    "featureId": "ua-client-hints",
-    "compatKey": "api.NavigatorUAData",
-    "kind": "callGlobal",
-    "name": "NavigatorUAData"
   },
   {
     "featureId": "ua-client-hints",
@@ -39956,12 +35648,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "WorkerNavigator",
     "prop": "userAgentData"
-  },
-  {
-    "featureId": "url",
-    "compatKey": "api.URL",
-    "kind": "callGlobal",
-    "name": "URL"
   },
   {
     "featureId": "url",
@@ -40076,12 +35762,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "url",
-    "compatKey": "api.URLSearchParams",
-    "kind": "callGlobal",
-    "name": "URLSearchParams"
-  },
-  {
-    "featureId": "url",
     "compatKey": "api.URLSearchParams.@@iterator",
     "kind": "instanceMember",
     "iface": "URLSearchParams",
@@ -40193,12 +35873,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "urlpattern",
-    "compatKey": "api.URLPattern",
-    "kind": "callGlobal",
-    "name": "URLPattern"
-  },
-  {
-    "featureId": "urlpattern",
     "compatKey": "api.URLPattern.URLPattern",
     "kind": "newIdent",
     "name": "URLPattern"
@@ -40286,12 +35960,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "member",
     "base": "navigator",
     "prop": "userActivation"
-  },
-  {
-    "featureId": "user-activation",
-    "compatKey": "api.UserActivation",
-    "kind": "callGlobal",
-    "name": "UserActivation"
   },
   {
     "featureId": "user-activation",
@@ -40432,12 +36100,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "member",
     "base": "navigator",
     "prop": "vibrate"
-  },
-  {
-    "featureId": "video",
-    "compatKey": "api.HTMLMediaElement",
-    "kind": "callGlobal",
-    "name": "HTMLMediaElement"
   },
   {
     "requiresLibraryDeclaration": true,
@@ -40806,12 +36468,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "video",
-    "compatKey": "api.HTMLVideoElement",
-    "kind": "callGlobal",
-    "name": "HTMLVideoElement"
-  },
-  {
-    "featureId": "video",
     "compatKey": "api.HTMLVideoElement.height",
     "kind": "instanceMember",
     "iface": "HTMLVideoElement",
@@ -40862,12 +36518,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "video",
-    "compatKey": "api.MediaError",
-    "kind": "callGlobal",
-    "name": "MediaError"
-  },
-  {
-    "featureId": "video",
     "compatKey": "api.MediaError.code",
     "kind": "instanceMember",
     "iface": "MediaError",
@@ -40879,12 +36529,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "MediaError",
     "prop": "message"
-  },
-  {
-    "featureId": "video",
-    "compatKey": "api.TimeRanges",
-    "kind": "callGlobal",
-    "name": "TimeRanges"
   },
   {
     "featureId": "video",
@@ -40916,12 +36560,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "view-transitions",
-    "compatKey": "api.PageRevealEvent",
-    "kind": "callGlobal",
-    "name": "PageRevealEvent"
-  },
-  {
-    "featureId": "view-transitions",
     "compatKey": "api.PageRevealEvent.PageRevealEvent",
     "kind": "newIdent",
     "name": "PageRevealEvent"
@@ -40932,12 +36570,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "PageRevealEvent",
     "prop": "viewTransition"
-  },
-  {
-    "featureId": "view-transitions",
-    "compatKey": "api.PageSwapEvent",
-    "kind": "callGlobal",
-    "name": "PageSwapEvent"
   },
   {
     "featureId": "view-transitions",
@@ -40958,12 +36590,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "PageSwapEvent",
     "prop": "viewTransition"
-  },
-  {
-    "featureId": "view-transitions",
-    "compatKey": "api.ViewTransition",
-    "kind": "callGlobal",
-    "name": "ViewTransition"
   },
   {
     "featureId": "view-transitions",
@@ -41030,12 +36656,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "viewport-segments",
-    "compatKey": "api.Viewport",
-    "kind": "callGlobal",
-    "name": "Viewport"
-  },
-  {
-    "featureId": "viewport-segments",
     "compatKey": "api.Viewport.segments",
     "kind": "instanceMember",
     "iface": "Viewport",
@@ -41061,12 +36681,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "member",
     "base": "navigator",
     "prop": "virtualKeyboard"
-  },
-  {
-    "featureId": "virtual-keyboard",
-    "compatKey": "api.VirtualKeyboard",
-    "kind": "callGlobal",
-    "name": "VirtualKeyboard"
   },
   {
     "featureId": "virtual-keyboard",
@@ -41103,12 +36717,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "VirtualKeyboard",
     "prop": "show"
-  },
-  {
-    "featureId": "visual-viewport",
-    "compatKey": "api.VisualViewport",
-    "kind": "callGlobal",
-    "name": "VisualViewport"
   },
   {
     "featureId": "visual-viewport",
@@ -41189,12 +36797,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "member",
     "base": "window",
     "prop": "visualViewport"
-  },
-  {
-    "featureId": "web-animations",
-    "compatKey": "api.Animation",
-    "kind": "callGlobal",
-    "name": "Animation"
   },
   {
     "featureId": "web-animations",
@@ -41369,12 +36971,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "web-animations",
-    "compatKey": "api.AnimationEffect",
-    "kind": "callGlobal",
-    "name": "AnimationEffect"
-  },
-  {
-    "featureId": "web-animations",
     "compatKey": "api.AnimationEffect.getComputedTiming",
     "kind": "instanceMember",
     "iface": "AnimationEffect",
@@ -41396,12 +36992,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "web-animations",
-    "compatKey": "api.AnimationPlaybackEvent",
-    "kind": "callGlobal",
-    "name": "AnimationPlaybackEvent"
-  },
-  {
-    "featureId": "web-animations",
     "compatKey": "api.AnimationPlaybackEvent.AnimationPlaybackEvent",
     "kind": "newIdent",
     "name": "AnimationPlaybackEvent"
@@ -41419,12 +37009,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "AnimationPlaybackEvent",
     "prop": "timelineTime"
-  },
-  {
-    "featureId": "web-animations",
-    "compatKey": "api.AnimationTimeline",
-    "kind": "callGlobal",
-    "name": "AnimationTimeline"
   },
   {
     "featureId": "web-animations",
@@ -41453,12 +37037,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "Document",
     "prop": "timeline"
-  },
-  {
-    "featureId": "web-animations",
-    "compatKey": "api.DocumentTimeline",
-    "kind": "callGlobal",
-    "name": "DocumentTimeline"
   },
   {
     "featureId": "web-animations",
@@ -41514,12 +37092,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "web-animations",
-    "compatKey": "api.KeyframeEffect",
-    "kind": "callGlobal",
-    "name": "KeyframeEffect"
-  },
-  {
-    "featureId": "web-animations",
     "compatKey": "api.KeyframeEffect.KeyframeEffect",
     "kind": "newIdent",
     "name": "KeyframeEffect"
@@ -41572,12 +37144,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "KeyframeEffect",
     "prop": "iterationComposite"
-  },
-  {
-    "featureId": "web-audio",
-    "compatKey": "api.AnalyserNode",
-    "kind": "callGlobal",
-    "name": "AnalyserNode"
   },
   {
     "featureId": "web-audio",
@@ -41650,12 +37216,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "web-audio",
-    "compatKey": "api.AudioBuffer",
-    "kind": "callGlobal",
-    "name": "AudioBuffer"
-  },
-  {
-    "featureId": "web-audio",
     "compatKey": "api.AudioBuffer.AudioBuffer",
     "kind": "newIdent",
     "name": "AudioBuffer"
@@ -41711,12 +37271,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "web-audio",
-    "compatKey": "api.AudioBufferSourceNode",
-    "kind": "callGlobal",
-    "name": "AudioBufferSourceNode"
-  },
-  {
-    "featureId": "web-audio",
     "compatKey": "api.AudioBufferSourceNode.AudioBufferSourceNode",
     "kind": "newIdent",
     "name": "AudioBufferSourceNode"
@@ -41769,12 +37323,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "AudioBufferSourceNode",
     "prop": "start"
-  },
-  {
-    "featureId": "web-audio",
-    "compatKey": "api.AudioContext",
-    "kind": "callGlobal",
-    "name": "AudioContext"
   },
   {
     "featureId": "web-audio",
@@ -41884,22 +37432,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "web-audio",
-    "compatKey": "api.AudioDestinationNode",
-    "kind": "callGlobal",
-    "name": "AudioDestinationNode"
-  },
-  {
-    "featureId": "web-audio",
     "compatKey": "api.AudioDestinationNode.maxChannelCount",
     "kind": "instanceMember",
     "iface": "AudioDestinationNode",
     "prop": "maxChannelCount"
-  },
-  {
-    "featureId": "web-audio",
-    "compatKey": "api.AudioNode",
-    "kind": "callGlobal",
-    "name": "AudioNode"
   },
   {
     "featureId": "web-audio",
@@ -41956,12 +37492,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "AudioNode",
     "prop": "numberOfOutputs"
-  },
-  {
-    "featureId": "web-audio",
-    "compatKey": "api.AudioParam",
-    "kind": "callGlobal",
-    "name": "AudioParam"
   },
   {
     "featureId": "web-audio",
@@ -42049,12 +37579,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "web-audio",
-    "compatKey": "api.AudioParamMap",
-    "kind": "callGlobal",
-    "name": "AudioParamMap"
-  },
-  {
-    "featureId": "web-audio",
     "compatKey": "api.AudioParamMap.@@iterator",
     "kind": "instanceMember",
     "iface": "AudioParamMap",
@@ -42110,12 +37634,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "values"
   },
   {
-    "featureId": "web-audio",
-    "compatKey": "api.AudioScheduledSourceNode",
-    "kind": "callGlobal",
-    "name": "AudioScheduledSourceNode"
-  },
-  {
     "requiresLibraryDeclaration": true,
     "featureId": "web-audio",
     "compatKey": "api.AudioScheduledSourceNode.ended_event",
@@ -42139,22 +37657,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "web-audio",
-    "compatKey": "api.AudioSinkInfo",
-    "kind": "callGlobal",
-    "name": "AudioSinkInfo"
-  },
-  {
-    "featureId": "web-audio",
     "compatKey": "api.AudioSinkInfo.type",
     "kind": "instanceMember",
     "iface": "AudioSinkInfo",
     "prop": "type"
-  },
-  {
-    "featureId": "web-audio",
-    "compatKey": "api.BaseAudioContext",
-    "kind": "callGlobal",
-    "name": "BaseAudioContext"
   },
   {
     "featureId": "web-audio",
@@ -42327,12 +37833,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "web-audio",
-    "compatKey": "api.BiquadFilterNode",
-    "kind": "callGlobal",
-    "name": "BiquadFilterNode"
-  },
-  {
-    "featureId": "web-audio",
     "compatKey": "api.BiquadFilterNode.BiquadFilterNode",
     "kind": "newIdent",
     "name": "BiquadFilterNode"
@@ -42381,33 +37881,15 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "web-audio",
-    "compatKey": "api.ChannelMergerNode",
-    "kind": "callGlobal",
-    "name": "ChannelMergerNode"
-  },
-  {
-    "featureId": "web-audio",
     "compatKey": "api.ChannelMergerNode.ChannelMergerNode",
     "kind": "newIdent",
     "name": "ChannelMergerNode"
   },
   {
     "featureId": "web-audio",
-    "compatKey": "api.ChannelSplitterNode",
-    "kind": "callGlobal",
-    "name": "ChannelSplitterNode"
-  },
-  {
-    "featureId": "web-audio",
     "compatKey": "api.ChannelSplitterNode.ChannelSplitterNode",
     "kind": "newIdent",
     "name": "ChannelSplitterNode"
-  },
-  {
-    "featureId": "web-audio",
-    "compatKey": "api.ConstantSourceNode",
-    "kind": "callGlobal",
-    "name": "ConstantSourceNode"
   },
   {
     "featureId": "web-audio",
@@ -42421,12 +37903,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "ConstantSourceNode",
     "prop": "offset"
-  },
-  {
-    "featureId": "web-audio",
-    "compatKey": "api.ConvolverNode",
-    "kind": "callGlobal",
-    "name": "ConvolverNode"
   },
   {
     "featureId": "web-audio",
@@ -42450,12 +37926,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "web-audio",
-    "compatKey": "api.DelayNode",
-    "kind": "callGlobal",
-    "name": "DelayNode"
-  },
-  {
-    "featureId": "web-audio",
     "compatKey": "api.DelayNode.DelayNode",
     "kind": "newIdent",
     "name": "DelayNode"
@@ -42466,12 +37936,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "DelayNode",
     "prop": "delayTime"
-  },
-  {
-    "featureId": "web-audio",
-    "compatKey": "api.DynamicsCompressorNode",
-    "kind": "callGlobal",
-    "name": "DynamicsCompressorNode"
   },
   {
     "featureId": "web-audio",
@@ -42523,12 +37987,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "web-audio",
-    "compatKey": "api.GainNode",
-    "kind": "callGlobal",
-    "name": "GainNode"
-  },
-  {
-    "featureId": "web-audio",
     "compatKey": "api.GainNode.GainNode",
     "kind": "newIdent",
     "name": "GainNode"
@@ -42539,12 +37997,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "GainNode",
     "prop": "gain"
-  },
-  {
-    "featureId": "web-audio",
-    "compatKey": "api.IIRFilterNode",
-    "kind": "callGlobal",
-    "name": "IIRFilterNode"
   },
   {
     "featureId": "web-audio",
@@ -42561,12 +38013,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "web-audio",
-    "compatKey": "api.MediaElementAudioSourceNode",
-    "kind": "callGlobal",
-    "name": "MediaElementAudioSourceNode"
-  },
-  {
-    "featureId": "web-audio",
     "compatKey": "api.MediaElementAudioSourceNode.MediaElementAudioSourceNode",
     "kind": "newIdent",
     "name": "MediaElementAudioSourceNode"
@@ -42577,12 +38023,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "MediaElementAudioSourceNode",
     "prop": "mediaElement"
-  },
-  {
-    "featureId": "web-audio",
-    "compatKey": "api.MediaStreamAudioDestinationNode",
-    "kind": "callGlobal",
-    "name": "MediaStreamAudioDestinationNode"
   },
   {
     "featureId": "web-audio",
@@ -42599,12 +38039,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "web-audio",
-    "compatKey": "api.MediaStreamAudioSourceNode",
-    "kind": "callGlobal",
-    "name": "MediaStreamAudioSourceNode"
-  },
-  {
-    "featureId": "web-audio",
     "compatKey": "api.MediaStreamAudioSourceNode.MediaStreamAudioSourceNode",
     "kind": "newIdent",
     "name": "MediaStreamAudioSourceNode"
@@ -42618,21 +38052,9 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "web-audio",
-    "compatKey": "api.MediaStreamTrackAudioSourceNode",
-    "kind": "callGlobal",
-    "name": "MediaStreamTrackAudioSourceNode"
-  },
-  {
-    "featureId": "web-audio",
     "compatKey": "api.MediaStreamTrackAudioSourceNode.MediaStreamTrackAudioSourceNode",
     "kind": "newIdent",
     "name": "MediaStreamTrackAudioSourceNode"
-  },
-  {
-    "featureId": "web-audio",
-    "compatKey": "api.OscillatorNode",
-    "kind": "callGlobal",
-    "name": "OscillatorNode"
   },
   {
     "featureId": "web-audio",
@@ -42667,12 +38089,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "OscillatorNode",
     "prop": "type"
-  },
-  {
-    "featureId": "web-audio",
-    "compatKey": "api.PannerNode",
-    "kind": "callGlobal",
-    "name": "PannerNode"
   },
   {
     "featureId": "web-audio",
@@ -42780,21 +38196,9 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "web-audio",
-    "compatKey": "api.PeriodicWave",
-    "kind": "callGlobal",
-    "name": "PeriodicWave"
-  },
-  {
-    "featureId": "web-audio",
     "compatKey": "api.PeriodicWave.PeriodicWave",
     "kind": "newIdent",
     "name": "PeriodicWave"
-  },
-  {
-    "featureId": "web-audio",
-    "compatKey": "api.StereoPannerNode",
-    "kind": "callGlobal",
-    "name": "StereoPannerNode"
   },
   {
     "featureId": "web-audio",
@@ -42808,12 +38212,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "StereoPannerNode",
     "prop": "pan"
-  },
-  {
-    "featureId": "web-audio",
-    "compatKey": "api.WaveShaperNode",
-    "kind": "callGlobal",
-    "name": "WaveShaperNode"
   },
   {
     "featureId": "web-audio",
@@ -42837,12 +38235,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "web-bluetooth",
-    "compatKey": "api.Bluetooth",
-    "kind": "callGlobal",
-    "name": "Bluetooth"
-  },
-  {
-    "featureId": "web-bluetooth",
     "compatKey": "api.Bluetooth.getAvailability",
     "kind": "instanceMember",
     "iface": "Bluetooth",
@@ -42861,12 +38253,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "Bluetooth",
     "prop": "requestDevice"
-  },
-  {
-    "featureId": "web-bluetooth",
-    "compatKey": "api.BluetoothCharacteristicProperties",
-    "kind": "callGlobal",
-    "name": "BluetoothCharacteristicProperties"
   },
   {
     "featureId": "web-bluetooth",
@@ -42933,12 +38319,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "web-bluetooth",
-    "compatKey": "api.BluetoothDevice",
-    "kind": "callGlobal",
-    "name": "BluetoothDevice"
-  },
-  {
-    "featureId": "web-bluetooth",
     "compatKey": "api.BluetoothDevice.gatt",
     "kind": "instanceMember",
     "iface": "BluetoothDevice",
@@ -42965,12 +38345,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "BluetoothDevice",
     "prop": "name"
-  },
-  {
-    "featureId": "web-bluetooth",
-    "compatKey": "api.BluetoothRemoteGATTCharacteristic",
-    "kind": "callGlobal",
-    "name": "BluetoothRemoteGATTCharacteristic"
   },
   {
     "requiresLibraryDeclaration": true,
@@ -43059,12 +38433,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "web-bluetooth",
-    "compatKey": "api.BluetoothRemoteGATTDescriptor",
-    "kind": "callGlobal",
-    "name": "BluetoothRemoteGATTDescriptor"
-  },
-  {
-    "featureId": "web-bluetooth",
     "compatKey": "api.BluetoothRemoteGATTDescriptor.characteristic",
     "kind": "instanceMember",
     "iface": "BluetoothRemoteGATTDescriptor",
@@ -43097,12 +38465,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "BluetoothRemoteGATTDescriptor",
     "prop": "writeValue"
-  },
-  {
-    "featureId": "web-bluetooth",
-    "compatKey": "api.BluetoothRemoteGATTServer",
-    "kind": "callGlobal",
-    "name": "BluetoothRemoteGATTServer"
   },
   {
     "featureId": "web-bluetooth",
@@ -43148,12 +38510,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "web-bluetooth",
-    "compatKey": "api.BluetoothRemoteGATTService",
-    "kind": "callGlobal",
-    "name": "BluetoothRemoteGATTService"
-  },
-  {
-    "featureId": "web-bluetooth",
     "compatKey": "api.BluetoothRemoteGATTService.device",
     "kind": "instanceMember",
     "iface": "BluetoothRemoteGATTService",
@@ -43186,12 +38542,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "BluetoothRemoteGATTService",
     "prop": "uuid"
-  },
-  {
-    "featureId": "web-bluetooth",
-    "compatKey": "api.BluetoothUUID",
-    "kind": "callGlobal",
-    "name": "BluetoothUUID"
   },
   {
     "featureId": "web-bluetooth",
@@ -43230,12 +38580,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "web-cryptography",
-    "compatKey": "api.Crypto",
-    "kind": "callGlobal",
-    "name": "Crypto"
-  },
-  {
-    "featureId": "web-cryptography",
     "compatKey": "api.Crypto.getRandomValues",
     "kind": "instanceMember",
     "iface": "Crypto",
@@ -43254,12 +38598,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "Crypto",
     "prop": "subtle"
-  },
-  {
-    "featureId": "web-cryptography",
-    "compatKey": "api.CryptoKey",
-    "kind": "callGlobal",
-    "name": "CryptoKey"
   },
   {
     "featureId": "web-cryptography",
@@ -43288,12 +38626,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "CryptoKey",
     "prop": "usages"
-  },
-  {
-    "featureId": "web-cryptography",
-    "compatKey": "api.SubtleCrypto",
-    "kind": "callGlobal",
-    "name": "SubtleCrypto"
   },
   {
     "featureId": "web-cryptography",
@@ -43396,24 +38728,12 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "wrapKey"
   },
   {
-    "featureId": "web-cryptography",
-    "compatKey": "api.crypto",
-    "kind": "callGlobal",
-    "name": "crypto"
-  },
-  {
     "requiresLibraryDeclaration": true,
     "featureId": "web-cryptography",
     "compatKey": "api.crypto.worker_support",
     "kind": "instanceMember",
     "iface": "crypto",
     "prop": "worker_support"
-  },
-  {
-    "featureId": "web-locks",
-    "compatKey": "api.Lock",
-    "kind": "callGlobal",
-    "name": "Lock"
   },
   {
     "featureId": "web-locks",
@@ -43428,12 +38748,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "Lock",
     "prop": "name"
-  },
-  {
-    "featureId": "web-locks",
-    "compatKey": "api.LockManager",
-    "kind": "callGlobal",
-    "name": "LockManager"
   },
   {
     "featureId": "web-locks",
@@ -43462,12 +38776,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "WorkerNavigator",
     "prop": "locks"
-  },
-  {
-    "featureId": "web-midi",
-    "compatKey": "api.MIDIAccess",
-    "kind": "callGlobal",
-    "name": "MIDIAccess"
   },
   {
     "featureId": "web-midi",
@@ -43500,12 +38808,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "web-midi",
-    "compatKey": "api.MIDIConnectionEvent",
-    "kind": "callGlobal",
-    "name": "MIDIConnectionEvent"
-  },
-  {
-    "featureId": "web-midi",
     "compatKey": "api.MIDIConnectionEvent.MIDIConnectionEvent",
     "kind": "newIdent",
     "name": "MIDIConnectionEvent"
@@ -43518,24 +38820,12 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "port"
   },
   {
-    "featureId": "web-midi",
-    "compatKey": "api.MIDIInput",
-    "kind": "callGlobal",
-    "name": "MIDIInput"
-  },
-  {
     "requiresLibraryDeclaration": true,
     "featureId": "web-midi",
     "compatKey": "api.MIDIInput.midimessage_event",
     "kind": "instanceMember",
     "iface": "MIDIInput",
     "prop": "midimessage_event"
-  },
-  {
-    "featureId": "web-midi",
-    "compatKey": "api.MIDIInputMap",
-    "kind": "callGlobal",
-    "name": "MIDIInputMap"
   },
   {
     "featureId": "web-midi",
@@ -43595,12 +38885,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "web-midi",
-    "compatKey": "api.MIDIMessageEvent",
-    "kind": "callGlobal",
-    "name": "MIDIMessageEvent"
-  },
-  {
-    "featureId": "web-midi",
     "compatKey": "api.MIDIMessageEvent.MIDIMessageEvent",
     "kind": "newIdent",
     "name": "MIDIMessageEvent"
@@ -43611,12 +38895,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "MIDIMessageEvent",
     "prop": "data"
-  },
-  {
-    "featureId": "web-midi",
-    "compatKey": "api.MIDIOutput",
-    "kind": "callGlobal",
-    "name": "MIDIOutput"
   },
   {
     "featureId": "web-midi",
@@ -43631,12 +38909,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "MIDIOutput",
     "prop": "send"
-  },
-  {
-    "featureId": "web-midi",
-    "compatKey": "api.MIDIOutputMap",
-    "kind": "callGlobal",
-    "name": "MIDIOutputMap"
   },
   {
     "featureId": "web-midi",
@@ -43693,12 +38965,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "MIDIOutputMap",
     "prop": "values"
-  },
-  {
-    "featureId": "web-midi",
-    "compatKey": "api.MIDIPort",
-    "kind": "callGlobal",
-    "name": "MIDIPort"
   },
   {
     "featureId": "web-midi",
@@ -43788,12 +39054,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "web-nfc",
-    "compatKey": "api.NDEFMessage",
-    "kind": "callGlobal",
-    "name": "NDEFMessage"
-  },
-  {
-    "featureId": "web-nfc",
     "compatKey": "api.NDEFMessage.NDEFMessage",
     "kind": "newIdent",
     "name": "NDEFMessage"
@@ -43812,12 +39072,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "NDEFMessage",
     "prop": "secure_context_required"
-  },
-  {
-    "featureId": "web-nfc",
-    "compatKey": "api.NDEFReader",
-    "kind": "callGlobal",
-    "name": "NDEFReader"
   },
   {
     "featureId": "web-nfc",
@@ -43872,12 +39126,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "web-nfc",
-    "compatKey": "api.NDEFReadingEvent",
-    "kind": "callGlobal",
-    "name": "NDEFReadingEvent"
-  },
-  {
-    "featureId": "web-nfc",
     "compatKey": "api.NDEFReadingEvent.NDEFReadingEvent",
     "kind": "newIdent",
     "name": "NDEFReadingEvent"
@@ -43903,12 +39151,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "NDEFReadingEvent",
     "prop": "serialNumber"
-  },
-  {
-    "featureId": "web-nfc",
-    "compatKey": "api.NDEFRecord",
-    "kind": "callGlobal",
-    "name": "NDEFRecord"
   },
   {
     "featureId": "web-nfc",
@@ -43975,22 +39217,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "web-otp",
-    "compatKey": "api.OTPCredential",
-    "kind": "callGlobal",
-    "name": "OTPCredential"
-  },
-  {
-    "featureId": "web-otp",
     "compatKey": "api.OTPCredential.code",
     "kind": "instanceMember",
     "iface": "OTPCredential",
     "prop": "code"
-  },
-  {
-    "featureId": "webauthn",
-    "compatKey": "api.AuthenticatorAssertionResponse",
-    "kind": "callGlobal",
-    "name": "AuthenticatorAssertionResponse"
   },
   {
     "featureId": "webauthn",
@@ -44015,12 +39245,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "webauthn",
-    "compatKey": "api.AuthenticatorAttestationResponse",
-    "kind": "callGlobal",
-    "name": "AuthenticatorAttestationResponse"
-  },
-  {
-    "featureId": "webauthn",
     "compatKey": "api.AuthenticatorAttestationResponse.attestationObject",
     "kind": "instanceMember",
     "iface": "AuthenticatorAttestationResponse",
@@ -44035,22 +39259,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "webauthn",
-    "compatKey": "api.AuthenticatorResponse",
-    "kind": "callGlobal",
-    "name": "AuthenticatorResponse"
-  },
-  {
-    "featureId": "webauthn",
     "compatKey": "api.AuthenticatorResponse.clientDataJSON",
     "kind": "instanceMember",
     "iface": "AuthenticatorResponse",
     "prop": "clientDataJSON"
-  },
-  {
-    "featureId": "webauthn",
-    "compatKey": "api.PublicKeyCredential",
-    "kind": "callGlobal",
-    "name": "PublicKeyCredential"
   },
   {
     "featureId": "webauthn",
@@ -44166,12 +39378,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "webcodecs",
-    "compatKey": "api.AudioData",
-    "kind": "callGlobal",
-    "name": "AudioData"
-  },
-  {
-    "featureId": "webcodecs",
     "compatKey": "api.AudioData.AudioData",
     "kind": "newIdent",
     "name": "AudioData"
@@ -44248,12 +39454,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "webcodecs",
-    "compatKey": "api.AudioDecoder",
-    "kind": "callGlobal",
-    "name": "AudioDecoder"
-  },
-  {
-    "featureId": "webcodecs",
     "compatKey": "api.AudioDecoder.AudioDecoder",
     "kind": "newIdent",
     "name": "AudioDecoder"
@@ -44321,12 +39521,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "AudioDecoder",
     "prop": "state"
-  },
-  {
-    "featureId": "webcodecs",
-    "compatKey": "api.AudioEncoder",
-    "kind": "callGlobal",
-    "name": "AudioEncoder"
   },
   {
     "featureId": "webcodecs",
@@ -44400,12 +39594,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "webcodecs",
-    "compatKey": "api.EncodedAudioChunk",
-    "kind": "callGlobal",
-    "name": "EncodedAudioChunk"
-  },
-  {
-    "featureId": "webcodecs",
     "compatKey": "api.EncodedAudioChunk.EncodedAudioChunk",
     "kind": "newIdent",
     "name": "EncodedAudioChunk"
@@ -44447,12 +39635,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "webcodecs",
-    "compatKey": "api.EncodedVideoChunk",
-    "kind": "callGlobal",
-    "name": "EncodedVideoChunk"
-  },
-  {
-    "featureId": "webcodecs",
     "compatKey": "api.EncodedVideoChunk.EncodedVideoChunk",
     "kind": "newIdent",
     "name": "EncodedVideoChunk"
@@ -44491,12 +39673,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "EncodedVideoChunk",
     "prop": "type"
-  },
-  {
-    "featureId": "webcodecs",
-    "compatKey": "api.ImageDecoder",
-    "kind": "callGlobal",
-    "name": "ImageDecoder"
   },
   {
     "featureId": "webcodecs",
@@ -44562,12 +39738,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "webcodecs",
-    "compatKey": "api.ImageTrack",
-    "kind": "callGlobal",
-    "name": "ImageTrack"
-  },
-  {
-    "featureId": "webcodecs",
     "compatKey": "api.ImageTrack.animated",
     "kind": "instanceMember",
     "iface": "ImageTrack",
@@ -44596,12 +39766,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "webcodecs",
-    "compatKey": "api.ImageTrackList",
-    "kind": "callGlobal",
-    "name": "ImageTrackList"
-  },
-  {
-    "featureId": "webcodecs",
     "compatKey": "api.ImageTrackList.length",
     "kind": "instanceMember",
     "iface": "ImageTrackList",
@@ -44627,12 +39791,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "ImageTrackList",
     "prop": "selectedTrack"
-  },
-  {
-    "featureId": "webcodecs",
-    "compatKey": "api.VideoColorSpace",
-    "kind": "callGlobal",
-    "name": "VideoColorSpace"
   },
   {
     "featureId": "webcodecs",
@@ -44674,12 +39832,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "VideoColorSpace",
     "prop": "transfer"
-  },
-  {
-    "featureId": "webcodecs",
-    "compatKey": "api.VideoDecoder",
-    "kind": "callGlobal",
-    "name": "VideoDecoder"
   },
   {
     "featureId": "webcodecs",
@@ -44753,12 +39905,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "webcodecs",
-    "compatKey": "api.VideoEncoder",
-    "kind": "callGlobal",
-    "name": "VideoEncoder"
-  },
-  {
-    "featureId": "webcodecs",
     "compatKey": "api.VideoEncoder.VideoEncoder",
     "kind": "newIdent",
     "name": "VideoEncoder"
@@ -44826,12 +39972,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "VideoEncoder",
     "prop": "state"
-  },
-  {
-    "featureId": "webcodecs",
-    "compatKey": "api.VideoFrame",
-    "kind": "callGlobal",
-    "name": "VideoFrame"
   },
   {
     "featureId": "webcodecs",
@@ -44984,12 +40124,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "webgl",
-    "compatKey": "api.WebGLActiveInfo",
-    "kind": "callGlobal",
-    "name": "WebGLActiveInfo"
-  },
-  {
-    "featureId": "webgl",
     "compatKey": "api.WebGLActiveInfo.name",
     "kind": "instanceMember",
     "iface": "WebGLActiveInfo",
@@ -45018,24 +40152,12 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "worker_support"
   },
   {
-    "featureId": "webgl",
-    "compatKey": "api.WebGLBuffer",
-    "kind": "callGlobal",
-    "name": "WebGLBuffer"
-  },
-  {
     "requiresLibraryDeclaration": true,
     "featureId": "webgl",
     "compatKey": "api.WebGLBuffer.worker_support",
     "kind": "instanceMember",
     "iface": "WebGLBuffer",
     "prop": "worker_support"
-  },
-  {
-    "featureId": "webgl",
-    "compatKey": "api.WebGLContextEvent",
-    "kind": "callGlobal",
-    "name": "WebGLContextEvent"
   },
   {
     "featureId": "webgl",
@@ -45059,30 +40181,12 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "worker_support"
   },
   {
-    "featureId": "webgl",
-    "compatKey": "api.WebGLFramebuffer",
-    "kind": "callGlobal",
-    "name": "WebGLFramebuffer"
-  },
-  {
     "requiresLibraryDeclaration": true,
     "featureId": "webgl",
     "compatKey": "api.WebGLFramebuffer.worker_support",
     "kind": "instanceMember",
     "iface": "WebGLFramebuffer",
     "prop": "worker_support"
-  },
-  {
-    "featureId": "webgl",
-    "compatKey": "api.WebGLObject",
-    "kind": "callGlobal",
-    "name": "WebGLObject"
-  },
-  {
-    "featureId": "webgl",
-    "compatKey": "api.WebGLProgram",
-    "kind": "callGlobal",
-    "name": "WebGLProgram"
   },
   {
     "requiresLibraryDeclaration": true,
@@ -45093,24 +40197,12 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "worker_support"
   },
   {
-    "featureId": "webgl",
-    "compatKey": "api.WebGLRenderbuffer",
-    "kind": "callGlobal",
-    "name": "WebGLRenderbuffer"
-  },
-  {
     "requiresLibraryDeclaration": true,
     "featureId": "webgl",
     "compatKey": "api.WebGLRenderbuffer.worker_support",
     "kind": "instanceMember",
     "iface": "WebGLRenderbuffer",
     "prop": "worker_support"
-  },
-  {
-    "featureId": "webgl",
-    "compatKey": "api.WebGLRenderingContext",
-    "kind": "callGlobal",
-    "name": "WebGLRenderingContext"
   },
   {
     "featureId": "webgl",
@@ -46108,24 +41200,12 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "worker_support"
   },
   {
-    "featureId": "webgl",
-    "compatKey": "api.WebGLShader",
-    "kind": "callGlobal",
-    "name": "WebGLShader"
-  },
-  {
     "requiresLibraryDeclaration": true,
     "featureId": "webgl",
     "compatKey": "api.WebGLShader.worker_support",
     "kind": "instanceMember",
     "iface": "WebGLShader",
     "prop": "worker_support"
-  },
-  {
-    "featureId": "webgl",
-    "compatKey": "api.WebGLShaderPrecisionFormat",
-    "kind": "callGlobal",
-    "name": "WebGLShaderPrecisionFormat"
   },
   {
     "featureId": "webgl",
@@ -46157,12 +41237,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "worker_support"
   },
   {
-    "featureId": "webgl",
-    "compatKey": "api.WebGLTexture",
-    "kind": "callGlobal",
-    "name": "WebGLTexture"
-  },
-  {
     "requiresLibraryDeclaration": true,
     "featureId": "webgl",
     "compatKey": "api.WebGLTexture.worker_support",
@@ -46171,24 +41245,12 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "worker_support"
   },
   {
-    "featureId": "webgl",
-    "compatKey": "api.WebGLUniformLocation",
-    "kind": "callGlobal",
-    "name": "WebGLUniformLocation"
-  },
-  {
     "requiresLibraryDeclaration": true,
     "featureId": "webgl",
     "compatKey": "api.WebGLUniformLocation.worker_support",
     "kind": "instanceMember",
     "iface": "WebGLUniformLocation",
     "prop": "worker_support"
-  },
-  {
-    "featureId": "webgl-color-buffer-float",
-    "compatKey": "api.WEBGL_color_buffer_float",
-    "kind": "callGlobal",
-    "name": "WEBGL_color_buffer_float"
   },
   {
     "featureId": "webgl-color-management",
@@ -46206,58 +41268,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "webgl-compressed-texture-astc",
-    "compatKey": "api.WEBGL_compressed_texture_astc",
-    "kind": "callGlobal",
-    "name": "WEBGL_compressed_texture_astc"
-  },
-  {
-    "featureId": "webgl-compressed-texture-astc",
     "compatKey": "api.WEBGL_compressed_texture_astc.getSupportedProfiles",
     "kind": "instanceMember",
     "iface": "WEBGL_compressed_texture_astc",
     "prop": "getSupportedProfiles"
-  },
-  {
-    "featureId": "webgl-compressed-texture-etc",
-    "compatKey": "api.WEBGL_compressed_texture_etc",
-    "kind": "callGlobal",
-    "name": "WEBGL_compressed_texture_etc"
-  },
-  {
-    "featureId": "webgl-compressed-texture-etc1",
-    "compatKey": "api.WEBGL_compressed_texture_etc1",
-    "kind": "callGlobal",
-    "name": "WEBGL_compressed_texture_etc1"
-  },
-  {
-    "featureId": "webgl-compressed-texture-pvrtc",
-    "compatKey": "api.WEBGL_compressed_texture_pvrtc",
-    "kind": "callGlobal",
-    "name": "WEBGL_compressed_texture_pvrtc"
-  },
-  {
-    "featureId": "webgl-compressed-texture-s3tc",
-    "compatKey": "api.WEBGL_compressed_texture_s3tc",
-    "kind": "callGlobal",
-    "name": "WEBGL_compressed_texture_s3tc"
-  },
-  {
-    "featureId": "webgl-compressed-texture-s3tc-srgb",
-    "compatKey": "api.WEBGL_compressed_texture_s3tc_srgb",
-    "kind": "callGlobal",
-    "name": "WEBGL_compressed_texture_s3tc_srgb"
-  },
-  {
-    "featureId": "webgl-debug-renderer-info",
-    "compatKey": "api.WEBGL_debug_renderer_info",
-    "kind": "callGlobal",
-    "name": "WEBGL_debug_renderer_info"
-  },
-  {
-    "featureId": "webgl-debug-shaders",
-    "compatKey": "api.WEBGL_debug_shaders",
-    "kind": "callGlobal",
-    "name": "WEBGL_debug_shaders"
   },
   {
     "featureId": "webgl-debug-shaders",
@@ -46267,29 +41281,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "getTranslatedShaderSource"
   },
   {
-    "featureId": "webgl-depth-texture",
-    "compatKey": "api.WEBGL_depth_texture",
-    "kind": "callGlobal",
-    "name": "WEBGL_depth_texture"
-  },
-  {
-    "featureId": "webgl-draw-buffers",
-    "compatKey": "api.WEBGL_draw_buffers",
-    "kind": "callGlobal",
-    "name": "WEBGL_draw_buffers"
-  },
-  {
     "featureId": "webgl-draw-buffers",
     "compatKey": "api.WEBGL_draw_buffers.drawBuffersWEBGL",
     "kind": "instanceMember",
     "iface": "WEBGL_draw_buffers",
     "prop": "drawBuffersWEBGL"
-  },
-  {
-    "featureId": "webgl-lose-context",
-    "compatKey": "api.WEBGL_lose_context",
-    "kind": "callGlobal",
-    "name": "WEBGL_lose_context"
   },
   {
     "featureId": "webgl-lose-context",
@@ -46304,12 +41300,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "WEBGL_lose_context",
     "prop": "restoreContext"
-  },
-  {
-    "featureId": "webgl-multi-draw",
-    "compatKey": "api.WEBGL_multi_draw",
-    "kind": "callGlobal",
-    "name": "WEBGL_multi_draw"
   },
   {
     "featureId": "webgl-multi-draw",
@@ -46338,12 +41328,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "WEBGL_multi_draw",
     "prop": "multiDrawElementsWEBGL"
-  },
-  {
-    "featureId": "webgl-oes-draw-buffers-indexed",
-    "compatKey": "api.OES_draw_buffers_indexed",
-    "kind": "callGlobal",
-    "name": "OES_draw_buffers_indexed"
   },
   {
     "featureId": "webgl-oes-draw-buffers-indexed",
@@ -46393,12 +41377,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "OES_draw_buffers_indexed",
     "prop": "enableiOES"
-  },
-  {
-    "featureId": "webgl2",
-    "compatKey": "api.WebGL2RenderingContext",
-    "kind": "callGlobal",
-    "name": "WebGL2RenderingContext"
   },
   {
     "featureId": "webgl2",
@@ -48004,36 +42982,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "waitSync"
   },
   {
-    "featureId": "webgl2",
-    "compatKey": "api.WebGLQuery",
-    "kind": "callGlobal",
-    "name": "WebGLQuery"
-  },
-  {
-    "featureId": "webgl2",
-    "compatKey": "api.WebGLSampler",
-    "kind": "callGlobal",
-    "name": "WebGLSampler"
-  },
-  {
-    "featureId": "webgl2",
-    "compatKey": "api.WebGLSync",
-    "kind": "callGlobal",
-    "name": "WebGLSync"
-  },
-  {
-    "featureId": "webgl2",
-    "compatKey": "api.WebGLTransformFeedback",
-    "kind": "callGlobal",
-    "name": "WebGLTransformFeedback"
-  },
-  {
-    "featureId": "webgl2",
-    "compatKey": "api.WebGLVertexArrayObject",
-    "kind": "callGlobal",
-    "name": "WebGLVertexArrayObject"
-  },
-  {
     "featureId": "webgl2-color-management",
     "compatKey": "api.WebGL2RenderingContext.drawingBufferColorSpace",
     "kind": "instanceMember",
@@ -48046,12 +42994,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "WebGL2RenderingContext",
     "prop": "unpackColorSpace"
-  },
-  {
-    "featureId": "webgpu",
-    "compatKey": "api.GPU",
-    "kind": "callGlobal",
-    "name": "GPU"
   },
   {
     "featureId": "webgpu",
@@ -48073,12 +43015,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "GPU",
     "prop": "wgslLanguageFeatures"
-  },
-  {
-    "featureId": "webgpu",
-    "compatKey": "api.GPUAdapter",
-    "kind": "callGlobal",
-    "name": "GPUAdapter"
   },
   {
     "featureId": "webgpu",
@@ -48107,12 +43043,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "GPUAdapter",
     "prop": "requestDevice"
-  },
-  {
-    "featureId": "webgpu",
-    "compatKey": "api.GPUAdapterInfo",
-    "kind": "callGlobal",
-    "name": "GPUAdapterInfo"
   },
   {
     "featureId": "webgpu",
@@ -48158,12 +43088,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "webgpu",
-    "compatKey": "api.GPUBindGroup",
-    "kind": "callGlobal",
-    "name": "GPUBindGroup"
-  },
-  {
-    "featureId": "webgpu",
     "compatKey": "api.GPUBindGroup.label",
     "kind": "instanceMember",
     "iface": "GPUBindGroup",
@@ -48171,22 +43095,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "webgpu",
-    "compatKey": "api.GPUBindGroupLayout",
-    "kind": "callGlobal",
-    "name": "GPUBindGroupLayout"
-  },
-  {
-    "featureId": "webgpu",
     "compatKey": "api.GPUBindGroupLayout.label",
     "kind": "instanceMember",
     "iface": "GPUBindGroupLayout",
     "prop": "label"
-  },
-  {
-    "featureId": "webgpu",
-    "compatKey": "api.GPUBuffer",
-    "kind": "callGlobal",
-    "name": "GPUBuffer"
   },
   {
     "featureId": "webgpu",
@@ -48246,12 +43158,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "webgpu",
-    "compatKey": "api.GPUCanvasContext",
-    "kind": "callGlobal",
-    "name": "GPUCanvasContext"
-  },
-  {
-    "featureId": "webgpu",
     "compatKey": "api.GPUCanvasContext.canvas",
     "kind": "instanceMember",
     "iface": "GPUCanvasContext",
@@ -48287,22 +43193,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "webgpu",
-    "compatKey": "api.GPUCommandBuffer",
-    "kind": "callGlobal",
-    "name": "GPUCommandBuffer"
-  },
-  {
-    "featureId": "webgpu",
     "compatKey": "api.GPUCommandBuffer.label",
     "kind": "instanceMember",
     "iface": "GPUCommandBuffer",
     "prop": "label"
-  },
-  {
-    "featureId": "webgpu",
-    "compatKey": "api.GPUCommandEncoder",
-    "kind": "callGlobal",
-    "name": "GPUCommandEncoder"
   },
   {
     "featureId": "webgpu",
@@ -48397,22 +43291,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "webgpu",
-    "compatKey": "api.GPUCompilationInfo",
-    "kind": "callGlobal",
-    "name": "GPUCompilationInfo"
-  },
-  {
-    "featureId": "webgpu",
     "compatKey": "api.GPUCompilationInfo.messages",
     "kind": "instanceMember",
     "iface": "GPUCompilationInfo",
     "prop": "messages"
-  },
-  {
-    "featureId": "webgpu",
-    "compatKey": "api.GPUCompilationMessage",
-    "kind": "callGlobal",
-    "name": "GPUCompilationMessage"
   },
   {
     "featureId": "webgpu",
@@ -48455,12 +43337,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "GPUCompilationMessage",
     "prop": "type"
-  },
-  {
-    "featureId": "webgpu",
-    "compatKey": "api.GPUComputePassEncoder",
-    "kind": "callGlobal",
-    "name": "GPUComputePassEncoder"
   },
   {
     "featureId": "webgpu",
@@ -48527,12 +43403,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "webgpu",
-    "compatKey": "api.GPUComputePipeline",
-    "kind": "callGlobal",
-    "name": "GPUComputePipeline"
-  },
-  {
-    "featureId": "webgpu",
     "compatKey": "api.GPUComputePipeline.getBindGroupLayout",
     "kind": "instanceMember",
     "iface": "GPUComputePipeline",
@@ -48544,12 +43414,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "GPUComputePipeline",
     "prop": "label"
-  },
-  {
-    "featureId": "webgpu",
-    "compatKey": "api.GPUDevice",
-    "kind": "callGlobal",
-    "name": "GPUDevice"
   },
   {
     "featureId": "webgpu",
@@ -48729,12 +43593,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "webgpu",
-    "compatKey": "api.GPUDeviceLostInfo",
-    "kind": "callGlobal",
-    "name": "GPUDeviceLostInfo"
-  },
-  {
-    "featureId": "webgpu",
     "compatKey": "api.GPUDeviceLostInfo.message",
     "kind": "instanceMember",
     "iface": "GPUDeviceLostInfo",
@@ -48749,22 +43607,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "webgpu",
-    "compatKey": "api.GPUError",
-    "kind": "callGlobal",
-    "name": "GPUError"
-  },
-  {
-    "featureId": "webgpu",
     "compatKey": "api.GPUError.message",
     "kind": "instanceMember",
     "iface": "GPUError",
     "prop": "message"
-  },
-  {
-    "featureId": "webgpu",
-    "compatKey": "api.GPUExternalTexture",
-    "kind": "callGlobal",
-    "name": "GPUExternalTexture"
   },
   {
     "featureId": "webgpu",
@@ -48775,33 +43621,15 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "webgpu",
-    "compatKey": "api.GPUInternalError",
-    "kind": "callGlobal",
-    "name": "GPUInternalError"
-  },
-  {
-    "featureId": "webgpu",
     "compatKey": "api.GPUInternalError.GPUInternalError",
     "kind": "newIdent",
     "name": "GPUInternalError"
   },
   {
     "featureId": "webgpu",
-    "compatKey": "api.GPUOutOfMemoryError",
-    "kind": "callGlobal",
-    "name": "GPUOutOfMemoryError"
-  },
-  {
-    "featureId": "webgpu",
     "compatKey": "api.GPUOutOfMemoryError.GPUOutOfMemoryError",
     "kind": "newIdent",
     "name": "GPUOutOfMemoryError"
-  },
-  {
-    "featureId": "webgpu",
-    "compatKey": "api.GPUPipelineError",
-    "kind": "callGlobal",
-    "name": "GPUPipelineError"
   },
   {
     "featureId": "webgpu",
@@ -48818,22 +43646,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "webgpu",
-    "compatKey": "api.GPUPipelineLayout",
-    "kind": "callGlobal",
-    "name": "GPUPipelineLayout"
-  },
-  {
-    "featureId": "webgpu",
     "compatKey": "api.GPUPipelineLayout.label",
     "kind": "instanceMember",
     "iface": "GPUPipelineLayout",
     "prop": "label"
-  },
-  {
-    "featureId": "webgpu",
-    "compatKey": "api.GPUQuerySet",
-    "kind": "callGlobal",
-    "name": "GPUQuerySet"
   },
   {
     "featureId": "webgpu",
@@ -48862,12 +43678,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "GPUQuerySet",
     "prop": "type"
-  },
-  {
-    "featureId": "webgpu",
-    "compatKey": "api.GPUQueue",
-    "kind": "callGlobal",
-    "name": "GPUQueue"
   },
   {
     "featureId": "webgpu",
@@ -48913,22 +43723,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "webgpu",
-    "compatKey": "api.GPURenderBundle",
-    "kind": "callGlobal",
-    "name": "GPURenderBundle"
-  },
-  {
-    "featureId": "webgpu",
     "compatKey": "api.GPURenderBundle.label",
     "kind": "instanceMember",
     "iface": "GPURenderBundle",
     "prop": "label"
-  },
-  {
-    "featureId": "webgpu",
-    "compatKey": "api.GPURenderBundleEncoder",
-    "kind": "callGlobal",
-    "name": "GPURenderBundleEncoder"
   },
   {
     "featureId": "webgpu",
@@ -49020,12 +43818,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "GPURenderBundleEncoder",
     "prop": "setVertexBuffer"
-  },
-  {
-    "featureId": "webgpu",
-    "compatKey": "api.GPURenderPassEncoder",
-    "kind": "callGlobal",
-    "name": "GPURenderPassEncoder"
   },
   {
     "featureId": "webgpu",
@@ -49169,12 +43961,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "webgpu",
-    "compatKey": "api.GPURenderPipeline",
-    "kind": "callGlobal",
-    "name": "GPURenderPipeline"
-  },
-  {
-    "featureId": "webgpu",
     "compatKey": "api.GPURenderPipeline.getBindGroupLayout",
     "kind": "instanceMember",
     "iface": "GPURenderPipeline",
@@ -49189,22 +43975,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "webgpu",
-    "compatKey": "api.GPUSampler",
-    "kind": "callGlobal",
-    "name": "GPUSampler"
-  },
-  {
-    "featureId": "webgpu",
     "compatKey": "api.GPUSampler.label",
     "kind": "instanceMember",
     "iface": "GPUSampler",
     "prop": "label"
-  },
-  {
-    "featureId": "webgpu",
-    "compatKey": "api.GPUShaderModule",
-    "kind": "callGlobal",
-    "name": "GPUShaderModule"
   },
   {
     "featureId": "webgpu",
@@ -49219,12 +43993,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "GPUShaderModule",
     "prop": "label"
-  },
-  {
-    "featureId": "webgpu",
-    "compatKey": "api.GPUSupportedFeatures",
-    "kind": "callGlobal",
-    "name": "GPUSupportedFeatures"
   },
   {
     "featureId": "webgpu",
@@ -49394,12 +44162,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "GPUSupportedFeatures",
     "prop": "values"
-  },
-  {
-    "featureId": "webgpu",
-    "compatKey": "api.GPUSupportedLimits",
-    "kind": "callGlobal",
-    "name": "GPUSupportedLimits"
   },
   {
     "featureId": "webgpu",
@@ -49620,12 +44382,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "webgpu",
-    "compatKey": "api.GPUTexture",
-    "kind": "callGlobal",
-    "name": "GPUTexture"
-  },
-  {
-    "featureId": "webgpu",
     "compatKey": "api.GPUTexture.createView",
     "kind": "instanceMember",
     "iface": "GPUTexture",
@@ -49703,22 +44459,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "webgpu",
-    "compatKey": "api.GPUTextureView",
-    "kind": "callGlobal",
-    "name": "GPUTextureView"
-  },
-  {
-    "featureId": "webgpu",
     "compatKey": "api.GPUTextureView.label",
     "kind": "instanceMember",
     "iface": "GPUTextureView",
     "prop": "label"
-  },
-  {
-    "featureId": "webgpu",
-    "compatKey": "api.GPUUncapturedErrorEvent",
-    "kind": "callGlobal",
-    "name": "GPUUncapturedErrorEvent"
   },
   {
     "featureId": "webgpu",
@@ -49735,12 +44479,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "webgpu",
-    "compatKey": "api.GPUValidationError",
-    "kind": "callGlobal",
-    "name": "GPUValidationError"
-  },
-  {
-    "featureId": "webgpu",
     "compatKey": "api.GPUValidationError.GPUValidationError",
     "kind": "newIdent",
     "name": "GPUValidationError"
@@ -49751,12 +44489,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "member",
     "base": "navigator",
     "prop": "gpu"
-  },
-  {
-    "featureId": "webgpu",
-    "compatKey": "api.WGSLLanguageFeatures",
-    "kind": "callGlobal",
-    "name": "WGSLLanguageFeatures"
   },
   {
     "featureId": "webgpu",
@@ -49847,12 +44579,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "feature_subgroups"
   },
   {
-    "featureId": "webhid",
-    "compatKey": "api.HID",
-    "kind": "callGlobal",
-    "name": "HID"
-  },
-  {
     "requiresLibraryDeclaration": true,
     "featureId": "webhid",
     "compatKey": "api.HID.connect_event",
@@ -49892,12 +44618,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "webhid",
-    "compatKey": "api.HIDConnectionEvent",
-    "kind": "callGlobal",
-    "name": "HIDConnectionEvent"
-  },
-  {
-    "featureId": "webhid",
     "compatKey": "api.HIDConnectionEvent.HIDConnectionEvent",
     "kind": "newIdent",
     "name": "HIDConnectionEvent"
@@ -49916,12 +44636,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "HIDConnectionEvent",
     "prop": "worker_support"
-  },
-  {
-    "featureId": "webhid",
-    "compatKey": "api.HIDDevice",
-    "kind": "callGlobal",
-    "name": "HIDDevice"
   },
   {
     "featureId": "webhid",
@@ -50018,12 +44732,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "webhid",
-    "compatKey": "api.HIDInputReportEvent",
-    "kind": "callGlobal",
-    "name": "HIDInputReportEvent"
-  },
-  {
-    "featureId": "webhid",
     "compatKey": "api.HIDInputReportEvent.data",
     "kind": "instanceMember",
     "iface": "HIDInputReportEvent",
@@ -50067,22 +44775,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "webnn",
-    "compatKey": "api.ML",
-    "kind": "callGlobal",
-    "name": "ML"
-  },
-  {
-    "featureId": "webnn",
     "compatKey": "api.ML.createContext",
     "kind": "instanceMember",
     "iface": "ML",
     "prop": "createContext"
-  },
-  {
-    "featureId": "webnn",
-    "compatKey": "api.MLContext",
-    "kind": "callGlobal",
-    "name": "MLContext"
   },
   {
     "featureId": "webnn",
@@ -50142,22 +44838,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "webnn",
-    "compatKey": "api.MLGraph",
-    "kind": "callGlobal",
-    "name": "MLGraph"
-  },
-  {
-    "featureId": "webnn",
     "compatKey": "api.MLGraph.destroy",
     "kind": "instanceMember",
     "iface": "MLGraph",
     "prop": "destroy"
-  },
-  {
-    "featureId": "webnn",
-    "compatKey": "api.MLGraphBuilder",
-    "kind": "callGlobal",
-    "name": "MLGraphBuilder"
   },
   {
     "featureId": "webnn",
@@ -50853,12 +45537,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "webnn",
-    "compatKey": "api.MLOperand",
-    "kind": "callGlobal",
-    "name": "MLOperand"
-  },
-  {
-    "featureId": "webnn",
     "compatKey": "api.MLOperand.dataType",
     "kind": "instanceMember",
     "iface": "MLOperand",
@@ -50870,12 +45548,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "MLOperand",
     "prop": "shape"
-  },
-  {
-    "featureId": "webnn",
-    "compatKey": "api.MLTensor",
-    "kind": "callGlobal",
-    "name": "MLTensor"
   },
   {
     "featureId": "webnn",
@@ -50935,12 +45607,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "webrtc",
-    "compatKey": "api.RTCCertificate",
-    "kind": "callGlobal",
-    "name": "RTCCertificate"
-  },
-  {
-    "featureId": "webrtc",
     "compatKey": "api.RTCCertificate.expires",
     "kind": "instanceMember",
     "iface": "RTCCertificate",
@@ -50952,12 +45618,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "RTCCertificate",
     "prop": "getFingerprints"
-  },
-  {
-    "featureId": "webrtc",
-    "compatKey": "api.RTCDTMFSender",
-    "kind": "callGlobal",
-    "name": "RTCDTMFSender"
   },
   {
     "featureId": "webrtc",
@@ -50990,12 +45650,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "webrtc",
-    "compatKey": "api.RTCDTMFToneChangeEvent",
-    "kind": "callGlobal",
-    "name": "RTCDTMFToneChangeEvent"
-  },
-  {
-    "featureId": "webrtc",
     "compatKey": "api.RTCDTMFToneChangeEvent.RTCDTMFToneChangeEvent",
     "kind": "newIdent",
     "name": "RTCDTMFToneChangeEvent"
@@ -51006,12 +45660,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "RTCDTMFToneChangeEvent",
     "prop": "tone"
-  },
-  {
-    "featureId": "webrtc",
-    "compatKey": "api.RTCDataChannel",
-    "kind": "callGlobal",
-    "name": "RTCDataChannel"
   },
   {
     "featureId": "webrtc",
@@ -51170,12 +45818,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "webrtc",
-    "compatKey": "api.RTCDataChannelEvent",
-    "kind": "callGlobal",
-    "name": "RTCDataChannelEvent"
-  },
-  {
-    "featureId": "webrtc",
     "compatKey": "api.RTCDataChannelEvent.RTCDataChannelEvent",
     "kind": "newIdent",
     "name": "RTCDataChannelEvent"
@@ -51186,12 +45828,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "RTCDataChannelEvent",
     "prop": "channel"
-  },
-  {
-    "featureId": "webrtc",
-    "compatKey": "api.RTCDtlsTransport",
-    "kind": "callGlobal",
-    "name": "RTCDtlsTransport"
   },
   {
     "requiresLibraryDeclaration": true,
@@ -51229,12 +45865,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "RTCDtlsTransport",
     "prop": "statechange_event"
-  },
-  {
-    "featureId": "webrtc",
-    "compatKey": "api.RTCError",
-    "kind": "callGlobal",
-    "name": "RTCError"
   },
   {
     "featureId": "webrtc",
@@ -51279,12 +45909,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "webrtc",
-    "compatKey": "api.RTCErrorEvent",
-    "kind": "callGlobal",
-    "name": "RTCErrorEvent"
-  },
-  {
-    "featureId": "webrtc",
     "compatKey": "api.RTCErrorEvent.RTCErrorEvent",
     "kind": "newIdent",
     "name": "RTCErrorEvent"
@@ -51295,12 +45919,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "RTCErrorEvent",
     "prop": "error"
-  },
-  {
-    "featureId": "webrtc",
-    "compatKey": "api.RTCIceCandidate",
-    "kind": "callGlobal",
-    "name": "RTCIceCandidate"
   },
   {
     "featureId": "webrtc",
@@ -51429,12 +46047,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "webrtc",
-    "compatKey": "api.RTCIceTransport",
-    "kind": "callGlobal",
-    "name": "RTCIceTransport"
-  },
-  {
-    "featureId": "webrtc",
     "compatKey": "api.RTCIceTransport.gatheringState",
     "kind": "instanceMember",
     "iface": "RTCIceTransport",
@@ -51512,12 +46124,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "RTCIceTransport",
     "prop": "statechange_event"
-  },
-  {
-    "featureId": "webrtc",
-    "compatKey": "api.RTCPeerConnection",
-    "kind": "callGlobal",
-    "name": "RTCPeerConnection"
   },
   {
     "featureId": "webrtc",
@@ -51795,12 +46401,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "webrtc",
-    "compatKey": "api.RTCPeerConnectionIceErrorEvent",
-    "kind": "callGlobal",
-    "name": "RTCPeerConnectionIceErrorEvent"
-  },
-  {
-    "featureId": "webrtc",
     "compatKey": "api.RTCPeerConnectionIceErrorEvent.RTCPeerConnectionIceErrorEvent",
     "kind": "newIdent",
     "name": "RTCPeerConnectionIceErrorEvent"
@@ -51842,12 +46442,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "webrtc",
-    "compatKey": "api.RTCPeerConnectionIceEvent",
-    "kind": "callGlobal",
-    "name": "RTCPeerConnectionIceEvent"
-  },
-  {
-    "featureId": "webrtc",
     "compatKey": "api.RTCPeerConnectionIceEvent.RTCPeerConnectionIceEvent",
     "kind": "newIdent",
     "name": "RTCPeerConnectionIceEvent"
@@ -51858,12 +46452,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "RTCPeerConnectionIceEvent",
     "prop": "candidate"
-  },
-  {
-    "featureId": "webrtc",
-    "compatKey": "api.RTCRtpReceiver",
-    "kind": "callGlobal",
-    "name": "RTCRtpReceiver"
   },
   {
     "requiresLibraryDeclaration": true,
@@ -51921,12 +46509,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "RTCRtpReceiver",
     "prop": "transport"
-  },
-  {
-    "featureId": "webrtc",
-    "compatKey": "api.RTCRtpSender",
-    "kind": "callGlobal",
-    "name": "RTCRtpSender"
   },
   {
     "requiresLibraryDeclaration": true,
@@ -51991,12 +46573,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "RTCRtpSender",
     "prop": "transport"
-  },
-  {
-    "featureId": "webrtc",
-    "compatKey": "api.RTCRtpTransceiver",
-    "kind": "callGlobal",
-    "name": "RTCRtpTransceiver"
   },
   {
     "featureId": "webrtc",
@@ -52070,12 +46646,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "webrtc",
-    "compatKey": "api.RTCSessionDescription",
-    "kind": "callGlobal",
-    "name": "RTCSessionDescription"
-  },
-  {
-    "featureId": "webrtc",
     "compatKey": "api.RTCSessionDescription.sdp",
     "kind": "instanceMember",
     "iface": "RTCSessionDescription",
@@ -52094,12 +46664,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "RTCSessionDescription",
     "prop": "type"
-  },
-  {
-    "featureId": "webrtc",
-    "compatKey": "api.RTCTrackEvent",
-    "kind": "callGlobal",
-    "name": "RTCTrackEvent"
   },
   {
     "featureId": "webrtc",
@@ -52145,12 +46709,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "webrtc-encoded-transform",
-    "compatKey": "api.RTCEncodedAudioFrame",
-    "kind": "callGlobal",
-    "name": "RTCEncodedAudioFrame"
-  },
-  {
-    "featureId": "webrtc-encoded-transform",
     "compatKey": "api.RTCEncodedAudioFrame.RTCEncodedAudioFrame",
     "kind": "newIdent",
     "name": "RTCEncodedAudioFrame"
@@ -52168,12 +46726,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "RTCEncodedAudioFrame",
     "prop": "getMetadata"
-  },
-  {
-    "featureId": "webrtc-encoded-transform",
-    "compatKey": "api.RTCEncodedVideoFrame",
-    "kind": "callGlobal",
-    "name": "RTCEncodedVideoFrame"
   },
   {
     "featureId": "webrtc-encoded-transform",
@@ -52211,21 +46763,9 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "webrtc-encoded-transform",
-    "compatKey": "api.RTCRtpScriptTransform",
-    "kind": "callGlobal",
-    "name": "RTCRtpScriptTransform"
-  },
-  {
-    "featureId": "webrtc-encoded-transform",
     "compatKey": "api.RTCRtpScriptTransform.RTCRtpScriptTransform",
     "kind": "newIdent",
     "name": "RTCRtpScriptTransform"
-  },
-  {
-    "featureId": "webrtc-encoded-transform",
-    "compatKey": "api.RTCRtpScriptTransformer",
-    "kind": "callGlobal",
-    "name": "RTCRtpScriptTransformer"
   },
   {
     "featureId": "webrtc-encoded-transform",
@@ -52271,12 +46811,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "webrtc-encoded-transform",
-    "compatKey": "api.RTCTransformEvent",
-    "kind": "callGlobal",
-    "name": "RTCTransformEvent"
-  },
-  {
-    "featureId": "webrtc-encoded-transform",
     "compatKey": "api.RTCTransformEvent.transformer",
     "kind": "instanceMember",
     "iface": "RTCTransformEvent",
@@ -52288,12 +46822,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "RTCPeerConnection",
     "prop": "sctp"
-  },
-  {
-    "featureId": "webrtc-sctp",
-    "compatKey": "api.RTCSctpTransport",
-    "kind": "callGlobal",
-    "name": "RTCSctpTransport"
   },
   {
     "featureId": "webrtc-sctp",
@@ -52351,12 +46879,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "RTCRtpSender",
     "prop": "getStats"
-  },
-  {
-    "featureId": "webrtc-stats",
-    "compatKey": "api.RTCStatsReport",
-    "kind": "callGlobal",
-    "name": "RTCStatsReport"
   },
   {
     "featureId": "webrtc-stats",
@@ -52528,12 +47050,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "websockets",
-    "compatKey": "api.CloseEvent",
-    "kind": "callGlobal",
-    "name": "CloseEvent"
-  },
-  {
-    "featureId": "websockets",
     "compatKey": "api.CloseEvent.CloseEvent",
     "kind": "newIdent",
     "name": "CloseEvent"
@@ -52558,12 +47074,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "CloseEvent",
     "prop": "wasClean"
-  },
-  {
-    "featureId": "websockets",
-    "compatKey": "api.WebSocket",
-    "kind": "callGlobal",
-    "name": "WebSocket"
   },
   {
     "featureId": "websockets",
@@ -52677,12 +47187,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "websockets",
-    "compatKey": "api.WebSocketError",
-    "kind": "callGlobal",
-    "name": "WebSocketError"
-  },
-  {
-    "featureId": "websockets",
     "compatKey": "api.WebSocketError.WebSocketError",
     "kind": "newIdent",
     "name": "WebSocketError"
@@ -52702,12 +47206,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "WebSocketError",
     "prop": "reason"
-  },
-  {
-    "featureId": "webtransport",
-    "compatKey": "api.WebTransport",
-    "kind": "callGlobal",
-    "name": "WebTransport"
   },
   {
     "featureId": "webtransport",
@@ -52809,12 +47307,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "webtransport",
-    "compatKey": "api.WebTransportBidirectionalStream",
-    "kind": "callGlobal",
-    "name": "WebTransportBidirectionalStream"
-  },
-  {
-    "featureId": "webtransport",
     "compatKey": "api.WebTransportBidirectionalStream.readable",
     "kind": "instanceMember",
     "iface": "WebTransportBidirectionalStream",
@@ -52826,12 +47318,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "WebTransportBidirectionalStream",
     "prop": "writable"
-  },
-  {
-    "featureId": "webtransport",
-    "compatKey": "api.WebTransportDatagramDuplexStream",
-    "kind": "callGlobal",
-    "name": "WebTransportDatagramDuplexStream"
   },
   {
     "requiresLibraryDeclaration": true,
@@ -52871,12 +47357,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "webtransport",
-    "compatKey": "api.WebTransportError",
-    "kind": "callGlobal",
-    "name": "WebTransportError"
-  },
-  {
-    "featureId": "webtransport",
     "compatKey": "api.WebTransportError.WebTransportError",
     "kind": "newIdent",
     "name": "WebTransportError"
@@ -52897,22 +47377,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "webtransport",
-    "compatKey": "api.WebTransportReceiveStream",
-    "kind": "callGlobal",
-    "name": "WebTransportReceiveStream"
-  },
-  {
-    "featureId": "webtransport",
     "compatKey": "api.WebTransportReceiveStream.getStats",
     "kind": "instanceMember",
     "iface": "WebTransportReceiveStream",
     "prop": "getStats"
-  },
-  {
-    "featureId": "webtransport",
-    "compatKey": "api.WebTransportSendStream",
-    "kind": "callGlobal",
-    "name": "WebTransportSendStream"
   },
   {
     "featureId": "webtransport",
@@ -52941,12 +47409,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "member",
     "base": "navigator",
     "prop": "usb"
-  },
-  {
-    "featureId": "webusb",
-    "compatKey": "api.USB",
-    "kind": "callGlobal",
-    "name": "USB"
   },
   {
     "requiresLibraryDeclaration": true,
@@ -52985,12 +47447,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "USB",
     "prop": "worker_support"
-  },
-  {
-    "featureId": "webusb",
-    "compatKey": "api.USBAlternateInterface",
-    "kind": "callGlobal",
-    "name": "USBAlternateInterface"
   },
   {
     "featureId": "webusb",
@@ -53050,12 +47506,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "webusb",
-    "compatKey": "api.USBConfiguration",
-    "kind": "callGlobal",
-    "name": "USBConfiguration"
-  },
-  {
-    "featureId": "webusb",
     "compatKey": "api.USBConfiguration.USBConfiguration",
     "kind": "newIdent",
     "name": "USBConfiguration"
@@ -53091,12 +47541,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "webusb",
-    "compatKey": "api.USBConnectionEvent",
-    "kind": "callGlobal",
-    "name": "USBConnectionEvent"
-  },
-  {
-    "featureId": "webusb",
     "compatKey": "api.USBConnectionEvent.USBConnectionEvent",
     "kind": "newIdent",
     "name": "USBConnectionEvent"
@@ -53115,12 +47559,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "USBConnectionEvent",
     "prop": "worker_support"
-  },
-  {
-    "featureId": "webusb",
-    "compatKey": "api.USBDevice",
-    "kind": "callGlobal",
-    "name": "USBDevice"
   },
   {
     "featureId": "webusb",
@@ -53356,12 +47794,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "webusb",
-    "compatKey": "api.USBEndpoint",
-    "kind": "callGlobal",
-    "name": "USBEndpoint"
-  },
-  {
-    "featureId": "webusb",
     "compatKey": "api.USBEndpoint.USBEndpoint",
     "kind": "newIdent",
     "name": "USBEndpoint"
@@ -53404,12 +47836,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "webusb",
-    "compatKey": "api.USBInTransferResult",
-    "kind": "callGlobal",
-    "name": "USBInTransferResult"
-  },
-  {
-    "featureId": "webusb",
     "compatKey": "api.USBInTransferResult.USBInTransferResult",
     "kind": "newIdent",
     "name": "USBInTransferResult"
@@ -53435,12 +47861,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "USBInTransferResult",
     "prop": "worker_support"
-  },
-  {
-    "featureId": "webusb",
-    "compatKey": "api.USBInterface",
-    "kind": "callGlobal",
-    "name": "USBInterface"
   },
   {
     "featureId": "webusb",
@@ -53486,12 +47906,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "webusb",
-    "compatKey": "api.USBIsochronousInTransferPacket",
-    "kind": "callGlobal",
-    "name": "USBIsochronousInTransferPacket"
-  },
-  {
-    "featureId": "webusb",
     "compatKey": "api.USBIsochronousInTransferPacket.USBIsochronousInTransferPacket",
     "kind": "newIdent",
     "name": "USBIsochronousInTransferPacket"
@@ -53517,12 +47931,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "USBIsochronousInTransferPacket",
     "prop": "worker_support"
-  },
-  {
-    "featureId": "webusb",
-    "compatKey": "api.USBIsochronousInTransferResult",
-    "kind": "callGlobal",
-    "name": "USBIsochronousInTransferResult"
   },
   {
     "featureId": "webusb",
@@ -53554,12 +47962,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "webusb",
-    "compatKey": "api.USBIsochronousOutTransferPacket",
-    "kind": "callGlobal",
-    "name": "USBIsochronousOutTransferPacket"
-  },
-  {
-    "featureId": "webusb",
     "compatKey": "api.USBIsochronousOutTransferPacket.USBIsochronousOutTransferPacket",
     "kind": "newIdent",
     "name": "USBIsochronousOutTransferPacket"
@@ -53588,12 +47990,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "webusb",
-    "compatKey": "api.USBIsochronousOutTransferResult",
-    "kind": "callGlobal",
-    "name": "USBIsochronousOutTransferResult"
-  },
-  {
-    "featureId": "webusb",
     "compatKey": "api.USBIsochronousOutTransferResult.USBIsochronousOutTransferResult",
     "kind": "newIdent",
     "name": "USBIsochronousOutTransferResult"
@@ -53612,12 +48008,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "USBIsochronousOutTransferResult",
     "prop": "worker_support"
-  },
-  {
-    "featureId": "webusb",
-    "compatKey": "api.USBOutTransferResult",
-    "kind": "callGlobal",
-    "name": "USBOutTransferResult"
   },
   {
     "featureId": "webusb",
@@ -53677,12 +48067,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "getVRDisplays"
   },
   {
-    "featureId": "webvr",
-    "compatKey": "api.PositionSensorVRDevice",
-    "kind": "callGlobal",
-    "name": "PositionSensorVRDevice"
-  },
-  {
     "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.PositionSensorVRDevice.getImmediateState",
@@ -53705,12 +48089,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "PositionSensorVRDevice",
     "prop": "resetSensor"
-  },
-  {
-    "featureId": "webvr",
-    "compatKey": "api.VRDisplay",
-    "kind": "callGlobal",
-    "name": "VRDisplay"
   },
   {
     "requiresLibraryDeclaration": true,
@@ -53865,12 +48243,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "submitFrame"
   },
   {
-    "featureId": "webvr",
-    "compatKey": "api.VRDisplayCapabilities",
-    "kind": "callGlobal",
-    "name": "VRDisplayCapabilities"
-  },
-  {
     "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRDisplayCapabilities.canPresent",
@@ -53912,12 +48284,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "webvr",
-    "compatKey": "api.VRDisplayEvent",
-    "kind": "callGlobal",
-    "name": "VRDisplayEvent"
-  },
-  {
-    "featureId": "webvr",
     "compatKey": "api.VRDisplayEvent.VRDisplayEvent",
     "kind": "newIdent",
     "name": "VRDisplayEvent"
@@ -53937,12 +48303,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "VRDisplayEvent",
     "prop": "reason"
-  },
-  {
-    "featureId": "webvr",
-    "compatKey": "api.VREyeParameters",
-    "kind": "callGlobal",
-    "name": "VREyeParameters"
   },
   {
     "requiresLibraryDeclaration": true,
@@ -53993,12 +48353,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "renderWidth"
   },
   {
-    "featureId": "webvr",
-    "compatKey": "api.VRFieldOfView",
-    "kind": "callGlobal",
-    "name": "VRFieldOfView"
-  },
-  {
     "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRFieldOfView.downDegrees",
@@ -54029,12 +48383,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "VRFieldOfView",
     "prop": "upDegrees"
-  },
-  {
-    "featureId": "webvr",
-    "compatKey": "api.VRFrameData",
-    "kind": "callGlobal",
-    "name": "VRFrameData"
   },
   {
     "featureId": "webvr",
@@ -54091,12 +48439,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "timestamp"
   },
   {
-    "featureId": "webvr",
-    "compatKey": "api.VRPose",
-    "kind": "callGlobal",
-    "name": "VRPose"
-  },
-  {
     "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRPose.angularAcceleration",
@@ -54143,12 +48485,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "VRPose",
     "prop": "position"
-  },
-  {
-    "featureId": "webvr",
-    "compatKey": "api.VRStageParameters",
-    "kind": "callGlobal",
-    "name": "VRStageParameters"
   },
   {
     "requiresLibraryDeclaration": true,
@@ -54208,12 +48544,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "member",
     "base": "window",
     "prop": "vrdisplaypresentchange_event"
-  },
-  {
-    "featureId": "webvtt",
-    "compatKey": "api.VTTCue",
-    "kind": "callGlobal",
-    "name": "VTTCue"
   },
   {
     "featureId": "webvtt",
@@ -54300,12 +48630,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "webvtt-regions",
-    "compatKey": "api.VTTRegion",
-    "kind": "callGlobal",
-    "name": "VTTRegion"
-  },
-  {
-    "featureId": "webvtt-regions",
     "compatKey": "api.VTTRegion.VTTRegion",
     "kind": "newIdent",
     "name": "VTTRegion"
@@ -54368,12 +48692,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "webxr-anchors",
-    "compatKey": "api.XRAnchor",
-    "kind": "callGlobal",
-    "name": "XRAnchor"
-  },
-  {
-    "featureId": "webxr-anchors",
     "compatKey": "api.XRAnchor.anchorSpace",
     "kind": "instanceMember",
     "iface": "XRAnchor",
@@ -54385,12 +48703,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "XRAnchor",
     "prop": "delete"
-  },
-  {
-    "featureId": "webxr-anchors",
-    "compatKey": "api.XRAnchorSet",
-    "kind": "callGlobal",
-    "name": "XRAnchorSet"
   },
   {
     "featureId": "webxr-anchors",
@@ -54485,12 +48797,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "webxr-camera",
-    "compatKey": "api.XRCamera",
-    "kind": "callGlobal",
-    "name": "XRCamera"
-  },
-  {
-    "featureId": "webxr-camera",
     "compatKey": "api.XRCamera.height",
     "kind": "instanceMember",
     "iface": "XRCamera",
@@ -54519,12 +48825,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "webxr-depth-sensing",
-    "compatKey": "api.XRCPUDepthInformation",
-    "kind": "callGlobal",
-    "name": "XRCPUDepthInformation"
-  },
-  {
-    "featureId": "webxr-depth-sensing",
     "compatKey": "api.XRCPUDepthInformation.data",
     "kind": "instanceMember",
     "iface": "XRCPUDepthInformation",
@@ -54536,12 +48836,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "XRCPUDepthInformation",
     "prop": "getDepthInMeters"
-  },
-  {
-    "featureId": "webxr-depth-sensing",
-    "compatKey": "api.XRDepthInformation",
-    "kind": "callGlobal",
-    "name": "XRDepthInformation"
   },
   {
     "featureId": "webxr-depth-sensing",
@@ -54601,12 +48895,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "webxr-depth-sensing",
-    "compatKey": "api.XRWebGLDepthInformation",
-    "kind": "callGlobal",
-    "name": "XRWebGLDepthInformation"
-  },
-  {
-    "featureId": "webxr-depth-sensing",
     "compatKey": "api.XRWebGLDepthInformation.texture",
     "kind": "instanceMember",
     "iface": "XRWebGLDepthInformation",
@@ -54635,22 +48923,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "webxr-device",
-    "compatKey": "api.XRBoundedReferenceSpace",
-    "kind": "callGlobal",
-    "name": "XRBoundedReferenceSpace"
-  },
-  {
-    "featureId": "webxr-device",
     "compatKey": "api.XRBoundedReferenceSpace.boundsGeometry",
     "kind": "instanceMember",
     "iface": "XRBoundedReferenceSpace",
     "prop": "boundsGeometry"
-  },
-  {
-    "featureId": "webxr-device",
-    "compatKey": "api.XRFrame",
-    "kind": "callGlobal",
-    "name": "XRFrame"
   },
   {
     "featureId": "webxr-device",
@@ -54672,12 +48948,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "XRFrame",
     "prop": "session"
-  },
-  {
-    "featureId": "webxr-device",
-    "compatKey": "api.XRInputSource",
-    "kind": "callGlobal",
-    "name": "XRInputSource"
   },
   {
     "featureId": "webxr-device",
@@ -54713,12 +48983,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "XRInputSource",
     "prop": "targetRaySpace"
-  },
-  {
-    "featureId": "webxr-device",
-    "compatKey": "api.XRInputSourceArray",
-    "kind": "callGlobal",
-    "name": "XRInputSourceArray"
   },
   {
     "featureId": "webxr-device",
@@ -54764,12 +49028,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "webxr-device",
-    "compatKey": "api.XRInputSourceEvent",
-    "kind": "callGlobal",
-    "name": "XRInputSourceEvent"
-  },
-  {
-    "featureId": "webxr-device",
     "compatKey": "api.XRInputSourceEvent.XRInputSourceEvent",
     "kind": "newIdent",
     "name": "XRInputSourceEvent"
@@ -54787,12 +49045,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "XRInputSourceEvent",
     "prop": "inputSource"
-  },
-  {
-    "featureId": "webxr-device",
-    "compatKey": "api.XRInputSourcesChangeEvent",
-    "kind": "callGlobal",
-    "name": "XRInputSourcesChangeEvent"
   },
   {
     "featureId": "webxr-device",
@@ -54820,18 +49072,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "XRInputSourcesChangeEvent",
     "prop": "session"
-  },
-  {
-    "featureId": "webxr-device",
-    "compatKey": "api.XRLayer",
-    "kind": "callGlobal",
-    "name": "XRLayer"
-  },
-  {
-    "featureId": "webxr-device",
-    "compatKey": "api.XRPose",
-    "kind": "callGlobal",
-    "name": "XRPose"
   },
   {
     "featureId": "webxr-device",
@@ -54863,12 +49103,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "webxr-device",
-    "compatKey": "api.XRReferenceSpace",
-    "kind": "callGlobal",
-    "name": "XRReferenceSpace"
-  },
-  {
-    "featureId": "webxr-device",
     "compatKey": "api.XRReferenceSpace.getOffsetReferenceSpace",
     "kind": "instanceMember",
     "iface": "XRReferenceSpace",
@@ -54881,12 +49115,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "XRReferenceSpace",
     "prop": "reset_event"
-  },
-  {
-    "featureId": "webxr-device",
-    "compatKey": "api.XRReferenceSpaceEvent",
-    "kind": "callGlobal",
-    "name": "XRReferenceSpaceEvent"
   },
   {
     "featureId": "webxr-device",
@@ -54907,12 +49135,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "XRReferenceSpaceEvent",
     "prop": "transform"
-  },
-  {
-    "featureId": "webxr-device",
-    "compatKey": "api.XRRenderState",
-    "kind": "callGlobal",
-    "name": "XRRenderState"
   },
   {
     "featureId": "webxr-device",
@@ -54941,12 +49163,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "XRRenderState",
     "prop": "inlineVerticalFieldOfView"
-  },
-  {
-    "featureId": "webxr-device",
-    "compatKey": "api.XRRigidTransform",
-    "kind": "callGlobal",
-    "name": "XRRigidTransform"
   },
   {
     "featureId": "webxr-device",
@@ -54981,12 +49197,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "XRRigidTransform",
     "prop": "position"
-  },
-  {
-    "featureId": "webxr-device",
-    "compatKey": "api.XRSession",
-    "kind": "callGlobal",
-    "name": "XRSession"
   },
   {
     "featureId": "webxr-device",
@@ -55125,12 +49335,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "webxr-device",
-    "compatKey": "api.XRSessionEvent",
-    "kind": "callGlobal",
-    "name": "XRSessionEvent"
-  },
-  {
-    "featureId": "webxr-device",
     "compatKey": "api.XRSessionEvent.XRSessionEvent",
     "kind": "newIdent",
     "name": "XRSessionEvent"
@@ -55141,18 +49345,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "XRSessionEvent",
     "prop": "session"
-  },
-  {
-    "featureId": "webxr-device",
-    "compatKey": "api.XRSpace",
-    "kind": "callGlobal",
-    "name": "XRSpace"
-  },
-  {
-    "featureId": "webxr-device",
-    "compatKey": "api.XRSystem",
-    "kind": "callGlobal",
-    "name": "XRSystem"
   },
   {
     "requiresLibraryDeclaration": true,
@@ -55175,12 +49367,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "XRSystem",
     "prop": "requestSession"
-  },
-  {
-    "featureId": "webxr-device",
-    "compatKey": "api.XRView",
-    "kind": "callGlobal",
-    "name": "XRView"
   },
   {
     "featureId": "webxr-device",
@@ -55219,22 +49405,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "webxr-device",
-    "compatKey": "api.XRViewerPose",
-    "kind": "callGlobal",
-    "name": "XRViewerPose"
-  },
-  {
-    "featureId": "webxr-device",
     "compatKey": "api.XRViewerPose.views",
     "kind": "instanceMember",
     "iface": "XRViewerPose",
     "prop": "views"
-  },
-  {
-    "featureId": "webxr-device",
-    "compatKey": "api.XRViewport",
-    "kind": "callGlobal",
-    "name": "XRViewport"
   },
   {
     "featureId": "webxr-device",
@@ -55263,12 +49437,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "XRViewport",
     "prop": "y"
-  },
-  {
-    "featureId": "webxr-device",
-    "compatKey": "api.XRWebGLLayer",
-    "kind": "callGlobal",
-    "name": "XRWebGLLayer"
   },
   {
     "featureId": "webxr-device",
@@ -55377,12 +49545,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "webxr-hand-input",
-    "compatKey": "api.XRHand",
-    "kind": "callGlobal",
-    "name": "XRHand"
-  },
-  {
-    "featureId": "webxr-hand-input",
     "compatKey": "api.XRHand.@@iterator",
     "kind": "instanceMember",
     "iface": "XRHand",
@@ -55439,22 +49601,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "webxr-hand-input",
-    "compatKey": "api.XRJointPose",
-    "kind": "callGlobal",
-    "name": "XRJointPose"
-  },
-  {
-    "featureId": "webxr-hand-input",
     "compatKey": "api.XRJointPose.radius",
     "kind": "instanceMember",
     "iface": "XRJointPose",
     "prop": "radius"
-  },
-  {
-    "featureId": "webxr-hand-input",
-    "compatKey": "api.XRJointSpace",
-    "kind": "callGlobal",
-    "name": "XRJointSpace"
   },
   {
     "featureId": "webxr-hand-input",
@@ -55479,12 +49629,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "webxr-hit-test",
-    "compatKey": "api.XRHitTestResult",
-    "kind": "callGlobal",
-    "name": "XRHitTestResult"
-  },
-  {
-    "featureId": "webxr-hit-test",
     "compatKey": "api.XRHitTestResult.getPose",
     "kind": "instanceMember",
     "iface": "XRHitTestResult",
@@ -55492,22 +49636,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "webxr-hit-test",
-    "compatKey": "api.XRHitTestSource",
-    "kind": "callGlobal",
-    "name": "XRHitTestSource"
-  },
-  {
-    "featureId": "webxr-hit-test",
     "compatKey": "api.XRHitTestSource.cancel",
     "kind": "instanceMember",
     "iface": "XRHitTestSource",
     "prop": "cancel"
-  },
-  {
-    "featureId": "webxr-hit-test",
-    "compatKey": "api.XRRay",
-    "kind": "callGlobal",
-    "name": "XRRay"
   },
   {
     "featureId": "webxr-hit-test",
@@ -55552,12 +49684,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "webxr-hit-test",
-    "compatKey": "api.XRTransientInputHitTestResult",
-    "kind": "callGlobal",
-    "name": "XRTransientInputHitTestResult"
-  },
-  {
-    "featureId": "webxr-hit-test",
     "compatKey": "api.XRTransientInputHitTestResult.inputSource",
     "kind": "instanceMember",
     "iface": "XRTransientInputHitTestResult",
@@ -55572,22 +49698,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "webxr-hit-test",
-    "compatKey": "api.XRTransientInputHitTestSource",
-    "kind": "callGlobal",
-    "name": "XRTransientInputHitTestSource"
-  },
-  {
-    "featureId": "webxr-hit-test",
     "compatKey": "api.XRTransientInputHitTestSource.cancel",
     "kind": "instanceMember",
     "iface": "XRTransientInputHitTestSource",
     "prop": "cancel"
-  },
-  {
-    "featureId": "webxr-layers",
-    "compatKey": "api.XRCompositionLayer",
-    "kind": "callGlobal",
-    "name": "XRCompositionLayer"
   },
   {
     "featureId": "webxr-layers",
@@ -55626,12 +49740,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "webxr-layers",
-    "compatKey": "api.XRCubeLayer",
-    "kind": "callGlobal",
-    "name": "XRCubeLayer"
-  },
-  {
-    "featureId": "webxr-layers",
     "compatKey": "api.XRCubeLayer.orientation",
     "kind": "instanceMember",
     "iface": "XRCubeLayer",
@@ -55651,12 +49759,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "XRCubeLayer",
     "prop": "space"
-  },
-  {
-    "featureId": "webxr-layers",
-    "compatKey": "api.XRCylinderLayer",
-    "kind": "callGlobal",
-    "name": "XRCylinderLayer"
   },
   {
     "featureId": "webxr-layers",
@@ -55700,12 +49802,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "XRCylinderLayer",
     "prop": "transform"
-  },
-  {
-    "featureId": "webxr-layers",
-    "compatKey": "api.XREquirectLayer",
-    "kind": "callGlobal",
-    "name": "XREquirectLayer"
   },
   {
     "featureId": "webxr-layers",
@@ -55759,12 +49855,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "webxr-layers",
-    "compatKey": "api.XRLayerEvent",
-    "kind": "callGlobal",
-    "name": "XRLayerEvent"
-  },
-  {
-    "featureId": "webxr-layers",
     "compatKey": "api.XRLayerEvent.XRLayerEvent",
     "kind": "newIdent",
     "name": "XRLayerEvent"
@@ -55775,12 +49865,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "XRLayerEvent",
     "prop": "layer"
-  },
-  {
-    "featureId": "webxr-layers",
-    "compatKey": "api.XRMediaBinding",
-    "kind": "callGlobal",
-    "name": "XRMediaBinding"
   },
   {
     "featureId": "webxr-layers",
@@ -55808,12 +49892,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "XRMediaBinding",
     "prop": "createQuadLayer"
-  },
-  {
-    "featureId": "webxr-layers",
-    "compatKey": "api.XRProjectionLayer",
-    "kind": "callGlobal",
-    "name": "XRProjectionLayer"
   },
   {
     "featureId": "webxr-layers",
@@ -55849,12 +49927,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "XRProjectionLayer",
     "prop": "textureWidth"
-  },
-  {
-    "featureId": "webxr-layers",
-    "compatKey": "api.XRQuadLayer",
-    "kind": "callGlobal",
-    "name": "XRQuadLayer"
   },
   {
     "featureId": "webxr-layers",
@@ -55901,22 +49973,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "webxr-layers",
-    "compatKey": "api.XRSubImage",
-    "kind": "callGlobal",
-    "name": "XRSubImage"
-  },
-  {
-    "featureId": "webxr-layers",
     "compatKey": "api.XRSubImage.viewport",
     "kind": "instanceMember",
     "iface": "XRSubImage",
     "prop": "viewport"
-  },
-  {
-    "featureId": "webxr-layers",
-    "compatKey": "api.XRWebGLBinding",
-    "kind": "callGlobal",
-    "name": "XRWebGLBinding"
   },
   {
     "featureId": "webxr-layers",
@@ -55982,12 +50042,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "webxr-layers",
-    "compatKey": "api.XRWebGLSubImage",
-    "kind": "callGlobal",
-    "name": "XRWebGLSubImage"
-  },
-  {
-    "featureId": "webxr-layers",
     "compatKey": "api.XRWebGLSubImage.colorTexture",
     "kind": "instanceMember",
     "iface": "XRWebGLSubImage",
@@ -56030,12 +50084,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "webxr-lighting-estimation",
-    "compatKey": "api.XRLightEstimate",
-    "kind": "callGlobal",
-    "name": "XRLightEstimate"
-  },
-  {
-    "featureId": "webxr-lighting-estimation",
     "compatKey": "api.XRLightEstimate.primaryLightDirection",
     "kind": "instanceMember",
     "iface": "XRLightEstimate",
@@ -56054,12 +50102,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "XRLightEstimate",
     "prop": "sphericalHarmonicsCoefficients"
-  },
-  {
-    "featureId": "webxr-lighting-estimation",
-    "compatKey": "api.XRLightProbe",
-    "kind": "callGlobal",
-    "name": "XRLightProbe"
   },
   {
     "featureId": "webxr-lighting-estimation",
@@ -56104,12 +50146,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "Element",
     "prop": "wheel_event"
-  },
-  {
-    "featureId": "wheel-events",
-    "compatKey": "api.WheelEvent",
-    "kind": "callGlobal",
-    "name": "WheelEvent"
   },
   {
     "featureId": "wheel-events",
@@ -56159,12 +50195,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "WheelEvent",
     "prop": "momentum"
-  },
-  {
-    "featureId": "window",
-    "compatKey": "api.Window",
-    "kind": "callGlobal",
-    "name": "Window"
   },
   {
     "featureId": "window",
@@ -56446,12 +50476,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "windowControlsOverlay"
   },
   {
-    "featureId": "window-controls-overlay",
-    "compatKey": "api.WindowControlsOverlay",
-    "kind": "callGlobal",
-    "name": "WindowControlsOverlay"
-  },
-  {
     "requiresLibraryDeclaration": true,
     "featureId": "window-controls-overlay",
     "compatKey": "api.WindowControlsOverlay.geometrychange_event",
@@ -56472,12 +50496,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "WindowControlsOverlay",
     "prop": "visible"
-  },
-  {
-    "featureId": "window-controls-overlay",
-    "compatKey": "api.WindowControlsOverlayGeometryChangeEvent",
-    "kind": "callGlobal",
-    "name": "WindowControlsOverlayGeometryChangeEvent"
   },
   {
     "featureId": "window-controls-overlay",
@@ -56521,12 +50539,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "Screen",
     "prop": "isExtended"
-  },
-  {
-    "featureId": "window-management",
-    "compatKey": "api.ScreenDetailed",
-    "kind": "callGlobal",
-    "name": "ScreenDetailed"
   },
   {
     "featureId": "window-management",
@@ -56583,12 +50595,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "ScreenDetailed",
     "prop": "top"
-  },
-  {
-    "featureId": "window-management",
-    "compatKey": "api.ScreenDetails",
-    "kind": "callGlobal",
-    "name": "ScreenDetails"
   },
   {
     "featureId": "window-management",
@@ -56694,12 +50700,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "xhr",
-    "compatKey": "api.FormData",
-    "kind": "callGlobal",
-    "name": "FormData"
-  },
-  {
-    "featureId": "xhr",
     "compatKey": "api.FormData.@@iterator",
     "kind": "instanceMember",
     "iface": "FormData",
@@ -56791,12 +50791,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "xhr",
-    "compatKey": "api.ProgressEvent",
-    "kind": "callGlobal",
-    "name": "ProgressEvent"
-  },
-  {
-    "featureId": "xhr",
     "compatKey": "api.ProgressEvent.ProgressEvent",
     "kind": "newIdent",
     "name": "ProgressEvent"
@@ -56829,12 +50823,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "ProgressEvent",
     "prop": "worker_support"
-  },
-  {
-    "featureId": "xhr",
-    "compatKey": "api.XMLHttpRequest",
-    "kind": "callGlobal",
-    "name": "XMLHttpRequest"
   },
   {
     "featureId": "xhr",
@@ -57049,18 +51037,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "worker_support"
   },
   {
-    "featureId": "xhr",
-    "compatKey": "api.XMLHttpRequestEventTarget",
-    "kind": "callGlobal",
-    "name": "XMLHttpRequestEventTarget"
-  },
-  {
-    "featureId": "xhr",
-    "compatKey": "api.XMLHttpRequestUpload",
-    "kind": "callGlobal",
-    "name": "XMLHttpRequestUpload"
-  },
-  {
     "requiresLibraryDeclaration": true,
     "featureId": "xhr",
     "compatKey": "api.XMLHttpRequestUpload.abort_event",
@@ -57118,12 +51094,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "xml-serializer",
-    "compatKey": "api.XMLSerializer",
-    "kind": "callGlobal",
-    "name": "XMLSerializer"
-  },
-  {
-    "featureId": "xml-serializer",
     "compatKey": "api.XMLSerializer.XMLSerializer",
     "kind": "newIdent",
     "name": "XMLSerializer"
@@ -57151,12 +51121,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "xpath",
-    "compatKey": "api.XPathEvaluator",
-    "kind": "callGlobal",
-    "name": "XPathEvaluator"
-  },
-  {
-    "featureId": "xpath",
     "compatKey": "api.XPathEvaluator.XPathEvaluator",
     "kind": "newIdent",
     "name": "XPathEvaluator"
@@ -57177,22 +51141,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "xpath",
-    "compatKey": "api.XPathExpression",
-    "kind": "callGlobal",
-    "name": "XPathExpression"
-  },
-  {
-    "featureId": "xpath",
     "compatKey": "api.XPathExpression.evaluate",
     "kind": "instanceMember",
     "iface": "XPathExpression",
     "prop": "evaluate"
-  },
-  {
-    "featureId": "xpath",
-    "compatKey": "api.XPathResult",
-    "kind": "callGlobal",
-    "name": "XPathResult"
   },
   {
     "featureId": "xpath",
@@ -57256,12 +51208,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "XPathResult",
     "prop": "stringValue"
-  },
-  {
-    "featureId": "xslt",
-    "compatKey": "api.XSLTProcessor",
-    "kind": "callGlobal",
-    "name": "XSLTProcessor"
   },
   {
     "featureId": "xslt",

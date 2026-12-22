@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-import descriptors from "../src/baseline/data/descriptors.api";
 import { lintWithBaseline, reportingPolicyFor } from "./helpers";
 import { reportingPolicyForCompat } from "./utils/policy";
 
@@ -101,14 +100,13 @@ describe("Web API generation: audited global operations", () => {
     });
   }
 
-  it("keeps Window attributes and event compatibility labels out of callGlobal", () => {
-    for (const name of ["cookieStore", "navigation", "devicePixelRatio", "beforeunload_event"]) {
-      expect(
-        descriptors.some(
-          (descriptor) => descriptor.kind === "callGlobal" && descriptor.name === name,
-        ),
-      ).toBe(false);
-    }
+  it.each([
+    ["cookie-store", "cookieStore();"],
+    ["navigation", "navigation();"],
+    ["indexeddb", "indexedDB();"],
+    ["install", "HTMLInstallElement();"],
+  ])("[%s] ignores a call of a name that is not a function: %s", async (featureId, code) => {
+    expect(await lint(code, featureId)).toEqual([]);
   });
 });
 
