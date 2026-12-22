@@ -1837,8 +1837,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "Error",
     "objectArg": {
       "index": 1,
-      "hasKeys": [
-        "cause"
+      "keyValues": [
+        {
+          "key": "cause"
+        }
       ]
     }
   },
@@ -9604,8 +9606,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "AggregateError",
     "objectArg": {
       "index": 2,
-      "hasKeys": [
-        "cause"
+      "keyValues": [
+        {
+          "key": "cause"
+        }
       ]
     }
   },
