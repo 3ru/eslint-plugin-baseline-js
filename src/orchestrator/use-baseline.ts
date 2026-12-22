@@ -1,11 +1,11 @@
 import type { Rule } from "eslint";
 import type { Node } from "estree";
-import { getIncludedDescriptors, type IncludeOption } from "../baseline/loader";
+import { getIncludedDescriptors } from "../baseline/loader";
 import mapping from "../baseline/mapping/syntax";
 import { parseDelegateRuleKey } from "../baseline/plugins";
 import { isBeyondBaseline } from "../baseline/resolve";
 import type { Descriptor } from "../baseline/types";
-import { type CommonRuleOptions, getBaselineValue } from "../config";
+import { type CommonRuleOptions, parseRuleOptions, RULE_SCHEMA } from "../config";
 import {
   buildListeners,
   type DescriptorIndex,
@@ -110,56 +110,7 @@ const rule: Rule.RuleModule = {
       description: "Enforce JS Baseline by delegating to underlying syntax rules (es-x)",
       url: "https://baselinejs.vercel.app/docs/config#rule-options",
     },
-    schema: [
-      {
-        type: "object",
-        properties: {
-          baseline: {
-            anyOf: [{ enum: ["widely", "newly"] }, { type: "number" }],
-            default: "widely",
-          },
-          available: {
-            anyOf: [{ enum: ["widely", "newly"] }, { type: "number" }],
-            default: "widely",
-          },
-          ignoreFeatures: { type: "array", items: { type: "string" } },
-          ignoreNodeTypes: { type: "array", items: { type: "string" } },
-          includeWebApis: {
-            anyOf: [
-              { type: "boolean" },
-              {
-                type: "object",
-                properties: {
-                  preset: { enum: ["auto", "safe", "type-aware", "heuristic"] },
-                  useTypes: { enum: ["off", "auto", "require"] },
-                  heuristics: { enum: ["off", "conservative", "aggressive"] },
-                  only: { type: "array", items: { type: "string" } },
-                  ignore: { type: "array", items: { type: "string" } },
-                },
-                additionalProperties: false,
-              },
-            ],
-          },
-          includeJsBuiltins: {
-            anyOf: [
-              { type: "boolean" },
-              {
-                type: "object",
-                properties: {
-                  preset: { enum: ["auto", "safe", "type-aware", "heuristic"] },
-                  useTypes: { enum: ["off", "auto", "require"] },
-                  heuristics: { enum: ["off", "conservative", "aggressive"] },
-                  only: { type: "array", items: { type: "string" } },
-                  ignore: { type: "array", items: { type: "string" } },
-                },
-                additionalProperties: false,
-              },
-            ],
-          },
-        },
-        additionalProperties: false,
-      },
-    ],
+    schema: [RULE_SCHEMA],
   },
   create(ctx) {
     const _DEBUG = process.env.BASELINE_DEBUG === "1";
@@ -167,37 +118,9 @@ const rule: Rule.RuleModule = {
     const ast = sourceCode.ast as { type?: string } | undefined;
     // Avoid running when the parser did not produce a JS Program (eg, non-ESTree processors)
     if (ast?.type && ast.type !== "Program") return {};
-    const opt = (ctx.options[0] ?? EMPTY_OPTIONS) as CommonRuleOptions;
-    const baseline = getBaselineValue(opt);
-    const ignoreFeaturePatterns = (opt.ignoreFeatures ?? []) as string[];
-    const ignoreNodeTypePatterns = (opt.ignoreNodeTypes ?? []) as string[];
-    const includeWebApis = opt.includeWebApis ?? false;
-    const includeJsBuiltins = opt.includeJsBuiltins ?? false;
-
-    function makeMatcher(
-      patterns: string[],
-      option: "ignoreFeatures" | "ignoreNodeTypes",
-    ): ((s: string) => boolean) | null {
-      if (!patterns.length) return null;
-      const compiled = patterns.map((p) => {
-        if (p.startsWith("/") && p.endsWith("/") && p.length >= 2) {
-          const expr = p.slice(1, -1);
-          try {
-            return new RegExp(expr);
-          } catch (error) {
-            if (error instanceof SyntaxError) {
-              error.message = `Invalid ${option} pattern ${JSON.stringify(p)}. ${error.message}`;
-            }
-            throw error;
-          }
-        }
-        return p;
-      });
-      return (s: string) => compiled.some((m) => (m instanceof RegExp ? m.test(s) : m === s));
-    }
-
-    const matchIgnoreFeature = makeMatcher(ignoreFeaturePatterns, "ignoreFeatures");
-    const matchIgnoreNodeType = makeMatcher(ignoreNodeTypePatterns, "ignoreNodeTypes");
+    const options: CommonRuleOptions = ctx.options[0] ?? EMPTY_OPTIONS;
+    const { target, webApis, jsBuiltins, ignoresFeature, ignoresNodeType } =
+      parseRuleOptions(options);
 
     const entries: Array<{ featureId: string; delegateRule: string }> = [];
     const map = mapping as Record<
@@ -209,8 +132,8 @@ const rule: Rule.RuleModule = {
     >;
     for (const [featureId, entry] of Object.entries(map)) {
       if (entry.kind !== "syntax") continue;
-      if (matchIgnoreFeature?.(featureId)) continue;
-      if (!isBeyondBaseline(featureId, baseline)) continue;
+      if (ignoresFeature(featureId)) continue;
+      if (!isBeyondBaseline(featureId, target)) continue;
       for (const d of entry.delegates) {
         if (d.plugin === "es-x") entries.push({ featureId, delegateRule: d.rule });
         else entries.push({ featureId, delegateRule: `${d.plugin}/${d.rule}` });
@@ -291,7 +214,7 @@ const rule: Rule.RuleModule = {
         },
         options: delegateOptions,
         report(arg: Rule.ReportDescriptor) {
-          if ("node" in arg && matchIgnoreNodeType?.(arg.node.type)) return;
+          if ("node" in arg && ignoresNodeType(arg.node.type)) return;
           pendingDelegates.push({ featureId, report: arg });
         },
       });
@@ -299,53 +222,41 @@ const rule: Rule.RuleModule = {
       const l = impl.create(delegateCtx as unknown as Rule.RuleContext);
       mergeRuleListeners(listeners, l);
     }
-    // Resolve typed mode
-    function resolveUseTypes(option: IncludeOption): "off" | "auto" | "require" {
-      if (option === false || option === true) return "off";
-      if (option.useTypes) return option.useTypes;
-      if (option.preset === "type-aware") return "require";
-      return option.preset === "auto" ? "auto" : "off";
-    }
     const typedAvailable = getTypedParserServices(ctx) !== undefined;
-    const useTypesWeb = resolveUseTypes(includeWebApis);
-    const useTypesJs = resolveUseTypes(includeJsBuiltins);
-    const typedWebEnabled = useTypesWeb !== "off" && typedAvailable;
-    const typedJsEnabled = useTypesJs !== "off" && typedAvailable;
+    const typedWebEnabled = webApis && webApis.useTypes !== "off" && typedAvailable;
+    const typedJsEnabled = jsBuiltins && jsBuiltins.useTypes !== "off" && typedAvailable;
     const typedEnabled = typedWebEnabled || typedJsEnabled;
 
-    const signature = JSON.stringify([String(baseline), opt]);
-    const cachedPlans = descriptorPlans.get(opt);
+    const signature = JSON.stringify([String(target), options]);
+    const cachedPlans = descriptorPlans.get(options);
     let plan =
       cachedPlans?.signature === signature ? cachedPlans.variants.get(typedAvailable) : undefined;
     if (!plan) {
       function getEnabledDescriptors(
-        options: Parameters<typeof getIncludedDescriptors>[0],
+        detectors: Parameters<typeof getIncludedDescriptors>[0],
         useTypes: boolean,
       ) {
-        return getIncludedDescriptors(options).filter(
+        return getIncludedDescriptors(detectors).filter(
           (descriptor) =>
             useTypes || (descriptor.kind !== "instanceMember" && !descriptor.typedOnly),
         );
       }
 
-      let descriptors = [
-        ...getEnabledDescriptors({ webApis: includeWebApis }, typedWebEnabled),
-        ...getEnabledDescriptors({ jsBuiltins: includeJsBuiltins }, typedJsEnabled),
-      ];
-      if (matchIgnoreFeature) {
-        descriptors = descriptors.filter((d) => !matchIgnoreFeature(d.featureId));
-      }
+      const included = [
+        ...getEnabledDescriptors({ webApis }, typedWebEnabled),
+        ...getEnabledDescriptors({ jsBuiltins }, typedJsEnabled),
+      ].filter((d) => !ignoresFeature(d.featureId));
       const beyondBaseline = new Set(
-        descriptors.filter((d) => isBeyondBaseline(d.featureId, baseline, d.compatKey)),
+        included.filter((d) => isBeyondBaseline(d.featureId, target, d.compatKey)),
       );
-      descriptors = descriptors.filter(
+      const descriptors = included.filter(
         (d) => beyondBaseline.has(d) || mappedFeatureIds.has(d.featureId),
       );
       plan = { descriptors: indexDescriptors(descriptors), beyondBaseline };
       if (cachedPlans?.signature === signature) {
         cachedPlans.variants.set(typedAvailable, plan);
       } else {
-        descriptorPlans.set(opt, { signature, variants: new Map([[typedAvailable, plan]]) });
+        descriptorPlans.set(options, { signature, variants: new Map([[typedAvailable, plan]]) });
       }
     }
     const { descriptors, beyondBaseline } = plan;
@@ -359,14 +270,14 @@ const rule: Rule.RuleModule = {
             claimReference(reference, descriptor.featureId);
           }
           if (!beyondBaseline.has(descriptor)) return;
-          if (matchIgnoreNodeType?.(node.type)) return;
+          if (ignoresNodeType(node.type)) return;
           if (!addFeature(reportedFeatures, node, descriptor.featureId)) return;
 
           ctx.report({
             node,
             message: baselineMessage(
               descriptor.featureId,
-              baseline,
+              target,
               descriptorSubject(descriptor),
               descriptor.compatKey,
             ),
@@ -383,7 +294,7 @@ const rule: Rule.RuleModule = {
             if (claimedFeatures.get(delegateReference(report.node))?.has(featureId)) continue;
           }
           const subject = report.data?.name ? delegateSubject(String(report.data.name)) : undefined;
-          const message = baselineMessage(featureId, baseline, subject);
+          const message = baselineMessage(featureId, target, subject);
           if ("node" in report) ctx.report({ node: report.node, message });
           else ctx.report({ loc: report.loc, message });
         }

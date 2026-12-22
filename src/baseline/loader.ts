@@ -2,22 +2,19 @@ import api from "./data/descriptors.api";
 import jsbi from "./data/descriptors.jsbi";
 import type { Descriptor } from "./types";
 
-export interface IncludePresetOption {
-  preset?: "auto" | "safe" | "type-aware" | "heuristic";
-  useTypes?: "off" | "auto" | "require";
-  heuristics?: "off" | "conservative" | "aggressive";
-  only?: string[];
-  ignore?: string[];
+interface FeatureFilter {
+  readonly only?: readonly string[];
+  readonly ignore?: readonly string[];
 }
 
-export type IncludeOption = boolean | IncludePresetOption;
+type IncludeOption = boolean | FeatureFilter;
 
-function matchesOnly(id: string, only?: string[] | null): boolean {
+function matchesOnly(id: string, only?: readonly string[]): boolean {
   if (!only || only.length === 0) return true;
   return only.includes(id);
 }
 
-function matchesIgnore(id: string, ignore?: string[]): boolean {
+function matchesIgnore(id: string, ignore?: readonly string[]): boolean {
   return !!ignore && ignore.includes(id);
 }
 

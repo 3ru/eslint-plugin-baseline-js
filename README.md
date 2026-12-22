@@ -144,7 +144,10 @@ and shows which ones are currently mapped by this plugin.
 
 | Option                 | Type                      | Default    | Description |
 | ---------------------- | ------------------------- | ---------- | ----------- |
-| `baseline`             | `widely`, `newly`, `number`, `widely` | Baseline level or year (alias: `available`). |
+| `available`            | `'widely'`, `'newly'`, or a year | `'widely'` | Baseline target. |
+| `baseline`             | Same as `available`       | unset      | Alias of `available`. If you set both, the rule uses `available`. |
+| `includeWebApis`       | Boolean or object         | `false`    | Also check Web APIs. See [feature detection](https://baselinejs.vercel.app/docs/config#feature-detection). |
+| `includeJsBuiltins`    | Boolean or object         | `false`    | Also check JavaScript built-ins. Takes the same values as `includeWebApis`. |
 | `ignoreFeatures`       | `string[]`                | —          | Skip specific web‑features by ID (supports regex `/.../`) across syntax delegates and Web API/JS builtin detection. |
 | `ignoreNodeTypes`      | `string[]`                | —          | Suppress reports by ESTree `node.type` (supports regex `/.../`). |
 
