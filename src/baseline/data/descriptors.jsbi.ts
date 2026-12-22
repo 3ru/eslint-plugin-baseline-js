@@ -8227,9 +8227,23 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.Float32Array.Float32Array.constructor_without_parameters",
+    "kind": "newIdent",
+    "name": "Float32Array",
+    "withoutArguments": true
+  },
+  {
+    "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.Float64Array.Float64Array",
     "kind": "newIdent",
     "name": "Float64Array"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.Float64Array.Float64Array.constructor_without_parameters",
+    "kind": "newIdent",
+    "name": "Float64Array",
+    "withoutArguments": true
   },
   {
     "featureId": "typed-arrays",
@@ -8239,15 +8253,36 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.Int16Array.Int16Array.constructor_without_parameters",
+    "kind": "newIdent",
+    "name": "Int16Array",
+    "withoutArguments": true
+  },
+  {
+    "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.Int32Array.Int32Array",
     "kind": "newIdent",
     "name": "Int32Array"
   },
   {
     "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.Int32Array.Int32Array.constructor_without_parameters",
+    "kind": "newIdent",
+    "name": "Int32Array",
+    "withoutArguments": true
+  },
+  {
+    "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.Int8Array.Int8Array",
     "kind": "newIdent",
     "name": "Int8Array"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.Int8Array.Int8Array.constructor_without_parameters",
+    "kind": "newIdent",
+    "name": "Int8Array",
+    "withoutArguments": true
   },
   {
     "featureId": "typed-arrays",
@@ -9349,9 +9384,23 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.Uint16Array.Uint16Array.constructor_without_parameters",
+    "kind": "newIdent",
+    "name": "Uint16Array",
+    "withoutArguments": true
+  },
+  {
+    "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.Uint32Array.Uint32Array",
     "kind": "newIdent",
     "name": "Uint32Array"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.Uint32Array.Uint32Array.constructor_without_parameters",
+    "kind": "newIdent",
+    "name": "Uint32Array",
+    "withoutArguments": true
   },
   {
     "featureId": "typed-arrays",
@@ -9361,9 +9410,23 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.Uint8Array.Uint8Array.constructor_without_parameters",
+    "kind": "newIdent",
+    "name": "Uint8Array",
+    "withoutArguments": true
+  },
+  {
+    "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.Uint8ClampedArray.Uint8ClampedArray",
     "kind": "newIdent",
     "name": "Uint8ClampedArray"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.Uint8ClampedArray.Uint8ClampedArray.constructor_without_parameters",
+    "kind": "newIdent",
+    "name": "Uint8ClampedArray",
+    "withoutArguments": true
   },
   {
     "featureId": "uint8array-base64-hex",
@@ -9610,6 +9673,101 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
         {
           "key": "cause"
         }
+      ]
+    }
+  },
+  {
+    "featureId": "intl",
+    "compatKey": "javascript.builtins.Intl.DateTimeFormat.DateTimeFormat.options_parameter.options_timeZoneName_parameter.extended_values",
+    "kind": "newWithOptions",
+    "name": "Intl.DateTimeFormat",
+    "objectArg": {
+      "index": 1,
+      "keyValues": [
+        {
+          "key": "timeZoneName",
+          "values": [
+            "shortOffset",
+            "longOffset",
+            "shortGeneric",
+            "longGeneric"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "featureId": "intl",
+    "compatKey": "javascript.builtins.Intl.NumberFormat.NumberFormat.options_parameter.options_signDisplay_parameter.negative",
+    "kind": "newWithOptions",
+    "name": "Intl.NumberFormat",
+    "objectArg": {
+      "index": 1,
+      "keyValues": [
+        {
+          "key": "signDisplay",
+          "values": [
+            "negative"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "featureId": "intl",
+    "compatKey": "javascript.builtins.Intl.NumberFormat.NumberFormat.options_parameter.options_useGrouping_parameter.string_values",
+    "kind": "newWithOptions",
+    "name": "Intl.NumberFormat",
+    "objectArg": {
+      "index": 1,
+      "keyValues": [
+        {
+          "key": "useGrouping",
+          "values": [
+            "always",
+            "auto",
+            "min2"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "featureId": "intl",
+    "compatKey": "javascript.builtins.Date.toLocaleString.iana_time_zone_names",
+    "kind": "callMemberWithArgs",
+    "iface": "Date",
+    "prop": "toLocaleString",
+    "objectArg": {
+      "index": 1,
+      "hasKeys": [
+        "timeZone"
+      ]
+    }
+  },
+  {
+    "featureId": "intl",
+    "compatKey": "javascript.builtins.Date.toLocaleDateString.iana_time_zone_names",
+    "kind": "callMemberWithArgs",
+    "iface": "Date",
+    "prop": "toLocaleDateString",
+    "objectArg": {
+      "index": 1,
+      "hasKeys": [
+        "timeZone"
+      ]
+    }
+  },
+  {
+    "featureId": "intl",
+    "compatKey": "javascript.builtins.Date.toLocaleTimeString.iana_time_zone_names",
+    "kind": "callMemberWithArgs",
+    "iface": "Date",
+    "prop": "toLocaleTimeString",
+    "objectArg": {
+      "index": 1,
+      "hasKeys": [
+        "timeZone"
       ]
     }
   },

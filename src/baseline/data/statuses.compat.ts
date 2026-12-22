@@ -9603,6 +9603,11 @@ const statuses: CompatStatusOverrides = {
       "baseline": "high",
       "baseline_low_date": "2017-04-25",
       "baseline_high_date": "2019-10-25"
+    },
+    "javascript.functions.block_level_functions": {
+      "baseline": "high",
+      "baseline_low_date": "2016-09-20",
+      "baseline_high_date": "2019-03-20"
     }
   },
   "intl": {
@@ -9830,6 +9835,21 @@ const statuses: CompatStatusOverrides = {
       "baseline": "high",
       "baseline_low_date": "2017-01-24",
       "baseline_high_date": "2019-07-24"
+    },
+    "javascript.builtins.Intl.DateTimeFormat.DateTimeFormat.options_parameter.options_timeZoneName_parameter.extended_values": {
+      "baseline": "high",
+      "baseline_low_date": "2022-03-14",
+      "baseline_high_date": "2024-09-14"
+    },
+    "javascript.builtins.Intl.NumberFormat.NumberFormat.options_parameter.options_signDisplay_parameter.negative": {
+      "baseline": "high",
+      "baseline_low_date": "2023-08-01",
+      "baseline_high_date": "2026-02-01"
+    },
+    "javascript.builtins.Intl.NumberFormat.NumberFormat.options_parameter.options_useGrouping_parameter.string_values": {
+      "baseline": "high",
+      "baseline_low_date": "2023-08-01",
+      "baseline_high_date": "2026-02-01"
     }
   },
   "intl-plural-rules": {
@@ -10074,6 +10094,31 @@ const statuses: CompatStatusOverrides = {
     }
   },
   "typed-arrays": {
+    "javascript.builtins.Float32Array.Float32Array.constructor_without_parameters": {
+      "baseline": "high",
+      "baseline_low_date": "2017-08-08",
+      "baseline_high_date": "2020-02-08"
+    },
+    "javascript.builtins.Float64Array.Float64Array.constructor_without_parameters": {
+      "baseline": "high",
+      "baseline_low_date": "2017-08-08",
+      "baseline_high_date": "2020-02-08"
+    },
+    "javascript.builtins.Int16Array.Int16Array.constructor_without_parameters": {
+      "baseline": "high",
+      "baseline_low_date": "2017-08-08",
+      "baseline_high_date": "2020-02-08"
+    },
+    "javascript.builtins.Int32Array.Int32Array.constructor_without_parameters": {
+      "baseline": "high",
+      "baseline_low_date": "2017-08-08",
+      "baseline_high_date": "2020-02-08"
+    },
+    "javascript.builtins.Int8Array.Int8Array.constructor_without_parameters": {
+      "baseline": "high",
+      "baseline_low_date": "2017-08-08",
+      "baseline_high_date": "2020-02-08"
+    },
     "javascript.builtins.TypedArray.join": {
       "baseline": "high",
       "baseline_low_date": "2016-09-20",
@@ -10098,6 +10143,26 @@ const statuses: CompatStatusOverrides = {
       "baseline": "high",
       "baseline_low_date": "2017-01-24",
       "baseline_high_date": "2019-07-24"
+    },
+    "javascript.builtins.Uint16Array.Uint16Array.constructor_without_parameters": {
+      "baseline": "high",
+      "baseline_low_date": "2017-08-08",
+      "baseline_high_date": "2020-02-08"
+    },
+    "javascript.builtins.Uint32Array.Uint32Array.constructor_without_parameters": {
+      "baseline": "high",
+      "baseline_low_date": "2017-08-08",
+      "baseline_high_date": "2020-02-08"
+    },
+    "javascript.builtins.Uint8Array.Uint8Array.constructor_without_parameters": {
+      "baseline": "high",
+      "baseline_low_date": "2017-08-08",
+      "baseline_high_date": "2020-02-08"
+    },
+    "javascript.builtins.Uint8ClampedArray.Uint8ClampedArray.constructor_without_parameters": {
+      "baseline": "high",
+      "baseline_low_date": "2017-08-08",
+      "baseline_high_date": "2020-02-08"
     }
   },
   "with": {
@@ -10149,6 +10214,25 @@ const statuses: CompatStatusOverrides = {
       "baseline": "high",
       "baseline_low_date": "2017-09-19",
       "baseline_high_date": "2020-03-19"
+    },
+    "javascript.statements.class": {
+      "baseline": "high",
+      "baseline_low_date": "2017-03-27",
+      "baseline_high_date": "2019-09-27"
+    }
+  },
+  "generators": {
+    "javascript.operators.generator_function.trailing_comma": {
+      "baseline": "high",
+      "baseline_low_date": "2020-01-15",
+      "baseline_high_date": "2022-07-15"
+    }
+  },
+  "json": {
+    "javascript.builtins.JSON.json_superset": {
+      "baseline": "high",
+      "baseline_low_date": "2020-01-15",
+      "baseline_high_date": "2022-07-15"
     }
   }
 };
