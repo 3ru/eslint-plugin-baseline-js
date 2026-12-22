@@ -203,6 +203,40 @@ it.each([
     [1, 2],
   ],
   [
+    "the prototype that all typed arrays share",
+    "array-by-copy",
+    `const sorted = { value: () => new Uint8Array() };
+    Object.defineProperty(Object.getPrototypeOf(Int8Array.prototype), "toSorted", sorted);
+    new Uint8Array(1).toSorted();
+    new Uint8Array(1).toReversed();
+    [1].toSorted();
+    Object.getPrototypeOf(Int16Array).prototype.toReversed = sorted.value;
+    new Uint8Array(1).toReversed();`,
+    [4, 5],
+  ],
+  [
+    "a method that only one typed array has",
+    "uint8array-base64-hex",
+    `Object.defineProperty(Object.getPrototypeOf(Uint8Array.prototype), "toHex", { value: () => "" });
+    new Uint8Array(1).toHex();
+    Object.defineProperty(Uint8Array.prototype, "toHex", { value: () => "" });
+    new Uint8Array(1).toHex();`,
+    [2],
+  ],
+  [
+    "an accessor on an object put above a typed array",
+    "uint8array-base64-hex",
+    `const local: Pick<Uint8Array, "toHex"> = { toHex: () => "local" };
+    Object.assign(new Uint8Array(1), local).toHex();
+    const target = new Uint8Array(1);
+    (target as { __proto__?: unknown }).__proto__ = {
+      get toHex() { return Reflect.get(Uint8Array.prototype, "toHex"); },
+      set toHex(_value: unknown) {},
+    };
+    Object.assign(target, local).toHex();`,
+    [8],
+  ],
+  [
     "a set that has the name of a built-in object",
     "set-methods",
     `export const both = (Math: Set<number>, other: Set<number>) => Math.union(other);

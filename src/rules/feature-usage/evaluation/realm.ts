@@ -9,6 +9,10 @@ import { unseen } from "./state";
 
 const noType = () => undefined;
 
+function isTypedArray(name: string): boolean {
+  return name !== "Array" && name.endsWith("Array") && languageObjects.has(name);
+}
+
 function isAttribute(kind: ReturnType<PlatformTypes["kindOf"]>): boolean {
   return kind === "writable" || kind === "readonly";
 }
@@ -81,13 +85,26 @@ export function createRealm(
     if (name === "Object.prototype") return [null];
     if (isFunction(object)) return [builtin("Function.prototype")];
     if (!type || name === "Function.prototype") return [builtin("Object.prototype")];
+    if (name && isTypedArray(name)) return [builtin("TypedArray")];
     const chain = chainsOf(object);
     if (chain.length === 0) return [unseen];
     if (!name?.endsWith(".prototype")) return chain.map(([next]) => nextPrototype(next));
     return chain.map(([current, next]) => {
+      if (name !== "TypedArray.prototype" && inheritsFromTypedArray(current, key))
+        return builtin("TypedArray.prototype", { type: () => current });
       const isDeclared = (owner?: ts.Type) => owner && key && types.placementOf(owner, key);
       return isDeclared(current) && !isDeclared(next) ? unseen : nextPrototype(next);
     });
+  }
+
+  /**
+   * All typed arrays share one parent. The data lists the members of that parent under its name, and
+   * TypeScript declares them on each of the arrays.
+   */
+  function inheritsFromTypedArray(type: ts.Type, prop?: string): boolean {
+    if (!isTypedArray(interfaceName(type))) return false;
+    const [member] = prop ? types.membersOf(type, { prop }) : [];
+    return !member?.compatKey || member.compatKey.includes(".TypedArray.");
   }
 
   function nextPrototype(type: ts.Type | undefined, name = "Object"): AbstractObject {
