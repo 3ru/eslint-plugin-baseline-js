@@ -107,7 +107,7 @@ const seenApi = new Set();
 const apiPatternMap = new Map(); // id -> {safe:number, typed:number, heuristic:number}
 for (const d of descApi) {
   const rec = apiPatternMap.get(d.featureId) || { safe: 0, typed: 0, heuristic: 0 };
-  if (d.kind === "instanceMember" || d.typedOnly || (d.kind === "event" && !d.globals)) rec.typed++;
+  if (d.typedOnly || ("iface" in d && !d.globals)) rec.typed++;
   else rec.safe++;
   apiPatternMap.set(d.featureId, rec);
 }
@@ -156,7 +156,7 @@ const seenJsbi = new Set();
 const jsbiPatternMap = new Map();
 for (const d of descJsbi) {
   const rec = jsbiPatternMap.get(d.featureId) || { safe: 0, typed: 0, heuristic: 0 };
-  if (d.kind === "instanceMember" || d.typedOnly) rec.typed++;
+  if (d.typedOnly || ("iface" in d && !d.globals)) rec.typed++;
   else rec.safe++;
   jsbiPatternMap.set(d.featureId, rec);
 }

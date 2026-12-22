@@ -81,7 +81,6 @@ function matchesApiDescriptor(desc, keys, feature) {
         (desc.prop.startsWith("on") && hasEventKey(keys, desc.prop.slice(2)))
       );
     case "callMemberWithArgs":
-      if (!desc.iface || (desc.typedOnly !== true && !desc.globals?.length)) return false;
       if (keys.has(CUSTOMIZED_BUILT_IN_KEY)) {
         return CUSTOMIZED_BUILT_IN_CALLS.has(`${desc.iface}.${desc.prop}`);
       }

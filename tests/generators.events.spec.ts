@@ -35,47 +35,47 @@ const definitions = readDefinitions({
 
 function classify(key: string, ...others: string[]) {
   return createEventClassifier(definitions, [key, ...others])(key).map((pattern) => {
-    if (pattern.kind === "event") {
-      const { iface, type, globals = [], handler = false } = pattern;
-      return `${type} on ${iface} (${globals.join(", ")})${handler ? " with handler" : ""}`;
-    }
-    if (pattern.kind === "instanceMember") return `${pattern.iface}.${pattern.prop}`;
-    throw new Error(`Unexpected pattern: ${pattern.kind}`);
+    if (pattern.kind !== "event" && pattern.kind !== "instanceMember")
+      throw new Error(`Unexpected pattern: ${pattern.kind}`);
+    const { iface, globals = [] } = pattern;
+    const name =
+      pattern.kind === "event" ? `${pattern.type} on ${iface}` : `${iface}.${pattern.prop}`;
+    return `${name} (${globals.join(", ")})`;
   });
 }
 
 describe("event compat keys", () => {
   it("puts the handler on the interfaces that declare it below the event's interface", () => {
     expect(classify("api.Element.spin_event")).toEqual([
-      "spin on Element (document.body, document.documentElement) with handler",
-      "HTMLElement.onspin",
-      "SVGElement.onspin",
-      "spin on Document (document) with handler",
-      "Document.onspin",
-      "spin on Window (self, window) with handler",
-      "Window.onspin",
+      "spin on Element (document.body, document.documentElement)",
+      "HTMLElement.onspin (document.body, document.documentElement)",
+      "SVGElement.onspin ()",
+      "spin on Document (document)",
+      "Document.onspin (document)",
+      "spin on Window (self, window)",
+      "Window.onspin (self, window)",
     ]);
   });
 
   it("gives a document its own key and passes that key on to the window", () => {
     const keys = ["api.Document.spin_event", "api.Element.spin_event"];
     expect(classify(keys[0], keys[1])).toEqual([
-      "spin on Document (document) with handler",
-      "Document.onspin",
-      "spin on Window (self, window) with handler",
-      "Window.onspin",
+      "spin on Document (document)",
+      "Document.onspin (document)",
+      "spin on Window (self, window)",
+      "Window.onspin (self, window)",
     ]);
     expect(classify(keys[1], keys[0])).toEqual([
-      "spin on Element (document.body, document.documentElement) with handler",
-      "HTMLElement.onspin",
-      "SVGElement.onspin",
+      "spin on Element (document.body, document.documentElement)",
+      "HTMLElement.onspin (document.body, document.documentElement)",
+      "SVGElement.onspin ()",
     ]);
   });
 
   it("does not move an event to a document or window that declares no handler for it", () => {
     expect(classify("api.Element.tilt_event")).toEqual([
-      "tilt on Element (document.body, document.documentElement) with handler",
-      "Element.ontilt",
+      "tilt on Element (document.body, document.documentElement)",
+      "Element.ontilt (document.body, document.documentElement)",
     ]);
     expect(classify("api.Element.hum_event")).toEqual([
       "hum on Element (document.body, document.documentElement)",
@@ -84,30 +84,30 @@ describe("event compat keys", () => {
 
   it("prefers the key of the closest interface", () => {
     expect(classify("api.HTMLElement.fold_event", "api.HTMLKnobElement.fold_event")).toEqual([
-      "fold on HTMLElement (document.body, document.documentElement) with handler",
-      "HTMLElement.onfold",
+      "fold on HTMLElement (document.body, document.documentElement)",
+      "HTMLElement.onfold (document.body, document.documentElement)",
     ]);
     expect(classify("api.HTMLKnobElement.fold_event", "api.HTMLElement.fold_event")).toEqual([
       "fold on HTMLKnobElement ()",
-      "HTMLKnobElement.onfold",
+      "HTMLKnobElement.onfold ()",
     ]);
   });
 
   it("lists the running scope only for an event that one kind of scope hears", () => {
     expect(classify("api.WorkerScope.sync_event")).toEqual([
-      "sync on WorkerScope (self) with handler",
-      "WorkerScope.onsync",
+      "sync on WorkerScope (self)",
+      "WorkerScope.onsync (self)",
     ]);
     expect(classify("api.Window.note_event")).toEqual([
-      "note on Window (window) with handler",
-      "Window.onnote",
+      "note on Window (window)",
+      "Window.onnote (window)",
     ]);
   });
 
   it("finds event targets that a global exposes, but no node that can be a custom element", () => {
     expect(classify("api.Dial.spin_event")).toEqual([
-      "spin on Dial (document.dial) with handler",
-      "Dial.onspin",
+      "spin on Dial (document.dial)",
+      "Dial.onspin (document.dial)",
     ]);
   });
 });

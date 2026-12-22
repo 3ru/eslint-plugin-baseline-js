@@ -147,20 +147,20 @@ function untypedCandidate(d: BenchDescriptor): Candidate | null {
       const parts = Array.from({ length: d.objectArg.index + 1 }, () => "0");
       const object = renderObject(d.objectArg);
 
-      if (object === null) return null;
+      if (d.typedOnly || object === null) return null;
       parts[d.objectArg.index] = object;
 
       return of(d.kind, `new ${d.name}(${parts.join(", ")});`, [d.name]);
     }
 
-    case "event": {
-      // A listener call would report `addEventListener` too, and a snippet reports exactly once.
-      const path = d.handler && d.globals?.find((global) => !global.includes("."));
+    case "instanceMember": {
+      const path = d.globals?.find((global) => !global.includes("."));
 
-      return path ? of("member", `void ${path}.on${d.type};`, [path]) : null;
+      return path ? of("member", `void ${path}.${d.prop};`, [path]) : null;
     }
 
-    case "instanceMember":
+    // A listener call would report `addEventListener` too, and a snippet reports exactly once.
+    case "event":
     case "callMemberWithArgs":
       return null;
     default:
@@ -182,7 +182,6 @@ function untypedCandidates(descriptors: readonly BenchDescriptor[]): Candidate[]
   const byCode = new Map<string, Candidate>();
 
   for (const d of descriptors) {
-    if (d.typedOnly) continue;
     const candidate = untypedCandidate(d);
 
     if (candidate === null || byCode.has(candidate.code)) continue;

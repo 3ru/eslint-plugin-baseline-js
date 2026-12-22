@@ -1,5 +1,5 @@
 import type { Rule } from "eslint";
-import { getIncludedDescriptors } from "../baseline/loader";
+import { getIncludedDescriptors, needsTypes } from "../baseline/loader";
 import mapping from "../baseline/mapping/syntax";
 import type { FeatureMapping } from "../baseline/mapping/types";
 import { isBeyondBaseline } from "../baseline/resolve";
@@ -74,9 +74,7 @@ function compilePlan(options: CommonRuleOptions, typesAvailable: boolean): RuleP
   const typedJs = usesTypes("includeJsBuiltins", jsBuiltins, typesAvailable);
   function enabled(included: readonly Descriptor[], typed: boolean) {
     return included.filter(
-      (descriptor) =>
-        (typed || (descriptor.kind !== "instanceMember" && !descriptor.typedOnly)) &&
-        !ignoresFeature(descriptor.featureId),
+      (descriptor) => (typed || !needsTypes(descriptor)) && !ignoresFeature(descriptor.featureId),
     );
   }
   const candidates = [

@@ -108,27 +108,32 @@ export function createEventClassifier(definitions, compatKeys) {
     const expressions = new Map(globals);
     if (listening.length === 1) expressions.set("self", listening[0]);
 
+    /**
+     * @param {string[]} names
+     * @returns {{ globals?: [string, ...string[]] }}
+     */
+    function globalsOf(names) {
+      const [first, ...rest] = [...expressions]
+        .flatMap(([path, name]) => (names.includes(name) ? [path] : []))
+        .sort();
+      return first ? { globals: [first, ...rest] } : {};
+    }
+
     return [...receivers].flatMap((receiver) => {
       const heardBy = interfaces.filter((name) => receiverFor(name, iface) === receiver);
-      const paths = [...expressions].filter(([, name]) => heardBy.includes(name));
       const declaring = heardBy.filter((name) => hasHandler(name, type));
       const owners = declaring.filter(
         (name) => !declaring.some((other) => other !== name && lineage(name).includes(other)),
       );
       /** @type {DescriptorPattern[]} */
-      const patterns = owners.map((owner) => ({
+      const handlers = owners.map((owner) => ({
         kind: "instanceMember",
         iface: owner,
         prop: `on${type}`,
+        ...globalsOf(declaring.filter((name) => lineage(name).includes(owner))),
       }));
-      if (AMBIGUOUS_LISTENERS.has(key)) return patterns;
-      /** @type {DescriptorPattern} */
-      const listener = { kind: "event", iface: receiver, type };
-      if (paths.length) {
-        listener.globals = paths.map(([path]) => path).sort();
-        if (paths.every(([, name]) => hasHandler(name, type))) listener.handler = true;
-      }
-      return [listener, ...patterns];
+      if (AMBIGUOUS_LISTENERS.has(key)) return handlers;
+      return [{ kind: "event", iface: receiver, type, ...globalsOf(heardBy) }, ...handlers];
     });
   };
 }

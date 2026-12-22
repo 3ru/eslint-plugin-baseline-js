@@ -18,6 +18,12 @@ function matchesIgnore(id: string, ignore?: readonly string[]): boolean {
   return !!ignore && ignore.includes(id);
 }
 
+/** Whether the rule can match the descriptor only with type information. */
+export function needsTypes(descriptor: Descriptor): boolean {
+  if ("iface" in descriptor) return !descriptor.globals;
+  return descriptor.kind === "newWithOptions" && !!descriptor.typedOnly;
+}
+
 export function getIncludedDescriptors(opts?: {
   webApis?: IncludeOption;
   jsBuiltins?: IncludeOption;

@@ -43,6 +43,52 @@ export function stripChain(node: Node): Node {
   return node.type === "ChainExpression" ? node.expression : node;
 }
 
+const TRANSPARENT_NODES: ReadonlySet<string> = new Set([
+  "ChainExpression",
+  "TSAsExpression",
+  "TSNonNullExpression",
+  "TSSatisfiesExpression",
+  "TSTypeAssertion",
+]);
+
+/** Follows type assertions, and variables that are set only once, to the expression behind them. */
+export function getValueSource(node: Node, sourceCode: SourceCode): Node {
+  const seen = new Set<Node>();
+  let current = node;
+  while (!seen.has(current)) {
+    seen.add(current);
+    if (TRANSPARENT_NODES.has(current.type)) {
+      current = (current as Node & { expression: Node }).expression;
+    } else if (current.type === "Identifier") {
+      current = getOnlyValue(current, sourceCode) ?? current;
+    }
+  }
+  return current;
+}
+
+const onlyValues = new WeakMap<Scope.Variable, Node | null>();
+
+function getOnlyValue(node: Identifier, sourceCode: SourceCode): Node | null {
+  let scope: Scope.Scope | null = sourceCode.getScope(node);
+  while (scope && !scope.set.has(node.name)) scope = scope.upper;
+  const variable = scope?.set.get(node.name);
+  if (!variable) return null;
+  let value = onlyValues.get(variable);
+  if (value === undefined) {
+    value = readOnlyValue(variable);
+    onlyValues.set(variable, value);
+  }
+  return value;
+}
+
+function readOnlyValue({ defs, references }: Scope.Variable): Node | null {
+  const [definition] = defs;
+  if (defs.length !== 1 || definition.type !== "Variable") return null;
+  const { id, init } = definition.node;
+  if (id.type !== "Identifier" || references.some((use) => use.isWrite() && !use.init)) return null;
+  return init ?? null;
+}
+
 function staticKeyValue(node: Node): string | null {
   if (node.type === "Literal" && typeof node.value === "number") return String(node.value);
   if (node.type === "TemplateLiteral" && node.expressions.length === 0)
@@ -75,6 +121,11 @@ export function getStaticMemberName(node: Node, sourceCode: SourceCode): string 
   const member = stripChain(node);
   if (member.type !== "MemberExpression") return null;
   return getStaticPropertyName(member.property, member.computed, sourceCode);
+}
+
+export function getCalleeName(callee: Node, sourceCode: SourceCode): string | null {
+  const node = stripChain(callee);
+  return node.type === "Identifier" ? node.name : getStaticMemberName(node, sourceCode);
 }
 
 export function getStaticPropertyName(

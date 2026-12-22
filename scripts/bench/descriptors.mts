@@ -32,7 +32,12 @@ const ObjectArgSchema = z.strictObject({
 const common = {
   featureId: z.string(),
   compatKey: z.string(),
-  typedOnly: z.boolean().exactOptional(),
+};
+
+const receiver = {
+  ...common,
+  iface: z.string(),
+  globals: z.tuple([z.string()], z.string()).exactOptional(),
 };
 
 // Strict, with no catch-all kind: the rule throws on data it does not know, so must the bench.
@@ -49,18 +54,15 @@ const DescriptorSchema = z.discriminatedUnion("kind", [
   }),
   z.strictObject({ ...common, kind: z.literal("member"), base: z.string(), prop: z.string() }),
   z.strictObject({
-    ...common,
+    ...receiver,
     kind: z.literal("instanceMember"),
-    iface: z.string(),
     prop: z.string(),
     requiresLibraryDeclaration: z.literal(true).exactOptional(),
     ownProperty: z.literal(true).exactOptional(),
   }),
   z.strictObject({
-    ...common,
+    ...receiver,
     kind: z.literal("callMemberWithArgs"),
-    iface: z.string(),
-    globals: z.array(z.string()).exactOptional(),
     prop: z.string(),
     stringArg: z.strictObject({ index: z.number(), values: z.array(z.string()) }).exactOptional(),
     objectArg: ObjectArgSchema.exactOptional(),
@@ -71,15 +73,9 @@ const DescriptorSchema = z.discriminatedUnion("kind", [
     kind: z.literal("newWithOptions"),
     name: z.string(),
     objectArg: ObjectArgSchema,
+    typedOnly: z.literal(true).exactOptional(),
   }),
-  z.strictObject({
-    ...common,
-    kind: z.literal("event"),
-    iface: z.string(),
-    type: z.string(),
-    globals: z.array(z.string()).exactOptional(),
-    handler: z.literal(true).exactOptional(),
-  }),
+  z.strictObject({ ...receiver, kind: z.literal("event"), type: z.string() }),
 ]) satisfies z.ZodType<GeneratedDescriptor>;
 
 const DescriptorsSchema = z.array(DescriptorSchema);
@@ -199,10 +195,10 @@ export function listenerBuckets(list: readonly BenchDescriptor[]): ListenerBucke
         break;
       case "instanceMember":
         add(buckets.typedMembers, d.prop, d);
+        if (d.globals) add(buckets.members, d.prop, d);
         break;
       case "event":
         add(buckets.calls, "addEventListener", d);
-        if (d.handler) add(buckets.members, `on${d.type}`, d);
         break;
       default:
         throw new Error(`unsupported descriptor ${JSON.stringify(d satisfies never)}`);

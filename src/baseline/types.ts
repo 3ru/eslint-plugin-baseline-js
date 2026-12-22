@@ -45,8 +45,6 @@ export interface BaseDescriptor {
   featureId: string; // web-features ID (e.g. 'abortsignal-any')
   kind: DescriptorKind;
   compatKey?: string;
-  // When true, only enable this descriptor when typed mode is active
-  typedOnly?: boolean;
 }
 
 export interface NewIdentDescriptor extends BaseDescriptor {
@@ -95,25 +93,31 @@ export type Descriptor =
   | NewWithOptionsDescriptor
   | EventDescriptor;
 
-export interface InstanceMemberDescriptor extends BaseDescriptor {
+/**
+ * A global expression without the global object in front, e.g. 'document.body'. 'self' stands for the
+ * running scope, which can be a window or any kind of worker.
+ */
+export type GlobalPath = string;
+
+/** A use that counts only on an instance of one interface. */
+export interface ReceiverDescriptor extends BaseDescriptor {
+  iface: string; // interface of the receiver, e.g. 'Element', 'Response'
+  /**
+   * The globals that hold such an instance. Every other receiver needs types. 'self' is listed only
+   * when no other kind of scope has the same member or hears the same event.
+   */
+  globals?: [GlobalPath, ...GlobalPath[]];
+}
+
+export interface InstanceMemberDescriptor extends ReceiverDescriptor {
   kind: "instanceMember";
-  iface: string; // receiver interface/type name, e.g. 'Element', 'Response'
   prop: string; // property/method name, e.g. 'animate', 'arrayBuffer'
   requiresLibraryDeclaration?: true;
   ownProperty?: true;
 }
 
-/**
- * An expression that needs no types to be an instance of the descriptor's interface, as long as
- * nothing shadows its first name, e.g. 'document.body'. 'self' stands for the running scope, so an
- * event lists it only when no other scope can hear the same event.
- */
-export type GlobalPath = string;
-
-export interface CallMemberWithArgsDescriptor extends BaseDescriptor {
+export interface CallMemberWithArgsDescriptor extends ReceiverDescriptor {
   kind: "callMemberWithArgs";
-  iface: string;
-  globals?: GlobalPath[];
   prop: string; // method name on the receiver, e.g. 'getContext', 'includes'
   stringArg?: { index: number; values: string[] };
   objectArg?: ObjectArg;
@@ -124,14 +128,13 @@ export interface NewWithOptionsDescriptor extends BaseDescriptor {
   kind: "newWithOptions";
   name: string; // e.g. 'Worker', 'SharedWorker', 'TransformStream'
   objectArg: ObjectArg;
+  typedOnly?: true; // report only when types are on
 }
 
-export interface EventDescriptor extends BaseDescriptor {
+/** A listener for one event. The `on<type>` attribute is an instance member. */
+export interface EventDescriptor extends ReceiverDescriptor {
   kind: "event";
-  iface: string; // interface of the objects that hear the event, e.g. 'Element'
   type: string; // e.g. 'scrollend'
-  globals?: GlobalPath[];
-  handler?: true; // the globals also have an `on<type>` attribute
 }
 
 export interface ObjectArg {

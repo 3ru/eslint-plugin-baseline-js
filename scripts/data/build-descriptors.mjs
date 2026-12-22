@@ -98,7 +98,6 @@ for (const [id, f] of Object.entries(wfFeatures)) {
     compatKey: `api.${token}`,
     kind: "callMemberWithArgs",
     iface: "WebGLRenderingContextBase",
-    typedOnly: true,
     prop: "getExtension",
     stringArg: { index: 0, values: [token] },
   });
@@ -107,7 +106,6 @@ for (const [id, f] of Object.entries(wfFeatures)) {
     compatKey: `api.${token}`,
     kind: "callMemberWithArgs",
     iface: "WebGLRenderingContextBase",
-    typedOnly: true,
     prop: "includes",
     stringArg: { index: 0, values: [token] },
     viaCall: { prop: "getSupportedExtensions" },

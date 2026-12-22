@@ -7,7 +7,6 @@ import type {
 import {
   getCallObjectArg,
   getCallStringArg,
-  getGlobalPath,
   getMethodOptions,
   getStaticMemberName,
   objectHasKey,
@@ -15,6 +14,7 @@ import {
   objectHasKnownDefinedKey,
   stripChain,
 } from "../../../util/ast";
+import type { PlatformReceivers } from "../platform-receivers";
 import type { TypedMemberResolver } from "../typed-members";
 import { type Match, matchGlobalCallee } from "./safe-core";
 
@@ -37,6 +37,7 @@ function matchesObjectArg(
 
 export function matchMethodCall(
   context: Rule.RuleContext,
+  receivers: PlatformReceivers,
   typedMembers: TypedMemberResolver | undefined,
   node: CallExpression,
   descriptor: CallMemberWithArgsDescriptor,
@@ -69,9 +70,8 @@ export function matchMethodCall(
   )
     return;
 
-  const path = getGlobalPath(context, ownedMember.object);
   if (
-    !descriptor.globals?.some((global) => global === path) &&
+    !receivers.isListedGlobal(ownedMember, descriptor) &&
     !typedMembers?.provesOwner(ownedMember, descriptor.iface)
   )
     return;
