@@ -1,5 +1,4 @@
 import type { Node } from "estree";
-import { languageObjects } from "../platform-types";
 import type { Machine } from "./machine";
 import {
   AbstractObject,
@@ -212,7 +211,9 @@ const visitElements =
     return [machine.heap.typed(at)];
   };
 
-const arrays = [...languageObjects].filter((name) => name.endsWith("Array"));
+const integers = ["Int8", "Uint8", "Uint8Clamped", "Int16", "Uint16", "Int32", "Uint32"];
+const others = ["BigInt64", "BigUint64", "Float16", "Float32", "Float64"];
+const arrays = ["", ...integers, ...others].map((name) => `${name}Array`);
 
 /** `from` and `of` construct an instance of the class that they are called on. */
 const constructSelf: Operation = (machine, { self, args, at }) =>

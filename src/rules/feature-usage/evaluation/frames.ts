@@ -1,5 +1,6 @@
 import type { Scope } from "eslint";
 import type { Node } from "estree";
+import { entryOf } from "../memoize";
 import type { Machine } from "./machine";
 import type { AbstractObject, Arguments, Thing, Value } from "./objects";
 import type { Cell } from "./state";
@@ -81,13 +82,4 @@ function createFrame(
 
 function createMemory(): Memory {
   return { variables: new Map(), objects: new Map(), calls: new Map() };
-}
-
-export function entryOf<Key, Entry>(map: Map<Key, Entry>, key: Key, create: () => Entry): Entry {
-  let entry = map.get(key);
-  if (!entry) {
-    entry = create();
-    map.set(key, entry);
-  }
-  return entry;
 }

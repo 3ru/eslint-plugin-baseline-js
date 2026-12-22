@@ -1,6 +1,7 @@
 import type ts from "typescript";
 import { getIncludedDescriptors } from "../../baseline/loader";
-import type { MemberKey, PlatformTypes } from "./platform-types";
+import type { PlatformTypes } from "./platform-types";
+import type { MemberKey } from "./program-types";
 
 /** An assignment runs the platform's setter, or it replaces the member. `either` if nothing tells. */
 export type WriteEffect = "sets" | "replaces" | "either";

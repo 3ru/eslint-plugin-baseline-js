@@ -1,7 +1,7 @@
 import type { Scope } from "eslint";
 import type { Identifier, Node } from "estree";
 import { unwrap } from "../../../util/ast";
-import { entryOf } from "./frames";
+import { entryOf } from "../memoize";
 import type { Machine } from "./machine";
 import { AbstractObject, type Arguments, type Thing, type Value } from "./objects";
 import { Cell, union, unseen } from "./state";

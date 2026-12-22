@@ -1,5 +1,5 @@
 import type { Node } from "estree";
-import { entryOf } from "./frames";
+import { entryOf } from "../memoize";
 import type { Machine } from "./machine";
 import { AbstractObject, type Origin, type Thing, type Value } from "./objects";
 import { Cell, unseen } from "./state";

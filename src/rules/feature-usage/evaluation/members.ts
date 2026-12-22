@@ -1,6 +1,6 @@
 import type { MemberExpression, Node } from "estree";
 import type ts from "typescript";
-import { entryOf } from "./frames";
+import { entryOf } from "../memoize";
 import type { Machine } from "./machine";
 import {
   AbstractObject,

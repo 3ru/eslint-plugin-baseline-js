@@ -1,7 +1,9 @@
 import type { Node } from "estree";
 import type ts from "typescript";
 import { GLOBAL_OBJECT_NAMES } from "../../../util/ast";
-import { interfaceName, languageObjects, ownerOf, type PlatformTypes } from "../platform-types";
+import { isLanguageObject, ownerOf } from "../member-tables";
+import type { PlatformTypes } from "../platform-types";
+import { interfaceName } from "../program-types";
 import { effectOnName, effectOnType, type WriteEffect } from "../write-effects";
 import { builtinMethods, builtins as operations } from "./builtins";
 import { AbstractObject, type Origin, type Realm, type Supplied, type Value } from "./objects";
@@ -10,7 +12,7 @@ import { unseen } from "./state";
 const noType = () => undefined;
 
 function isTypedArray(name: string): boolean {
-  return name !== "Array" && name.endsWith("Array") && languageObjects.has(name);
+  return name !== "Array" && name.endsWith("Array") && isLanguageObject(name);
 }
 
 function isAttribute(kind: ReturnType<PlatformTypes["kindOf"]>): boolean {
@@ -149,7 +151,7 @@ export function createRealm(
       const name = `${ownerOf(descriptor)}.${prop}`;
       const known = methods.get(name);
       if (known) return known;
-      const isLanguage = languageObjects.has(ownerOf(descriptor));
+      const isLanguage = isLanguageObject(ownerOf(descriptor));
       const created = adopt(
         new AbstractObject({ type: noType, member: { type, prop }, isLanguage }),
       );
@@ -190,7 +192,7 @@ export function createRealm(
     if (operation) return builtin(operation, { type, member: method?.origin.member });
     if (method) return method;
     const names = [origin.builtin ?? "", ...chainsOf(describedBy).flat().map(interfaceName)];
-    const isLanguage = names.some((name) => languageObjects.has(name));
+    const isLanguage = names.some((name) => isLanguageObject(name));
     return adopt(new AbstractObject({ type, home, suppliedBy: origin.type?.(), isLanguage }));
   }
 

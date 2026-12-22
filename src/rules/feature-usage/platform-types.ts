@@ -1,51 +1,19 @@
 import type { Class, Node } from "estree";
 import type ts from "typescript";
-import { getIncludedDescriptors } from "../../baseline/loader";
 import type { TypedDescriptor } from "../../baseline/types";
 import { isAnnotated } from "../../util/ast";
+import type { TypedParserServices } from "../../util/typed-parser-services";
+import { type DescriptorsByOwner, membersNamed, namesOfOwner } from "./member-tables";
+import { memoize } from "./memoize";
 import {
-  isLibraryDeclaration as isDeclaredByLibrary,
-  type TypedParserServices,
-} from "../../util/typed-parser-services";
-
-type DescriptorsByOwner = ReadonlyMap<string, readonly TypedDescriptor[]>;
-
-const typedDescriptors = new Map<string, Map<string, TypedDescriptor[]>>();
-const namesByOwner = new Map<string, Set<string>>();
-/** The built-in objects of ECMAScript. Everything else on the platform is a Web API. */
-export const languageObjects = new Set(["Function", "JSON", "Object", "Reflect"]);
-for (const descriptor of getIncludedDescriptors({ webApis: true, jsBuiltins: true })) {
-  const [area, , name] = descriptor.compatKey?.split(".") ?? [];
-  if (area === "javascript" && name) languageObjects.add(name);
-  if (descriptor.kind !== "instanceMember" && descriptor.kind !== "member") continue;
-  const owner = ownerOf(descriptor);
-  const names = namesByOwner.get(owner);
-  if (names) names.add(descriptor.prop);
-  else namesByOwner.set(owner, new Set([descriptor.prop]));
-  let owners = typedDescriptors.get(descriptor.prop);
-  if (!owners) {
-    owners = new Map();
-    typedDescriptors.set(descriptor.prop, owners);
-  }
-  const descriptors = owners.get(owner);
-  if (descriptors) descriptors.push(descriptor);
-  else owners.set(owner, [descriptor]);
-}
-
-/** The interface that a compatibility key such as `api.Navigator.gpu` names. */
-export function ownerOf(descriptor: TypedDescriptor): string {
-  if (descriptor.kind === "instanceMember") return descriptor.iface;
-  return descriptor.compatKey?.split(".")[1] ?? "";
-}
-
-/** A string key, or a well-known symbol that the data spells `@@name`. */
-export interface MemberKey {
-  readonly prop: string;
-  readonly escapedName?: ts.__String;
-}
-
-/** Where a value of a type has a member. `sometimes` means that only some of its types own it. */
-type Placement = "own" | "sometimes" | "inherited" | undefined;
+  genericTarget,
+  interfaceName,
+  type MemberKey,
+  memoizeByName,
+  type Placement,
+  programTypesOf,
+  runtimeName,
+} from "./program-types";
 
 /** What declared types say about platform members. Nothing here looks at values. */
 export interface PlatformTypes {
@@ -76,8 +44,9 @@ export interface PlatformTypes {
   instanceOf(constructor: ts.Type | undefined): ts.Type | undefined;
   /** Whether a function type belongs to the platform. */
   isPlatformFunction(type: ts.Type | undefined): boolean;
-  /** Whether a type names instances of a class in the linted file, or of a class that extends it. */
-  isInstance(branch: ts.Type, node: Class): boolean;
+  /** The declarations of the classes in the program that a type names instances of. */
+  classesOf(branch: ts.Type): readonly ts.Declaration[];
+  declarationOf(node: Class): ts.Node | undefined;
   /** The library interfaces of one branch on the prototype chain, nearest first. */
   prototypeChain(branch: ts.Type): readonly ts.Type[];
   /** The names of all library interfaces of one branch, nearest first. None if the program declares a part. */
@@ -90,26 +59,12 @@ interface NativeMember {
   readonly describedElsewhere: boolean;
 }
 
-type LibraryAncestry = ReadonlyMap<ts.Symbol, ts.Type>;
-
 // TypeScript's `Iterator` is the protocol any object may implement. The built-in helpers that the
 // data lists under `Iterator` exist only on an `IteratorObject`.
 const nativeInstanceTypes: ReadonlyMap<string, string> = new Map([["Iterator", "IteratorObject"]]);
 
-// TypeScript's read-only views describe objects of these interfaces. HTML makes `HTMLDocument` an
-// alias of `Document`.
-const runtimeInterfaces: ReadonlyMap<string, string> = new Map([
-  ["HTMLDocument", "Document"],
-  ["ReadonlyArray", "Array"],
-  ["ReadonlySet", "Set"],
-  ["ReadonlyMap", "Map"],
-]);
-
-// `ts.TypeFlags.Any`, `ts.SymbolFlags.Method` and `ts.SymbolFlags.Optional`. The plugin has no
-// TypeScript to import at run time.
+// `ts.TypeFlags.Any`. The plugin has no TypeScript to import at run time.
 const any = 1;
-const method = 1 << 13;
-const optional = 1 << 24;
 
 /** The answers for a file that is linted without type information. */
 export const noTypes: PlatformTypes = {
@@ -128,56 +83,35 @@ export const noTypes: PlatformTypes = {
   placementOf: () => undefined,
   instanceOf: () => undefined,
   isPlatformFunction: () => false,
-  isInstance: () => false,
+  classesOf: () => [],
+  declarationOf: () => undefined,
   prototypeChain: () => [],
   interfacesOf: () => [],
 };
 
-export function interfaceName(type: ts.Type): string {
-  const name = type.symbol.getName();
-  return runtimeInterfaces.get(name) ?? name;
-}
-
+/** What the declared types of a file say. Answers about types are shared by the whole program. */
 export function createPlatformTypes(services: TypedParserServices, ast: Node): PlatformTypes {
   const { program, esTreeNodeToTSNodeMap } = services;
-  const checker = program.getTypeChecker();
+  const types = programTypesOf(program);
+  const {
+    checker,
+    isLibraryDeclaration,
+    isLibraryType,
+    branches,
+    propertyOf,
+    memberDeclarations,
+    requiresMember,
+    constructsOwnType,
+    libraryAncestry,
+    programHeads,
+    programParts,
+    typesAbove,
+    declaringType,
+    extendsLibraryType,
+    describesAnotherLibraryType,
+    prototypeChain,
+  } = types;
   const fileName = esTreeNodeToTSNodeMap.get(ast)?.getSourceFile().fileName;
-
-  function memoize<Key extends object, Result>(compute: (key: Key) => Result) {
-    const known = new Map<Key, { result: Result }>();
-    return (key: Key): Result => {
-      let entry = known.get(key);
-      if (!entry) {
-        entry = { result: compute(key) };
-        known.set(key, entry);
-      }
-      return entry.result;
-    };
-  }
-
-  function memoizeByName<Result>(compute: (type: ts.Type, prop: string) => Result) {
-    const answersOf = memoize((_type: ts.Type) => new Map<string, { result: Result }>());
-    return (type: ts.Type, prop: string): Result => {
-      const answers = answersOf(type);
-      let entry = answers.get(prop);
-      if (!entry) {
-        entry = { result: compute(type, prop) };
-        answers.set(prop, entry);
-      }
-      return entry.result;
-    };
-  }
-
-  const isLibraryDeclaration = (declaration: ts.Declaration) =>
-    isDeclaredByLibrary(program, declaration);
-
-  // Mapped aliases such as `Partial<T>` have an unnamed backing type.
-  const isLibraryType = memoize(
-    (symbol: ts.Symbol): boolean =>
-      !!symbol
-        .getDeclarations()
-        ?.some((declaration) => isNamed(declaration) && isLibraryDeclaration(declaration)),
-  );
 
   function askType(expression: Node): ts.Type | undefined {
     const node = esTreeNodeToTSNodeMap.get(expression);
@@ -199,117 +133,6 @@ export function createPlatformTypes(services: TypedParserServices, ast: Node): P
     return named && !isAny(named) ? named : askType(expression);
   });
 
-  const branches = memoize((input: ts.Type): readonly ts.Type[] => {
-    let type = checker.getNonNullableType(input);
-    const seen = new Set<ts.Type>();
-    while (!seen.has(type)) {
-      seen.add(type);
-      const constraint = checker.getBaseConstraintOfType(type);
-      if (!constraint || constraint === type) break;
-      type = checker.getNonNullableType(constraint);
-    }
-    return type.isUnion() ? type.types : [type];
-  });
-
-  function memberSymbol(type: ts.Type, key: MemberKey): ts.Symbol | undefined {
-    return key.escapedName === undefined
-      ? checker.getPropertyOfType(type, key.prop)
-      : checker.getPropertiesOfType(type).find((symbol) => symbol.escapedName === key.escapedName);
-  }
-
-  function memberDeclarations(
-    type: ts.Type,
-    key: MemberKey,
-  ): readonly ts.Declaration[] | undefined {
-    const symbol = memberSymbol(type, key);
-    return symbol && (symbol.getDeclarations() ?? []);
-  }
-
-  function requiresMember(type: ts.Type, key: MemberKey): boolean {
-    const symbol = memberSymbol(type, key);
-    return !!symbol && (symbol.flags & optional) === 0;
-  }
-
-  const constructsOwnType = memoize((symbol: ts.Symbol): boolean => {
-    const declaration = symbol.valueDeclaration;
-    if (!declaration) return false;
-    return checker
-      .getTypeOfSymbolAtLocation(symbol, declaration)
-      .getConstructSignatures()
-      .some((signature) => {
-        // A class that extends a type parameter, as a mixin does, constructs `Class & Base`.
-        const instance = signature.getReturnType();
-        return (instance.isIntersection() ? instance.types : [instance]).some(
-          (type) => type.getSymbol() === symbol,
-        );
-      });
-  });
-
-  function underlyingTypes(type: ts.Type): ts.Type[] {
-    const types = type.isIntersection() ? [...type.types] : [];
-    // A primitive such as `string` has its members on the library interface `String`.
-    const apparent = checker.getApparentType(type);
-    if (apparent !== type) types.push(apparent);
-    // `Readonly<Set<string>>` is a mapped type. A value of it is a `Set`.
-    const { aliasSymbol, aliasTypeArguments } = type;
-    if (aliasSymbol?.getName() === "Readonly" && isLibraryType(aliasSymbol))
-      types.push(...(aliasTypeArguments ?? []));
-    // An instantiation such as `ArrayIterator<string>` has its base types on the generic type.
-    const generic = genericTarget(type);
-    if (generic && generic !== type) types.push(generic);
-    // A tuple names no base type. Its members come from `Array` or `ReadonlyArray`.
-    if (generic && !type.getSymbol() && checker.isTupleType(type)) {
-      const [declaration] = memberDeclarations(type, { prop: "concat" }) ?? [];
-      if (declaration) types.push(checker.getTypeAtLocation(declaration.parent));
-    }
-    return types;
-  }
-
-  function baseTypes(type: ts.Type): readonly ts.Type[] {
-    return type.getBaseTypes() ?? [];
-  }
-
-  const libraryAncestry = memoize((type: ts.Type): LibraryAncestry => {
-    const ancestry = new Map<ts.Symbol, ts.Type>();
-    const pending = new Set([type]);
-    for (const current of pending) {
-      const symbol = current.getSymbol();
-      if (symbol && isLibraryType(symbol)) ancestry.set(symbol, current);
-      for (const next of [...underlyingTypes(current), ...baseTypes(current)]) pending.add(next);
-    }
-    return ancestry;
-  });
-
-  const programParts = memoize((type: ts.Type): readonly ts.Type[] => {
-    const parts: ts.Type[] = [];
-    const pending = new Set([type]);
-    for (const current of pending) {
-      const symbol = current.getSymbol();
-      if (symbol && isLibraryType(symbol)) continue;
-      if (symbol) parts.push(current);
-      for (const next of [...underlyingTypes(current), ...baseTypes(current)]) pending.add(next);
-    }
-    return parts;
-  });
-
-  function declaringType(declaration: ts.Declaration, key: MemberKey): ts.Type | undefined {
-    const container: ts.Node | undefined = declaration.parent;
-    // `module.exports` can resolve to a source file that has no parent.
-    if (!container || container === declaration.getSourceFile() || holdsValue(container)) return;
-    const type = isJSDocPropertyList(container)
-      ? jsDocListType(container)
-      : checker.getTypeAtLocation(container);
-    const typeDeclarations: readonly ts.Node[] | undefined = type.getSymbol()?.getDeclarations();
-    if (!typeDeclarations?.includes(container)) return;
-    return memberDeclarations(type, key)?.includes(declaration) ? type : undefined;
-  }
-
-  // JSDoc property lists resolve through their type node. `Object[]` puts members on the element type.
-  function jsDocListType(list: ts.JSDocTypeLiteral): ts.Type {
-    const type = checker.getTypeFromTypeNode(list);
-    return (list.isArrayType && checker.getTypeArguments(type as ts.TypeReference)[0]) || type;
-  }
-
   /**
    * An interface in the linted file adds no member at run time, and neither does one merged onto a
    * class in program source. Elsewhere, a declaration stands for code that is not visible.
@@ -324,6 +147,7 @@ export function createPlatformTypes(services: TypedParserServices, ast: Node): P
     );
   }
 
+  /** Whether code of the program gives the member to a type that has the methods of the owner. */
   function programSupplies(
     branch: ts.Type,
     key: MemberKey,
@@ -331,30 +155,30 @@ export function createPlatformTypes(services: TypedParserServices, ast: Node): P
     exposedByOwner: ReadonlySet<ts.Declaration>,
   ): boolean {
     const parts = programParts(branch);
-    return (
-      parts.some((part) => constructsOwnType(part.symbol) && extendsLibraryType(part, owner)) &&
-      parts.some((part) =>
-        memberDeclarations(part, key)?.every((declaration) => {
-          if (exposedByOwner.has(declaration) || isLibraryDeclaration(declaration)) return false;
-          const declaring = declaringType(declaration, key);
-          return (
-            (!declaring || !isLibraryType(declaring.symbol)) && implementsMember(part, declaration)
-          );
-        }),
-      )
-    );
-  }
+    if (!parts.some((part) => constructsOwnType(part.symbol) && extendsLibraryType(part, owner)))
+      return false;
+    // A type has what it inherits, so its only parent matters if the member comes from there, or if
+    // the type declares it again. Asking each class of a chain would resolve all their members.
+    const pending = new Set(programHeads(branch));
+    for (const part of pending) {
+      const declarations = memberDeclarations(part, key) ?? [];
+      if (declarations.length && declarations.every((it) => isSupplied(part, it))) return true;
+      const declares = ({ symbol }: ts.Type) =>
+        declarations.some(({ parent }) => symbol.getDeclarations()?.some((it) => it === parent));
+      const parents = typesAbove(part);
+      const isInherited = parents.length === 1 && !declares(part);
+      for (const next of isInherited ? parts.filter(declares) : parents.flatMap(programHeads))
+        pending.add(next);
+    }
+    return false;
 
-  function extendsLibraryType(type: ts.Type, ancestor: ts.Type): boolean {
-    return libraryAncestry(type).has(ancestor.symbol);
-  }
-
-  function describesAnotherLibraryType(declaring: ts.Type, owner: ts.Type): boolean {
-    const ownerAncestry = libraryAncestry(owner);
-    return (
-      !extendsLibraryType(declaring, owner) &&
-      [...libraryAncestry(declaring).keys()].some((symbol) => !ownerAncestry.has(symbol))
-    );
+    function isSupplied(part: ts.Type, declaration: ts.Declaration): boolean {
+      if (exposedByOwner.has(declaration) || isLibraryDeclaration(declaration)) return false;
+      const declaring = declaringType(declaration, key);
+      return (
+        (!declaring || !isLibraryType(declaring.symbol)) && implementsMember(part, declaration)
+      );
+    }
   }
 
   function memberOrigin(
@@ -435,39 +259,15 @@ export function createPlatformTypes(services: TypedParserServices, ast: Node): P
   }
 
   const stringMembers = memoizeByName((branch, prop) => {
-    const byOwner = typedDescriptors.get(prop);
+    const byOwner = membersNamed(prop);
     return byOwner ? selectDescriptors(branch, { prop }, byOwner) : [];
   });
 
   function membersOf(branch: ts.Type, key: MemberKey): readonly TypedDescriptor[] {
     if (key.escapedName === undefined) return stringMembers(branch, key.prop);
-    const byOwner = typedDescriptors.get(key.prop);
+    const byOwner = membersNamed(key.prop);
     return byOwner ? selectDescriptors(branch, key, byOwner) : [];
   }
-
-  function placementIn(branch: ts.Type, prop: string): Exclude<Placement, "sometimes"> {
-    // Members of a constructed type stay on its prototype. Dictionary types only describe data.
-    const isInherited = [...libraryAncestry(branch).values(), ...programParts(branch)].some(
-      (type) => {
-        if (!constructsOwnType(type.symbol)) return false;
-        const member = checker.getPropertyOfType(type, prop);
-        return !!member && (isLibraryType(type.symbol) || (member.flags & method) !== 0);
-      },
-    );
-    if (isInherited) return "inherited";
-    return requiresMember(branch, { prop }) ? "own" : undefined;
-  }
-
-  const prototypeChain = memoize((branch: ts.Type): readonly ts.Type[] => {
-    const chain: ts.Type[] = [];
-    const [first] = libraryAncestry(branch).values();
-    for (let type: ts.Type | undefined = first; type; ) {
-      chain.push(type);
-      const bases: readonly ts.Type[] = baseTypes(genericTarget(type) ?? type);
-      type = bases.find((base) => base.getSymbol() && isLibraryType(base.symbol));
-    }
-    return chain;
-  });
 
   return {
     typeAt,
@@ -489,11 +289,11 @@ export function createPlatformTypes(services: TypedParserServices, ast: Node): P
       return isWellKnown ? { prop: `@@${symbol.getName()}`, escapedName } : undefined;
     },
     namesOf(branch, key) {
-      const byOwner = typedDescriptors.get(key.prop);
+      const byOwner = membersNamed(key.prop);
       const declarations = byOwner ? (memberDeclarations(branch, key) ?? []) : [];
       return declarations.filter(isLibraryDeclaration).flatMap(({ parent }) => {
         const name = (parent as ts.InterfaceDeclaration | undefined)?.name?.text ?? "";
-        return byOwner?.get(runtimeInterfaces.get(name) ?? name) ?? [];
+        return byOwner?.get(runtimeName(name)) ?? [];
       });
     },
     namesIn(type) {
@@ -503,7 +303,7 @@ export function createPlatformTypes(services: TypedParserServices, ast: Node): P
         ...checker.getPropertiesOfType(branch).map((symbol) => symbol.getName()),
         // The loaded library may be too old to declare every member.
         ...[...libraryAncestry(branch).values()].flatMap((ancestor) => [
-          ...(namesByOwner.get(interfaceName(ancestor)) ?? []),
+          ...namesOfOwner(interfaceName(ancestor)),
         ]),
       ]);
     },
@@ -521,7 +321,7 @@ export function createPlatformTypes(services: TypedParserServices, ast: Node): P
     },
     tupleLength(type) {
       if (!type || !checker.isTupleType(type)) return;
-      const length = checker.getPropertyOfType(type, "length");
+      const length = propertyOf(type, "length");
       const declaration = memberDeclarations(type, { prop: "concat" })?.[0];
       const lengthType =
         length && declaration && checker.getTypeOfSymbolAtLocation(length, declaration);
@@ -541,32 +341,18 @@ export function createPlatformTypes(services: TypedParserServices, ast: Node): P
         memberDeclarations(type, key)?.some(isLibraryDeclaration),
       );
     },
-    kindOf: memoizeByName((type, prop) => {
-      for (const ancestor of libraryAncestry(type).values()) {
-        const member = checker.getPropertyOfType(ancestor, prop);
-        if (!member) continue;
-        if (member.flags & method) return "method";
-        return member.getDeclarations()?.every(isReadonly) ? "readonly" : "writable";
-      }
-    }),
-    placementOf: memoizeByName((type, prop) => {
-      const placements = new Set(branches(type).map((branch) => placementIn(branch, prop)));
-      const isNullable = checker.getNonNullableType(type) !== type;
-      if (placements.size === 1 && !(isNullable && placements.has("own")))
-        return [...placements][0];
-      return placements.has("own") ? "sometimes" : "inherited";
-    }),
+    kindOf: types.kindOf,
+    placementOf: types.placementOf,
     instanceOf(constructor) {
-      const prototype = constructor && checker.getPropertyOfType(constructor, "prototype");
+      const prototype = constructor && propertyOf(constructor, "prototype");
       const declaration = prototype?.getDeclarations()?.[0];
       return declaration && checker.getTypeOfSymbolAtLocation(prototype, declaration);
     },
     isPlatformFunction: (type) =>
       !!type?.getSymbol()?.getDeclarations()?.every(isLibraryDeclaration),
-    isInstance(branch, node) {
-      const declaration: ts.Node | undefined = esTreeNodeToTSNodeMap.get(node);
-      return programParts(branch).some(({ symbol }) => symbol.valueDeclaration === declaration);
-    },
+    classesOf: (branch) =>
+      programParts(branch).flatMap(({ symbol }) => symbol.valueDeclaration ?? []),
+    declarationOf: (node) => esTreeNodeToTSNodeMap.get(node),
     prototypeChain,
     interfacesOf(branch) {
       // `typeof globalThis` has no declaration.
@@ -578,32 +364,6 @@ export function createPlatformTypes(services: TypedParserServices, ast: Node): P
   };
 }
 
-// Parser services can expose absent fields as null, so these guards check the field values.
-function genericTarget(type: ts.Type): ts.Type | undefined {
-  return (type as ts.TypeReference).target ?? undefined;
-}
-
 function isUniqueSymbolType(type: ts.Type): type is ts.UniqueESSymbolType {
   return (type as ts.UniqueESSymbolType).escapedName != null;
-}
-
-function isNamed(node: ts.Node): boolean {
-  return (node as ts.NamedDeclaration).name != null;
-}
-
-// `readonly` is the only modifier that an interface member can have.
-function isReadonly(node: ts.Node): boolean {
-  return !!(node as ts.PropertySignature).modifiers?.length;
-}
-
-function holdsValue(node: ts.Node): boolean {
-  return (
-    (node as ts.ObjectLiteralExpression).properties != null ||
-    (node as ts.ModuleDeclaration).body != null ||
-    (node as ts.VariableDeclaration).initializer != null
-  );
-}
-
-function isJSDocPropertyList(node: ts.Node): node is ts.JSDocTypeLiteral {
-  return (node as ts.JSDocTypeLiteral).jsDocPropertyTags != null;
 }

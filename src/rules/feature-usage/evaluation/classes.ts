@@ -1,6 +1,6 @@
 import type { Class, Expression, NewExpression, Node, PropertyDefinition } from "estree";
 import type ts from "typescript";
-import { languageObjects } from "../platform-types";
+import { isLanguageObject } from "../member-tables";
 import type { Frame } from "./frames";
 import type { Machine } from "./machine";
 import { AbstractObject, type Arguments, argumentsOf, type Thing, type Value } from "./objects";
@@ -34,8 +34,11 @@ export class Classes {
 
   /** The prototype that the class of a type made, if the class is in the file. */
   prototypeOf(type: ts.Type): AbstractObject | undefined {
+    const { types } = this.machine;
+    const declarations: readonly unknown[] = types.classesOf(type);
+    if (!declarations.length) return;
     const records = [...this.records.values()].reverse();
-    return records.find(({ node }) => this.machine.types.isInstance(type, node))?.prototype;
+    return records.find(({ node }) => declarations.includes(types.declarationOf(node)))?.prototype;
   }
 
   argumentsOf(instance: Thing): Arguments | undefined {
@@ -161,7 +164,7 @@ export class Classes {
     const { calls, heap } = this.machine;
     const { origin, others } = callee instanceof AbstractObject ? callee : new AbstractObject({});
     const { builtin = "" } = origin;
-    const isLanguage = languageObjects.has(builtin);
+    const isLanguage = isLanguageObject(builtin);
     if (isLanguage && builtin.endsWith("Array")) {
       const { values, open } = args;
       return [heap.makeTypedArray(at, values[0] ?? [0], !open && values.length < 2)];
