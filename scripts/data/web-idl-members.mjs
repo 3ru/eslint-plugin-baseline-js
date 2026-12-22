@@ -41,20 +41,36 @@ function* instanceMemberNames(member) {
 }
 
 /**
- * @param {Record<string, import("webidl2").IDLRootType[]>} specs
- * @returns {Map<string, ReadonlyMap<string, "own" | "prototype">>}
+ * Partial definitions of one name are merged. `parents` holds the inherited interface and the mixins.
+ * `attributes` holds the named type of each attribute, or null for a union or a generic type.
+ * @typedef {{
+ *   kind: "interface" | "mixin" | null,
+ *   members: Map<string, "own" | "prototype">,
+ *   attributes: Map<string, string | null>,
+ *   parents: Set<string>,
+ *   global: boolean,
+ * }} Definition
  */
-export function buildWebIdlInstanceMembers(specs) {
-  /** @type {Set<string>} */
-  const interfaces = new Set();
-  /** @type {Map<string, { members: Map<string, "own" | "prototype">, parents: Set<string>, global: boolean }>} */
+
+/**
+ * @param {Record<string, import("webidl2").IDLRootType[]>} specs
+ * @returns {ReadonlyMap<string, Definition>}
+ */
+export function readDefinitions(specs) {
+  /** @type {Map<string, Definition>} */
   const definitions = new Map();
 
   /** @param {string} name */
   function definitionFor(name) {
     let definition = definitions.get(name);
     if (!definition) {
-      definition = { members: new Map(), parents: new Set(), global: false };
+      definition = {
+        kind: null,
+        members: new Map(),
+        attributes: new Map(),
+        parents: new Set(),
+        global: false,
+      };
       definitions.set(name, definition);
     }
     return definition;
@@ -67,8 +83,8 @@ export function buildWebIdlInstanceMembers(specs) {
         continue;
       }
       if (definition.type !== "interface" && definition.type !== "interface mixin") continue;
-      if (definition.type === "interface") interfaces.add(definition.name);
       const entry = definitionFor(definition.name);
+      entry.kind = definition.type === "interface" ? "interface" : "mixin";
       entry.global ||= definition.extAttrs.some((attr) => attr.name === "Global");
       if (definition.inheritance) entry.parents.add(definition.inheritance);
       for (const member of definition.members) {
@@ -76,13 +92,25 @@ export function buildWebIdlInstanceMembers(specs) {
         for (const name of instanceMemberNames(member)) {
           if (own || !entry.members.has(name)) entry.members.set(name, own ? "own" : "prototype");
         }
+        if (member.type === "attribute" && member.special !== "static") {
+          const { idlType } = member.idlType;
+          entry.attributes.set(member.name, typeof idlType === "string" ? idlType : null);
+        }
       }
     }
   }
+  return definitions;
+}
 
+/**
+ * @param {ReadonlyMap<string, Definition>} definitions
+ * @returns {Map<string, ReadonlyMap<string, "own" | "prototype">>}
+ */
+export function buildWebIdlInstanceMembers(definitions) {
   /** @type {Map<string, ReadonlyMap<string, "own" | "prototype">>} */
   const instanceMembers = new Map();
-  for (const iface of interfaces) {
+  for (const [iface, { kind }] of definitions) {
+    if (kind !== "interface") continue;
     /** @type {Map<string, "own" | "prototype">} */
     const members = new Map();
     /** @type {Set<string>} */
@@ -99,7 +127,7 @@ export function buildWebIdlInstanceMembers(specs) {
         else if (!members.has(member)) members.set(member, "prototype");
       }
       for (const parent of definition.parents)
-        collectMembers(parent, definition.global && !interfaces.has(parent));
+        collectMembers(parent, definition.global && definitions.get(parent)?.kind !== "interface");
     }
 
     collectMembers(iface);

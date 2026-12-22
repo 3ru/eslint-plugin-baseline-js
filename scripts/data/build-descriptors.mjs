@@ -8,7 +8,7 @@ import { classifyJsBuiltinCompatFeature } from "./classify-js-builtins.mjs";
 import { classifyWebApiCompatFeature } from "./classify-web-apis.mjs";
 import { buildCompatStatusOverrides, canonicalizeDescriptors } from "./descriptor-status.mjs";
 import { manualApi, manualJsbi } from "./manual-descriptors.mjs";
-import { buildWebIdlInstanceMembers } from "./web-idl-members.mjs";
+import { buildWebIdlInstanceMembers, readDefinitions } from "./web-idl-members.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
@@ -18,6 +18,7 @@ const apiDescs = [];
 const jsbiDescs = [];
 
 const webIdl = await parseAll();
+const definitions = readDefinitions(webIdl);
 const htmlConstructors = new Set();
 for (const definition of Object.values(webIdl).flat()) {
   if (definition.type !== "interface") continue;
@@ -38,7 +39,7 @@ for (const [id, f] of Object.entries(wfFeatures)) {
 
   // Web API (api.*)
   for (const key of cfs) {
-    for (const pattern of classifyWebApiCompatFeature(key)) {
+    for (const pattern of classifyWebApiCompatFeature(key, definitions)) {
       if (pattern.kind === "newIdent" && htmlConstructors.has(pattern.name)) continue;
       apiDescs.push({ featureId: id, compatKey: key, ...pattern });
     }
@@ -119,7 +120,7 @@ function writeTs(outPath, name, arr) {
   writeFileSync(outPath, body, "utf-8");
 }
 
-const webIdlInstanceMembers = buildWebIdlInstanceMembers(webIdl);
+const webIdlInstanceMembers = buildWebIdlInstanceMembers(definitions);
 /** @type {import("../../src/baseline/types").GeneratedDescriptor[]} */
 const dedupedApiDescs = canonicalizeDescriptors(apiDescs).map((descriptor) => {
   if (descriptor.kind !== "instanceMember") return descriptor;

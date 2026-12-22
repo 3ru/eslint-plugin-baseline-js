@@ -2,7 +2,8 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { parse } from "webidl2";
-import { buildWebIdlInstanceMembers } from "../scripts/data/web-idl-members.mjs";
+import { classifyWebApiCompatFeature } from "../scripts/data/classify-web-apis.mjs";
+import { buildWebIdlInstanceMembers, readDefinitions } from "../scripts/data/web-idl-members.mjs";
 
 function readDescriptorsApi(): string {
   const p = resolve(process.cwd(), "src/baseline/data/descriptors.api.ts");
@@ -42,22 +43,24 @@ describe("descriptors.api generation (manual + auto WebGL)", () => {
 });
 
 it("keeps Web IDL collection bindings distinct", () => {
-  const members = buildWebIdlInstanceMembers({
-    collections: parse(`
-      interface Pairs { iterable<DOMString, long>; };
-      interface Values { getter DOMString (unsigned long i); iterable<DOMString>; };
-      interface Indexed { getter DOMString (unsigned long i); };
-      interface Named { getter DOMString (DOMString key); };
-      interface AsyncValues { async_iterable<DOMString>; };
-      interface AsyncPairs { async iterable<DOMString, long>; };
-      interface ReadMap { readonly maplike<DOMString, long>; };
-      interface WriteMap { maplike<DOMString, long>; };
-      interface ReadSet { readonly setlike<DOMString>; };
-      interface WriteSet { setlike<DOMString>; };
-      interface StringValue { stringifier attribute DOMString value; };
-      interface StringForm { stringifier; };
-    `),
-  });
+  const members = buildWebIdlInstanceMembers(
+    readDefinitions({
+      collections: parse(`
+        interface Pairs { iterable<DOMString, long>; };
+        interface Values { getter DOMString (unsigned long i); iterable<DOMString>; };
+        interface Indexed { getter DOMString (unsigned long i); };
+        interface Named { getter DOMString (DOMString key); };
+        interface AsyncValues { async_iterable<DOMString>; };
+        interface AsyncPairs { async iterable<DOMString, long>; };
+        interface ReadMap { readonly maplike<DOMString, long>; };
+        interface WriteMap { maplike<DOMString, long>; };
+        interface ReadSet { readonly setlike<DOMString>; };
+        interface WriteSet { setlike<DOMString>; };
+        interface StringValue { stringifier attribute DOMString value; };
+        interface StringForm { stringifier; };
+      `),
+    }),
+  );
   const iteration = ["@@iterator", "entries", "forEach", "keys", "values"];
   for (const [name, expected] of Object.entries({
     Pairs: iteration,
@@ -78,18 +81,20 @@ it("keeps Web IDL collection bindings distinct", () => {
 });
 
 it("preserves own properties across partial interfaces, mixins and inheritance", () => {
-  const members = buildWebIdlInstanceMembers({
-    dom: parse(`
-      interface Entry { readonly attribute long started; };
-      partial interface Entry { [LegacyUnforgeable] readonly attribute long id; };
-      interface Detail : Entry {};
-      interface mixin Links { [LegacyUnforgeable] stringifier attribute USVString href; };
-      Detail includes Links;
-      [Global=Root] interface Root : Entry { readonly attribute long size; };
-      interface mixin Metadata { readonly attribute long version; };
-      Root includes Metadata;
-    `),
-  });
+  const members = buildWebIdlInstanceMembers(
+    readDefinitions({
+      dom: parse(`
+        interface Entry { readonly attribute long started; };
+        partial interface Entry { [LegacyUnforgeable] readonly attribute long id; };
+        interface Detail : Entry {};
+        interface mixin Links { [LegacyUnforgeable] stringifier attribute USVString href; };
+        Detail includes Links;
+        [Global=Root] interface Root : Entry { readonly attribute long size; };
+        interface mixin Metadata { readonly attribute long version; };
+        Root includes Metadata;
+      `),
+    }),
+  );
   expect(members.get("Detail")?.get("started")).toBe("prototype");
   expect(members.get("Detail")?.get("id")).toBe("own");
   expect(members.get("Detail")?.get("toString")).toBe("own");
@@ -97,4 +102,22 @@ it("preserves own properties across partial interfaces, mixins and inheritance",
   expect(members.get("Root")?.get("started")).toBe("prototype");
   expect(members.get("Root")?.get("version")).toBe("own");
   expect(members.get("Detail")?.get("unknown")).toBeUndefined();
+});
+
+it("classifies a root compat key by its Web IDL member", () => {
+  const definitions = readDefinitions({
+    scope: parse(`
+      interface mixin WindowOrWorkerGlobalScope {
+        readonly attribute Store store;
+        undefined run();
+      };
+      interface Store {};
+      dictionary StoreOptions {};
+    `),
+  });
+  const classify = (key: string) => classifyWebApiCompatFeature(key, definitions);
+  expect(classify("api.run")).toEqual([{ kind: "callGlobal", name: "run" }]);
+  expect(classify("api.store")).toEqual([]);
+  expect(classify("api.Store")).toEqual([]);
+  expect(classify("api.StoreOptions")).toEqual([]);
 });

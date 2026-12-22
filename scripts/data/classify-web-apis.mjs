@@ -1,4 +1,5 @@
 /** @typedef {import("../../src/baseline/types").DescriptorPattern} DescriptorPattern */
+/** @typedef {import("./web-idl-members.mjs").Definition} Definition */
 
 // Window operation names require explicit IDL evidence: compat keys do not
 // distinguish operations from attributes or event compatibility labels.
@@ -101,6 +102,7 @@ const WINDOW_ATTRIBUTES = new Set([
   "top",
   "window",
 ]);
+
 const WINDOW_EVENTS = new Set([
   "appinstalled_event",
   "beforeinstallprompt_event",
@@ -176,14 +178,30 @@ export const LEGACY_FACTORY_COMPAT_KEYS = new Map([
 ]);
 
 /**
+ * An `api.<name>` key is an interface, or a global that windows and workers share. Only an operation
+ * among the shared globals is a function that code can call by name.
+ * https://github.com/mdn/browser-compat-data/blob/main/docs/data-guidelines/api.md#global-apis
+ *
+ * @param {string} name
+ * @param {ReadonlyMap<string, Definition>} definitions
+ * @returns {DescriptorPattern[]}
+ */
+function classifySharedGlobal(name, definitions) {
+  const scope = definitions.get("WindowOrWorkerGlobalScope");
+  if (!scope?.members.has(name) || scope.attributes.has(name)) return [];
+  return [{ kind: "callGlobal", name }];
+}
+
+/**
  * Convert an API compat key into supported AST/typed descriptor patterns.
  * Return no pattern for deeper options, values, or behavior subfeatures unless
  * an explicit, auditable rule supports that exact key.
  *
  * @param {string} key
+ * @param {ReadonlyMap<string, Definition>} definitions
  * @returns {DescriptorPattern[]}
  */
-export function classifyWebApiCompatFeature(key) {
+export function classifyWebApiCompatFeature(key, definitions) {
   if (!key.startsWith("api.")) return [];
   // https://html.spec.whatwg.org/multipage/workers.html#dom-sharedworkeroptions-extendedlifetime
   if (key === "api.SharedWorker.SharedWorker.options_extendedLifetime_parameter") {
@@ -197,7 +215,7 @@ export function classifyWebApiCompatFeature(key) {
   }
 
   const parts = key.split(".");
-  if (parts.length === 2) return [{ kind: "callGlobal", name: parts[1] }];
+  if (parts.length === 2) return classifySharedGlobal(parts[1], definitions);
   if (parts.length !== 3) return [];
 
   const [, iface, prop] = parts;
