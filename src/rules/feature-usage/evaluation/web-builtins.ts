@@ -1,13 +1,7 @@
 import type { Node } from "estree";
-import {
-  argument,
-  callEach,
-  keysIn,
-  type Machine,
-  type Operation,
-  undefinedValue,
-} from "./builtins";
+import type { Machine } from "./machine";
 import { AbstractObject, argumentsOf, type Thing, type Value } from "./objects";
+import { argument, callEach, keysIn, type Operation, undefinedValue } from "./operation";
 import { unseen } from "./state";
 
 /** What the DOM remembers for later calls. */
@@ -53,7 +47,7 @@ function changeAttribute(valueOf: (given: Value) => Value): Operation {
         const observed = model
           .get(element, "constructor", at)
           .flatMap((constructor) => model.get(constructor, "observedAttributes", at));
-        const names = machine.visibleElements(observed);
+        const names = machine.heap.visibleElements(observed);
         if (names && !names.some((entry) => entry.includes(name))) continue;
         const callbacks = model.get(element, "attributeChangedCallback", at);
         const args = argumentsOf([name], previous, value, [null]);
@@ -84,12 +78,12 @@ const createElement: Operation = (machine, invocation) => {
   const given = keysIn(isNamed ? is : argument(invocation, 0, machine));
   const [constructor] = given.flatMap((name) => definitions.get(name) ?? []);
   if (constructor !== undefined) {
-    const elements = machine.construct(constructor, argumentsOf(), at);
+    const elements = machine.classes.construct(constructor, argumentsOf(), at);
     for (const element of elements)
       if (element instanceof AbstractObject) customElements.add(element);
     return elements;
   }
-  const element = machine.typed(at);
+  const element = machine.heap.typed(at);
   names.set(element, given);
   return [element];
 };
@@ -106,7 +100,10 @@ const upgradeElement: Operation = (machine, invocation) => {
     if (!(element instanceof AbstractObject)) return;
     const constructors = (names.get(element) ?? []).flatMap((name) => definitions.get(name) ?? []);
     for (const constructor of constructors) {
-      machine.setPrototype(element, machine.model.get(constructor, "prototype", invocation.at));
+      machine.heap.setPrototype(
+        element,
+        machine.model.get(constructor, "prototype", invocation.at),
+      );
       customElements.add(element);
     }
   });
@@ -119,13 +116,13 @@ const addEventListener: Operation = (machine, invocation) => {
   const callbacks = argument(invocation, 1, machine);
   for (const target of invocation.self)
     listeners.set(target, [...(listeners.get(target) ?? []), { types, callbacks }]);
-  return machine.callPlatform(invocation.args, invocation.at, false);
+  return machine.calls.callPlatform(invocation.args, invocation.at, false);
 };
 
 /** Runs the listeners of the event type before it returns. */
 const dispatchEvent: Operation = (machine, invocation) => {
   const [event] = argument(invocation, 0, machine);
-  const [type = [unseen]] = machine.argumentsOf(event)?.values ?? [];
+  const [type = [unseen]] = machine.classes.argumentsOf(event)?.values ?? [];
   for (const target of invocation.self)
     for (const { types, callbacks } of machine.document.listeners.get(target) ?? []) {
       const names = [...type, ...types];

@@ -11,7 +11,8 @@ import {
 } from "../../util/ast";
 import type { TypedParserServices } from "../../util/typed-parser-services";
 import type { DescriptorIndex } from "./builder";
-import { type Evaluation, evaluate, type Reads } from "./evaluation/evaluate";
+import { type Evaluation, evaluate } from "./evaluation/evaluate";
+import type { Reads } from "./evaluation/members";
 import { createPlatformTypes, type MemberKey, noTypes } from "./platform-types";
 import { effectOnType } from "./write-effects";
 import { createWriteIndex, type WriteIndex } from "./write-index";

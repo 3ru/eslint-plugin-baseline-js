@@ -177,6 +177,15 @@ export function createObjectModel(state: State, realm: Realm, call: Call) {
     );
   }
 
+  /** What an action gives for any of the alternatives. */
+  function collect<T>(alternatives: readonly T[], produce: (alternative: T) => Value): Value {
+    const values: Value[] = [];
+    each(alternatives, (alternative) => {
+      values.push(produce(alternative));
+    });
+    return union(values);
+  }
+
   /** `below` holds the objects on the way here. An object made in a loop can be its own prototype. */
   function find(
     object: AbstractObject,
@@ -397,7 +406,7 @@ export function createObjectModel(state: State, realm: Realm, call: Call) {
       );
   }
 
-  return { each, find, get, set, write, define, fill, hide, freeze, remove, copy };
+  return { each, collect, find, get, set, write, define, fill, hide, freeze, remove, copy };
 }
 
 export type ObjectModel = ReturnType<typeof createObjectModel>;
