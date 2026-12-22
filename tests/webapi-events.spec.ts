@@ -86,6 +86,11 @@ describe("events on global objects without type information", () => {
       "api.ServiceWorkerContainer.messageerror_event",
       "navigator.serviceWorker.onmessageerror = run;",
     ],
+    [
+      "resource-timing",
+      "api.Performance.resourcetimingbufferfull_event",
+      "app.performance = null; performance.onresourcetimingbufferfull = run;",
+    ],
   ])("[%s] reports %s: %s", async (featureId, compatKey, code) => {
     expect(await lintWithoutTypes(featureId, compatKey, code)).toEqual([featureId]);
   });
@@ -121,6 +126,16 @@ describe("events on global objects without type information", () => {
     ],
     ["another method", "scrollend", "document.on('scrollend', run);"],
     ["removal", "scrollend", "document.removeEventListener('scrollend', run);"],
+    [
+      "a global that the file assigns",
+      "navigation",
+      "navigation = createNavigation(); navigation.addEventListener('navigate', run);",
+    ],
+    [
+      "a global that the file replaces",
+      "resource-timing",
+      "self.performance = createTimer(); performance.onresourcetimingbufferfull = run;",
+    ],
     [
       "an event the object does not hear",
       "notifications",

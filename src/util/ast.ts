@@ -173,6 +173,33 @@ export function isGlobalBaseNotShadowed(
   return root !== null && isGlobalNotShadowed(context, root, reference);
 }
 
+/** Every reference to a name that the file does not declare. */
+export function getGlobalReferences(sourceCode: SourceCode): readonly Scope.Reference[] {
+  const scope = sourceCode.scopeManager.globalScope;
+  if (!scope) return [];
+  const builtIns = scope.variables.filter((variable) => variable.defs.length === 0);
+  return [...scope.through, ...builtIns.flatMap((variable) => variable.references)];
+}
+
+const assignedGlobals = new WeakMap<SourceCode, ReadonlySet<string>>();
+
+/** The globals that the file assigns, as in `navigation = ...` or `window.navigation = ...`. */
+function getAssignedGlobals(sourceCode: SourceCode): ReadonlySet<string> {
+  const known = assignedGlobals.get(sourceCode);
+  if (known) return known;
+  const names = new Set<string>();
+  for (const reference of getGlobalReferences(sourceCode)) {
+    const { name, parent } = reference.identifier as Identifier & Rule.NodeParentExtension;
+    if (reference.isWrite()) names.add(name);
+    if (!GLOBAL_OBJECT_NAMES.has(name) || parent.type !== "MemberExpression") continue;
+    if (parent.parent.type !== "AssignmentExpression" || parent.parent.left !== parent) continue;
+    const property = getStaticMemberName(parent, sourceCode);
+    if (property !== null) names.add(property);
+  }
+  assignedGlobals.set(sourceCode, names);
+  return names;
+}
+
 /**
  * The path of an expression that starts at a global, without the global object in front of it:
  * `document.body` for `window.document.body`. The global object itself is `window`, or `self` when
@@ -191,6 +218,9 @@ export function getGlobalPath(context: Rule.RuleContext, node: Node): GlobalPath
     return null;
   path.unshift(current.name);
   const start = path.findIndex((name) => !GLOBAL_OBJECT_NAMES.has(name));
+  const globals = start < 0 ? path : path.slice(0, start + 1);
+  const assigned = getAssignedGlobals(context.sourceCode);
+  if (globals.some((name) => assigned.has(name))) return null;
   if (start >= 0) return path.slice(start).join(".");
   return path.includes("window") ? "window" : "self";
 }
