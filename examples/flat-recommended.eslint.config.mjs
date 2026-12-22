@@ -1,14 +1,16 @@
-// Flat config (recommended)
-// Enables Web APIs and JS builtins detection by default (preset: "auto").
-// Good default when you want broad Baseline coverage with minimal config.
+// JavaScript syntax, built-ins, and Web APIs.
 
 import baselineJs, { BASELINE } from "eslint-plugin-baseline-js";
 
 export default [
-  // Register the plugin once so its rules are available below
   { plugins: { "baseline-js": baselineJs } },
 
-  // Baseline: defaults to "widely"; override via function argument if needed.
-  // Level defaults to "error"; switch to "warn" by passing level.
+  // Without options, the preset uses BASELINE.WIDELY and the "error" level.
   baselineJs.configs.recommended({ available: BASELINE.WIDELY, level: "warn" }),
+
+  // The preset also selects .jsx files. ESLint's default parser needs this option to read them.
+  {
+    files: ["**/*.jsx"],
+    languageOptions: { parserOptions: { ecmaFeatures: { jsx: true } } },
+  },
 ];

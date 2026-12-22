@@ -1,24 +1,15 @@
-// Flat config (basic)
-// Goal: enforce the JS Baseline at "widely".
-// Web APIs/JS builtins detection is off by default here.
-// For broader detection, use the recommended preset or explicitly enable
-// includeWebApis/includeJsBuiltins.
+// JavaScript syntax and some built-ins, with the rule configured directly.
+// To check Web APIs and more built-ins too, start with flat-recommended.eslint.config.mjs.
 
 import baselineJs, { BASELINE } from "eslint-plugin-baseline-js";
 
 export default [
   {
-    files: ["**/*.{js,ts,mjs,cjs,jsx,tsx}"],
+    files: ["**/*.{js,mjs,cjs}"],
     plugins: { "baseline-js": baselineJs },
     rules: {
-      // Baseline policy: "widely" = allow only widely available features
+      // Also accepts BASELINE.NEWLY or a year such as 2022.
       "baseline-js/use-baseline": ["error", { available: BASELINE.WIDELY }],
-      // Example: also detect Web APIs/JS builtins (opt-in):
-      // "baseline-js/use-baseline": ["error", {
-      //   available: BASELINE.WIDELY,
-      //   includeWebApis: { preset: "auto" },
-      //   includeJsBuiltins: { preset: "auto" },
-      // }],
     },
   },
 ];

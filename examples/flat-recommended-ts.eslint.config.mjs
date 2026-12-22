@@ -1,29 +1,23 @@
-// Flat config (TypeScript recommended)
-// Uses type-required detection (preset: "type-aware").
-// Enables precise instance-member checks (e.g., Iterator helpers, TypedArray methods).
-// Requires @typescript-eslint/parser and a valid tsconfig.
+// Syntax, built-ins, and Web APIs in TypeScript files, including instance methods.
+// Install @typescript-eslint/parser and typescript@^6 for this configuration.
 
-import tsParser from "@typescript-eslint/parser"; // Install separately
+import tsParser from "@typescript-eslint/parser";
 import baselineJs, { BASELINE } from "eslint-plugin-baseline-js";
 
 export default [
-  // Register the plugin so its rules are available across the config
   { plugins: { "baseline-js": baselineJs } },
 
-  // TypeScript parsing setup
+  // The preset selects .ts and .tsx files. The files line adds .mts and .cts.
+  // The parser gives the rule its type information. Each file must belong to a tsconfig.json.
   {
-    files: ["**/*.{ts,tsx}"],
+    ...baselineJs.configs["recommended-ts"]({ available: BASELINE.WIDELY, level: "error" }),
+    files: ["**/*.{ts,tsx,mts,cts}"],
     languageOptions: {
       parser: tsParser,
       parserOptions: {
-        // Simplest: auto-detect the nearest tsconfig.json
-        project: true,
-        // Or explicitly point to one or more configs (monorepo):
-        // project: ["./tsconfig.json"],
+        projectService: true,
+        tsconfigRootDir: import.meta.dirname,
       },
     },
   },
-
-  // Baseline + type-aware detection
-  baselineJs.configs["recommended-ts"]({ available: BASELINE.WIDELY, level: "error" }),
 ];

@@ -1,29 +1,22 @@
-// Flat config (year-based)
-// Set a Baseline year (e.g., allow features that became Baseline by 2020).
-// Includes examples of ignore knobs and narrowing detection to specific features.
+// Report features that became Baseline after 2020, and features with Limited availability.
+// Configure the rule directly to use options that the presets do not take, such as ignoreFeatures.
 
 import baselineJs from "eslint-plugin-baseline-js";
 
 export default [
   {
-    files: ["**/*.{js,ts,mjs,cjs,jsx,tsx}"],
+    files: ["**/*.{js,mjs,cjs}"],
     plugins: { "baseline-js": baselineJs },
     rules: {
       "baseline-js/use-baseline": [
         "error",
         {
-          available: 2020, // Allow only features Baseline'd in or before 2020
-          // Exclude specific features (web-features IDs or /.../ regex)
-          ignoreFeatures: ["nullish-coalescing", "/^optional-/"],
-          // Suppress by ESTree node.type (supports /.../ regex)
-          ignoreNodeTypes: ["WithStatement", "/Expression$/"],
-          // Explicitly enable Web APIs/JS builtins detection
+          available: 2020,
           includeWebApis: { preset: "auto" },
-          includeJsBuiltins: {
-            preset: "auto",
-            // Example: narrow to specific featureIds
-            // only: ["javascript.array-grouping"],
-          },
+          includeJsBuiltins: { preset: "auto" },
+          // Features that this project polyfills. Each entry is the Feature ID from a report,
+          // or a pattern between slashes that matches several IDs.
+          ignoreFeatures: ["promise-withresolvers", "/^intl-/"],
         },
       ],
     },
