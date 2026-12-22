@@ -111,6 +111,12 @@ export const examples: Example[] = [
   ["report", "scrollend", "document.createElement('x-tabs').onscrollend = null;", "onscrollend"],
   [
     "report",
+    "scrollend",
+    "declare const el: HTMLElement; window.dispatchEvent(new Event('scrollend')); el.addEventListener('scrollend', () => {});",
+    "'scrollend'",
+  ],
+  [
+    "report",
     "fullscreen",
     "declare const el: Element; el.onfullscreenchange = null;",
     "onfullscreenchange",
@@ -298,6 +304,11 @@ export const examples: Example[] = [
     "silent",
     "scrollend",
     "declare const el: Element; el.closest('x-tabs')?.addEventListener('scrollend', () => {});",
+  ],
+  [
+    "silent",
+    "scrollend",
+    "declare const el: HTMLElement; el.dispatchEvent(new Event('scrollend')); el.addEventListener('scrollend', () => {});",
   ],
   [
     "silent",

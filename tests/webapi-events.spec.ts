@@ -87,6 +87,21 @@ describe("events on global objects without type information", () => {
       "navigator.serviceWorker.onmessageerror = run;",
     ],
     [
+      "navigation",
+      "api.Navigation.navigate_event",
+      "navigation.dispatchEvent(new Event('custom')); navigation.addEventListener('navigate', run);",
+    ],
+    [
+      "page-lifecycle",
+      "api.Document.freeze_event",
+      "window.dispatchEvent(new CustomEvent('freeze')); document.addEventListener('freeze', run);",
+    ],
+    [
+      "navigation",
+      "api.Navigation.navigate_event",
+      "document.dispatchEvent(new CustomEvent('navigate')); navigation.addEventListener('navigate', run);",
+    ],
+    [
       "resource-timing",
       "api.Performance.resourcetimingbufferfull_event",
       "app.performance = null; performance.onresourcetimingbufferfull = run;",
@@ -135,6 +150,16 @@ describe("events on global objects without type information", () => {
       "a global that the file replaces",
       "resource-timing",
       "self.performance = createTimer(); performance.onresourcetimingbufferfull = run;",
+    ],
+    [
+      "an event that the file dispatches on the same object",
+      "page-lifecycle",
+      "document.dispatchEvent(new CustomEvent('freeze', { detail: 1 })); document.addEventListener('freeze', run);",
+    ],
+    [
+      "an event that the file dispatches below the listener",
+      "page-lifecycle",
+      "el.dispatchEvent(new CustomEvent('freeze')); document.addEventListener('freeze', run);",
     ],
     [
       "an event the object does not hear",

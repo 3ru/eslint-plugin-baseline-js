@@ -161,7 +161,7 @@ export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Ru
       const name = getCalleeName(node.callee, context.sourceCode);
       if (name === null) return;
       if (name === "addEventListener") {
-        for (const match of matchEventListener(receivers, node, events)) {
+        for (const match of matchEventListener(context, receivers, node, events)) {
           opt.onMatch(match);
         }
       }
