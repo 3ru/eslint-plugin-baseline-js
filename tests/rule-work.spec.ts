@@ -101,6 +101,10 @@ const computedReads = (size: number) =>
     return total;
   }`;
 
+const copiedPanel = `
+  const panel = Object.assign(document.createElement("div"), { getHTML: () => "" });
+  panel.getHTML();`;
+
 const programs: Record<string, (size: number) => string> = {
   "computed reads in a loop": computedReads,
   "calls of a global function": (size) => repeat(size, () => "structuredClone(1);"),
@@ -117,6 +121,31 @@ const programs: Record<string, (size: number) => string> = {
       id = 0;
       ${repeat(size, (index) => `method${index}() { return this.id; }`)}
     }`,
+  "class methods that return a global": (size) =>
+    `class Registry {
+      ${repeat(size, (index) => `static method${index}() { return globalThis; }`)}
+    }
+    [1].map((value) => value);`,
+  "aliases read in closures": (size) =>
+    `const alias0 = [1, 2, 3];
+    ${repeat(size, (index) => `const alias${index + 1} = alias${index};`)}
+    ${repeat(size, (index) => `export const read${index} = () => alias${index}.map(String);`)}`,
+  "function aliases": (size) =>
+    `const list = [1, 2, 3];
+    function keep0(values: number[]) { return values; }
+    ${repeat(size, (index) => `const keep${index + 1} = keep${index};`)}
+    ${repeat(size, (index) => `keep${index}(list).map((value) => value);`)}`,
+  "calls of one function beside a copy": (size) =>
+    `declare function expect(value: unknown): { toBe(other: unknown): void };
+    ${copiedPanel}
+    ${repeat(size, (index) => `expect(${index}).toBe(${index});`)}`,
+  "calls inside a repeated helper": (size) =>
+    `declare function track(value: number): void;
+    ${copiedPanel}
+    function report() {
+      ${repeat(size, (index) => `track(${index});`)}
+    }
+    ${repeat(64, () => "report();")}`,
 };
 
 beforeAll(async () => {

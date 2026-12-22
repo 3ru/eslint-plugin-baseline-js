@@ -107,30 +107,31 @@ export function isTypeSyntax({ type }: { readonly type: string }): boolean {
   return type.startsWith("TS") && !RUNTIME_SYNTAX.has(type);
 }
 
+/** What each variable stands for, so that a chain of variables is followed once. */
+const valueSources = new WeakMap<Scope.Variable, Node | null>();
+
 /** Follows type assertions, and variables that are set only once, to the expression behind them. */
 export function getValueSource(node: Node, sourceCode: SourceCode): Node {
-  const seen = new Set<Node>();
-  let current = unwrap(node);
-  while (current.type === "Identifier" && !seen.has(current)) {
-    seen.add(current);
-    current = unwrap(getOnlyValue(current, sourceCode) ?? current);
+  const links: Scope.Variable[] = [];
+  let source = unwrap(node);
+  while (source.type === "Identifier") {
+    const variable = resolveName(source, sourceCode)?.variable;
+    if (!variable) break;
+    let value = valueSources.get(variable);
+    if (value === undefined) {
+      value = readOnlyValue(variable);
+      // The variables of a cycle stand for nothing else.
+      valueSources.set(variable, null);
+      if (value) links.push(variable);
+    }
+    if (!value) break;
+    source = unwrap(value);
   }
-  return current;
+  for (const link of links) valueSources.set(link, source);
+  return source;
 }
 
-const onlyValues = new WeakMap<Scope.Variable, Node | null>();
-
-function getOnlyValue(node: Identifier, sourceCode: SourceCode): Node | null {
-  const variable = resolveName(node, sourceCode)?.variable;
-  if (!variable) return null;
-  let value = onlyValues.get(variable);
-  if (value === undefined) {
-    value = readOnlyValue(variable);
-    onlyValues.set(variable, value);
-  }
-  return value;
-}
-
+/** The value of a variable that only its declaration sets. */
 function readOnlyValue({ defs, references }: Scope.Variable): Node | null {
   const [definition] = defs;
   if (defs.length !== 1 || definition.type !== "Variable") return null;
