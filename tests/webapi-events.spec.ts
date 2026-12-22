@@ -453,6 +453,8 @@ describe("[customized-built-in-elements] without type information", () => {
     "registry.define('fancy-button', FancyButton, { extends: 'button' });",
     "document.createElement('button', { customElementRegistry: registry });",
     "document.createElement('button', { is: undefined });",
+    "document.createElement('button', { is: '' });",
+    "document.createElement('button', { is: null });",
     "React.createElement('button', { is: 'fancy-button' });",
     "function render(document) { document.createElement('button', { is: 'fancy-button' }); }",
   ])("ignores %s", async (code) => {

@@ -57956,7 +57956,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "define",
     "objectArg": {
       "index": 2,
-      "knownDefinedKeys": [
+      "nameKeys": [
         "extends"
       ]
     },
@@ -57972,7 +57972,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "createElement",
     "objectArg": {
       "index": 1,
-      "knownDefinedKeys": [
+      "nameKeys": [
         "is"
       ]
     },
@@ -57988,7 +57988,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "createElementNS",
     "objectArg": {
       "index": 2,
-      "knownDefinedKeys": [
+      "nameKeys": [
         "is"
       ]
     },

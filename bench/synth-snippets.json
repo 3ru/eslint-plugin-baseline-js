@@ -3,7 +3,7 @@
   "generatedAt": "2026-12-22",
   "plugin": "0.7.8",
   "typescript": "6.0.3",
-  "inputs": {"data":"ad88c3581296294eeac3ce4b160dfd89f72f20766e87b287d564b9dbbf6119fe"},
+  "inputs": {"data":"2c81942793f489f44250b770b4e6c202bf7180d28854abfe89cbaf51e95523eb"},
   "untyped": [
     ["callStatic","aborting","AbortSignal.abort(0);",6,["AbortSignal"],0,1],
     ["newIdent","aborting","new AbortController(0);",4,["AbortController"],0,1],
@@ -161,7 +161,7 @@
     ["callGlobal","digital-goods","getDigitalGoodsService(0);",4,["getDigitalGoodsService"],0,1],
     ["member","digital-goods","void window.getDigitalGoodsService;",5,["window"],0,1],
     ["newIdent","document-picture-in-picture","new DocumentPictureInPictureEvent(0);",4,["DocumentPictureInPictureEvent"],0,1],
-    ["member","document-picture-in-picture","void documentPictureInPicture.onenter;",5,["documentPictureInPicture"],0,1],
+    ["member","document-picture-in-picture","void documentPictureInPicture.onenter;",5,["documentPictureInPicture"],0,0],
     ["member","document-picture-in-picture","void window.documentPictureInPicture;",5,["window"],0,1],
     ["newIdent","dom","new Comment(0);",4,["Comment"],0,1],
     ["newIdent","dom","new DOMException(0);",4,["DOMException"],0,1],
