@@ -1,200 +1,138 @@
 import ts from "typescript";
 
 /** @typedef {import("../../src/baseline/types").DescriptorPattern} DescriptorPattern */
-/** @typedef {"newMember" | "callStatic" | "staticMember"} ValueKind */
-/** @typedef {{ valueKind: ValueKind | null, instanceKind: "instanceMember" | null }} Classification */
 
-const PREFERRED_STATIC_BASES = new Set(["Atomics", "JSON", "Math", "Object", "Proxy", "Reflect"]);
-
-const PREFERRED_INSTANCE_BASES = new Set([
-  "Array",
-  "BigInt",
-  "Boolean",
-  "Date",
-  "Error",
-  "Function",
-  "Map",
-  "Number",
-  "Promise",
-  "RegExp",
-  "Set",
-  "String",
-  "WeakMap",
-  "WeakSet",
-]);
-
-/** @type {{ compatKey: string, descriptor: DescriptorPattern }[]} */
-export const JS_BUILTIN_CLASSIFICATION_FALLBACKS = [
-  {
-    compatKey: "javascript.builtins.Date.getYear",
-    descriptor: { kind: "instanceMember", iface: "Date", prop: "getYear" },
-  },
-  {
-    compatKey: "javascript.builtins.Date.setYear",
-    descriptor: { kind: "instanceMember", iface: "Date", prop: "setYear" },
-  },
-  {
-    compatKey: "javascript.builtins.Date.toGMTString",
-    descriptor: { kind: "instanceMember", iface: "Date", prop: "toGMTString" },
-  },
-  {
-    compatKey: "javascript.builtins.JSON.isRawJSON",
-    descriptor: { kind: "callStatic", base: "JSON", prop: "isRawJSON" },
-  },
-  {
-    compatKey: "javascript.builtins.JSON.rawJSON",
-    descriptor: { kind: "callStatic", base: "JSON", prop: "rawJSON" },
-  },
-  {
-    compatKey: "javascript.builtins.Iterator.join",
-    descriptor: { kind: "instanceMember", iface: "Iterator", prop: "join" },
-  },
-  {
-    compatKey: "javascript.builtins.Iterator.includes",
-    descriptor: { kind: "instanceMember", iface: "Iterator", prop: "includes" },
-  },
-  {
-    compatKey: "javascript.builtins.Iterator.zip",
-    descriptor: { kind: "callStatic", base: "Iterator", prop: "zip" },
-  },
-  {
-    compatKey: "javascript.builtins.Iterator.zipKeyed",
-    descriptor: { kind: "callStatic", base: "Iterator", prop: "zipKeyed" },
-  },
+// https://tc39.es/ecma262/#table-the-typedarray-constructors
+export const TYPED_ARRAYS = [
+  "Int8Array",
+  "Uint8Array",
+  "Uint8ClampedArray",
+  "Int16Array",
+  "Uint16Array",
+  "Int32Array",
+  "Uint32Array",
+  "BigInt64Array",
+  "BigUint64Array",
+  "Float16Array",
+  "Float32Array",
+  "Float64Array",
 ];
 
-const jsBuiltinFallbackByCompatKey = new Map(
-  JS_BUILTIN_CLASSIFICATION_FALLBACKS.map((entry) => [entry.compatKey, entry.descriptor]),
+/**
+ * Spellings of the static `RegExp` properties that browser-compat-data describes under one key.
+ * The key `n` stands for `$1` to `$9`.
+ * https://github.com/mdn/browser-compat-data/blob/main/javascript/builtins/RegExp.json
+ *
+ * @type {ReadonlyMap<string, string>}
+ */
+export const REGEXP_ALIASES = new Map([
+  ["$_", "input"],
+  ["$&", "lastMatch"],
+  ["$+", "lastParen"],
+  ["$`", "leftContext"],
+  ["$'", "rightContext"],
+  ["$1", "n"],
+  ["$2", "n"],
+  ["$3", "n"],
+  ["$4", "n"],
+  ["$5", "n"],
+  ["$6", "n"],
+  ["$7", "n"],
+  ["$8", "n"],
+  ["$9", "n"],
+]);
+
+/** @returns {{ checker: ts.TypeChecker, location: ts.SourceFile }} */
+function createLibraryProgram() {
+  const fileName = "__baseline_js_builtin_classifier__.ts";
+  const location = ts.createSourceFile(fileName, "export {};", ts.ScriptTarget.ESNext, true);
+  const options = { target: ts.ScriptTarget.ESNext, lib: ["lib.esnext.full.d.ts"], noEmit: true };
+  const host = ts.createCompilerHost(options, true);
+  const program = ts.createProgram([fileName], options, {
+    ...host,
+    getSourceFile: (name, ...rest) =>
+      name === fileName ? location : host.getSourceFile(name, ...rest),
+  });
+  return { checker: program.getTypeChecker(), location };
+}
+
+const { checker, location } = createLibraryProgram();
+const globals = new Map(
+  checker
+    .getSymbolsInScope(
+      location,
+      ts.SymbolFlags.Value | ts.SymbolFlags.Type | ts.SymbolFlags.Namespace,
+    )
+    .map((symbol) => [symbol.name, symbol]),
 );
 
-/** @type {ReturnType<typeof createDummyProgram> | null} */
-let tsLibContextCache = null;
-
-function createDummyProgram() {
-  const options = {
-    target: ts.ScriptTarget.ESNext,
-    lib: ["lib.esnext.full.d.ts"],
-    noEmit: true,
-  };
-  const host = ts.createCompilerHost(options, true);
-  const dummyFile = "__baseline_js_builtin_classifier__.ts";
-  const dummyText = "export {};";
-
-  const program = ts.createProgram([dummyFile], options, {
-    ...host,
-    getSourceFile(fileName, languageVersion, onError, shouldCreateNewSourceFile) {
-      if (fileName === dummyFile) {
-        return ts.createSourceFile(fileName, dummyText, languageVersion, true);
-      }
-      return host.getSourceFile(fileName, languageVersion, onError, shouldCreateNewSourceFile);
-    },
-    readFile(fileName) {
-      if (fileName === dummyFile) return dummyText;
-      return host.readFile(fileName);
-    },
-    fileExists(fileName) {
-      if (fileName === dummyFile) return true;
-      return host.fileExists(fileName);
-    },
-  });
-
-  const sourceFile = program.getSourceFile(dummyFile);
-  if (!sourceFile) {
-    throw new Error("[baseline-js] failed to create TypeScript lib classifier source file");
+/** @param {string} owner a global such as `Map`, or a namespace member such as `Intl.Locale` */
+function librarySymbol(owner) {
+  const [name, ...path] = owner.split(".");
+  let symbol = globals.get(name);
+  for (const segment of path) {
+    symbol &&= checker.getExportsOfModule(symbol).find((exported) => exported.name === segment);
   }
-
-  const checker = program.getTypeChecker();
-  const globals = new Map(
-    checker
-      .getSymbolsInScope(
-        sourceFile,
-        ts.SymbolFlags.Value | ts.SymbolFlags.Type | ts.SymbolFlags.Namespace,
-      )
-      .map((symbol) => [symbol.getName(), symbol]),
-  );
-
-  return { checker, sourceFile, globals };
+  return symbol;
 }
 
-function getTsLibContext() {
-  if (!tsLibContextCache) {
-    tsLibContextCache = createDummyProgram();
-  }
-  return tsLibContextCache;
+/** @param {ts.Symbol} symbol @returns {"construct" | "call" | "read"} */
+function useOf(symbol) {
+  const type = checker.getTypeOfSymbolAtLocation(symbol, location);
+  if (type.getConstructSignatures().length > 0) return "construct";
+  return type.getCallSignatures().length > 0 ? "call" : "read";
+}
+
+/** @param {string} owner @param {string} prop @returns {DescriptorPattern[]} */
+function classifyMember(owner, prop) {
+  const symbol = librarySymbol(owner);
+  // TypeScript's `Iterator` is the protocol. The built-in class is `IteratorObject`.
+  const instanceSymbol = owner === "Iterator" ? globals.get("IteratorObject") : symbol;
+  if (!symbol || !instanceSymbol) return [];
+  const value = checker.getTypeOfSymbolAtLocation(symbol, location);
+  const instance = checker.getDeclaredTypeOfSymbol(instanceSymbol);
+  // `Math` is one object, so its value has the interface type and there are no instances.
+  if (instance !== value && instance.getProperty(prop))
+    return [{ kind: "instanceMember", iface: symbol.name, prop }];
+  const member = value.getProperty(prop);
+  if (!member) return [];
+  const use = useOf(member);
+  if (use === "construct") return [{ kind: "newMember", base: owner, prop }];
+  return [{ kind: use === "call" ? "callStatic" : "staticMember", base: owner, prop }];
+}
+
+/** @param {string} owner @returns {DescriptorPattern[]} */
+function classifyConstructor(owner) {
+  const symbol = librarySymbol(owner);
+  if (!symbol || useOf(symbol) !== "construct") return [];
+  const dot = owner.lastIndexOf(".");
+  if (dot === -1) return [{ kind: "newIdent", name: owner }];
+  return [{ kind: "newMember", base: owner.slice(0, dot), prop: owner.slice(dot + 1) }];
 }
 
 /**
- * @param {ts.Symbol} propSymbol
- * @param {ts.SourceFile} sourceFile
- * @param {ts.TypeChecker} checker
- * @returns {ValueKind}
+ * Convert a built-in compat key into the patterns that use it. A key that TypeScript's library
+ * cannot place returns no pattern, and `check:mapping` then asks for a manual row or a reason.
+ *
+ * @param {string} compatKey
+ * @returns {DescriptorPattern[]}
  */
-function getTsValueKind(propSymbol, sourceFile, checker) {
-  const propType = checker.getTypeOfSymbolAtLocation(propSymbol, sourceFile);
-  const constructSigs = checker.getSignaturesOfType(propType, ts.SignatureKind.Construct).length;
-  if (constructSigs > 0) return "newMember";
-  const callSigs = checker.getSignaturesOfType(propType, ts.SignatureKind.Call).length;
-  if (callSigs > 0) return "callStatic";
-  return "staticMember";
-}
-
-/** @param {string} base @param {string} prop @returns {Classification | null} */
-function classifyWithTsLib(base, prop) {
-  const { checker, sourceFile, globals } = getTsLibContext();
-  const baseSymbol = globals.get(base);
-  const instanceSymbol = base === "Iterator" ? globals.get("IteratorObject") : baseSymbol;
-  if (!baseSymbol || !instanceSymbol) return null;
-
-  const valueType = checker.getTypeOfSymbolAtLocation(baseSymbol, sourceFile);
-  const declaredType = checker.getDeclaredTypeOfSymbol(instanceSymbol);
-  const valueProp = checker.getPropertyOfType(valueType, prop);
-  const instanceProp = checker.getPropertyOfType(declaredType, prop);
-
-  return {
-    valueKind: valueProp ? getTsValueKind(valueProp, sourceFile, checker) : null,
-    instanceKind: instanceProp ? "instanceMember" : null,
-  };
-}
-
-/** @param {ValueKind} kind @param {string} base @param {string} prop @returns {DescriptorPattern | null} */
-function buildStaticDescriptor(kind, base, prop) {
-  if (kind === "newMember" || kind === "callStatic" || kind === "staticMember") {
-    return { kind, base, prop };
-  }
-  return null;
-}
-
-/** @param {string} base @param {string} prop */
-function getJsBuiltinClassificationFallback(base, prop) {
-  return jsBuiltinFallbackByCompatKey.get(`javascript.builtins.${base}.${prop}`) ?? null;
-}
-
-/**
- * @param {string} base
- * @param {string} prop
- * @returns {DescriptorPattern | null}
- */
-export function classifyJsBuiltinCompatFeature(base, prop) {
-  if (!base || !prop) return null;
-  if (prop.startsWith("@@")) return null;
-  if (prop === base) return null;
-
-  const { valueKind, instanceKind } = classifyWithTsLib(base, prop) ?? {};
-
-  if (valueKind && !instanceKind) {
-    return buildStaticDescriptor(valueKind, base, prop);
-  }
-  if (!valueKind && instanceKind) {
-    return { kind: "instanceMember", iface: base, prop };
-  }
-  if (valueKind && instanceKind) {
-    if (PREFERRED_STATIC_BASES.has(base)) {
-      return buildStaticDescriptor(valueKind, base, prop);
-    }
-    if (PREFERRED_INSTANCE_BASES.has(base)) {
-      return { kind: "instanceMember", iface: base, prop };
-    }
+export function classifyJsBuiltinCompatFeature(compatKey) {
+  const constructorOption =
+    /^javascript\.builtins\.((?:\w+\.)?(\w+))\.\2(?:\.options_parameter)?\.options_(\w+)_parameter$/.exec(
+      compatKey,
+    );
+  if (constructorOption) {
+    const [, name, , option] = constructorOption;
+    return [{ kind: "newWithOptions", name, objectArg: { index: 1, hasKeys: [option] } }];
   }
 
-  return getJsBuiltinClassificationFallback(base, prop);
+  const member = /^javascript\.builtins\.((?:\w+\.)?(\w+))\.(\w+)$/.exec(compatKey);
+  if (!member) return [];
+  const [, owner, ownerName, prop] = member;
+  if (prop === ownerName) return classifyConstructor(owner);
+  if (owner === "TypedArray") return TYPED_ARRAYS.flatMap((name) => classifyMember(name, prop));
+  if (owner !== "RegExp") return classifyMember(owner, prop);
+  const aliases = [...REGEXP_ALIASES].filter(([, name]) => name === prop).map(([alias]) => alias);
+  return [prop, ...aliases].flatMap((name) => classifyMember(owner, name));
 }

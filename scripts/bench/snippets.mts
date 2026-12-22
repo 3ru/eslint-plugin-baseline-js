@@ -10,6 +10,7 @@ import { countNodes, parseSource } from "./ast.mts";
 import { option, parseCli } from "./cli.mts";
 import {
   dataFingerprint,
+  globalRoot,
   loadDescriptors,
   loadFeatures,
   oracleRuleOptions,
@@ -140,7 +141,7 @@ function untypedCandidate(d: BenchDescriptor): Candidate | null {
       // generator.mts parses this form (MEMBER_SNIPPET).
       return of(d.kind, `void ${d.base}.${d.prop};`, [d.base]);
     case "callStatic":
-      return of(d.kind, `${d.base}.${d.prop}(0);`, [d.base]);
+      return of(d.kind, `${d.base}.${d.prop}(0);`, [globalRoot(d.base)]);
     case "newMember":
       return of(d.kind, `new ${d.base}.${d.prop}(0);`, [d.base]);
     case "newWithOptions": {
@@ -150,7 +151,7 @@ function untypedCandidate(d: BenchDescriptor): Candidate | null {
       if (d.typedOnly || object === null) return null;
       parts[d.objectArg.index] = object;
 
-      return of(d.kind, `new ${d.name}(${parts.join(", ")});`, [d.name]);
+      return of(d.kind, `new ${d.name}(${parts.join(", ")});`, [globalRoot(d.name)]);
     }
 
     case "instanceMember": {

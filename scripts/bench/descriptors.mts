@@ -168,7 +168,7 @@ export function listenerBuckets(list: readonly BenchDescriptor[]): ListenerBucke
     switch (d.kind) {
       case "newIdent":
       case "newWithOptions":
-        add(buckets.constructions, d.name, d);
+        add(buckets.constructions, d.name.slice(d.name.lastIndexOf(".") + 1), d);
         break;
       case "newMember":
         add(buckets.constructions, d.prop, d);
@@ -204,18 +204,23 @@ export function globalBaseNames(list: readonly BenchDescriptor[]): Set<string> {
   const names = new Set(["window", "globalThis", "self"]);
 
   for (const d of list) {
-    if ("base" in d) names.add(d.base);
+    if ("base" in d) names.add(globalRoot(d.base));
 
     if ("globals" in d) {
-      for (const path of d.globals ?? []) names.add(path.split(".", 1).join(""));
+      for (const path of d.globals ?? []) names.add(globalRoot(path));
     }
 
     if (d.kind === "callGlobal" || d.kind === "newIdent" || d.kind === "newWithOptions") {
-      names.add(d.name);
+      names.add(globalRoot(d.name));
     }
   }
 
   return names;
+}
+
+/** `Intl` for `Intl.NumberFormat`. */
+export function globalRoot(path: string): string {
+  return path.split(".", 1).join("");
 }
 
 /** What adopters run: the rule options of the `recommended` preset in src/configs/baseline.ts. */

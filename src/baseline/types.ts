@@ -60,7 +60,7 @@ export interface NewMemberDescriptor extends BaseDescriptor {
 
 export interface CallStaticDescriptor extends BaseDescriptor {
   kind: "callStatic";
-  base: string; // e.g. 'AbortSignal'
+  base: string; // e.g. 'AbortSignal', or 'Intl.Segmenter' in a namespace
   prop: string; // e.g. 'any'
 }
 
@@ -126,7 +126,7 @@ export interface CallMemberWithArgsDescriptor extends ReceiverDescriptor {
 
 export interface NewWithOptionsDescriptor extends BaseDescriptor {
   kind: "newWithOptions";
-  name: string; // e.g. 'Worker', 'SharedWorker', 'TransformStream'
+  name: string; // e.g. 'Worker', or 'Intl.NumberFormat' in a namespace
   objectArg: ObjectArg;
   typedOnly?: true; // report only when types are on
 }

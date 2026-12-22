@@ -12,14 +12,14 @@ export interface DescriptorMatch extends Match {
   readonly descriptor: Descriptor;
 }
 
-export function matchGlobalCallee(
+export function matchGlobalReference(
   context: Rule.RuleContext,
-  node: CallExpression | NewExpression,
+  node: Node,
   name: string,
 ): Match | undefined {
-  const callee = stripChain(node.callee);
-  if (!isGlobalBaseNotShadowed(context, callee, name, node)) return;
-  return { node: getMemberPropertyNode(callee) ?? callee, reference: callee };
+  const reference = stripChain(node);
+  if (!isGlobalBaseNotShadowed(context, reference, name, reference)) return;
+  return { node: getMemberPropertyNode(reference) ?? reference, reference };
 }
 
 export function matchMemberCallee(

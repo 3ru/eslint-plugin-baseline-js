@@ -55,29 +55,9 @@ for (const [id, f] of Object.entries(wfFeatures)) {
     }
   }
 
-  // JavaScript builtins (javascript.builtins.*)
-  if (cfs.some((k) => k.startsWith("javascript.builtins"))) {
-    for (const k of cfs) {
-      if (!k.startsWith("javascript.builtins")) continue;
-      const parts = k.split(".");
-      if (parts.length === 5 && parts[3] === parts[4]) {
-        jsbiDescs.push({
-          featureId: id,
-          compatKey: k,
-          kind: "newMember",
-          base: parts[2],
-          prop: parts[3],
-        });
-        continue;
-      }
-      if (parts.length === 4) {
-        const base = parts[2];
-        const prop = parts[3];
-        const classified = classifyJsBuiltinCompatFeature(base, prop);
-        if (classified) {
-          jsbiDescs.push({ featureId: id, compatKey: k, ...classified });
-        }
-      }
+  for (const key of cfs) {
+    for (const pattern of classifyJsBuiltinCompatFeature(key)) {
+      jsbiDescs.push({ featureId: id, compatKey: key, ...pattern });
     }
   }
 }

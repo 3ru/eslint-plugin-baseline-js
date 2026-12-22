@@ -164,7 +164,7 @@ const ROOT_NAMES = [
   "registry",
   "bucket",
   "cursor",
-  "segment",
+  "portion",
   "snapshot",
   "handler",
   "settings",

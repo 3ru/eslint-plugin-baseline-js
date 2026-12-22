@@ -158,9 +158,13 @@ function globalBaseRoot(node: Node, baseName: string, sourceCode: SourceCode): s
     const root = globalObjectRoot(base, sourceCode);
     if (root !== null) return root;
   }
-  if (base.type !== "MemberExpression" || getStaticMemberName(base, sourceCode) !== baseName)
-    return null;
-  return globalObjectRoot(base.object, sourceCode);
+  if (base.type !== "MemberExpression") return null;
+  const name = getStaticMemberName(base, sourceCode);
+  const dot = baseName.lastIndexOf(".");
+  if (name !== baseName.slice(dot + 1)) return null;
+  return dot === -1
+    ? globalObjectRoot(base.object, sourceCode)
+    : globalBaseRoot(base.object, baseName.slice(0, dot), sourceCode);
 }
 
 export function isGlobalBaseNotShadowed(

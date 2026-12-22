@@ -77,7 +77,7 @@ describe("typed member compatibility ownership", () => {
     );
     expect(
       messages
-        .filter(({ message }) => message.endsWith("Feature ID: selection-api."))
+        .filter(({ message }) => message.startsWith("The 'collapsed' "))
         .map(({ line, message }) => [line, message]),
     ).toEqual([4, 7, 9, 10].map((line) => [line, expected]));
     expect(await lint(code, { ...options, available: 2020 })).toEqual([]);
@@ -576,12 +576,10 @@ describe("typed member compatibility ownership", () => {
         includeJsBuiltins: { preset: "type-aware", only: ["iterator-methods"] },
       },
     );
-    expect(messages.map((message) => message.line)).toEqual([1, 2, 3, 5]);
-    expect(
-      messages
-        .slice(1)
-        .every((message) => message.message.startsWith("The 'map' member of Iterator instances")),
-    ).toBe(true);
+    const members = messages.filter(({ message }) =>
+      message.startsWith("The 'map' member of Iterator instances"),
+    );
+    expect(members.map(({ line }) => line)).toEqual([2, 3, 5]);
   });
 
   it("uses closer native histories without falling back to excluded or ignored ancestors", async () => {

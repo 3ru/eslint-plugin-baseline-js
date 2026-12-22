@@ -13,17 +13,17 @@
     "ext-srgb"
   ],
   "jsbi": [
-    "error-cause",
-    "explicit-resource-management",
-    "is-error",
-    "resizable-buffers",
-    "uint8array-base64-hex",
-    "weak-references",
-    "float16array",
-    "intl-locale-info",
-    "iterator-methods",
+    "date-get-year-set-year",
+    "date-to-gmt-string",
+    "iterator-includes",
+    "iterator-join",
+    "intl-plural-rules",
     "iterator-concat",
-    "typed-array-iterators",
-    "typed-array-iteration-methods"
+    "iterator-zip-zipkeyed",
+    "json-raw",
+    "float16array",
+    "error-cause",
+    "proxy-reflect",
+    "resizable-buffers"
   ]
 }

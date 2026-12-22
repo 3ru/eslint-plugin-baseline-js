@@ -17,7 +17,7 @@ import {
 } from "../../../util/ast";
 import type { PlatformReceivers } from "../platform-receivers";
 import type { TypedMemberResolver } from "../typed-members";
-import { type Match, matchGlobalCallee } from "./safe-core";
+import { type Match, matchGlobalReference } from "./safe-core";
 
 function matchesObjectArg(
   object: ObjectExpression | null,
@@ -88,7 +88,7 @@ export function matchConstructorOptions(
   node: NewExpression,
   { name, objectArg }: NewWithOptionsDescriptor,
 ): Match | undefined {
-  const match = matchGlobalCallee(context, node, name);
+  const match = matchGlobalReference(context, node.callee, name);
   return match && matchesObjectArg(getCallObjectArg(node, objectArg.index), objectArg)
     ? match
     : undefined;

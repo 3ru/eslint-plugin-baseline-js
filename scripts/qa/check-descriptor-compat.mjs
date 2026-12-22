@@ -5,25 +5,12 @@ import { fileURLToPath } from "node:url";
 import { parseAll } from "@webref/idl";
 import { features as wfFeatures } from "web-features";
 import { createEventKeyFinder, parseEventKey } from "../data/classify-events.mjs";
+import { REGEXP_ALIASES, TYPED_ARRAYS } from "../data/classify-js-builtins.mjs";
 import { classifyWindowMember, LEGACY_FACTORY_COMPAT_KEYS } from "../data/classify-web-apis.mjs";
 import { buildWebIdlInstanceMembers, readDefinitions } from "../data/web-idl-members.mjs";
 
 /** @typedef {import("../../src/baseline/types").GeneratedDescriptor} GeneratedDescriptor */
 /** @typedef {typeof import("web-features").features} SourceFeatures */
-
-const TYPED_ARRAY_IFACES = new Set([
-  "Int8Array",
-  "Uint8Array",
-  "Uint8ClampedArray",
-  "Int16Array",
-  "Uint16Array",
-  "Int32Array",
-  "Uint32Array",
-  "Float32Array",
-  "Float64Array",
-  "BigInt64Array",
-  "BigUint64Array",
-]);
 
 // The one key for these options is named after the behavior, not after a method or an option.
 const CUSTOMIZED_BUILT_IN_KEY = "api.CustomElementRegistry.builtin_element_support";
@@ -108,6 +95,13 @@ function matchesApiDescriptor(desc, keys, feature) {
   }
 }
 
+/** @param {string} owner @param {string} prop */
+function builtinMemberKeys(owner, prop) {
+  const name = (owner === "RegExp" && REGEXP_ALIASES.get(prop)) || prop;
+  const owners = TYPED_ARRAYS.includes(owner) ? [owner, "TypedArray"] : [owner];
+  return owners.map((base) => `javascript.builtins.${base}.${name}`);
+}
+
 /** @param {GeneratedDescriptor} desc @param {Set<string>} keys */
 function matchesJsbiDescriptor(desc, keys) {
   if (!keys.size) return true;
@@ -122,7 +116,11 @@ function matchesJsbiDescriptor(desc, keys) {
     case "callStatic":
     case "staticMember":
     case "member":
-      return hasKey(`javascript.builtins.${desc.base}.${desc.prop}`);
+      // An inherited static method can be older than the constructor it is called on.
+      return (
+        builtinMemberKeys(desc.base, desc.prop).some(hasKey) ||
+        hasKey(`javascript.builtins.${desc.base}`)
+      );
     case "newIdent":
       return (
         hasKey(`javascript.builtins.${desc.name}.${desc.name}`) ||
@@ -131,13 +129,7 @@ function matchesJsbiDescriptor(desc, keys) {
     case "newWithOptions":
       return true;
     case "instanceMember": {
-      if (hasKey(`javascript.builtins.${desc.iface}.${desc.prop}`)) return true;
-      if (
-        TYPED_ARRAY_IFACES.has(desc.iface) &&
-        hasKey(`javascript.builtins.TypedArray.${desc.prop}`)
-      ) {
-        return true;
-      }
+      if (builtinMemberKeys(desc.iface, desc.prop).some(hasKey)) return true;
       for (const key of keys) {
         if (key.endsWith(`.${desc.iface}.${desc.prop}`)) return true;
       }

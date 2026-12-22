@@ -131,7 +131,7 @@ describe("diagnostic subjects", () => {
         ["new BigUint64Array(8);", "BigUint64Array", 5, 19],
         ["BigUint64Array(8);", "BigUint64Array", 1, 15],
         ["BigUint64Array.BYTES_PER_ELEMENT;", "BigUint64Array", 1, 15],
-        ["new globalThis.BigUint64Array(8);", "BigUint64Array", 5, 30],
+        ["new globalThis.BigUint64Array(8);", "BigUint64Array", safe ? 16 : 5, 30],
         ["globalThis.BigUint64Array(8);", "BigUint64Array", 1, 26],
         ["globalThis.BigUint64Array.BYTES_PER_ELEMENT;", "BigUint64Array", 1, 26],
       ] as const;

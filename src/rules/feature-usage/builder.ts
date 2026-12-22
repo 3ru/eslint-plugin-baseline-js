@@ -1,5 +1,5 @@
 import type { Rule } from "eslint";
-import type { CallExpression, MemberExpression, NewExpression, Node } from "estree";
+import type { CallExpression, Class, MemberExpression, NewExpression, Node } from "estree";
 import type {
   CallGlobalDescriptor,
   CallMemberWithArgsDescriptor,
@@ -20,8 +20,8 @@ import { matchConstructorOptions, matchMethodCall } from "./detectors/safe-args"
 import {
   type DescriptorMatch,
   type Match,
-  matchGlobalCallee,
   matchGlobalMember,
+  matchGlobalReference,
   matchMemberCallee,
 } from "./detectors/safe-core";
 import { createPlatformReceivers } from "./platform-receivers";
@@ -66,7 +66,7 @@ export function indexDescriptors(descriptors: readonly Descriptor[]): Descriptor
         break;
       case "newIdent":
       case "newWithOptions":
-        add(constructions, descriptor.name, descriptor);
+        add(constructions, descriptor.name.slice(descriptor.name.lastIndexOf(".") + 1), descriptor);
         break;
       case "newMember":
         add(constructions, descriptor.prop, descriptor);
@@ -118,7 +118,7 @@ export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Ru
   function matchCall(node: CallExpression, descriptor: CallDescriptor) {
     switch (descriptor.kind) {
       case "callGlobal":
-        return matchGlobalCallee(context, node, descriptor.name);
+        return matchGlobalReference(context, node.callee, descriptor.name);
       case "callStatic":
         return matchMemberCallee(context, node, descriptor.base);
       case "callMemberWithArgs":
@@ -129,12 +129,18 @@ export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Ru
   function matchConstruction(node: NewExpression, descriptor: ConstructionDescriptor) {
     switch (descriptor.kind) {
       case "newIdent":
-        return matchGlobalCallee(context, node, descriptor.name);
+        return matchGlobalReference(context, node.callee, descriptor.name);
       case "newMember":
         return matchMemberCallee(context, node, descriptor.base);
       case "newWithOptions":
         return matchConstructorOptions(context, node, descriptor);
     }
+  }
+
+  /** `super()` runs the constructor of the superclass. */
+  function matchSuperclass(superClass: Node, descriptor: ConstructionDescriptor) {
+    if (descriptor.kind === "newIdent")
+      return matchGlobalReference(context, superClass, descriptor.name);
   }
 
   function matchMember(node: MemberExpression, descriptor: GlobalMemberDescriptor) {
@@ -173,6 +179,13 @@ export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Ru
       const name = getCalleeName(node.callee, context.sourceCode);
       if (name !== null) reportMatches(node, constructions.get(name), matchConstruction);
     };
+    const checkSuperclass = ({ superClass, declare }: Class & { declare?: boolean }) => {
+      if (!superClass || declare) return;
+      const name = getCalleeName(superClass, context.sourceCode);
+      if (name !== null) reportMatches(superClass, constructions.get(name), matchSuperclass);
+    };
+    listeners.ClassDeclaration = checkSuperclass;
+    listeners.ClassExpression = checkSuperclass;
   }
   if (members.size > 0 || typedMembers) {
     listeners.MemberExpression = (node) => {

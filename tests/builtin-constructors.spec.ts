@@ -1,0 +1,147 @@
+import { describe, expect, it } from "vitest";
+import { lintWithBaseline } from "./helpers";
+import { compatYearPolicyMessage, reportingPolicyForCompat } from "./utils/policy";
+import { lintTypedSource } from "./utils/typed-fixture";
+
+const cases = [
+  {
+    featureId: "iterator-methods",
+    key: "Iterator.Iterator",
+    subject: "'Iterator'",
+    uses: ["class Rows extends Iterator {}", "(class extends globalThis.Iterator {});"],
+    lookalikes: [
+      "class Iterator {} class Rows extends Iterator {}",
+      "class Rows extends shapes.Iterator {}",
+      "class Iterator extends Object {}",
+    ],
+  },
+  {
+    featureId: "promise-any",
+    key: "AggregateError.AggregateError",
+    subject: "'AggregateError'",
+    uses: ["new AggregateError([]);", "class Failures extends AggregateError {}"],
+    lookalikes: ["function fail(AggregateError) { return new AggregateError([]); }"],
+  },
+  {
+    featureId: "float16array",
+    key: "Float16Array",
+    subject: "'Float16Array.from'",
+    uses: ["Float16Array.from([1]);"],
+    lookalikes: ["const Float16Array = Array; Float16Array.from([1]);"],
+  },
+  {
+    featureId: "array-from",
+    key: "TypedArray.from",
+    subject: "'Uint8Array.from'",
+    uses: ["Uint8Array.from([1]);", "window.Uint8Array['from']([1]);"],
+    lookalikes: ["Bytes.from([1]);", "function read(Uint8Array) { Uint8Array.from([1]); }"],
+  },
+  {
+    featureId: "proxy-reflect",
+    key: "Proxy.handler.getPrototypeOf",
+    subject: "new Proxy(..., { getPrototypeOf: ... })",
+    uses: ["new Proxy({}, { getPrototypeOf() { return null; } });"],
+    lookalikes: ["new Proxy({ getPrototypeOf() { return null; } }, {});"],
+  },
+  {
+    featureId: "intl",
+    key: "Intl.NumberFormat.NumberFormat.options_parameter.options_notation_parameter",
+    subject: "new Intl.NumberFormat(..., { notation: ... })",
+    uses: [
+      'new Intl.NumberFormat("en", { notation: "compact" });',
+      'new globalThis.Intl["NumberFormat"]("en", { notation: "compact" });',
+    ],
+    lookalikes: [
+      'new Intl.NumberFormat("en", { style: "percent" });',
+      'new NumberFormat("en", { notation: "compact" });',
+      'function local(Intl) { new Intl.NumberFormat("en", { notation: "compact" }); }',
+    ],
+  },
+  {
+    featureId: "intl-duration-format",
+    key: "Intl.DurationFormat.supportedLocalesOf",
+    subject: "'Intl.DurationFormat.supportedLocalesOf'",
+    uses: ['Intl.DurationFormat.supportedLocalesOf("en");'],
+    lookalikes: [
+      'DurationFormat.supportedLocalesOf("en");',
+      'const Intl = formats; Intl.DurationFormat.supportedLocalesOf("en");',
+    ],
+  },
+  {
+    featureId: "regexp-static-properties",
+    key: "RegExp.n",
+    subject: "'RegExp.$1'",
+    uses: ["void RegExp.$1;", "void window.RegExp['$1'];"],
+    lookalikes: ["void matches.$1;", "function read(RegExp) { return RegExp.$1; }"],
+  },
+  {
+    featureId: "regexp-static-properties",
+    key: "RegExp.lastMatch",
+    subject: "'RegExp.$&'",
+    uses: ['void RegExp["$&"];'],
+    lookalikes: ['void matches["$&"];', 'void RegExp["&"];'],
+  },
+];
+
+describe("built-in constructors and static members", () => {
+  it.each(cases)("reports $key on the global only", async (example) => {
+    const { featureId, subject, uses, lookalikes } = example;
+    const compatKey = `javascript.builtins.${example.key}`;
+    const available = reportingPolicyForCompat(featureId, compatKey);
+    const report = compatYearPolicyMessage(featureId, compatKey, available, subject);
+    const count = async (code: string) => {
+      const messages = await lintWithBaseline(
+        code,
+        available,
+        { sourceType: "module" },
+        { includeJsBuiltins: { preset: "safe" } },
+      );
+      return messages.filter((message) => message === report).length;
+    };
+
+    for (const code of uses) expect(await count(code), code).toBe(1);
+    for (const code of lookalikes) expect(await count(code), code).toBe(0);
+  });
+
+  it("does not report a superclass in a TypeScript declaration", async () => {
+    const code = [
+      "declare class Declared extends Iterator<number> { next(): IteratorResult<number>; }",
+      "abstract class Rows extends Iterator<number> {}",
+      "void (0 as unknown as Declared | Rows);",
+    ].join("\n");
+    const messages = await lintTypedSource(code, {
+      available: reportingPolicyForCompat(
+        "iterator-methods",
+        "javascript.builtins.Iterator.Iterator",
+      ),
+      includeJsBuiltins: { preset: "type-aware", only: ["iterator-methods"] },
+    });
+    expect(
+      messages.flatMap(({ line, message }) => (message.startsWith("'Iterator' ") ? line : [])),
+    ).toEqual([2]);
+  });
+});
+
+describe("typed array members", () => {
+  it("does not report a method that a subclass defines", async () => {
+    const compatKey = "javascript.builtins.TypedArray.at";
+    const messages = await lintTypedSource(
+      [
+        "class Bytes extends Uint8Array { override at(index: number) { return index; } }",
+        "new Bytes(1).at(0);",
+        "new Uint8Array(1).at(0);",
+        "class Plain extends Uint8Array {}",
+        "new Plain(1).at(0);",
+      ].join("\n"),
+      {
+        available: reportingPolicyForCompat("array-at", compatKey),
+        includeJsBuiltins: { preset: "type-aware", only: ["array-at"] },
+      },
+    );
+    expect(
+      messages.flatMap(({ line, message }) =>
+        message.endsWith("Feature ID: array-at.") ? line : [],
+      ),
+    ).toEqual([3, 5]);
+  });
+});
