@@ -1081,27 +1081,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "featureId": "array-from",
     "compatKey": "javascript.builtins.TypedArray.from",
     "kind": "callStatic",
-    "base": "BigInt64Array",
-    "prop": "from"
-  },
-  {
-    "featureId": "array-from",
-    "compatKey": "javascript.builtins.TypedArray.from",
-    "kind": "callStatic",
-    "base": "BigUint64Array",
-    "prop": "from"
-  },
-  {
-    "featureId": "array-from",
-    "compatKey": "javascript.builtins.TypedArray.from",
-    "kind": "callStatic",
-    "base": "Float16Array",
-    "prop": "from"
-  },
-  {
-    "featureId": "array-from",
-    "compatKey": "javascript.builtins.TypedArray.from",
-    "kind": "callStatic",
     "base": "Float32Array",
     "prop": "from"
   },
@@ -1369,27 +1348,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.TypedArray.of",
     "kind": "callStatic",
     "base": "Uint32Array",
-    "prop": "of"
-  },
-  {
-    "featureId": "array-of",
-    "compatKey": "javascript.builtins.TypedArray.of",
-    "kind": "callStatic",
-    "base": "BigInt64Array",
-    "prop": "of"
-  },
-  {
-    "featureId": "array-of",
-    "compatKey": "javascript.builtins.TypedArray.of",
-    "kind": "callStatic",
-    "base": "BigUint64Array",
-    "prop": "of"
-  },
-  {
-    "featureId": "array-of",
-    "compatKey": "javascript.builtins.TypedArray.of",
-    "kind": "callStatic",
-    "base": "Float16Array",
     "prop": "of"
   },
   {

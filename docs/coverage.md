@@ -665,14 +665,14 @@
 | array-find | ` Array find() and findIndex() ` | widely | 2016 | ✅ | ` typed ` | 26 | - |
 | array-findlast | ` Array findLast() and findLastIndex() ` | widely | 2022 | ✅ | ` typed ` | 26 | - |
 | array-flat | ` Array flat() and flatMap() ` | widely | 2020 | ✅ | ` typed ` | 2 | - |
-| array-from | ` Array.from() ` | widely | 2016 | ✅ | ` safe ` | 13 | - |
+| array-from | ` Array.from() ` | widely | 2016 | ✅ | ` safe ` | 10 | - |
 | array-fromasync | ` Array.fromAsync() ` | widely | 2024 | ✅ | ` safe ` | 1 | - |
 | array-group | ` Array grouping ` | widely | 2024 | ✅ | ` safe ` | 2 | - |
 | array-includes | ` Array includes() ` | widely | 2016 | ✅ | ` typed ` | 13 | - |
 | array-isarray | ` Array.isArray() ` | widely | 2015 | ✅ | ` safe ` | 1 | - |
 | array-iteration-methods | ` Array iteration methods ` | widely | 2015 | ✅ | ` typed ` | 9 | - |
 | array-iterators | ` Array iterators ` | widely | 2018 | ✅ | ` typed ` | 3 | - |
-| array-of | ` Array.of() ` | widely | 2016 | ✅ | ` safe ` | 13 | - |
+| array-of | ` Array.of() ` | widely | 2016 | ✅ | ` safe ` | 10 | - |
 | array-splice | ` Array splice() ` | widely | 2015 | ✅ | ` typed ` | 1 | - |
 | async-await | ` Async functions ` | widely | 2017 | ✅ | - | 0 | Covered by JS Language (syntax); |
 | async-generators | ` Async generators ` | widely | 2020 | ✅ | ` typed ` | 3 | Covered by JS Language (syntax); |
