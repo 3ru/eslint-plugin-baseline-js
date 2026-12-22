@@ -13,7 +13,8 @@
     "scripts/data/manual-descriptors.mjs",
     "scripts/data/webref-idl.d.ts",
     "scripts/qa/check-descriptor-compat.mjs",
-    "scripts/qa/check-mapping.mjs"
+    "scripts/qa/check-mapping.mjs",
+    "scripts/qa/lint-uses.mjs"
   ],
   "exclude": []
 }

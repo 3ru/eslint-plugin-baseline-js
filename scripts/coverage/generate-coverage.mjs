@@ -4,16 +4,10 @@ import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { features as webFeatures } from "web-features";
 import mapping from "../../src/baseline/mapping/syntax.ts";
-import { accountForJavaScriptKeys, findProblems } from "../qa/check-mapping.mjs";
+import { accountForJavaScriptKeys, findProblems, isDetected } from "../qa/check-mapping.mjs";
 import { UNDETECTED_KEYS } from "../qa/javascript-keys.mjs";
+import { readDescriptors } from "../qa/read-descriptors.mjs";
 import { formatBaselineYear, readGeneratedFeatures } from "./parse-generated-features.mjs";
-
-function parseDescriptorsArray(tsPath) {
-  const src = readFileSync(tsPath, "utf8");
-  const match = src.match(/=\s*(\[[\s\S]*\]);\s*export default /m);
-  if (!match) throw new Error(`Cannot read descriptor array: ${tsPath}`);
-  return JSON.parse(match[1]);
-}
 
 function readJson(jsonPath) {
   return JSON.parse(readFileSync(jsonPath, "utf8"));
@@ -32,14 +26,12 @@ const wfPkgPath = resolve(root, "node_modules/web-features/package.json");
 const jsFeaturesPath = resolve(root, "src/baseline/data/features.javascript.ts");
 const apiFeaturesPath = resolve(root, "src/baseline/data/features.api.ts");
 const jsbiFeaturesPath = resolve(root, "src/baseline/data/features.jsbi.ts");
-const descriptorsApiPath = resolve(root, "src/baseline/data/descriptors.api.ts");
-const descriptorsJsbiPath = resolve(root, "src/baseline/data/descriptors.jsbi.ts");
 
 const jsFeatures = readGeneratedFeatures(jsFeaturesPath);
 const apiFeatures = readGeneratedFeatures(apiFeaturesPath);
 const jsbiFeatures = readGeneratedFeatures(jsbiFeaturesPath);
-const descApi = parseDescriptorsArray(descriptorsApiPath);
-const descJsbi = parseDescriptorsArray(descriptorsJsbiPath);
+const descApi = readDescriptors("api");
+const descJsbi = readDescriptors("jsbi");
 let wfVersion = "unknown";
 try {
   wfVersion = readJson(wfPkgPath).version || "unknown";
@@ -49,9 +41,11 @@ try {
 const rowsJs = [];
 const jsIds = Object.keys(jsFeatures);
 const seenJs = new Set();
-const describedIds = new Set(descJsbi.map((d) => d.featureId));
-const accounts = accountForJavaScriptKeys(webFeatures, mapping, descJsbi);
-const undetected = accounts.filter(({ detectedBy }) => !detectedBy);
+const describedIds = new Set([...descApi, ...descJsbi].map((d) => d.featureId));
+const accounts = await accountForJavaScriptKeys(webFeatures);
+const undetected = new Set(
+  accounts.filter((account) => !isDetected(account)).map(({ key }) => key),
+);
 const { missing } = findProblems(accounts);
 let mappedJs = 0;
 let explainedJs = 0;
@@ -258,12 +252,11 @@ for (const r of rowsJsbi) {
 }
 
 md += "\n## JavaScript compatibility keys without a check\n\n";
-md += `A feature can group several compatibility keys. The rule can report ${accounts.length - undetected.length} of the ${accounts.length} JavaScript keys that a Baseline target can exclude. It does not report these:\n\n`;
+md += `A feature can group several compatibility keys. The rule can report ${accounts.length - undetected.size} of the ${accounts.length} JavaScript keys that a Baseline target can exclude. It does not report these:\n\n`;
 md += "| Reason | Keys |\n";
 md += "| --- | --- |\n";
 for (const { reason, keys } of UNDETECTED_KEYS) {
-  const matching = undetected.filter(({ key }) => keys.some((pattern) => pattern.test(key)));
-  md += `| ${mdEscape(reason)} | ${matching.map(({ key }) => mdCode(key.replace("javascript.", ""))).join(", ")} |\n`;
+  md += `| ${mdEscape(reason)} | ${keys.map((key) => mdCode(key.replace("javascript.", ""))).join(", ")} |\n`;
 }
 
 // Aggregate stats

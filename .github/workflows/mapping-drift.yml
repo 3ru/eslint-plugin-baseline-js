@@ -34,7 +34,7 @@ jobs:
         run: pnpm gen:data
 
       - name: Check mapping vs compat keys
-        run: node scripts/qa/check-mapping.mjs --out drift-report.json
+        run: pnpm check:mapping --out drift-report.json
 
       - name: Upload report artifact
         if: ${{ !cancelled() }}

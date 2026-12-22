@@ -19,18 +19,18 @@ The descriptor pipeline remains executable JavaScript on the supported Node vers
 Built-in keys (`javascript.builtins.*`) are classified against TypeScript's library, which knows whether a member is static or belongs to an instance. TypeScript can lag behind web-features. A key it does not declare gets no generated descriptor and needs a manual row.
 
 ## JavaScript key accounting
-A feature often groups keys with later dates than its headline. Optional chaining belongs to `object-object`, for example. `pnpm check:mapping` therefore works on keys, and CI fails when a Baseline target can exclude a `javascript.*` key that nothing reports. For each key it names, do one of these:
+A feature often groups keys with later dates than its headline. Optional chaining belongs to `object-object`, for example. `pnpm check:mapping` therefore works on keys. For each `javascript.*` key that a Baseline target can exclude, it builds the plugin, lints a use of the key at the last target year that excludes it, and expects a report. For each key it names, do one of these:
 
 - Detect it with a delegate in `src/baseline/mapping/syntax.ts` or a row in `scripts/data/manual-descriptors.mjs`, and add a use and a lookalike to `tests/syntax-keys.spec.ts` or `tests/builtin-constructors.spec.ts`.
-- Point it at the key that already reports the same source, in `REPORTED_AS` in `scripts/qa/javascript-keys.mjs`.
-- Give the reason that the rule cannot report it, in `UNDETECTED_KEYS` in the same file. The coverage page publishes these reasons.
+- Write a use in `scripts/qa/key-uses.mjs` if the name of the key does not show one.
+- Give the reason that the rule does not report it, in `scripts/qa/javascript-keys.mjs`. The coverage page publishes these reasons.
 
-The check also fails when a reason no longer matches an undetected key. `.github/workflows/mapping-drift.yml` can open an issue for each feature with missing keys when you run it by hand.
+The check also fails when a key with a reason is reported, and when the mapping names a rule that does not exist. `.github/workflows/mapping-drift.yml` can open an issue for each feature with missing keys when you run it by hand.
 
 ## What to change (and when)
 - Do not manually add new feature IDs anywhere.
 - When the key check or an issue names a missing mapping:
-  - JS syntax mapping: update `src/baseline/mapping/syntax.ts` to delegate to `eslint-plugin-es-x`, ESLint core or our internal rules as appropriate (prefer delegation). Name the compat key when its status differs from the feature's.
+  - JS syntax mapping: update `src/baseline/mapping/syntax.ts` to delegate to `eslint-plugin-es-x`, ESLint core or our internal rules as appropriate (prefer delegation), or to `find` the construct in the node types that can hold it. Name the compat key when its status differs from the feature's.
   - Web APIs / JS builtins: most coverage comes from generated descriptors. Only extend detection patterns if the issue demonstrates a gap or a false positive/negative.
 - Always add or update tests that reflect the mapping or detection change.
 
