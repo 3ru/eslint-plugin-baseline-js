@@ -79,7 +79,7 @@ describe("attributes on module requests", () => {
         `"type": "${type}"`,
       ]);
       expect(texts(`import("./data", { with: { type: "${type}" } });`)).toEqual([
-        `with: { type: "${type}" }`,
+        `type: "${type}"`,
       ]);
       expect(texts('import "./data" with { type: "other" };')).toEqual([]);
       expect(
@@ -88,6 +88,21 @@ describe("attributes on module requests", () => {
       expect(texts(`import "./data" with { kind: "${type}" };`)).toEqual([]);
       expect(texts('import("./data", { with: { type: "other" } });')).toEqual([]);
       expect(texts(`const request = { with: { type: "${type}" } };`)).toEqual([]);
+    }
+  });
+
+  it("reports each attribute of a static and a dynamic request", () => {
+    const attributes = '{ type: "json", integrity: "x" }';
+    for (const parser of [espree, typescript]) {
+      for (const code of [
+        `import "./data" with ${attributes};`,
+        `import("./data", { with: ${attributes} });`,
+      ]) {
+        expect(reportedText("json-modules", `${attribute}.type_json`, code, parser)).toEqual([
+          'type: "json"',
+        ]);
+        expect(reportedText("js-modules", attribute, code, parser)).toEqual(['integrity: "x"']);
+      }
     }
   });
 

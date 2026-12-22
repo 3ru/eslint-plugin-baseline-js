@@ -11,6 +11,12 @@ function key(compatKey: string, subject: string, delegate: Delegate): Delegate {
   return { ...delegate, compatKey, subject };
 }
 
+const MODULE_TYPES = ["json", "css", "text"] as const;
+
+function moduleType(type: (typeof MODULE_TYPES)[number]): Delegate {
+  return { plugin: "self", rule: "import-attributes", options: [{ keyword: "with", type }] };
+}
+
 const FIELD = ":not([declare=true]) > ClassBody > PropertyDefinition:not([declare=true])";
 // TypeScript can erase a field that has a type and no value.
 // https://www.typescriptlang.org/tsconfig/#useDefineForClassFields
@@ -170,23 +176,19 @@ const mapping: SyntaxMapping = {
     key("javascript.statements.import.import_attributes", "Import attributes", {
       plugin: "self",
       rule: "import-attributes",
-      options: [{ keyword: "with", exceptTypes: ["json", "css", "text"] }],
+      options: [{ keyword: "with", exceptTypes: MODULE_TYPES }],
     }),
   ],
   "json-modules": [
-    { plugin: "self", rule: "import-attributes", options: [{ keyword: "with", type: "json" }] },
+    moduleType("json"),
     key(
       "javascript.grammar.trailing_commas.trailing_commas_in_dynamic_import",
       "Trailing commas in dynamic import",
       { plugin: "es-x", rule: "no-trailing-dynamic-import-commas" },
     ),
   ],
-  "css-modules": [
-    { plugin: "self", rule: "import-attributes", options: [{ keyword: "with", type: "css" }] },
-  ],
-  "text-modules": [
-    { plugin: "self", rule: "import-attributes", options: [{ keyword: "with", type: "text" }] },
-  ],
+  "css-modules": [moduleType("css")],
+  "text-modules": [moduleType("text")],
   "import-assertions": [
     { plugin: "self", rule: "import-attributes", options: [{ keyword: "assert" }] },
   ],

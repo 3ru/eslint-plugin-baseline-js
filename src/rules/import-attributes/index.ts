@@ -5,10 +5,9 @@ import type {
   ImportAttribute,
   ImportDeclaration,
   Node,
+  Property,
 } from "estree";
-import { finalObjectProperty } from "../../util/ast";
-
-type ModuleRequest = ImportDeclaration | ExportNamedDeclaration | ExportAllDeclaration;
+import { finalObjectProperty, getStaticPropertyName } from "../../util/ast";
 
 interface Options {
   /** `assert` is the withdrawn import assertions syntax. */
@@ -40,21 +39,21 @@ const rule: Rule.RuleModule = {
   create(context) {
     const { keyword, type, exceptTypes = [] } = context.options[0] as Options;
 
-    function matches(moduleType: unknown) {
-      return type === undefined ? !exceptTypes.includes(String(moduleType)) : moduleType === type;
+    function checkAttribute(attribute: ImportAttribute | Property, name: string | null) {
+      const { value } = attribute;
+      const moduleType = name === "type" && value.type === "Literal" ? value.value : undefined;
+      const matches =
+        type === undefined ? !exceptTypes.includes(String(moduleType)) : moduleType === type;
+      if (matches) context.report({ node: attribute as Node, messageId: "forbidden" });
     }
 
-    function report(node: Node | ImportAttribute) {
-      context.report({ node: node as Node, messageId: "forbidden" });
-    }
-
-    function checkDeclaration(request: ModuleRequest) {
+    function checkDeclaration(
+      request: ImportDeclaration | ExportNamedDeclaration | ExportAllDeclaration,
+    ) {
       if (!request.source || !request.attributes?.length) return;
       if (context.sourceCode.getTokenAfter(request.source)?.value !== keyword) return;
       for (const attribute of request.attributes) {
-        const { key, value } = attribute;
-        const name = key.type === "Identifier" ? key.name : key.value;
-        if (matches(name === "type" ? value.value : undefined)) report(attribute);
+        checkAttribute(attribute, getStaticPropertyName(attribute.key, false, context.sourceCode));
       }
     }
 
@@ -64,10 +63,13 @@ const rule: Rule.RuleModule = {
       ExportAllDeclaration: checkDeclaration,
       ImportExpression({ options }) {
         if (options?.type !== "ObjectExpression") return;
-        const attributes = finalObjectProperty(options, keyword);
-        if (attributes?.value.type !== "ObjectExpression") return;
-        const value = finalObjectProperty(attributes.value, "type")?.value;
-        if (matches(value?.type === "Literal" ? value.value : undefined)) report(attributes);
+        const attributes = finalObjectProperty(options, keyword)?.value;
+        if (attributes?.type !== "ObjectExpression") return;
+        for (const attribute of attributes.properties) {
+          if (attribute.type !== "Property") continue;
+          const { key, computed } = attribute;
+          checkAttribute(attribute, getStaticPropertyName(key, computed, context.sourceCode));
+        }
       },
     };
   },
