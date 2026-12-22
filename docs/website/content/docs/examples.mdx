@@ -119,21 +119,21 @@ For example, a browser project using Iterator helpers can include `DOM` and `ESN
 ```
 
 TypeScript declarations do not add browser support or polyfills.
-Without type information, the plugin skips instance-member checks such as `Set.prototype.difference()` and `Iterator.prototype.join()`.
+Without type information, the plugin skips instance-member checks such as `Set.prototype.difference()` and `Iterator.prototype.map()`.
 
 </details>
 
 Try an instance method that needs type information:
 
 ```ts title="src/example.ts"
-const left = new Set([1, 2]);
-left.difference(new Set([2])); // [!code error]
+const visits = new Map<string, number>();
+visits.getOrInsert('/home', 0); // [!code error]
 ```
 
 With `available: 'widely'`, the bundled data produces this report:
 
 ```text title="ESLint report" noCopy
-The 'difference' member of Set instances does not meet your Baseline Widely available target. It is Baseline Newly available. Feature ID: set-methods.
+The 'getOrInsert' member of Map instances does not meet your Baseline Widely available target. It is Baseline Newly available. Feature ID: getorinsert.
 ```
 
 <Callout type="warn" title="No report on an instance method?">

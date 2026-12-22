@@ -22,7 +22,7 @@ It leaves the separate Web API and JS builtin descriptor checks disabled.
 
 ## JS builtins
 
-- **Examples:** `Intl.Segmenter`, `Set.prototype.difference()`, and `Iterator.prototype.join()`.
+- **Examples:** `Intl.Segmenter`, `Set.prototype.difference()`, and `Iterator.prototype.map()`.
 - **What it is:** the ECMAScript standard library: globals, classes, and methods.
 - **How we detect it:** descriptors generated from web-features, plus the mapped checks above.
 - **Setup:** both recommended presets enable `includeJsBuiltins`.

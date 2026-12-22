@@ -26,19 +26,19 @@ For example, use the TypeScript preset with `available: 'widely'`:
 ```ts twoslash title="example.ts"
 // @lib: esnext,dom
 // ---cut---
-const values = new Set([1, 2]);
+const visits = new Map<string, number>();
 //    ^?
-values.difference(new Set([2])); // [!code error]
+visits.getOrInsert("/home", 0); // [!code error]
 
-const custom = { difference: () => [] };
+const custom = { getOrInsert: () => 0 };
 //    ^?
-custom.difference(); // A custom method, so no set-methods report.
+custom.getOrInsert(); // A custom method, so no getorinsert report.
 ```
 
-Hover over `values` and `custom` to compare their types. The platform call reports:
+Hover over `visits` and `custom` to compare their types. The platform call reports:
 
 ```text noCopy
-The 'difference' member of Set instances does not meet your Baseline Widely available target. It is Baseline Newly available. Feature ID: set-methods.
+The 'getOrInsert' member of Map instances does not meet your Baseline Widely available target. It is Baseline Newly available. Feature ID: getorinsert.
 ```
 
 Other supported checks include:
@@ -48,7 +48,7 @@ Other supported checks include:
 | Array by copy (`array-by-copy`) | `values.toReversed()` and `values.toSorted()` |
 | Intl.Locale info (`intl-locale-info`) | `locale.getCalendars()` |
 | Iterator helpers (`iterator-methods`) | `iterator.map(fn)` |
-| Iterator join (`iterator-join`) | `iterator.join(", ")` |
+| Set methods (`set-methods`) | `left.difference(right)` |
 | Uint8Array base64/hex (`uint8array-base64-hex`) | `bytes.toHex()` |
 
 The parser supplies the receiver's declared or inferred type.

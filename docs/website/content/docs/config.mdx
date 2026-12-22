@@ -299,7 +299,7 @@ Load the package as an [oxlint JavaScript plugin](https://oxc.rs/docs/guide/usag
 
 <Callout type="warn" title="Type information is required for some checks">
 The plugin's instance-member checks need TypeScript parser services. The oxlint integration does not provide them.
-This skips checks such as `Set.prototype.difference()` and `Iterator.prototype.join()`. Use ESLint with a configured TypeScript parser for these checks.
+This skips checks such as `Set.prototype.difference()` and `Iterator.prototype.map()`. Use ESLint with a configured TypeScript parser for these checks.
 </Callout>
 
 See [oxlint](/docs/oxlint) for setup details and the [FAQ](/docs/meta/faq) for detection limits.
