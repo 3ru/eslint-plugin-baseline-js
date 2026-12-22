@@ -1,14 +1,54 @@
 /**
- * @fileoverview Mapping of web-features JavaScript feature IDs to delegate ESLint rules.
+ * @fileoverview Mapping of web-features JavaScript feature IDs to the rules and node checks that
+ * find them.
  */
-import type { Delegate, SyntaxMapping } from "./types";
+import type { Rule } from "eslint";
+import type { MetaProperty, ModuleDeclaration, Node, PropertyDefinition } from "estree";
+import type { Delegate, SyntaxFinder, SyntaxMapping } from "./types";
 
-function selector(...selectors: string[]): Delegate {
-  return { plugin: "core", rule: "no-restricted-syntax", options: selectors };
-}
+type WithParent<T extends Node> = T & Rule.NodeParentExtension;
 
 function key(compatKey: string, subject: string, delegate: Delegate): Delegate {
   return { ...delegate, compatKey, subject };
+}
+
+function find(finder: SyntaxFinder): Delegate {
+  return { find: finder };
+}
+
+/**
+ * TypeScript can erase a field that has a type and no value.
+ * https://www.typescriptlang.org/tsconfig/#useDefineForClassFields
+ */
+function isPublicField(field: PropertyDefinition & { typeAnnotation?: object }): boolean {
+  return field.key.type !== "PrivateIdentifier" && Boolean(field.value || !field.typeAnnotation);
+}
+
+const OWNERS_OF_DEFAULTS: ReadonlySet<string> = new Set([
+  "ArrowFunctionExpression",
+  "FunctionDeclaration",
+  "FunctionExpression",
+  "TSParameterProperty",
+]);
+
+/** TypeScript compiles `export` in a namespace to a property. */
+function moduleStatement(statement: WithParent<ModuleDeclaration>): Node | false {
+  return statement.parent.type === "Program" && statement;
+}
+
+/** The `import.meta.resolve` of a call. */
+function importMetaResolve(meta: WithParent<MetaProperty>): Node | false {
+  const { parent: member } = meta;
+  return (
+    meta.meta.name === "import" &&
+    member.type === "MemberExpression" &&
+    !member.computed &&
+    member.property.type === "Identifier" &&
+    member.property.name === "resolve" &&
+    member.parent.type === "CallExpression" &&
+    member.parent.callee === member &&
+    member
+  );
 }
 
 const MODULE_TYPES = ["json", "css", "text"] as const;
@@ -20,11 +60,6 @@ function moduleType(type: (typeof MODULE_TYPES)[number]): Delegate {
 function regexpFlag(flag: string): Delegate {
   return { plugin: "self", rule: "regexp-flag", options: [flag] };
 }
-
-const FIELD = ":not([declare=true]) > ClassBody > PropertyDefinition:not([declare=true])";
-// TypeScript can erase a field that has a type and no value.
-// https://www.typescriptlang.org/tsconfig/#useDefineForClassFields
-const PUBLIC_FIELD = `${FIELD}:matches([value], :not([typeAnnotation]))`;
 
 const mapping: SyntaxMapping = {
   "nullish-coalescing": [{ plugin: "es-x", rule: "no-nullish-coalescing-operators" }],
@@ -47,27 +82,37 @@ const mapping: SyntaxMapping = {
     key(
       "javascript.classes.public_class_fields",
       "Public class fields",
-      selector(`${PUBLIC_FIELD}[static=false] > :not(PrivateIdentifier).key`),
+      find({
+        PropertyDefinition: (field) => isPublicField(field) && !field.static && field.key,
+      }),
     ),
     key(
       "javascript.classes.static.class_fields",
       "Static class fields",
-      selector(`${PUBLIC_FIELD}[static=true] > :not(PrivateIdentifier).key`),
+      find({
+        PropertyDefinition: (field) => isPublicField(field) && field.static && field.key,
+      }),
     ),
     key(
       "javascript.classes.static.initialization_blocks",
       "Static initialization blocks",
-      selector("StaticBlock"),
+      find({ StaticBlock: (block) => block }),
     ),
     key(
       "javascript.classes.private_class_fields",
       "Private class fields",
-      selector(`${FIELD} > PrivateIdentifier.key`),
+      find({
+        PropertyDefinition: ({ key: name }) => name.type === "PrivateIdentifier" && name,
+      }),
     ),
     key(
       "javascript.classes.private_class_methods",
       "Private class methods",
-      selector("MethodDefinition[value.type='FunctionExpression'] > PrivateIdentifier.key"),
+      // An overload signature has another type of value.
+      find({
+        MethodDefinition: ({ key: name, value }) =>
+          name.type === "PrivateIdentifier" && value.type === "FunctionExpression" && name,
+      }),
     ),
     key("javascript.classes.private_class_fields_in", "Private name in `in`", {
       plugin: "es-x",
@@ -117,12 +162,15 @@ const mapping: SyntaxMapping = {
     key(
       "javascript.functions.arrow_functions",
       "Arrow functions",
-      selector("ArrowFunctionExpression"),
+      find({ ArrowFunctionExpression: (arrow) => arrow }),
     ),
     key(
       "javascript.functions.default_parameters",
       "Default parameters",
-      selector(":function > AssignmentPattern.params, TSParameterProperty > AssignmentPattern"),
+      find({
+        AssignmentPattern: (parameter) =>
+          OWNERS_OF_DEFAULTS.has(parameter.parent.type) && parameter,
+      }),
     ),
     key("javascript.functions.rest_parameters", "Rest parameters", {
       plugin: "es-x",
@@ -131,12 +179,12 @@ const mapping: SyntaxMapping = {
     key(
       "javascript.functions.get.computed_property_names",
       "Computed getter names",
-      selector("Property[kind='get'][computed=true] > .key"),
+      find({ Property: ({ kind, computed, key: name }) => kind === "get" && computed && name }),
     ),
     key(
       "javascript.functions.set.computed_property_names",
       "Computed setter names",
-      selector("Property[kind='set'][computed=true] > .key"),
+      find({ Property: ({ kind, computed, key: name }) => kind === "set" && computed && name }),
     ),
     key(
       "javascript.grammar.trailing_commas.trailing_commas_in_functions",
@@ -145,12 +193,17 @@ const mapping: SyntaxMapping = {
     ),
   ],
   "js-modules": [
-    // TypeScript erases exported types and overload signatures. It compiles `export` in a namespace
-    // to a property.
-    selector(
-      "Program > :matches(ImportDeclaration, ExportNamedDeclaration, ExportAllDeclaration, ExportDefaultDeclaration):not([importKind='type'], [exportKind='type'], [declaration.type=/^TS(DeclareFunction|InterfaceDeclaration)$/])",
+    find({
+      ImportDeclaration: moduleStatement,
+      ExportNamedDeclaration: moduleStatement,
+      ExportDefaultDeclaration: moduleStatement,
+      ExportAllDeclaration: moduleStatement,
+    }),
+    key(
+      "javascript.operators.import",
+      "Dynamic import",
+      find({ ImportExpression: (request) => request }),
     ),
-    key("javascript.operators.import", "Dynamic import", selector("ImportExpression")),
     key("javascript.operators.import_meta", "import.meta", {
       plugin: "es-x",
       rule: "no-import-meta",
@@ -158,24 +211,25 @@ const mapping: SyntaxMapping = {
     key(
       "javascript.operators.import_meta.resolve",
       "import.meta.resolve",
-      selector(
-        "CallExpression > MemberExpression.callee[object.type='MetaProperty'][object.meta.name='import'][computed=false][property.name='resolve']",
-      ),
+      find({ MetaProperty: importMetaResolve }),
     ),
     key(
       "javascript.statements.export.namespace",
       "Namespace re-exports",
-      selector("ExportAllDeclaration[exported][exportKind!='type']"),
+      find({ ExportAllDeclaration: (statement) => statement.exported && statement }),
     ),
     key(
       "javascript.statements.import.arbitrary_module_namespace_identifier_names",
       "String import names",
-      selector("ImportSpecifier > Literal.imported"),
+      find({ ImportSpecifier: ({ imported }) => imported.type === "Literal" && imported }),
     ),
     key(
       "javascript.statements.export.arbitrary_module_namespace_identifier_names",
       "String export names",
-      selector("ExportSpecifier > Literal.exported", "ExportAllDeclaration > Literal.exported"),
+      find({
+        ExportSpecifier: ({ exported }) => exported.type === "Literal" && exported,
+        ExportAllDeclaration: ({ exported }) => exported?.type === "Literal" && exported,
+      }),
     ),
     key("javascript.statements.import.import_attributes", "Import attributes", {
       plugin: "self",
@@ -196,17 +250,26 @@ const mapping: SyntaxMapping = {
   "import-assertions": [
     { plugin: "self", rule: "import-attributes", options: [{ keyword: "assert" }] },
   ],
-  "import-defer": [selector(":matches(ImportDeclaration, ImportExpression)[phase='defer']")],
+  "import-defer": [
+    find({
+      ImportDeclaration: (request: { phase?: string } & Node) =>
+        request.phase === "defer" && request,
+      ImportExpression: (request: { phase?: string } & Node) =>
+        request.phase === "defer" && request,
+    }),
+  ],
   "explicit-resource-management": [
     key(
       "javascript.statements.using",
       "using declarations",
-      selector("VariableDeclaration[kind='using']"),
+      find({ VariableDeclaration: (declaration) => declaration.kind === "using" && declaration }),
     ),
     key(
       "javascript.statements.await_using",
       "await using declarations",
-      selector("VariableDeclaration[kind='await using']"),
+      find({
+        VariableDeclaration: (declaration) => declaration.kind === "await using" && declaration,
+      }),
     ),
   ],
   regexp: [

@@ -63,9 +63,12 @@ for (const id of jsIds.sort()) {
   const bucket = mapBaseline(status.baseline);
   const year = formatBaselineYear(status);
   const dels = mapping[id] ?? [];
-  const delegates = dels.map((d) => `\`${d.plugin}:${d.rule}\``).join(", ");
+  const detectors = dels.flatMap((d) =>
+    d.find ? Object.keys(d.find).map((type) => `node:${type}`) : `${d.plugin}:${d.rule}`,
+  );
+  const delegates = [...new Set(detectors)].map((name) => `\`${name}\``).join(", ");
   let mechanism = "-";
-  if (dels.some((d) => d.plugin === "self")) mechanism = "self";
+  if (dels.some((d) => d.find || d.plugin === "self")) mechanism = "self";
   else if (dels.length > 0) mechanism = "delegate";
   else if (describedIds.has(id)) mechanism = "descriptor";
   const mapped = mechanism !== "-";

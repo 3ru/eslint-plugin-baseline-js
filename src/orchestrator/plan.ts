@@ -16,6 +16,7 @@ import {
   indexDescriptors,
 } from "../rules/feature-usage/builder";
 import { resolveDelegateRule } from "../utils/delegate-resolver";
+import { createFinderRule } from "../utils/finder-rule";
 
 interface PlannedDelegate {
   readonly featureId: string;
@@ -65,7 +66,9 @@ function compilePlan(options: CommonRuleOptions, typesAvailable: boolean): RuleP
     for (const delegate of entries) {
       if (!isBeyondBaseline(featureId, target, delegate.compatKey)) continue;
       if (!delegate.compatKey) mappedFeatureIds.add(featureId);
-      const rule = resolveDelegateRule(delegate.plugin, delegate.rule);
+      const rule = delegate.find
+        ? createFinderRule(delegate.find)
+        : resolveDelegateRule(delegate.plugin, delegate.rule);
       if (rule) delegates.push({ featureId, delegate, rule });
     }
   }
