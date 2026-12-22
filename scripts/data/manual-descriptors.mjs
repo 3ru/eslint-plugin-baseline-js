@@ -10,7 +10,7 @@ export const manualApi = [
     prop: "define",
     objectArg: {
       index: 2,
-      knownDefinedKeys: ["extends"],
+      nameKeys: ["extends"],
     },
     compatKey: "api.CustomElementRegistry.builtin_element_support",
   },
@@ -22,7 +22,7 @@ export const manualApi = [
     prop: "createElement",
     objectArg: {
       index: 1,
-      knownDefinedKeys: ["is"],
+      nameKeys: ["is"],
     },
     compatKey: "api.CustomElementRegistry.builtin_element_support",
   },
@@ -34,7 +34,7 @@ export const manualApi = [
     prop: "createElementNS",
     objectArg: {
       index: 2,
-      knownDefinedKeys: ["is"],
+      nameKeys: ["is"],
     },
     compatKey: "api.CustomElementRegistry.builtin_element_support",
   },

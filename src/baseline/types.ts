@@ -141,6 +141,7 @@ export interface ObjectArg {
   index: number;
   hasKeys?: string[];
   knownDefinedKeys?: string[];
+  nameKeys?: string[]; // keys whose value is a literal, non-empty string
   keyValues?: Array<{ key: string; values?: string[] }>;
 }
 

@@ -345,6 +345,11 @@ export function objectHasKnownDefinedKey(object: ObjectExpression, key: string):
   );
 }
 
+export function objectHasName(object: ObjectExpression, key: string): boolean {
+  const value = finalObjectProperty(object, key)?.value;
+  return value?.type === "Literal" && typeof value.value === "string" && value.value !== "";
+}
+
 function finalObjectProperty(object: ObjectExpression, name: string): Property | undefined {
   for (let index = object.properties.length - 1; index >= 0; index--) {
     const property = object.properties[index];

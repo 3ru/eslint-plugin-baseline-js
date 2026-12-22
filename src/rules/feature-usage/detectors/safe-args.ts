@@ -12,6 +12,7 @@ import {
   objectHasKey,
   objectHasKeyWithValues,
   objectHasKnownDefinedKey,
+  objectHasName,
   stripChain,
 } from "../../../util/ast";
 import type { PlatformReceivers } from "../platform-receivers";
@@ -28,6 +29,9 @@ function matchesObjectArg(
   }
   for (const key of descriptor.knownDefinedKeys ?? []) {
     if (!objectHasKnownDefinedKey(object, key)) return false;
+  }
+  for (const key of descriptor.nameKeys ?? []) {
+    if (!objectHasName(object, key)) return false;
   }
   for (const keyValue of descriptor.keyValues ?? []) {
     if (!objectHasKeyWithValues(object, keyValue)) return false;

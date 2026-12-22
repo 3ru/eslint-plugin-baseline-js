@@ -79,7 +79,11 @@ function callSubject(descriptor: CallMemberWithArgsDescriptor | NewWithOptionsDe
   if (objectArg) {
     const properties = new Map<string, string>();
 
-    for (const key of [...(objectArg.hasKeys ?? []), ...(objectArg.knownDefinedKeys ?? [])]) {
+    for (const key of [
+      ...(objectArg.hasKeys ?? []),
+      ...(objectArg.knownDefinedKeys ?? []),
+      ...(objectArg.nameKeys ?? []),
+    ]) {
       properties.set(key, "...");
     }
 
