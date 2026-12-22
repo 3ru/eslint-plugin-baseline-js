@@ -139,10 +139,10 @@ export interface EventDescriptor extends ReceiverDescriptor {
 
 export interface ObjectArg {
   index: number;
-  hasKeys?: string[];
+  hasKeys?: string[]; // with any value but `undefined`
   knownDefinedKeys?: string[];
   nameKeys?: string[]; // keys whose value is a literal, non-empty string
-  keyValues?: Array<{ key: string; values?: string[] }>;
+  keyValues?: Array<{ key: string; values?: string[] }>; // without `values`, any value
 }
 
 /** A classifier pattern before its upstream owner and key are attached. */

@@ -322,21 +322,33 @@ export function getMethodOptions(
     : null;
 }
 
-export function objectHasKey(object: ObjectExpression, key: string): boolean {
-  return object.properties.some(
-    (property) =>
-      property.type === "Property" && staticPropertyName(property.key, property.computed) === key,
+function isUndefined(node: Node): boolean {
+  return (
+    (node.type === "Identifier" && node.name === "undefined") ||
+    (node.type === "UnaryExpression" && node.operator === "void")
   );
+}
+
+function valuesOfKey(object: ObjectExpression, key: string): Node[] {
+  return object.properties.flatMap((property) =>
+    property.type === "Property" && staticPropertyName(property.key, property.computed) === key
+      ? property.value
+      : [],
+  );
+}
+
+/** An option that is written as `undefined` counts as absent, as built-ins treat it. */
+export function objectHasKey(object: ObjectExpression, key: string): boolean {
+  return valuesOfKey(object, key).some((value) => !isUndefined(value));
 }
 
 export function objectHasKeyWithValues(
   object: ObjectExpression,
   config: { key: string; values?: string[] },
 ): boolean {
-  const property = finalObjectProperty(object, config.key);
-  if (!property) return false;
-  if (!config.values?.length) return true;
-  return property.value.type === "Literal" && config.values.includes(String(property.value.value));
+  if (!config.values?.length) return valuesOfKey(object, config.key).length > 0;
+  const value = finalObjectProperty(object, config.key)?.value;
+  return value?.type === "Literal" && config.values.includes(String(value.value));
 }
 
 export function objectHasKnownDefinedKey(object: ObjectExpression, key: string): boolean {

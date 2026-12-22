@@ -41,7 +41,25 @@ const cases = [
     key: "Proxy.handler.getPrototypeOf",
     subject: "new Proxy(..., { getPrototypeOf: ... })",
     uses: ["new Proxy({}, { getPrototypeOf() { return null; } });"],
-    lookalikes: ["new Proxy({ getPrototypeOf() { return null; } }, {});"],
+    lookalikes: [
+      "new Proxy({ getPrototypeOf() { return null; } }, {});",
+      "new Proxy({}, { getPrototypeOf: undefined });",
+    ],
+  },
+  {
+    featureId: "error-cause",
+    key: "Error.Error.options_cause_parameter",
+    subject: "new Error(..., { cause: ... })",
+    uses: [
+      'new Error("failed", { cause: error });',
+      'new Error("failed", { cause: undefined });',
+      'new Error("failed", { cause: error, ...details });',
+    ],
+    lookalikes: [
+      'new Error("failed", { reason: error });',
+      'new Error("failed", details);',
+      'function local(Error) { new Error("failed", { cause: 1 }); }',
+    ],
   },
   {
     featureId: "intl",
@@ -50,8 +68,11 @@ const cases = [
     uses: [
       'new Intl.NumberFormat("en", { notation: "compact" });',
       'new globalThis.Intl["NumberFormat"]("en", { notation: "compact" });',
+      'new Intl.NumberFormat("en", { notation: read() });',
     ],
     lookalikes: [
+      'new Intl.NumberFormat("en", { notation: undefined });',
+      'new Intl.NumberFormat("en", { notation: void 0 });',
       'new Intl.NumberFormat("en", { style: "percent" });',
       'new NumberFormat("en", { notation: "compact" });',
       'function local(Intl) { new Intl.NumberFormat("en", { notation: "compact" }); }',

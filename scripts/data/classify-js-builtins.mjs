@@ -123,7 +123,10 @@ function classifyConstructorOption(owner, option) {
     ...signatures.map(({ parameters }) => parameters.findIndex(({ name }) => name === "options")),
   );
   if (index < 0) return [];
-  return [{ kind: "newWithOptions", name: owner, objectArg: { index, hasKeys: [option] } }];
+  // An error installs a cause that is present, even as `undefined`.
+  // https://tc39.es/ecma262/#sec-installerrorcause
+  const keys = option === "cause" ? { keyValues: [{ key: option }] } : { hasKeys: [option] };
+  return [{ kind: "newWithOptions", name: owner, objectArg: { index, ...keys } }];
 }
 
 /**

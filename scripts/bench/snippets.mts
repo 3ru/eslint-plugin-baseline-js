@@ -107,16 +107,13 @@ function eligible(descriptors: readonly BenchDescriptor[]): BenchDescriptor[] {
 
 function renderObject(
   objectArg: NonNullable<Extract<BenchDescriptor, { kind: "newWithOptions" }>["objectArg"]>,
-): string | null {
+): string {
   const properties = [...(objectArg.hasKeys ?? []), ...(objectArg.knownDefinedKeys ?? [])].map(
     (key) => `${JSON.stringify(key)}: 0`,
   );
 
   for (const { key, values } of objectArg.keyValues ?? []) {
-    const value = values?.[0];
-
-    if (value === undefined) return null;
-    properties.push(`${JSON.stringify(key)}: ${JSON.stringify(value)}`);
+    properties.push(`${JSON.stringify(key)}: ${JSON.stringify(values?.[0] ?? 0)}`);
   }
 
   return `{ ${properties.join(", ")} }`;
@@ -145,11 +142,9 @@ function untypedCandidate(d: BenchDescriptor): Candidate | null {
     case "newMember":
       return of(d.kind, `new ${d.base}.${d.prop}(0);`, [d.base]);
     case "newWithOptions": {
+      if (d.typedOnly) return null;
       const parts = Array.from({ length: d.objectArg.index + 1 }, () => "0");
-      const object = renderObject(d.objectArg);
-
-      if (d.typedOnly || object === null) return null;
-      parts[d.objectArg.index] = object;
+      parts[d.objectArg.index] = renderObject(d.objectArg);
 
       return of(d.kind, `new ${d.name}(${parts.join(", ")});`, [globalRoot(d.name)]);
     }

@@ -304,7 +304,7 @@ export const manualJsbi = [
     compatKey: "javascript.builtins.Error.Error.options_cause_parameter",
     kind: "newWithOptions",
     name: "AggregateError",
-    objectArg: { index: 2, hasKeys: ["cause"] },
+    objectArg: { index: 2, keyValues: [{ key: "cause" }] },
   },
   {
     featureId: "proxy-reflect",
