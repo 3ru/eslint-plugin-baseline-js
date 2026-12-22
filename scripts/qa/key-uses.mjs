@@ -206,10 +206,17 @@ const WRITTEN_USES = {
   "statements.with": "with ({}) {}",
 };
 
-/** The constructors that browser-compat-data shortens to `TypedArray`. */
-export const TYPED_ARRAYS = Object.values(features)
-  .flatMap((feature) => ("compat_features" in feature ? (feature.compat_features ?? []) : []))
-  .flatMap((key) => /^javascript\.builtins\.(\w+Array)\.\1$/.exec(key)?.[1] ?? []);
+/** The constructors that browser-compat-data shortens to `TypedArray`, with their features. */
+const TYPED_ARRAY_FEATURES = new Map(
+  Object.entries(features).flatMap(([featureId, feature]) =>
+    ("compat_features" in feature ? (feature.compat_features ?? []) : []).flatMap((key) => {
+      const name = /^javascript\.builtins\.(\w+Array)\.\1$/.exec(key)?.[1];
+      return name ? [/** @type {const} */ ([name, featureId])] : [];
+    }),
+  ),
+);
+
+export const TYPED_ARRAYS = [...TYPED_ARRAY_FEATURES.keys()];
 
 /**
  * The property names behind the `RegExp` keys that stand for more than one.
@@ -286,7 +293,14 @@ export function usesOf(compatKey) {
     return [{ code: `${path}();`, subjects: ["'Temporal'", "'Temporal.Now'"] }];
   const [, owner, property] = /^((?:(?:Intl|Temporal)\.)?\w+)\.(\w+)$/.exec(path) ?? [];
   if (!owner) return path.includes(".") ? [] : [{ code: `${path}; new ${path}();` }];
-  if (owner === "TypedArray") return TYPED_ARRAYS.map((name) => memberUse(name, property));
+  if (owner === "TypedArray") {
+    return [...TYPED_ARRAY_FEATURES].map(([name, featureId]) =>
+      // The feature of a newer constructor reports a call of the static methods that it inherits.
+      featureId !== "typed-arrays" && ["from", "of"].includes(property)
+        ? reportedAs(featureId, `${name}.${property}();`)
+        : memberUse(name, property),
+    );
+  }
   const properties = (owner === "RegExp" && REGEXP_PROPERTIES.get(property)) || [property];
   return properties.map((name) => memberUse(owner, name));
 }

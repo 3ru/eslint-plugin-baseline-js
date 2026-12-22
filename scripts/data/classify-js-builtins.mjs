@@ -18,6 +18,10 @@ export const TYPED_ARRAYS = [
   "Float64Array",
 ];
 
+// These constructors are newer than `TypedArray.from` and `TypedArray.of`. Their own reports cover a
+// call of either method.
+const NEWER_TYPED_ARRAYS = new Set(["BigInt64Array", "BigUint64Array", "Float16Array"]);
+
 /**
  * Spellings of the static `RegExp` properties that browser-compat-data describes under one key.
  * The key `n` stands for `$1` to `$9`.
@@ -159,7 +163,11 @@ export function classifyJsBuiltinCompatFeature(compatKey) {
   if (!member) return [];
   const [, owner, ownerName, prop] = member;
   if (prop === ownerName) return classifyConstructor(owner);
-  if (owner === "TypedArray") return TYPED_ARRAYS.flatMap((name) => classifyMember(name, prop));
+  if (owner === "TypedArray") {
+    return TYPED_ARRAYS.flatMap((name) => classifyMember(name, prop)).filter(
+      (pattern) => pattern.kind !== "callStatic" || !NEWER_TYPED_ARRAYS.has(pattern.base),
+    );
+  }
   if (owner !== "RegExp") return classifyMember(owner, prop);
   const aliases = [...REGEXP_ALIASES].filter(([, name]) => name === prop).map(([alias]) => alias);
   return [prop, ...aliases].flatMap((name) => classifyMember(owner, name));

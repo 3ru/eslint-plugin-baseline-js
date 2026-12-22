@@ -130,7 +130,7 @@ describe("descriptors.jsbi generation (auto builtin classification)", () => {
     ]);
     expect(names("javascript.builtins.TypedArray.of")).toContainEqual([
       "callStatic",
-      "BigInt64Array",
+      "Float64Array",
       "of",
     ]);
   });

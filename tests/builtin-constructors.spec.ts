@@ -269,6 +269,31 @@ describe("Temporal", () => {
 });
 
 describe("typed array members", () => {
+  it.each([
+    ["float16array", "Float16Array.«from»([1]);"],
+    ["float16array", "Float16Array.«of»(1);"],
+    ["bigint64array", "«BigInt64Array».from([1n]);"],
+    ["bigint64array", "«BigUint64Array».of(1n);"],
+    ["array-from", "Uint8Array.«from»([1]);"],
+    ["array-of", "Float32Array.«of»(1);"],
+  ])("reports an inherited static method once, as %s: %s", async (featureId, use) => {
+    const code = use.replace(/[«»]/g, "");
+    const messages = await lintTypedSource(code, {
+      available: reportingPolicyFor("array-from", "array-of", "bigint64array", "float16array"),
+      includeJsBuiltins: { preset: "safe" },
+    });
+    const reports = messages.filter(({ message }) =>
+      /ID: (array-from|array-of|bigint64array|float16array)\.$/.test(message),
+    );
+    expect(
+      reports.map(({ column, endColumn, message }) => [
+        column,
+        endColumn,
+        message.split("ID: ")[1],
+      ]),
+    ).toEqual([[use.indexOf("«") + 1, use.indexOf("»"), `${featureId}.`]]);
+  });
+
   it("does not report a method that a subclass defines", async () => {
     const compatKey = "javascript.builtins.TypedArray.at";
     const messages = await lintTypedSource(
