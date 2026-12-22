@@ -47,6 +47,7 @@ export default [
   { plugins: { 'baseline-js': baselineJs } },
   {
     ...baselineJs.configs['recommended-ts']({ available: 'widely' }),
+    files: ['**/*.{ts,tsx,mts,cts}'],
     languageOptions: {
       parser: tsParser, // [!code ++]
       parserOptions: {

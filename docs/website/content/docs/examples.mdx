@@ -75,7 +75,7 @@ yarn add -D eslint eslint-plugin-baseline-js typescript@^6 @typescript-eslint/pa
 bun add -D eslint eslint-plugin-baseline-js typescript@^6 @typescript-eslint/parser
 ```
 
-The TypeScript preset targets `ts` and `tsx` files. Configure the parser in the same config object.
+The TypeScript preset targets `ts` and `tsx` files. The `files` line adds `mts` and `cts`. Configure the parser in the same config object.
 
 ```js title="eslint.config.mjs"
 import tsParser from '@typescript-eslint/parser'; // [!code ++]
@@ -85,6 +85,7 @@ export default [
   { plugins: { 'baseline-js': baselineJs } },
   {
     ...baselineJs.configs['recommended-ts']({ available: 'widely' }),
+    files: ['**/*.{ts,tsx,mts,cts}'],
     languageOptions: {
       parser: tsParser, // [!code ++]
       parserOptions: {
@@ -99,7 +100,7 @@ export default [
 <details>
 <summary>Set up a tsconfig.json for these checks</summary>
 
-Your `tsconfig.json` must include the files you lint.
+Your `tsconfig.json` must include the files you lint. A folder name such as `src` covers all four TypeScript extensions.
 TypeScript needs declarations for the APIs you use. Your project or a dependency can [add missing members](/docs/config#feature-detection) to a standard interface.
 
 For example, a browser project using Iterator helpers can include `DOM` and `ESNext` declarations:
@@ -113,7 +114,7 @@ For example, a browser project using Iterator helpers can include `DOM` and `ESN
     "strict": true,
     "noEmit": true
   },
-  "include": ["src/**/*.ts", "src/**/*.tsx"]
+  "include": ["src"]
 }
 ```
 
@@ -154,6 +155,7 @@ export default [
   baselineJs.configs.recommended({ available: 'widely' }), // [!code ++]
   {
     ...baselineJs.configs['recommended-ts']({ available: 'widely' }),
+    files: ['**/*.{ts,tsx,mts,cts}'],
     languageOptions: {
       parser: tsParser, // [!code ++]
       parserOptions: {
