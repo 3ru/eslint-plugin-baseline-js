@@ -8,50 +8,67 @@
 
 ## JavaScript Language (syntax)
 
-- total: `43`
-- mapped: `43`
+- total: `59`
+- excluded (reasons below): `4`
+- mapped: `55`
 - coverage: `100.0%`
 
 | Feature ID | Name | Baseline | Year | Mapped | Mechanism | Delegates |
 | --- | --- | --- | --- | --- | --- | --- |
 | accessor-methods | ` Accessor methods ` | limited | - | ✅ | ` delegate ` | `es-x:no-legacy-object-prototype-accessor-methods` |
 | arguments-callee | ` arguments.callee ` | limited | - | ✅ | ` delegate ` | `core:no-caller` |
+| array | ` Array (initial support) ` | widely | 2015 | ✅ | ` descriptor ` | - |
 | async-await | ` Async functions ` | widely | 2017 | ✅ | ` delegate ` | `es-x:no-async-functions` |
 | async-generators | ` Async generators ` | widely | 2020 | ✅ | ` delegate ` | `es-x:no-async-iteration` |
+| async-iterators | ` Async iterators and the for await..of loop ` | widely | 2020 | ✅ | ` descriptor ` | - |
 | atomics-pause | ` Atomics.pause() ` | newly | 2025 | ✅ | ` self ` | `self:no-atomics-pause` |
 | atomics-wait-async | ` Atomics.waitAsync() ` | newly | 2025 | ✅ | ` delegate ` | `es-x:no-atomics-waitasync` |
 | bigint | ` BigInt ` | widely | 2020 | ✅ | ` delegate ` | `es-x:no-bigint` |
 | bigint64array | ` BigInt64Array ` | widely | 2021 | ✅ | ` self ` | `self:no-bigint64array` |
-| class-syntax | ` Classes ` | widely | 2016 | ✅ | ` delegate ` | `es-x:no-classes` |
+| class-syntax | ` Classes ` | widely | 2016 | ✅ | ` delegate ` | `es-x:no-classes`, `core:no-restricted-syntax`, `core:no-restricted-syntax`, `core:no-restricted-syntax`, `core:no-restricted-syntax`, `core:no-restricted-syntax`, `es-x:no-private-in`, `es-x:no-new-target` |
+| css-modules | ` CSS import attributes ` | limited | - | ✅ | ` self ` | `self:import-attributes` |
 | date-get-year-set-year | ` getYear() and setYear() ` | limited | - | ✅ | ` delegate ` | `es-x:no-date-prototype-getyear-setyear` |
 | date-to-gmt-string | ` toGMTString() ` | limited | - | ✅ | ` delegate ` | `es-x:no-date-prototype-togmtstring` |
 | destructuring | ` Destructuring ` | widely | 2020 | ✅ | ` delegate ` | `es-x:no-destructuring` |
 | error-cause | ` Error cause ` | widely | 2021 | ✅ | ` delegate ` | `es-x:no-error-cause` |
 | escape-unescape | ` escape() and unescape() ` | limited | - | ✅ | ` delegate ` | `es-x:no-escape-unescape` |
+| explicit-resource-management | ` Explicit resource management ` | limited | - | ✅ | ` delegate ` | `core:no-restricted-syntax`, `core:no-restricted-syntax` |
 | exponentiation | ` Exponentiation operator ` | widely | 2017 | ✅ | ` delegate ` | `es-x:no-exponential-operators` |
-| functions | ` Functions ` | widely | 2015 | ✅ | ` delegate ` | - |
+| functions | ` Functions ` | widely | 2015 | ✅ | ` delegate ` | `core:no-restricted-syntax`, `core:no-restricted-syntax`, `es-x:no-rest-parameters`, `core:no-restricted-syntax`, `core:no-restricted-syntax`, `es-x:no-trailing-function-commas` |
 | functions-caller-arguments | ` Function caller and arguments ` | limited | - | ✅ | ` self ` | `self:no-function-caller-arguments` |
 | generators | ` Generators ` | widely | 2016 | ✅ | ` delegate ` | `es-x:no-generators` |
 | globalthis | ` globalThis ` | widely | 2020 | ✅ | ` delegate ` | `es-x:no-global-this` |
 | hashbang-comments | ` Hashbang comments ` | widely | 2020 | ✅ | ` delegate ` | `es-x:no-hashbang` |
 | html-wrapper-methods | ` HTML wrapper methods ` | limited | - | ✅ | ` delegate ` | `es-x:no-string-create-html-methods` |
+| import-assertions | ` Import assertions ` | limited | - | ✅ | ` self ` | `self:import-attributes` |
+| import-defer | ` import defer ` | limited | - | ✅ | ` delegate ` | `core:no-restricted-syntax` |
 | is-error | ` Error.isError() ` | limited | - | ✅ | ` delegate ` | `es-x:no-error-iserror` |
-| javascript | ` JavaScript (initial core language support) ` | widely | 2015 | ✅ | ` delegate ` | - |
+| iterators | ` Iterators and the for...of loop ` | widely | 2015 | ❌ | ` - ` | - |
+| javascript | ` JavaScript (initial core language support) ` | widely | 2015 | ✅ | ` descriptor ` | - |
+| js-modules | ` JavaScript modules ` | widely | 2018 | ✅ | ` self ` | `core:no-restricted-syntax`, `core:no-restricted-syntax`, `es-x:no-import-meta`, `core:no-restricted-syntax`, `core:no-restricted-syntax`, `core:no-restricted-syntax`, `core:no-restricted-syntax`, `self:import-attributes` |
+| js-modules-service-workers | ` JavaScript modules in service workers ` | newly | 2026 | ❌ | ` - ` | - |
+| js-modules-workers | ` JavaScript modules in workers ` | widely | 2023 | ❌ | ` - ` | - |
+| json-modules | ` JSON import attributes ` | newly | 2025 | ✅ | ` self ` | `self:import-attributes`, `es-x:no-trailing-dynamic-import-commas` |
 | let-const | ` Let and const ` | widely | 2016 | ✅ | ` delegate ` | `es-x:no-block-scoped-variables` |
 | logical-assignments | ` Logical assignments ` | widely | 2020 | ✅ | ` delegate ` | `es-x:no-logical-assignment-operators` |
 | math-sum-precise | ` Math.sumPrecise() ` | newly | 2026 | ✅ | ` self ` | `self:no-math-sum-precise` |
 | nullish-coalescing | ` Nullish coalescing ` | widely | 2020 | ✅ | ` delegate ` | `es-x:no-nullish-coalescing-operators` |
+| number | ` Math and numbers ` | widely | 2015 | ✅ | ` descriptor ` | - |
 | numeric-separators | ` Numeric separators ` | widely | 2020 | ✅ | ` delegate ` | `es-x:no-numeric-separators` |
 | object-hasown | ` Object.hasOwn() ` | widely | 2022 | ✅ | ` delegate ` | `es-x:no-object-hasown` |
-| object-object | ` Object ` | widely | 2015 | ✅ | ` delegate ` | - |
+| object-object | ` Object ` | widely | 2015 | ✅ | ` delegate ` | `es-x:no-optional-chaining` |
 | optional-catch-binding | ` Optional catch binding ` | widely | 2020 | ✅ | ` delegate ` | `es-x:no-optional-catch-binding` |
 | proto | ` __proto__ ` | limited | - | ✅ | ` delegate ` | `core:no-proto` |
 | proxy-reflect | ` Proxy and Reflect ` | widely | 2016 | ✅ | ` delegate ` | `es-x:no-proxy`, `es-x:no-reflect` |
-| resizable-buffers | ` Resizable buffers ` | newly | 2024 | ✅ | ` delegate ` | - |
+| regexp | ` Regular expressions ` | widely | 2015 | ✅ | ` delegate ` | `es-x:no-regexp-lookbehind-assertions`, `es-x:no-regexp-named-capture-groups`, `es-x:no-regexp-duplicate-named-capturing-groups`, `es-x:no-regexp-unicode-property-escapes`, `es-x:no-regexp-modifiers`, `core:no-restricted-syntax`, `core:no-restricted-syntax`, `core:no-restricted-syntax`, `core:no-restricted-syntax`, `core:no-restricted-syntax` |
+| resizable-buffers | ` Resizable buffers ` | newly | 2024 | ✅ | ` descriptor ` | - |
+| retriable-module-loading | ` Retriable module loading ` | limited | - | ❌ | ` - ` | - |
 | shared-memory | ` SharedArrayBuffer and Atomics ` | widely | 2021 | ✅ | ` delegate ` | `es-x:no-shared-array-buffer`, `es-x:no-atomics` |
 | spread | ` Spread syntax ` | widely | 2020 | ✅ | ` delegate ` | `es-x:no-spread-elements`, `es-x:no-rest-spread-properties` |
+| strings | ` String (initial support) ` | widely | 2015 | ✅ | ` descriptor ` | - |
 | template-literals | ` Template literals ` | widely | 2020 | ✅ | ` delegate ` | `es-x:no-template-literals` |
 | temporal | ` Temporal ` | limited | - | ✅ | ` self ` | `self:no-temporal` |
+| text-modules | ` Text import attributes ` | limited | - | ✅ | ` self ` | `self:import-attributes` |
 | top-level-await | ` Top-level await ` | newly | 2026 | ✅ | ` delegate ` | `es-x:no-top-level-await` |
 | transferable-arraybuffer | ` Transferable ArrayBuffer ` | widely | 2024 | ✅ | ` delegate ` | `es-x:no-arraybuffer-prototype-transfer` |
 | unicode-point-escapes | ` Unicode point escapes ` | widely | 2015 | ✅ | ` delegate ` | `es-x:no-unicode-codepoint-escapes` |
@@ -640,22 +657,22 @@
 | Feature ID | Name | Baseline | Year | Mapped | Patterns | Descriptors | Memo |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | accessor-methods | ` Accessor methods ` | limited | - | ✅ | - | 0 | - |
-| array | ` Array (initial support) ` | widely | 2015 | ✅ | ` typed ` | 11 | - |
-| array-at | ` Array at() ` | widely | 2022 | ✅ | ` typed ` | 1 | - |
-| array-by-copy | ` Array by copy ` | widely | 2023 | ✅ | ` typed ` | 4 | - |
-| array-copywithin | ` Array copyWithin() ` | widely | 2016 | ✅ | ` typed ` | 1 | - |
-| array-fill | ` Array fill() ` | widely | 2016 | ✅ | ` typed ` | 1 | - |
-| array-find | ` Array find() and findIndex() ` | widely | 2016 | ✅ | ` typed ` | 2 | - |
-| array-findlast | ` Array findLast() and findLastIndex() ` | widely | 2022 | ✅ | ` typed ` | 2 | - |
+| array | ` Array (initial support) ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 12 | - |
+| array-at | ` Array at() ` | widely | 2022 | ✅ | ` typed ` | 13 | - |
+| array-by-copy | ` Array by copy ` | widely | 2023 | ✅ | ` typed ` | 40 | - |
+| array-copywithin | ` Array copyWithin() ` | widely | 2016 | ✅ | ` typed ` | 13 | - |
+| array-fill | ` Array fill() ` | widely | 2016 | ✅ | ` typed ` | 13 | - |
+| array-find | ` Array find() and findIndex() ` | widely | 2016 | ✅ | ` typed ` | 26 | - |
+| array-findlast | ` Array findLast() and findLastIndex() ` | widely | 2022 | ✅ | ` typed ` | 26 | - |
 | array-flat | ` Array flat() and flatMap() ` | widely | 2020 | ✅ | ` typed ` | 2 | - |
-| array-from | ` Array.from() ` | widely | 2016 | ✅ | ` safe ` | 1 | - |
+| array-from | ` Array.from() ` | widely | 2016 | ✅ | ` safe ` | 13 | - |
 | array-fromasync | ` Array.fromAsync() ` | widely | 2024 | ✅ | ` safe ` | 1 | - |
 | array-group | ` Array grouping ` | widely | 2024 | ✅ | ` safe ` | 2 | - |
-| array-includes | ` Array includes() ` | widely | 2016 | ✅ | ` typed ` | 1 | - |
+| array-includes | ` Array includes() ` | widely | 2016 | ✅ | ` typed ` | 13 | - |
 | array-isarray | ` Array.isArray() ` | widely | 2015 | ✅ | ` safe ` | 1 | - |
 | array-iteration-methods | ` Array iteration methods ` | widely | 2015 | ✅ | ` typed ` | 9 | - |
 | array-iterators | ` Array iterators ` | widely | 2018 | ✅ | ` typed ` | 3 | - |
-| array-of | ` Array.of() ` | widely | 2016 | ✅ | ` safe ` | 1 | - |
+| array-of | ` Array.of() ` | widely | 2016 | ✅ | ` safe ` | 13 | - |
 | array-splice | ` Array splice() ` | widely | 2015 | ✅ | ` typed ` | 1 | - |
 | async-await | ` Async functions ` | widely | 2017 | ✅ | - | 0 | Covered by JS Language (syntax); |
 | async-generators | ` Async generators ` | widely | 2020 | ✅ | ` typed ` | 3 | Covered by JS Language (syntax); |
@@ -663,61 +680,61 @@
 | atomics-pause | ` Atomics.pause() ` | newly | 2025 | ✅ | ` safe ` | 1 | - |
 | atomics-wait-async | ` Atomics.waitAsync() ` | newly | 2025 | ✅ | ` safe ` | 1 | - |
 | bigint | ` BigInt ` | widely | 2020 | ✅ | ` safe `, ` typed ` | 4 | - |
-| bigint64array | ` BigInt64Array ` | widely | 2021 | ✅ | ` typed ` | 4 | - |
-| date | ` Date ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 43 | - |
+| bigint64array | ` BigInt64Array ` | widely | 2021 | ✅ | ` safe `, ` typed ` | 6 | - |
+| date | ` Date ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 44 | - |
 | date-get-year-set-year | ` getYear() and setYear() ` | limited | - | ✅ | ` typed ` | 2 | - |
 | date-to-gmt-string | ` toGMTString() ` | limited | - | ✅ | ` typed ` | 1 | - |
 | error-cause | ` Error cause ` | widely | 2021 | ✅ | ` safe `, ` typed ` | 3 | - |
 | escape-unescape | ` escape() and unescape() ` | limited | - | ✅ | - | 0 | Covered by JS Language (syntax); |
 | explicit-resource-management | ` Explicit resource management ` | limited | - | ✅ | ` safe `, ` typed ` | 19 | - |
-| float16array | ` Float16Array ` | newly | 2025 | ✅ | ` safe `, ` typed ` | 4 | - |
-| functions | ` Functions ` | widely | 2015 | ✅ | ` typed ` | 6 | - |
+| float16array | ` Float16Array ` | newly | 2025 | ✅ | ` safe `, ` typed ` | 6 | - |
+| functions | ` Functions ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 7 | - |
 | functions-caller-arguments | ` Function caller and arguments ` | limited | - | ✅ | ` typed ` | 2 | Covered by JS Language (syntax); |
 | generators | ` Generators ` | widely | 2016 | ✅ | ` typed ` | 3 | - |
 | getorinsert | ` Map getOrInsert() ` | newly | 2026 | ✅ | ` typed ` | 4 | - |
 | globalthis | ` globalThis ` | widely | 2020 | ✅ | - | 0 | - |
 | html-wrapper-methods | ` HTML wrapper methods ` | limited | - | ✅ | ` typed ` | 13 | - |
-| intl | ` Intl ` | widely | 2017 | ✅ | ` safe `, ` typed ` | 15 | - |
-| intl-display-names | ` Intl.DisplayNames ` | widely | 2021 | ✅ | ` safe ` | 1 | - |
-| intl-duration-format | ` Intl.DurationFormat ` | newly | 2025 | ✅ | ` safe ` | 1 | - |
-| intl-list-format | ` Intl.ListFormat ` | widely | 2021 | ✅ | ` safe ` | 1 | - |
-| intl-locale | ` Intl.Locale ` | widely | 2020 | ✅ | ` safe ` | 1 | - |
+| intl | ` Intl ` | widely | 2017 | ✅ | ` safe `, ` typed ` | 79 | - |
+| intl-display-names | ` Intl.DisplayNames ` | widely | 2021 | ✅ | ` safe `, ` typed ` | 4 | - |
+| intl-duration-format | ` Intl.DurationFormat ` | newly | 2025 | ✅ | ` safe `, ` typed ` | 5 | - |
+| intl-list-format | ` Intl.ListFormat ` | widely | 2021 | ✅ | ` safe `, ` typed ` | 5 | - |
+| intl-locale | ` Intl.Locale ` | widely | 2020 | ✅ | ` safe `, ` typed ` | 14 | - |
 | intl-locale-info | ` Intl.Locale info ` | newly | 2026 | ✅ | ` typed ` | 7 | - |
-| intl-plural-rules | ` Intl.PluralRules ` | widely | 2019 | ✅ | ` safe ` | 1 | - |
-| intl-relative-time-format | ` Intl.RelativeTimeFormat ` | widely | 2020 | ✅ | ` safe ` | 1 | - |
-| intl-segmenter | ` Intl.Segmenter ` | widely | 2024 | ✅ | ` safe ` | 1 | - |
+| intl-plural-rules | ` Intl.PluralRules ` | widely | 2019 | ✅ | ` safe `, ` typed ` | 9 | - |
+| intl-relative-time-format | ` Intl.RelativeTimeFormat ` | widely | 2020 | ✅ | ` safe `, ` typed ` | 8 | - |
+| intl-segmenter | ` Intl.Segmenter ` | widely | 2024 | ✅ | ` safe `, ` typed ` | 5 | - |
 | is-error | ` Error.isError() ` | limited | - | ✅ | ` safe ` | 1 | - |
 | iterator-concat | ` Iterator.concat() ` | newly | 2026 | ✅ | ` safe ` | 1 | - |
 | iterator-includes | ` Iterator includes() ` | limited | - | ✅ | ` typed ` | 1 | - |
 | iterator-join | ` Iterator join() ` | limited | - | ✅ | ` typed ` | 1 | - |
-| iterator-methods | ` Iterator methods ` | newly | 2025 | ✅ | ` safe `, ` typed ` | 12 | - |
+| iterator-methods | ` Iterator methods ` | newly | 2025 | ✅ | ` safe `, ` typed ` | 13 | - |
 | iterator-zip-zipkeyed | ` Iterator.zip() and Iterator.zipKeyed() ` | limited | - | ✅ | ` safe ` | 2 | - |
 | iterators | ` Iterators and the for...of loop ` | widely | 2015 | ❌ | - | - | Meta feature |
-| javascript | ` JavaScript (initial core language support) ` | widely | 2015 | ✅ | ` typed ` | 5 | - |
+| javascript | ` JavaScript (initial core language support) ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 13 | - |
 | json | ` JSON ` | widely | 2015 | ✅ | ` safe ` | 2 | - |
 | json-raw | ` JSON source text access ` | newly | 2025 | ✅ | ` safe ` | 2 | - |
-| map | ` Map (initial support) ` | widely | 2015 | ✅ | ` typed ` | 10 | - |
+| map | ` Map (initial support) ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 11 | - |
 | math-sum-precise | ` Math.sumPrecise() ` | newly | 2026 | ✅ | - | 0 | - |
-| number | ` Math and numbers ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 62 | - |
+| number | ` Math and numbers ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 63 | - |
 | object-hasown | ` Object.hasOwn() ` | widely | 2022 | ✅ | ` safe ` | 1 | - |
-| object-object | ` Object ` | widely | 2015 | ✅ | ` safe ` | 27 | - |
-| promise | ` Promise (initial support) ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 6 | - |
+| object-object | ` Object ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 28 | - |
+| promise | ` Promise (initial support) ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 7 | - |
 | promise-allsettled | ` Promise.allSettled() ` | widely | 2020 | ✅ | ` safe ` | 1 | - |
-| promise-any | ` Promise.any() ` | widely | 2020 | ✅ | ` safe `, ` typed ` | 2 | - |
+| promise-any | ` Promise.any() ` | widely | 2020 | ✅ | ` safe `, ` typed ` | 3 | - |
 | promise-finally | ` Promise finally() ` | widely | 2018 | ✅ | ` typed ` | 1 | - |
 | promise-try | ` Promise.try() ` | newly | 2025 | ✅ | ` safe ` | 1 | - |
 | promise-withresolvers | ` Promise.withResolvers() ` | widely | 2024 | ✅ | ` safe ` | 1 | - |
 | proto | ` __proto__ ` | limited | - | ✅ | - | 0 | - |
-| proxy-reflect | ` Proxy and Reflect ` | widely | 2016 | ✅ | ` safe ` | 14 | - |
-| regexp | ` Regular expressions ` | widely | 2015 | ✅ | ` typed ` | 14 | - |
+| proxy-reflect | ` Proxy and Reflect ` | widely | 2016 | ✅ | ` safe ` | 16 | - |
+| regexp | ` Regular expressions ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 15 | - |
 | regexp-compile | ` RegExp compile() ` | limited | - | ✅ | ` typed ` | 1 | - |
 | regexp-escape | ` RegExp.escape() ` | newly | 2025 | ✅ | ` safe ` | 1 | - |
-| regexp-static-properties | ` RegExp static properties ` | limited | - | ✅ | ` safe ` | 5 | - |
+| regexp-static-properties | ` RegExp static properties ` | limited | - | ✅ | ` safe ` | 19 | - |
 | resizable-buffers | ` Resizable buffers ` | newly | 2024 | ✅ | ` safe `, ` typed ` | 8 | - |
 | serializable-errors | ` Serializable errors ` | limited | - | ❌ | - | - | Structured clone semantics — not static-detectable |
-| set | ` Set (initial support) ` | widely | 2015 | ✅ | ` typed ` | 9 | - |
+| set | ` Set (initial support) ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 10 | - |
 | set-methods | ` Set methods ` | newly | 2024 | ✅ | ` typed ` | 7 | - |
-| shared-memory | ` SharedArrayBuffer and Atomics ` | widely | 2021 | ✅ | ` safe `, ` typed ` | 14 | - |
+| shared-memory | ` SharedArrayBuffer and Atomics ` | widely | 2021 | ✅ | ` safe `, ` typed ` | 15 | - |
 | stable-array-sort | ` Stable array sort ` | widely | 2020 | ❌ | - | - | Semantics not AST-detectable (stable behavior) |
 | string-at | ` String at() ` | widely | 2022 | ✅ | ` typed ` | 1 | - |
 | string-codepoint | ` String codePointAt() and fromCodePoint() ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 2 | - |
@@ -733,15 +750,29 @@
 | string-trim-leftright | ` String trimLeft() and trimRight() ` | limited | - | ✅ | ` typed ` | 2 | - |
 | string-trim-startend | ` String trimStart() and trimEnd() ` | widely | 2020 | ✅ | ` typed ` | 2 | - |
 | string-wellformed | ` String isWellFormed() and toWellFormed() ` | widely | 2023 | ✅ | ` typed ` | 2 | - |
-| strings | ` String (initial support) ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 18 | - |
-| symbol | ` Symbol ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 14 | - |
-| temporal | ` Temporal ` | limited | - | ✅ | ` safe `, ` typed ` | 10 | - |
+| strings | ` String (initial support) ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 19 | - |
+| symbol | ` Symbol ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 16 | - |
+| temporal | ` Temporal ` | limited | - | ✅ | ` safe `, ` typed ` | 234 | - |
 | transferable-arraybuffer | ` Transferable ArrayBuffer ` | widely | 2024 | ✅ | ` typed ` | 3 | Transfer semantics — not static-detectable |
-| typed-array-iteration-methods | ` Typed array iteration methods ` | widely | 2016 | ✅ | ` typed ` | 99 | - |
-| typed-array-iterators | ` Typed array iterators ` | widely | 2016 | ✅ | ` typed ` | 33 | - |
-| typed-arrays | ` Typed arrays (initial support) ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 22 | - |
+| typed-array-iteration-methods | ` Typed array iteration methods ` | widely | 2016 | ✅ | ` typed ` | 108 | - |
+| typed-array-iterators | ` Typed array iterators ` | widely | 2016 | ✅ | ` typed ` | 36 | - |
+| typed-arrays | ` Typed arrays (initial support) ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 189 | - |
 | uint8array-base64-hex | ` Uint8Array base64 and hex conversion ` | newly | 2025 | ✅ | ` safe `, ` typed ` | 6 | - |
 | weak-references | ` Weak references ` | widely | 2021 | ✅ | ` safe `, ` typed ` | 5 | - |
-| weakmap | ` WeakMap ` | widely | 2015 | ✅ | ` typed ` | 4 | - |
-| weakset | ` WeakSet ` | widely | 2015 | ✅ | ` typed ` | 3 | - |
+| weakmap | ` WeakMap ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 5 | - |
+| weakset | ` WeakSet ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 4 | - |
 | with | ` with ` | limited | - | ✅ | ` safe ` | 1 | - |
+
+## JavaScript compatibility keys without a check
+
+A feature can group several compatibility keys. The rule can report 771 of the 883 JavaScript keys that a Baseline target can exclude. It does not report these:
+
+| Reason | Keys |
+| --- | --- |
+| The engine decides this. The source is the same with and without support. | ` builtins.Function.length.configurable_true `, ` builtins.Function.name.configurable_true `, ` builtins.Function.name.inferred_names `, ` builtins.Function.toString.toString_revision `, ` functions.method_definitions.generator_methods_not_constructable `, ` builtins.Intl.DateTimeFormat.DateTimeFormat.IntlLegacyConstructedSymbol `, ` builtins.Intl.NumberFormat.NumberFormat.IntlLegacyConstructedSymbol `, ` statements.for_of.closing_iterators `, ` builtins.JSON.json_superset `, ` builtins.JSON.stringify.well_formed_stringify `, ` builtins.Promise.incumbent_settings_object_tracking `, ` builtins.AggregateError.serializable_object `, ` builtins.RegExp.global.prototype_accessor `, ` builtins.RegExp.ignoreCase.prototype_accessor `, ` builtins.RegExp.multiline.prototype_accessor `, ` builtins.RegExp.source.escaping `, ` builtins.RegExp.source.prototype_accessor `, ` builtins.RegExp.toString.escaping `, ` operators.import.http_errors_not_cached `, ` statements.import.http_errors_not_cached `, ` builtins.Error.serializable_object `, ` builtins.EvalError.serializable_object `, ` builtins.RangeError.serializable_object `, ` builtins.ReferenceError.serializable_object `, ` builtins.SyntaxError.serializable_object `, ` builtins.TypeError.serializable_object `, ` builtins.URIError.serializable_object `, ` builtins.Atomics.Atomic_operations_on_non_shared_buffers `, ` builtins.Array.sort.stable_sorting `, ` builtins.Symbol.toStringTag.dom_objects ` |
+| This depends on where the module runs, which one file does not show. | ` statements.import.worklet_support `, ` statements.import.service_worker_support `, ` operators.import.worker_support `, ` statements.import.worker_support ` |
+| The language calls this method. Code that names its symbol is reported for `Symbol`. | ` builtins.Array.@@iterator `, ` builtins.AsyncIterator.@@asyncIterator `, ` builtins.Date.@@toPrimitive `, ` builtins.AsyncDisposableStack.@@asyncDispose `, ` builtins.AsyncIterator.@@asyncDispose `, ` builtins.DisposableStack.@@dispose `, ` builtins.Iterator.@@dispose `, ` builtins.Function.@@hasInstance `, ` functions.arguments.@@iterator `, ` builtins.Intl.Segments.@@iterator `, ` builtins.Iterator.@@iterator `, ` builtins.Map.@@iterator `, ` builtins.Map.@@species `, ` builtins.Promise.@@species `, ` builtins.RegExp.@@match `, ` builtins.RegExp.@@matchAll `, ` builtins.RegExp.@@replace `, ` builtins.RegExp.@@search `, ` builtins.RegExp.@@species `, ` builtins.RegExp.@@split `, ` builtins.Set.@@species `, ` builtins.Array.@@species `, ` builtins.Symbol.@@toPrimitive `, ` builtins.TypedArray.@@iterator `, ` builtins.ArrayBuffer.@@species `, ` builtins.TypedArray.@@species ` |
+| This is an interface that a program implements, with no name to refer to. | ` builtins.AsyncIterator ` |
+| Not checked yet: the key is about an argument of an older method or constructor. | ` builtins.Date.UTC.optional_monthIndex `, ` builtins.Array.toLocaleString.locales_parameter `, ` builtins.Array.toLocaleString.options_parameter `, ` builtins.Date.toLocaleDateString.iana_time_zone_names `, ` builtins.Date.toLocaleDateString.locales_parameter `, ` builtins.Date.toLocaleDateString.options_parameter `, ` builtins.Date.toLocaleString.iana_time_zone_names `, ` builtins.Date.toLocaleString.locales_parameter `, ` builtins.Date.toLocaleString.options_parameter `, ` builtins.Date.toLocaleTimeString.iana_time_zone_names `, ` builtins.Date.toLocaleTimeString.locales_parameter `, ` builtins.Date.toLocaleTimeString.options_parameter `, ` builtins.Intl.DateTimeFormat.DateTimeFormat.options_parameter.options_timeZoneName_parameter.extended_values `, ` builtins.Intl.NumberFormat.NumberFormat.options_parameter.options_signDisplay_parameter.negative `, ` builtins.Intl.NumberFormat.NumberFormat.options_parameter.options_useGrouping_parameter.string_values `, ` builtins.Intl.NumberFormat.format.number_parameter-string_decimal `, ` builtins.Number.toLocaleString.locales_parameter `, ` builtins.Number.toLocaleString.options_parameter `, ` builtins.String.localeCompare.locales_parameter `, ` builtins.String.localeCompare.options_parameter `, ` builtins.String.toLocaleLowerCase.locales_parameter `, ` builtins.String.toLocaleUpperCase.locales_parameter `, ` builtins.Intl.PluralRules.PluralRules.options_parameter `, ` builtins.Float32Array.Float32Array.constructor_without_parameters `, ` builtins.Float32Array.Float32Array.iterable_allowed `, ` builtins.Float64Array.Float64Array.constructor_without_parameters `, ` builtins.Float64Array.Float64Array.iterable_allowed `, ` builtins.Int16Array.Int16Array.constructor_without_parameters `, ` builtins.Int16Array.Int16Array.iterable_allowed `, ` builtins.Int32Array.Int32Array.constructor_without_parameters `, ` builtins.Int32Array.Int32Array.iterable_allowed `, ` builtins.Int8Array.Int8Array.constructor_without_parameters `, ` builtins.Int8Array.Int8Array.iterable_allowed `, ` builtins.TypedArray.constructor_without_parameters `, ` builtins.TypedArray.iterable_in_constructor `, ` builtins.Uint16Array.Uint16Array.constructor_without_parameters `, ` builtins.Uint16Array.Uint16Array.iterable_allowed `, ` builtins.Uint32Array.Uint32Array.constructor_without_parameters `, ` builtins.Uint32Array.Uint32Array.iterable_allowed `, ` builtins.Uint8Array.Uint8Array.constructor_without_parameters `, ` builtins.Uint8Array.Uint8Array.iterable_allowed `, ` builtins.Uint8ClampedArray.Uint8ClampedArray.constructor_without_parameters `, ` builtins.Uint8ClampedArray.Uint8ClampedArray.iterable_allowed `, ` builtins.FinalizationRegistry.register.symbol_as_target `, ` builtins.FinalizationRegistry.unregister.symbol_as_target `, ` builtins.WeakRef.WeakRef.symbol_as_target `, ` builtins.WeakMap.symbol_as_keys `, ` builtins.WeakSet.symbol_as_keys ` |
+| Not checked yet: older engines accept this in sloppy mode with other semantics. | ` functions.block_level_functions ` |
+| Not checked yet: the data gives this a later date than the broader key we report. | ` statements.class `, ` operators.generator_function.trailing_comma ` |
