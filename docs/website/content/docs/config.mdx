@@ -92,6 +92,8 @@ export default defineConfig({
 });
 ```
 
+The name before the slash is the one that you registered in `plugins`. If you choose another name, extend the preset by name, because every other form refers to `baseline-js`.
+
 To set options, call the preset inside `extends`, for example `baselineJs.configs.recommended({ level: 'warn' })`.
 A `files` key beside `extends` can only narrow a preset. To add `mts` and `cts` files, spread the preset as in the `recommended-ts` tab.
 

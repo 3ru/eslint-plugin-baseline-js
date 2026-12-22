@@ -141,4 +141,9 @@ describe("plugin configs", () => {
     expect(await rulesOf(file, byName)).toEqual(rules);
     expect(extend(plugin.configs[name])).toEqual(byName);
   });
+
+  it.each(usages)("extends finds %s under another plugin name", async (name, file) => {
+    const config = defineConfig({ plugins: { compat: plugin }, extends: [`compat/${name}`] });
+    expect(await rulesOf(file, config)).toHaveProperty(["compat/use-baseline"]);
+  });
 });

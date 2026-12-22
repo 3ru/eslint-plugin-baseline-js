@@ -29,6 +29,7 @@ export default {
   meta: {
     name: pkg.name,
     version: pkg.version,
+    namespace: "baseline-js",
   },
   rules,
   configs,
