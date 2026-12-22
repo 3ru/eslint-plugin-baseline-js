@@ -101,7 +101,9 @@ location.assign(url.href);`,
       reason:
         "This version checks each item with has() and returns the same set of out-of-stock items.",
       code: `export function unavailable(cart: Set<string>, stock: Set<string>) {
-  return new Set(Array.from(cart).filter(item => !stock.has(item)));
+  return new Set(Array.from(cart).filter(function (item) {
+    return !stock.has(item);
+  }));
 }`,
     },
   },
