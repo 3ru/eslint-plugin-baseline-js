@@ -7,6 +7,7 @@ import type {
 import {
   getCallObjectArg,
   getCallStringArg,
+  getGlobalPath,
   getMethodOptions,
   getStaticMemberName,
   objectHasKey,
@@ -36,7 +37,7 @@ function matchesObjectArg(
 
 export function matchMethodCall(
   context: Rule.RuleContext,
-  typedMembers: TypedMemberResolver,
+  typedMembers: TypedMemberResolver | undefined,
   node: CallExpression,
   descriptor: CallMemberWithArgsDescriptor,
 ): Match | undefined {
@@ -68,7 +69,12 @@ export function matchMethodCall(
   )
     return;
 
-  if (!typedMembers.provesOwner(ownedMember, descriptor.iface)) return;
+  const path = getGlobalPath(context, ownedMember.object);
+  if (
+    !descriptor.globals?.some((global) => global === path) &&
+    !typedMembers?.provesOwner(ownedMember, descriptor.iface)
+  )
+    return;
 
   return { node, reference: callee };
 }

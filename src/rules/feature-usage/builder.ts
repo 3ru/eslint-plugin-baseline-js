@@ -125,7 +125,7 @@ export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Ru
       case "callStatic":
         return matchMemberCallee(context, node, descriptor.base);
       case "callMemberWithArgs":
-        return typedWebMembers && matchMethodCall(context, typedWebMembers, node, descriptor);
+        return matchMethodCall(context, typedWebMembers, node, descriptor);
     }
   }
 

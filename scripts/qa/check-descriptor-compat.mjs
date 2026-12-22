@@ -23,6 +23,14 @@ const TYPED_ARRAY_IFACES = new Set([
   "BigUint64Array",
 ]);
 
+// The one key for these options is named after the behavior, not after a method or an option.
+const CUSTOMIZED_BUILT_IN_KEY = "api.CustomElementRegistry.builtin_element_support";
+const CUSTOMIZED_BUILT_IN_CALLS = new Set([
+  "CustomElementRegistry.define",
+  "Document.createElement",
+  "Document.createElementNS",
+]);
+
 /** @param {Set<string>} keys @param {string} type */
 function hasEventKey(keys, type) {
   return [...keys].some((key) => parseEventKey(key)?.type === type);
@@ -73,7 +81,10 @@ function matchesApiDescriptor(desc, keys, feature) {
         (desc.prop.startsWith("on") && hasEventKey(keys, desc.prop.slice(2)))
       );
     case "callMemberWithArgs":
-      if (!desc.iface || desc.typedOnly !== true) return false;
+      if (!desc.iface || (desc.typedOnly !== true && !desc.globals?.length)) return false;
+      if (keys.has(CUSTOMIZED_BUILT_IN_KEY)) {
+        return CUSTOMIZED_BUILT_IN_CALLS.has(`${desc.iface}.${desc.prop}`);
+      }
       if ("group" in feature && feature.group?.includes("webgl-extensions")) {
         return (
           desc.iface === "WebGLRenderingContextBase" &&

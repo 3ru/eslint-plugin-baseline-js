@@ -113,7 +113,7 @@ export type GlobalPath = string;
 export interface CallMemberWithArgsDescriptor extends BaseDescriptor {
   kind: "callMemberWithArgs";
   iface: string;
-  typedOnly: true;
+  globals?: GlobalPath[];
   prop: string; // method name on the receiver, e.g. 'getContext', 'includes'
   stringArg?: { index: number; values: string[] };
   objectArg?: ObjectArg;
