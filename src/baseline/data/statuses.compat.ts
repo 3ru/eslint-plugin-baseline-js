@@ -3710,6 +3710,11 @@ const statuses: CompatStatusOverrides = {
       "baseline_low_date": "2016-09-20",
       "baseline_high_date": "2019-03-20"
     },
+    "api.indexedDB": {
+      "baseline": "high",
+      "baseline_low_date": "2015-07-29",
+      "baseline_high_date": "2018-01-29"
+    },
     "api.indexedDB.worker_support": {
       "baseline": "high",
       "baseline_low_date": "2016-09-20",
@@ -5486,6 +5491,11 @@ const statuses: CompatStatusOverrides = {
     },
     "api.WorkerNavigator.serviceWorker": {
       "baseline": false
+    },
+    "api.caches": {
+      "baseline": "high",
+      "baseline_low_date": "2018-04-12",
+      "baseline_high_date": "2020-10-12"
     },
     "api.caches.secure_context_required": {
       "baseline": "high",
@@ -8474,6 +8484,11 @@ const statuses: CompatStatusOverrides = {
       "baseline": "high",
       "baseline_low_date": "2020-01-15",
       "baseline_high_date": "2022-07-15"
+    },
+    "api.crypto": {
+      "baseline": "high",
+      "baseline_low_date": "2015-07-29",
+      "baseline_high_date": "2018-01-29"
     },
     "api.crypto.worker_support": {
       "baseline": "high",

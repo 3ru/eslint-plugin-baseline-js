@@ -16655,6 +16655,13 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "worker_support"
   },
   {
+    "featureId": "indexeddb",
+    "compatKey": "api.indexedDB",
+    "kind": "member",
+    "base": "window",
+    "prop": "indexedDB"
+  },
+  {
     "requiresLibraryDeclaration": true,
     "featureId": "indexeddb",
     "compatKey": "api.indexedDB.worker_support",
@@ -17523,6 +17530,13 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "Scheduling",
     "prop": "isInputPending"
+  },
+  {
+    "featureId": "is-secure-context",
+    "compatKey": "api.isSecureContext",
+    "kind": "member",
+    "base": "window",
+    "prop": "isSecureContext"
   },
   {
     "requiresLibraryDeclaration": true,
@@ -24079,6 +24093,13 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "getEntriesByType"
   },
   {
+    "featureId": "performance",
+    "compatKey": "api.performance",
+    "kind": "member",
+    "base": "window",
+    "prop": "performance"
+  },
+  {
     "requiresLibraryDeclaration": true,
     "featureId": "performance",
     "compatKey": "api.performance.worker_support",
@@ -26498,6 +26519,13 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "prioritychange_event"
   },
   {
+    "featureId": "scheduler",
+    "compatKey": "api.scheduler",
+    "kind": "member",
+    "base": "window",
+    "prop": "scheduler"
+  },
+  {
     "featureId": "scope",
     "compatKey": "api.CSSScopeRule.end",
     "kind": "instanceMember",
@@ -28562,6 +28590,13 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "WorkerNavigator",
     "prop": "serviceWorker"
+  },
+  {
+    "featureId": "service-workers",
+    "compatKey": "api.caches",
+    "kind": "member",
+    "base": "window",
+    "prop": "caches"
   },
   {
     "requiresLibraryDeclaration": true,
@@ -35601,6 +35636,13 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "code_param_enforces_trusted_types"
   },
   {
+    "featureId": "trusted-types",
+    "compatKey": "api.trustedTypes",
+    "kind": "member",
+    "base": "window",
+    "prop": "trustedTypes"
+  },
+  {
     "featureId": "ua-client-hints",
     "compatKey": "api.Navigator.userAgentData",
     "kind": "member",
@@ -38726,6 +38768,13 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "SubtleCrypto",
     "prop": "wrapKey"
+  },
+  {
+    "featureId": "web-cryptography",
+    "compatKey": "api.crypto",
+    "kind": "member",
+    "base": "window",
+    "prop": "crypto"
   },
   {
     "requiresLibraryDeclaration": true,

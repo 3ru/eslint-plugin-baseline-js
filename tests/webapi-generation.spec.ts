@@ -108,6 +108,17 @@ describe("Web API generation: audited global operations", () => {
   ])("[%s] ignores a call of a name that is not a function: %s", async (featureId, code) => {
     expect(await lint(code, featureId)).toEqual([]);
   });
+
+  it.each([
+    ["is-secure-context", "api.isSecureContext", "window.isSecureContext;"],
+    ["indexeddb", "api.indexedDB", "self.indexedDB.open('store');"],
+    ["trusted-types", "api.trustedTypes", "globalThis['trustedTypes']?.createPolicy('p', {});"],
+  ])("[%s] reports a global that windows and workers share: %s", async (featureId, key, code) => {
+    const messages = await lint(code, featureId, "safe", key);
+    expect(messages).toHaveLength(1);
+    expect(messages[0]).toContain(`Feature ID: ${featureId}.`);
+    expect(await lint(`function f(window, self, globalThis) { ${code} }`, featureId)).toEqual([]);
+  });
 });
 
 describe("Web API generation: static attributes", () => {
