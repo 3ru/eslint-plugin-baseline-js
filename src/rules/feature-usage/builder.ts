@@ -21,6 +21,7 @@ import {
   matchGlobalMember,
   matchMemberCallee,
 } from "./detectors/safe-core";
+import { canBeSymbol } from "./symbol-keys";
 import { createTypedMemberResolver } from "./typed-members";
 
 type CallDescriptor = CallGlobalDescriptor | CallStaticDescriptor | CallMemberWithArgsDescriptor;
@@ -33,6 +34,7 @@ export interface DescriptorIndex {
   readonly members: ReadonlyMap<string, readonly GlobalMemberDescriptor[]>;
   readonly instances: ReadonlySet<InstanceMemberDescriptor>;
   readonly properties: ReadonlySet<string>;
+  readonly hasSymbolMembers: boolean;
 }
 
 function add<T>(buckets: Map<string, T[]>, name: string, descriptor: T) {
@@ -75,7 +77,8 @@ export function indexDescriptors(descriptors: readonly Descriptor[]): Descriptor
         throw new Error(`Unsupported descriptor: ${JSON.stringify(descriptor satisfies never)}`);
     }
   }
-  return { calls, constructions, members, instances, properties };
+  const hasSymbolMembers = Array.from(properties).some((name) => name.startsWith("@@"));
+  return { calls, constructions, members, instances, properties, hasSymbolMembers };
 }
 
 export interface BuildOptions {
@@ -85,9 +88,17 @@ export interface BuildOptions {
 }
 
 export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Rule.RuleListener {
-  const { calls, constructions, members, instances, properties } = opt.descriptors;
+  const { calls, constructions, members, instances, properties, hasSymbolMembers } =
+    opt.descriptors;
   const services = opt.typed ? getTypedParserServices(context) : undefined;
   const typedMembers = services ? createTypedMemberResolver(services, context) : undefined;
+
+  function mayNameInstanceMember(node: MemberExpression, name: string | null) {
+    if (name !== null) return properties.has(name);
+    const { computed, property } = node;
+    if (!computed || property.type === "PrivateIdentifier") return false;
+    return hasSymbolMembers && canBeSymbol(property, context.sourceCode);
+  }
 
   function calleeName(callee: Node): string | null {
     const node = stripChain(callee);
@@ -149,12 +160,10 @@ export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Ru
     listeners.MemberExpression = (node) => {
       const name = getStaticMemberName(node, context.sourceCode);
       if (name !== null) reportMatches(node, members.get(name), matchMember);
-      if (!typedMembers) return;
-      if (name === null ? node.computed && properties.size > 0 : properties.has(name)) {
-        for (const descriptor of typedMembers.selectInstanceDescriptors(node)) {
-          if (instances.has(descriptor)) {
-            opt.onMatch({ node: node.property, reference: node, descriptor });
-          }
+      if (!typedMembers || !mayNameInstanceMember(node, name)) return;
+      for (const descriptor of typedMembers.selectInstanceDescriptors(node)) {
+        if (instances.has(descriptor)) {
+          opt.onMatch({ node: node.property, reference: node, descriptor });
         }
       }
     };

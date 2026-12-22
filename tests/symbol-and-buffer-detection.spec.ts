@@ -103,6 +103,24 @@ describe("well-known Symbol instance members", () => {
     ).toEqual(symbolFixtures.map(([, , id], index) => [index + 1, id]));
   });
 
+  it("reports a symbol key whichever kind of binding holds it", async () => {
+    const source = [
+      "declare const stream: ReadableStream;",
+      "let reassigned: typeof Symbol.asyncIterator = Symbol.asyncIterator;",
+      "stream[reassigned];",
+      "function read(key: typeof Symbol.asyncIterator) { return stream[key]; }",
+      "var assigned: typeof Symbol.asyncIterator;",
+      "assigned = Symbol.asyncIterator;",
+      "stream[assigned];",
+      "declare const rows: Record<string, number>[];",
+      "for (let index = 0; index < rows.length; index++) rows[index];",
+      "for (const name in rows[0]) rows[0][name];",
+      "function cell(name: string, index: number) { return rows[index][name] + rows[index + 1][name]; }",
+    ].join("\n");
+    const messages = await lintTyped(source, streamOptions);
+    expect(messages.map((message) => message.line)).toEqual([3, 4, 7]);
+  });
+
   it("preserves key identity through native aliases, inheritance, unions, merges and restatements", async () => {
     const source = [
       "stream[Symbol.asyncIterator];",
