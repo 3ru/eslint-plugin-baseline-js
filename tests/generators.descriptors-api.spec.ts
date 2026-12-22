@@ -117,7 +117,7 @@ it("classifies a root compat key by its Web IDL member", () => {
   });
   const classify = (key: string) => classifyWebApiCompatFeature(key, definitions);
   expect(classify("api.run")).toEqual([{ kind: "callGlobal", name: "run" }]);
-  expect(classify("api.store")).toEqual([]);
+  expect(classify("api.store")).toEqual([{ kind: "member", base: "window", prop: "store" }]);
   expect(classify("api.Store")).toEqual([]);
   expect(classify("api.StoreOptions")).toEqual([]);
 });

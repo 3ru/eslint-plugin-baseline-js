@@ -53,7 +53,7 @@ function matchesApiDescriptor(desc, keys, feature) {
       );
     case "member":
       if (desc.base === "window") {
-        return keys.has(`api.Window.${desc.prop}`);
+        return keys.has(`api.Window.${desc.prop}`) || keys.has(`api.${desc.prop}`);
       }
       if (desc.base === "navigator") {
         return keys.has(`api.Navigator.${desc.prop}`);

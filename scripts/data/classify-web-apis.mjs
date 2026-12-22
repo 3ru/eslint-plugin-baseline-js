@@ -178,8 +178,8 @@ export const LEGACY_FACTORY_COMPAT_KEYS = new Map([
 ]);
 
 /**
- * An `api.<name>` key is an interface, or a global that windows and workers share. Only an operation
- * among the shared globals is a function that code can call by name.
+ * An `api.<name>` key is an interface, or a global that windows and workers share. Only the shared
+ * globals are names that code can call or read as they are.
  * https://github.com/mdn/browser-compat-data/blob/main/docs/data-guidelines/api.md#global-apis
  *
  * @param {string} name
@@ -188,8 +188,10 @@ export const LEGACY_FACTORY_COMPAT_KEYS = new Map([
  */
 function classifySharedGlobal(name, definitions) {
   const scope = definitions.get("WindowOrWorkerGlobalScope");
-  if (!scope?.members.has(name) || scope.attributes.has(name)) return [];
-  return [{ kind: "callGlobal", name }];
+  if (!scope?.members.has(name)) return [];
+  return scope.attributes.has(name)
+    ? [{ kind: "member", base: "window", prop: name }]
+    : [{ kind: "callGlobal", name }];
 }
 
 /**
