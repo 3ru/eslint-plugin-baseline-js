@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { lintWithBaseline } from "./helpers";
-import { compatYearPolicyMessage, reportingPolicyForCompat } from "./utils/policy";
+import {
+  compatYearPolicyMessage,
+  reportingPolicyFor,
+  reportingPolicyForCompat,
+} from "./utils/policy";
 import { lintTypedSource } from "./utils/typed-fixture";
 
 const cases = [
@@ -155,6 +159,38 @@ describe("built-in constructors and static members", () => {
     expect(
       messages.flatMap(({ line, message }) => (message.startsWith("'Iterator' ") ? line : [])),
     ).toEqual([2]);
+  });
+});
+
+describe("Temporal", () => {
+  it("reports one use once, at the most specific member", async () => {
+    const lines = [
+      "Temporal.Now.instant();",
+      'Temporal.Duration.from("P1D");',
+      "new Temporal.Instant(0n);",
+      "class Span extends Temporal.Duration {}",
+      "Temporal.Now;",
+      "Temporal.PlainDate;",
+      'Temporal["Now"].timeZoneId();',
+    ];
+    const messages = await lintWithBaseline(
+      lines.join("\n"),
+      reportingPolicyFor("temporal"),
+      { sourceType: "module" },
+      { includeJsBuiltins: { preset: "safe" } },
+    );
+    const subjects = messages
+      .filter((message) => message.endsWith("Feature ID: temporal."))
+      .map((message) => message.split(" does not meet")[0]);
+    expect(subjects).toEqual([
+      "'Temporal.Now.instant'",
+      "'Temporal.Duration.from'",
+      "'Temporal.Instant'",
+      "'Temporal.Duration'",
+      "'Temporal.Now'",
+      "'Temporal'",
+      "'Temporal.Now.timeZoneId'",
+    ]);
   });
 });
 

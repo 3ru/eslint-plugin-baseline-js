@@ -367,6 +367,25 @@ describe("syntax keys", () => {
   });
 
   it.each([
+    ["Namespace re-exports", '«export * as shapes from "./shape.js";»'],
+    ["import.meta.resolve", '«import.meta.resolve»("./shape.js");'],
+  ])("reports one use once, as %s, when a target excludes a broader key too", (subject, use) => {
+    const { code, start, end } = readUse(use);
+    for (const parser of [undefined, typescript]) {
+      const reports = lint(code, BEFORE_BASELINE, parser).filter(({ message }) =>
+        message.endsWith("Feature ID: js-modules."),
+      );
+      expect(
+        reports.map(({ message, column, endColumn }) => [
+          message.split(" does not meet")[0],
+          column,
+          endColumn,
+        ]),
+      ).toEqual([[`'${subject}'`, start, end]]);
+    }
+  });
+
+  it.each([
     ["Lookbehind assertions", '«new RegExp("(?<=a)b")»;'],
     ["Regular expression modifiers", '«RegExp("(?i:a)")»;'],
     ["The RegExp v flag", '«new RegExp("a", "gv")»;'],

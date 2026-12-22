@@ -36,7 +36,7 @@ function moduleStatement(statement: WithParent<ModuleDeclaration>): Node | false
   return statement.parent.type === "Program" && statement;
 }
 
-/** The `import.meta.resolve` of a call. */
+/** The `import.meta.resolve` of a call, which has a newer key than `import.meta`. */
 function importMetaResolve(meta: WithParent<MetaProperty>): Node | false {
   const { parent: member } = meta;
   return (
@@ -197,17 +197,20 @@ const mapping: SyntaxMapping = {
       ImportDeclaration: moduleStatement,
       ExportNamedDeclaration: moduleStatement,
       ExportDefaultDeclaration: moduleStatement,
-      ExportAllDeclaration: moduleStatement,
+      ExportAllDeclaration: (statement) => !statement.exported && moduleStatement(statement),
     }),
     key(
       "javascript.operators.import",
       "Dynamic import",
       find({ ImportExpression: (request) => request }),
     ),
-    key("javascript.operators.import_meta", "import.meta", {
-      plugin: "es-x",
-      rule: "no-import-meta",
-    }),
+    key(
+      "javascript.operators.import_meta",
+      "import.meta",
+      find({
+        MetaProperty: (meta) => meta.meta.name === "import" && !importMetaResolve(meta) && meta,
+      }),
+    ),
     key(
       "javascript.operators.import_meta.resolve",
       "import.meta.resolve",
