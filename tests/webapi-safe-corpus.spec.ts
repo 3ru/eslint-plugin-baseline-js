@@ -6,7 +6,10 @@ import builtinDescriptors from "../src/baseline/data/descriptors.jsbi";
 import type { Descriptor } from "../src/baseline/types";
 import { buildListeners, indexDescriptors } from "../src/rules/feature-usage/builder";
 
-type SafeDescriptor = Exclude<Descriptor, { kind: "instanceMember" | "callMemberWithArgs" }>;
+type SafeDescriptor = Exclude<
+  Descriptor,
+  { kind: "instanceMember" | "callMemberWithArgs" | "event" }
+>;
 const roots = ["window", "globalThis", "self"];
 
 function argumentsFor(descriptor: SafeDescriptor, computed = false): string {
@@ -100,7 +103,10 @@ describe("safe descriptor AST corpus", () => {
     const linter = new Linter();
     const safe = descriptors.filter(
       (d): d is SafeDescriptor =>
-        d.kind !== "instanceMember" && d.kind !== "callMemberWithArgs" && !d.typedOnly,
+        d.kind !== "instanceMember" &&
+        d.kind !== "callMemberWithArgs" &&
+        d.kind !== "event" &&
+        !d.typedOnly,
     );
     expect(safe.length).toBeGreaterThan(0);
     for (const descriptor of safe) {

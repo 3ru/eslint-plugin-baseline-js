@@ -115,7 +115,7 @@ export type CountShares = Record<string, number>;
 export type Profile = z.infer<typeof ProfileSchema>;
 
 /** Descriptor kinds that have an untyped one-line sample. */
-export type UntypedKind = Exclude<DescriptorKind, "instanceMember">;
+export type UntypedKind = Exclude<DescriptorKind, "instanceMember" | "event">;
 
 /** bench/synth-snippets.json as written: one tuple per snippet. */
 export type SnippetsFile = z.input<typeof SnippetsFileSchema>;

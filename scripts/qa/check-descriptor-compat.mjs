@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { features as wfFeatures } from "web-features";
+import { parseEventKey } from "../data/classify-events.mjs";
 import { classifyWindowMember, LEGACY_FACTORY_COMPAT_KEYS } from "../data/classify-web-apis.mjs";
 
 /** @typedef {import("../../src/baseline/types").GeneratedDescriptor} GeneratedDescriptor */
@@ -21,6 +22,11 @@ const TYPED_ARRAY_IFACES = new Set([
   "BigInt64Array",
   "BigUint64Array",
 ]);
+
+/** @param {Set<string>} keys @param {string} type */
+function hasEventKey(keys, type) {
+  return [...keys].some((key) => parseEventKey(key)?.type === type);
+}
 
 /** @param {string} pathFromRoot @returns {GeneratedDescriptor[]} */
 function parseGeneratedDescriptorFile(pathFromRoot) {
@@ -51,6 +57,8 @@ function matchesApiDescriptor(desc, keys, feature) {
         keys.has(`api.${desc.base}.${desc.prop}_static`) ||
         keys.has(`api.${desc.base}.${desc.prop}`)
       );
+    case "event":
+      return hasEventKey(keys, desc.type);
     case "member":
       if (desc.base === "window") {
         return keys.has(`api.Window.${desc.prop}`) || keys.has(`api.${desc.prop}`);
@@ -60,7 +68,10 @@ function matchesApiDescriptor(desc, keys, feature) {
       }
       return keys.has(`api.${desc.base}.${desc.prop}`);
     case "instanceMember":
-      return keys.has(`api.${desc.iface}.${desc.prop}`);
+      return (
+        keys.has(`api.${desc.iface}.${desc.prop}`) ||
+        (desc.prop.startsWith("on") && hasEventKey(keys, desc.prop.slice(2)))
+      );
     case "callMemberWithArgs":
       if (!desc.iface || desc.typedOnly !== true) return false;
       if ("group" in feature && feature.group?.includes("webgl-extensions")) {
@@ -189,7 +200,12 @@ function main() {
     if (feature.kind !== "feature") continue;
     for (const key of feature.compat_features ?? []) {
       const parts = key.split(".");
-      if (parts.length === 3 && parts[0] === "api" && parts[1] === "Window") {
+      if (
+        parts.length === 3 &&
+        parts[0] === "api" &&
+        parts[1] === "Window" &&
+        !parseEventKey(key)
+      ) {
         if (!classifyWindowMember(parts[2])) {
           throw new Error(
             `Unreviewed Window compat key: ${key}; classify it in classify-web-apis.mjs`,

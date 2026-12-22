@@ -72,6 +72,14 @@ const DescriptorSchema = z.discriminatedUnion("kind", [
     name: z.string(),
     objectArg: ObjectArgSchema,
   }),
+  z.strictObject({
+    ...common,
+    kind: z.literal("event"),
+    iface: z.string(),
+    type: z.string(),
+    globals: z.array(z.string()).exactOptional(),
+    handler: z.literal(true).exactOptional(),
+  }),
 ]) satisfies z.ZodType<GeneratedDescriptor>;
 
 const DescriptorsSchema = z.array(DescriptorSchema);
@@ -192,6 +200,10 @@ export function listenerBuckets(list: readonly BenchDescriptor[]): ListenerBucke
       case "instanceMember":
         add(buckets.typedMembers, d.prop, d);
         break;
+      case "event":
+        add(buckets.calls, "addEventListener", d);
+        if (d.handler) add(buckets.members, `on${d.type}`, d);
+        break;
       default:
         throw new Error(`unsupported descriptor ${JSON.stringify(d satisfies never)}`);
     }
@@ -206,6 +218,10 @@ export function globalBaseNames(list: readonly BenchDescriptor[]): Set<string> {
 
   for (const d of list) {
     if ("base" in d) names.add(d.base);
+
+    if ("globals" in d) {
+      for (const path of d.globals ?? []) names.add(path.split(".", 1).join(""));
+    }
 
     if (d.kind === "callGlobal" || d.kind === "newIdent" || d.kind === "newWithOptions") {
       names.add(d.name);

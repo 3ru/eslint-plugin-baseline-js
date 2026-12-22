@@ -58,6 +58,8 @@ export function descriptorSubject(descriptor: Descriptor): string {
         : descriptor.prop;
       return `The '${member}' member of ${descriptor.iface} instances`;
     }
+    case "event":
+      return `The '${descriptor.type}' event on ${descriptor.iface}`;
     case "callMemberWithArgs":
     case "newWithOptions":
       return callSubject(descriptor);

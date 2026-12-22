@@ -138,7 +138,9 @@ For TypeScript, use `recommended-ts` and configure the parser as shown in [Quick
 Check the [coverage report](/docs/meta/coverage) for a matching rule or descriptor.
 The rule can resolve [fixed string keys](/docs/config#feature-detection) in brackets. It skips keys computed at runtime and can miss calls through aliases. Bare Window attribute reads and bare Window function references are also outside the current detectors. For example, `window.cookieStore` has a descriptor, while `cookieStore` alone does not.
 
-Event names in `addEventListener(...)` or handler assignments such as `onbeforeunload` do not have general detection. Option values and behavioral subfeatures need their own descriptors.
+An event name in `addEventListener(...)` must be a string literal, and the receiver must be a browser object. That is a global such as `window`, `document`, or `document.body`, or a value whose type is a browser interface. The rule skips a class or interface that your project declares, such as a custom element, because it can dispatch its own event with the same name. It checks handler properties such as `onbeforeunload` like other members.
+
+Option values and behavioral subfeatures need their own descriptors.
 
 For instance checks, the object's type must identify a native interface and include the member.
 If you replace TypeScript's DOM types with `@types/web`, set `"libReplacement": true` in `tsconfig.json`. TypeScript 6 ignores the replacement without it.

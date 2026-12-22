@@ -4,6 +4,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseAll } from "@webref/idl";
 import { features as wfFeatures } from "web-features";
+import { createEventClassifier, parseEventKey } from "./classify-events.mjs";
 import { classifyJsBuiltinCompatFeature } from "./classify-js-builtins.mjs";
 import { classifyWebApiCompatFeature } from "./classify-web-apis.mjs";
 import { buildCompatStatusOverrides, canonicalizeDescriptors } from "./descriptor-status.mjs";
@@ -18,7 +19,6 @@ const apiDescs = [];
 const jsbiDescs = [];
 
 const webIdl = await parseAll();
-const definitions = readDefinitions(webIdl);
 const htmlConstructors = new Set();
 for (const definition of Object.values(webIdl).flat()) {
   if (definition.type !== "interface") continue;
@@ -32,6 +32,12 @@ for (const definition of Object.values(webIdl).flat()) {
   }
 }
 
+const definitions = readDefinitions(webIdl);
+const classifyEvent = createEventClassifier(
+  definitions,
+  Object.values(wfFeatures).flatMap((f) => (f.kind === "feature" ? (f.compat_features ?? []) : [])),
+);
+
 for (const [id, f] of Object.entries(wfFeatures)) {
   if (f.kind !== "feature") continue;
   const cfs = Array.isArray(f.compat_features) ? f.compat_features : [];
@@ -39,7 +45,10 @@ for (const [id, f] of Object.entries(wfFeatures)) {
 
   // Web API (api.*)
   for (const key of cfs) {
-    for (const pattern of classifyWebApiCompatFeature(key, definitions)) {
+    const patterns = parseEventKey(key)
+      ? classifyEvent(key)
+      : classifyWebApiCompatFeature(key, definitions);
+    for (const pattern of patterns) {
       if (pattern.kind === "newIdent" && htmlConstructors.has(pattern.name)) continue;
       apiDescs.push({ featureId: id, compatKey: key, ...pattern });
     }

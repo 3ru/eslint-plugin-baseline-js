@@ -153,6 +153,13 @@ function untypedCandidate(d: BenchDescriptor): Candidate | null {
       return of(d.kind, `new ${d.name}(${parts.join(", ")});`, [d.name]);
     }
 
+    case "event": {
+      // A listener call would report `addEventListener` too, and a snippet reports exactly once.
+      const path = d.handler && d.globals?.find((global) => !global.includes("."));
+
+      return path ? of("member", `void ${path}.on${d.type};`, [path]) : null;
+    }
+
     case "instanceMember":
     case "callMemberWithArgs":
       return null;

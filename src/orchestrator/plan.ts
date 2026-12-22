@@ -10,7 +10,11 @@ import {
   type Detector,
   parseRuleOptions,
 } from "../config";
-import { type DescriptorIndex, indexDescriptors } from "../rules/feature-usage/builder";
+import {
+  type BuildOptions,
+  type DescriptorIndex,
+  indexDescriptors,
+} from "../rules/feature-usage/builder";
 import { resolveDelegateRule } from "../utils/delegate-resolver";
 
 interface Delegate {
@@ -25,7 +29,7 @@ export interface RulePlan {
   readonly mappedFeatureIds: ReadonlySet<string>;
   readonly descriptors: DescriptorIndex;
   readonly beyondBaseline: ReadonlySet<Descriptor>;
-  readonly typed: boolean;
+  readonly typed: BuildOptions["typed"];
   readonly ignoresNodeType: (nodeType: string) => boolean;
 }
 
@@ -90,7 +94,7 @@ function compilePlan(options: CommonRuleOptions, typesAvailable: boolean): RuleP
       candidates.filter((d) => beyondBaseline.has(d) || mappedFeatureIds.has(d.featureId)),
     ),
     beyondBaseline,
-    typed: typedWeb || typedJs,
+    typed: typedWeb || typedJs ? { webApis: typedWeb } : undefined,
     ignoresNodeType,
   };
 }

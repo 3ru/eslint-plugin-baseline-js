@@ -38,7 +38,8 @@ export type DescriptorKind =
   | "member"
   | "instanceMember"
   | "callMemberWithArgs"
-  | "newWithOptions";
+  | "newWithOptions"
+  | "event";
 
 export interface BaseDescriptor {
   featureId: string; // web-features ID (e.g. 'abortsignal-any')
@@ -91,7 +92,8 @@ export type Descriptor =
   | MemberDescriptor
   | InstanceMemberDescriptor
   | CallMemberWithArgsDescriptor
-  | NewWithOptionsDescriptor;
+  | NewWithOptionsDescriptor
+  | EventDescriptor;
 
 export interface InstanceMemberDescriptor extends BaseDescriptor {
   kind: "instanceMember";
@@ -100,6 +102,13 @@ export interface InstanceMemberDescriptor extends BaseDescriptor {
   requiresLibraryDeclaration?: true;
   ownProperty?: true;
 }
+
+/**
+ * An expression that needs no types to be an instance of the descriptor's interface, as long as
+ * nothing shadows its first name, e.g. 'document.body'. 'self' stands for the running scope, so an
+ * event lists it only when no other scope can hear the same event.
+ */
+export type GlobalPath = string;
 
 export interface CallMemberWithArgsDescriptor extends BaseDescriptor {
   kind: "callMemberWithArgs";
@@ -115,6 +124,14 @@ export interface NewWithOptionsDescriptor extends BaseDescriptor {
   kind: "newWithOptions";
   name: string; // e.g. 'Worker', 'SharedWorker', 'TransformStream'
   objectArg: ObjectArg;
+}
+
+export interface EventDescriptor extends BaseDescriptor {
+  kind: "event";
+  iface: string; // interface of the objects that hear the event, e.g. 'Element'
+  type: string; // e.g. 'scrollend'
+  globals?: GlobalPath[];
+  handler?: true; // the globals also have an `on<type>` attribute
 }
 
 export interface ObjectArg {

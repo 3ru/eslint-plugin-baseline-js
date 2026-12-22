@@ -7,6 +7,7 @@ import type {
   ObjectExpression,
   Property,
 } from "estree";
+import type { GlobalPath } from "../baseline/types";
 
 export function isWithScopeActive(sourceCode: SourceCode, scope: Scope.Scope, node: Node): boolean {
   if (scope.type !== "with") return false;
@@ -119,6 +120,28 @@ export function isGlobalBaseNotShadowed(
 ): boolean {
   const root = globalBaseRoot(node, baseName, context.sourceCode);
   return root !== null && isGlobalNotShadowed(context, root, reference);
+}
+
+/**
+ * The path of an expression that starts at a global, without the global object in front of it:
+ * `document.body` for `window.document.body`. The global object itself is `window`, or `self` when
+ * the name can also mean a worker's scope.
+ */
+export function getGlobalPath(context: Rule.RuleContext, node: Node): GlobalPath | null {
+  const path: string[] = [];
+  let current = stripChain(node);
+  while (current.type === "MemberExpression") {
+    const name = getStaticMemberName(current, context.sourceCode);
+    if (name === null) return null;
+    path.unshift(name);
+    current = stripChain(current.object);
+  }
+  if (current.type !== "Identifier" || !isGlobalNotShadowed(context, current.name, node))
+    return null;
+  path.unshift(current.name);
+  const start = path.findIndex((name) => !GLOBAL_OBJECT_NAMES.has(name));
+  if (start >= 0) return path.slice(start).join(".");
+  return path.includes("window") ? "window" : "self";
 }
 
 export function getMemberPropertyNode(node: Node): Node | null {

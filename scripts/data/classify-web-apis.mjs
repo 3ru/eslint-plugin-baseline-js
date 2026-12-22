@@ -2,7 +2,7 @@
 /** @typedef {import("./web-idl-members.mjs").Definition} Definition */
 
 // Window operation names require explicit IDL evidence: compat keys do not
-// distinguish operations from attributes or event compatibility labels.
+// distinguish operations from attributes.
 // HTML: https://html.spec.whatwg.org/multipage/nav-history-apis.html#the-window-object
 // CSSOM: https://drafts.csswg.org/cssom/#extensions-to-the-window-interface
 // CSSOM View: https://drafts.csswg.org/cssom-view/#extensions-to-the-window-interface
@@ -103,48 +103,10 @@ const WINDOW_ATTRIBUTES = new Set([
   "window",
 ]);
 
-const WINDOW_EVENTS = new Set([
-  "appinstalled_event",
-  "beforeinstallprompt_event",
-  "beforeunload_event",
-  "devicemotion_event",
-  "deviceorientation_event",
-  "deviceorientationabsolute_event",
-  "gamepadconnected_event",
-  "gamepaddisconnected_event",
-  "hashchange_event",
-  "popstate_event",
-  "languagechange_event",
-  "storage_event",
-  "messageerror_event",
-  "offline_event",
-  "online_event",
-  "pagehide_event",
-  "pageshow_event",
-  "message_event",
-  "afterprint_event",
-  "beforeprint_event",
-  "scrollsnapchange_event",
-  "scrollsnapchanging_event",
-  "pagereveal_event",
-  "pageswap_event",
-  "vrdisplayactivate_event",
-  "vrdisplayconnect_event",
-  "vrdisplaydeactivate_event",
-  "vrdisplaydisconnect_event",
-  "vrdisplaypresentchange_event",
-  "blur_event",
-  "error_event",
-  "focus_event",
-  "load_event",
-  "resize_event",
-]);
-
 /** @param {string} prop */
 export function classifyWindowMember(prop) {
   if (WINDOW_OPERATIONS.has(prop)) return "operation";
   if (WINDOW_ATTRIBUTES.has(prop)) return "attribute";
-  if (WINDOW_EVENTS.has(prop)) return "event";
   return null;
 }
 

@@ -5,6 +5,7 @@ import type {
   CallMemberWithArgsDescriptor,
   CallStaticDescriptor,
   Descriptor,
+  EventDescriptor,
   InstanceMemberDescriptor,
   MemberDescriptor,
   NewIdentDescriptor,
@@ -14,24 +15,28 @@ import type {
 } from "../../baseline/types";
 import { getStaticMemberName, stripChain } from "../../util/ast";
 import { getTypedParserServices } from "../../util/typed-parser-services";
+import { matchEventHandler, matchEventListener } from "./detectors/events";
 import { matchConstructorOptions, matchMethodCall } from "./detectors/safe-args";
 import {
+  type DescriptorMatch,
   type Match,
   matchGlobalCallee,
   matchGlobalMember,
   matchMemberCallee,
 } from "./detectors/safe-core";
+import { createPlatformReceivers } from "./platform-receivers";
 import { canBeSymbol } from "./symbol-keys";
 import { createTypedMemberResolver } from "./typed-members";
 
 type CallDescriptor = CallGlobalDescriptor | CallStaticDescriptor | CallMemberWithArgsDescriptor;
 type ConstructionDescriptor = NewIdentDescriptor | NewMemberDescriptor | NewWithOptionsDescriptor;
-type GlobalMemberDescriptor = MemberDescriptor | StaticMemberDescriptor;
+type GlobalMemberDescriptor = MemberDescriptor | StaticMemberDescriptor | EventDescriptor;
 
 export interface DescriptorIndex {
   readonly calls: ReadonlyMap<string, readonly CallDescriptor[]>;
   readonly constructions: ReadonlyMap<string, readonly ConstructionDescriptor[]>;
   readonly members: ReadonlyMap<string, readonly GlobalMemberDescriptor[]>;
+  readonly events: ReadonlyMap<string, readonly EventDescriptor[]>;
   readonly instances: ReadonlySet<InstanceMemberDescriptor>;
   readonly properties: ReadonlySet<string>;
   readonly hasSymbolMembers: boolean;
@@ -47,6 +52,7 @@ export function indexDescriptors(descriptors: readonly Descriptor[]): Descriptor
   const calls = new Map<string, CallDescriptor[]>();
   const constructions = new Map<string, ConstructionDescriptor[]>();
   const members = new Map<string, GlobalMemberDescriptor[]>();
+  const events = new Map<string, EventDescriptor[]>();
   const instances = new Set<InstanceMemberDescriptor>();
   const properties = new Set<string>();
   for (const descriptor of descriptors) {
@@ -69,6 +75,10 @@ export function indexDescriptors(descriptors: readonly Descriptor[]): Descriptor
       case "staticMember":
         add(members, descriptor.prop, descriptor);
         break;
+      case "event":
+        add(events, descriptor.type, descriptor);
+        if (descriptor.handler) add(members, `on${descriptor.type}`, descriptor);
+        break;
       case "instanceMember":
         instances.add(descriptor);
         properties.add(descriptor.prop);
@@ -78,20 +88,23 @@ export function indexDescriptors(descriptors: readonly Descriptor[]): Descriptor
     }
   }
   const hasSymbolMembers = Array.from(properties).some((name) => name.startsWith("@@"));
-  return { calls, constructions, members, instances, properties, hasSymbolMembers };
+  return { calls, constructions, members, events, instances, properties, hasSymbolMembers };
 }
 
 export interface BuildOptions {
   descriptors: DescriptorIndex;
-  onMatch: (match: Match & { readonly descriptor: Descriptor }) => void;
-  typed?: boolean;
+  onMatch: (match: DescriptorMatch) => void;
+  typed?: { readonly webApis: boolean };
 }
 
 export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Rule.RuleListener {
-  const { calls, constructions, members, instances, properties, hasSymbolMembers } =
+  const { calls, constructions, members, events, instances, properties, hasSymbolMembers } =
     opt.descriptors;
   const services = opt.typed ? getTypedParserServices(context) : undefined;
   const typedMembers = services ? createTypedMemberResolver(services, context) : undefined;
+  const typedWebMembers = opt.typed?.webApis ? typedMembers : undefined;
+  const receivers =
+    services && typedWebMembers && createPlatformReceivers(services, typedWebMembers);
 
   function mayNameInstanceMember(node: MemberExpression, name: string | null) {
     if (name !== null) return properties.has(name);
@@ -112,7 +125,7 @@ export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Ru
       case "callStatic":
         return matchMemberCallee(context, node, descriptor.base);
       case "callMemberWithArgs":
-        return typedMembers && matchMethodCall(context, typedMembers, node, descriptor);
+        return typedWebMembers && matchMethodCall(context, typedWebMembers, node, descriptor);
     }
   }
 
@@ -128,7 +141,9 @@ export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Ru
   }
 
   function matchMember(node: MemberExpression, descriptor: GlobalMemberDescriptor) {
-    return matchGlobalMember(context, node, descriptor.base);
+    return descriptor.kind === "event"
+      ? matchEventHandler(context, node, descriptor)
+      : matchGlobalMember(context, node, descriptor.base);
   }
 
   function reportMatches<N extends Node, D extends Descriptor>(
@@ -144,10 +159,16 @@ export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Ru
   }
 
   const listeners: Rule.RuleListener = {};
-  if (calls.size > 0) {
+  if (calls.size > 0 || events.size > 0) {
     listeners.CallExpression = (node) => {
       const name = calleeName(node.callee);
-      if (name !== null) reportMatches(node, calls.get(name), matchCall);
+      if (name === null) return;
+      if (name === "addEventListener") {
+        for (const match of matchEventListener(context, receivers, node, events)) {
+          opt.onMatch(match);
+        }
+      }
+      reportMatches(node, calls.get(name), matchCall);
     };
   }
   if (constructions.size > 0) {

@@ -1,10 +1,15 @@
 import type { Rule } from "eslint";
 import type { CallExpression, MemberExpression, NewExpression, Node } from "estree";
+import type { Descriptor } from "../../../baseline/types";
 import { getMemberPropertyNode, isGlobalBaseNotShadowed, stripChain } from "../../../util/ast";
 
 export interface Match {
   readonly node: Node;
   readonly reference: Node;
+}
+
+export interface DescriptorMatch extends Match {
+  readonly descriptor: Descriptor;
 }
 
 export function matchGlobalCallee(
