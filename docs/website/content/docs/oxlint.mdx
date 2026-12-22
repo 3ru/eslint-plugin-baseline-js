@@ -10,20 +10,22 @@ The [linter compatibility report](/docs/compatibility) records the versions, cas
 
 ## Install
 
+Install ESLint as well. The plugin imports it, even when Oxlint runs the rule.
+
 ```bash tab="pnpm" tab-group="package-manager"
-pnpm add -D oxlint eslint-plugin-baseline-js
+pnpm add -D oxlint eslint eslint-plugin-baseline-js
 ```
 
 ```bash tab="npm"
-npm install -D oxlint eslint-plugin-baseline-js
+npm install -D oxlint eslint eslint-plugin-baseline-js
 ```
 
 ```bash tab="yarn"
-yarn add -D oxlint eslint-plugin-baseline-js
+yarn add -D oxlint eslint eslint-plugin-baseline-js
 ```
 
 ```bash tab="bun"
-bun add -D oxlint eslint-plugin-baseline-js
+bun add -D oxlint eslint eslint-plugin-baseline-js
 ```
 
 ## Configure
@@ -48,8 +50,20 @@ Add the plugin and its rule to your config. The green lines show where to start:
 
 Run the linter:
 
-```bash
+```bash tab="pnpm" tab-group="package-manager"
 pnpm exec oxlint .
+```
+
+```bash tab="npm"
+npx oxlint .
+```
+
+```bash tab="yarn"
+yarn oxlint .
+```
+
+```bash tab="bun"
+bunx oxlint .
 ```
 
 <Callout title="Need instance-member checks?" type="info">

@@ -241,7 +241,13 @@ and shows which ones are currently mapped by this plugin.
 
 See [Linter compatibility](https://baselinejs.vercel.app/docs/compatibility) for versioned Baseline check results under ESLint, Oxlint, and Bun.
 
-Runs as an [oxlint JS plugin](https://oxc.rs/docs/guide/usage/linter/js-plugins). Just drop it into `.oxlintrc.json`:
+The plugin runs as an [Oxlint JavaScript plugin](https://oxc.rs/docs/guide/usage/linter/js-plugins). It imports ESLint, so install both:
+
+```sh
+npm install -D oxlint eslint eslint-plugin-baseline-js
+```
+
+Add the rule to `.oxlintrc.json`:
 
 ```jsonc
 // .oxlintrc.json
