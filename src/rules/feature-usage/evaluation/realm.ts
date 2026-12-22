@@ -2,7 +2,7 @@ import type { Node } from "estree";
 import type ts from "typescript";
 import { GLOBAL_OBJECT_NAMES } from "../../../util/ast";
 import { interfaceName, languageObjects, ownerOf, type PlatformTypes } from "../platform-types";
-import { effectOnName, effectOnType } from "../write-effects";
+import { effectOnName, effectOnType, type WriteEffect } from "../write-effects";
 import { builtinMethods, builtins as operations } from "./builtins";
 import { AbstractObject, type Origin, type Realm, type Supplied, type Value } from "./objects";
 import { unseen } from "./state";
@@ -141,6 +141,13 @@ export function createRealm(
     }
   }
 
+  function effectOn(type: ts.Type | undefined, prop: string): WriteEffect | undefined {
+    for (const branch of types.branches(type)) {
+      const effect = effectOnType(types, branch, { prop });
+      if (effect) return effect;
+    }
+  }
+
   function describeMember(
     object: AbstractObject,
     describedBy: AbstractObject,
@@ -218,13 +225,14 @@ export function createRealm(
     },
     effectOfWrite(describedBy, key, value, at) {
       if (!tracked.has(key)) return "replaces";
-      const effectsOn = (type: ts.Type | undefined) =>
-        types.branches(type).flatMap((branch) => effectOnType(types, branch, { prop: key }) ?? []);
       // The place of the write names the object too. The rule has asked for its type already.
       const place = types.typeAt(at.type === "MemberExpression" ? at.object : at);
-      const type = typeOf(describedBy);
-      if (!place && !type) return effectOnName(key);
-      const [effect = "replaces"] = [...effectsOn(place), ...effectsOn(type)];
+      const effect = effectOn(place, key) ?? effectOn(typeOf(describedBy), key);
+      if (!effect) {
+        const isTyped = [place, typeOf(describedBy)].some((type) => type && !types.isAny(type));
+        // `typeof globalThis` names no interface.
+        return isTyped && describedBy !== globalObject ? "replaces" : effectOnName(key);
+      }
       if (effect !== "either") return effect;
       // Only an attribute gets a primitive value.
       const isPrimitive = value.every(

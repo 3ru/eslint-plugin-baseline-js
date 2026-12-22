@@ -137,6 +137,18 @@ export const examples: Example[] = [
   ],
   [
     "report",
+    "scrollend",
+    "document.body.addEventListener = () => {}; document.addEventListener('scrollend', () => {});",
+    "'scrollend'",
+  ],
+  [
+    "report",
+    "scrollend",
+    "declare const el: Element; el.addEventListener = () => {}; Reflect.deleteProperty(el, 'addEventListener'); el.addEventListener('scrollend', () => {});",
+    "'scrollend'",
+  ],
+  [
+    "report",
     "fullscreen",
     "declare const el: Element; el.onfullscreenchange = null;",
     "onfullscreenchange",
@@ -368,6 +380,31 @@ export const examples: Example[] = [
     "silent",
     "scrollend",
     "const el: HTMLElement = Object.assign(document.createElement('div'), { addEventListener() {} }); el.addEventListener('scrollend', () => {});",
+  ],
+  [
+    "silent",
+    "scrollend",
+    "document.body.addEventListener = () => {}; document.body.addEventListener('scrollend', () => {});",
+  ],
+  [
+    "silent",
+    "scrollend",
+    "declare const el: Element; el.addEventListener = () => {}; el.addEventListener('scrollend', () => {});",
+  ],
+  [
+    "silent",
+    "scrollend",
+    "const copy = Object.assign({}, document.body); copy.addEventListener('scrollend', () => {});",
+  ],
+  [
+    "silent",
+    "navigation",
+    "(window as { navigation: unknown }).navigation = { onnavigate: null }; navigation.addEventListener('navigate', () => {}); navigation.onnavigate = () => {};",
+  ],
+  [
+    "silent",
+    "customized-built-in-elements",
+    "declare const page: Document; page.createElement = () => { throw page; }; page.createElement('button', { is: 'fancy-button' });",
   ],
   [
     "silent",

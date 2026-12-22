@@ -39,7 +39,13 @@ export interface MemberResolver {
   selectDescriptors(site: MemberSite): readonly TypedDescriptor[];
   /** Whether every value at the place has the platform member of the interface. */
   provesOwner(member: MemberExpression, iface: string): boolean;
-  /** Whether the file replaced a platform global before each of the reads. */
+  /**
+   * The interfaces of each type on which the place can read the platform's member, nearest first. A
+   * type that the program declares gives none, because its objects can behave differently from the
+   * interface that they extend.
+   */
+  interfacesOf(member: MemberExpression): readonly (readonly string[])[];
+  /** Whether the program replaced what one of the places reads. */
   isReplaced(reads: readonly Node[]): boolean;
   spreadLength(spread: SpreadElement): number | undefined;
 }
@@ -155,12 +161,22 @@ export function createMemberResolver(
     const isRelated = () =>
       described.length > 0 ||
       branches.some((branch) => types.namesOf(branch, key).some(isReportable));
-    const reads = mayChange(key, branches) && isRelated() ? evaluated().readsAt(node) : undefined;
-    if (!reads) return described;
-    const written = membersOf(writtenTypes(reads), key);
+    return isRelated() ? membersOf(holdersAt(node, branches, key), key) : described;
+  }
+
+  /** The types whose platform member the place can read, after every visible write. */
+  function holdersAt(node: Node, branches: readonly ts.Type[], key: MemberKey): readonly ts.Type[] {
+    const reads = mayChange(key, branches) ? evaluated().readsAt(node) : undefined;
+    if (!reads) return branches;
+    const written = writtenTypes(reads);
     if (!reads.described) return written;
-    const open = branches.filter((branch) => !isSupplied(branch, reads, key.prop));
-    return [...written, ...membersOf(open, key)];
+    return [...written, ...branches.filter((branch) => !isSupplied(branch, reads, key.prop))];
+  }
+
+  function nameOfRead(node: Node): string | null {
+    if (node.type === "Identifier") return node.name;
+    if (node.type === "Property") return getStaticPropertyName(node.key, node.computed, sourceCode);
+    return getStaticMemberName(node, sourceCode);
   }
 
   return {
@@ -182,10 +198,15 @@ export function createMemberResolver(
       if (!branches.length || !isProven) return false;
       return !mayChange({ prop }, branches) || !evaluated().readsAt(member)?.program;
     },
+    interfacesOf(member) {
+      const prop = getStaticMemberName(member, sourceCode);
+      if (prop === null) return [];
+      return holdersAt(member, receiverBranches(member.object), { prop }).map(types.interfacesOf);
+    },
     isReplaced: (nodes) =>
       nodes.some((node) => {
         const { defined, assigned } = indexWrites();
-        const name = node.type === "Identifier" ? node.name : getStaticMemberName(node, sourceCode);
+        const name = nameOfRead(node);
         if (name === null || !(defined.has(name) || assigned.has(name))) return false;
         const reads = evaluated().readsAt(node);
         return !!reads?.program && !reads.described && !reads.members.size && !reads.kept.size;

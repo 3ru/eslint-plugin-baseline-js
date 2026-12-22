@@ -2,7 +2,10 @@ import type { Class, Node } from "estree";
 import type ts from "typescript";
 import { getIncludedDescriptors } from "../../baseline/loader";
 import type { TypedDescriptor } from "../../baseline/types";
-import type { TypedParserServices } from "../../util/typed-parser-services";
+import {
+  isLibraryDeclaration as isDeclaredByLibrary,
+  type TypedParserServices,
+} from "../../util/typed-parser-services";
 
 type DescriptorsByOwner = ReadonlyMap<string, readonly TypedDescriptor[]>;
 
@@ -76,6 +79,8 @@ export interface PlatformTypes {
   isInstance(branch: ts.Type, node: Class): boolean;
   /** The library interfaces of one branch on the prototype chain, nearest first. */
   prototypeChain(branch: ts.Type): readonly ts.Type[];
+  /** The names of all library interfaces of one branch, nearest first. None if the program declares a part. */
+  interfacesOf(branch: ts.Type): readonly string[];
 }
 
 interface NativeMember {
@@ -124,6 +129,7 @@ export const noTypes: PlatformTypes = {
   isPlatformFunction: () => false,
   isInstance: () => false,
   prototypeChain: () => [],
+  interfacesOf: () => [],
 };
 
 export function interfaceName(type: ts.Type): string {
@@ -161,14 +167,8 @@ export function createPlatformTypes(services: TypedParserServices, ast: Node): P
     };
   }
 
-  // A project can load the DOM from the `@types/web` package instead of a `lib` entry.
-  function isLibraryDeclaration(declaration: ts.Declaration): boolean {
-    const file = declaration.getSourceFile();
-    return (
-      program.isSourceFileDefaultLibrary(file) ||
-      file.fileName.includes("/node_modules/@types/web/")
-    );
-  }
+  const isLibraryDeclaration = (declaration: ts.Declaration) =>
+    isDeclaredByLibrary(program, declaration);
 
   // Mapped aliases such as `Partial<T>` have an unnamed backing type.
   const isLibraryType = memoize(
@@ -559,6 +559,13 @@ export function createPlatformTypes(services: TypedParserServices, ast: Node): P
       return programParts(branch).some(({ symbol }) => symbol.valueDeclaration === declaration);
     },
     prototypeChain,
+    interfacesOf(branch) {
+      // `typeof globalThis` has no declaration.
+      const isProgramType = programParts(branch).some(
+        (part) => part.symbol.getDeclarations()?.length,
+      );
+      return isProgramType ? [] : [...libraryAncestry(branch).values()].map(interfaceName);
+    },
   };
 }
 

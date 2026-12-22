@@ -106,6 +106,16 @@ describe("events on global objects without type information", () => {
       "api.Performance.resourcetimingbufferfull_event",
       "app.performance = null; performance.onresourcetimingbufferfull = run;",
     ],
+    [
+      "scrollend",
+      "api.Element.scrollend_event",
+      "document.body.addEventListener = wrap; document.documentElement.addEventListener('scrollend', run);",
+    ],
+    [
+      "scrollend",
+      "api.Element.scrollend_event",
+      "const { body } = document; body.addEventListener('scrollend', run);",
+    ],
   ])("[%s] reports %s: %s", async (featureId, compatKey, code) => {
     expect(await lintWithoutTypes(featureId, compatKey, code)).toEqual([featureId]);
   });
@@ -150,6 +160,11 @@ describe("events on global objects without type information", () => {
       "a global that the file replaces",
       "resource-timing",
       "self.performance = createTimer(); performance.onresourcetimingbufferfull = run;",
+    ],
+    [
+      "a method that the file replaces",
+      "scrollend",
+      "document.body.addEventListener = record; document.body.addEventListener('scrollend', run);",
     ],
     [
       "an event that the file dispatches on the same object",
@@ -465,6 +480,7 @@ describe("[customized-built-in-elements] without type information", () => {
     "document.createElement('button', { is: null });",
     "React.createElement('button', { is: 'fancy-button' });",
     "function render(document) { document.createElement('button', { is: 'fancy-button' }); }",
+    "document.createElement = create; document.createElement('button', { is: 'fancy-button' });",
   ])("ignores %s", async (code) => {
     expect(await lintWithoutTypes(featureId, compatKey, code)).toEqual([]);
   });

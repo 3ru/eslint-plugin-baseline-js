@@ -16,3 +16,11 @@ export function getTypedParserServices(context: Rule.RuleContext): TypedParserSe
     esTreeNodeToTSNodeMap: services.esTreeNodeToTSNodeMap,
   };
 }
+
+/** A project can load the DOM from the `@types/web` package instead of a `lib` entry. */
+export function isLibraryDeclaration(program: ts.Program, declaration: ts.Declaration): boolean {
+  const file = declaration.getSourceFile();
+  return (
+    program.isSourceFileDefaultLibrary(file) || file.fileName.includes("/node_modules/@types/web/")
+  );
+}

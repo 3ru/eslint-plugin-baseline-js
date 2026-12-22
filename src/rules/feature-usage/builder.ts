@@ -115,6 +115,7 @@ export function indexDescriptors(
         break;
       case "event":
         add(events, descriptor.type, descriptor);
+        receiverNames.add("addEventListener");
         break;
       case "instanceMember":
         addTyped(descriptor);
@@ -227,7 +228,7 @@ export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Ru
       if (!typedNames.has(name)) return;
     } else if (!computed || !canNameMember(key as Expression, sourceCode)) return;
     for (const descriptor of resolver.selectDescriptors(site)) {
-      if ("iface" in descriptor && !receivers.trustsType(node, descriptor)) continue;
+      if (!receivers.trustsType(node, descriptor)) continue;
       if (descriptor.featureId === "temporal" && startsAtTemporal(context, node)) continue;
       report({ node: key, reference: node, descriptor });
     }
