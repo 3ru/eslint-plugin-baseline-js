@@ -9,6 +9,7 @@ import noBigint64array from "../rules/no-bigint64array";
 import noFunctionCallerArguments from "../rules/no-function-caller-arguments";
 import noMathSumPrecise from "../rules/no-math-sum-precise";
 import noTemporal from "../rules/no-temporal";
+import regexpFlag from "../rules/regexp-flag";
 import { stripChain } from "../util/ast";
 import { createErasedCheck, isDeclarationFile } from "../util/erased-code";
 import { getTypedParserServices } from "../util/typed-parser-services";
@@ -77,6 +78,7 @@ const SELF_RULES: Record<string, Rule.RuleModule> = {
   "no-function-caller-arguments": noFunctionCallerArguments,
   "no-math-sum-precise": noMathSumPrecise,
   "no-temporal": noTemporal,
+  "regexp-flag": regexpFlag,
 };
 registerSelfRules(SELF_RULES);
 

@@ -366,6 +366,30 @@ describe("syntax keys", () => {
     expect(reports.map(([, ...columns]) => columns)).toEqual([[start, end]]);
   });
 
+  it.each([
+    ["Lookbehind assertions", '«new RegExp("(?<=a)b")»;'],
+    ["Regular expression modifiers", '«RegExp("(?i:a)")»;'],
+    ["The RegExp v flag", '«new RegExp("a", "gv")»;'],
+    ["The RegExp v flag", '«RegExp("a", "v")»;'],
+    ["The RegExp y flag", 'const flags = "gy"; «new RegExp("a", flags)»;'],
+    ["The RegExp u flag", '«new globalThis.RegExp("a", `u`)»;'],
+  ])("reads the constant arguments of a constructor like a literal: %s in %s", (subject, use) => {
+    const { code, start, end } = readUse(use);
+    const reports = reportsOf(subject, lint(code, BEFORE_BASELINE));
+    expect(reports.map(([, ...columns]) => columns)).toEqual([[start, end]]);
+  });
+
+  it.each([
+    'new RegExp("a", supported ? "v" : "u");',
+    'const flags = supported ? "v" : ""; new RegExp("a", flags);',
+    'new RegExp("v");',
+    'new RegExp(...["a"], ...flags);',
+    'function local(RegExp) { new RegExp("a", "v"); }',
+    'new Pattern("a", "v");',
+  ])("does not report a flag in %s", (code) => {
+    expect(reportsOf("The RegExp v flag", lint(code, BEFORE_BASELINE))).toEqual([]);
+  });
+
   describe("with type information", () => {
     const lines = examples.flatMap(({ subject, use, lookalikes }) => [
       { subject, code: readUse(use).code, reports: 1 },

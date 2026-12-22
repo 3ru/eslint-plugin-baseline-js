@@ -249,6 +249,16 @@ function argumentAt(call: CallExpression | NewExpression, index: number) {
   }
 }
 
+/** The value of a string argument, also through a `const` of the same function. */
+export function getConstantStringArg(
+  call: CallExpression | NewExpression,
+  index: number,
+  sourceCode: SourceCode,
+): string | null {
+  const argument = argumentAt(call, index);
+  return argument ? getStaticPropertyName(argument, true, sourceCode) : null;
+}
+
 export function getCallStringArg(
   call: CallExpression | NewExpression,
   index: number,

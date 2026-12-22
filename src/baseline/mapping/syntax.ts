@@ -17,6 +17,10 @@ function moduleType(type: (typeof MODULE_TYPES)[number]): Delegate {
   return { plugin: "self", rule: "import-attributes", options: [{ keyword: "with", type }] };
 }
 
+function regexpFlag(flag: string): Delegate {
+  return { plugin: "self", rule: "regexp-flag", options: [flag] };
+}
+
 const FIELD = ":not([declare=true]) > ClassBody > PropertyDefinition:not([declare=true])";
 // TypeScript can erase a field that has a type and no value.
 // https://www.typescriptlang.org/tsconfig/#useDefineForClassFields
@@ -228,32 +232,11 @@ const mapping: SyntaxMapping = {
       plugin: "es-x",
       rule: "no-regexp-modifiers",
     }),
-    // Only literals: code that must run in older engines picks the constructor's flags at runtime.
-    key(
-      "javascript.builtins.RegExp.unicode",
-      "The RegExp u flag",
-      selector("Literal[regex.flags=/u/]"),
-    ),
-    key(
-      "javascript.builtins.RegExp.sticky",
-      "The RegExp y flag",
-      selector("Literal[regex.flags=/y/]"),
-    ),
-    key(
-      "javascript.builtins.RegExp.dotAll",
-      "The RegExp s flag",
-      selector("Literal[regex.flags=/s/]"),
-    ),
-    key(
-      "javascript.builtins.RegExp.hasIndices",
-      "The RegExp d flag",
-      selector("Literal[regex.flags=/d/]"),
-    ),
-    key(
-      "javascript.builtins.RegExp.unicodeSets",
-      "The RegExp v flag",
-      selector("Literal[regex.flags=/v/]"),
-    ),
+    key("javascript.builtins.RegExp.unicode", "The RegExp u flag", regexpFlag("u")),
+    key("javascript.builtins.RegExp.sticky", "The RegExp y flag", regexpFlag("y")),
+    key("javascript.builtins.RegExp.dotAll", "The RegExp s flag", regexpFlag("s")),
+    key("javascript.builtins.RegExp.hasIndices", "The RegExp d flag", regexpFlag("d")),
+    key("javascript.builtins.RegExp.unicodeSets", "The RegExp v flag", regexpFlag("v")),
   ],
   "json-raw": [
     key(

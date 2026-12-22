@@ -280,7 +280,7 @@ Linting does not download data or advance availability dates.
 ## Does it account for polyfills or Node.js versions?
 
 The plugin checks source code against browser Baseline data.
-It does not inspect polyfills, transpiler output, or runtime feature guards.
+It does not inspect polyfills, transpiler output, or runtime feature guards such as `if ("share" in navigator)` or `try { new RegExp("(?i:a)") } catch {}`.
 If a test replaces `globalThis.URL` with a mock, the rule can still flag `URL.parse(input)` or `URL[key](input)` when `key` is the string `"parse"`.
 Setting ESLint globals does not change that policy.
 
