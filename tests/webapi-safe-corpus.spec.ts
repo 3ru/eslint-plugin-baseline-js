@@ -96,42 +96,38 @@ describe("safe descriptor AST corpus", () => {
   it.each([
     ["Web APIs", apiDescriptors],
     ["JavaScript builtins", builtinDescriptors],
-  ] as const)(
-    "covers global access and shadowing for %s",
-    (_name, descriptors) => {
-      const linter = new Linter();
-      const safe = descriptors.filter(
-        (d): d is SafeDescriptor =>
-          d.kind !== "instanceMember" && d.kind !== "callMemberWithArgs" && !d.typedOnly,
+  ] as const)("covers global access and shadowing for %s", (_name, descriptors) => {
+    const linter = new Linter();
+    const safe = descriptors.filter(
+      (d): d is SafeDescriptor =>
+        d.kind !== "instanceMember" && d.kind !== "callMemberWithArgs" && !d.typedOnly,
+    );
+    expect(safe.length).toBeGreaterThan(0);
+    for (const descriptor of safe) {
+      const cases = casesFor(descriptor);
+      const rule: Rule.RuleModule = {
+        meta: { schema: [] },
+        create(context) {
+          return buildListeners(context, {
+            descriptors: indexDescriptors([descriptor]),
+            onMatch({ node, descriptor }) {
+              context.report({ node, message: descriptor.featureId });
+            },
+          });
+        },
+      };
+      const messages = linter.verify(cases.map(({ code }) => `{ ${code} }`).join("\n"), {
+        languageOptions: { ecmaVersion: 2022, sourceType: "module" },
+        plugins: { corpus: { rules: { detector: rule } } },
+        rules: { "corpus/detector": "error" },
+      });
+      const expected = cases.flatMap(({ report }, index) =>
+        report ? [{ line: index + 1, message: descriptor.featureId }] : [],
       );
-      expect(safe.length).toBeGreaterThan(0);
-      for (const descriptor of safe) {
-        const cases = casesFor(descriptor);
-        const rule: Rule.RuleModule = {
-          meta: { schema: [] },
-          create(context) {
-            return buildListeners(context, {
-              descriptors: indexDescriptors([descriptor]),
-              onMatch({ node, descriptor }) {
-                context.report({ node, message: descriptor.featureId });
-              },
-            });
-          },
-        };
-        const messages = linter.verify(cases.map(({ code }) => `{ ${code} }`).join("\n"), {
-          languageOptions: { ecmaVersion: 2022, sourceType: "module" },
-          plugins: { corpus: { rules: { detector: rule } } },
-          rules: { "corpus/detector": "error" },
-        });
-        const expected = cases.flatMap(({ report }, index) =>
-          report ? [{ line: index + 1, message: descriptor.featureId }] : [],
-        );
-        expect(
-          messages.map(({ line, message }) => ({ line, message })),
-          JSON.stringify(descriptor),
-        ).toEqual(expected);
-      }
-    },
-    10000,
-  );
+      expect(
+        messages.map(({ line, message }) => ({ line, message })),
+        JSON.stringify(descriptor),
+      ).toEqual(expected);
+    }
+  });
 });

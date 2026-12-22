@@ -101,8 +101,7 @@ describe("determinism", () => {
 
 describe("realism", () => {
   // Scale 1: decoys are rare, and with fewer files their count alone varies by more than 25%.
-  // Scale 1 keeps the decoy counts stable; parsing its 1,000 files takes ~15 s on a CI runner.
-  it("matches the profile within 25%", { timeout: 60_000 }, () => {
+  it("matches the profile within 25%", () => {
     const { profile } = inputs;
     const corpus = generate({ scale: 1 });
     const stats = new StructureStats(structureTables());

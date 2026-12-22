@@ -222,5 +222,5 @@ describe.each([
     } finally {
       await fs.rm(fixture.root, { recursive: true, force: true });
     }
-  }, 30000);
+  });
 });

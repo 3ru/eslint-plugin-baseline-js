@@ -272,5 +272,5 @@ describe("runOracle on the fixture corpus", () => {
       expect(check.base).toEqual(check.head);
       expect(check.ruleTime?.n).toBe(1);
     }
-  }, 20_000);
+  });
 });
