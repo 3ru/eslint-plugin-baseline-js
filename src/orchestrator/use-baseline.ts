@@ -10,11 +10,9 @@ import noTemporal from "../rules/no-temporal";
 import { stripChain } from "../util/ast";
 import { getTypedParserServices } from "../util/typed-parser-services";
 import { listResolverPlugins, registerSelfRules } from "../utils/delegate-resolver";
-import { mergeRuleListeners } from "../utils/listeners";
+import { combineListeners } from "../utils/listeners";
 import { baselineMessage, delegateSubject, descriptorSubject } from "./messages";
 import { planFor } from "./plan";
-
-type ListenerMap = Rule.RuleListener;
 
 const EMPTY_OPTIONS: CommonRuleOptions = {};
 
@@ -92,8 +90,10 @@ const rule: Rule.RuleModule = {
     const ast = sourceCode.ast as { type?: string } | undefined;
     // Avoid running when the parser did not produce a JS Program (eg, non-ESTree processors)
     if (ast?.type && ast.type !== "Program") return {};
-    const options: CommonRuleOptions = ctx.options[0] ?? EMPTY_OPTIONS;
-    const plan = planFor(options, getTypedParserServices(ctx) !== undefined);
+    const plan = planFor(
+      ctx.options[0] ?? EMPTY_OPTIONS,
+      getTypedParserServices(ctx) !== undefined,
+    );
     const { target, delegates, mappedFeatureIds, beyondBaseline } = plan;
     const pendingDelegates: Array<{ featureId: string; report: Rule.ReportDescriptor }> = [];
     const claimedFeatures = new WeakMap<object, Set<string>>();
@@ -131,24 +131,20 @@ const rule: Rule.RuleModule = {
       );
     }
 
-    const listeners: ListenerMap = {};
     const host = delegateHost(ctx);
-    for (const { featureId, rule: delegate, options: delegateOptions } of delegates) {
+    const delegateListeners = delegates.map(({ featureId, rule: delegate, options }) => {
       const delegateContext = {
         ...host,
-        options: delegateOptions,
+        options,
         report(report: Rule.ReportDescriptor) {
           if ("node" in report && plan.ignoresNodeType(report.node.type)) return;
           pendingDelegates.push({ featureId, report });
         },
       };
-      mergeRuleListeners(
-        listeners,
-        delegate.create(delegateContext as unknown as Rule.RuleContext),
-      );
-    }
+      return delegate.create(delegateContext as unknown as Rule.RuleContext);
+    });
 
-    const generic = buildListeners(ctx, {
+    const descriptorListeners = buildListeners(ctx, {
       descriptors: plan.descriptors,
       typed: plan.typed,
       onMatch({ node, reference, descriptor }) {
@@ -170,23 +166,24 @@ const rule: Rule.RuleModule = {
         });
       },
     });
-    mergeRuleListeners(listeners, generic);
 
-    mergeRuleListeners(listeners, {
-      "Program:exit"() {
-        for (const { featureId, report } of pendingDelegates.splice(0)) {
-          if ("node" in report) {
-            if (claimedFeatures.get(delegateReference(report.node))?.has(featureId)) continue;
-          }
-          const subject = report.data?.name ? delegateSubject(String(report.data.name)) : undefined;
-          const message = baselineMessage(featureId, target, subject);
-          if ("node" in report) ctx.report({ node: report.node, message });
-          else ctx.report({ loc: report.loc, message });
+    function reportDelegates() {
+      for (const { featureId, report } of pendingDelegates.splice(0)) {
+        if ("node" in report) {
+          if (claimedFeatures.get(delegateReference(report.node))?.has(featureId)) continue;
         }
-      },
-    });
+        const subject = report.data?.name ? delegateSubject(String(report.data.name)) : undefined;
+        const message = baselineMessage(featureId, target, subject);
+        if ("node" in report) ctx.report({ node: report.node, message });
+        else ctx.report({ loc: report.loc, message });
+      }
+    }
 
-    return listeners;
+    return combineListeners([
+      ...delegateListeners,
+      descriptorListeners,
+      { "Program:exit": reportDelegates },
+    ]);
   },
 };
 
