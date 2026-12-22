@@ -4,7 +4,7 @@ import ts from "typescript";
 import { describe, expect, it } from "vitest";
 import plugin from "../src";
 import apiDescriptors from "../src/baseline/data/descriptors.api";
-import type { EventDescriptor } from "../src/baseline/types";
+import type { EventDescriptor, InstanceMemberDescriptor } from "../src/baseline/types";
 import { lintWithBaseline } from "./helpers";
 import { compatReportedUnder, reportingPolicyForCompat } from "./utils/policy";
 import { createTypedFixture, lintTypedFixture, lintTypedSource } from "./utils/typed-fixture";
@@ -18,9 +18,25 @@ const events = apiDescriptors.filter(
 const reported = events.filter(({ featureId, compatKey }) =>
   compatReportedUnder(featureId, compatKey, NO_BASELINE),
 );
+const reportedHandlers = apiDescriptors.filter(
+  (descriptor) =>
+    descriptor.kind === "instanceMember" &&
+    descriptor.globals !== undefined &&
+    compatReportedUnder(descriptor.featureId, descriptor.compatKey, NO_BASELINE),
+) as (InstanceMemberDescriptor & { compatKey: string })[];
 
 function featureIdOf(message: string) {
   return message.match(/Feature ID: ([\w-]+)\.$/)?.[1];
+}
+
+function linesReporting(
+  features: readonly string[],
+  messages: readonly { line: number; message: string }[],
+) {
+  return messages.flatMap(({ line, message }) => {
+    const feature = featureIdOf(message);
+    return feature && features.includes(feature) ? [[line, feature]] : [];
+  });
 }
 
 function featuresByLine(messages: readonly { line: number; message: string }[]) {
@@ -113,7 +129,7 @@ describe("events on global objects without type information", () => {
     [
       "an event other scopes also hear",
       "messageerror",
-      "self.addEventListener('messageerror', run);",
+      "self.addEventListener('messageerror', run); self.onmessageerror = run;",
     ],
     ["the event label as a property", "scrollend", "document.scrollend_event;"],
     ["a handler the object does not have", "focus-events", "document.body.onfocusin = run;"],
@@ -134,14 +150,16 @@ describe("events on global objects without type information", () => {
   });
 
   it("covers every global that the data lists", async () => {
-    const rows = reported.flatMap(({ featureId, type, globals = [], handler }) =>
-      globals.flatMap((path) => {
-        const forms = [`${path}.addEventListener(${JSON.stringify(type)}, run);`];
-        if (handler) forms.push(`${path}.on${type} = run;`);
-        return forms.flatMap((code) => [
-          { code, featureId },
+    const rows = [...reported, ...reportedHandlers].flatMap((descriptor) =>
+      (descriptor.globals ?? []).flatMap((path) => {
+        const code =
+          descriptor.kind === "event"
+            ? `${path}.addEventListener(${JSON.stringify(descriptor.type)}, run);`
+            : `${path}.${descriptor.prop} = run;`;
+        return [
+          { code, featureId: descriptor.featureId },
           { code: `(function (${path.split(".")[0]}) { ${code} });`, featureId: undefined },
-        ]);
+        ];
       }),
     );
     expect(rows.length).toBeGreaterThan(0);
@@ -157,7 +175,7 @@ describe("events on global objects without type information", () => {
               available: NO_BASELINE,
               includeWebApis: {
                 preset: "safe",
-                only: [...new Set(reported.map((e) => e.featureId))],
+                only: [...new Set([...reported, ...reportedHandlers].map((d) => d.featureId))],
               },
             },
           ],
@@ -165,7 +183,9 @@ describe("events on global objects without type information", () => {
       },
     });
     const [result] = await eslint.lintText(rows.map(({ code }) => code).join("\n"));
-    const onEvents = result.messages.filter(({ message }) => message.includes(" event on "));
+    const onEvents = result.messages.filter(({ message }) =>
+      /The '\w+' event on |The 'on\w+' member of /.test(message),
+    );
     const lines = featuresByLine(onEvents);
     const wrong = rows.filter(({ featureId }, index) => {
       const features = lines.get(index + 1);
@@ -235,20 +255,47 @@ describe("events on typed receivers", () => {
   });
 
   it("does not take `self` for a window when workers hear the same event", async () => {
+    const only = ["postmessage", "hashchange"];
     const messages = await lintTypedSource(
       `
         window.addEventListener("message", () => {});
+        window.onmessage = () => {};
         self.addEventListener("message", () => {});
+        self.onmessage = () => {};
+        globalThis.onmessage = () => {};
+        const scope = self;
+        scope.addEventListener("message", () => {});
+        scope.onmessage = () => {};
         self.addEventListener("hashchange", () => {});
+        self.onhashchange = () => {};
+        scope.onhashchange = () => {};
       `,
-      {
-        available: NO_BASELINE,
-        includeWebApis: { preset: "type-aware", only: ["postmessage", "hashchange"] },
-      },
+      { available: NO_BASELINE, includeWebApis: { preset: "type-aware", only } },
     );
-    expect(messages.map(({ line, message }) => [line, featureIdOf(message)])).toEqual([
+    expect(linesReporting(only, messages)).toEqual([
       [2, "postmessage"],
-      [4, "hashchange"],
+      [3, "postmessage"],
+      [10, "hashchange"],
+      [11, "hashchange"],
+      [12, "hashchange"],
+    ]);
+  });
+
+  it("names a listener by its event and a handler by its property on every receiver", async () => {
+    const messages = await lintTypedSource(
+      `
+        window.addEventListener("scrollend", () => {});
+        window.onscrollend = null;
+        document.createElement("div").addEventListener("scrollend", () => {});
+        document.createElement("div").onscrollend = null;
+      `,
+      { available: NO_BASELINE, includeWebApis: { preset: "type-aware", only: ["scrollend"] } },
+    );
+    expect(messages.map(({ message }) => message.split(" does not meet")[0])).toEqual([
+      "The 'scrollend' event on Window",
+      "The 'onscrollend' member of Window instances",
+      "The 'scrollend' event on Element",
+      "The 'onscrollend' member of HTMLElement instances",
     ]);
   });
 

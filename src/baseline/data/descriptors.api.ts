@@ -3103,8 +3103,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "backgroundfetchabort",
     "globals": [
       "self"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -3112,7 +3111,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.ServiceWorkerGlobalScope.backgroundfetchabort_event",
     "kind": "instanceMember",
     "iface": "ServiceWorkerGlobalScope",
-    "prop": "onbackgroundfetchabort"
+    "prop": "onbackgroundfetchabort",
+    "globals": [
+      "self"
+    ]
   },
   {
     "featureId": "background-fetch",
@@ -3122,8 +3124,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "backgroundfetchclick",
     "globals": [
       "self"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -3131,7 +3132,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.ServiceWorkerGlobalScope.backgroundfetchclick_event",
     "kind": "instanceMember",
     "iface": "ServiceWorkerGlobalScope",
-    "prop": "onbackgroundfetchclick"
+    "prop": "onbackgroundfetchclick",
+    "globals": [
+      "self"
+    ]
   },
   {
     "featureId": "background-fetch",
@@ -3141,8 +3145,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "backgroundfetchfail",
     "globals": [
       "self"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -3150,7 +3153,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.ServiceWorkerGlobalScope.backgroundfetchfail_event",
     "kind": "instanceMember",
     "iface": "ServiceWorkerGlobalScope",
-    "prop": "onbackgroundfetchfail"
+    "prop": "onbackgroundfetchfail",
+    "globals": [
+      "self"
+    ]
   },
   {
     "featureId": "background-fetch",
@@ -3160,8 +3166,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "backgroundfetchsuccess",
     "globals": [
       "self"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -3169,7 +3174,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.ServiceWorkerGlobalScope.backgroundfetchsuccess_event",
     "kind": "instanceMember",
     "iface": "ServiceWorkerGlobalScope",
-    "prop": "onbackgroundfetchsuccess"
+    "prop": "onbackgroundfetchsuccess",
+    "globals": [
+      "self"
+    ]
   },
   {
     "featureId": "background-fetch",
@@ -3194,8 +3202,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "sync",
     "globals": [
       "self"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -3203,7 +3210,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.ServiceWorkerGlobalScope.sync_event",
     "kind": "instanceMember",
     "iface": "ServiceWorkerGlobalScope",
-    "prop": "onsync"
+    "prop": "onsync",
+    "globals": [
+      "self"
+    ]
   },
   {
     "featureId": "background-sync",
@@ -3523,8 +3533,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "self",
       "window"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -3532,7 +3541,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Window.appinstalled_event",
     "kind": "instanceMember",
     "iface": "Window",
-    "prop": "onappinstalled"
+    "prop": "onappinstalled",
+    "globals": [
+      "self",
+      "window"
+    ]
   },
   {
     "featureId": "beforeinstallprompt",
@@ -3543,8 +3556,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "self",
       "window"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -3552,7 +3564,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Window.beforeinstallprompt_event",
     "kind": "instanceMember",
     "iface": "Window",
-    "prop": "onbeforeinstallprompt"
+    "prop": "onbeforeinstallprompt",
+    "globals": [
+      "self",
+      "window"
+    ]
   },
   {
     "requiresLibraryDeclaration": true,
@@ -3571,8 +3587,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "self",
       "window"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -3580,7 +3595,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Window.beforeunload_event",
     "kind": "instanceMember",
     "iface": "Window",
-    "prop": "onbeforeunload"
+    "prop": "onbeforeunload",
+    "globals": [
+      "self",
+      "window"
+    ]
   },
   {
     "featureId": "bfcache-blocking-reasons",
@@ -4922,15 +4941,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "document.body",
       "document.documentElement"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "change-event",
     "compatKey": "api.HTMLElement.change_event",
     "kind": "instanceMember",
     "iface": "HTMLElement",
-    "prop": "onchange"
+    "prop": "onchange",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ]
   },
   {
     "featureId": "channel-messaging",
@@ -5053,8 +5075,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "document.body",
       "document.documentElement"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "clipboard-events",
@@ -5068,7 +5089,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.copy_event",
     "kind": "instanceMember",
     "iface": "HTMLElement",
-    "prop": "oncopy"
+    "prop": "oncopy",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ]
   },
   {
     "featureId": "clipboard-events",
@@ -5085,15 +5110,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "copy",
     "globals": [
       "document"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "clipboard-events",
     "compatKey": "api.Element.copy_event",
     "kind": "instanceMember",
     "iface": "Document",
-    "prop": "oncopy"
+    "prop": "oncopy",
+    "globals": [
+      "document"
+    ]
   },
   {
     "featureId": "clipboard-events",
@@ -5104,8 +5131,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "self",
       "window"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -5113,7 +5139,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.copy_event",
     "kind": "instanceMember",
     "iface": "Window",
-    "prop": "oncopy"
+    "prop": "oncopy",
+    "globals": [
+      "self",
+      "window"
+    ]
   },
   {
     "featureId": "clipboard-events",
@@ -5124,8 +5154,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "document.body",
       "document.documentElement"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "clipboard-events",
@@ -5139,7 +5168,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.cut_event",
     "kind": "instanceMember",
     "iface": "HTMLElement",
-    "prop": "oncut"
+    "prop": "oncut",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ]
   },
   {
     "featureId": "clipboard-events",
@@ -5156,15 +5189,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "cut",
     "globals": [
       "document"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "clipboard-events",
     "compatKey": "api.Element.cut_event",
     "kind": "instanceMember",
     "iface": "Document",
-    "prop": "oncut"
+    "prop": "oncut",
+    "globals": [
+      "document"
+    ]
   },
   {
     "featureId": "clipboard-events",
@@ -5175,8 +5210,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "self",
       "window"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -5184,7 +5218,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.cut_event",
     "kind": "instanceMember",
     "iface": "Window",
-    "prop": "oncut"
+    "prop": "oncut",
+    "globals": [
+      "self",
+      "window"
+    ]
   },
   {
     "featureId": "clipboard-events",
@@ -5195,8 +5233,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "document.body",
       "document.documentElement"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "clipboard-events",
@@ -5210,7 +5247,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.paste_event",
     "kind": "instanceMember",
     "iface": "HTMLElement",
-    "prop": "onpaste"
+    "prop": "onpaste",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ]
   },
   {
     "featureId": "clipboard-events",
@@ -5227,15 +5268,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "paste",
     "globals": [
       "document"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "clipboard-events",
     "compatKey": "api.Element.paste_event",
     "kind": "instanceMember",
     "iface": "Document",
-    "prop": "onpaste"
+    "prop": "onpaste",
+    "globals": [
+      "document"
+    ]
   },
   {
     "featureId": "clipboard-events",
@@ -5246,8 +5289,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "self",
       "window"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -5255,7 +5297,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.paste_event",
     "kind": "instanceMember",
     "iface": "Window",
-    "prop": "onpaste"
+    "prop": "onpaste",
+    "globals": [
+      "self",
+      "window"
+    ]
   },
   {
     "featureId": "clipboard-supports",
@@ -6287,8 +6333,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "contentdelete",
     "globals": [
       "self"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -6296,7 +6341,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.ServiceWorkerGlobalScope.contentdelete_event",
     "kind": "instanceMember",
     "iface": "ServiceWorkerGlobalScope",
-    "prop": "oncontentdelete"
+    "prop": "oncontentdelete",
+    "globals": [
+      "self"
+    ]
   },
   {
     "featureId": "content-index",
@@ -6386,15 +6434,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "change",
     "globals": [
       "cookieStore"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "cookie-store",
     "compatKey": "api.CookieStore.change_event",
     "kind": "instanceMember",
     "iface": "CookieStore",
-    "prop": "onchange"
+    "prop": "onchange",
+    "globals": [
+      "cookieStore"
+    ]
   },
   {
     "featureId": "cookie-store",
@@ -6481,8 +6531,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "cookiechange",
     "globals": [
       "self"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -6490,7 +6539,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.ServiceWorkerGlobalScope.cookiechange_event",
     "kind": "instanceMember",
     "iface": "ServiceWorkerGlobalScope",
-    "prop": "oncookiechange"
+    "prop": "oncookiechange",
+    "globals": [
+      "self"
+    ]
   },
   {
     "featureId": "cookie-store",
@@ -6751,15 +6803,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "securitypolicyviolation",
     "globals": [
       "document"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "csp",
     "compatKey": "api.Document.securitypolicyviolation_event",
     "kind": "instanceMember",
     "iface": "Document",
-    "prop": "onsecuritypolicyviolation"
+    "prop": "onsecuritypolicyviolation",
+    "globals": [
+      "document"
+    ]
   },
   {
     "featureId": "csp",
@@ -6769,8 +6823,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "securitypolicyviolation",
     "globals": [
       "window"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -6778,7 +6831,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Document.securitypolicyviolation_event",
     "kind": "instanceMember",
     "iface": "Window",
-    "prop": "onsecuritypolicyviolation"
+    "prop": "onsecuritypolicyviolation",
+    "globals": [
+      "window"
+    ]
   },
   {
     "featureId": "csp",
@@ -6789,8 +6845,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "document.body",
       "document.documentElement"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "csp",
@@ -6804,7 +6859,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.securitypolicyviolation_event",
     "kind": "instanceMember",
     "iface": "HTMLElement",
-    "prop": "onsecuritypolicyviolation"
+    "prop": "onsecuritypolicyviolation",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ]
   },
   {
     "featureId": "csp",
@@ -8574,15 +8633,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "document.body",
       "document.documentElement"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "details",
     "compatKey": "api.HTMLElement.toggle_event",
     "kind": "instanceMember",
     "iface": "HTMLElement",
-    "prop": "ontoggle"
+    "prop": "ontoggle",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ]
   },
   {
     "featureId": "details-name",
@@ -8738,8 +8800,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "self",
       "window"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -8747,7 +8808,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Window.devicemotion_event",
     "kind": "instanceMember",
     "iface": "Window",
-    "prop": "ondevicemotion"
+    "prop": "ondevicemotion",
+    "globals": [
+      "self",
+      "window"
+    ]
   },
   {
     "featureId": "device-orientation-events",
@@ -8758,8 +8823,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "self",
       "window"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -8767,7 +8831,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Window.deviceorientation_event",
     "kind": "instanceMember",
     "iface": "Window",
-    "prop": "ondeviceorientation"
+    "prop": "ondeviceorientation",
+    "globals": [
+      "self",
+      "window"
+    ]
   },
   {
     "featureId": "device-orientation-events",
@@ -8778,8 +8846,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "self",
       "window"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -8787,7 +8854,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Window.deviceorientationabsolute_event",
     "kind": "instanceMember",
     "iface": "Window",
-    "prop": "ondeviceorientationabsolute"
+    "prop": "ondeviceorientationabsolute",
+    "globals": [
+      "self",
+      "window"
+    ]
   },
   {
     "featureId": "device-posture",
@@ -8797,15 +8868,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "change",
     "globals": [
       "navigator.devicePosture"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "device-posture",
     "compatKey": "api.DevicePosture.change_event",
     "kind": "instanceMember",
     "iface": "DevicePosture",
-    "prop": "onchange"
+    "prop": "onchange",
+    "globals": [
+      "navigator.devicePosture"
+    ]
   },
   {
     "featureId": "device-posture",
@@ -9031,15 +9104,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "enter",
     "globals": [
       "documentPictureInPicture"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "document-picture-in-picture",
     "compatKey": "api.DocumentPictureInPicture.enter_event",
     "kind": "instanceMember",
     "iface": "DocumentPictureInPicture",
-    "prop": "onenter"
+    "prop": "onenter",
+    "globals": [
+      "documentPictureInPicture"
+    ]
   },
   {
     "featureId": "document-picture-in-picture",
@@ -9785,15 +9860,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "readystatechange",
     "globals": [
       "document"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "dom",
     "compatKey": "api.Document.readystatechange_event",
     "kind": "instanceMember",
     "iface": "Document",
-    "prop": "onreadystatechange"
+    "prop": "onreadystatechange",
+    "globals": [
+      "document"
+    ]
   },
   {
     "featureId": "dom",
@@ -10370,15 +10447,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "document.body",
       "document.documentElement"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "dom",
     "compatKey": "api.HTMLElement.error_event",
     "kind": "instanceMember",
     "iface": "HTMLElement",
-    "prop": "onerror"
+    "prop": "onerror",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ]
   },
   {
     "featureId": "dom",
@@ -10403,15 +10483,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "document.body",
       "document.documentElement"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "dom",
     "compatKey": "api.HTMLElement.load_event",
     "kind": "instanceMember",
     "iface": "HTMLElement",
-    "prop": "onload"
+    "prop": "onload",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ]
   },
   {
     "featureId": "dom",
@@ -12029,15 +12112,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "document.body",
       "document.documentElement"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "draganddrop",
     "compatKey": "api.HTMLElement.drag_event",
     "kind": "instanceMember",
     "iface": "HTMLElement",
-    "prop": "ondrag"
+    "prop": "ondrag",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ]
   },
   {
     "featureId": "draganddrop",
@@ -12048,15 +12134,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "document.body",
       "document.documentElement"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "draganddrop",
     "compatKey": "api.HTMLElement.dragend_event",
     "kind": "instanceMember",
     "iface": "HTMLElement",
-    "prop": "ondragend"
+    "prop": "ondragend",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ]
   },
   {
     "featureId": "draganddrop",
@@ -12067,15 +12156,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "document.body",
       "document.documentElement"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "draganddrop",
     "compatKey": "api.HTMLElement.dragenter_event",
     "kind": "instanceMember",
     "iface": "HTMLElement",
-    "prop": "ondragenter"
+    "prop": "ondragenter",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ]
   },
   {
     "featureId": "draganddrop",
@@ -12093,15 +12185,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "document.body",
       "document.documentElement"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "draganddrop",
     "compatKey": "api.HTMLElement.dragleave_event",
     "kind": "instanceMember",
     "iface": "HTMLElement",
-    "prop": "ondragleave"
+    "prop": "ondragleave",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ]
   },
   {
     "featureId": "draganddrop",
@@ -12112,15 +12207,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "document.body",
       "document.documentElement"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "draganddrop",
     "compatKey": "api.HTMLElement.dragover_event",
     "kind": "instanceMember",
     "iface": "HTMLElement",
-    "prop": "ondragover"
+    "prop": "ondragover",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ]
   },
   {
     "featureId": "draganddrop",
@@ -12131,15 +12229,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "document.body",
       "document.documentElement"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "draganddrop",
     "compatKey": "api.HTMLElement.dragstart_event",
     "kind": "instanceMember",
     "iface": "HTMLElement",
-    "prop": "ondragstart"
+    "prop": "ondragstart",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ]
   },
   {
     "featureId": "draganddrop",
@@ -12150,15 +12251,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "document.body",
       "document.documentElement"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "draganddrop",
     "compatKey": "api.HTMLElement.drop_event",
     "kind": "instanceMember",
     "iface": "HTMLElement",
-    "prop": "ondrop"
+    "prop": "ondrop",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ]
   },
   {
     "featureId": "edit-context",
@@ -14282,8 +14386,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "document.body",
       "document.documentElement"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "focus-events",
@@ -14297,7 +14400,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.blur_event",
     "kind": "instanceMember",
     "iface": "HTMLElement",
-    "prop": "onblur"
+    "prop": "onblur",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ]
   },
   {
     "featureId": "focus-events",
@@ -14314,15 +14421,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "blur",
     "globals": [
       "document"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "focus-events",
     "compatKey": "api.Element.blur_event",
     "kind": "instanceMember",
     "iface": "Document",
-    "prop": "onblur"
+    "prop": "onblur",
+    "globals": [
+      "document"
+    ]
   },
   {
     "featureId": "focus-events",
@@ -14333,8 +14442,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "document.body",
       "document.documentElement"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "focus-events",
@@ -14348,7 +14456,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.focus_event",
     "kind": "instanceMember",
     "iface": "HTMLElement",
-    "prop": "onfocus"
+    "prop": "onfocus",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ]
   },
   {
     "featureId": "focus-events",
@@ -14365,15 +14477,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "focus",
     "globals": [
       "document"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "focus-events",
     "compatKey": "api.Element.focus_event",
     "kind": "instanceMember",
     "iface": "Document",
-    "prop": "onfocus"
+    "prop": "onfocus",
+    "globals": [
+      "document"
+    ]
   },
   {
     "featureId": "focus-events",
@@ -14647,15 +14761,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "loading",
     "globals": [
       "document.fonts"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "font-loading",
     "compatKey": "api.FontFaceSet.loading_event",
     "kind": "instanceMember",
     "iface": "FontFaceSet",
-    "prop": "onloading"
+    "prop": "onloading",
+    "globals": [
+      "document.fonts"
+    ]
   },
   {
     "featureId": "font-loading",
@@ -14665,15 +14781,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "loadingdone",
     "globals": [
       "document.fonts"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "font-loading",
     "compatKey": "api.FontFaceSet.loadingdone_event",
     "kind": "instanceMember",
     "iface": "FontFaceSet",
-    "prop": "onloadingdone"
+    "prop": "onloadingdone",
+    "globals": [
+      "document.fonts"
+    ]
   },
   {
     "featureId": "font-loading",
@@ -14683,15 +14801,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "loadingerror",
     "globals": [
       "document.fonts"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "font-loading",
     "compatKey": "api.FontFaceSet.loadingerror_event",
     "kind": "instanceMember",
     "iface": "FontFaceSet",
-    "prop": "onloadingerror"
+    "prop": "onloadingerror",
+    "globals": [
+      "document.fonts"
+    ]
   },
   {
     "featureId": "font-loading",
@@ -15238,15 +15358,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "fullscreenchange",
     "globals": [
       "document"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "fullscreen",
     "compatKey": "api.Document.fullscreenchange_event",
     "kind": "instanceMember",
     "iface": "Document",
-    "prop": "onfullscreenchange"
+    "prop": "onfullscreenchange",
+    "globals": [
+      "document"
+    ]
   },
   {
     "featureId": "fullscreen",
@@ -15256,15 +15378,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "fullscreenerror",
     "globals": [
       "document"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "fullscreen",
     "compatKey": "api.Document.fullscreenerror_event",
     "kind": "instanceMember",
     "iface": "Document",
-    "prop": "onfullscreenerror"
+    "prop": "onfullscreenerror",
+    "globals": [
+      "document"
+    ]
   },
   {
     "featureId": "fullscreen",
@@ -15275,15 +15399,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "document.body",
       "document.documentElement"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "fullscreen",
     "compatKey": "api.Element.fullscreenchange_event",
     "kind": "instanceMember",
     "iface": "Element",
-    "prop": "onfullscreenchange"
+    "prop": "onfullscreenchange",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ]
   },
   {
     "featureId": "fullscreen",
@@ -15294,15 +15421,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "document.body",
       "document.documentElement"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "fullscreen",
     "compatKey": "api.Element.fullscreenerror_event",
     "kind": "instanceMember",
     "iface": "Element",
-    "prop": "onfullscreenerror"
+    "prop": "onfullscreenerror",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ]
   },
   {
     "featureId": "fullscreen",
@@ -15452,8 +15582,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "self",
       "window"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -15461,7 +15590,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Window.gamepadconnected_event",
     "kind": "instanceMember",
     "iface": "Window",
-    "prop": "ongamepadconnected"
+    "prop": "ongamepadconnected",
+    "globals": [
+      "self",
+      "window"
+    ]
   },
   {
     "featureId": "gamepad",
@@ -15472,8 +15605,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "self",
       "window"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -15481,7 +15613,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Window.gamepaddisconnected_event",
     "kind": "instanceMember",
     "iface": "Window",
-    "prop": "ongamepaddisconnected"
+    "prop": "ongamepaddisconnected",
+    "globals": [
+      "self",
+      "window"
+    ]
   },
   {
     "featureId": "gamepad-haptics",
@@ -16023,8 +16159,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "self",
       "window"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -16032,7 +16167,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Window.hashchange_event",
     "kind": "instanceMember",
     "iface": "Window",
-    "prop": "onhashchange"
+    "prop": "onhashchange",
+    "globals": [
+      "self",
+      "window"
+    ]
   },
   {
     "featureId": "heading-offset",
@@ -16057,8 +16196,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "document.body",
       "document.documentElement"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "hidden-until-found",
@@ -16072,7 +16210,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.beforematch_event",
     "kind": "instanceMember",
     "iface": "HTMLElement",
-    "prop": "onbeforematch"
+    "prop": "onbeforematch",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ]
   },
   {
     "featureId": "hidden-until-found",
@@ -16089,15 +16231,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "beforematch",
     "globals": [
       "document"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "hidden-until-found",
     "compatKey": "api.Element.beforematch_event",
     "kind": "instanceMember",
     "iface": "Document",
-    "prop": "onbeforematch"
+    "prop": "onbeforematch",
+    "globals": [
+      "document"
+    ]
   },
   {
     "featureId": "hidden-until-found",
@@ -16108,8 +16252,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "self",
       "window"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -16117,7 +16260,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.beforematch_event",
     "kind": "instanceMember",
     "iface": "Window",
-    "prop": "onbeforematch"
+    "prop": "onbeforematch",
+    "globals": [
+      "self",
+      "window"
+    ]
   },
   {
     "featureId": "highlight",
@@ -16392,8 +16539,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "self",
       "window"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -16401,7 +16547,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Window.popstate_event",
     "kind": "instanceMember",
     "iface": "Window",
-    "prop": "onpopstate"
+    "prop": "onpopstate",
+    "globals": [
+      "self",
+      "window"
+    ]
   },
   {
     "featureId": "html-media-capture",
@@ -18361,8 +18511,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "document.body",
       "document.documentElement"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "input-event",
@@ -18376,7 +18525,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.beforeinput_event",
     "kind": "instanceMember",
     "iface": "HTMLElement",
-    "prop": "onbeforeinput"
+    "prop": "onbeforeinput",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ]
   },
   {
     "featureId": "input-event",
@@ -18393,15 +18546,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "beforeinput",
     "globals": [
       "document"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "input-event",
     "compatKey": "api.Element.beforeinput_event",
     "kind": "instanceMember",
     "iface": "Document",
-    "prop": "onbeforeinput"
+    "prop": "onbeforeinput",
+    "globals": [
+      "document"
+    ]
   },
   {
     "featureId": "input-event",
@@ -18412,8 +18567,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "self",
       "window"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -18421,7 +18575,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.beforeinput_event",
     "kind": "instanceMember",
     "iface": "Window",
-    "prop": "onbeforeinput"
+    "prop": "onbeforeinput",
+    "globals": [
+      "self",
+      "window"
+    ]
   },
   {
     "featureId": "input-event",
@@ -18432,8 +18590,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "document.body",
       "document.documentElement"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "input-event",
@@ -18447,7 +18604,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.input_event",
     "kind": "instanceMember",
     "iface": "HTMLElement",
-    "prop": "oninput"
+    "prop": "oninput",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ]
   },
   {
     "featureId": "input-event",
@@ -18464,15 +18625,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "input",
     "globals": [
       "document"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "input-event",
     "compatKey": "api.Element.input_event",
     "kind": "instanceMember",
     "iface": "Document",
-    "prop": "oninput"
+    "prop": "oninput",
+    "globals": [
+      "document"
+    ]
   },
   {
     "featureId": "input-event",
@@ -18483,8 +18646,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "self",
       "window"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -18492,7 +18654,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.input_event",
     "kind": "instanceMember",
     "iface": "Window",
-    "prop": "oninput"
+    "prop": "oninput",
+    "globals": [
+      "self",
+      "window"
+    ]
   },
   {
     "featureId": "input-event",
@@ -19027,15 +19193,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "document.body",
       "document.documentElement"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "invoker-commands",
     "compatKey": "api.HTMLElement.command_event",
     "kind": "instanceMember",
     "iface": "HTMLElement",
-    "prop": "oncommand"
+    "prop": "oncommand",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ]
   },
   {
     "featureId": "is-input-pending",
@@ -19091,8 +19260,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "document.body",
       "document.documentElement"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "keyboard-events",
@@ -19106,7 +19274,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.keydown_event",
     "kind": "instanceMember",
     "iface": "HTMLElement",
-    "prop": "onkeydown"
+    "prop": "onkeydown",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ]
   },
   {
     "featureId": "keyboard-events",
@@ -19123,15 +19295,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "keydown",
     "globals": [
       "document"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "keyboard-events",
     "compatKey": "api.Element.keydown_event",
     "kind": "instanceMember",
     "iface": "Document",
-    "prop": "onkeydown"
+    "prop": "onkeydown",
+    "globals": [
+      "document"
+    ]
   },
   {
     "featureId": "keyboard-events",
@@ -19142,8 +19316,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "self",
       "window"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -19151,7 +19324,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.keydown_event",
     "kind": "instanceMember",
     "iface": "Window",
-    "prop": "onkeydown"
+    "prop": "onkeydown",
+    "globals": [
+      "self",
+      "window"
+    ]
   },
   {
     "featureId": "keyboard-events",
@@ -19162,8 +19339,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "document.body",
       "document.documentElement"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "keyboard-events",
@@ -19177,7 +19353,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.keyup_event",
     "kind": "instanceMember",
     "iface": "HTMLElement",
-    "prop": "onkeyup"
+    "prop": "onkeyup",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ]
   },
   {
     "featureId": "keyboard-events",
@@ -19194,15 +19374,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "keyup",
     "globals": [
       "document"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "keyboard-events",
     "compatKey": "api.Element.keyup_event",
     "kind": "instanceMember",
     "iface": "Document",
-    "prop": "onkeyup"
+    "prop": "onkeyup",
+    "globals": [
+      "document"
+    ]
   },
   {
     "featureId": "keyboard-events",
@@ -19213,8 +19395,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "self",
       "window"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -19222,7 +19403,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.keyup_event",
     "kind": "instanceMember",
     "iface": "Window",
-    "prop": "onkeyup"
+    "prop": "onkeyup",
+    "globals": [
+      "self",
+      "window"
+    ]
   },
   {
     "featureId": "keyboard-events",
@@ -19434,8 +19619,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "languagechange",
     "globals": [
       "window"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -19443,7 +19627,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Window.languagechange_event",
     "kind": "instanceMember",
     "iface": "Window",
-    "prop": "onlanguagechange"
+    "prop": "onlanguagechange",
+    "globals": [
+      "window"
+    ]
   },
   {
     "featureId": "language",
@@ -20016,8 +20203,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "self",
       "window"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -20025,7 +20211,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Window.storage_event",
     "kind": "instanceMember",
     "iface": "Window",
-    "prop": "onstorage"
+    "prop": "onstorage",
+    "globals": [
+      "self",
+      "window"
+    ]
   },
   {
     "ownProperty": true,
@@ -20608,15 +20798,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "devicechange",
     "globals": [
       "navigator.mediaDevices"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "media-capture",
     "compatKey": "api.MediaDevices.devicechange_event",
     "kind": "instanceMember",
     "iface": "MediaDevices",
-    "prop": "ondevicechange"
+    "prop": "ondevicechange",
+    "globals": [
+      "navigator.mediaDevices"
+    ]
   },
   {
     "featureId": "media-capture",
@@ -21798,15 +21990,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "messageerror",
     "globals": [
       "navigator.serviceWorker"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "messageerror",
     "compatKey": "api.ServiceWorkerContainer.messageerror_event",
     "kind": "instanceMember",
     "iface": "ServiceWorkerContainer",
-    "prop": "onmessageerror"
+    "prop": "onmessageerror",
+    "globals": [
+      "navigator.serviceWorker"
+    ]
   },
   {
     "featureId": "messageerror",
@@ -21831,8 +22025,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "messageerror",
     "globals": [
       "window"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -21840,7 +22033,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Window.messageerror_event",
     "kind": "instanceMember",
     "iface": "Window",
-    "prop": "onmessageerror"
+    "prop": "onmessageerror",
+    "globals": [
+      "window"
+    ]
   },
   {
     "featureId": "messageerror",
@@ -21949,8 +22145,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "document.body",
       "document.documentElement"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "mouse-events",
@@ -21964,7 +22159,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.auxclick_event",
     "kind": "instanceMember",
     "iface": "HTMLElement",
-    "prop": "onauxclick"
+    "prop": "onauxclick",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ]
   },
   {
     "featureId": "mouse-events",
@@ -21981,15 +22180,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "auxclick",
     "globals": [
       "document"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "mouse-events",
     "compatKey": "api.Element.auxclick_event",
     "kind": "instanceMember",
     "iface": "Document",
-    "prop": "onauxclick"
+    "prop": "onauxclick",
+    "globals": [
+      "document"
+    ]
   },
   {
     "featureId": "mouse-events",
@@ -22000,8 +22201,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "self",
       "window"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -22009,7 +22209,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.auxclick_event",
     "kind": "instanceMember",
     "iface": "Window",
-    "prop": "onauxclick"
+    "prop": "onauxclick",
+    "globals": [
+      "self",
+      "window"
+    ]
   },
   {
     "featureId": "mouse-events",
@@ -22020,8 +22224,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "document.body",
       "document.documentElement"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "mouse-events",
@@ -22035,7 +22238,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.click_event",
     "kind": "instanceMember",
     "iface": "HTMLElement",
-    "prop": "onclick"
+    "prop": "onclick",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ]
   },
   {
     "featureId": "mouse-events",
@@ -22052,15 +22259,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "click",
     "globals": [
       "document"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "mouse-events",
     "compatKey": "api.Element.click_event",
     "kind": "instanceMember",
     "iface": "Document",
-    "prop": "onclick"
+    "prop": "onclick",
+    "globals": [
+      "document"
+    ]
   },
   {
     "featureId": "mouse-events",
@@ -22071,8 +22280,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "self",
       "window"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -22080,7 +22288,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.click_event",
     "kind": "instanceMember",
     "iface": "Window",
-    "prop": "onclick"
+    "prop": "onclick",
+    "globals": [
+      "self",
+      "window"
+    ]
   },
   {
     "featureId": "mouse-events",
@@ -22091,8 +22303,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "document.body",
       "document.documentElement"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "mouse-events",
@@ -22106,7 +22317,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.contextmenu_event",
     "kind": "instanceMember",
     "iface": "HTMLElement",
-    "prop": "oncontextmenu"
+    "prop": "oncontextmenu",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ]
   },
   {
     "featureId": "mouse-events",
@@ -22123,15 +22338,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "contextmenu",
     "globals": [
       "document"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "mouse-events",
     "compatKey": "api.Element.contextmenu_event",
     "kind": "instanceMember",
     "iface": "Document",
-    "prop": "oncontextmenu"
+    "prop": "oncontextmenu",
+    "globals": [
+      "document"
+    ]
   },
   {
     "featureId": "mouse-events",
@@ -22142,8 +22359,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "self",
       "window"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -22151,7 +22367,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.contextmenu_event",
     "kind": "instanceMember",
     "iface": "Window",
-    "prop": "oncontextmenu"
+    "prop": "oncontextmenu",
+    "globals": [
+      "self",
+      "window"
+    ]
   },
   {
     "featureId": "mouse-events",
@@ -22162,8 +22382,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "document.body",
       "document.documentElement"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "mouse-events",
@@ -22177,7 +22396,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.dblclick_event",
     "kind": "instanceMember",
     "iface": "HTMLElement",
-    "prop": "ondblclick"
+    "prop": "ondblclick",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ]
   },
   {
     "featureId": "mouse-events",
@@ -22194,15 +22417,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "dblclick",
     "globals": [
       "document"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "mouse-events",
     "compatKey": "api.Element.dblclick_event",
     "kind": "instanceMember",
     "iface": "Document",
-    "prop": "ondblclick"
+    "prop": "ondblclick",
+    "globals": [
+      "document"
+    ]
   },
   {
     "featureId": "mouse-events",
@@ -22213,8 +22438,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "self",
       "window"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -22222,7 +22446,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.dblclick_event",
     "kind": "instanceMember",
     "iface": "Window",
-    "prop": "ondblclick"
+    "prop": "ondblclick",
+    "globals": [
+      "self",
+      "window"
+    ]
   },
   {
     "featureId": "mouse-events",
@@ -22233,8 +22461,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "document.body",
       "document.documentElement"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "mouse-events",
@@ -22248,7 +22475,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.mousedown_event",
     "kind": "instanceMember",
     "iface": "HTMLElement",
-    "prop": "onmousedown"
+    "prop": "onmousedown",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ]
   },
   {
     "featureId": "mouse-events",
@@ -22265,15 +22496,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "mousedown",
     "globals": [
       "document"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "mouse-events",
     "compatKey": "api.Element.mousedown_event",
     "kind": "instanceMember",
     "iface": "Document",
-    "prop": "onmousedown"
+    "prop": "onmousedown",
+    "globals": [
+      "document"
+    ]
   },
   {
     "featureId": "mouse-events",
@@ -22284,8 +22517,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "self",
       "window"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -22293,7 +22525,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.mousedown_event",
     "kind": "instanceMember",
     "iface": "Window",
-    "prop": "onmousedown"
+    "prop": "onmousedown",
+    "globals": [
+      "self",
+      "window"
+    ]
   },
   {
     "featureId": "mouse-events",
@@ -22304,8 +22540,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "document.body",
       "document.documentElement"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "mouse-events",
@@ -22319,7 +22554,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.mouseenter_event",
     "kind": "instanceMember",
     "iface": "HTMLElement",
-    "prop": "onmouseenter"
+    "prop": "onmouseenter",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ]
   },
   {
     "featureId": "mouse-events",
@@ -22336,15 +22575,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "mouseenter",
     "globals": [
       "document"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "mouse-events",
     "compatKey": "api.Element.mouseenter_event",
     "kind": "instanceMember",
     "iface": "Document",
-    "prop": "onmouseenter"
+    "prop": "onmouseenter",
+    "globals": [
+      "document"
+    ]
   },
   {
     "featureId": "mouse-events",
@@ -22355,8 +22596,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "self",
       "window"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -22364,7 +22604,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.mouseenter_event",
     "kind": "instanceMember",
     "iface": "Window",
-    "prop": "onmouseenter"
+    "prop": "onmouseenter",
+    "globals": [
+      "self",
+      "window"
+    ]
   },
   {
     "featureId": "mouse-events",
@@ -22375,8 +22619,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "document.body",
       "document.documentElement"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "mouse-events",
@@ -22390,7 +22633,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.mouseleave_event",
     "kind": "instanceMember",
     "iface": "HTMLElement",
-    "prop": "onmouseleave"
+    "prop": "onmouseleave",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ]
   },
   {
     "featureId": "mouse-events",
@@ -22407,15 +22654,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "mouseleave",
     "globals": [
       "document"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "mouse-events",
     "compatKey": "api.Element.mouseleave_event",
     "kind": "instanceMember",
     "iface": "Document",
-    "prop": "onmouseleave"
+    "prop": "onmouseleave",
+    "globals": [
+      "document"
+    ]
   },
   {
     "featureId": "mouse-events",
@@ -22426,8 +22675,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "self",
       "window"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -22435,7 +22683,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.mouseleave_event",
     "kind": "instanceMember",
     "iface": "Window",
-    "prop": "onmouseleave"
+    "prop": "onmouseleave",
+    "globals": [
+      "self",
+      "window"
+    ]
   },
   {
     "featureId": "mouse-events",
@@ -22446,8 +22698,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "document.body",
       "document.documentElement"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "mouse-events",
@@ -22461,7 +22712,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.mousemove_event",
     "kind": "instanceMember",
     "iface": "HTMLElement",
-    "prop": "onmousemove"
+    "prop": "onmousemove",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ]
   },
   {
     "featureId": "mouse-events",
@@ -22478,15 +22733,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "mousemove",
     "globals": [
       "document"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "mouse-events",
     "compatKey": "api.Element.mousemove_event",
     "kind": "instanceMember",
     "iface": "Document",
-    "prop": "onmousemove"
+    "prop": "onmousemove",
+    "globals": [
+      "document"
+    ]
   },
   {
     "featureId": "mouse-events",
@@ -22497,8 +22754,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "self",
       "window"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -22506,7 +22762,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.mousemove_event",
     "kind": "instanceMember",
     "iface": "Window",
-    "prop": "onmousemove"
+    "prop": "onmousemove",
+    "globals": [
+      "self",
+      "window"
+    ]
   },
   {
     "featureId": "mouse-events",
@@ -22517,8 +22777,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "document.body",
       "document.documentElement"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "mouse-events",
@@ -22532,7 +22791,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.mouseout_event",
     "kind": "instanceMember",
     "iface": "HTMLElement",
-    "prop": "onmouseout"
+    "prop": "onmouseout",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ]
   },
   {
     "featureId": "mouse-events",
@@ -22549,15 +22812,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "mouseout",
     "globals": [
       "document"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "mouse-events",
     "compatKey": "api.Element.mouseout_event",
     "kind": "instanceMember",
     "iface": "Document",
-    "prop": "onmouseout"
+    "prop": "onmouseout",
+    "globals": [
+      "document"
+    ]
   },
   {
     "featureId": "mouse-events",
@@ -22568,8 +22833,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "self",
       "window"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -22577,7 +22841,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.mouseout_event",
     "kind": "instanceMember",
     "iface": "Window",
-    "prop": "onmouseout"
+    "prop": "onmouseout",
+    "globals": [
+      "self",
+      "window"
+    ]
   },
   {
     "featureId": "mouse-events",
@@ -22588,8 +22856,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "document.body",
       "document.documentElement"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "mouse-events",
@@ -22603,7 +22870,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.mouseover_event",
     "kind": "instanceMember",
     "iface": "HTMLElement",
-    "prop": "onmouseover"
+    "prop": "onmouseover",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ]
   },
   {
     "featureId": "mouse-events",
@@ -22620,15 +22891,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "mouseover",
     "globals": [
       "document"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "mouse-events",
     "compatKey": "api.Element.mouseover_event",
     "kind": "instanceMember",
     "iface": "Document",
-    "prop": "onmouseover"
+    "prop": "onmouseover",
+    "globals": [
+      "document"
+    ]
   },
   {
     "featureId": "mouse-events",
@@ -22639,8 +22912,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "self",
       "window"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -22648,7 +22920,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.mouseover_event",
     "kind": "instanceMember",
     "iface": "Window",
-    "prop": "onmouseover"
+    "prop": "onmouseover",
+    "globals": [
+      "self",
+      "window"
+    ]
   },
   {
     "featureId": "mouse-events",
@@ -22659,8 +22935,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "document.body",
       "document.documentElement"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "mouse-events",
@@ -22674,7 +22949,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.mouseup_event",
     "kind": "instanceMember",
     "iface": "HTMLElement",
-    "prop": "onmouseup"
+    "prop": "onmouseup",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ]
   },
   {
     "featureId": "mouse-events",
@@ -22691,15 +22970,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "mouseup",
     "globals": [
       "document"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "mouse-events",
     "compatKey": "api.Element.mouseup_event",
     "kind": "instanceMember",
     "iface": "Document",
-    "prop": "onmouseup"
+    "prop": "onmouseup",
+    "globals": [
+      "document"
+    ]
   },
   {
     "featureId": "mouse-events",
@@ -22710,8 +22991,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "self",
       "window"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -22719,7 +22999,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.mouseup_event",
     "kind": "instanceMember",
     "iface": "Window",
-    "prop": "onmouseup"
+    "prop": "onmouseup",
+    "globals": [
+      "self",
+      "window"
+    ]
   },
   {
     "featureId": "mouse-events",
@@ -23214,15 +23498,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "currententrychange",
     "globals": [
       "navigation"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "navigation",
     "compatKey": "api.Navigation.currententrychange_event",
     "kind": "instanceMember",
     "iface": "Navigation",
-    "prop": "oncurrententrychange"
+    "prop": "oncurrententrychange",
+    "globals": [
+      "navigation"
+    ]
   },
   {
     "featureId": "navigation",
@@ -23253,15 +23539,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "navigate",
     "globals": [
       "navigation"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "navigation",
     "compatKey": "api.Navigation.navigate_event",
     "kind": "instanceMember",
     "iface": "Navigation",
-    "prop": "onnavigate"
+    "prop": "onnavigate",
+    "globals": [
+      "navigation"
+    ]
   },
   {
     "featureId": "navigation",
@@ -23271,15 +23559,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "navigateerror",
     "globals": [
       "navigation"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "navigation",
     "compatKey": "api.Navigation.navigateerror_event",
     "kind": "instanceMember",
     "iface": "Navigation",
-    "prop": "onnavigateerror"
+    "prop": "onnavigateerror",
+    "globals": [
+      "navigation"
+    ]
   },
   {
     "featureId": "navigation",
@@ -23289,15 +23579,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "navigatesuccess",
     "globals": [
       "navigation"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "navigation",
     "compatKey": "api.Navigation.navigatesuccess_event",
     "kind": "instanceMember",
     "iface": "Navigation",
-    "prop": "onnavigatesuccess"
+    "prop": "onnavigatesuccess",
+    "globals": [
+      "navigation"
+    ]
   },
   {
     "featureId": "navigation",
@@ -23670,15 +23962,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "change",
     "globals": [
       "navigator.connection"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "network-information",
     "compatKey": "api.NetworkInformation.change_event",
     "kind": "instanceMember",
     "iface": "NetworkInformation",
-    "prop": "onchange"
+    "prop": "onchange",
+    "globals": [
+      "navigator.connection"
+    ]
   },
   {
     "featureId": "network-information",
@@ -24054,8 +24348,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "notificationclick",
     "globals": [
       "self"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -24063,7 +24356,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.ServiceWorkerGlobalScope.notificationclick_event",
     "kind": "instanceMember",
     "iface": "ServiceWorkerGlobalScope",
-    "prop": "onnotificationclick"
+    "prop": "onnotificationclick",
+    "globals": [
+      "self"
+    ]
   },
   {
     "featureId": "notifications",
@@ -24073,8 +24369,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "notificationclose",
     "globals": [
       "self"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -24082,7 +24377,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.ServiceWorkerGlobalScope.notificationclose_event",
     "kind": "instanceMember",
     "iface": "ServiceWorkerGlobalScope",
-    "prop": "onnotificationclose"
+    "prop": "onnotificationclose",
+    "globals": [
+      "self"
+    ]
   },
   {
     "featureId": "notifications",
@@ -25418,8 +25716,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "offline",
     "globals": [
       "window"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -25427,7 +25724,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Window.offline_event",
     "kind": "instanceMember",
     "iface": "Window",
-    "prop": "onoffline"
+    "prop": "onoffline",
+    "globals": [
+      "window"
+    ]
   },
   {
     "featureId": "online",
@@ -25437,8 +25737,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "online",
     "globals": [
       "window"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -25446,7 +25745,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Window.online_event",
     "kind": "instanceMember",
     "iface": "Window",
-    "prop": "ononline"
+    "prop": "ononline",
+    "globals": [
+      "window"
+    ]
   },
   {
     "featureId": "online",
@@ -25830,22 +26132,27 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "freeze",
     "globals": [
       "document"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "page-lifecycle",
     "compatKey": "api.Document.freeze_event",
     "kind": "instanceMember",
     "iface": "Document",
-    "prop": "onfreeze"
+    "prop": "onfreeze",
+    "globals": [
+      "document"
+    ]
   },
   {
     "featureId": "page-lifecycle",
     "compatKey": "api.Document.resume_event",
     "kind": "instanceMember",
     "iface": "Document",
-    "prop": "onresume"
+    "prop": "onresume",
+    "globals": [
+      "document"
+    ]
   },
   {
     "featureId": "page-lifecycle",
@@ -25876,8 +26183,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "self",
       "window"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -25885,7 +26191,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Window.pagehide_event",
     "kind": "instanceMember",
     "iface": "Window",
-    "prop": "onpagehide"
+    "prop": "onpagehide",
+    "globals": [
+      "self",
+      "window"
+    ]
   },
   {
     "featureId": "page-transition-events",
@@ -25896,8 +26206,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "self",
       "window"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -25905,7 +26214,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Window.pageshow_event",
     "kind": "instanceMember",
     "iface": "Window",
-    "prop": "onpageshow"
+    "prop": "onpageshow",
+    "globals": [
+      "self",
+      "window"
+    ]
   },
   {
     "featureId": "page-visibility",
@@ -25929,15 +26242,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "visibilitychange",
     "globals": [
       "document"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "page-visibility",
     "compatKey": "api.Document.visibilitychange_event",
     "kind": "instanceMember",
     "iface": "Document",
-    "prop": "onvisibilitychange"
+    "prop": "onvisibilitychange",
+    "globals": [
+      "document"
+    ]
   },
   {
     "featureId": "page-visibility-state",
@@ -26490,8 +26805,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "canmakepayment",
     "globals": [
       "self"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -26499,7 +26813,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.ServiceWorkerGlobalScope.canmakepayment_event",
     "kind": "instanceMember",
     "iface": "ServiceWorkerGlobalScope",
-    "prop": "oncanmakepayment"
+    "prop": "oncanmakepayment",
+    "globals": [
+      "self"
+    ]
   },
   {
     "featureId": "payment-handler",
@@ -26509,8 +26826,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "paymentrequest",
     "globals": [
       "self"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -26518,7 +26834,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.ServiceWorkerGlobalScope.paymentrequest_event",
     "kind": "instanceMember",
     "iface": "ServiceWorkerGlobalScope",
-    "prop": "onpaymentrequest"
+    "prop": "onpaymentrequest",
+    "globals": [
+      "self"
+    ]
   },
   {
     "featureId": "payment-handler",
@@ -27163,8 +27482,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "periodicsync",
     "globals": [
       "self"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -27172,7 +27490,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.ServiceWorkerGlobalScope.periodicsync_event",
     "kind": "instanceMember",
     "iface": "ServiceWorkerGlobalScope",
-    "prop": "onperiodicsync"
+    "prop": "onperiodicsync",
+    "globals": [
+      "self"
+    ]
   },
   {
     "featureId": "periodic-background-sync",
@@ -27385,8 +27706,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "document.body",
       "document.documentElement"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "pointer-events-api",
@@ -27400,7 +27720,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.gotpointercapture_event",
     "kind": "instanceMember",
     "iface": "HTMLElement",
-    "prop": "ongotpointercapture"
+    "prop": "ongotpointercapture",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ]
   },
   {
     "featureId": "pointer-events-api",
@@ -27417,15 +27741,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "gotpointercapture",
     "globals": [
       "document"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "pointer-events-api",
     "compatKey": "api.Element.gotpointercapture_event",
     "kind": "instanceMember",
     "iface": "Document",
-    "prop": "ongotpointercapture"
+    "prop": "ongotpointercapture",
+    "globals": [
+      "document"
+    ]
   },
   {
     "featureId": "pointer-events-api",
@@ -27436,8 +27762,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "self",
       "window"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -27445,7 +27770,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.gotpointercapture_event",
     "kind": "instanceMember",
     "iface": "Window",
-    "prop": "ongotpointercapture"
+    "prop": "ongotpointercapture",
+    "globals": [
+      "self",
+      "window"
+    ]
   },
   {
     "featureId": "pointer-events-api",
@@ -27463,8 +27792,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "document.body",
       "document.documentElement"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "pointer-events-api",
@@ -27478,7 +27806,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.lostpointercapture_event",
     "kind": "instanceMember",
     "iface": "HTMLElement",
-    "prop": "onlostpointercapture"
+    "prop": "onlostpointercapture",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ]
   },
   {
     "featureId": "pointer-events-api",
@@ -27495,15 +27827,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "lostpointercapture",
     "globals": [
       "document"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "pointer-events-api",
     "compatKey": "api.Element.lostpointercapture_event",
     "kind": "instanceMember",
     "iface": "Document",
-    "prop": "onlostpointercapture"
+    "prop": "onlostpointercapture",
+    "globals": [
+      "document"
+    ]
   },
   {
     "featureId": "pointer-events-api",
@@ -27514,8 +27848,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "self",
       "window"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -27523,7 +27856,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.lostpointercapture_event",
     "kind": "instanceMember",
     "iface": "Window",
-    "prop": "onlostpointercapture"
+    "prop": "onlostpointercapture",
+    "globals": [
+      "self",
+      "window"
+    ]
   },
   {
     "featureId": "pointer-events-api",
@@ -27534,8 +27871,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "document.body",
       "document.documentElement"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "pointer-events-api",
@@ -27549,7 +27885,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.pointercancel_event",
     "kind": "instanceMember",
     "iface": "HTMLElement",
-    "prop": "onpointercancel"
+    "prop": "onpointercancel",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ]
   },
   {
     "featureId": "pointer-events-api",
@@ -27566,15 +27906,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "pointercancel",
     "globals": [
       "document"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "pointer-events-api",
     "compatKey": "api.Element.pointercancel_event",
     "kind": "instanceMember",
     "iface": "Document",
-    "prop": "onpointercancel"
+    "prop": "onpointercancel",
+    "globals": [
+      "document"
+    ]
   },
   {
     "featureId": "pointer-events-api",
@@ -27585,8 +27927,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "self",
       "window"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -27594,7 +27935,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.pointercancel_event",
     "kind": "instanceMember",
     "iface": "Window",
-    "prop": "onpointercancel"
+    "prop": "onpointercancel",
+    "globals": [
+      "self",
+      "window"
+    ]
   },
   {
     "featureId": "pointer-events-api",
@@ -27605,8 +27950,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "document.body",
       "document.documentElement"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "pointer-events-api",
@@ -27620,7 +27964,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.pointerdown_event",
     "kind": "instanceMember",
     "iface": "HTMLElement",
-    "prop": "onpointerdown"
+    "prop": "onpointerdown",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ]
   },
   {
     "featureId": "pointer-events-api",
@@ -27637,15 +27985,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "pointerdown",
     "globals": [
       "document"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "pointer-events-api",
     "compatKey": "api.Element.pointerdown_event",
     "kind": "instanceMember",
     "iface": "Document",
-    "prop": "onpointerdown"
+    "prop": "onpointerdown",
+    "globals": [
+      "document"
+    ]
   },
   {
     "featureId": "pointer-events-api",
@@ -27656,8 +28006,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "self",
       "window"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -27665,7 +28014,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.pointerdown_event",
     "kind": "instanceMember",
     "iface": "Window",
-    "prop": "onpointerdown"
+    "prop": "onpointerdown",
+    "globals": [
+      "self",
+      "window"
+    ]
   },
   {
     "featureId": "pointer-events-api",
@@ -27676,8 +28029,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "document.body",
       "document.documentElement"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "pointer-events-api",
@@ -27691,7 +28043,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.pointerenter_event",
     "kind": "instanceMember",
     "iface": "HTMLElement",
-    "prop": "onpointerenter"
+    "prop": "onpointerenter",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ]
   },
   {
     "featureId": "pointer-events-api",
@@ -27708,15 +28064,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "pointerenter",
     "globals": [
       "document"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "pointer-events-api",
     "compatKey": "api.Element.pointerenter_event",
     "kind": "instanceMember",
     "iface": "Document",
-    "prop": "onpointerenter"
+    "prop": "onpointerenter",
+    "globals": [
+      "document"
+    ]
   },
   {
     "featureId": "pointer-events-api",
@@ -27727,8 +28085,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "self",
       "window"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -27736,7 +28093,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.pointerenter_event",
     "kind": "instanceMember",
     "iface": "Window",
-    "prop": "onpointerenter"
+    "prop": "onpointerenter",
+    "globals": [
+      "self",
+      "window"
+    ]
   },
   {
     "featureId": "pointer-events-api",
@@ -27747,8 +28108,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "document.body",
       "document.documentElement"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "pointer-events-api",
@@ -27762,7 +28122,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.pointerleave_event",
     "kind": "instanceMember",
     "iface": "HTMLElement",
-    "prop": "onpointerleave"
+    "prop": "onpointerleave",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ]
   },
   {
     "featureId": "pointer-events-api",
@@ -27779,15 +28143,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "pointerleave",
     "globals": [
       "document"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "pointer-events-api",
     "compatKey": "api.Element.pointerleave_event",
     "kind": "instanceMember",
     "iface": "Document",
-    "prop": "onpointerleave"
+    "prop": "onpointerleave",
+    "globals": [
+      "document"
+    ]
   },
   {
     "featureId": "pointer-events-api",
@@ -27798,8 +28164,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "self",
       "window"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -27807,7 +28172,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.pointerleave_event",
     "kind": "instanceMember",
     "iface": "Window",
-    "prop": "onpointerleave"
+    "prop": "onpointerleave",
+    "globals": [
+      "self",
+      "window"
+    ]
   },
   {
     "featureId": "pointer-events-api",
@@ -27818,8 +28187,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "document.body",
       "document.documentElement"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "pointer-events-api",
@@ -27833,7 +28201,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.pointermove_event",
     "kind": "instanceMember",
     "iface": "HTMLElement",
-    "prop": "onpointermove"
+    "prop": "onpointermove",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ]
   },
   {
     "featureId": "pointer-events-api",
@@ -27850,15 +28222,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "pointermove",
     "globals": [
       "document"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "pointer-events-api",
     "compatKey": "api.Element.pointermove_event",
     "kind": "instanceMember",
     "iface": "Document",
-    "prop": "onpointermove"
+    "prop": "onpointermove",
+    "globals": [
+      "document"
+    ]
   },
   {
     "featureId": "pointer-events-api",
@@ -27869,8 +28243,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "self",
       "window"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -27878,7 +28251,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.pointermove_event",
     "kind": "instanceMember",
     "iface": "Window",
-    "prop": "onpointermove"
+    "prop": "onpointermove",
+    "globals": [
+      "self",
+      "window"
+    ]
   },
   {
     "featureId": "pointer-events-api",
@@ -27889,8 +28266,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "document.body",
       "document.documentElement"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "pointer-events-api",
@@ -27904,7 +28280,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.pointerout_event",
     "kind": "instanceMember",
     "iface": "HTMLElement",
-    "prop": "onpointerout"
+    "prop": "onpointerout",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ]
   },
   {
     "featureId": "pointer-events-api",
@@ -27921,15 +28301,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "pointerout",
     "globals": [
       "document"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "pointer-events-api",
     "compatKey": "api.Element.pointerout_event",
     "kind": "instanceMember",
     "iface": "Document",
-    "prop": "onpointerout"
+    "prop": "onpointerout",
+    "globals": [
+      "document"
+    ]
   },
   {
     "featureId": "pointer-events-api",
@@ -27940,8 +28322,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "self",
       "window"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -27949,7 +28330,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.pointerout_event",
     "kind": "instanceMember",
     "iface": "Window",
-    "prop": "onpointerout"
+    "prop": "onpointerout",
+    "globals": [
+      "self",
+      "window"
+    ]
   },
   {
     "featureId": "pointer-events-api",
@@ -27960,8 +28345,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "document.body",
       "document.documentElement"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "pointer-events-api",
@@ -27975,7 +28359,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.pointerover_event",
     "kind": "instanceMember",
     "iface": "HTMLElement",
-    "prop": "onpointerover"
+    "prop": "onpointerover",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ]
   },
   {
     "featureId": "pointer-events-api",
@@ -27992,15 +28380,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "pointerover",
     "globals": [
       "document"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "pointer-events-api",
     "compatKey": "api.Element.pointerover_event",
     "kind": "instanceMember",
     "iface": "Document",
-    "prop": "onpointerover"
+    "prop": "onpointerover",
+    "globals": [
+      "document"
+    ]
   },
   {
     "featureId": "pointer-events-api",
@@ -28011,8 +28401,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "self",
       "window"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -28020,7 +28409,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.pointerover_event",
     "kind": "instanceMember",
     "iface": "Window",
-    "prop": "onpointerover"
+    "prop": "onpointerover",
+    "globals": [
+      "self",
+      "window"
+    ]
   },
   {
     "featureId": "pointer-events-api",
@@ -28031,8 +28424,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "document.body",
       "document.documentElement"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "pointer-events-api",
@@ -28046,7 +28438,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.pointerrawupdate_event",
     "kind": "instanceMember",
     "iface": "HTMLElement",
-    "prop": "onpointerrawupdate"
+    "prop": "onpointerrawupdate",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ]
   },
   {
     "featureId": "pointer-events-api",
@@ -28063,15 +28459,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "pointerrawupdate",
     "globals": [
       "document"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "pointer-events-api",
     "compatKey": "api.Element.pointerrawupdate_event",
     "kind": "instanceMember",
     "iface": "Document",
-    "prop": "onpointerrawupdate"
+    "prop": "onpointerrawupdate",
+    "globals": [
+      "document"
+    ]
   },
   {
     "featureId": "pointer-events-api",
@@ -28082,8 +28480,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "self",
       "window"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -28091,7 +28488,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.pointerrawupdate_event",
     "kind": "instanceMember",
     "iface": "Window",
-    "prop": "onpointerrawupdate"
+    "prop": "onpointerrawupdate",
+    "globals": [
+      "self",
+      "window"
+    ]
   },
   {
     "featureId": "pointer-events-api",
@@ -28102,8 +28503,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "document.body",
       "document.documentElement"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "pointer-events-api",
@@ -28117,7 +28517,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.pointerup_event",
     "kind": "instanceMember",
     "iface": "HTMLElement",
-    "prop": "onpointerup"
+    "prop": "onpointerup",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ]
   },
   {
     "featureId": "pointer-events-api",
@@ -28134,15 +28538,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "pointerup",
     "globals": [
       "document"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "pointer-events-api",
     "compatKey": "api.Element.pointerup_event",
     "kind": "instanceMember",
     "iface": "Document",
-    "prop": "onpointerup"
+    "prop": "onpointerup",
+    "globals": [
+      "document"
+    ]
   },
   {
     "featureId": "pointer-events-api",
@@ -28153,8 +28559,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "self",
       "window"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -28162,7 +28567,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.pointerup_event",
     "kind": "instanceMember",
     "iface": "Window",
-    "prop": "onpointerup"
+    "prop": "onpointerup",
+    "globals": [
+      "self",
+      "window"
+    ]
   },
   {
     "featureId": "pointer-events-api",
@@ -28318,15 +28727,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "pointerlockchange",
     "globals": [
       "document"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "pointer-lock",
     "compatKey": "api.Document.pointerlockchange_event",
     "kind": "instanceMember",
     "iface": "Document",
-    "prop": "onpointerlockchange"
+    "prop": "onpointerlockchange",
+    "globals": [
+      "document"
+    ]
   },
   {
     "featureId": "pointer-lock",
@@ -28336,15 +28747,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "pointerlockerror",
     "globals": [
       "document"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "pointer-lock",
     "compatKey": "api.Document.pointerlockerror_event",
     "kind": "instanceMember",
     "iface": "Document",
-    "prop": "onpointerlockerror"
+    "prop": "onpointerlockerror",
+    "globals": [
+      "document"
+    ]
   },
   {
     "featureId": "pointer-lock",
@@ -28376,15 +28789,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "document.body",
       "document.documentElement"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "popover",
     "compatKey": "api.HTMLElement.beforetoggle_event",
     "kind": "instanceMember",
     "iface": "HTMLElement",
-    "prop": "onbeforetoggle"
+    "prop": "onbeforetoggle",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ]
   },
   {
     "featureId": "popover",
@@ -28513,8 +28929,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "message",
     "globals": [
       "window"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -28522,7 +28937,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Window.message_event",
     "kind": "instanceMember",
     "iface": "Window",
-    "prop": "onmessage"
+    "prop": "onmessage",
+    "globals": [
+      "window"
+    ]
   },
   {
     "featureId": "postmessage",
@@ -28858,8 +29276,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "self",
       "window"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -28867,7 +29284,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Window.afterprint_event",
     "kind": "instanceMember",
     "iface": "Window",
-    "prop": "onafterprint"
+    "prop": "onafterprint",
+    "globals": [
+      "self",
+      "window"
+    ]
   },
   {
     "featureId": "print-events",
@@ -28878,8 +29299,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "self",
       "window"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -28887,7 +29307,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Window.beforeprint_event",
     "kind": "instanceMember",
     "iface": "Window",
-    "prop": "onbeforeprint"
+    "prop": "onbeforeprint",
+    "globals": [
+      "self",
+      "window"
+    ]
   },
   {
     "featureId": "private-click-measurement",
@@ -29213,8 +29637,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "push",
     "globals": [
       "self"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -29222,7 +29645,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.ServiceWorkerGlobalScope.push_event",
     "kind": "instanceMember",
     "iface": "ServiceWorkerGlobalScope",
-    "prop": "onpush"
+    "prop": "onpush",
+    "globals": [
+      "self"
+    ]
   },
   {
     "featureId": "push",
@@ -29232,8 +29658,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "pushsubscriptionchange",
     "globals": [
       "self"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -29241,7 +29666,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.ServiceWorkerGlobalScope.pushsubscriptionchange_event",
     "kind": "instanceMember",
     "iface": "ServiceWorkerGlobalScope",
-    "prop": "onpushsubscriptionchange"
+    "prop": "onpushsubscriptionchange",
+    "globals": [
+      "self"
+    ]
   },
   {
     "featureId": "push",
@@ -29921,15 +30349,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "resourcetimingbufferfull",
     "globals": [
       "performance"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "resource-timing",
     "compatKey": "api.Performance.resourcetimingbufferfull_event",
     "kind": "instanceMember",
     "iface": "Performance",
-    "prop": "onresourcetimingbufferfull"
+    "prop": "onresourcetimingbufferfull",
+    "globals": [
+      "performance"
+    ]
   },
   {
     "featureId": "resource-timing",
@@ -30397,15 +30827,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "change",
     "globals": [
       "screen.orientation"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "screen-orientation",
     "compatKey": "api.ScreenOrientation.change_event",
     "kind": "instanceMember",
     "iface": "ScreenOrientation",
-    "prop": "onchange"
+    "prop": "onchange",
+    "globals": [
+      "screen.orientation"
+    ]
   },
   {
     "featureId": "screen-orientation",
@@ -30603,15 +31035,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "scroll",
     "globals": [
       "document"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "scroll-elements",
     "compatKey": "api.Document.scroll_event",
     "kind": "instanceMember",
     "iface": "Document",
-    "prop": "onscroll"
+    "prop": "onscroll",
+    "globals": [
+      "document"
+    ]
   },
   {
     "featureId": "scroll-elements",
@@ -30622,8 +31056,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "self",
       "window"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -30631,7 +31064,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Document.scroll_event",
     "kind": "instanceMember",
     "iface": "Window",
-    "prop": "onscroll"
+    "prop": "onscroll",
+    "globals": [
+      "self",
+      "window"
+    ]
   },
   {
     "featureId": "scroll-elements",
@@ -30698,8 +31135,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "document.body",
       "document.documentElement"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "scroll-elements",
@@ -30713,7 +31149,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.scroll_event",
     "kind": "instanceMember",
     "iface": "HTMLElement",
-    "prop": "onscroll"
+    "prop": "onscroll",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ]
   },
   {
     "featureId": "scroll-elements",
@@ -30881,15 +31321,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "scrollend",
     "globals": [
       "document"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "scrollend",
     "compatKey": "api.Document.scrollend_event",
     "kind": "instanceMember",
     "iface": "Document",
-    "prop": "onscrollend"
+    "prop": "onscrollend",
+    "globals": [
+      "document"
+    ]
   },
   {
     "featureId": "scrollend",
@@ -30900,8 +31342,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "self",
       "window"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -30909,7 +31350,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Document.scrollend_event",
     "kind": "instanceMember",
     "iface": "Window",
-    "prop": "onscrollend"
+    "prop": "onscrollend",
+    "globals": [
+      "self",
+      "window"
+    ]
   },
   {
     "featureId": "scrollend",
@@ -30920,8 +31365,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "document.body",
       "document.documentElement"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "scrollend",
@@ -30935,7 +31379,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.scrollend_event",
     "kind": "instanceMember",
     "iface": "HTMLElement",
-    "prop": "onscrollend"
+    "prop": "onscrollend",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ]
   },
   {
     "featureId": "scrollend",
@@ -31224,15 +31672,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "selectionchange",
     "globals": [
       "document"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "selection-api",
     "compatKey": "api.Document.selectionchange_event",
     "kind": "instanceMember",
     "iface": "Document",
-    "prop": "onselectionchange"
+    "prop": "onselectionchange",
+    "globals": [
+      "document"
+    ]
   },
   {
     "featureId": "selection-api",
@@ -31243,8 +31693,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "self",
       "window"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -31252,7 +31701,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Document.selectionchange_event",
     "kind": "instanceMember",
     "iface": "Window",
-    "prop": "onselectionchange"
+    "prop": "onselectionchange",
+    "globals": [
+      "self",
+      "window"
+    ]
   },
   {
     "featureId": "selection-api",
@@ -31292,8 +31745,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
       "document",
       "document.body",
       "document.documentElement"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "selection-api",
@@ -31307,14 +31759,21 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Node.selectstart_event",
     "kind": "instanceMember",
     "iface": "Document",
-    "prop": "onselectstart"
+    "prop": "onselectstart",
+    "globals": [
+      "document"
+    ]
   },
   {
     "featureId": "selection-api",
     "compatKey": "api.Node.selectstart_event",
     "kind": "instanceMember",
     "iface": "HTMLElement",
-    "prop": "onselectstart"
+    "prop": "onselectstart",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ]
   },
   {
     "featureId": "selection-api",
@@ -31332,8 +31791,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "self",
       "window"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -31341,7 +31799,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Node.selectstart_event",
     "kind": "instanceMember",
     "iface": "Window",
-    "prop": "onselectstart"
+    "prop": "onselectstart",
+    "globals": [
+      "self",
+      "window"
+    ]
   },
   {
     "featureId": "selection-api",
@@ -32378,15 +32840,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "controllerchange",
     "globals": [
       "navigator.serviceWorker"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "service-workers",
     "compatKey": "api.ServiceWorkerContainer.controllerchange_event",
     "kind": "instanceMember",
     "iface": "ServiceWorkerContainer",
-    "prop": "oncontrollerchange"
+    "prop": "oncontrollerchange",
+    "globals": [
+      "navigator.serviceWorker"
+    ]
   },
   {
     "featureId": "service-workers",
@@ -32410,15 +32874,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "message",
     "globals": [
       "navigator.serviceWorker"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "service-workers",
     "compatKey": "api.ServiceWorkerContainer.message_event",
     "kind": "instanceMember",
     "iface": "ServiceWorkerContainer",
-    "prop": "onmessage"
+    "prop": "onmessage",
+    "globals": [
+      "navigator.serviceWorker"
+    ]
   },
   {
     "featureId": "service-workers",
@@ -32457,8 +32923,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "activate",
     "globals": [
       "self"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -32466,7 +32931,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.ServiceWorkerGlobalScope.activate_event",
     "kind": "instanceMember",
     "iface": "ServiceWorkerGlobalScope",
-    "prop": "onactivate"
+    "prop": "onactivate",
+    "globals": [
+      "self"
+    ]
   },
   {
     "ownProperty": true,
@@ -32484,8 +32952,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "fetch",
     "globals": [
       "self"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -32493,7 +32960,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.ServiceWorkerGlobalScope.fetch_event",
     "kind": "instanceMember",
     "iface": "ServiceWorkerGlobalScope",
-    "prop": "onfetch"
+    "prop": "onfetch",
+    "globals": [
+      "self"
+    ]
   },
   {
     "featureId": "service-workers",
@@ -32503,8 +32973,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "install",
     "globals": [
       "self"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -32512,7 +32981,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.ServiceWorkerGlobalScope.install_event",
     "kind": "instanceMember",
     "iface": "ServiceWorkerGlobalScope",
-    "prop": "oninstall"
+    "prop": "oninstall",
+    "globals": [
+      "self"
+    ]
   },
   {
     "featureId": "service-workers",
@@ -33073,8 +33545,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "connect",
     "globals": [
       "self"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -33082,7 +33553,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.SharedWorkerGlobalScope.connect_event",
     "kind": "instanceMember",
     "iface": "SharedWorkerGlobalScope",
-    "prop": "onconnect"
+    "prop": "onconnect",
+    "globals": [
+      "self"
+    ]
   },
   {
     "ownProperty": true,
@@ -33595,15 +34069,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "prerenderingchange",
     "globals": [
       "document"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "speculation-rules",
     "compatKey": "api.Document.prerenderingchange_event",
     "kind": "instanceMember",
     "iface": "Document",
-    "prop": "onprerenderingchange"
+    "prop": "onprerenderingchange",
+    "globals": [
+      "document"
+    ]
   },
   {
     "featureId": "speculation-rules",
@@ -34055,15 +34531,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "voiceschanged",
     "globals": [
       "speechSynthesis"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "speech-synthesis",
     "compatKey": "api.SpeechSynthesis.voiceschanged_event",
     "kind": "instanceMember",
     "iface": "SpeechSynthesis",
-    "prop": "onvoiceschanged"
+    "prop": "onvoiceschanged",
+    "globals": [
+      "speechSynthesis"
+    ]
   },
   {
     "featureId": "speech-synthesis",
@@ -39405,8 +39883,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "document.body",
       "document.documentElement"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "touch-events",
@@ -39420,7 +39897,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.touchcancel_event",
     "kind": "instanceMember",
     "iface": "HTMLElement",
-    "prop": "ontouchcancel"
+    "prop": "ontouchcancel",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ]
   },
   {
     "featureId": "touch-events",
@@ -39437,15 +39918,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "touchcancel",
     "globals": [
       "document"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "touch-events",
     "compatKey": "api.Element.touchcancel_event",
     "kind": "instanceMember",
     "iface": "Document",
-    "prop": "ontouchcancel"
+    "prop": "ontouchcancel",
+    "globals": [
+      "document"
+    ]
   },
   {
     "featureId": "touch-events",
@@ -39456,8 +39939,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "self",
       "window"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -39465,7 +39947,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.touchcancel_event",
     "kind": "instanceMember",
     "iface": "Window",
-    "prop": "ontouchcancel"
+    "prop": "ontouchcancel",
+    "globals": [
+      "self",
+      "window"
+    ]
   },
   {
     "featureId": "touch-events",
@@ -39476,8 +39962,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "document.body",
       "document.documentElement"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "touch-events",
@@ -39491,7 +39976,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.touchend_event",
     "kind": "instanceMember",
     "iface": "HTMLElement",
-    "prop": "ontouchend"
+    "prop": "ontouchend",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ]
   },
   {
     "featureId": "touch-events",
@@ -39508,15 +39997,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "touchend",
     "globals": [
       "document"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "touch-events",
     "compatKey": "api.Element.touchend_event",
     "kind": "instanceMember",
     "iface": "Document",
-    "prop": "ontouchend"
+    "prop": "ontouchend",
+    "globals": [
+      "document"
+    ]
   },
   {
     "featureId": "touch-events",
@@ -39527,8 +40018,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "self",
       "window"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -39536,7 +40026,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.touchend_event",
     "kind": "instanceMember",
     "iface": "Window",
-    "prop": "ontouchend"
+    "prop": "ontouchend",
+    "globals": [
+      "self",
+      "window"
+    ]
   },
   {
     "featureId": "touch-events",
@@ -39547,8 +40041,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "document.body",
       "document.documentElement"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "touch-events",
@@ -39562,7 +40055,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.touchmove_event",
     "kind": "instanceMember",
     "iface": "HTMLElement",
-    "prop": "ontouchmove"
+    "prop": "ontouchmove",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ]
   },
   {
     "featureId": "touch-events",
@@ -39579,15 +40076,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "touchmove",
     "globals": [
       "document"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "touch-events",
     "compatKey": "api.Element.touchmove_event",
     "kind": "instanceMember",
     "iface": "Document",
-    "prop": "ontouchmove"
+    "prop": "ontouchmove",
+    "globals": [
+      "document"
+    ]
   },
   {
     "featureId": "touch-events",
@@ -39598,8 +40097,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "self",
       "window"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -39607,7 +40105,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.touchmove_event",
     "kind": "instanceMember",
     "iface": "Window",
-    "prop": "ontouchmove"
+    "prop": "ontouchmove",
+    "globals": [
+      "self",
+      "window"
+    ]
   },
   {
     "featureId": "touch-events",
@@ -39618,8 +40120,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "document.body",
       "document.documentElement"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "touch-events",
@@ -39633,7 +40134,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.touchstart_event",
     "kind": "instanceMember",
     "iface": "HTMLElement",
-    "prop": "ontouchstart"
+    "prop": "ontouchstart",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ]
   },
   {
     "featureId": "touch-events",
@@ -39650,15 +40155,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "touchstart",
     "globals": [
       "document"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "touch-events",
     "compatKey": "api.Element.touchstart_event",
     "kind": "instanceMember",
     "iface": "Document",
-    "prop": "ontouchstart"
+    "prop": "ontouchstart",
+    "globals": [
+      "document"
+    ]
   },
   {
     "featureId": "touch-events",
@@ -39669,8 +40176,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "self",
       "window"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -39678,7 +40184,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.touchstart_event",
     "kind": "instanceMember",
     "iface": "Window",
-    "prop": "ontouchstart"
+    "prop": "ontouchstart",
+    "globals": [
+      "self",
+      "window"
+    ]
   },
   {
     "featureId": "touch-events",
@@ -39900,8 +40410,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "document.body",
       "document.documentElement"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "transitions",
@@ -39915,7 +40424,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.transitioncancel_event",
     "kind": "instanceMember",
     "iface": "HTMLElement",
-    "prop": "ontransitioncancel"
+    "prop": "ontransitioncancel",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ]
   },
   {
     "featureId": "transitions",
@@ -39932,15 +40445,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "transitioncancel",
     "globals": [
       "document"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "transitions",
     "compatKey": "api.Element.transitioncancel_event",
     "kind": "instanceMember",
     "iface": "Document",
-    "prop": "ontransitioncancel"
+    "prop": "ontransitioncancel",
+    "globals": [
+      "document"
+    ]
   },
   {
     "featureId": "transitions",
@@ -39951,8 +40466,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "self",
       "window"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -39960,7 +40474,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.transitioncancel_event",
     "kind": "instanceMember",
     "iface": "Window",
-    "prop": "ontransitioncancel"
+    "prop": "ontransitioncancel",
+    "globals": [
+      "self",
+      "window"
+    ]
   },
   {
     "featureId": "transitions",
@@ -39971,8 +40489,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "document.body",
       "document.documentElement"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "transitions",
@@ -39986,7 +40503,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.transitionend_event",
     "kind": "instanceMember",
     "iface": "HTMLElement",
-    "prop": "ontransitionend"
+    "prop": "ontransitionend",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ]
   },
   {
     "featureId": "transitions",
@@ -40003,15 +40524,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "transitionend",
     "globals": [
       "document"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "transitions",
     "compatKey": "api.Element.transitionend_event",
     "kind": "instanceMember",
     "iface": "Document",
-    "prop": "ontransitionend"
+    "prop": "ontransitionend",
+    "globals": [
+      "document"
+    ]
   },
   {
     "featureId": "transitions",
@@ -40022,8 +40545,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "self",
       "window"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -40031,7 +40553,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.transitionend_event",
     "kind": "instanceMember",
     "iface": "Window",
-    "prop": "ontransitionend"
+    "prop": "ontransitionend",
+    "globals": [
+      "self",
+      "window"
+    ]
   },
   {
     "featureId": "transitions",
@@ -40042,8 +40568,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "document.body",
       "document.documentElement"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "transitions",
@@ -40057,7 +40582,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.transitionrun_event",
     "kind": "instanceMember",
     "iface": "HTMLElement",
-    "prop": "ontransitionrun"
+    "prop": "ontransitionrun",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ]
   },
   {
     "featureId": "transitions",
@@ -40074,15 +40603,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "transitionrun",
     "globals": [
       "document"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "transitions",
     "compatKey": "api.Element.transitionrun_event",
     "kind": "instanceMember",
     "iface": "Document",
-    "prop": "ontransitionrun"
+    "prop": "ontransitionrun",
+    "globals": [
+      "document"
+    ]
   },
   {
     "featureId": "transitions",
@@ -40093,8 +40624,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "self",
       "window"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -40102,7 +40632,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.transitionrun_event",
     "kind": "instanceMember",
     "iface": "Window",
-    "prop": "ontransitionrun"
+    "prop": "ontransitionrun",
+    "globals": [
+      "self",
+      "window"
+    ]
   },
   {
     "featureId": "transitions",
@@ -40113,8 +40647,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "document.body",
       "document.documentElement"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "transitions",
@@ -40128,7 +40661,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.transitionstart_event",
     "kind": "instanceMember",
     "iface": "HTMLElement",
-    "prop": "ontransitionstart"
+    "prop": "ontransitionstart",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ]
   },
   {
     "featureId": "transitions",
@@ -40145,15 +40682,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "transitionstart",
     "globals": [
       "document"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "transitions",
     "compatKey": "api.Element.transitionstart_event",
     "kind": "instanceMember",
     "iface": "Document",
-    "prop": "ontransitionstart"
+    "prop": "ontransitionstart",
+    "globals": [
+      "document"
+    ]
   },
   {
     "featureId": "transitions",
@@ -40164,8 +40703,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "self",
       "window"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -40173,7 +40711,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.transitionstart_event",
     "kind": "instanceMember",
     "iface": "Window",
-    "prop": "ontransitionstart"
+    "prop": "ontransitionstart",
+    "globals": [
+      "self",
+      "window"
+    ]
   },
   {
     "featureId": "transitions",
@@ -41594,8 +42136,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "self",
       "window"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -41603,7 +42144,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Window.pagereveal_event",
     "kind": "instanceMember",
     "iface": "Window",
-    "prop": "onpagereveal"
+    "prop": "onpagereveal",
+    "globals": [
+      "self",
+      "window"
+    ]
   },
   {
     "featureId": "view-transitions",
@@ -41614,8 +42159,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "self",
       "window"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -41623,7 +42167,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Window.pageswap_event",
     "kind": "instanceMember",
     "iface": "Window",
-    "prop": "onpageswap"
+    "prop": "onpageswap",
+    "globals": [
+      "self",
+      "window"
+    ]
   },
   {
     "featureId": "view-transitions-element-scoped",
@@ -41689,15 +42237,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "geometrychange",
     "globals": [
       "navigator.virtualKeyboard"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "virtual-keyboard",
     "compatKey": "api.VirtualKeyboard.geometrychange_event",
     "kind": "instanceMember",
     "iface": "VirtualKeyboard",
-    "prop": "ongeometrychange"
+    "prop": "ongeometrychange",
+    "globals": [
+      "navigator.virtualKeyboard"
+    ]
   },
   {
     "featureId": "virtual-keyboard",
@@ -41763,15 +42313,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "resize",
     "globals": [
       "visualViewport"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "visual-viewport",
     "compatKey": "api.VisualViewport.resize_event",
     "kind": "instanceMember",
     "iface": "VisualViewport",
-    "prop": "onresize"
+    "prop": "onresize",
+    "globals": [
+      "visualViewport"
+    ]
   },
   {
     "featureId": "visual-viewport",
@@ -41788,15 +42340,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "scroll",
     "globals": [
       "visualViewport"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "visual-viewport",
     "compatKey": "api.VisualViewport.scroll_event",
     "kind": "instanceMember",
     "iface": "VisualViewport",
-    "prop": "onscroll"
+    "prop": "onscroll",
+    "globals": [
+      "visualViewport"
+    ]
   },
   {
     "featureId": "visual-viewport",
@@ -41806,15 +42360,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "scrollend",
     "globals": [
       "visualViewport"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "visual-viewport",
     "compatKey": "api.VisualViewport.scrollend_event",
     "kind": "instanceMember",
     "iface": "VisualViewport",
-    "prop": "onscrollend"
+    "prop": "onscrollend",
+    "globals": [
+      "visualViewport"
+    ]
   },
   {
     "featureId": "visual-viewport",
@@ -42110,8 +42666,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "document.body",
       "document.documentElement"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "web-animations",
@@ -42125,7 +42680,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.animationcancel_event",
     "kind": "instanceMember",
     "iface": "HTMLElement",
-    "prop": "onanimationcancel"
+    "prop": "onanimationcancel",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ]
   },
   {
     "featureId": "web-animations",
@@ -42142,15 +42701,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "animationcancel",
     "globals": [
       "document"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "web-animations",
     "compatKey": "api.Element.animationcancel_event",
     "kind": "instanceMember",
     "iface": "Document",
-    "prop": "onanimationcancel"
+    "prop": "onanimationcancel",
+    "globals": [
+      "document"
+    ]
   },
   {
     "featureId": "web-animations",
@@ -42161,8 +42722,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "self",
       "window"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -42170,7 +42730,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.animationcancel_event",
     "kind": "instanceMember",
     "iface": "Window",
-    "prop": "onanimationcancel"
+    "prop": "onanimationcancel",
+    "globals": [
+      "self",
+      "window"
+    ]
   },
   {
     "featureId": "web-animations",
@@ -42181,8 +42745,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "document.body",
       "document.documentElement"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "web-animations",
@@ -42196,7 +42759,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.animationend_event",
     "kind": "instanceMember",
     "iface": "HTMLElement",
-    "prop": "onanimationend"
+    "prop": "onanimationend",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ]
   },
   {
     "featureId": "web-animations",
@@ -42213,15 +42780,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "animationend",
     "globals": [
       "document"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "web-animations",
     "compatKey": "api.Element.animationend_event",
     "kind": "instanceMember",
     "iface": "Document",
-    "prop": "onanimationend"
+    "prop": "onanimationend",
+    "globals": [
+      "document"
+    ]
   },
   {
     "featureId": "web-animations",
@@ -42232,8 +42801,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "self",
       "window"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -42241,7 +42809,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.animationend_event",
     "kind": "instanceMember",
     "iface": "Window",
-    "prop": "onanimationend"
+    "prop": "onanimationend",
+    "globals": [
+      "self",
+      "window"
+    ]
   },
   {
     "featureId": "web-animations",
@@ -42252,8 +42824,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "document.body",
       "document.documentElement"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "web-animations",
@@ -42267,7 +42838,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.animationiteration_event",
     "kind": "instanceMember",
     "iface": "HTMLElement",
-    "prop": "onanimationiteration"
+    "prop": "onanimationiteration",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ]
   },
   {
     "featureId": "web-animations",
@@ -42284,15 +42859,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "animationiteration",
     "globals": [
       "document"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "web-animations",
     "compatKey": "api.Element.animationiteration_event",
     "kind": "instanceMember",
     "iface": "Document",
-    "prop": "onanimationiteration"
+    "prop": "onanimationiteration",
+    "globals": [
+      "document"
+    ]
   },
   {
     "featureId": "web-animations",
@@ -42303,8 +42880,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "self",
       "window"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -42312,7 +42888,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.animationiteration_event",
     "kind": "instanceMember",
     "iface": "Window",
-    "prop": "onanimationiteration"
+    "prop": "onanimationiteration",
+    "globals": [
+      "self",
+      "window"
+    ]
   },
   {
     "featureId": "web-animations",
@@ -42323,8 +42903,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "document.body",
       "document.documentElement"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "web-animations",
@@ -42338,7 +42917,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.animationstart_event",
     "kind": "instanceMember",
     "iface": "HTMLElement",
-    "prop": "onanimationstart"
+    "prop": "onanimationstart",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ]
   },
   {
     "featureId": "web-animations",
@@ -42355,15 +42938,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "animationstart",
     "globals": [
       "document"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "web-animations",
     "compatKey": "api.Element.animationstart_event",
     "kind": "instanceMember",
     "iface": "Document",
-    "prop": "onanimationstart"
+    "prop": "onanimationstart",
+    "globals": [
+      "document"
+    ]
   },
   {
     "featureId": "web-animations",
@@ -42374,8 +42959,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "self",
       "window"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -42383,7 +42967,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.animationstart_event",
     "kind": "instanceMember",
     "iface": "Window",
-    "prop": "onanimationstart"
+    "prop": "onanimationstart",
+    "globals": [
+      "self",
+      "window"
+    ]
   },
   {
     "featureId": "web-animations",
@@ -49988,15 +50576,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "connect",
     "globals": [
       "navigator.hid"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "webhid",
     "compatKey": "api.HID.connect_event",
     "kind": "instanceMember",
     "iface": "HID",
-    "prop": "onconnect"
+    "prop": "onconnect",
+    "globals": [
+      "navigator.hid"
+    ]
   },
   {
     "featureId": "webhid",
@@ -50006,15 +50596,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "disconnect",
     "globals": [
       "navigator.hid"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "webhid",
     "compatKey": "api.HID.disconnect_event",
     "kind": "instanceMember",
     "iface": "HID",
-    "prop": "ondisconnect"
+    "prop": "ondisconnect",
+    "globals": [
+      "navigator.hid"
+    ]
   },
   {
     "featureId": "webhid",
@@ -52261,8 +52853,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "rtctransform",
     "globals": [
       "self"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -52270,7 +52861,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.DedicatedWorkerGlobalScope.rtctransform_event",
     "kind": "instanceMember",
     "iface": "DedicatedWorkerGlobalScope",
-    "prop": "onrtctransform"
+    "prop": "onrtctransform",
+    "globals": [
+      "self"
+    ]
   },
   {
     "featureId": "webrtc-encoded-transform",
@@ -53013,15 +53607,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "connect",
     "globals": [
       "navigator.usb"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "webusb",
     "compatKey": "api.USB.connect_event",
     "kind": "instanceMember",
     "iface": "USB",
-    "prop": "onconnect"
+    "prop": "onconnect",
+    "globals": [
+      "navigator.usb"
+    ]
   },
   {
     "featureId": "webusb",
@@ -53031,15 +53627,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "disconnect",
     "globals": [
       "navigator.usb"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "webusb",
     "compatKey": "api.USB.disconnect_event",
     "kind": "instanceMember",
     "iface": "USB",
-    "prop": "ondisconnect"
+    "prop": "ondisconnect",
+    "globals": [
+      "navigator.usb"
+    ]
   },
   {
     "featureId": "webusb",
@@ -55049,15 +55647,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "devicechange",
     "globals": [
       "navigator.xr"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "webxr-device",
     "compatKey": "api.XRSystem.devicechange_event",
     "kind": "instanceMember",
     "iface": "XRSystem",
-    "prop": "ondevicechange"
+    "prop": "ondevicechange",
+    "globals": [
+      "navigator.xr"
+    ]
   },
   {
     "featureId": "webxr-device",
@@ -55214,8 +55814,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "document.body",
       "document.documentElement"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "webxr-dom-overlays",
@@ -55229,7 +55828,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.beforexrselect_event",
     "kind": "instanceMember",
     "iface": "HTMLElement",
-    "prop": "onbeforexrselect"
+    "prop": "onbeforexrselect",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ]
   },
   {
     "featureId": "webxr-dom-overlays",
@@ -55246,15 +55849,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "beforexrselect",
     "globals": [
       "document"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "webxr-dom-overlays",
     "compatKey": "api.Element.beforexrselect_event",
     "kind": "instanceMember",
     "iface": "Document",
-    "prop": "onbeforexrselect"
+    "prop": "onbeforexrselect",
+    "globals": [
+      "document"
+    ]
   },
   {
     "featureId": "webxr-dom-overlays",
@@ -55265,8 +55870,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "self",
       "window"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -55274,7 +55878,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.beforexrselect_event",
     "kind": "instanceMember",
     "iface": "Window",
-    "prop": "onbeforexrselect"
+    "prop": "onbeforexrselect",
+    "globals": [
+      "self",
+      "window"
+    ]
   },
   {
     "featureId": "webxr-dom-overlays",
@@ -55946,8 +56554,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "document.body",
       "document.documentElement"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "wheel-events",
@@ -55961,7 +56568,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.wheel_event",
     "kind": "instanceMember",
     "iface": "HTMLElement",
-    "prop": "onwheel"
+    "prop": "onwheel",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ]
   },
   {
     "featureId": "wheel-events",
@@ -55978,15 +56589,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "wheel",
     "globals": [
       "document"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "wheel-events",
     "compatKey": "api.Element.wheel_event",
     "kind": "instanceMember",
     "iface": "Document",
-    "prop": "onwheel"
+    "prop": "onwheel",
+    "globals": [
+      "document"
+    ]
   },
   {
     "featureId": "wheel-events",
@@ -55997,8 +56610,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "self",
       "window"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -56006,7 +56618,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Element.wheel_event",
     "kind": "instanceMember",
     "iface": "Window",
-    "prop": "onwheel"
+    "prop": "onwheel",
+    "globals": [
+      "self",
+      "window"
+    ]
   },
   {
     "featureId": "wheel-events",
@@ -56066,8 +56682,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "self",
       "window"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -56075,7 +56690,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Window.blur_event",
     "kind": "instanceMember",
     "iface": "Window",
-    "prop": "onblur"
+    "prop": "onblur",
+    "globals": [
+      "self",
+      "window"
+    ]
   },
   {
     "featureId": "window",
@@ -56105,8 +56724,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "error",
     "globals": [
       "window"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -56114,7 +56732,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Window.error_event",
     "kind": "instanceMember",
     "iface": "Window",
-    "prop": "onerror"
+    "prop": "onerror",
+    "globals": [
+      "window"
+    ]
   },
   {
     "featureId": "window",
@@ -56138,8 +56759,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "self",
       "window"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -56147,7 +56767,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Window.focus_event",
     "kind": "instanceMember",
     "iface": "Window",
-    "prop": "onfocus"
+    "prop": "onfocus",
+    "globals": [
+      "self",
+      "window"
+    ]
   },
   {
     "featureId": "window",
@@ -56193,8 +56817,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "self",
       "window"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -56202,7 +56825,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Window.load_event",
     "kind": "instanceMember",
     "iface": "Window",
-    "prop": "onload"
+    "prop": "onload",
+    "globals": [
+      "self",
+      "window"
+    ]
   },
   {
     "featureId": "window",
@@ -56313,8 +56940,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "globals": [
       "self",
       "window"
-    ],
-    "handler": true
+    ]
   },
   {
     "ownProperty": true,
@@ -56322,7 +56948,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.Window.resize_event",
     "kind": "instanceMember",
     "iface": "Window",
-    "prop": "onresize"
+    "prop": "onresize",
+    "globals": [
+      "self",
+      "window"
+    ]
   },
   {
     "featureId": "window",
@@ -56408,15 +57038,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "geometrychange",
     "globals": [
       "navigator.windowControlsOverlay"
-    ],
-    "handler": true
+    ]
   },
   {
     "featureId": "window-controls-overlay",
     "compatKey": "api.WindowControlsOverlay.geometrychange_event",
     "kind": "instanceMember",
     "iface": "WindowControlsOverlay",
-    "prop": "ongeometrychange"
+    "prop": "ongeometrychange",
+    "globals": [
+      "navigator.windowControlsOverlay"
+    ]
   },
   {
     "featureId": "window-controls-overlay",
@@ -57366,7 +57998,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "featureId": "canvas-2d-alpha",
     "kind": "callMemberWithArgs",
     "iface": "HTMLCanvasElement",
-    "typedOnly": true,
     "prop": "getContext",
     "stringArg": {
       "index": 0,
@@ -57386,7 +58017,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "featureId": "canvas-2d-desynchronized",
     "kind": "callMemberWithArgs",
     "iface": "HTMLCanvasElement",
-    "typedOnly": true,
     "prop": "getContext",
     "stringArg": {
       "index": 0,
@@ -57406,7 +58036,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "featureId": "canvas-2d-willreadfrequently",
     "kind": "callMemberWithArgs",
     "iface": "HTMLCanvasElement",
-    "typedOnly": true,
     "prop": "getContext",
     "stringArg": {
       "index": 0,
@@ -57426,7 +58055,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "featureId": "canvas-2d-color-management",
     "kind": "callMemberWithArgs",
     "iface": "HTMLCanvasElement",
-    "typedOnly": true,
     "prop": "getContext",
     "stringArg": {
       "index": 0,
@@ -57452,7 +58080,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "featureId": "webgl-desynchronized",
     "kind": "callMemberWithArgs",
     "iface": "HTMLCanvasElement",
-    "typedOnly": true,
     "prop": "getContext",
     "stringArg": {
       "index": 0,
@@ -57473,7 +58100,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "featureId": "webgl2-desynchronized",
     "kind": "callMemberWithArgs",
     "iface": "HTMLCanvasElement",
-    "typedOnly": true,
     "prop": "getContext",
     "stringArg": {
       "index": 0,
@@ -57539,7 +58165,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "featureId": "ext-srgb",
     "kind": "callMemberWithArgs",
     "iface": "WebGLRenderingContextBase",
-    "typedOnly": true,
     "prop": "getExtension",
     "stringArg": {
       "index": 0,
@@ -57553,7 +58178,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "featureId": "ext-srgb",
     "kind": "callMemberWithArgs",
     "iface": "WebGLRenderingContextBase",
-    "typedOnly": true,
     "prop": "includes",
     "stringArg": {
       "index": 0,
@@ -57571,7 +58195,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.ANGLE_instanced_arrays",
     "kind": "callMemberWithArgs",
     "iface": "WebGLRenderingContextBase",
-    "typedOnly": true,
     "prop": "getExtension",
     "stringArg": {
       "index": 0,
@@ -57585,7 +58208,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.ANGLE_instanced_arrays",
     "kind": "callMemberWithArgs",
     "iface": "WebGLRenderingContextBase",
-    "typedOnly": true,
     "prop": "includes",
     "stringArg": {
       "index": 0,
@@ -57602,7 +58224,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.EXT_blend_minmax",
     "kind": "callMemberWithArgs",
     "iface": "WebGLRenderingContextBase",
-    "typedOnly": true,
     "prop": "getExtension",
     "stringArg": {
       "index": 0,
@@ -57616,7 +58237,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.EXT_blend_minmax",
     "kind": "callMemberWithArgs",
     "iface": "WebGLRenderingContextBase",
-    "typedOnly": true,
     "prop": "includes",
     "stringArg": {
       "index": 0,
@@ -57633,7 +58253,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.EXT_color_buffer_float",
     "kind": "callMemberWithArgs",
     "iface": "WebGLRenderingContextBase",
-    "typedOnly": true,
     "prop": "getExtension",
     "stringArg": {
       "index": 0,
@@ -57647,7 +58266,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.EXT_color_buffer_float",
     "kind": "callMemberWithArgs",
     "iface": "WebGLRenderingContextBase",
-    "typedOnly": true,
     "prop": "includes",
     "stringArg": {
       "index": 0,
@@ -57664,7 +58282,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.EXT_color_buffer_half_float",
     "kind": "callMemberWithArgs",
     "iface": "WebGLRenderingContextBase",
-    "typedOnly": true,
     "prop": "getExtension",
     "stringArg": {
       "index": 0,
@@ -57678,7 +58295,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.EXT_color_buffer_half_float",
     "kind": "callMemberWithArgs",
     "iface": "WebGLRenderingContextBase",
-    "typedOnly": true,
     "prop": "includes",
     "stringArg": {
       "index": 0,
@@ -57695,7 +58311,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.EXT_disjoint_timer_query",
     "kind": "callMemberWithArgs",
     "iface": "WebGLRenderingContextBase",
-    "typedOnly": true,
     "prop": "getExtension",
     "stringArg": {
       "index": 0,
@@ -57709,7 +58324,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.EXT_disjoint_timer_query",
     "kind": "callMemberWithArgs",
     "iface": "WebGLRenderingContextBase",
-    "typedOnly": true,
     "prop": "includes",
     "stringArg": {
       "index": 0,
@@ -57726,7 +58340,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.EXT_float_blend",
     "kind": "callMemberWithArgs",
     "iface": "WebGLRenderingContextBase",
-    "typedOnly": true,
     "prop": "getExtension",
     "stringArg": {
       "index": 0,
@@ -57740,7 +58353,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.EXT_float_blend",
     "kind": "callMemberWithArgs",
     "iface": "WebGLRenderingContextBase",
-    "typedOnly": true,
     "prop": "includes",
     "stringArg": {
       "index": 0,
@@ -57757,7 +58369,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.EXT_frag_depth",
     "kind": "callMemberWithArgs",
     "iface": "WebGLRenderingContextBase",
-    "typedOnly": true,
     "prop": "getExtension",
     "stringArg": {
       "index": 0,
@@ -57771,7 +58382,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.EXT_frag_depth",
     "kind": "callMemberWithArgs",
     "iface": "WebGLRenderingContextBase",
-    "typedOnly": true,
     "prop": "includes",
     "stringArg": {
       "index": 0,
@@ -57788,7 +58398,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.EXT_shader_texture_lod",
     "kind": "callMemberWithArgs",
     "iface": "WebGLRenderingContextBase",
-    "typedOnly": true,
     "prop": "getExtension",
     "stringArg": {
       "index": 0,
@@ -57802,7 +58411,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.EXT_shader_texture_lod",
     "kind": "callMemberWithArgs",
     "iface": "WebGLRenderingContextBase",
-    "typedOnly": true,
     "prop": "includes",
     "stringArg": {
       "index": 0,
@@ -57819,7 +58427,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.EXT_texture_compression_bptc",
     "kind": "callMemberWithArgs",
     "iface": "WebGLRenderingContextBase",
-    "typedOnly": true,
     "prop": "getExtension",
     "stringArg": {
       "index": 0,
@@ -57833,7 +58440,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.EXT_texture_compression_bptc",
     "kind": "callMemberWithArgs",
     "iface": "WebGLRenderingContextBase",
-    "typedOnly": true,
     "prop": "includes",
     "stringArg": {
       "index": 0,
@@ -57850,7 +58456,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.EXT_texture_compression_rgtc",
     "kind": "callMemberWithArgs",
     "iface": "WebGLRenderingContextBase",
-    "typedOnly": true,
     "prop": "getExtension",
     "stringArg": {
       "index": 0,
@@ -57864,7 +58469,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.EXT_texture_compression_rgtc",
     "kind": "callMemberWithArgs",
     "iface": "WebGLRenderingContextBase",
-    "typedOnly": true,
     "prop": "includes",
     "stringArg": {
       "index": 0,
@@ -57881,7 +58485,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.EXT_texture_filter_anisotropic",
     "kind": "callMemberWithArgs",
     "iface": "WebGLRenderingContextBase",
-    "typedOnly": true,
     "prop": "getExtension",
     "stringArg": {
       "index": 0,
@@ -57895,7 +58498,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.EXT_texture_filter_anisotropic",
     "kind": "callMemberWithArgs",
     "iface": "WebGLRenderingContextBase",
-    "typedOnly": true,
     "prop": "includes",
     "stringArg": {
       "index": 0,
@@ -57912,7 +58514,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.EXT_texture_norm16",
     "kind": "callMemberWithArgs",
     "iface": "WebGLRenderingContextBase",
-    "typedOnly": true,
     "prop": "getExtension",
     "stringArg": {
       "index": 0,
@@ -57926,7 +58527,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.EXT_texture_norm16",
     "kind": "callMemberWithArgs",
     "iface": "WebGLRenderingContextBase",
-    "typedOnly": true,
     "prop": "includes",
     "stringArg": {
       "index": 0,
@@ -57943,7 +58543,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.KHR_parallel_shader_compile",
     "kind": "callMemberWithArgs",
     "iface": "WebGLRenderingContextBase",
-    "typedOnly": true,
     "prop": "getExtension",
     "stringArg": {
       "index": 0,
@@ -57957,7 +58556,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.KHR_parallel_shader_compile",
     "kind": "callMemberWithArgs",
     "iface": "WebGLRenderingContextBase",
-    "typedOnly": true,
     "prop": "includes",
     "stringArg": {
       "index": 0,
@@ -57974,7 +58572,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.OES_element_index_uint",
     "kind": "callMemberWithArgs",
     "iface": "WebGLRenderingContextBase",
-    "typedOnly": true,
     "prop": "getExtension",
     "stringArg": {
       "index": 0,
@@ -57988,7 +58585,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.OES_element_index_uint",
     "kind": "callMemberWithArgs",
     "iface": "WebGLRenderingContextBase",
-    "typedOnly": true,
     "prop": "includes",
     "stringArg": {
       "index": 0,
@@ -58005,7 +58601,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.OES_fbo_render_mipmap",
     "kind": "callMemberWithArgs",
     "iface": "WebGLRenderingContextBase",
-    "typedOnly": true,
     "prop": "getExtension",
     "stringArg": {
       "index": 0,
@@ -58019,7 +58614,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.OES_fbo_render_mipmap",
     "kind": "callMemberWithArgs",
     "iface": "WebGLRenderingContextBase",
-    "typedOnly": true,
     "prop": "includes",
     "stringArg": {
       "index": 0,
@@ -58036,7 +58630,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.OES_standard_derivatives",
     "kind": "callMemberWithArgs",
     "iface": "WebGLRenderingContextBase",
-    "typedOnly": true,
     "prop": "getExtension",
     "stringArg": {
       "index": 0,
@@ -58050,7 +58643,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.OES_standard_derivatives",
     "kind": "callMemberWithArgs",
     "iface": "WebGLRenderingContextBase",
-    "typedOnly": true,
     "prop": "includes",
     "stringArg": {
       "index": 0,
@@ -58067,7 +58659,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.OES_texture_float",
     "kind": "callMemberWithArgs",
     "iface": "WebGLRenderingContextBase",
-    "typedOnly": true,
     "prop": "getExtension",
     "stringArg": {
       "index": 0,
@@ -58081,7 +58672,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.OES_texture_float",
     "kind": "callMemberWithArgs",
     "iface": "WebGLRenderingContextBase",
-    "typedOnly": true,
     "prop": "includes",
     "stringArg": {
       "index": 0,
@@ -58098,7 +58688,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.OES_texture_float_linear",
     "kind": "callMemberWithArgs",
     "iface": "WebGLRenderingContextBase",
-    "typedOnly": true,
     "prop": "getExtension",
     "stringArg": {
       "index": 0,
@@ -58112,7 +58701,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.OES_texture_float_linear",
     "kind": "callMemberWithArgs",
     "iface": "WebGLRenderingContextBase",
-    "typedOnly": true,
     "prop": "includes",
     "stringArg": {
       "index": 0,
@@ -58129,7 +58717,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.OES_texture_half_float",
     "kind": "callMemberWithArgs",
     "iface": "WebGLRenderingContextBase",
-    "typedOnly": true,
     "prop": "getExtension",
     "stringArg": {
       "index": 0,
@@ -58143,7 +58730,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.OES_texture_half_float",
     "kind": "callMemberWithArgs",
     "iface": "WebGLRenderingContextBase",
-    "typedOnly": true,
     "prop": "includes",
     "stringArg": {
       "index": 0,
@@ -58160,7 +58746,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.OES_texture_half_float_linear",
     "kind": "callMemberWithArgs",
     "iface": "WebGLRenderingContextBase",
-    "typedOnly": true,
     "prop": "getExtension",
     "stringArg": {
       "index": 0,
@@ -58174,7 +58759,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.OES_texture_half_float_linear",
     "kind": "callMemberWithArgs",
     "iface": "WebGLRenderingContextBase",
-    "typedOnly": true,
     "prop": "includes",
     "stringArg": {
       "index": 0,
@@ -58191,7 +58775,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.OES_vertex_array_object",
     "kind": "callMemberWithArgs",
     "iface": "WebGLRenderingContextBase",
-    "typedOnly": true,
     "prop": "getExtension",
     "stringArg": {
       "index": 0,
@@ -58205,7 +58788,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.OES_vertex_array_object",
     "kind": "callMemberWithArgs",
     "iface": "WebGLRenderingContextBase",
-    "typedOnly": true,
     "prop": "includes",
     "stringArg": {
       "index": 0,
@@ -58222,7 +58804,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.OVR_multiview2",
     "kind": "callMemberWithArgs",
     "iface": "WebGLRenderingContextBase",
-    "typedOnly": true,
     "prop": "getExtension",
     "stringArg": {
       "index": 0,
@@ -58236,7 +58817,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.OVR_multiview2",
     "kind": "callMemberWithArgs",
     "iface": "WebGLRenderingContextBase",
-    "typedOnly": true,
     "prop": "includes",
     "stringArg": {
       "index": 0,
@@ -58253,7 +58833,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.WEBGL_color_buffer_float",
     "kind": "callMemberWithArgs",
     "iface": "WebGLRenderingContextBase",
-    "typedOnly": true,
     "prop": "getExtension",
     "stringArg": {
       "index": 0,
@@ -58267,7 +58846,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.WEBGL_color_buffer_float",
     "kind": "callMemberWithArgs",
     "iface": "WebGLRenderingContextBase",
-    "typedOnly": true,
     "prop": "includes",
     "stringArg": {
       "index": 0,
@@ -58284,7 +58862,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.WEBGL_compressed_texture_astc",
     "kind": "callMemberWithArgs",
     "iface": "WebGLRenderingContextBase",
-    "typedOnly": true,
     "prop": "getExtension",
     "stringArg": {
       "index": 0,
@@ -58298,7 +58875,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.WEBGL_compressed_texture_astc",
     "kind": "callMemberWithArgs",
     "iface": "WebGLRenderingContextBase",
-    "typedOnly": true,
     "prop": "includes",
     "stringArg": {
       "index": 0,
@@ -58315,7 +58891,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.WEBGL_compressed_texture_etc",
     "kind": "callMemberWithArgs",
     "iface": "WebGLRenderingContextBase",
-    "typedOnly": true,
     "prop": "getExtension",
     "stringArg": {
       "index": 0,
@@ -58329,7 +58904,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.WEBGL_compressed_texture_etc",
     "kind": "callMemberWithArgs",
     "iface": "WebGLRenderingContextBase",
-    "typedOnly": true,
     "prop": "includes",
     "stringArg": {
       "index": 0,
@@ -58346,7 +58920,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.WEBGL_compressed_texture_etc1",
     "kind": "callMemberWithArgs",
     "iface": "WebGLRenderingContextBase",
-    "typedOnly": true,
     "prop": "getExtension",
     "stringArg": {
       "index": 0,
@@ -58360,7 +58933,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.WEBGL_compressed_texture_etc1",
     "kind": "callMemberWithArgs",
     "iface": "WebGLRenderingContextBase",
-    "typedOnly": true,
     "prop": "includes",
     "stringArg": {
       "index": 0,
@@ -58377,7 +58949,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.WEBGL_compressed_texture_pvrtc",
     "kind": "callMemberWithArgs",
     "iface": "WebGLRenderingContextBase",
-    "typedOnly": true,
     "prop": "getExtension",
     "stringArg": {
       "index": 0,
@@ -58391,7 +58962,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.WEBGL_compressed_texture_pvrtc",
     "kind": "callMemberWithArgs",
     "iface": "WebGLRenderingContextBase",
-    "typedOnly": true,
     "prop": "includes",
     "stringArg": {
       "index": 0,
@@ -58408,7 +58978,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.WEBGL_compressed_texture_s3tc",
     "kind": "callMemberWithArgs",
     "iface": "WebGLRenderingContextBase",
-    "typedOnly": true,
     "prop": "getExtension",
     "stringArg": {
       "index": 0,
@@ -58422,7 +58991,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.WEBGL_compressed_texture_s3tc",
     "kind": "callMemberWithArgs",
     "iface": "WebGLRenderingContextBase",
-    "typedOnly": true,
     "prop": "includes",
     "stringArg": {
       "index": 0,
@@ -58439,7 +59007,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.WEBGL_compressed_texture_s3tc_srgb",
     "kind": "callMemberWithArgs",
     "iface": "WebGLRenderingContextBase",
-    "typedOnly": true,
     "prop": "getExtension",
     "stringArg": {
       "index": 0,
@@ -58453,7 +59020,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.WEBGL_compressed_texture_s3tc_srgb",
     "kind": "callMemberWithArgs",
     "iface": "WebGLRenderingContextBase",
-    "typedOnly": true,
     "prop": "includes",
     "stringArg": {
       "index": 0,
@@ -58470,7 +59036,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.WEBGL_debug_renderer_info",
     "kind": "callMemberWithArgs",
     "iface": "WebGLRenderingContextBase",
-    "typedOnly": true,
     "prop": "getExtension",
     "stringArg": {
       "index": 0,
@@ -58484,7 +59049,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.WEBGL_debug_renderer_info",
     "kind": "callMemberWithArgs",
     "iface": "WebGLRenderingContextBase",
-    "typedOnly": true,
     "prop": "includes",
     "stringArg": {
       "index": 0,
@@ -58501,7 +59065,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.WEBGL_debug_shaders",
     "kind": "callMemberWithArgs",
     "iface": "WebGLRenderingContextBase",
-    "typedOnly": true,
     "prop": "getExtension",
     "stringArg": {
       "index": 0,
@@ -58515,7 +59078,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.WEBGL_debug_shaders",
     "kind": "callMemberWithArgs",
     "iface": "WebGLRenderingContextBase",
-    "typedOnly": true,
     "prop": "includes",
     "stringArg": {
       "index": 0,
@@ -58532,7 +59094,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.WEBGL_depth_texture",
     "kind": "callMemberWithArgs",
     "iface": "WebGLRenderingContextBase",
-    "typedOnly": true,
     "prop": "getExtension",
     "stringArg": {
       "index": 0,
@@ -58546,7 +59107,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.WEBGL_depth_texture",
     "kind": "callMemberWithArgs",
     "iface": "WebGLRenderingContextBase",
-    "typedOnly": true,
     "prop": "includes",
     "stringArg": {
       "index": 0,
@@ -58563,7 +59123,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.WEBGL_draw_buffers",
     "kind": "callMemberWithArgs",
     "iface": "WebGLRenderingContextBase",
-    "typedOnly": true,
     "prop": "getExtension",
     "stringArg": {
       "index": 0,
@@ -58577,7 +59136,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.WEBGL_draw_buffers",
     "kind": "callMemberWithArgs",
     "iface": "WebGLRenderingContextBase",
-    "typedOnly": true,
     "prop": "includes",
     "stringArg": {
       "index": 0,
@@ -58594,7 +59152,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.WEBGL_lose_context",
     "kind": "callMemberWithArgs",
     "iface": "WebGLRenderingContextBase",
-    "typedOnly": true,
     "prop": "getExtension",
     "stringArg": {
       "index": 0,
@@ -58608,7 +59165,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.WEBGL_lose_context",
     "kind": "callMemberWithArgs",
     "iface": "WebGLRenderingContextBase",
-    "typedOnly": true,
     "prop": "includes",
     "stringArg": {
       "index": 0,
@@ -58625,7 +59181,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.WEBGL_multi_draw",
     "kind": "callMemberWithArgs",
     "iface": "WebGLRenderingContextBase",
-    "typedOnly": true,
     "prop": "getExtension",
     "stringArg": {
       "index": 0,
@@ -58639,7 +59194,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.WEBGL_multi_draw",
     "kind": "callMemberWithArgs",
     "iface": "WebGLRenderingContextBase",
-    "typedOnly": true,
     "prop": "includes",
     "stringArg": {
       "index": 0,
@@ -58656,7 +59210,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.OES_draw_buffers_indexed",
     "kind": "callMemberWithArgs",
     "iface": "WebGLRenderingContextBase",
-    "typedOnly": true,
     "prop": "getExtension",
     "stringArg": {
       "index": 0,
@@ -58670,7 +59223,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.OES_draw_buffers_indexed",
     "kind": "callMemberWithArgs",
     "iface": "WebGLRenderingContextBase",
-    "typedOnly": true,
     "prop": "includes",
     "stringArg": {
       "index": 0,

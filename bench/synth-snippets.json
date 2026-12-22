@@ -3,7 +3,7 @@
   "generatedAt": "2026-12-22",
   "plugin": "0.7.8",
   "typescript": "6.0.3",
-  "inputs": {"data":"b6d0e2b1f6a8dfefcf53ec6de6b9af249879e30e023b962dcf5125377c669440"},
+  "inputs": {"data":"ad88c3581296294eeac3ce4b160dfd89f72f20766e87b287d564b9dbbf6119fe"},
   "untyped": [
     ["callStatic","aborting","AbortSignal.abort(0);",6,["AbortSignal"],0,1],
     ["newIdent","aborting","new AbortController(0);",4,["AbortController"],0,1],
@@ -528,6 +528,7 @@
     ["callStatic","origin","Origin.from(0);",6,["Origin"],0,1],
     ["newIdent","origin","new Origin(0);",4,["Origin"],0,1],
     ["member","page-lifecycle","void document.onfreeze;",5,["document"],0,1],
+    ["member","page-lifecycle","void document.onresume;",5,["document"],0,1],
     ["newIdent","page-transition-events","new PageTransitionEvent(0);",4,["PageTransitionEvent"],0,1],
     ["member","page-transition-events","void self.onpagehide;",5,["self"],0,1],
     ["member","page-transition-events","void self.onpageshow;",5,["self"],0,1],
