@@ -1,98 +1,36 @@
 import type { Rule } from "eslint";
-import type { Node } from "estree";
-import type {
-  CallGlobalDescriptor,
-  CallStaticDescriptor,
-  MemberDescriptor,
-  NewIdentDescriptor,
-  NewMemberDescriptor,
-  StaticMemberDescriptor,
-} from "../../../baseline/types";
+import type { CallExpression, MemberExpression, NewExpression, Node } from "estree";
 import { getMemberPropertyNode, isGlobalBaseNotShadowed, stripChain } from "../../../util/ast";
 
-export type MatchReporter = (node: Node, reference: Node) => void;
-
-export function addNewIdentDetector(
-  context: Rule.RuleContext,
-  descriptor: NewIdentDescriptor,
-  onMatch: MatchReporter,
-): Rule.RuleListener {
-  const { name } = descriptor;
-  return {
-    NewExpression(node) {
-      const callee = stripChain(node.callee);
-      if (isGlobalBaseNotShadowed(context, callee, name, node)) {
-        onMatch(getMemberPropertyNode(callee) ?? callee, callee);
-      }
-    },
-  };
+export interface Match {
+  readonly node: Node;
+  readonly reference: Node;
 }
 
-export function addNewMemberDetector(
+export function matchGlobalCallee(
   context: Rule.RuleContext,
-  descriptor: NewMemberDescriptor,
-  onMatch: MatchReporter,
-): Rule.RuleListener {
-  const { base } = descriptor;
-  return {
-    NewExpression(node) {
-      const callee = stripChain(node.callee);
-      if (
-        callee.type === "MemberExpression" &&
-        isGlobalBaseNotShadowed(context, callee.object, base, node)
-      ) {
-        onMatch(callee.property, callee);
-      }
-    },
-  };
+  node: CallExpression | NewExpression,
+  name: string,
+): Match | undefined {
+  const callee = stripChain(node.callee);
+  if (!isGlobalBaseNotShadowed(context, callee, name, node)) return;
+  return { node: getMemberPropertyNode(callee) ?? callee, reference: callee };
 }
 
-export function addCallStaticDetector(
+export function matchMemberCallee(
   context: Rule.RuleContext,
-  descriptor: CallStaticDescriptor,
-  onMatch: MatchReporter,
-): Rule.RuleListener {
-  const { base } = descriptor;
-  return {
-    CallExpression(node) {
-      const callee = stripChain(node.callee);
-      if (
-        callee.type === "MemberExpression" &&
-        isGlobalBaseNotShadowed(context, callee.object, base, node)
-      ) {
-        onMatch(callee.property, callee);
-      }
-    },
-  };
+  node: CallExpression | NewExpression,
+  base: string,
+): Match | undefined {
+  const callee = stripChain(node.callee);
+  if (callee.type === "MemberExpression") return matchGlobalMember(context, callee, base);
 }
 
-export function addCallGlobalDetector(
+export function matchGlobalMember(
   context: Rule.RuleContext,
-  descriptor: CallGlobalDescriptor,
-  onMatch: MatchReporter,
-): Rule.RuleListener {
-  const { name } = descriptor;
-  return {
-    CallExpression(node) {
-      const callee = stripChain(node.callee);
-      if (isGlobalBaseNotShadowed(context, callee, name, node)) {
-        onMatch(getMemberPropertyNode(callee) ?? callee, callee);
-      }
-    },
-  };
-}
-
-export function addMemberDetector(
-  context: Rule.RuleContext,
-  descriptor: MemberDescriptor | StaticMemberDescriptor,
-  onMatch: MatchReporter,
-): Rule.RuleListener {
-  const { base } = descriptor;
-  return {
-    MemberExpression(node) {
-      if (isGlobalBaseNotShadowed(context, node.object, base, node)) {
-        onMatch(node.property, node);
-      }
-    },
-  };
+  node: MemberExpression,
+  base: string,
+): Match | undefined {
+  if (!isGlobalBaseNotShadowed(context, node.object, base, node)) return;
+  return { node: node.property, reference: node };
 }

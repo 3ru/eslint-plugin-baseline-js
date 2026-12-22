@@ -270,31 +270,29 @@ const rule: Rule.RuleModule = {
     }
     const { descriptors, beyondBaseline } = plan;
 
-    if (descriptors.direct.length > 0 || descriptors.instances.size > 0) {
-      const generic = buildListeners(ctx, {
-        descriptors,
-        typed: typedEnabled,
-        onMatch({ node, reference, descriptor }) {
-          if (mappedFeatureIds.has(descriptor.featureId)) {
-            claimReference(reference, descriptor.featureId);
-          }
-          if (!beyondBaseline.has(descriptor)) return;
-          if (ignoresNodeType(node.type)) return;
-          if (!addFeature(reportedFeatures, node, descriptor.featureId)) return;
+    const generic = buildListeners(ctx, {
+      descriptors,
+      typed: typedEnabled,
+      onMatch({ node, reference, descriptor }) {
+        if (mappedFeatureIds.has(descriptor.featureId)) {
+          claimReference(reference, descriptor.featureId);
+        }
+        if (!beyondBaseline.has(descriptor)) return;
+        if (ignoresNodeType(node.type)) return;
+        if (!addFeature(reportedFeatures, node, descriptor.featureId)) return;
 
-          ctx.report({
-            node,
-            message: baselineMessage(
-              descriptor.featureId,
-              target,
-              descriptorSubject(descriptor),
-              descriptor.compatKey,
-            ),
-          });
-        },
-      });
-      mergeRuleListeners(listeners, generic);
-    }
+        ctx.report({
+          node,
+          message: baselineMessage(
+            descriptor.featureId,
+            target,
+            descriptorSubject(descriptor),
+            descriptor.compatKey,
+          ),
+        });
+      },
+    });
+    mergeRuleListeners(listeners, generic);
 
     mergeRuleListeners(listeners, {
       "Program:exit"() {

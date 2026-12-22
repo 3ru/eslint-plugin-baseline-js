@@ -1,134 +1,163 @@
 import type { Rule } from "eslint";
-import type { Node } from "estree";
-import type { Descriptor, InstanceMemberDescriptor } from "../../baseline/types";
+import type { CallExpression, MemberExpression, NewExpression, Node } from "estree";
+import type {
+  CallGlobalDescriptor,
+  CallMemberWithArgsDescriptor,
+  CallStaticDescriptor,
+  Descriptor,
+  InstanceMemberDescriptor,
+  MemberDescriptor,
+  NewIdentDescriptor,
+  NewMemberDescriptor,
+  NewWithOptionsDescriptor,
+  StaticMemberDescriptor,
+} from "../../baseline/types";
 import { getStaticMemberName, stripChain } from "../../util/ast";
 import { getTypedParserServices } from "../../util/typed-parser-services";
-import { addCallMemberWithArgsDetector, addNewWithOptionsDetector } from "./detectors/safe-args";
+import { matchConstructorOptions, matchMethodCall } from "./detectors/safe-args";
 import {
-  addCallGlobalDetector,
-  addCallStaticDetector,
-  addMemberDetector,
-  addNewIdentDetector,
-  addNewMemberDetector,
+  type Match,
+  matchGlobalCallee,
+  matchGlobalMember,
+  matchMemberCallee,
 } from "./detectors/safe-core";
 import { createTypedMemberResolver } from "./typed-members";
 
-type DirectDescriptor = Exclude<Descriptor, InstanceMemberDescriptor>;
+type CallDescriptor = CallGlobalDescriptor | CallStaticDescriptor | CallMemberWithArgsDescriptor;
+type ConstructionDescriptor = NewIdentDescriptor | NewMemberDescriptor | NewWithOptionsDescriptor;
+type GlobalMemberDescriptor = MemberDescriptor | StaticMemberDescriptor;
 
 export interface DescriptorIndex {
-  readonly direct: readonly DirectDescriptor[];
+  readonly calls: ReadonlyMap<string, readonly CallDescriptor[]>;
+  readonly constructions: ReadonlyMap<string, readonly ConstructionDescriptor[]>;
+  readonly members: ReadonlyMap<string, readonly GlobalMemberDescriptor[]>;
   readonly instances: ReadonlySet<InstanceMemberDescriptor>;
   readonly properties: ReadonlySet<string>;
 }
 
+function add<T>(buckets: Map<string, T[]>, name: string, descriptor: T) {
+  const bucket = buckets.get(name);
+  if (bucket) bucket.push(descriptor);
+  else buckets.set(name, [descriptor]);
+}
+
 export function indexDescriptors(descriptors: readonly Descriptor[]): DescriptorIndex {
-  const direct: DirectDescriptor[] = [];
+  const calls = new Map<string, CallDescriptor[]>();
+  const constructions = new Map<string, ConstructionDescriptor[]>();
+  const members = new Map<string, GlobalMemberDescriptor[]>();
   const instances = new Set<InstanceMemberDescriptor>();
   const properties = new Set<string>();
   for (const descriptor of descriptors) {
-    if (descriptor.kind === "instanceMember") {
-      instances.add(descriptor);
-      properties.add(descriptor.prop);
-    } else {
-      direct.push(descriptor);
+    switch (descriptor.kind) {
+      case "callGlobal":
+        add(calls, descriptor.name, descriptor);
+        break;
+      case "callStatic":
+      case "callMemberWithArgs":
+        add(calls, descriptor.prop, descriptor);
+        break;
+      case "newIdent":
+      case "newWithOptions":
+        add(constructions, descriptor.name, descriptor);
+        break;
+      case "newMember":
+        add(constructions, descriptor.prop, descriptor);
+        break;
+      case "member":
+      case "staticMember":
+        add(members, descriptor.prop, descriptor);
+        break;
+      case "instanceMember":
+        instances.add(descriptor);
+        properties.add(descriptor.prop);
+        break;
+      default:
+        throw new Error(`Unsupported descriptor: ${JSON.stringify(descriptor satisfies never)}`);
     }
   }
-  return { direct, instances, properties };
+  return { calls, constructions, members, instances, properties };
 }
 
 export interface BuildOptions {
   descriptors: DescriptorIndex;
-  onMatch: (match: { node: Node; reference: Node; descriptor: Descriptor }) => void;
+  onMatch: (match: Match & { readonly descriptor: Descriptor }) => void;
   typed?: boolean;
 }
 
 export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Rule.RuleListener {
-  const calls = new Map<string, NonNullable<Rule.RuleListener["CallExpression"]>[]>();
-  const constructions = new Map<string, NonNullable<Rule.RuleListener["NewExpression"]>[]>();
-  const members = new Map<string, NonNullable<Rule.RuleListener["MemberExpression"]>[]>();
-
-  function addHandler<T>(handlers: Map<string, T[]>, name: string, handler: T | undefined) {
-    if (!handler) return;
-    const bucket = handlers.get(name);
-    if (bucket) bucket.push(handler);
-    else handlers.set(name, [handler]);
-  }
+  const { calls, constructions, members, instances, properties } = opt.descriptors;
+  const services = opt.typed ? getTypedParserServices(context) : undefined;
+  const typedMembers = services ? createTypedMemberResolver(services, context) : undefined;
 
   function calleeName(callee: Node): string | null {
     const node = stripChain(callee);
     return node.type === "Identifier" ? node.name : getStaticMemberName(node, context.sourceCode);
   }
 
-  const services = opt.typed ? getTypedParserServices(context) : undefined;
-  const typedMembers = services ? createTypedMemberResolver(services, context) : undefined;
-  const { direct, instances, properties } = opt.descriptors;
-
-  for (const d of direct) {
-    function onMatch(node: Node, reference: Node) {
-      opt.onMatch({ node, reference, descriptor: d });
-    }
-
-    switch (d.kind) {
-      case "newIdent":
-        addHandler(constructions, d.name, addNewIdentDetector(context, d, onMatch).NewExpression);
-        break;
-      case "newMember":
-        addHandler(constructions, d.prop, addNewMemberDetector(context, d, onMatch).NewExpression);
-        break;
-      case "callStatic":
-        addHandler(calls, d.prop, addCallStaticDetector(context, d, onMatch).CallExpression);
-        break;
+  function matchCall(node: CallExpression, descriptor: CallDescriptor) {
+    switch (descriptor.kind) {
       case "callGlobal":
-        addHandler(calls, d.name, addCallGlobalDetector(context, d, onMatch).CallExpression);
-        break;
-      case "member":
-      case "staticMember":
-        addHandler(members, d.prop, addMemberDetector(context, d, onMatch).MemberExpression);
-        break;
+        return matchGlobalCallee(context, node, descriptor.name);
+      case "callStatic":
+        return matchMemberCallee(context, node, descriptor.base);
       case "callMemberWithArgs":
-        if (typedMembers) {
-          addHandler(
-            calls,
-            d.prop,
-            addCallMemberWithArgsDetector(context, typedMembers, d, onMatch).CallExpression,
-          );
-        }
-        break;
-      case "newWithOptions":
-        addHandler(
-          constructions,
-          d.name,
-          addNewWithOptionsDetector(context, d, onMatch).NewExpression,
-        );
-        break;
-      default:
-        throw new Error(`Unsupported descriptor: ${JSON.stringify(d satisfies never)}`);
+        return typedMembers && matchMethodCall(context, typedMembers, node, descriptor);
     }
   }
 
-  return {
-    CallExpression(node) {
+  function matchConstruction(node: NewExpression, descriptor: ConstructionDescriptor) {
+    switch (descriptor.kind) {
+      case "newIdent":
+        return matchGlobalCallee(context, node, descriptor.name);
+      case "newMember":
+        return matchMemberCallee(context, node, descriptor.base);
+      case "newWithOptions":
+        return matchConstructorOptions(context, node, descriptor);
+    }
+  }
+
+  function matchMember(node: MemberExpression, descriptor: GlobalMemberDescriptor) {
+    return matchGlobalMember(context, node, descriptor.base);
+  }
+
+  function reportMatches<N extends Node, D extends Descriptor>(
+    node: N,
+    candidates: readonly D[] | undefined,
+    match: (node: N, descriptor: D) => Match | undefined,
+  ) {
+    if (!candidates) return;
+    for (const descriptor of candidates) {
+      const found = match(node, descriptor);
+      if (found) opt.onMatch({ ...found, descriptor });
+    }
+  }
+
+  const listeners: Rule.RuleListener = {};
+  if (calls.size > 0) {
+    listeners.CallExpression = (node) => {
       const name = calleeName(node.callee);
-      if (name === null) return;
-      for (const handler of calls.get(name) ?? []) handler(node);
-    },
-    NewExpression(node) {
+      if (name !== null) reportMatches(node, calls.get(name), matchCall);
+    };
+  }
+  if (constructions.size > 0) {
+    listeners.NewExpression = (node) => {
       const name = calleeName(node.callee);
-      if (name === null) return;
-      for (const handler of constructions.get(name) ?? []) handler(node);
-    },
-    MemberExpression(node) {
+      if (name !== null) reportMatches(node, constructions.get(name), matchConstruction);
+    };
+  }
+  if (members.size > 0 || typedMembers) {
+    listeners.MemberExpression = (node) => {
       const name = getStaticMemberName(node, context.sourceCode);
-      if (name !== null) {
-        for (const handler of members.get(name) ?? []) handler(node);
-      }
+      if (name !== null) reportMatches(node, members.get(name), matchMember);
+      if (!typedMembers) return;
       if (name === null ? node.computed && properties.size > 0 : properties.has(name)) {
-        for (const descriptor of typedMembers?.selectInstanceDescriptors(node) ?? []) {
+        for (const descriptor of typedMembers.selectInstanceDescriptors(node)) {
           if (instances.has(descriptor)) {
             opt.onMatch({ node: node.property, reference: node, descriptor });
           }
         }
       }
-    },
-  };
+    };
+  }
+  return listeners;
 }

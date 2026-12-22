@@ -1,5 +1,5 @@
 import type { Rule } from "eslint";
-import type { ObjectExpression } from "estree";
+import type { CallExpression, NewExpression, ObjectExpression } from "estree";
 import type {
   CallMemberWithArgsDescriptor,
   NewWithOptionsDescriptor,
@@ -7,17 +7,15 @@ import type {
 import {
   getCallObjectArg,
   getCallStringArg,
-  getMemberPropertyNode,
   getMethodOptions,
   getStaticMemberName,
-  isGlobalBaseNotShadowed,
   objectHasKey,
   objectHasKeyWithValues,
   objectHasKnownDefinedKey,
   stripChain,
 } from "../../../util/ast";
 import type { TypedMemberResolver } from "../typed-members";
-import type { MatchReporter } from "./safe-core";
+import { type Match, matchGlobalCallee } from "./safe-core";
 
 function matchesObjectArg(
   object: ObjectExpression | null,
@@ -36,63 +34,52 @@ function matchesObjectArg(
   return true;
 }
 
-export function addCallMemberWithArgsDetector(
+export function matchMethodCall(
   context: Rule.RuleContext,
   typedMembers: TypedMemberResolver,
+  node: CallExpression,
   descriptor: CallMemberWithArgsDescriptor,
-  onMatch: MatchReporter,
-): Rule.RuleListener {
-  return {
-    CallExpression(node) {
-      const callee = stripChain(node.callee);
-      if (callee.type !== "MemberExpression") return;
-      let ownedMember = callee;
-      if (descriptor.viaCall) {
-        const call = stripChain(callee.object);
-        if (call.type !== "CallExpression") return;
-        const member = stripChain(call.callee);
-        if (
-          member.type !== "MemberExpression" ||
-          getStaticMemberName(member, context.sourceCode) !== descriptor.viaCall.prop
-        )
-          return;
-        ownedMember = member;
-      }
+): Match | undefined {
+  const callee = stripChain(node.callee);
+  if (callee.type !== "MemberExpression") return;
+  let ownedMember = callee;
+  if (descriptor.viaCall) {
+    const call = stripChain(callee.object);
+    if (call.type !== "CallExpression") return;
+    const member = stripChain(call.callee);
+    if (
+      member.type !== "MemberExpression" ||
+      getStaticMemberName(member, context.sourceCode) !== descriptor.viaCall.prop
+    )
+      return;
+    ownedMember = member;
+  }
 
-      if (descriptor.stringArg) {
-        const argument = getCallStringArg(node, descriptor.stringArg.index);
-        if (!argument || !descriptor.stringArg.values.includes(argument)) return;
-      }
-      if (
-        descriptor.objectArg &&
-        !matchesObjectArg(
-          getMethodOptions(node, descriptor.objectArg.index, context.sourceCode),
-          descriptor.objectArg,
-        )
-      )
-        return;
+  if (descriptor.stringArg) {
+    const argument = getCallStringArg(node, descriptor.stringArg.index);
+    if (!argument || !descriptor.stringArg.values.includes(argument)) return;
+  }
+  if (
+    descriptor.objectArg &&
+    !matchesObjectArg(
+      getMethodOptions(node, descriptor.objectArg.index, context.sourceCode),
+      descriptor.objectArg,
+    )
+  )
+    return;
 
-      if (!typedMembers.provesOwner(ownedMember, descriptor.iface)) return;
+  if (!typedMembers.provesOwner(ownedMember, descriptor.iface)) return;
 
-      onMatch(node, callee);
-    },
-  };
+  return { node, reference: callee };
 }
 
-export function addNewWithOptionsDetector(
+export function matchConstructorOptions(
   context: Rule.RuleContext,
-  descriptor: NewWithOptionsDescriptor,
-  onMatch: MatchReporter,
-): Rule.RuleListener {
-  return {
-    NewExpression(node) {
-      const callee = stripChain(node.callee);
-      if (!isGlobalBaseNotShadowed(context, callee, descriptor.name, node)) return;
-      if (
-        !matchesObjectArg(getCallObjectArg(node, descriptor.objectArg.index), descriptor.objectArg)
-      )
-        return;
-      onMatch(getMemberPropertyNode(callee) ?? callee, callee);
-    },
-  };
+  node: NewExpression,
+  { name, objectArg }: NewWithOptionsDescriptor,
+): Match | undefined {
+  const match = matchGlobalCallee(context, node, name);
+  return match && matchesObjectArg(getCallObjectArg(node, objectArg.index), objectArg)
+    ? match
+    : undefined;
 }
