@@ -9631,6 +9631,166 @@ const statuses: CompatStatusOverrides = {
       "baseline_low_date": "2015-07-29",
       "baseline_high_date": "2018-01-29"
     },
+    "javascript.builtins.Intl.Collator.Collator.options_caseFirst_parameter": {
+      "baseline": "high",
+      "baseline_low_date": "2018-10-02",
+      "baseline_high_date": "2021-04-02"
+    },
+    "javascript.builtins.Intl.Collator.Collator.options_collation_parameter": {
+      "baseline": "high",
+      "baseline_low_date": "2021-04-26",
+      "baseline_high_date": "2023-10-26"
+    },
+    "javascript.builtins.Intl.Collator.Collator.options_ignorePunctuation_parameter": {
+      "baseline": "high",
+      "baseline_low_date": "2020-01-15",
+      "baseline_high_date": "2022-07-15"
+    },
+    "javascript.builtins.Intl.Collator.Collator.options_localeMatcher_parameter": {
+      "baseline": "high",
+      "baseline_low_date": "2020-01-15",
+      "baseline_high_date": "2022-07-15"
+    },
+    "javascript.builtins.Intl.Collator.Collator.options_numeric_parameter": {
+      "baseline": "high",
+      "baseline_low_date": "2020-01-15",
+      "baseline_high_date": "2022-07-15"
+    },
+    "javascript.builtins.Intl.Collator.Collator.options_sensitivity_parameter": {
+      "baseline": "high",
+      "baseline_low_date": "2020-01-15",
+      "baseline_high_date": "2022-07-15"
+    },
+    "javascript.builtins.Intl.Collator.Collator.options_usage_parameter": {
+      "baseline": "high",
+      "baseline_low_date": "2020-01-15",
+      "baseline_high_date": "2022-07-15"
+    },
+    "javascript.builtins.Intl.DateTimeFormat.DateTimeFormat.options_parameter.options_calendar_parameter": {
+      "baseline": "high",
+      "baseline_low_date": "2021-04-26",
+      "baseline_high_date": "2023-10-26"
+    },
+    "javascript.builtins.Intl.DateTimeFormat.DateTimeFormat.options_parameter.options_dateStyle_parameter": {
+      "baseline": "high",
+      "baseline_low_date": "2021-04-26",
+      "baseline_high_date": "2023-10-26"
+    },
+    "javascript.builtins.Intl.DateTimeFormat.DateTimeFormat.options_parameter.options_dayPeriod_parameter": {
+      "baseline": "high",
+      "baseline_low_date": "2021-07-22",
+      "baseline_high_date": "2024-01-22"
+    },
+    "javascript.builtins.Intl.DateTimeFormat.DateTimeFormat.options_parameter.options_fractionalSecondDigits_parameter": {
+      "baseline": "high",
+      "baseline_low_date": "2021-04-26",
+      "baseline_high_date": "2023-10-26"
+    },
+    "javascript.builtins.Intl.DateTimeFormat.DateTimeFormat.options_parameter.options_hourCycle_parameter": {
+      "baseline": "high",
+      "baseline_low_date": "2019-09-19",
+      "baseline_high_date": "2022-03-19"
+    },
+    "javascript.builtins.Intl.DateTimeFormat.DateTimeFormat.options_parameter.options_numberingSystem_parameter": {
+      "baseline": "high",
+      "baseline_low_date": "2021-04-26",
+      "baseline_high_date": "2023-10-26"
+    },
+    "javascript.builtins.Intl.DateTimeFormat.DateTimeFormat.options_parameter.options_timeStyle_parameter": {
+      "baseline": "high",
+      "baseline_low_date": "2021-04-26",
+      "baseline_high_date": "2023-10-26"
+    },
+    "javascript.builtins.Intl.DateTimeFormat.formatRange": {
+      "baseline": "high",
+      "baseline_low_date": "2021-08-10",
+      "baseline_high_date": "2024-02-10"
+    },
+    "javascript.builtins.Intl.DateTimeFormat.formatRangeToParts": {
+      "baseline": "high",
+      "baseline_low_date": "2021-08-10",
+      "baseline_high_date": "2024-02-10"
+    },
+    "javascript.builtins.Intl.DateTimeFormat.formatToParts": {
+      "baseline": "high",
+      "baseline_low_date": "2018-10-02",
+      "baseline_high_date": "2021-04-02"
+    },
+    "javascript.builtins.Intl.NumberFormat.NumberFormat.options_parameter.options_compactDisplay_parameter": {
+      "baseline": "high",
+      "baseline_low_date": "2021-04-26",
+      "baseline_high_date": "2023-10-26"
+    },
+    "javascript.builtins.Intl.NumberFormat.NumberFormat.options_parameter.options_currencyDisplay_parameter": {
+      "baseline": "high",
+      "baseline_low_date": "2021-04-26",
+      "baseline_high_date": "2023-10-26"
+    },
+    "javascript.builtins.Intl.NumberFormat.NumberFormat.options_parameter.options_currencySign_parameter": {
+      "baseline": "high",
+      "baseline_low_date": "2021-04-26",
+      "baseline_high_date": "2023-10-26"
+    },
+    "javascript.builtins.Intl.NumberFormat.NumberFormat.options_parameter.options_notation_parameter": {
+      "baseline": "high",
+      "baseline_low_date": "2021-04-26",
+      "baseline_high_date": "2023-10-26"
+    },
+    "javascript.builtins.Intl.NumberFormat.NumberFormat.options_parameter.options_numberingSystem_parameter": {
+      "baseline": "high",
+      "baseline_low_date": "2021-04-26",
+      "baseline_high_date": "2023-10-26"
+    },
+    "javascript.builtins.Intl.NumberFormat.NumberFormat.options_parameter.options_roundingIncrement_parameter": {
+      "baseline": "high",
+      "baseline_low_date": "2023-08-01",
+      "baseline_high_date": "2026-02-01"
+    },
+    "javascript.builtins.Intl.NumberFormat.NumberFormat.options_parameter.options_roundingMode_parameter": {
+      "baseline": "high",
+      "baseline_low_date": "2023-08-01",
+      "baseline_high_date": "2026-02-01"
+    },
+    "javascript.builtins.Intl.NumberFormat.NumberFormat.options_parameter.options_roundingPriority_parameter": {
+      "baseline": "high",
+      "baseline_low_date": "2023-08-01",
+      "baseline_high_date": "2026-02-01"
+    },
+    "javascript.builtins.Intl.NumberFormat.NumberFormat.options_parameter.options_signDisplay_parameter": {
+      "baseline": "high",
+      "baseline_low_date": "2021-04-26",
+      "baseline_high_date": "2023-10-26"
+    },
+    "javascript.builtins.Intl.NumberFormat.NumberFormat.options_parameter.options_trailingZeroDisplay_parameter": {
+      "baseline": "high",
+      "baseline_low_date": "2023-08-01",
+      "baseline_high_date": "2026-02-01"
+    },
+    "javascript.builtins.Intl.NumberFormat.NumberFormat.options_parameter.options_unitDisplay_parameter": {
+      "baseline": "high",
+      "baseline_low_date": "2021-04-26",
+      "baseline_high_date": "2023-10-26"
+    },
+    "javascript.builtins.Intl.NumberFormat.NumberFormat.options_parameter.options_unit_parameter": {
+      "baseline": "high",
+      "baseline_low_date": "2021-04-26",
+      "baseline_high_date": "2023-10-26"
+    },
+    "javascript.builtins.Intl.NumberFormat.formatRange": {
+      "baseline": "high",
+      "baseline_low_date": "2023-08-01",
+      "baseline_high_date": "2026-02-01"
+    },
+    "javascript.builtins.Intl.NumberFormat.formatRangeToParts": {
+      "baseline": "high",
+      "baseline_low_date": "2023-08-01",
+      "baseline_high_date": "2026-02-01"
+    },
+    "javascript.builtins.Intl.NumberFormat.formatToParts": {
+      "baseline": "high",
+      "baseline_low_date": "2019-09-19",
+      "baseline_high_date": "2022-03-19"
+    },
     "javascript.builtins.Intl.getCanonicalLocales": {
       "baseline": "high",
       "baseline_low_date": "2017-10-17",
@@ -9665,6 +9825,36 @@ const statuses: CompatStatusOverrides = {
       "baseline": "high",
       "baseline_low_date": "2015-07-29",
       "baseline_high_date": "2018-01-29"
+    },
+    "javascript.builtins.TypedArray.toLocaleString": {
+      "baseline": "high",
+      "baseline_low_date": "2017-01-24",
+      "baseline_high_date": "2019-07-24"
+    }
+  },
+  "intl-plural-rules": {
+    "javascript.builtins.Intl.PluralRules.PluralRules.options_parameter.options_roundingIncrement_parameter": {
+      "baseline": false
+    },
+    "javascript.builtins.Intl.PluralRules.PluralRules.options_parameter.options_roundingMode_parameter": {
+      "baseline": "high",
+      "baseline_low_date": "2023-12-11",
+      "baseline_high_date": "2026-06-11"
+    },
+    "javascript.builtins.Intl.PluralRules.PluralRules.options_parameter.options_roundingPriority_parameter": {
+      "baseline": "high",
+      "baseline_low_date": "2023-08-01",
+      "baseline_high_date": "2026-02-01"
+    },
+    "javascript.builtins.Intl.PluralRules.PluralRules.options_parameter.options_trailingZeroDisplay_parameter": {
+      "baseline": "high",
+      "baseline_low_date": "2023-08-01",
+      "baseline_high_date": "2026-02-01"
+    },
+    "javascript.builtins.Intl.PluralRules.selectRange": {
+      "baseline": "high",
+      "baseline_low_date": "2023-08-01",
+      "baseline_high_date": "2026-02-01"
     }
   },
   "number": {
@@ -9883,11 +10073,45 @@ const statuses: CompatStatusOverrides = {
       "baseline_high_date": "2019-10-05"
     }
   },
+  "typed-arrays": {
+    "javascript.builtins.TypedArray.join": {
+      "baseline": "high",
+      "baseline_low_date": "2016-09-20",
+      "baseline_high_date": "2019-03-20"
+    },
+    "javascript.builtins.TypedArray.reverse": {
+      "baseline": "high",
+      "baseline_low_date": "2016-09-20",
+      "baseline_high_date": "2019-03-20"
+    },
+    "javascript.builtins.TypedArray.slice": {
+      "baseline": "high",
+      "baseline_low_date": "2016-09-20",
+      "baseline_high_date": "2019-03-20"
+    },
+    "javascript.builtins.TypedArray.sort": {
+      "baseline": "high",
+      "baseline_low_date": "2016-09-20",
+      "baseline_high_date": "2019-03-20"
+    },
+    "javascript.builtins.TypedArray.toString": {
+      "baseline": "high",
+      "baseline_low_date": "2017-01-24",
+      "baseline_high_date": "2019-07-24"
+    }
+  },
   "with": {
     "javascript.builtins.Symbol.unscopables": {
       "baseline": "high",
       "baseline_low_date": "2016-08-02",
       "baseline_high_date": "2019-02-02"
+    }
+  },
+  "proxy-reflect": {
+    "javascript.builtins.Proxy.handler.getPrototypeOf": {
+      "baseline": "high",
+      "baseline_low_date": "2020-01-15",
+      "baseline_high_date": "2022-07-15"
     }
   },
   "class-syntax": {
