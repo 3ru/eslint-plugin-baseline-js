@@ -1936,7 +1936,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "values"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "attribution-reporting",
     "compatKey": "api.HTMLAnchorElement.attributionSrc",
     "kind": "instanceMember",
@@ -1944,7 +1943,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "attributionSrc"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "attribution-reporting",
     "compatKey": "api.HTMLAreaElement.attributionSrc",
     "kind": "instanceMember",
@@ -1952,7 +1950,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "attributionSrc"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "attribution-reporting",
     "compatKey": "api.HTMLImageElement.attributionSrc",
     "kind": "instanceMember",
@@ -1960,7 +1957,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "attributionSrc"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "attribution-reporting",
     "compatKey": "api.HTMLScriptElement.attributionSrc",
     "kind": "instanceMember",
@@ -1968,7 +1964,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "attributionSrc"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "attribution-reporting",
     "compatKey": "api.XMLHttpRequest.setAttributionReporting",
     "kind": "instanceMember",
@@ -3502,7 +3497,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "BeforeInstallPromptEvent"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "beforeinstallprompt",
     "compatKey": "api.BeforeInstallPromptEvent.platforms",
     "kind": "instanceMember",
@@ -3517,7 +3511,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "prompt"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "beforeinstallprompt",
     "compatKey": "api.BeforeInstallPromptEvent.userChoice",
     "kind": "instanceMember",
@@ -4656,7 +4649,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "CanvasPaintEvent"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "canvas-html",
     "compatKey": "api.CanvasPaintEvent.changedElements",
     "kind": "instanceMember",
@@ -4664,7 +4656,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "changedElements"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "canvas-html",
     "compatKey": "api.CanvasRenderingContext2D.drawElementImage",
     "kind": "instanceMember",
@@ -4678,7 +4669,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "ElementGeometryUpdateEvent"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "canvas-html",
     "compatKey": "api.ElementGeometryUpdateEvent.elements",
     "kind": "instanceMember",
@@ -4686,7 +4676,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "elements"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "canvas-html",
     "compatKey": "api.ElementImage.close",
     "kind": "instanceMember",
@@ -4702,7 +4691,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "worker_support"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "canvas-html",
     "compatKey": "api.GPUQueue.drawElementImageToTexture",
     "kind": "instanceMember",
@@ -4710,7 +4698,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "drawElementImageToTexture"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "canvas-html",
     "compatKey": "api.HTMLCanvasElement.captureElementImage",
     "kind": "instanceMember",
@@ -4718,7 +4705,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "captureElementImage"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "canvas-html",
     "compatKey": "api.HTMLCanvasElement.clearElementGeometry",
     "kind": "instanceMember",
@@ -4726,7 +4712,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "clearElementGeometry"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "canvas-html",
     "compatKey": "api.HTMLCanvasElement.content",
     "kind": "instanceMember",
@@ -4741,7 +4726,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "elementgeometryupdate"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "canvas-html",
     "compatKey": "api.HTMLCanvasElement.getElementImageDefaultSize",
     "kind": "instanceMember",
@@ -4749,7 +4733,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "getElementImageDefaultSize"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "canvas-html",
     "compatKey": "api.HTMLCanvasElement.getElementTransform",
     "kind": "instanceMember",
@@ -4764,7 +4747,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "type": "paint"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "canvas-html",
     "compatKey": "api.HTMLCanvasElement.requestPaint",
     "kind": "instanceMember",
@@ -4772,7 +4754,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "requestPaint"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "canvas-html",
     "compatKey": "api.HTMLCanvasElement.updateElementGeometry",
     "kind": "instanceMember",
@@ -4780,7 +4761,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "updateElementGeometry"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "canvas-html",
     "compatKey": "api.OffscreenCanvas.clearElementGeometry",
     "kind": "instanceMember",
@@ -4788,7 +4768,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "clearElementGeometry"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "canvas-html",
     "compatKey": "api.OffscreenCanvas.getElementImageDefaultSize",
     "kind": "instanceMember",
@@ -4796,7 +4775,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "getElementImageDefaultSize"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "canvas-html",
     "compatKey": "api.OffscreenCanvas.updateElementGeometry",
     "kind": "instanceMember",
@@ -4804,7 +4782,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "updateElementGeometry"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "canvas-html",
     "compatKey": "api.OffscreenCanvasRenderingContext2D.drawElementImage",
     "kind": "instanceMember",
@@ -4812,7 +4789,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "drawElementImage"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "canvas-html",
     "compatKey": "api.WebGL2RenderingContext.texElementSubImage2D",
     "kind": "instanceMember",
@@ -4820,7 +4796,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "texElementSubImage2D"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "canvas-html",
     "compatKey": "api.WebGLRenderingContext.texElementSubImage2D",
     "kind": "instanceMember",
@@ -6392,7 +6367,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "isContentEditable"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "controls-list",
     "compatKey": "api.HTMLMediaElement.controlsList",
     "kind": "instanceMember",
@@ -7468,7 +7442,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "pseudo"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "css-object-model-discouraged",
     "compatKey": "api.CSSPrimitiveValue.getCounterValue",
     "kind": "instanceMember",
@@ -7476,7 +7449,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "getCounterValue"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "css-object-model-discouraged",
     "compatKey": "api.CSSPrimitiveValue.getFloatValue",
     "kind": "instanceMember",
@@ -7484,7 +7456,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "getFloatValue"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "css-object-model-discouraged",
     "compatKey": "api.CSSPrimitiveValue.getRGBColorValue",
     "kind": "instanceMember",
@@ -7492,7 +7463,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "getRGBColorValue"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "css-object-model-discouraged",
     "compatKey": "api.CSSPrimitiveValue.getRectValue",
     "kind": "instanceMember",
@@ -7500,7 +7470,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "getRectValue"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "css-object-model-discouraged",
     "compatKey": "api.CSSPrimitiveValue.getStringValue",
     "kind": "instanceMember",
@@ -7508,7 +7477,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "getStringValue"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "css-object-model-discouraged",
     "compatKey": "api.CSSPrimitiveValue.primitiveType",
     "kind": "instanceMember",
@@ -7516,7 +7484,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "primitiveType"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "css-object-model-discouraged",
     "compatKey": "api.CSSPrimitiveValue.setFloatValue",
     "kind": "instanceMember",
@@ -7524,7 +7491,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "setFloatValue"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "css-object-model-discouraged",
     "compatKey": "api.CSSPrimitiveValue.setStringValue",
     "kind": "instanceMember",
@@ -7532,7 +7498,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "setStringValue"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "css-object-model-discouraged",
     "compatKey": "api.CSSValue.cssText",
     "kind": "instanceMember",
@@ -7540,7 +7505,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "cssText"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "css-object-model-discouraged",
     "compatKey": "api.CSSValue.cssValueType",
     "kind": "instanceMember",
@@ -7548,7 +7512,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "cssValueType"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "css-object-model-discouraged",
     "compatKey": "api.CSSValueList.item",
     "kind": "instanceMember",
@@ -7556,7 +7519,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "item"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "css-object-model-discouraged",
     "compatKey": "api.CSSValueList.length",
     "kind": "instanceMember",
@@ -7564,7 +7526,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "length"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "css-object-model-discouraged",
     "compatKey": "api.Counter.identifier",
     "kind": "instanceMember",
@@ -7572,7 +7533,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "identifier"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "css-object-model-discouraged",
     "compatKey": "api.Counter.listStyle",
     "kind": "instanceMember",
@@ -7580,7 +7540,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "listStyle"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "css-object-model-discouraged",
     "compatKey": "api.Counter.separator",
     "kind": "instanceMember",
@@ -7588,7 +7547,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "separator"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "css-object-model-discouraged",
     "compatKey": "api.Rect.bottom",
     "kind": "instanceMember",
@@ -7596,7 +7554,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "bottom"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "css-object-model-discouraged",
     "compatKey": "api.Rect.left",
     "kind": "instanceMember",
@@ -7604,7 +7561,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "left"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "css-object-model-discouraged",
     "compatKey": "api.Rect.right",
     "kind": "instanceMember",
@@ -7612,7 +7568,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "right"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "css-object-model-discouraged",
     "compatKey": "api.Rect.top",
     "kind": "instanceMember",
@@ -13344,7 +13299,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "fastSeek"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "feature-policy",
     "compatKey": "api.Document.featurePolicy",
     "kind": "instanceMember",
@@ -13352,7 +13306,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "featurePolicy"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "feature-policy",
     "compatKey": "api.FeaturePolicy.allowedFeatures",
     "kind": "instanceMember",
@@ -13360,7 +13313,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "allowedFeatures"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "feature-policy",
     "compatKey": "api.FeaturePolicy.allowsFeature",
     "kind": "instanceMember",
@@ -13368,7 +13320,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "allowsFeature"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "feature-policy",
     "compatKey": "api.FeaturePolicy.features",
     "kind": "instanceMember",
@@ -13376,7 +13327,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "features"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "feature-policy",
     "compatKey": "api.FeaturePolicy.getAllowlistForFeature",
     "kind": "instanceMember",
@@ -13384,7 +13334,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "getAllowlistForFeature"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "feature-policy",
     "compatKey": "api.HTMLIFrameElement.featurePolicy",
     "kind": "instanceMember",
@@ -14541,7 +14490,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "focus"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "focusgroup",
     "compatKey": "api.HTMLElement.focusGroup",
     "kind": "instanceMember",
@@ -14549,7 +14497,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "focusGroup"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "focusgroup",
     "compatKey": "api.HTMLElement.focusGroupStart",
     "kind": "instanceMember",
@@ -14557,7 +14504,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "focusGroupStart"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "focusgroup",
     "compatKey": "api.SVGElement.focusGroup",
     "kind": "instanceMember",
@@ -14565,7 +14511,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "focusGroup"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "focusgroup",
     "compatKey": "api.SVGElement.focusGroupStart",
     "kind": "instanceMember",
@@ -14635,7 +14580,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "status"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "font-loading",
     "compatKey": "api.FontFace.stretch",
     "kind": "instanceMember",
@@ -15657,7 +15601,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "touched"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "gamepad-vr",
     "compatKey": "api.Gamepad.hand",
     "kind": "instanceMember",
@@ -15665,7 +15608,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "hand"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "gamepad-vr",
     "compatKey": "api.Gamepad.pose",
     "kind": "instanceMember",
@@ -15673,7 +15615,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "pose"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "gamepad-vr",
     "compatKey": "api.GamepadPose.angularAcceleration",
     "kind": "instanceMember",
@@ -15681,7 +15622,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "angularAcceleration"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "gamepad-vr",
     "compatKey": "api.GamepadPose.angularVelocity",
     "kind": "instanceMember",
@@ -15689,7 +15629,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "angularVelocity"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "gamepad-vr",
     "compatKey": "api.GamepadPose.hasOrientation",
     "kind": "instanceMember",
@@ -15697,7 +15636,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "hasOrientation"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "gamepad-vr",
     "compatKey": "api.GamepadPose.hasPosition",
     "kind": "instanceMember",
@@ -15705,7 +15643,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "hasPosition"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "gamepad-vr",
     "compatKey": "api.GamepadPose.linearAcceleration",
     "kind": "instanceMember",
@@ -15713,7 +15650,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "linearAcceleration"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "gamepad-vr",
     "compatKey": "api.GamepadPose.linearVelocity",
     "kind": "instanceMember",
@@ -15721,7 +15657,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "linearVelocity"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "gamepad-vr",
     "compatKey": "api.GamepadPose.orientation",
     "kind": "instanceMember",
@@ -15729,7 +15664,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "orientation"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "gamepad-vr",
     "compatKey": "api.GamepadPose.position",
     "kind": "instanceMember",
@@ -18947,7 +18881,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "toJSON"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "interest-invokers",
     "compatKey": "api.HTMLAnchorElement.interestForElement",
     "kind": "instanceMember",
@@ -18955,7 +18888,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "interestForElement"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "interest-invokers",
     "compatKey": "api.HTMLAreaElement.interestForElement",
     "kind": "instanceMember",
@@ -18963,7 +18895,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "interestForElement"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "interest-invokers",
     "compatKey": "api.HTMLButtonElement.interestForElement",
     "kind": "instanceMember",
@@ -18999,7 +18930,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "InterestEvent"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "interest-invokers",
     "compatKey": "api.InterestEvent.source",
     "kind": "instanceMember",
@@ -19007,7 +18937,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "source"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "interest-invokers",
     "compatKey": "api.SVGAElement.interestForElement",
     "kind": "instanceMember",
@@ -19901,7 +19830,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "previousRect"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "layout-instability",
     "compatKey": "api.LayoutShiftAttribution.toJSON",
     "kind": "instanceMember",
@@ -21638,7 +21566,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "sourceBuffer"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "mediacontroller",
     "compatKey": "api.HTMLMediaElement.controller",
     "kind": "instanceMember",
@@ -21652,7 +21579,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "MediaController"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "mediacontroller",
     "compatKey": "api.MediaController.buffered",
     "kind": "instanceMember",
@@ -21660,7 +21586,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "buffered"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "mediacontroller",
     "compatKey": "api.MediaController.currentTime",
     "kind": "instanceMember",
@@ -21668,7 +21593,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "currentTime"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "mediacontroller",
     "compatKey": "api.MediaController.defaultPlaybackRate",
     "kind": "instanceMember",
@@ -21676,7 +21600,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "defaultPlaybackRate"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "mediacontroller",
     "compatKey": "api.MediaController.duration",
     "kind": "instanceMember",
@@ -21684,7 +21607,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "duration"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "mediacontroller",
     "compatKey": "api.MediaController.muted",
     "kind": "instanceMember",
@@ -21692,7 +21614,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "muted"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "mediacontroller",
     "compatKey": "api.MediaController.pause",
     "kind": "instanceMember",
@@ -21700,7 +21621,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "pause"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "mediacontroller",
     "compatKey": "api.MediaController.paused",
     "kind": "instanceMember",
@@ -21708,7 +21628,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "paused"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "mediacontroller",
     "compatKey": "api.MediaController.play",
     "kind": "instanceMember",
@@ -21716,7 +21635,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "play"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "mediacontroller",
     "compatKey": "api.MediaController.playbackRate",
     "kind": "instanceMember",
@@ -21724,7 +21642,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "playbackRate"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "mediacontroller",
     "compatKey": "api.MediaController.playbackState",
     "kind": "instanceMember",
@@ -21732,7 +21649,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "playbackState"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "mediacontroller",
     "compatKey": "api.MediaController.played",
     "kind": "instanceMember",
@@ -21740,7 +21656,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "played"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "mediacontroller",
     "compatKey": "api.MediaController.seekable",
     "kind": "instanceMember",
@@ -21748,7 +21663,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "seekable"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "mediacontroller",
     "compatKey": "api.MediaController.unpause",
     "kind": "instanceMember",
@@ -21756,7 +21670,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "unpause"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "mediacontroller",
     "compatKey": "api.MediaController.volume",
     "kind": "instanceMember",
@@ -23220,7 +23133,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "moveBefore"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "mutation-events",
     "compatKey": "api.MutationEvent.attrChange",
     "kind": "instanceMember",
@@ -23228,7 +23140,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "attrChange"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "mutation-events",
     "compatKey": "api.MutationEvent.attrName",
     "kind": "instanceMember",
@@ -23236,7 +23147,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "attrName"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "mutation-events",
     "compatKey": "api.MutationEvent.initMutationEvent",
     "kind": "instanceMember",
@@ -23244,7 +23154,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "initMutationEvent"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "mutation-events",
     "compatKey": "api.MutationEvent.newValue",
     "kind": "instanceMember",
@@ -23252,7 +23161,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "newValue"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "mutation-events",
     "compatKey": "api.MutationEvent.prevValue",
     "kind": "instanceMember",
@@ -23260,7 +23168,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "prevValue"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "mutation-events",
     "compatKey": "api.MutationEvent.relatedNode",
     "kind": "instanceMember",
@@ -26374,7 +26281,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "fillStyle"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "paint",
     "compatKey": "api.PaintRenderingContext2D.filter",
     "kind": "instanceMember",
@@ -29390,7 +29296,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "value"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "protected-audience",
     "compatKey": "api.HTMLIFrameElement.adAuctionHeaders",
     "kind": "instanceMember",
@@ -29468,7 +29373,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "updateAdInterestGroups"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "protected-audience",
     "compatKey": "api.ProtectedAudience.queryFeatureSupport",
     "kind": "instanceMember",
@@ -29476,7 +29380,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "queryFeatureSupport"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "protected-audience",
     "compatKey": "api.SharedStorageWorkletGlobalScope.interestGroups",
     "kind": "instanceMember",
@@ -29803,7 +29706,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "from"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "referencetarget",
     "compatKey": "api.HTMLTemplateElement.shadowRootReferenceTarget",
     "kind": "instanceMember",
@@ -29811,7 +29713,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "shadowRootReferenceTarget"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "referencetarget",
     "compatKey": "api.ShadowRoot.referenceTarget",
     "kind": "instanceMember",
@@ -29938,7 +29839,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "getInstalledRelatedApps"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "related-website-sets",
     "compatKey": "api.Document.requestStorageAccessFor",
     "kind": "instanceMember",
@@ -30101,7 +30001,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "crashReport"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "reporting-interventions",
     "compatKey": "api.InterventionReportBody.columnNumber",
     "kind": "instanceMember",
@@ -30109,7 +30008,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "columnNumber"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "reporting-interventions",
     "compatKey": "api.InterventionReportBody.id",
     "kind": "instanceMember",
@@ -30117,7 +30015,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "id"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "reporting-interventions",
     "compatKey": "api.InterventionReportBody.lineNumber",
     "kind": "instanceMember",
@@ -30125,7 +30022,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "lineNumber"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "reporting-interventions",
     "compatKey": "api.InterventionReportBody.message",
     "kind": "instanceMember",
@@ -30133,7 +30029,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "message"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "reporting-interventions",
     "compatKey": "api.InterventionReportBody.sourceFile",
     "kind": "instanceMember",
@@ -30141,7 +30036,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "sourceFile"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "reporting-interventions",
     "compatKey": "api.InterventionReportBody.toJSON",
     "kind": "instanceMember",
@@ -33362,7 +33256,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "share"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "shared-storage",
     "compatKey": "api.HTMLIFrameElement.sharedStorageWritable",
     "kind": "instanceMember",
@@ -33370,7 +33263,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "sharedStorageWritable"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "shared-storage",
     "compatKey": "api.HTMLImageElement.sharedStorageWritable",
     "kind": "instanceMember",
@@ -33378,7 +33270,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "sharedStorageWritable"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "shared-storage",
     "compatKey": "api.SharedStorage.append",
     "kind": "instanceMember",
@@ -33386,7 +33277,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "append"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "shared-storage",
     "compatKey": "api.SharedStorage.clear",
     "kind": "instanceMember",
@@ -33394,7 +33284,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "clear"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "shared-storage",
     "compatKey": "api.SharedStorage.createWorklet",
     "kind": "instanceMember",
@@ -33402,7 +33291,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "createWorklet"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "shared-storage",
     "compatKey": "api.SharedStorage.delete",
     "kind": "instanceMember",
@@ -33410,7 +33298,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "delete"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "shared-storage",
     "compatKey": "api.SharedStorage.get",
     "kind": "instanceMember",
@@ -33418,7 +33305,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "get"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "shared-storage",
     "compatKey": "api.SharedStorage.run",
     "kind": "instanceMember",
@@ -33426,7 +33312,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "run"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "shared-storage",
     "compatKey": "api.SharedStorage.selectURL",
     "kind": "instanceMember",
@@ -33434,7 +33319,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "selectURL"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "shared-storage",
     "compatKey": "api.SharedStorage.set",
     "kind": "instanceMember",
@@ -33442,7 +33326,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "set"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "shared-storage",
     "compatKey": "api.SharedStorage.worklet",
     "kind": "instanceMember",
@@ -33450,7 +33333,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "worklet"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "shared-storage",
     "compatKey": "api.SharedStorageWorklet.run",
     "kind": "instanceMember",
@@ -33458,7 +33340,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "run"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "shared-storage",
     "compatKey": "api.SharedStorageWorklet.selectURL",
     "kind": "instanceMember",
@@ -33466,7 +33347,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "selectURL"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "shared-storage",
     "compatKey": "api.SharedStorageWorkletGlobalScope.register",
     "kind": "instanceMember",
@@ -33474,7 +33354,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "register"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "shared-storage",
     "compatKey": "api.SharedStorageWorkletGlobalScope.sharedStorage",
     "kind": "instanceMember",
@@ -33489,7 +33368,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "sharedStorage"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "shared-storage-locks",
     "compatKey": "api.SharedStorage.batchUpdate",
     "kind": "instanceMember",
@@ -35939,7 +35817,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "crossOrigin"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "svg",
     "compatKey": "api.SVGImageElement.decode",
     "kind": "instanceMember",
@@ -35947,7 +35824,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "decode"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "svg",
     "compatKey": "api.SVGImageElement.decoding",
     "kind": "instanceMember",
@@ -36585,7 +36461,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "r"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "svg",
     "compatKey": "api.SVGRect.height",
     "kind": "instanceMember",
@@ -36593,7 +36468,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "height"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "svg",
     "compatKey": "api.SVGRect.width",
     "kind": "instanceMember",
@@ -36601,7 +36475,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "width"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "svg",
     "compatKey": "api.SVGRect.x",
     "kind": "instanceMember",
@@ -36609,7 +36482,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "x"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "svg",
     "compatKey": "api.SVGRect.y",
     "kind": "instanceMember",
@@ -36827,7 +36699,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "y"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "svg",
     "compatKey": "api.SVGScriptElement.async",
     "kind": "instanceMember",
@@ -36842,7 +36713,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "crossOrigin"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "svg",
     "compatKey": "api.SVGScriptElement.defer",
     "kind": "instanceMember",
@@ -37305,7 +37175,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "className"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "svg-discouraged",
     "compatKey": "api.SVGPathElement.createSVGPathSegArcAbs",
     "kind": "instanceMember",
@@ -37313,7 +37182,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "createSVGPathSegArcAbs"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "svg-discouraged",
     "compatKey": "api.SVGPathElement.createSVGPathSegArcRel",
     "kind": "instanceMember",
@@ -37321,7 +37189,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "createSVGPathSegArcRel"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "svg-discouraged",
     "compatKey": "api.SVGPathElement.createSVGPathSegClosePath",
     "kind": "instanceMember",
@@ -37329,7 +37196,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "createSVGPathSegClosePath"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "svg-discouraged",
     "compatKey": "api.SVGPathElement.createSVGPathSegCurvetoCubicAbs",
     "kind": "instanceMember",
@@ -37337,7 +37203,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "createSVGPathSegCurvetoCubicAbs"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "svg-discouraged",
     "compatKey": "api.SVGPathElement.createSVGPathSegCurvetoCubicRel",
     "kind": "instanceMember",
@@ -37345,7 +37210,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "createSVGPathSegCurvetoCubicRel"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "svg-discouraged",
     "compatKey": "api.SVGPathElement.createSVGPathSegCurvetoCubicSmoothAbs",
     "kind": "instanceMember",
@@ -37353,7 +37217,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "createSVGPathSegCurvetoCubicSmoothAbs"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "svg-discouraged",
     "compatKey": "api.SVGPathElement.createSVGPathSegCurvetoCubicSmoothRel",
     "kind": "instanceMember",
@@ -37361,7 +37224,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "createSVGPathSegCurvetoCubicSmoothRel"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "svg-discouraged",
     "compatKey": "api.SVGPathElement.createSVGPathSegCurvetoQuadraticAbs",
     "kind": "instanceMember",
@@ -37369,7 +37231,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "createSVGPathSegCurvetoQuadraticAbs"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "svg-discouraged",
     "compatKey": "api.SVGPathElement.createSVGPathSegCurvetoQuadraticRel",
     "kind": "instanceMember",
@@ -37377,7 +37238,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "createSVGPathSegCurvetoQuadraticRel"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "svg-discouraged",
     "compatKey": "api.SVGPathElement.createSVGPathSegCurvetoQuadraticSmoothAbs",
     "kind": "instanceMember",
@@ -37385,7 +37245,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "createSVGPathSegCurvetoQuadraticSmoothAbs"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "svg-discouraged",
     "compatKey": "api.SVGPathElement.createSVGPathSegCurvetoQuadraticSmoothRel",
     "kind": "instanceMember",
@@ -37393,7 +37252,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "createSVGPathSegCurvetoQuadraticSmoothRel"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "svg-discouraged",
     "compatKey": "api.SVGPathElement.createSVGPathSegLinetoAbs",
     "kind": "instanceMember",
@@ -37401,7 +37259,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "createSVGPathSegLinetoAbs"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "svg-discouraged",
     "compatKey": "api.SVGPathElement.createSVGPathSegLinetoHorizontalAbs",
     "kind": "instanceMember",
@@ -37409,7 +37266,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "createSVGPathSegLinetoHorizontalAbs"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "svg-discouraged",
     "compatKey": "api.SVGPathElement.createSVGPathSegLinetoHorizontalRel",
     "kind": "instanceMember",
@@ -37417,7 +37273,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "createSVGPathSegLinetoHorizontalRel"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "svg-discouraged",
     "compatKey": "api.SVGPathElement.createSVGPathSegLinetoRel",
     "kind": "instanceMember",
@@ -37425,7 +37280,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "createSVGPathSegLinetoRel"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "svg-discouraged",
     "compatKey": "api.SVGPathElement.createSVGPathSegLinetoVerticalAbs",
     "kind": "instanceMember",
@@ -37433,7 +37287,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "createSVGPathSegLinetoVerticalAbs"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "svg-discouraged",
     "compatKey": "api.SVGPathElement.createSVGPathSegLinetoVerticalRel",
     "kind": "instanceMember",
@@ -37441,7 +37294,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "createSVGPathSegLinetoVerticalRel"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "svg-discouraged",
     "compatKey": "api.SVGPathElement.createSVGPathSegMovetoAbs",
     "kind": "instanceMember",
@@ -37449,7 +37301,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "createSVGPathSegMovetoAbs"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "svg-discouraged",
     "compatKey": "api.SVGPathElement.createSVGPathSegMovetoRel",
     "kind": "instanceMember",
@@ -37457,7 +37308,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "createSVGPathSegMovetoRel"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "svg-discouraged",
     "compatKey": "api.SVGPathElement.getPathSegAtLength",
     "kind": "instanceMember",
@@ -37465,7 +37315,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "getPathSegAtLength"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "svg-discouraged",
     "compatKey": "api.SVGPoint.matrixTransform",
     "kind": "instanceMember",
@@ -37473,7 +37322,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "matrixTransform"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "svg-discouraged",
     "compatKey": "api.SVGPoint.x",
     "kind": "instanceMember",
@@ -37481,7 +37329,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "x"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "svg-discouraged",
     "compatKey": "api.SVGPoint.y",
     "kind": "instanceMember",
@@ -37489,7 +37336,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "y"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "svg-discouraged",
     "compatKey": "api.SVGSVGElement.currentView",
     "kind": "instanceMember",
@@ -37525,7 +37371,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "unsuspendRedrawAll"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "svg-discouraged",
     "compatKey": "api.SVGSVGElement.useCurrentView",
     "kind": "instanceMember",
@@ -38744,7 +38589,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "height"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "svg-filters",
     "compatKey": "api.SVGFilterElement.href",
     "kind": "instanceMember",
@@ -39877,7 +39721,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "source"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "topics",
     "compatKey": "api.Document.browsingTopics",
     "kind": "instanceMember",
@@ -39885,7 +39728,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "browsingTopics"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "topics",
     "compatKey": "api.HTMLIFrameElement.browsingTopics",
     "kind": "instanceMember",
@@ -52624,7 +52466,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "candidate"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webrtc",
     "compatKey": "api.RTCRtpReceiver.createEncodedStreams",
     "kind": "instanceMember",
@@ -52681,7 +52522,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "transport"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webrtc",
     "compatKey": "api.RTCRtpSender.createEncodedStreams",
     "kind": "instanceMember",
@@ -53405,7 +53245,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "WebSocketError"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "websockets",
     "compatKey": "api.WebSocketError.closeCode",
     "kind": "instanceMember",
@@ -53413,7 +53252,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "closeCode"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "websockets",
     "compatKey": "api.WebSocketError.reason",
     "kind": "instanceMember",
@@ -54286,7 +54124,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "usb"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.Gamepad.displayId",
     "kind": "instanceMember",
@@ -54308,7 +54145,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "getVRDisplays"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.PositionSensorVRDevice.getImmediateState",
     "kind": "instanceMember",
@@ -54316,7 +54152,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "getImmediateState"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.PositionSensorVRDevice.getState",
     "kind": "instanceMember",
@@ -54324,7 +54159,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "getState"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.PositionSensorVRDevice.resetSensor",
     "kind": "instanceMember",
@@ -54332,7 +54166,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "resetSensor"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRDisplay.cancelAnimationFrame",
     "kind": "instanceMember",
@@ -54340,7 +54173,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "cancelAnimationFrame"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRDisplay.capabilities",
     "kind": "instanceMember",
@@ -54348,7 +54180,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "capabilities"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRDisplay.depthFar",
     "kind": "instanceMember",
@@ -54356,7 +54187,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "depthFar"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRDisplay.depthNear",
     "kind": "instanceMember",
@@ -54364,7 +54194,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "depthNear"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRDisplay.displayId",
     "kind": "instanceMember",
@@ -54372,7 +54201,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "displayId"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRDisplay.displayName",
     "kind": "instanceMember",
@@ -54380,7 +54208,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "displayName"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRDisplay.exitPresent",
     "kind": "instanceMember",
@@ -54388,7 +54215,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "exitPresent"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRDisplay.getEyeParameters",
     "kind": "instanceMember",
@@ -54396,7 +54222,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "getEyeParameters"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRDisplay.getFrameData",
     "kind": "instanceMember",
@@ -54404,7 +54229,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "getFrameData"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRDisplay.getImmediatePose",
     "kind": "instanceMember",
@@ -54412,7 +54236,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "getImmediatePose"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRDisplay.getLayers",
     "kind": "instanceMember",
@@ -54420,7 +54243,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "getLayers"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRDisplay.getPose",
     "kind": "instanceMember",
@@ -54428,7 +54250,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "getPose"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRDisplay.isConnected",
     "kind": "instanceMember",
@@ -54436,7 +54257,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "isConnected"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRDisplay.isPresenting",
     "kind": "instanceMember",
@@ -54444,7 +54264,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "isPresenting"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRDisplay.requestAnimationFrame",
     "kind": "instanceMember",
@@ -54452,7 +54271,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "requestAnimationFrame"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRDisplay.requestPresent",
     "kind": "instanceMember",
@@ -54460,7 +54278,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "requestPresent"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRDisplay.resetPose",
     "kind": "instanceMember",
@@ -54468,7 +54285,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "resetPose"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRDisplay.stageParameters",
     "kind": "instanceMember",
@@ -54476,7 +54292,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "stageParameters"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRDisplay.submitFrame",
     "kind": "instanceMember",
@@ -54484,7 +54299,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "submitFrame"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRDisplayCapabilities.canPresent",
     "kind": "instanceMember",
@@ -54492,7 +54306,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "canPresent"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRDisplayCapabilities.hasExternalDisplay",
     "kind": "instanceMember",
@@ -54500,7 +54313,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "hasExternalDisplay"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRDisplayCapabilities.hasOrientation",
     "kind": "instanceMember",
@@ -54508,7 +54320,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "hasOrientation"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRDisplayCapabilities.hasPosition",
     "kind": "instanceMember",
@@ -54516,7 +54327,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "hasPosition"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRDisplayCapabilities.maxLayers",
     "kind": "instanceMember",
@@ -54530,7 +54340,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "VRDisplayEvent"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRDisplayEvent.display",
     "kind": "instanceMember",
@@ -54538,7 +54347,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "display"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRDisplayEvent.reason",
     "kind": "instanceMember",
@@ -54546,7 +54354,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "reason"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VREyeParameters.fieldOfView",
     "kind": "instanceMember",
@@ -54554,7 +54361,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "fieldOfView"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VREyeParameters.maximumFieldOfView",
     "kind": "instanceMember",
@@ -54562,7 +54368,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "maximumFieldOfView"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VREyeParameters.minimumFieldOfView",
     "kind": "instanceMember",
@@ -54570,7 +54375,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "minimumFieldOfView"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VREyeParameters.offset",
     "kind": "instanceMember",
@@ -54578,7 +54382,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "offset"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VREyeParameters.renderHeight",
     "kind": "instanceMember",
@@ -54586,7 +54389,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "renderHeight"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VREyeParameters.renderWidth",
     "kind": "instanceMember",
@@ -54594,7 +54396,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "renderWidth"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRFieldOfView.downDegrees",
     "kind": "instanceMember",
@@ -54602,7 +54403,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "downDegrees"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRFieldOfView.leftDegrees",
     "kind": "instanceMember",
@@ -54610,7 +54410,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "leftDegrees"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRFieldOfView.rightDegrees",
     "kind": "instanceMember",
@@ -54618,7 +54417,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "rightDegrees"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRFieldOfView.upDegrees",
     "kind": "instanceMember",
@@ -54632,7 +54430,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "VRFrameData"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRFrameData.leftProjectionMatrix",
     "kind": "instanceMember",
@@ -54640,7 +54437,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "leftProjectionMatrix"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRFrameData.leftViewMatrix",
     "kind": "instanceMember",
@@ -54648,7 +54444,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "leftViewMatrix"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRFrameData.pose",
     "kind": "instanceMember",
@@ -54656,7 +54451,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "pose"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRFrameData.rightProjectionMatrix",
     "kind": "instanceMember",
@@ -54664,7 +54458,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "rightProjectionMatrix"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRFrameData.rightViewMatrix",
     "kind": "instanceMember",
@@ -54672,7 +54465,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "rightViewMatrix"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRFrameData.timestamp",
     "kind": "instanceMember",
@@ -54680,7 +54472,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "timestamp"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRPose.angularAcceleration",
     "kind": "instanceMember",
@@ -54688,7 +54479,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "angularAcceleration"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRPose.angularVelocity",
     "kind": "instanceMember",
@@ -54696,7 +54486,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "angularVelocity"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRPose.linearAcceleration",
     "kind": "instanceMember",
@@ -54704,7 +54493,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "linearAcceleration"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRPose.linearVelocity",
     "kind": "instanceMember",
@@ -54712,7 +54500,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "linearVelocity"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRPose.orientation",
     "kind": "instanceMember",
@@ -54720,7 +54507,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "orientation"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRPose.position",
     "kind": "instanceMember",
@@ -54728,7 +54514,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "position"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRStageParameters.sittingToStandingTransform",
     "kind": "instanceMember",
@@ -54736,7 +54521,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "sittingToStandingTransform"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRStageParameters.sizeX",
     "kind": "instanceMember",
@@ -54744,7 +54528,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "sizeX"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webvr",
     "compatKey": "api.VRStageParameters.sizeZ",
     "kind": "instanceMember",

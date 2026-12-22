@@ -108,12 +108,24 @@ function writeTs(outPath, name, arr) {
   writeFileSync(outPath, body, "utf-8");
 }
 
+/**
+ * Whether a key that Web IDL does not list labels a behavior, such as `worker_support`, instead of
+ * naming a member. Labels have separators. `transferable` is the one that is a plain word.
+ * https://github.com/mdn/browser-compat-data/blob/main/docs/data-guidelines/api.md
+ *
+ * @param {string} prop
+ */
+function isBehaviorLabel(prop) {
+  return /[_-]/.test(prop) || prop === "transferable";
+}
+
 const webIdlInstanceMembers = buildWebIdlInstanceMembers(definitions);
 /** @type {import("../../src/baseline/types").GeneratedDescriptor[]} */
 const dedupedApiDescs = canonicalizeDescriptors(apiDescs).map((descriptor) => {
   if (descriptor.kind !== "instanceMember") return descriptor;
   const placement = webIdlInstanceMembers.get(descriptor.iface)?.get(descriptor.prop);
-  if (!placement) return { requiresLibraryDeclaration: true, ...descriptor };
+  if (!placement && isBehaviorLabel(descriptor.prop))
+    return { requiresLibraryDeclaration: true, ...descriptor };
   if (placement === "own") return { ownProperty: true, ...descriptor };
   return descriptor;
 });
