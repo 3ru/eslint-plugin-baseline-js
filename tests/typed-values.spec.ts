@@ -1,4 +1,5 @@
 import { promises as fs } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import type { CommonRuleOptions } from "../src/config";
 import { reportingPolicyFor } from "./utils/policy";
@@ -280,14 +281,12 @@ it.each([
 
 it("reads the initializer of a constant whose type is an inference cycle", async () => {
   const options: CommonRuleOptions = {
-    available: reportingPolicyFor("url"),
+    available: reportingPolicyFor("url", "array-at"),
     includeWebApis: { preset: "type-aware", only: ["url"] },
-    includeJsBuiltins: false,
+    includeJsBuiltins: { preset: "type-aware", only: ["array-at"] },
   };
-  const fixture = await createTypedFixture(
-    `declare const done: boolean;
-follow()?.at(0);
-function follow() {
+  const layer = `declare const done: boolean;
+export function follow() {
   let next;
   while (!done) {
     const parsed = new URL(next ?? "a:");
@@ -296,12 +295,18 @@ function follow() {
   return next;
 }
 const declared: any = new URL("a:");
-declared.hostname;`,
-  );
+declared.hostname;
+{ const cycle = cycle; cycle.hostname; }`;
+  const fixture = await createTypedFixture(`import { follow } from "./layer";\nfollow()?.at(0);`, {
+    files: { "layer.ts": layer },
+  });
   try {
-    const messages = await lintTypedFixture(fixture, options);
+    // TypeScript infers `any` for `parsed` once another file has asked for the type of `follow()`.
+    await lintTypedFixture(fixture, options);
+    const samplePath = join(fixture.root, "layer.ts");
+    const messages = await lintTypedFixture({ ...fixture, samplePath }, options);
     const members = messages.filter(({ message }) => message.includes("hostname"));
-    expect(members.map(({ line }) => line)).toEqual([7]);
+    expect(members.map(({ line }) => line)).toEqual([6]);
   } finally {
     await fs.rm(fixture.root, { recursive: true, force: true });
   }
@@ -329,7 +334,11 @@ const record = {};
 record.at(0);
 /** @type {any} */
 const unknown = [];
-unknown.at(0);`,
+unknown.at(0);
+/** @type {any} */
+export const shared = [], /** @type {any} */ other = [];
+shared.at(0);
+other.at(0);`,
     { lib: ["ES2015"], sample: "sample.js" },
   );
   try {
@@ -350,22 +359,31 @@ it("reads the DOM types that a project loads from @types/web", async () => {
     `/// <reference types="web" />
 declare const element: Element;
 element.getHTML();
-declare const custom: { getHTML(): string };
-custom.getHTML();`,
+element.addEventListener("scrollend", () => {});
+document.addEventListener("scrollend", () => {});
+declare const custom: { getHTML(): string; addEventListener(type: string): void };
+custom.getHTML();
+custom.addEventListener("scrollend");`,
     {
       lib: ["ES2022"],
       files: {
-        "node_modules/@types/web/index.d.ts": "interface Element { getHTML(): string; }\n",
+        "node_modules/@types/web/index.d.ts": `
+          interface EventTarget { addEventListener(type: string, listener: () => void): void; }
+          interface Element extends EventTarget { getHTML(): string; }
+          interface Document extends EventTarget {}
+          declare var document: Document;`,
       },
     },
   );
   try {
+    const features = ["gethtml", "scrollend"];
     const messages = await lintTypedFixture(fixture, {
-      available: reportingPolicyFor("gethtml"),
-      includeWebApis: { preset: "type-aware", only: ["gethtml"] },
+      available: reportingPolicyFor(...features),
+      includeWebApis: { preset: "type-aware", only: features },
       includeJsBuiltins: false,
+      ignoreFeatures: ["functions"],
     });
-    expect(messages.map(({ line }) => line)).toEqual([3]);
+    expect(messages.map(({ line }) => line)).toEqual([3, 4, 5]);
   } finally {
     await fs.rm(fixture.root, { recursive: true, force: true });
   }

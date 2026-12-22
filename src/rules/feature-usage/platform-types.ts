@@ -2,6 +2,7 @@ import type { Class, Node } from "estree";
 import type ts from "typescript";
 import { getIncludedDescriptors } from "../../baseline/loader";
 import type { TypedDescriptor } from "../../baseline/types";
+import { isAnnotated } from "../../util/ast";
 import {
   isLibraryDeclaration as isDeclaredByLibrary,
   type TypedParserServices,
@@ -178,16 +179,24 @@ export function createPlatformTypes(services: TypedParserServices, ast: Node): P
         ?.some((declaration) => isNamed(declaration) && isLibraryDeclaration(declaration)),
   );
 
+  function askType(expression: Node): ts.Type | undefined {
+    const node = esTreeNodeToTSNodeMap.get(expression);
+    return node && checker.getTypeAtLocation(node);
+  }
+
+  const isAny = (type: ts.Type | undefined) => ((type?.flags ?? 0) & any) !== 0;
+
   const typeAt = memoize((expression: Node): ts.Type | undefined => {
-    // TypeScript resolves a call again for every query. It keeps the type of a variable.
+    // TypeScript resolves a call again for every query. It keeps the type of a variable, which is
+    // `any` if the variable is part of a cycle.
     const { parent } = expression as Node & { parent?: Node };
     const isNamed =
       parent?.type === "VariableDeclarator" &&
       parent.init === expression &&
       parent.id.type === "Identifier" &&
-      !("typeAnnotation" in parent.id && parent.id.typeAnnotation);
-    const node = esTreeNodeToTSNodeMap.get(isNamed ? parent.id : expression);
-    return node && checker.getTypeAtLocation(node);
+      !isAnnotated(parent.id);
+    const named = isNamed ? askType(parent.id) : undefined;
+    return named && !isAny(named) ? named : askType(expression);
   });
 
   const branches = memoize((input: ts.Type): readonly ts.Type[] => {
@@ -462,7 +471,7 @@ export function createPlatformTypes(services: TypedParserServices, ast: Node): P
 
   return {
     typeAt,
-    isAny: (type) => ((type?.flags ?? 0) & any) !== 0,
+    isAny,
     branches: (type) => (type ? branches(type) : []),
     membersOf,
     symbolKey(property) {

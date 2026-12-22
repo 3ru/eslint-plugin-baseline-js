@@ -7,6 +7,7 @@ import type {
   ObjectExpression,
   Property,
   SpreadElement,
+  VariableDeclaration,
 } from "estree";
 
 export function isWithScopeActive(sourceCode: SourceCode, scope: Scope.Scope, node: Node): boolean {
@@ -155,7 +156,7 @@ function constantDefinition(node: Identifier, binding: Binding | null) {
   if (definition.type !== "Variable" || definition.parent.kind !== "const") return null;
   const { id, init, range } = definition.node;
   if (!init || !range || !node.range || range[1] > node.range[0]) return null;
-  return { id, init, variable, isLocal };
+  return { id, init, variable, isLocal, declaration: definition.parent };
 }
 
 /** What the name in an expression holds, if one `const` declares it. */
@@ -163,13 +164,36 @@ function getConstantValue(node: Node, sourceCode: SourceCode) {
   const reference = unwrap(node);
   if (reference.type !== "Identifier") return null;
   const definition = constantDefinition(reference, resolveName(reference, sourceCode));
-  return definition?.id.type === "Identifier" ? { id: definition.id, init: definition.init } : null;
+  return definition?.id.type === "Identifier" ? { ...definition, id: definition.id } : null;
+}
+
+/** Whether TypeScript syntax declares the type of a variable. Parsers can set the field to undefined. */
+export function isAnnotated(id: Node): boolean {
+  return "typeAnnotation" in id && id.typeAnnotation !== undefined;
+}
+
+/** Whether a JSDoc comment declares the type of a variable, at its name or before the statement. */
+function hasTypeComment(
+  id: Node,
+  declaration: VariableDeclaration,
+  sourceCode: SourceCode,
+): boolean {
+  const { parent } = declaration as VariableDeclaration & Rule.NodeParentExtension;
+  return [id, parent.type === "ExportNamedDeclaration" ? parent : declaration]
+    .flatMap((node) => sourceCode.getCommentsBefore(node))
+    .some(({ value }) => /^\*[^]*@type\b/.test(value));
 }
 
 /** The value of an unannotated `const`, whose declared type is only what its value shows. */
 export function getInferredInitializer(node: Node, sourceCode: SourceCode): Node | undefined {
   const constant = getConstantValue(node, sourceCode);
-  return constant && !("typeAnnotation" in constant.id) ? constant.init : undefined;
+  if (
+    !constant ||
+    isAnnotated(constant.id) ||
+    hasTypeComment(constant.id, constant.declaration, sourceCode)
+  )
+    return;
+  return constant.init;
 }
 
 function localConst(node: Identifier, sourceCode: SourceCode) {
