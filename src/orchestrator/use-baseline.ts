@@ -5,7 +5,7 @@ import mapping from "../baseline/mapping/syntax";
 import { parseDelegateRuleKey } from "../baseline/plugins";
 import { isBeyondBaseline } from "../baseline/resolve";
 import type { Descriptor } from "../baseline/types";
-import { type CommonRuleOptions, parseRuleOptions, RULE_SCHEMA } from "../config";
+import { type CommonRuleOptions, type Detector, parseRuleOptions, RULE_SCHEMA } from "../config";
 import {
   buildListeners,
   type DescriptorIndex,
@@ -223,8 +223,17 @@ const rule: Rule.RuleModule = {
       mergeRuleListeners(listeners, l);
     }
     const typedAvailable = getTypedParserServices(ctx) !== undefined;
-    const typedWebEnabled = webApis && webApis.useTypes !== "off" && typedAvailable;
-    const typedJsEnabled = jsBuiltins && jsBuiltins.useTypes !== "off" && typedAvailable;
+    function usesTypes(option: "includeWebApis" | "includeJsBuiltins", detector: Detector | false) {
+      if (!detector || detector.useTypes === "off") return false;
+      if (detector.useTypes === "require" && !typedAvailable) {
+        throw new Error(
+          `'${option}' sets useTypes to 'require', but the parser provided no type information for this file. Set up typed linting in ESLint (https://baselinejs.vercel.app/docs#add-typescript), or set useTypes to 'auto' to skip the checks that need types.`,
+        );
+      }
+      return typedAvailable;
+    }
+    const typedWebEnabled = usesTypes("includeWebApis", webApis);
+    const typedJsEnabled = usesTypes("includeJsBuiltins", jsBuiltins);
     const typedEnabled = typedWebEnabled || typedJsEnabled;
 
     const signature = JSON.stringify([String(target), options]);

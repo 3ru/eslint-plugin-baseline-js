@@ -140,9 +140,9 @@ type Include = boolean | {
 | `false` or omitted | Disable this additional detector. |
 | `true`, `{}`, or `{ preset: 'safe' }` | Enable patterns that do not need type information. |
 | `{ preset: 'auto' }` | Also use type information when the parser provides it. |
-| `{ preset: 'type-aware' }` | Enable checks that need types when the parser provides them. |
+| `{ preset: 'type-aware' }` | Run the same checks as `auto`. |
 
-Without type information, `auto` and `type-aware` skip instance-member and other type-dependent checks. They still run the remaining checks and do not throw an error.
+Without type information, `auto` and `type-aware` skip instance-member and other type-dependent checks. They still run the remaining checks and do not throw an error. Set `useTypes` to `require` if ESLint must fail instead.
 
 The safe checks include global constructors, static members, and selected constructor options. Instance method arguments, such as Canvas context options and WebGL extension names, require type information and `auto` or `type-aware` mode. These checks verify that the method belongs to a standard library interface.
 
@@ -204,7 +204,24 @@ type Include = boolean | {
 };
 ```
 
-`useTypes` overrides the preset's type setting. `safe` defaults to `off`, `auto` to `auto`, and `type-aware` to `require`.
+`useTypes` overrides the preset's type setting. `safe` defaults to `off`. `auto` and `type-aware` default to `auto`.
+
+| `useTypes` | Checks that need type information |
+| --- | --- |
+| `off` | Skip them. |
+| `auto` | Run them when the parser provides type information. Skip them otherwise. |
+| `require` | Run them. ESLint stops with an error at the first file without type information. |
+
+Use `require` to catch a missing or broken TypeScript setup in CI. Set it in a config object that covers only files in your TypeScript project.
+
+```js title="Require type information"
+rules: {
+  'baseline-js/use-baseline': ['error', {
+    available: 'widely',
+    includeJsBuiltins: { preset: 'type-aware', useTypes: 'require' }, // [!code focus]
+  }],
+}
+```
 
 Type information requires a parser service with a TypeScript program. Selecting a preset alone does not create one.
 

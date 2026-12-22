@@ -1,3 +1,4 @@
+import parser from "@typescript-eslint/parser";
 import { ESLint, type Linter } from "eslint";
 import { describe, expect, it, vi } from "vitest";
 import type { CommonRuleOptions } from "../src/config";
@@ -28,11 +29,12 @@ import plugin from "../src";
 
 const code = "fixture_2015();\nfixture_2030();\nfixture_limited();";
 
-async function lint(options: CommonRuleOptions) {
+async function lint(options: CommonRuleOptions, languageOptions: Linter.LanguageOptions = {}) {
   const rule: Linter.RuleEntry = ["error", { includeWebApis: true, ...options }];
   const eslint = new ESLint({
     overrideConfigFile: true,
     overrideConfig: {
+      languageOptions,
       plugins: { "baseline-js": plugin as unknown as ESLint.Plugin },
       rules: { "baseline-js/use-baseline": rule },
     },
@@ -73,5 +75,27 @@ describe("Baseline target", () => {
 
   it("is Widely available when neither option is set", async () => {
     await expect(lint({})).resolves.toEqual(reports.widely);
+  });
+});
+
+describe.each([
+  { name: "the default parser", languageOptions: {} },
+  { name: "a TypeScript parser without a project", languageOptions: { parser } },
+])("type information with $name", ({ languageOptions }) => {
+  it.each(["includeWebApis", "includeJsBuiltins"])("fails if %s requires it", async (option) => {
+    await expect(lint({ [option]: { useTypes: "require" } }, languageOptions)).rejects.toThrow(
+      `'${option}' sets useTypes to 'require', but the parser provided no type information`,
+    );
+  });
+
+  it.each<CommonRuleOptions["includeWebApis"]>([
+    { useTypes: "auto" },
+    { preset: "auto" },
+    { preset: "type-aware" },
+    { preset: "type-aware", useTypes: "off" },
+  ])("runs the checks that need none under %j", async (includeWebApis) => {
+    await expect(lint({ available: "newly", includeWebApis }, languageOptions)).resolves.toEqual(
+      reports.newly,
+    );
   });
 });

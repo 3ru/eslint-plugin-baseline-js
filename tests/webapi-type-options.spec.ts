@@ -46,6 +46,12 @@ const cases: Array<{
     expected: ["set-methods", ...safeFeatures],
   },
   {
+    name: "required types override safe presets",
+    web: { preset: "safe", useTypes: "require", only: webFeatures },
+    js: { preset: "safe", useTypes: "require", only: jsFeatures },
+    expected: ["check-visibility", "set-methods", ...safeFeatures],
+  },
+  {
     name: "boolean Web inclusion stays safe when JS uses types",
     web: true,
     js: { preset: "type-aware", only: jsFeatures },
