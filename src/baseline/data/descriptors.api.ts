@@ -57315,6 +57315,54 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "transformToFragment"
   },
   {
+    "featureId": "customized-built-in-elements",
+    "kind": "callMemberWithArgs",
+    "iface": "CustomElementRegistry",
+    "globals": [
+      "customElements"
+    ],
+    "prop": "define",
+    "objectArg": {
+      "index": 2,
+      "knownDefinedKeys": [
+        "extends"
+      ]
+    },
+    "compatKey": "api.CustomElementRegistry.builtin_element_support"
+  },
+  {
+    "featureId": "customized-built-in-elements",
+    "kind": "callMemberWithArgs",
+    "iface": "Document",
+    "globals": [
+      "document"
+    ],
+    "prop": "createElement",
+    "objectArg": {
+      "index": 1,
+      "knownDefinedKeys": [
+        "is"
+      ]
+    },
+    "compatKey": "api.CustomElementRegistry.builtin_element_support"
+  },
+  {
+    "featureId": "customized-built-in-elements",
+    "kind": "callMemberWithArgs",
+    "iface": "Document",
+    "globals": [
+      "document"
+    ],
+    "prop": "createElementNS",
+    "objectArg": {
+      "index": 2,
+      "knownDefinedKeys": [
+        "is"
+      ]
+    },
+    "compatKey": "api.CustomElementRegistry.builtin_element_support"
+  },
+  {
     "featureId": "canvas-2d-alpha",
     "kind": "callMemberWithArgs",
     "iface": "HTMLCanvasElement",

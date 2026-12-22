@@ -257,16 +257,45 @@ describe("events on typed receivers", () => {
       `
         declare var list: HTMLUListElement;
         list.addEventListener("scrollend", () => {});
+        list.ownerDocument.createElement("button", { is: "fancy-button" });
         document.addEventListener("scrollend", () => {});
       `,
       {
         available: NO_BASELINE,
-        includeWebApis: { preset: "safe", only: ["scrollend"] },
+        includeWebApis: { preset: "safe", only: ["scrollend", "customized-built-in-elements"] },
         includeJsBuiltins: { preset: "type-aware" },
       },
     );
     expect(messages.map(({ line, message }) => [line, featureIdOf(message)])).toEqual([
-      [4, "scrollend"],
+      [5, "scrollend"],
     ]);
+  });
+});
+
+describe("[customized-built-in-elements] without type information", () => {
+  const featureId = "customized-built-in-elements";
+  const compatKey = "api.CustomElementRegistry.builtin_element_support";
+
+  it.each([
+    "customElements.define('fancy-button', FancyButton, { extends: 'button' });",
+    "window.customElements.define('fancy-button', class extends HTMLButtonElement {}, { extends: 'button' });",
+    "const options = { extends: 'button' }; customElements.define('fancy-button', FancyButton, options);",
+    "document.createElement('button', { is: 'fancy-button' });",
+    "document.createElementNS('http://www.w3.org/1999/xhtml', 'button', { is: 'fancy-button' });",
+  ])("reports %s", async (code) => {
+    expect(await lintWithoutTypes(featureId, compatKey, code)).toEqual([featureId]);
+  });
+
+  it.each([
+    "customElements.define('x-panel', Panel);",
+    "customElements.define('x-panel', Panel, {});",
+    "customElements.define('x-panel', Panel, { extends: tag });",
+    "registry.define('fancy-button', FancyButton, { extends: 'button' });",
+    "document.createElement('button', { customElementRegistry: registry });",
+    "document.createElement('button', { is: undefined });",
+    "React.createElement('button', { is: 'fancy-button' });",
+    "function render(document) { document.createElement('button', { is: 'fancy-button' }); }",
+  ])("ignores %s", async (code) => {
+    expect(await lintWithoutTypes(featureId, compatKey, code)).toEqual([]);
   });
 });

@@ -175,7 +175,7 @@
 | css-supports | ` CSS.supports() ` | widely | 2020 | ✅ | ` safe ` | 1 | - |
 | css-typed-om | ` CSS typed object model ` | newly | 2026 | ✅ | ` safe `, ` typed ` | 104 | - |
 | custom-media-queries | ` Custom media queries ` | limited | - | ❌ | - | - | CSS at-rule — use stylelint |
-| customized-built-in-elements | ` Customized built-in elements ` | limited | - | ✅ | ` typed ` | 1 | - |
+| customized-built-in-elements | ` Customized built-in elements ` | limited | - | ✅ | ` safe `, ` typed ` | 4 | - |
 | data | ` <data> ` | widely | 2017 | ✅ | ` typed ` | 1 | - |
 | datalist | ` <datalist> ` | limited | - | ✅ | ` typed ` | 1 | - |
 | dataset | ` Dataset ` | widely | 2015 | ✅ | ` typed ` | 3 | - |

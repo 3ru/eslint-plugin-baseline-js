@@ -1,5 +1,6 @@
 {
   "api": [
+    "customized-built-in-elements",
     "canvas-2d-alpha",
     "canvas-2d-desynchronized",
     "canvas-2d-willreadfrequently",

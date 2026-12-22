@@ -11,7 +11,7 @@ const urlParse = {
 };
 
 describe("descriptor compatibility validation", () => {
-  it("requires the declared owner and type services for argument member patterns", () => {
+  it("requires the declared owner and a way to prove it for argument member patterns", () => {
     const patterns = apiDescriptors.filter(
       (descriptor) => descriptor.kind === "callMemberWithArgs",
     );
@@ -21,8 +21,8 @@ describe("descriptor compatibility validation", () => {
       for (const mutation of [
         { ...pattern, iface: "CustomReceiver" },
         { ...pattern, iface: undefined },
-        { ...pattern, typedOnly: false },
-        { ...pattern, typedOnly: undefined },
+        { ...pattern, typedOnly: false, globals: undefined },
+        { ...pattern, typedOnly: undefined, globals: [] },
       ]) {
         expect(
           checkDescriptors([mutation], webFeatures, "api."),

@@ -114,6 +114,18 @@ export const examples: Example[] = [
     "new Worker('worker.js').addEventListener('messageerror', () => {});",
     "'messageerror'",
   ],
+  [
+    "report",
+    "customized-built-in-elements",
+    "class Fancy extends HTMLButtonElement {} customElements.define('fancy-button', Fancy, { extends: 'button' });",
+    "customElements.define('fancy-button', Fancy, { extends: 'button' })",
+  ],
+  [
+    "report",
+    "customized-built-in-elements",
+    "declare const el: Element; el.ownerDocument.createElement('button', { is: 'fancy-button' });",
+    "el.ownerDocument.createElement('button', { is: 'fancy-button' })",
+  ],
   ["observe", "fetch-priority", "fetch('/', { priority: 'high' });"],
   [
     "report",
@@ -296,4 +308,14 @@ export const examples: Example[] = [
     "class Carousel extends HTMLElement { onscrollend = null; } declare const el: Carousel; el.onscrollend;",
   ],
   ["silent", "page-lifecycle", "document.addEventListener('resume', () => {}, false);"],
+  [
+    "silent",
+    "customized-built-in-elements",
+    "customElements.define('x-panel', class extends HTMLElement {}); document.createElement('div', {}); document.createElement('div', { is: undefined });",
+  ],
+  [
+    "silent",
+    "customized-built-in-elements",
+    "const registry = { define(..._args: unknown[]) {} }; registry.define('fancy-button', null, { extends: 'button' });",
+  ],
 ];
