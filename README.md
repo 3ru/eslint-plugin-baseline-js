@@ -235,7 +235,7 @@ and shows which ones are currently mapped by this plugin.
 | `includeWebApis`       | Boolean or object         | `false`    | Also check Web APIs. See [feature detection](https://baselinejs.vercel.app/docs/config#feature-detection). |
 | `includeJsBuiltins`    | Boolean or object         | `false`    | Also check JavaScript built-ins. Takes the same values as `includeWebApis`. |
 | `ignoreFeatures`       | `string[]`                | —          | Skip specific web‑features by ID (supports regex `/.../`) across syntax delegates and Web API/JS builtin detection. |
-| `ignoreNodeTypes`      | `string[]`                | —          | Suppress reports by ESTree `node.type` (supports regex `/.../`). |
+| `ignoreNodeTypes`      | `string[]`                | —          | Skip every report that points at a node of this type (supports regex `/.../`). |
 
 ## Use with [oxlint](https://oxc.rs/)
 

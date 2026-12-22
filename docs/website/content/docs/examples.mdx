@@ -171,7 +171,7 @@ export default [
 
 This setup reports detected features that entered Baseline after 2020. It also reports features with Limited availability.
 
-`ignoreFeatures` applies to every detector. The `only` filter limits additional built-in checks to exact feature IDs.
+`ignoreFeatures` applies to every detector. The `only` filter limits additional Web API checks to exact feature IDs.
 
 ```js title="eslint.config.mjs"
 import baselineJs from 'eslint-plugin-baseline-js';
@@ -183,12 +183,12 @@ export default [
     rules: {
       'baseline-js/use-baseline': ['error', {
         available: 2020, // [!code focus]
-        ignoreFeatures: ['nullish-coalescing', '/^optional-/'], // [!code focus]
-        includeWebApis: { preset: 'safe' },
-        includeJsBuiltins: {
+        ignoreFeatures: ['promise-withresolvers', '/^intl-/'], // [!code focus]
+        includeWebApis: {
           preset: 'safe',
-          only: ['array-group'], // [!code focus]
+          only: ['structured-clone'], // [!code focus]
         },
+        includeJsBuiltins: { preset: 'safe' },
       }],
     },
   },

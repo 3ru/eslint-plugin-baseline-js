@@ -115,7 +115,7 @@ Use these options with `baseline-js/use-baseline`.
 | `includeWebApis` | Boolean or an options object | `false` | Enable additional Web API detection. |
 | `includeJsBuiltins` | Boolean or an options object | `false` | Enable additional JavaScript built-in detection. |
 | `ignoreFeatures` | `string[]` | `[]` | Skip feature IDs across all detectors. Supports `/regex/` strings. |
-| `ignoreNodeTypes` | `string[]` | `[]` | Skip reports on matching ESTree node types. Supports `/regex/` strings. |
+| `ignoreNodeTypes` | `string[]` | `[]` | Skip reports that point at a node of a matching type. Supports `/regex/` strings. |
 
 `available: 'widely'` reports features that are not widely available.
 `available: 'newly'` reports features with Limited availability.
@@ -265,7 +265,7 @@ rules: {
     available: 'widely',
     includeJsBuiltins: {
       preset: 'auto',
-      only: ['iterator-join', 'set-methods'], // [!code focus]
+      only: ['iterator-methods', 'set-methods'], // [!code focus]
     },
   }],
 }
@@ -281,10 +281,13 @@ rules: {
   'baseline-js/use-baseline': ['error', {
     available: 2018,
     ignoreFeatures: ['nullish-coalescing', '/^optional-/'], // [!code ++]
-    ignoreNodeTypes: ['WithStatement', '/Expression$/'], // [!code ++]
+    ignoreNodeTypes: ['WithStatement'], // [!code ++]
   }],
 }
 ```
+
+`ignoreNodeTypes` matches the type of the node that a report points at. Most types come from ESTree, such as `MemberExpression`. A report on an operator such as `??` points at a `Punctuator` token.
+Prefer `ignoreFeatures`, because one node type can carry reports on many features. For example, `/Expression$/` also hides `new Date().getYear()`.
 
 ## Legacy config (.eslintrc)
 
