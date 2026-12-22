@@ -27,6 +27,7 @@ import {
   getStaticMemberName,
   getStaticPropertyName,
   isAssignmentTarget,
+  isGlobalBaseNotShadowed,
   unwrap,
 } from "../../util/ast";
 import { getTypedParserServices } from "../../util/typed-parser-services";
@@ -48,6 +49,13 @@ import { createMemberResolver, type MemberSite, siteOf } from "./typed-members";
 type CallDescriptor = CallGlobalDescriptor | CallStaticDescriptor | CallMemberWithArgsDescriptor;
 type ConstructionDescriptor = NewIdentDescriptor | NewMemberDescriptor | NewWithOptionsDescriptor;
 type GlobalMemberDescriptor = MemberDescriptor | StaticMemberDescriptor | InstanceMemberDescriptor;
+
+/**
+ * The objects of ECMAScript that are the only ones of their kind. No descriptor names an instance.
+ * https://tc39.es/ecma262/#sec-other-properties-of-the-global-object
+ * https://tc39.es/ecma402/#intl-object
+ */
+const NAMESPACES: ReadonlySet<string> = new Set(["Atomics", "Intl", "JSON", "Math", "Reflect"]);
 
 export interface DescriptorIndex {
   readonly calls: ReadonlyMap<string, readonly CallDescriptor[]>;
@@ -222,11 +230,18 @@ export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Ru
     }
   }
 
+  function isNamespace(receiver: Node): boolean {
+    const node = unwrap(receiver);
+    if (node.type !== "Identifier" || !NAMESPACES.has(node.name)) return false;
+    return isGlobalBaseNotShadowed(context, node, node.name);
+  }
+
   function reportTypedMembers(site: MemberSite, name: string | null) {
-    const { node, key, computed } = site;
+    const { node, key, computed, receiver } = site;
     if (name !== null) {
       if (!typedNames.has(name)) return;
     } else if (!computed || !canNameMember(key as Expression, sourceCode)) return;
+    if (isNamespace(receiver)) return;
     for (const descriptor of resolver.selectDescriptors(site)) {
       if (!receivers.trustsType(node, descriptor)) continue;
       if (descriptor.featureId === "temporal" && startsAtTemporal(context, node)) continue;

@@ -144,8 +144,16 @@ describe("work per file", () => {
     }
   });
 
-  it("asks TypeScript nothing about keys and names that cannot match", async () => {
-    const { checkerCalls } = await measure(computedReads(3));
+  it.each([
+    ["keys that cannot name a member", computedReads(3)],
+    [
+      "members of the objects that hold built-in functions",
+      `export const round = (value: number) => Math.round(value);
+      export const copy = (value: object) => JSON.parse(JSON.stringify(value));
+      export const read = (value: object) => Reflect.get(value, "id");`,
+    ],
+  ])("asks TypeScript nothing about %s", async (_name, source) => {
+    const { checkerCalls } = await measure(source);
     expect(checkerCalls).toBe(0);
   });
 });

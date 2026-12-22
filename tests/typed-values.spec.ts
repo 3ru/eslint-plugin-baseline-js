@@ -203,6 +203,13 @@ it.each([
     [1, 2],
   ],
   [
+    "a set that has the name of a built-in object",
+    "set-methods",
+    `export const both = (Math: Set<number>, other: Set<number>) => Math.union(other);
+    export const custom = (JSON: { union(): void }) => JSON.union();`,
+    [1],
+  ],
+  [
     "worker options after a spread of known length",
     "js-modules-workers",
     `const fixed = ["worker.js"] as const;
