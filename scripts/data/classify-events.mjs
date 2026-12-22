@@ -41,13 +41,6 @@ export function createEventKeyFinder(definitions, compatKeys) {
   };
 }
 
-const GLOBAL_ROOTS = [
-  ["", "Window"],
-  ["document.", "Document"],
-  ["navigator.", "Navigator"],
-  ["screen.", "Screen"],
-];
-
 // Any other node that a global exposes, such as `document.activeElement`, can be a custom element.
 /** @type {[path: string, iface: string][]} */
 const GLOBAL_NODES = [
@@ -56,6 +49,31 @@ const GLOBAL_NODES = [
   ["document.body", "HTMLElement"],
   ["document.documentElement", "HTMLElement"],
 ];
+
+/**
+ * The event targets that a window holds as a global, such as `navigation`, or as an attribute of a
+ * global, such as `navigator.serviceWorker`.
+ * @param {ReadonlyMap<string, Definition>} definitions
+ * @returns {ReadonlyMap<string, string>} The interface of each expression.
+ */
+function readGlobalReceivers(definitions) {
+  /** @param {string} iface @param {string} [prefix] */
+  function attributesOf(iface, prefix = "") {
+    return lineageOf(definitions, iface)
+      .flatMap((name) => [...(definitions.get(name)?.attributes ?? [])])
+      .flatMap(([name, type]) => (type ? [{ path: `${prefix}${name}`, type }] : []));
+  }
+
+  const globals = attributesOf("Window");
+  const attributes = globals.flatMap(({ path, type }) => attributesOf(type, `${path}.`));
+  const receivers = new Map(GLOBAL_NODES);
+  for (const { path, type } of [...globals, ...attributes]) {
+    const names = lineageOf(definitions, type);
+    if (type !== "Window" && names.includes("EventTarget") && !names.includes("Node"))
+      receivers.set(path, type);
+  }
+  return receivers;
+}
 
 /**
  * A compat key `api.Element.scrollend_event` names the interface that receives the event. It covers
@@ -69,6 +87,7 @@ const GLOBAL_NODES = [
 export function createEventClassifier(definitions, compatKeys) {
   const findKey = createEventKeyFinder(definitions, compatKeys);
   const instanceMembers = buildWebIdlInstanceMembers(definitions);
+  const globals = readGlobalReceivers(definitions);
   const scopes = [...definitions].flatMap(([name, { global }]) => (global ? [name] : []));
 
   /** @param {string} iface @param {string} type */
@@ -79,20 +98,6 @@ export function createEventClassifier(definitions, compatKeys) {
   /** @param {string} name @param {string} iface */
   function receiverFor(name, iface) {
     return lineageOf(definitions, name).includes(iface) ? iface : name;
-  }
-
-  /** @type {Map<string, string>} */
-  const globals = new Map(GLOBAL_NODES);
-  for (const [prefix, root] of GLOBAL_ROOTS) {
-    const attributes = lineageOf(definitions, root).flatMap((name) => [
-      ...(definitions.get(name)?.attributes ?? []),
-    ]);
-    for (const [name, iface] of attributes) {
-      if (!iface || iface === "Window") continue;
-      const names = lineageOf(definitions, iface);
-      if (names.includes("EventTarget") && !names.includes("Node"))
-        globals.set(`${prefix}${name}`, iface);
-    }
   }
 
   return (key) => {

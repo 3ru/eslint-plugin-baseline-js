@@ -21,8 +21,11 @@ const definitions = readDefinitions({
     SVGElement includes GlobalEventHandlers;
     Document includes GlobalEventHandlers;
     interface Dial : EventTarget { attribute EventHandler onspin; };
+    interface Desk { readonly attribute Dial lamp; readonly attribute Desk drawer; };
     [Global=Window] interface Window : EventTarget {
       readonly attribute Document document;
+      readonly attribute Desk desk;
+      readonly attribute Dial radio;
       attribute EventHandler onnote;
     };
     Window includes GlobalEventHandlers;
@@ -106,8 +109,8 @@ describe("event compat keys", () => {
 
   it("finds event targets that a global exposes, but no node that can be a custom element", () => {
     expect(classify("api.Dial.spin_event")).toEqual([
-      "spin on Dial (document.dial)",
-      "Dial.onspin (document.dial)",
+      "spin on Dial (desk.lamp, document.dial, radio)",
+      "Dial.onspin (desk.lamp, document.dial, radio)",
     ]);
   });
 });
