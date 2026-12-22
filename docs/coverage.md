@@ -752,7 +752,7 @@
 | string-wellformed | ` String isWellFormed() and toWellFormed() ` | widely | 2023 | ✅ | ` typed ` | 2 | - |
 | strings | ` String (initial support) ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 19 | - |
 | symbol | ` Symbol ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 16 | - |
-| temporal | ` Temporal ` | limited | - | ✅ | ` safe `, ` typed ` | 234 | - |
+| temporal | ` Temporal ` | limited | - | ✅ | ` safe `, ` typed ` | 211 | - |
 | transferable-arraybuffer | ` Transferable ArrayBuffer ` | widely | 2024 | ✅ | ` typed ` | 3 | Transfer semantics — not static-detectable |
 | typed-array-iteration-methods | ` Typed array iteration methods ` | widely | 2016 | ✅ | ` typed ` | 108 | - |
 | typed-array-iterators | ` Typed array iterators ` | widely | 2016 | ✅ | ` typed ` | 36 | - |

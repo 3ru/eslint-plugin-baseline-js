@@ -5423,24 +5423,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "temporal",
-    "compatKey": "javascript.builtins.Temporal.Duration.compare",
-    "kind": "callStatic",
-    "base": "Temporal.Duration",
-    "prop": "compare"
-  },
-  {
-    "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.Duration.days",
     "kind": "instanceMember",
     "iface": "Duration",
     "prop": "days"
-  },
-  {
-    "featureId": "temporal",
-    "compatKey": "javascript.builtins.Temporal.Duration.from",
-    "kind": "callStatic",
-    "base": "Temporal.Duration",
-    "prop": "from"
   },
   {
     "featureId": "temporal",
@@ -5591,13 +5577,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "temporal",
-    "compatKey": "javascript.builtins.Temporal.Instant.compare",
-    "kind": "callStatic",
-    "base": "Temporal.Instant",
-    "prop": "compare"
-  },
-  {
-    "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.Instant.epochMilliseconds",
     "kind": "instanceMember",
     "iface": "Instant",
@@ -5616,27 +5595,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "Instant",
     "prop": "equals"
-  },
-  {
-    "featureId": "temporal",
-    "compatKey": "javascript.builtins.Temporal.Instant.from",
-    "kind": "callStatic",
-    "base": "Temporal.Instant",
-    "prop": "from"
-  },
-  {
-    "featureId": "temporal",
-    "compatKey": "javascript.builtins.Temporal.Instant.fromEpochMilliseconds",
-    "kind": "callStatic",
-    "base": "Temporal.Instant",
-    "prop": "fromEpochMilliseconds"
-  },
-  {
-    "featureId": "temporal",
-    "compatKey": "javascript.builtins.Temporal.Instant.fromEpochNanoseconds",
-    "kind": "callStatic",
-    "base": "Temporal.Instant",
-    "prop": "fromEpochNanoseconds"
   },
   {
     "featureId": "temporal",
@@ -5710,48 +5668,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "temporal",
-    "compatKey": "javascript.builtins.Temporal.Now.instant",
-    "kind": "callStatic",
-    "base": "Temporal.Now",
-    "prop": "instant"
-  },
-  {
-    "featureId": "temporal",
-    "compatKey": "javascript.builtins.Temporal.Now.plainDateISO",
-    "kind": "callStatic",
-    "base": "Temporal.Now",
-    "prop": "plainDateISO"
-  },
-  {
-    "featureId": "temporal",
-    "compatKey": "javascript.builtins.Temporal.Now.plainDateTimeISO",
-    "kind": "callStatic",
-    "base": "Temporal.Now",
-    "prop": "plainDateTimeISO"
-  },
-  {
-    "featureId": "temporal",
-    "compatKey": "javascript.builtins.Temporal.Now.plainTimeISO",
-    "kind": "callStatic",
-    "base": "Temporal.Now",
-    "prop": "plainTimeISO"
-  },
-  {
-    "featureId": "temporal",
-    "compatKey": "javascript.builtins.Temporal.Now.timeZoneId",
-    "kind": "callStatic",
-    "base": "Temporal.Now",
-    "prop": "timeZoneId"
-  },
-  {
-    "featureId": "temporal",
-    "compatKey": "javascript.builtins.Temporal.Now.zonedDateTimeISO",
-    "kind": "callStatic",
-    "base": "Temporal.Now",
-    "prop": "zonedDateTimeISO"
-  },
-  {
-    "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.PlainDate.PlainDate",
     "kind": "newMember",
     "base": "Temporal",
@@ -5770,13 +5686,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "PlainDate",
     "prop": "calendarId"
-  },
-  {
-    "featureId": "temporal",
-    "compatKey": "javascript.builtins.Temporal.PlainDate.compare",
-    "kind": "callStatic",
-    "base": "Temporal.PlainDate",
-    "prop": "compare"
   },
   {
     "featureId": "temporal",
@@ -5840,13 +5749,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "PlainDate",
     "prop": "eraYear"
-  },
-  {
-    "featureId": "temporal",
-    "compatKey": "javascript.builtins.Temporal.PlainDate.from",
-    "kind": "callStatic",
-    "base": "Temporal.PlainDate",
-    "prop": "from"
   },
   {
     "featureId": "temporal",
@@ -6011,13 +5913,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "temporal",
-    "compatKey": "javascript.builtins.Temporal.PlainDateTime.compare",
-    "kind": "callStatic",
-    "base": "Temporal.PlainDateTime",
-    "prop": "compare"
-  },
-  {
-    "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.PlainDateTime.day",
     "kind": "instanceMember",
     "iface": "PlainDateTime",
@@ -6078,13 +5973,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "PlainDateTime",
     "prop": "eraYear"
-  },
-  {
-    "featureId": "temporal",
-    "compatKey": "javascript.builtins.Temporal.PlainDateTime.from",
-    "kind": "callStatic",
-    "base": "Temporal.PlainDateTime",
-    "prop": "from"
   },
   {
     "featureId": "temporal",
@@ -6305,13 +6193,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "temporal",
-    "compatKey": "javascript.builtins.Temporal.PlainMonthDay.from",
-    "kind": "callStatic",
-    "base": "Temporal.PlainMonthDay",
-    "prop": "from"
-  },
-  {
-    "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.PlainMonthDay.monthCode",
     "kind": "instanceMember",
     "iface": "PlainMonthDay",
@@ -6375,24 +6256,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "temporal",
-    "compatKey": "javascript.builtins.Temporal.PlainTime.compare",
-    "kind": "callStatic",
-    "base": "Temporal.PlainTime",
-    "prop": "compare"
-  },
-  {
-    "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.PlainTime.equals",
     "kind": "instanceMember",
     "iface": "PlainTime",
     "prop": "equals"
-  },
-  {
-    "featureId": "temporal",
-    "compatKey": "javascript.builtins.Temporal.PlainTime.from",
-    "kind": "callStatic",
-    "base": "Temporal.PlainTime",
-    "prop": "from"
   },
   {
     "featureId": "temporal",
@@ -6522,13 +6389,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "temporal",
-    "compatKey": "javascript.builtins.Temporal.PlainYearMonth.compare",
-    "kind": "callStatic",
-    "base": "Temporal.PlainYearMonth",
-    "prop": "compare"
-  },
-  {
-    "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.PlainYearMonth.daysInMonth",
     "kind": "instanceMember",
     "iface": "PlainYearMonth",
@@ -6561,13 +6421,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "PlainYearMonth",
     "prop": "eraYear"
-  },
-  {
-    "featureId": "temporal",
-    "compatKey": "javascript.builtins.Temporal.PlainYearMonth.from",
-    "kind": "callStatic",
-    "base": "Temporal.PlainYearMonth",
-    "prop": "from"
   },
   {
     "featureId": "temporal",
@@ -6690,13 +6543,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "temporal",
-    "compatKey": "javascript.builtins.Temporal.ZonedDateTime.compare",
-    "kind": "callStatic",
-    "base": "Temporal.ZonedDateTime",
-    "prop": "compare"
-  },
-  {
-    "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.ZonedDateTime.day",
     "kind": "instanceMember",
     "iface": "ZonedDateTime",
@@ -6771,13 +6617,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "ZonedDateTime",
     "prop": "eraYear"
-  },
-  {
-    "featureId": "temporal",
-    "compatKey": "javascript.builtins.Temporal.ZonedDateTime.from",
-    "kind": "callStatic",
-    "base": "Temporal.ZonedDateTime",
-    "prop": "from"
   },
   {
     "featureId": "temporal",
