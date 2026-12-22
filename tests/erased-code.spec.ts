@@ -119,6 +119,69 @@ describe("decorators of a declared field", () => {
   });
 });
 
+describe("names in types", () => {
+  /** The code of each report on a platform name, as «code» in the source. */
+  function mark(code: string, messages: readonly Linter.LintMessage[]) {
+    expect(messages.filter(({ fatal }) => fatal)).toEqual([]);
+    return messages
+      .filter(({ message }) =>
+        /ID: (bigint|globalthis|symbol|template-literals|weak-references)\.$/.test(message),
+      )
+      .sort((a, b) => b.column - a.column)
+      .reduce((text, { column, endColumn = column }) => {
+        const [start, end] = [column - 1, endColumn - 1];
+        return `${text.slice(0, start)}«${text.slice(start, end)}»${text.slice(end)}`;
+      }, code);
+  }
+
+  it.each([
+    "function read(ref: WeakRef<object>): WeakRef<object> { return ref; }",
+    "var ref = value as WeakRef<object>;",
+    "var ref = <WeakRef<object>>value;",
+    "var ref = value satisfies WeakRef<object>;",
+    "var refs = new Map<string, WeakRef<object>>();",
+    "var refs = makeRefs<WeakRef<object>>;",
+    "var scope: typeof globalThis;",
+    "type Ref = WeakRef<object>;",
+    "type Scope = keyof typeof globalThis;",
+    "type Zero = 0n;",
+    "type Name = `name`;",
+    "interface Ref extends WeakRef<object> { [Symbol.iterator](): Iterator<object>; }",
+    "function isRef(value: unknown): value is WeakRef<object> { return true; }",
+    "function read<T extends WeakRef<object> = WeakRef<object>>(value: T) {}",
+    "function read(ref: WeakRef<object>): void; function read(ref: any) {}",
+    "class Box implements WeakRef<object> { ref: WeakRef<object>; }",
+    "class Box extends Base<WeakRef<object>> {}",
+    "abstract class Box { abstract ref: WeakRef<object>; abstract [Symbol.iterator](): void; }",
+    "class Box { [Symbol.iterator](a: string): void; [Symbol.iterator](a: 1): void; [name]() {} }",
+  ])("are not uses: %s", async (code) => {
+    expect(mark(code, lint(code, "sample.ts"))).toBe(code);
+    expect(mark(code, await lintWithTypes(code, "sample.ts"))).toBe(code);
+  });
+
+  it.each([
+    "var ref: WeakRef<object> = new «WeakRef»<WeakRef<object>>(value);",
+    "class Ref extends «WeakRef»<object> implements WeakRef<object> {}",
+    "var isRef = value instanceof «WeakRef»;",
+    "var Ref = «WeakRef» as typeof WeakRef;",
+    "var Ref = <typeof WeakRef>«WeakRef»;",
+    "var Ref = «WeakRef» satisfies typeof WeakRef;",
+    "var Ref = «WeakRef»!;",
+    "var Ref = «WeakRef»<object>;",
+    "var scope = «globalThis» as typeof globalThis;",
+    "var name = «`name`» as `name`;",
+    "enum Lengths { Ref = «WeakRef».length }",
+    "namespace Refs { export var Ref = «WeakRef»; }",
+    "class Box { constructor(private Ref: typeof WeakRef = «WeakRef») {} }",
+    "class Box { [Symbol.iterator](a: 1): void; [Symbol.«iterator»](a: unknown) {} }",
+    "abstract class Box { @property({ type: «WeakRef» }) abstract ref: WeakRef<object>; }",
+  ])("are told from values: %s", async (expected) => {
+    const code = expected.replace(/[«»]/g, "");
+    expect(mark(code, lint(code, "sample.ts"))).toBe(expected);
+    expect(mark(code, await lintWithTypes(code, "sample.ts"))).toBe(expected);
+  });
+});
+
 /** Reports on import attributes and string names show which module statements reach the output. */
 function moduleReports(messages: readonly Linter.LintMessage[]) {
   return subjects(messages.filter(({ message }) => /ID: (js|json)-modules\.$/.test(message)));

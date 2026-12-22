@@ -163,7 +163,7 @@ To stop with an error instead, set [`useTypes: 'require'`](/docs/config#feature-
 
 ## Does it report code that TypeScript removes?
 
-It skips declaration files, `declare` blocks, and imports that the file uses only as types, with their attributes. They never reach a browser.
+It skips names in types such as `ref: WeakRef<object>`, declaration files, `declare` blocks, and imports that the file uses only as types, with their attributes. They never reach a browser.
 
 Compiler options such as `verbatimModuleSyntax`, `emitDecoratorMetadata`, and `jsx` can keep some of these imports. The plugin does not read the options and stays silent.
 

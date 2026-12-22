@@ -18,6 +18,7 @@ interface TypeScriptNode {
   declare?: boolean;
   exportKind?: "type" | "value";
   importKind?: "type" | "value";
+  value?: unknown;
 }
 
 /** Includes `.d.css.ts`, the declarations of a file in another language. */
@@ -30,11 +31,23 @@ const MODULE_STATEMENTS: ReadonlySet<string> = new Set([
   "ImportDeclaration",
 ]);
 
-/** The type syntax that can refer to a value: `typeof value` and `[value]: string`. */
-const TYPES_OF_VALUES: ReadonlySet<string> = new Set([
-  "TSInterfaceDeclaration",
-  "TSTypeLiteral",
-  "TSTypeQuery",
+/** The TypeScript syntax that becomes JavaScript. The rest describes types. */
+const RUNTIME_SYNTAX: ReadonlySet<string> = new Set([
+  "TSAsExpression",
+  "TSEnumBody",
+  "TSEnumDeclaration",
+  "TSEnumMember",
+  "TSExportAssignment",
+  "TSExternalModuleReference",
+  "TSImportEqualsDeclaration",
+  "TSInstantiationExpression",
+  "TSModuleBlock",
+  "TSModuleDeclaration",
+  "TSNonNullExpression",
+  "TSParameterProperty",
+  "TSQualifiedName",
+  "TSSatisfiesExpression",
+  "TSTypeAssertion",
 ]);
 
 export function isDeclarationFile(filename: string): boolean {
@@ -48,17 +61,22 @@ function isModuleStatement(node: TypeScriptNode): node is ModuleStatement {
   return MODULE_STATEMENTS.has(node.type);
 }
 
-/** TypeScript removes a declared field and still calls its legacy decorators. */
-function isDeclared(node: TypeScriptNode, child: TypeScriptNode | undefined): boolean {
-  return node.declare === true && child?.type !== "Decorator";
+function isTypeSyntax({ type }: TypeScriptNode): boolean {
+  return type.startsWith("TS") && !RUNTIME_SYNTAX.has(type);
+}
+
+function isOverloadSignature({ value }: TypeScriptNode): boolean {
+  return (value as TypeScriptNode | undefined)?.type === "TSEmptyBodyFunctionExpression";
+}
+
+/** TypeScript removes a declared or abstract field and still calls its legacy decorators. */
+function erases(node: TypeScriptNode, child: TypeScriptNode | undefined): boolean {
+  if (child?.type === "Decorator") return false;
+  return node.declare === true || isTypeSyntax(node) || isOverloadSignature(node);
 }
 
 function isErasedDeclaration(declaration: TypeScriptNode): boolean {
   switch (declaration.type) {
-    case "TSDeclareFunction":
-    case "TSInterfaceDeclaration":
-    case "TSTypeAliasDeclaration":
-      return true;
     case "TSEnumDeclaration":
       return declaration.const === true;
     case "TSModuleDeclaration":
@@ -68,7 +86,7 @@ function isErasedDeclaration(declaration: TypeScriptNode): boolean {
         isErasedDeclaration(member.declaration ?? member),
       );
     default:
-      return false;
+      return isTypeSyntax(declaration);
   }
 }
 
@@ -88,7 +106,7 @@ export function createErasedCheck({ filename, sourceCode }: Rule.RuleContext) {
     let child: TypeScriptNode | undefined;
     let node: TypeScriptNode | null | undefined = reference.identifier;
     for (; node; child = node, node = node.parent) {
-      if (isDeclared(node, child) || TYPES_OF_VALUES.has(node.type)) return false;
+      if (erases(node, child)) return false;
       // The scope of a file with JSX refers to the factory at its own import.
       if (node.type === "ImportDeclaration") return false;
       if (node.type === "TSImportEqualsDeclaration") return isUsed(node as Node);
@@ -138,7 +156,7 @@ export function createErasedCheck({ filename, sourceCode }: Rule.RuleContext) {
     let child: TypeScriptNode | undefined;
     let current: TypeScriptNode | null | undefined = node;
     for (; current; child = current, current = current.parent) {
-      if (isDeclared(current, child)) return true;
+      if (erases(current, child)) return true;
       // A declaration means the same with and without `export`.
       if (isModuleStatement(current) && !(child && child === current.declaration)) {
         return isErasedStatement(current);
