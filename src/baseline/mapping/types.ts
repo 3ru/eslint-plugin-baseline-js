@@ -3,8 +3,7 @@ export type DelegatePlugin = "es-x" | "core" | "self";
 export interface DelegateMappingEntry {
   plugin: DelegatePlugin;
   rule: string;
-  // Optional knobs reserved for future use
-  options?: unknown;
+  options?: readonly unknown[];
   level?: "error" | "warn";
 }
 
