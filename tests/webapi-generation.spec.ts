@@ -105,7 +105,9 @@ describe("Web API generation: audited global operations", () => {
     ["navigation", "navigation();"],
     ["indexeddb", "indexedDB();"],
     ["install", "HTMLInstallElement();"],
-  ])("[%s] ignores a call of a name that is not a function: %s", async (featureId, code) => {
+    ["beforeunload", "window.beforeunload_event;"],
+    ["messageerror", "self.messageerror_event = null;"],
+  ])("[%s] ignores a name that is not a function or a property: %s", async (featureId, code) => {
     expect(await lint(code, featureId)).toEqual([]);
   });
 

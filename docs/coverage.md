@@ -70,7 +70,7 @@
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | a | ` <a> ` | widely | 2015 | ✅ | ` typed ` | 18 | - |
 | abortable-fetch | ` Abortable fetch ` | widely | 2019 | ✅ | ` typed ` | 1 | - |
-| aborting | ` AbortController and AbortSignal ` | widely | 2019 | ✅ | ` safe `, ` typed ` | 8 | - |
+| aborting | ` AbortController and AbortSignal ` | widely | 2019 | ✅ | ` safe `, ` typed ` | 9 | - |
 | abortsignal-any | ` AbortSignal.any() ` | widely | 2024 | ✅ | ` safe ` | 1 | - |
 | abortsignal-timeout | ` AbortSignal.timeout() ` | widely | 2024 | ✅ | ` safe ` | 1 | - |
 | accelerometer | ` Accelerometer ` | limited | - | ✅ | ` safe `, ` typed ` | 7 | - |
@@ -90,32 +90,32 @@
 | async-clipboard | ` Async clipboard ` | newly | 2024 | ✅ | ` safe `, ` typed ` | 13 | - |
 | async-iterable-streams | ` Asynchronously iterable streams ` | newly | 2026 | ✅ | ` typed ` | 2 | - |
 | attribution-reporting | ` Attribution reporting ` | limited | - | ✅ | ` typed ` | 5 | - |
-| audio | ` <audio> ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 49 | - |
+| audio | ` <audio> ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 71 | - |
 | audio-session | ` Audio session ` | limited | - | ✅ | ` safe `, ` typed ` | 2 | - |
-| audio-video-tracks | ` Audio and video tracks ` | limited | - | ✅ | ` typed ` | 23 | - |
-| audio-worklet | ` AudioWorklet ` | widely | 2021 | ✅ | ` safe `, ` typed ` | 13 | - |
+| audio-video-tracks | ` Audio and video tracks ` | limited | - | ✅ | ` typed ` | 29 | - |
+| audio-worklet | ` AudioWorklet ` | widely | 2021 | ✅ | ` safe `, ` typed ` | 14 | - |
 | audiolistener | ` AudioListener ` | limited | - | ✅ | ` typed ` | 9 | - |
 | audiolistener-setposition-setorientation | ` AudioListener setPosition() and setOrientation() ` | limited | - | ✅ | ` typed ` | 2 | - |
 | autocapitalize | ` autocapitalize ` | limited | - | ✅ | ` typed ` | 1 | - |
 | autocorrect | ` autocorrect ` | newly | 2026 | ✅ | ` typed ` | 1 | - |
 | autofocus | ` autofocus ` | widely | 2015 | ✅ | ` typed ` | 3 | - |
 | autonomous-custom-elements | ` Autonomous custom elements ` | widely | 2020 | ✅ | ` safe `, ` typed ` | 6 | - |
-| background-fetch | ` Background fetch ` | limited | - | ✅ | ` safe `, ` typed ` | 26 | - |
-| background-sync | ` Background sync ` | limited | - | ✅ | ` safe `, ` typed ` | 9 | - |
+| background-fetch | ` Background fetch ` | limited | - | ✅ | ` safe `, ` typed ` | 31 | - |
+| background-sync | ` Background sync ` | limited | - | ✅ | ` safe `, ` typed ` | 10 | - |
 | badging | ` Badging ` | limited | - | ✅ | ` safe ` | 2 | - |
 | barcode | ` Barcode detector ` | limited | - | ✅ | ` safe `, ` typed ` | 3 | - |
 | barprop | ` BarProp ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 7 | - |
 | base | ` <base> ` | widely | 2015 | ✅ | ` typed ` | 2 | - |
 | base64encodedecode | ` Base64 encoding and decoding ` | widely | 2016 | ✅ | ` safe `, ` typed ` | 4 | - |
-| battery | ` Battery status ` | limited | - | ✅ | ` safe `, ` typed ` | 10 | - |
+| battery | ` Battery status ` | limited | - | ✅ | ` safe `, ` typed ` | 14 | - |
 | beacons | ` Beacons ` | widely | 2018 | ✅ | ` safe ` | 1 | - |
-| beforeinstallprompt | ` beforeinstallprompt ` | limited | - | ✅ | ` safe `, ` typed ` | 6 | - |
-| beforeunload | ` beforeunload ` | limited | - | ✅ | ` safe `, ` typed ` | 2 | - |
+| beforeinstallprompt | ` beforeinstallprompt ` | limited | - | ✅ | ` safe `, ` typed ` | 8 | - |
+| beforeunload | ` beforeunload ` | limited | - | ✅ | ` safe `, ` typed ` | 3 | - |
 | bfcache-blocking-reasons | ` Back/forward cache blocking reasons ` | limited | - | ✅ | ` typed ` | 10 | - |
 | blocking-render | ` blocking="render" ` | limited | - | ✅ | ` typed ` | 3 | - |
 | body | ` <body> ` | widely | 2015 | ❌ | - | - | HTML element — use `html-eslint` |
 | br | ` <br> ` | widely | 2015 | ❌ | - | - | HTML element — use `html-eslint` |
-| broadcast-channel | ` BroadcastChannel ` | widely | 2022 | ✅ | ` safe `, ` typed ` | 6 | - |
+| broadcast-channel | ` BroadcastChannel ` | widely | 2022 | ✅ | ` safe `, ` typed ` | 8 | - |
 | button | ` <button> ` | widely | 2015 | ✅ | ` typed ` | 11 | - |
 | canvas | ` <canvas> ` | widely | 2015 | ✅ | ` typed ` | 5 | - |
 | canvas-2d | ` 2D canvas ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 101 | - |
@@ -123,26 +123,26 @@
 | canvas-2d-color-management | ` Color management for 2D canvas ` | limited | - | ✅ | ` typed ` | 1 | - |
 | canvas-2d-desynchronized | ` Desynchronized 2D canvas ` | limited | - | ✅ | ` typed ` | 1 | - |
 | canvas-2d-willreadfrequently | ` willReadFrequently ` | newly | 2024 | ✅ | ` typed ` | 1 | - |
-| canvas-context-lost | ` contextlost and contextrestored ` | limited | - | ✅ | ` typed ` | 6 | - |
+| canvas-context-lost | ` contextlost and contextrestored ` | limited | - | ✅ | ` typed ` | 10 | - |
 | canvas-createconicgradient | ` Canvas createConicGradient() ` | widely | 2023 | ✅ | ` typed ` | 2 | - |
 | canvas-html | ` HTML-in-canvas ` | limited | - | ✅ | ` safe `, ` typed ` | 23 | - |
 | canvas-reset | ` Canvas reset() ` | widely | 2023 | ✅ | ` typed ` | 2 | - |
 | canvas-roundrect | ` Canvas roundRect() ` | widely | 2023 | ✅ | ` typed ` | 2 | - |
-| capture-handle | ` Capture Handle ` | limited | - | ✅ | ` typed ` | 3 | - |
+| capture-handle | ` Capture Handle ` | limited | - | ✅ | ` typed ` | 4 | - |
 | capture-stream-audio-video | ` captureStream() for <audio> and <video> ` | limited | - | ✅ | ` typed ` | 1 | - |
 | capture-stream-canvas | ` captureStream() for <canvas> ` | widely | 2020 | ✅ | ` typed ` | 3 | - |
 | cascade-layers | ` Cascade layers ` | widely | 2022 | ✅ | ` typed ` | 3 | - |
-| change-event | ` Change event ` | widely | 2015 | ✅ | ` typed ` | 1 | - |
-| channel-messaging | ` Channel messaging ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 9 | - |
+| change-event | ` Change event ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 2 | - |
+| channel-messaging | ` Channel messaging ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 10 | - |
 | check-visibility | ` checkVisibility() ` | widely | 2024 | ✅ | ` typed ` | 1 | - |
 | clip-path | ` clip-path ` | widely | 2021 | ✅ | ` typed ` | 2 | - |
 | clipboard-custom-format | ` Custom formats for clipboard items ` | limited | - | ✅ | ` typed ` | 1 | - |
-| clipboard-events | ` Clipboard events ` | widely | 2017 | ✅ | ` safe `, ` typed ` | 5 | - |
+| clipboard-events | ` Clipboard events ` | widely | 2017 | ✅ | ` safe `, ` typed ` | 26 | - |
 | clipboard-supports | ` ClipboardItem.supports() ` | newly | 2025 | ✅ | ` safe ` | 1 | - |
 | clipboard-svg | ` SVG clipboard items ` | limited | - | ✅ | ` typed ` | 1 | - |
 | clipboard-unsanitized-formats | ` Read unsanitized clipboard data ` | limited | - | ❌ | - | - | Permissioned/unsanitized data — not static-detectable |
 | clipboardchange | ` clipboardchange ` | limited | - | ✅ | ` safe `, ` typed ` | 3 | - |
-| closewatcher | ` CloseWatcher ` | limited | - | ✅ | ` safe `, ` typed ` | 6 | - |
+| closewatcher | ` CloseWatcher ` | limited | - | ✅ | ` safe `, ` typed ` | 8 | - |
 | composed-ranges | ` Selection composed ranges ` | newly | 2025 | ✅ | ` typed ` | 1 | - |
 | composition-events | ` Composition events ` | widely | 2017 | ✅ | ` safe `, ` typed ` | 5 | - |
 | compression-streams | ` Compression streams ` | widely | 2023 | ✅ | ` safe `, ` typed ` | 6 | - |
@@ -154,20 +154,20 @@
 | contact-picker | ` Contact picker ` | limited | - | ✅ | ` safe `, ` typed ` | 14 | - |
 | container-queries | ` Container queries (size) ` | widely | 2023 | ✅ | ` typed ` | 2 | - |
 | container-timing | ` Container timing performance entries ` | limited | - | ✅ | ` typed ` | 8 | - |
-| content-index | ` Content Index ` | limited | - | ✅ | ` safe `, ` typed ` | 7 | - |
+| content-index | ` Content Index ` | limited | - | ✅ | ` safe `, ` typed ` | 8 | - |
 | content-visibility | ` content-visibility ` | newly | 2025 | ✅ | ` safe `, ` typed ` | 3 | - |
 | contenteditable | ` contenteditable ` | widely | 2015 | ✅ | ` typed ` | 2 | - |
 | contenteditable-plaintextonly | ` contenteditable="plaintext-only" ` | newly | 2025 | ❌ | - | - | HTML attribute — use `html-eslint` |
 | controls-list | ` controlslist ` | limited | - | ✅ | ` typed ` | 1 | - |
 | cookie-enabled | ` cookieEnabled ` | newly | 2024 | ✅ | ` safe ` | 1 | - |
-| cookie-store | ` Cookie store ` | limited | - | ✅ | ` safe `, ` typed ` | 18 | - |
+| cookie-store | ` Cookie store ` | limited | - | ✅ | ` safe `, ` typed ` | 20 | - |
 | cookie-store-get-metadata | ` cookieStore.get() metadata ` | limited | - | ❌ | - | - | - |
 | cookies | ` Cookies ` | widely | 2015 | ✅ | ` typed ` | 1 | - |
 | counter-style | ` @counter-style ` | widely | 2023 | ✅ | ` typed ` | 11 | - |
 | createimagebitmap | ` createImageBitmap ` | widely | 2023 | ✅ | ` safe `, ` typed ` | 11 | - |
 | credential-management | ` Credential management ` | widely | 2020 | ✅ | ` safe `, ` typed ` | 8 | - |
 | cross-document-view-transitions | ` Cross-document view transitions ` | limited | - | ✅ | ` typed ` | 2 | - |
-| csp | ` Content Security Policy (CSP) ` | widely | 2016 | ✅ | ` safe `, ` typed ` | 19 | - |
+| csp | ` Content Security Policy (CSP) ` | widely | 2016 | ✅ | ` safe `, ` typed ` | 25 | - |
 | css-escape | ` CSS.escape() ` | widely | 2020 | ✅ | ` safe ` | 1 | - |
 | css-object-model | ` CSS object model ` | widely | 2015 | ✅ | ` typed ` | 62 | - |
 | css-object-model-csspseudoelement | ` CSSPseudoElement ` | limited | - | ✅ | ` typed ` | 5 | - |
@@ -180,16 +180,16 @@
 | datalist | ` <datalist> ` | limited | - | ✅ | ` typed ` | 1 | - |
 | dataset | ` Dataset ` | widely | 2015 | ✅ | ` typed ` | 3 | - |
 | declarative-shadow-dom | ` Declarative shadow DOM ` | widely | 2024 | ✅ | ` typed ` | 5 | - |
-| dedicated-workers | ` Dedicated workers ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 23 | - |
+| dedicated-workers | ` Dedicated workers ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 27 | - |
 | del | ` <del> ` | widely | 2015 | ✅ | ` typed ` | 2 | - |
 | description-list | ` Description list ` | widely | 2015 | ❌ | - | - | HTML semantics — use `html-eslint` |
-| details | ` <details> ` | widely | 2020 | ✅ | ` typed ` | 2 | - |
+| details | ` <details> ` | widely | 2020 | ✅ | ` safe `, ` typed ` | 3 | - |
 | details-name | ` Mutually exclusive <details> elements ` | newly | 2024 | ✅ | ` typed ` | 1 | - |
 | device-memory | ` Device memory ` | limited | - | ✅ | ` safe `, ` typed ` | 2 | - |
-| device-orientation-events | ` Device orientation events ` | widely | 2023 | ✅ | ` safe `, ` typed ` | 21 | - |
-| device-posture | ` Device posture ` | limited | - | ✅ | ` safe `, ` typed ` | 3 | - |
+| device-orientation-events | ` Device orientation events ` | widely | 2023 | ✅ | ` safe `, ` typed ` | 24 | - |
+| device-posture | ` Device posture ` | limited | - | ✅ | ` safe `, ` typed ` | 4 | - |
 | devicepixelratio | ` devicePixelRatio ` | newly | 2026 | ✅ | ` safe ` | 1 | - |
-| dialog | ` <dialog> ` | widely | 2022 | ✅ | ` typed ` | 7 | - |
+| dialog | ` <dialog> ` | widely | 2022 | ✅ | ` typed ` | 9 | - |
 | dialog-closedby | ` <dialog closedby> ` | limited | - | ✅ | ` typed ` | 1 | - |
 | digital-credentials | ` Digital credentials ` | limited | - | ✅ | ` safe `, ` typed ` | 4 | - |
 | digital-goods | ` Digital goods ` | limited | - | ✅ | ` safe ` | 2 | - |
@@ -198,19 +198,19 @@
 | div | ` <div> ` | widely | 2015 | ❌ | - | - | HTML element — use `html-eslint` |
 | document-caretpositionfrompoint | ` document.caretPositionFromPoint() ` | newly | 2025 | ✅ | ` typed ` | 4 | - |
 | document-colors | ` Document colors ` | limited | - | ✅ | ` typed ` | 5 | - |
-| document-picture-in-picture | ` Document picture-in-picture ` | limited | - | ✅ | ` safe `, ` typed ` | 6 | - |
+| document-picture-in-picture | ` Document picture-in-picture ` | limited | - | ✅ | ` safe `, ` typed ` | 7 | - |
 | document-write | ` document.write() ` | limited | - | ✅ | ` typed ` | 4 | - |
-| dom | ` DOM ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 254 | - |
+| dom | ` DOM ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 257 | - |
 | dom-geometry | ` DOM Geometry ` | widely | 2020 | ✅ | ` safe `, ` typed ` | 132 | - |
 | domparser | ` DOMParser ` | widely | 2016 | ✅ | ` safe `, ` typed ` | 2 | - |
 | download | ` download ` | widely | 2019 | ✅ | ` typed ` | 3 | - |
-| draganddrop | ` Drag and Drop ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 29 | - |
-| edit-context | ` EditContext ` | limited | - | ✅ | ` safe `, ` typed ` | 34 | - |
+| draganddrop | ` Drag and Drop ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 36 | - |
+| edit-context | ` EditContext ` | limited | - | ✅ | ` safe `, ` typed ` | 39 | - |
 | element-capture | ` Element capture ` | limited | - | ✅ | ` safe `, ` typed ` | 2 | - |
 | element-from-point | ` document.elementFromPoint() and document.elementsFromPoint() ` | widely | 2020 | ✅ | ` typed ` | 2 | - |
 | element-timing | ` Element timing performance entries ` | limited | - | ✅ | ` typed ` | 11 | - |
 | embed | ` <embed> ` | widely | 2020 | ✅ | ` typed ` | 5 | - |
-| encrypted-media-extensions | ` Encrypted media extensions ` | widely | 2019 | ✅ | ` safe `, ` typed ` | 36 | - |
+| encrypted-media-extensions | ` Encrypted media extensions ` | widely | 2019 | ✅ | ` safe `, ` typed ` | 40 | - |
 | enterkeyhint | ` enterkeyhint ` | widely | 2021 | ✅ | ` typed ` | 1 | - |
 | event-timing | ` Event timing performance entries ` | newly | 2025 | ✅ | ` typed ` | 15 | - |
 | events | ` Events ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 20 | - |
@@ -240,27 +240,27 @@
 | fetch-request-streams | ` Fetch upload streams ` | limited | - | ✅ | ` typed ` | 1 | - |
 | fetchlater | ` fetchLater ` | limited | - | ✅ | ` safe `, ` typed ` | 3 | - |
 | fieldset | ` <fieldset> and <legend> ` | widely | 2015 | ✅ | ` typed ` | 6 | - |
-| file | ` File API ` | widely | 2020 | ✅ | ` safe `, ` typed ` | 35 | - |
+| file | ` File API ` | widely | 2020 | ✅ | ` safe `, ` typed ` | 41 | - |
 | file-system-access | ` File system access ` | limited | - | ✅ | ` safe `, ` typed ` | 13 | - |
-| focus-events | ` Focus events ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 8 | - |
+| focus-events | ` Focus events ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 18 | - |
 | focusgroup | ` focusgroup ` | limited | - | ✅ | ` typed ` | 4 | - |
 | font-face | ` @font-face ` | widely | 2016 | ✅ | ` typed ` | 1 | - |
-| font-loading | ` Font loading ` | widely | 2020 | ✅ | ` safe `, ` typed ` | 37 | - |
+| font-loading | ` Font loading ` | widely | 2020 | ✅ | ` safe `, ` typed ` | 40 | - |
 | font-metric-overrides | ` Font metric overrides ` | limited | - | ✅ | ` typed ` | 3 | - |
 | font-palette | ` font-palette ` | widely | 2022 | ✅ | ` typed ` | 4 | - |
 | font-variant-alternates | ` font-variant-alternates ` | widely | 2023 | ✅ | ` typed ` | 18 | - |
 | font-width | ` font-width ` | limited | - | ✅ | ` typed ` | 1 | - |
-| form | ` <form> ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 24 | - |
+| form | ` <form> ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 27 | - |
 | form-associated-custom-elements | ` Form-associated custom elements ` | widely | 2023 | ✅ | ` typed ` | 10 | - |
 | frame-sizing | ` Responsive iframes ` | limited | - | ✅ | ` safe ` | 2 | - |
-| fullscreen | ` Fullscreen API ` | limited | - | ✅ | ` typed ` | 10 | - |
+| fullscreen | ` Fullscreen API ` | limited | - | ✅ | ` safe `, ` typed ` | 14 | - |
 | function | ` @function ` | limited | - | ✅ | ` typed ` | 5 | - |
-| gamepad | ` Gamepad ` | widely | 2017 | ✅ | ` safe `, ` typed ` | 14 | - |
+| gamepad | ` Gamepad ` | widely | 2017 | ✅ | ` safe `, ` typed ` | 16 | - |
 | gamepad-haptics | ` Gamepad haptic feedback ` | limited | - | ✅ | ` typed ` | 4 | - |
 | gamepad-touch | ` Gamepad touch buttons ` | limited | - | ✅ | ` typed ` | 1 | - |
 | gamepad-vr | ` Gamepad VR hands and poses ` | limited | - | ✅ | ` typed ` | 10 | - |
 | geolocation | ` Geolocation API ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 22 | - |
-| geolocation-element | ` <geolocation> ` | limited | - | ✅ | ` typed ` | 11 | - |
+| geolocation-element | ` <geolocation> ` | limited | - | ✅ | ` typed ` | 15 | - |
 | geolocation-element-initialpermissionstatus | ` HTMLGeolocationElement initialPermissionStatus ` | limited | - | ✅ | ` typed ` | 1 | - |
 | get-computed-style | ` getComputedStyle() ` | widely | 2015 | ✅ | ` safe ` | 2 | - |
 | getallrecords | ` IndexedDB getAllRecords() ` | limited | - | ✅ | ` typed ` | 2 | - |
@@ -269,21 +269,21 @@
 | gpc | ` Global privacy control ` | limited | - | ✅ | ` safe `, ` typed ` | 2 | - |
 | gyroscope | ` Gyroscope ` | limited | - | ✅ | ` safe `, ` typed ` | 5 | - |
 | hardware-concurrency | ` hardwareConcurrency ` | widely | 2022 | ✅ | ` safe `, ` typed ` | 2 | - |
-| hashchange | ` hashchange ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 4 | - |
+| hashchange | ` hashchange ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 5 | - |
 | head | ` <head> ` | widely | 2015 | ❌ | - | - | HTML element — use `html-eslint` |
 | heading-offset | ` Heading offset ` | limited | - | ✅ | ` typed ` | 2 | - |
 | headings | ` <h1> through <h6> ` | widely | 2015 | ❌ | - | - | HTML headings — use `html-eslint` |
-| hidden-until-found | ` hidden="until-found" ` | limited | - | ✅ | ` typed ` | 1 | - |
+| hidden-until-found | ` hidden="until-found" ` | limited | - | ✅ | ` safe `, ` typed ` | 8 | - |
 | highlight | ` Custom highlights ` | newly | 2026 | ✅ | ` safe `, ` typed ` | 25 | - |
 | highlightsfrompoint | ` Custom highlights from point ` | limited | - | ✅ | ` typed ` | 1 | - |
-| history | ` History ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 13 | - |
+| history | ` History ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 14 | - |
 | hr | ` <hr> ` | widely | 2015 | ❌ | - | - | HTML element — use `html-eslint` |
 | html | ` <html> ` | widely | 2015 | ❌ | - | - | HTML element — use `html-eslint` |
 | html-media-capture | ` HTML media capture ` | limited | - | ✅ | ` typed ` | 1 | - |
 | html-processing-instructions | ` HTML processing instructions ` | limited | - | ✅ | ` typed ` | 8 | - |
 | html-setters | ` HTML setter methods ` | limited | - | ✅ | ` typed ` | 25 | - |
 | html-streaming-setters | ` HTML streaming setters ` | limited | - | ✅ | ` typed ` | 28 | - |
-| idle-detection | ` Idle detection ` | limited | - | ✅ | ` safe `, ` typed ` | 6 | - |
+| idle-detection | ` Idle detection ` | limited | - | ✅ | ` safe `, ` typed ` | 7 | - |
 | iframe | ` <iframe> ` | widely | 2015 | ✅ | ` typed ` | 7 | - |
 | iframe-credentialless | ` Credentialless iframes ` | limited | - | ✅ | ` safe `, ` typed ` | 2 | - |
 | iframe-sandbox | ` Sandboxed iframes ` | widely | 2015 | ✅ | ` typed ` | 1 | - |
@@ -292,14 +292,14 @@
 | imagebitmaprenderingcontext | ` ImageBitmapRenderingContext ` | widely | 2020 | ✅ | ` typed ` | 2 | - |
 | img | ` <img> ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 13 | - |
 | import | ` @import ` | widely | 2015 | ✅ | ` typed ` | 3 | - |
-| indexeddb | ` IndexedDB ` | widely | 2021 | ✅ | ` safe `, ` typed ` | 100 | - |
+| indexeddb | ` IndexedDB ` | widely | 2021 | ✅ | ` safe `, ` typed ` | 109 | - |
 | inert | ` inert ` | widely | 2023 | ✅ | ` typed ` | 1 | - |
 | ink | ` Ink ` | limited | - | ✅ | ` safe `, ` typed ` | 4 | - |
-| input | ` <input> ` | widely | 2015 | ✅ | ` typed ` | 35 | - |
+| input | ` <input> ` | widely | 2015 | ✅ | ` typed ` | 38 | - |
 | input-checkbox | ` <input type="checkbox"> ` | widely | 2015 | ✅ | ` typed ` | 2 | - |
 | input-color-alpha | ` alpha and colorspace attributes for <input type=color> ` | limited | - | ✅ | ` typed ` | 2 | - |
 | input-date-time | ` Date and time <input> types ` | widely | 2021 | ✅ | ` typed ` | 1 | - |
-| input-event | ` input (event) ` | widely | 2020 | ✅ | ` safe `, ` typed ` | 8 | - |
+| input-event | ` input (event) ` | widely | 2020 | ✅ | ` safe `, ` typed ` | 22 | - |
 | input-file | ` <input type="file"> ` | widely | 2015 | ✅ | ` typed ` | 1 | - |
 | input-file-multiple | ` <input type="file" multiple> ` | widely | 2015 | ✅ | ` typed ` | 2 | - |
 | input-file-webkitdirectory | ` <input type="file" webkitdirectory> ` | newly | 2025 | ✅ | ` typed ` | 2 | - |
@@ -307,26 +307,26 @@
 | input-number | ` <input type="number"> ` | widely | 2015 | ✅ | ` typed ` | 6 | - |
 | inputmode | ` inputmode ` | widely | 2021 | ✅ | ` typed ` | 1 | - |
 | insertable-streams | ` Insertable streams for MediaStreamTrack ` | limited | - | ✅ | ` safe `, ` typed ` | 6 | - |
-| install | ` <install> ` | limited | - | ✅ | ` safe `, ` typed ` | 9 | - |
+| install | ` <install> ` | limited | - | ✅ | ` safe `, ` typed ` | 11 | - |
 | interaction-contentful-paint | ` Interaction contentful paint performance entries ` | limited | - | ✅ | ` typed ` | 5 | - |
 | interest-invokers | ` Interest invokers ` | limited | - | ✅ | ` safe `, ` typed ` | 8 | - |
 | intersection-observer | ` Intersection observer ` | widely | 2019 | ✅ | ` safe `, ` typed ` | 20 | - |
-| invoker-commands | ` Invoker commands ` | newly | 2025 | ✅ | ` safe `, ` typed ` | 6 | - |
+| invoker-commands | ` Invoker commands ` | newly | 2025 | ✅ | ` safe `, ` typed ` | 7 | - |
 | is-input-pending | ` isInputPending() ` | limited | - | ✅ | ` safe `, ` typed ` | 2 | - |
 | is-secure-context | ` isSecureContext ` | widely | 2018 | ✅ | ` safe `, ` typed ` | 2 | - |
 | js-modules | ` JavaScript modules ` | widely | 2018 | ✅ | ` typed ` | 1 | - |
 | js-modules-service-workers | ` JavaScript modules in service workers ` | newly | 2026 | ✅ | ` typed ` | 1 | - |
 | js-modules-shared-workers | ` JavaScript modules in shared workers ` | newly | 2026 | ✅ | ` safe ` | 1 | - |
 | js-modules-workers | ` JavaScript modules in workers ` | widely | 2023 | ✅ | ` safe ` | 1 | - |
-| keyboard-events | ` Keyboard events ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 13 | - |
+| keyboard-events | ` Keyboard events ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 27 | - |
 | keyboard-lock | ` Keyboard lock ` | limited | - | ✅ | ` safe `, ` typed ` | 3 | - |
 | keyboard-map | ` Keyboard map ` | limited | - | ✅ | ` typed ` | 9 | - |
 | khr-parallel-shader-compile | ` KHR_parallel_shader_compile WebGL extension ` | limited | - | ✅ | ` typed ` | 2 | - |
 | label | ` <label> ` | widely | 2015 | ✅ | ` typed ` | 3 | - |
 | lang-attr | ` lang ` | widely | 2015 | ✅ | ` typed ` | 1 | - |
-| language | ` Language ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 6 | - |
+| language | ` Language ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 8 | - |
 | languagedetector | ` Language detector ` | limited | - | ✅ | ` safe `, ` typed ` | 7 | - |
-| languagemodel | ` LanguageModel ` | limited | - | ✅ | ` safe `, ` typed ` | 11 | - |
+| languagemodel | ` LanguageModel ` | limited | - | ✅ | ` safe `, ` typed ` | 12 | - |
 | largest-contentful-paint | ` Largest contentful paint (LCP) performance entries ` | newly | 2025 | ✅ | ` typed ` | 7 | - |
 | layout-instability | ` Layout instability performance entries ` | limited | - | ✅ | ` typed ` | 9 | - |
 | link | ` <link> ` | widely | 2015 | ✅ | ` typed ` | 10 | - |
@@ -336,41 +336,41 @@
 | loading-lazy-media | ` Lazy-loading media ` | limited | - | ✅ | ` typed ` | 1 | - |
 | local-fonts | ` Local fonts ` | limited | - | ✅ | ` safe `, ` typed ` | 8 | - |
 | local-network-access | ` Local network access ` | limited | - | ✅ | ` typed ` | 2 | - |
-| localstorage | ` localStorage and sessionStorage ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 15 | - |
+| localstorage | ` localStorage and sessionStorage ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 16 | - |
 | location | ` Location ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 16 | - |
 | long-animation-frames | ` Long animation frames performance entries ` | limited | - | ✅ | ` typed ` | 17 | - |
 | longtasks | ` Long task performance entries ` | limited | - | ✅ | ` typed ` | 7 | - |
 | magnetometer | ` Magnetometer ` | limited | - | ✅ | ` safe `, ` typed ` | 5 | - |
-| managed-media-source | ` Managed media source ` | limited | - | ✅ | ` safe `, ` typed ` | 5 | - |
-| matchmedia | ` matchMedia ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 9 | - |
+| managed-media-source | ` Managed media source ` | limited | - | ✅ | ` safe `, ` typed ` | 8 | - |
+| matchmedia | ` matchMedia ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 10 | - |
 | mathml | ` MathML ` | widely | 2023 | ✅ | ` typed ` | 6 | - |
 | measure-memory | ` Memory measurement ` | limited | - | ✅ | ` typed ` | 1 | - |
 | media-capabilities | ` Media capabilities ` | widely | 2022 | ✅ | ` safe `, ` typed ` | 4 | - |
-| media-capture | ` Media capture ` | widely | 2017 | ✅ | ` safe `, ` typed ` | 44 | - |
+| media-capture | ` Media capture ` | widely | 2017 | ✅ | ` safe `, ` typed ` | 50 | - |
 | media-playback-quality | ` Media playback quality ` | widely | 2020 | ✅ | ` typed ` | 4 | - |
 | media-session | ` Media session ` | limited | - | ✅ | ` safe `, ` typed ` | 17 | - |
-| media-source | ` Media source ` | limited | - | ✅ | ` safe `, ` typed ` | 45 | - |
+| media-source | ` Media source ` | limited | - | ✅ | ` safe `, ` typed ` | 55 | - |
 | mediacontroller | ` MediaController ` | limited | - | ✅ | ` safe `, ` typed ` | 16 | - |
-| mediastream-recording | ` MediaStream recording ` | widely | 2021 | ✅ | ` safe `, ` typed ` | 22 | - |
+| mediastream-recording | ` MediaStream recording ` | widely | 2021 | ✅ | ` safe `, ` typed ` | 28 | - |
 | menu | ` <menu> ` | widely | 2015 | ❌ | - | - | HTML element — use `html-eslint` |
-| messageerror | ` messageerror ` | widely | 2023 | ✅ | ` safe `, ` typed ` | 6 | - |
+| messageerror | ` messageerror ` | widely | 2023 | ✅ | ` safe `, ` typed ` | 12 | - |
 | meta | ` <meta> ` | widely | 2015 | ✅ | ` typed ` | 4 | - |
 | meter | ` <meter> ` | widely | 2018 | ✅ | ` typed ` | 7 | - |
 | mixin | ` @mixin ` | limited | - | ✅ | ` typed ` | 1 | - |
-| mouse-events | ` Mouse events ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 38 | - |
+| mouse-events | ` Mouse events ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 115 | - |
 | move-before | ` moveBefore() ` | limited | - | ✅ | ` typed ` | 3 | - |
 | mutation-events | ` Mutation events ` | limited | - | ✅ | ` typed ` | 6 | - |
 | mutationobserver | ` MutationObserver ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 13 | - |
 | namespace | ` @namespace ` | widely | 2015 | ✅ | ` typed ` | 2 | - |
-| navigation | ` Navigation API ` | newly | 2026 | ✅ | ` safe `, ` typed ` | 52 | - |
+| navigation | ` Navigation API ` | newly | 2026 | ✅ | ` safe `, ` typed ` | 57 | - |
 | navigation-precommit-handlers | ` Navigation precommit handlers ` | limited | - | ✅ | ` typed ` | 2 | - |
 | navigation-timing | ` Navigation timing performance entries ` | widely | 2021 | ✅ | ` typed ` | 12 | - |
 | navigation-timing-confidence | ` Navigation timing confidence ` | limited | - | ✅ | ` typed ` | 4 | - |
 | navigator | ` Navigator ` | widely | 2015 | ✅ | ` safe ` | 1 | - |
 | nesting | ` Nesting ` | widely | 2023 | ✅ | ` typed ` | 4 | - |
-| network-information | ` Network Information ` | limited | - | ✅ | ` safe `, ` typed ` | 9 | - |
+| network-information | ` Network Information ` | limited | - | ✅ | ` safe `, ` typed ` | 10 | - |
 | non-cookie-storage-access | ` Non-cookie storage access ` | limited | - | ✅ | ` typed ` | 12 | - |
-| notifications | ` Notifications ` | limited | - | ✅ | ` safe `, ` typed ` | 33 | - |
+| notifications | ` Notifications ` | limited | - | ✅ | ` safe `, ` typed ` | 39 | - |
 | numeric-factory-functions | ` Numeric factory functions ` | newly | 2026 | ✅ | ` safe ` | 63 | - |
 | object | ` <object> ` | widely | 2015 | ✅ | ` typed ` | 9 | - |
 | observable | ` Observable ` | limited | - | ✅ | ` safe `, ` typed ` | 28 | - |
@@ -382,52 +382,52 @@
 | oes-texture-half-float | ` OES_texture_half_float WebGL extension ` | widely | 2016 | ✅ | ` typed ` | 2 | - |
 | oes-texture-half-float-linear | ` OES_texture_half_float_linear WebGL extension ` | widely | 2016 | ✅ | ` typed ` | 2 | - |
 | oes-vertex-array-object | ` OES_vertex_array_object WebGL extension ` | widely | 2018 | ✅ | ` typed ` | 6 | - |
-| offline-audio-context | ` OfflineAudioContext ` | widely | 2021 | ✅ | ` safe `, ` typed ` | 8 | - |
+| offline-audio-context | ` OfflineAudioContext ` | widely | 2021 | ✅ | ` safe `, ` typed ` | 9 | - |
 | offline-audio-context-incremental-rendering | ` OfflineAudioContext incremental rendering ` | limited | - | ✅ | ` typed ` | 1 | - |
 | offscreen-canvas | ` Offscreen canvas ` | widely | 2023 | ✅ | ` safe `, ` typed ` | 73 | - |
-| online | ` Online status ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 6 | - |
-| orientation-sensor | ` Orientation Sensor ` | limited | - | ✅ | ` safe `, ` typed ` | 14 | - |
+| online | ` Online status ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 10 | - |
+| orientation-sensor | ` Orientation Sensor ` | limited | - | ✅ | ` safe `, ` typed ` | 17 | - |
 | origin | ` Origin ` | limited | - | ✅ | ` safe `, ` typed ` | 5 | - |
 | origin-private-file-system | ` Origin private file system ` | widely | 2023 | ✅ | ` typed ` | 19 | - |
 | output | ` <output> ` | widely | ≤2018 | ✅ | ` typed ` | 7 | - |
 | ovr-multiview2 | ` OVR_multiview2 WebGL extension ` | limited | - | ✅ | ` typed ` | 3 | - |
 | p | ` <p> ` | widely | 2015 | ❌ | - | - | HTML element — use `html-eslint` |
-| page-lifecycle | ` Page lifecycle ` | limited | - | ✅ | ` typed ` | 3 | - |
-| page-transition-events | ` Page transition events ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 4 | - |
-| page-visibility | ` Page visibility ` | widely | 2015 | ✅ | ` typed ` | 3 | - |
+| page-lifecycle | ` Page lifecycle ` | limited | - | ✅ | ` safe `, ` typed ` | 4 | - |
+| page-transition-events | ` Page transition events ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 6 | - |
+| page-visibility | ` Page visibility ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 4 | - |
 | page-visibility-state | ` Page visibility state performance entries ` | limited | - | ✅ | ` typed ` | 4 | - |
 | paint | ` paint() ` | limited | - | ✅ | ` safe `, ` typed ` | 45 | - |
 | paint-timing | ` Paint timing performance entries ` | widely | 2021 | ✅ | ` typed ` | 3 | - |
 | parse-html-unsafe | ` Unsanitized HTML parsing ` | newly | 2025 | ✅ | ` safe ` | 1 | - |
 | partitioned-cookies | ` Partitioned cookies ` | limited | - | ❌ | - | - | Storage/partitioning semantics — not static-detectable |
 | password-credentials | ` Password credentials ` | limited | - | ✅ | ` safe `, ` typed ` | 4 | - |
-| payment-handler | ` Payment handler ` | limited | - | ✅ | ` safe `, ` typed ` | 23 | - |
-| payment-request | ` Payment request ` | limited | - | ✅ | ` safe `, ` typed ` | 24 | - |
+| payment-handler | ` Payment handler ` | limited | - | ✅ | ` safe `, ` typed ` | 25 | - |
+| payment-request | ` Payment request ` | limited | - | ✅ | ` safe `, ` typed ` | 26 | - |
 | pdf-viewer | ` pdfViewerEnabled ` | widely | 2023 | ✅ | ` safe ` | 2 | - |
 | performance | ` Performance ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 30 | - |
 | performancetiming | ` PerformanceTiming and PerformanceNavigation ` | limited | - | ✅ | ` typed ` | 27 | - |
-| periodic-background-sync | ` Periodic background sync ` | limited | - | ✅ | ` safe `, ` typed ` | 7 | - |
-| permissions | ` Permissions ` | widely | 2022 | ✅ | ` safe `, ` typed ` | 7 | - |
+| periodic-background-sync | ` Periodic background sync ` | limited | - | ✅ | ` safe `, ` typed ` | 8 | - |
+| permissions | ` Permissions ` | widely | 2022 | ✅ | ` safe `, ` typed ` | 8 | - |
 | permissions-policy | ` Permissions policy ` | limited | - | ✅ | ` typed ` | 1 | - |
 | picture | ` <picture> ` | widely | 2016 | ❌ | - | - | HTML element — use `html-eslint` |
-| picture-in-picture | ` Picture-in-picture (video) ` | limited | - | ✅ | ` safe `, ` typed ` | 13 | - |
+| picture-in-picture | ` Picture-in-picture (video) ` | limited | - | ✅ | ` safe `, ` typed ` | 16 | - |
 | ping | ` ping ` | limited | - | ✅ | ` typed ` | 3 | - |
-| pointer-events-api | ` Pointer Events ` | widely | 2020 | ✅ | ` safe `, ` typed ` | 31 | - |
-| pointer-lock | ` Pointer lock ` | limited | - | ✅ | ` typed ` | 5 | - |
-| popover | ` Popover ` | newly | 2025 | ✅ | ` safe `, ` typed ` | 12 | - |
+| pointer-events-api | ` Pointer Events ` | widely | 2020 | ✅ | ` safe `, ` typed ` | 108 | - |
+| pointer-lock | ` Pointer lock ` | limited | - | ✅ | ` safe `, ` typed ` | 7 | - |
+| popover | ` Popover ` | newly | 2025 | ✅ | ` safe `, ` typed ` | 13 | - |
 | popover-hint | ` popover="hint" ` | limited | - | ❌ | - | - | HTML attribute — use `html-eslint` |
-| postmessage | ` postMessage ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 12 | - |
+| postmessage | ` postMessage ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 15 | - |
 | pre | ` <pre> ` | widely | 2015 | ❌ | - | - | HTML element — use `html-eslint` |
 | preloading-responsive-images | ` Preloading responsive images ` | widely | 2023 | ✅ | ` typed ` | 2 | - |
-| presentation-api | ` Presentation API ` | limited | - | ✅ | ` safe `, ` typed ` | 30 | - |
+| presentation-api | ` Presentation API ` | limited | - | ✅ | ` safe `, ` typed ` | 37 | - |
 | preserves-pitch | ` preservesPitch ` | widely | 2023 | ✅ | ` typed ` | 1 | - |
 | print | ` window.print() ` | widely | 2023 | ✅ | ` safe ` | 2 | - |
-| print-events | ` Print events ` | widely | 2019 | ✅ | ` safe ` | 2 | - |
+| print-events | ` Print events ` | widely | 2019 | ✅ | ` safe `, ` typed ` | 4 | - |
 | private-click-measurement | ` Private click measurement ` | limited | - | ✅ | ` typed ` | 1 | - |
 | profiler | ` Profiler ` | limited | - | ✅ | ` safe `, ` typed ` | 4 | - |
 | progress | ` <progress> ` | widely | 2015 | ✅ | ` typed ` | 4 | - |
 | protected-audience | ` Protected audience ` | limited | - | ✅ | ` safe `, ` typed ` | 13 | - |
-| push | ` Push messages ` | widely | 2023 | ✅ | ` safe `, ` typed ` | 26 | - |
+| push | ` Push messages ` | widely | 2023 | ✅ | ` safe `, ` typed ` | 28 | - |
 | q | ` <q> ` | widely | 2015 | ✅ | ` typed ` | 1 | - |
 | queuemicrotask | ` queueMicrotask() ` | widely | 2020 | ✅ | ` safe ` | 1 | - |
 | readable-byte-streams | ` Readable byte streams ` | newly | 2026 | ✅ | ` safe `, ` typed ` | 13 | - |
@@ -439,7 +439,7 @@
 | registerprotocolhandler | ` registerProtocolHandler ` | limited | - | ✅ | ` safe ` | 2 | - |
 | related-apps | ` Related apps ` | limited | - | ✅ | ` safe ` | 1 | - |
 | related-website-sets | ` Related website sets ` | limited | - | ✅ | ` typed ` | 2 | - |
-| remote-playback | ` Remote playback ` | limited | - | ✅ | ` typed ` | 9 | - |
+| remote-playback | ` Remote playback ` | limited | - | ✅ | ` typed ` | 12 | - |
 | reporting | ` Reporting API ` | newly | 2026 | ✅ | ` safe `, ` typed ` | 5 | - |
 | reporting-coep-violations | ` COEP violation reports ` | limited | - | ❌ | - | - | - |
 | reporting-crashes-storage | ` Crash report storage ` | limited | - | ✅ | ` safe `, ` typed ` | 4 | - |
@@ -455,35 +455,35 @@
 | requestidlecallback | ` requestIdleCallback() ` | limited | - | ✅ | ` safe `, ` typed ` | 6 | - |
 | resize-observer | ` Resize observer ` | widely | 2020 | ✅ | ` safe `, ` typed ` | 11 | - |
 | resource-size | ` Resource size ` | widely | 2023 | ✅ | ` typed ` | 3 | - |
-| resource-timing | ` Resource timing performance entries ` | widely | 2017 | ✅ | ` typed ` | 24 | - |
+| resource-timing | ` Resource timing performance entries ` | widely | 2017 | ✅ | ` safe `, ` typed ` | 25 | - |
 | sanitizer | ` Sanitizer API ` | limited | - | ✅ | ` safe `, ` typed ` | 13 | - |
 | savedata | ` Save-Data ` | limited | - | ✅ | ` typed ` | 1 | - |
-| scheduler | ` Scheduler API ` | limited | - | ✅ | ` safe `, ` typed ` | 10 | - |
+| scheduler | ` Scheduler API ` | limited | - | ✅ | ` safe `, ` typed ` | 11 | - |
 | scope | ` @scope ` | newly | 2026 | ✅ | ` typed ` | 2 | - |
 | scoped-custom-element-registries | ` Scoped custom element registries ` | newly | 2026 | ✅ | ` safe `, ` typed ` | 6 | - |
 | screen | ` Screen ` | widely | 2015 | ✅ | ` typed ` | 6 | - |
 | screen-capture | ` Screen capture ` | limited | - | ✅ | ` safe `, ` typed ` | 3 | - |
-| screen-orientation | ` Screen orientation ` | widely | 2023 | ✅ | ` typed ` | 4 | - |
+| screen-orientation | ` Screen orientation ` | widely | 2023 | ✅ | ` safe `, ` typed ` | 5 | - |
 | screen-orientation-lock | ` Screen orientation lock ` | limited | - | ✅ | ` typed ` | 2 | - |
-| screen-wake-lock | ` Screen wake lock ` | newly | 2025 | ✅ | ` safe `, ` typed ` | 7 | - |
+| screen-wake-lock | ` Screen wake lock ` | newly | 2025 | ✅ | ` safe `, ` typed ` | 8 | - |
 | script | ` <script> and <noscript> ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 9 | - |
 | scroll-driven-animations | ` Scroll-driven animations ` | newly | 2026 | ✅ | ` safe `, ` typed ` | 7 | - |
-| scroll-elements | ` Scroll methods on elements ` | widely | 2020 | ✅ | ` safe `, ` typed ` | 18 | - |
+| scroll-elements | ` Scroll methods on elements ` | widely | 2020 | ✅ | ` safe `, ` typed ` | 24 | - |
 | scroll-into-view | ` scrollIntoView() ` | widely | 2020 | ✅ | ` typed ` | 1 | - |
 | scroll-into-view-container | ` scrollIntoView() container ` | limited | - | ❌ | - | - | Option detection requires typed receiver validation (Element.scrollIntoView) — future enhancement |
 | scroll-promises | ` Scroll method promises ` | limited | - | ❌ | - | - | - |
 | scroll-snap-events | ` Scroll snap events ` | limited | - | ✅ | ` safe `, ` typed ` | 9 | - |
 | scroll-to-text-fragment | ` Scroll to text fragment ` | newly | 2024 | ✅ | ` typed ` | 1 | - |
 | scroll-triggered-animations | ` Scroll-triggered animations ` | limited | - | ❌ | - | - | - |
-| scrollend | ` scrollend ` | newly | 2025 | ✅ | ` typed ` | 2 | - |
+| scrollend | ` scrollend ` | newly | 2025 | ✅ | ` safe `, ` typed ` | 8 | - |
 | secure-payment-confirmation | ` Secure payment confirmation ` | limited | - | ✅ | ` safe ` | 1 | - |
 | select | ` <select> ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 33 | - |
-| selection-api | ` Selection ` | widely | 2017 | ✅ | ` safe `, ` typed ` | 71 | - |
-| serial | ` Web serial ` | limited | - | ✅ | ` safe `, ` typed ` | 15 | - |
+| selection-api | ` Selection ` | widely | 2017 | ✅ | ` safe `, ` typed ` | 82 | - |
+| serial | ` Web serial ` | limited | - | ✅ | ` safe `, ` typed ` | 17 | - |
 | serializable-errors | ` Serializable errors ` | limited | - | ✅ | ` typed ` | 1 | - |
-| server-sent-events | ` Server-sent events ` | widely | 2020 | ✅ | ` safe `, ` typed ` | 9 | - |
+| server-sent-events | ` Server-sent events ` | widely | 2020 | ✅ | ` safe `, ` typed ` | 12 | - |
 | server-timing | ` Server timing ` | widely | 2023 | ✅ | ` typed ` | 5 | - |
-| service-workers | ` Service workers ` | widely | 2018 | ✅ | ` safe `, ` typed ` | 83 | - |
+| service-workers | ` Service workers ` | widely | 2018 | ✅ | ` safe `, ` typed ` | 91 | - |
 | service-workers-static-routes | ` Service workers static routing ` | limited | - | ✅ | ` safe `, ` typed ` | 2 | - |
 | setinterval | ` setInterval ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 5 | - |
 | settimeout | ` setTimeout() ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 5 | - |
@@ -492,20 +492,20 @@
 | share | ` navigator.share() ` | limited | - | ✅ | ` safe ` | 2 | - |
 | shared-storage | ` Shared storage ` | limited | - | ✅ | ` safe `, ` typed ` | 16 | - |
 | shared-storage-locks | ` Shared storage locks ` | limited | - | ✅ | ` safe `, ` typed ` | 5 | - |
-| shared-workers | ` Shared worker ` | newly | 2026 | ✅ | ` safe `, ` typed ` | 6 | - |
+| shared-workers | ` Shared worker ` | newly | 2026 | ✅ | ` safe `, ` typed ` | 8 | - |
 | shared-workers-extended-lifetime | ` Shared worker extended lifetime ` | limited | - | ✅ | ` safe ` | 1 | - |
 | show-picker-input | ` showPicker() for <input> ` | limited | - | ✅ | ` typed ` | 1 | - |
 | show-picker-select | ` showPicker() for <select> ` | limited | - | ✅ | ` typed ` | 1 | - |
-| slot | ` <slot> ` | widely | 2020 | ✅ | ` typed ` | 7 | - |
+| slot | ` <slot> ` | widely | 2020 | ✅ | ` typed ` | 8 | - |
 | slot-assign | ` Imperative slot assignment ` | widely | 2023 | ✅ | ` typed ` | 2 | - |
 | smil-svg-animations | ` SMIL SVG animations ` | widely | 2020 | ✅ | ` typed ` | 45 | - |
 | soft-navigations | ` Soft navigation performance entries ` | limited | - | ✅ | ` typed ` | 6 | - |
 | source | ` <source> ` | widely | 2015 | ✅ | ` typed ` | 5 | - |
 | span | ` <span> ` | widely | 2015 | ❌ | - | - | HTML element — use `html-eslint` |
-| speculation-rules | ` Speculation rules ` | limited | - | ✅ | ` typed ` | 3 | - |
-| speech-recognition | ` Speech recognition ` | limited | - | ✅ | ` safe `, ` typed ` | 35 | - |
+| speculation-rules | ` Speculation rules ` | limited | - | ✅ | ` safe `, ` typed ` | 4 | - |
+| speech-recognition | ` Speech recognition ` | limited | - | ✅ | ` safe `, ` typed ` | 46 | - |
 | speech-recognition-grammar | ` Speech recognition grammar ` | limited | - | ✅ | ` safe `, ` typed ` | 9 | - |
-| speech-synthesis | ` Speech synthesis ` | widely | 2018 | ✅ | ` safe `, ` typed ` | 37 | - |
+| speech-synthesis | ` Speech synthesis ` | widely | 2018 | ✅ | ` safe `, ` typed ` | 45 | - |
 | spellcheck | ` spellcheck ` | widely | 2017 | ✅ | ` typed ` | 1 | - |
 | srcset | ` srcset and sizes ` | widely | 2017 | ✅ | ` typed ` | 4 | - |
 | starting-style | ` @starting-style ` | newly | 2024 | ❌ | - | - | CSS at-rule — use stylelint |
@@ -519,7 +519,7 @@
 | subresource-integrity | ` Subresource integrity ` | widely | 2018 | ✅ | ` typed ` | 3 | - |
 | summarizer | ` Summarizer ` | limited | - | ✅ | ` safe `, ` typed ` | 14 | - |
 | supports | ` @supports ` | widely | 2015 | ✅ | ` typed ` | 1 | - |
-| svg | ` SVG ` | widely | 2020 | ✅ | ` typed ` | 250 | - |
+| svg | ` SVG ` | widely | 2020 | ✅ | ` typed ` | 252 | - |
 | svg-discouraged | ` SVG 1.1 ` | limited | - | ✅ | ` typed ` | 32 | - |
 | svg-filters | ` SVG filters ` | widely | 2015 | ✅ | ` typed ` | 176 | - |
 | tabindex | ` tabindex ` | widely | 2018 | ✅ | ` typed ` | 1 | - |
@@ -528,17 +528,17 @@
 | template | ` <template> ` | widely | 2015 | ✅ | ` typed ` | 1 | - |
 | template-for | ` <template for> ` | limited | - | ✅ | ` typed ` | 1 | - |
 | text-encoding | ` Text encoding and decoding ` | widely | 2020 | ✅ | ` safe `, ` typed ` | 21 | - |
-| text-tracks | ` Text tracks ` | widely | 2015 | ✅ | ` typed ` | 35 | - |
-| textarea | ` <textarea> ` | widely | 2015 | ✅ | ` typed ` | 24 | - |
+| text-tracks | ` Text tracks ` | widely | 2015 | ✅ | ` typed ` | 42 | - |
+| textarea | ` <textarea> ` | widely | 2015 | ✅ | ` typed ` | 25 | - |
 | time | ` <time> ` | widely | 2017 | ✅ | ` typed ` | 1 | - |
 | title | ` <title> ` | widely | 2015 | ✅ | ` typed ` | 1 | - |
 | title-attr | ` title (attribute) ` | widely | 2015 | ✅ | ` typed ` | 1 | - |
 | toggleevent-source | ` ToggleEvent source ` | newly | 2026 | ✅ | ` typed ` | 1 | - |
 | topics | ` Topics ` | limited | - | ✅ | ` typed ` | 2 | - |
-| touch-events | ` Touch events ` | limited | - | ✅ | ` safe `, ` typed ` | 30 | - |
+| touch-events | ` Touch events ` | limited | - | ✅ | ` safe `, ` typed ` | 58 | - |
 | transferable-streams | ` Transferable streams ` | limited | - | ✅ | ` typed ` | 3 | - |
 | transformstream-transformer-cancel | ` TransformStream transformer cancel() method ` | limited | - | ✅ | ` safe ` | 1 | - |
-| transitions | ` Transitions (CSS) ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 9 | - |
+| transitions | ` Transitions (CSS) ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 37 | - |
 | translate | ` translate ` | widely | 2023 | ✅ | ` typed ` | 1 | - |
 | translator | ` Translator ` | limited | - | ✅ | ` safe `, ` typed ` | 9 | - |
 | trusted-types | ` Trusted types ` | newly | 2026 | ✅ | ` safe `, ` typed ` | 22 | - |
@@ -549,25 +549,25 @@
 | user-activation | ` User activation ` | widely | 2023 | ✅ | ` safe `, ` typed ` | 3 | - |
 | user-agent-sniffing | ` User agent sniffing ` | widely | 2016 | ✅ | ` safe `, ` typed ` | 17 | - |
 | vibration | ` Vibration ` | limited | - | ✅ | ` safe ` | 1 | - |
-| video | ` <video> ` | widely | 2015 | ✅ | ` typed ` | 61 | - |
-| view-transitions | ` View transitions ` | newly | 2025 | ✅ | ` safe `, ` typed ` | 12 | - |
+| video | ` <video> ` | widely | 2015 | ✅ | ` typed ` | 84 | - |
+| view-transitions | ` View transitions ` | newly | 2025 | ✅ | ` safe `, ` typed ` | 14 | - |
 | view-transitions-element-scoped | ` Element-scoped view transitions ` | limited | - | ✅ | ` typed ` | 3 | - |
 | viewport-segments | ` Viewport segments ` | limited | - | ✅ | ` safe `, ` typed ` | 2 | - |
-| virtual-keyboard | ` Virtual keyboard ` | limited | - | ✅ | ` safe `, ` typed ` | 7 | - |
-| visual-viewport | ` Visual viewport API ` | widely | 2021 | ✅ | ` safe `, ` typed ` | 11 | - |
-| web-animations | ` Web animations ` | widely | 2020 | ✅ | ` safe `, ` typed ` | 48 | - |
+| virtual-keyboard | ` Virtual keyboard ` | limited | - | ✅ | ` safe `, ` typed ` | 8 | - |
+| visual-viewport | ` Visual viewport API ` | widely | 2021 | ✅ | ` safe `, ` typed ` | 14 | - |
+| web-animations | ` Web animations ` | widely | 2020 | ✅ | ` safe `, ` typed ` | 79 | - |
 | web-animations-iterationcomposite | ` iterationComposite ` | limited | - | ✅ | ` typed ` | 1 | - |
-| web-audio | ` Web Audio ` | widely | 2021 | ✅ | ` safe `, ` typed ` | 158 | - |
-| web-bluetooth | ` Web Bluetooth ` | limited | - | ✅ | ` safe `, ` typed ` | 49 | - |
+| web-audio | ` Web Audio ` | widely | 2021 | ✅ | ` safe `, ` typed ` | 162 | - |
+| web-bluetooth | ` Web Bluetooth ` | limited | - | ✅ | ` safe `, ` typed ` | 51 | - |
 | web-cryptography | ` Web Cryptography ` | widely | 2017 | ✅ | ` safe `, ` typed ` | 23 | - |
 | web-locks | ` Locks ` | widely | 2022 | ✅ | ` safe `, ` typed ` | 6 | - |
-| web-midi | ` Web MIDI ` | limited | - | ✅ | ` safe `, ` typed ` | 39 | - |
-| web-nfc | ` Web NFC ` | limited | - | ✅ | ` safe `, ` typed ` | 23 | - |
+| web-midi | ` Web MIDI ` | limited | - | ✅ | ` safe `, ` typed ` | 42 | - |
+| web-nfc | ` Web NFC ` | limited | - | ✅ | ` safe `, ` typed ` | 25 | - |
 | web-otp | ` WebOTP ` | limited | - | ✅ | ` typed ` | 1 | - |
 | webauthn | ` Web authentication ` | widely | 2021 | ✅ | ` safe `, ` typed ` | 16 | - |
 | webauthn-public-key-easy | ` Web authentication easy public key access ` | widely | 2023 | ✅ | ` typed ` | 3 | - |
 | webauthn-signals | ` Web authentication signal methods ` | limited | - | ✅ | ` safe ` | 3 | - |
-| webcodecs | ` WebCodecs ` | limited | - | ✅ | ` safe `, ` typed ` | 103 | - |
+| webcodecs | ` WebCodecs ` | limited | - | ✅ | ` safe `, ` typed ` | 107 | - |
 | webdriver | ` WebDriver ` | limited | - | ✅ | ` safe ` | 1 | - |
 | webgl | ` WebGL ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 163 | - |
 | webgl-color-buffer-float | ` WEBGL_color_buffer_float WebGL extension ` | widely | 2021 | ✅ | ` typed ` | 2 | - |
@@ -590,17 +590,17 @@
 | webgl2 | ` WebGL2 ` | widely | 2021 | ✅ | ` typed ` | 229 | - |
 | webgl2-color-management | ` Color management for WebGL2 ` | newly | 2024 | ✅ | ` typed ` | 2 | - |
 | webgl2-desynchronized | ` Desynchronized WebGL2 canvas ` | limited | - | ✅ | ` typed ` | 1 | - |
-| webgpu | ` WebGPU ` | limited | - | ✅ | ` safe `, ` typed ` | 223 | - |
+| webgpu | ` WebGPU ` | limited | - | ✅ | ` safe `, ` typed ` | 224 | - |
 | webgpu-subgroups | ` WebGPU subgroups ` | limited | - | ✅ | ` typed ` | 1 | - |
-| webhid | ` WebHID ` | limited | - | ✅ | ` safe `, ` typed ` | 27 | - |
+| webhid | ` WebHID ` | limited | - | ✅ | ` safe `, ` typed ` | 30 | - |
 | webnn | ` WebNN ` | limited | - | ✅ | ` safe `, ` typed ` | 119 | - |
-| webrtc | ` WebRTC ` | widely | 2020 | ✅ | ` safe `, ` typed ` | 154 | - |
-| webrtc-encoded-transform | ` WebRTC encoded transform ` | newly | 2025 | ✅ | ` safe `, ` typed ` | 17 | - |
-| webrtc-sctp | ` WebRTC SCTP information ` | widely | 2023 | ✅ | ` typed ` | 6 | - |
+| webrtc | ` WebRTC ` | widely | 2020 | ✅ | ` safe `, ` typed ` | 175 | - |
+| webrtc-encoded-transform | ` WebRTC encoded transform ` | newly | 2025 | ✅ | ` safe `, ` typed ` | 18 | - |
+| webrtc-sctp | ` WebRTC SCTP information ` | widely | 2023 | ✅ | ` typed ` | 7 | - |
 | webrtc-stats | ` WebRTC statistics ` | widely | 2020 | ✅ | ` typed ` | 25 | - |
-| websockets | ` WebSockets ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 22 | - |
+| websockets | ` WebSockets ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 26 | - |
 | webtransport | ` WebTransport ` | newly | 2026 | ✅ | ` safe `, ` typed ` | 28 | - |
-| webusb | ` WebUSB ` | limited | - | ✅ | ` safe `, ` typed ` | 91 | - |
+| webusb | ` WebUSB ` | limited | - | ✅ | ` safe `, ` typed ` | 93 | - |
 | webvr | ` WebVR ` | limited | - | ✅ | ` safe `, ` typed ` | 64 | - |
 | webvtt | ` WebVTT ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 3 | - |
 | webvtt-cue-alignment | ` WebVTT cue alignment ` | limited | - | ✅ | ` typed ` | 2 | - |
@@ -610,21 +610,21 @@
 | webxr-ar | ` Augmented reality ` | limited | - | ✅ | ` typed ` | 3 | - |
 | webxr-camera | ` Raw camera access for WebXR ` | limited | - | ✅ | ` typed ` | 4 | - |
 | webxr-depth-sensing | ` Depth sensing ` | limited | - | ✅ | ` typed ` | 11 | - |
-| webxr-device | ` WebXR ` | limited | - | ✅ | ` safe `, ` typed ` | 85 | - |
-| webxr-dom-overlays | ` DOM overlays for WebXR ` | limited | - | ✅ | ` typed ` | 2 | - |
+| webxr-device | ` WebXR ` | limited | - | ✅ | ` safe `, ` typed ` | 96 | - |
+| webxr-dom-overlays | ` DOM overlays for WebXR ` | limited | - | ✅ | ` safe `, ` typed ` | 9 | - |
 | webxr-gamepads | ` Gamepad (WebXR) ` | limited | - | ✅ | ` typed ` | 1 | - |
 | webxr-hand-input | ` Hand input ` | limited | - | ✅ | ` typed ` | 13 | - |
 | webxr-hit-test | ` Hit test ` | limited | - | ✅ | ` safe `, ` typed ` | 13 | - |
-| webxr-layers | ` Layers (WebXR) ` | limited | - | ✅ | ` safe `, ` typed ` | 53 | - |
-| webxr-lighting-estimation | ` Lighting estimation ` | limited | - | ✅ | ` typed ` | 9 | - |
-| wheel-events | ` Wheel events ` | limited | - | ✅ | ` safe `, ` typed ` | 7 | - |
+| webxr-layers | ` Layers (WebXR) ` | limited | - | ✅ | ` safe `, ` typed ` | 57 | - |
+| webxr-lighting-estimation | ` Lighting estimation ` | limited | - | ✅ | ` typed ` | 10 | - |
+| wheel-events | ` Wheel events ` | limited | - | ✅ | ` safe `, ` typed ` | 14 | - |
 | wheel-events-momentum | ` Wheel events momentum ` | limited | - | ✅ | ` typed ` | 1 | - |
-| window | ` Window ` | widely | 2015 | ✅ | ` safe ` | 40 | - |
-| window-controls-overlay | ` Window Controls Overlay ` | limited | - | ✅ | ` safe `, ` typed ` | 7 | - |
-| window-management | ` Window management ` | limited | - | ✅ | ` safe `, ` typed ` | 17 | - |
+| window | ` Window ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 45 | - |
+| window-controls-overlay | ` Window Controls Overlay ` | limited | - | ✅ | ` safe `, ` typed ` | 8 | - |
+| window-management | ` Window management ` | limited | - | ✅ | ` safe `, ` typed ` | 20 | - |
 | window-management-resizing | ` Window resizing ` | limited | - | ✅ | ` safe ` | 8 | - |
 | writingsuggestions | ` writingsuggestions ` | limited | - | ✅ | ` typed ` | 1 | - |
-| xhr | ` XMLHttpRequest ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 54 | - |
+| xhr | ` XMLHttpRequest ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 69 | - |
 | xml-serializer | ` XMLSerializer ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 2 | - |
 | xpath | ` XPath ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 15 | - |
 | xslt | ` XSLT ` | limited | - | ✅ | ` safe `, ` typed ` | 9 | - |

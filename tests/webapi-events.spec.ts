@@ -1,0 +1,272 @@
+import { promises as fs } from "node:fs";
+import { ESLint } from "eslint";
+import ts from "typescript";
+import { describe, expect, it } from "vitest";
+import plugin from "../src";
+import apiDescriptors from "../src/baseline/data/descriptors.api";
+import type { EventDescriptor } from "../src/baseline/types";
+import { lintWithBaseline } from "./helpers";
+import { compatReportedUnder, reportingPolicyForCompat } from "./utils/policy";
+import { createTypedFixture, lintTypedFixture, lintTypedSource } from "./utils/typed-fixture";
+
+type GeneratedEvent = EventDescriptor & { compatKey: string };
+
+const NO_BASELINE = 0;
+const events = apiDescriptors.filter(
+  (descriptor): descriptor is GeneratedEvent => descriptor.kind === "event",
+);
+const reported = events.filter(({ featureId, compatKey }) =>
+  compatReportedUnder(featureId, compatKey, NO_BASELINE),
+);
+
+function featureIdOf(message: string) {
+  return message.match(/Feature ID: ([\w-]+)\.$/)?.[1];
+}
+
+function featuresByLine(messages: readonly { line: number; message: string }[]) {
+  const lines = new Map<number, Set<string | undefined>>();
+  for (const { line, message } of messages) {
+    const features = lines.get(line) ?? new Set();
+    lines.set(line, features.add(featureIdOf(message)));
+  }
+  return lines;
+}
+
+async function lintWithoutTypes(featureId: string, compatKey: string, code: string) {
+  const messages = await lintWithBaseline(
+    code,
+    reportingPolicyForCompat(featureId, compatKey),
+    { sourceType: "module" },
+    { includeWebApis: { preset: "auto", only: [featureId] }, includeJsBuiltins: false },
+  );
+  return messages.map(featureIdOf);
+}
+
+describe("events on global objects without type information", () => {
+  it.each([
+    ["scrollend", "api.Document.scrollend_event", "document.addEventListener('scrollend', run);"],
+    ["scrollend", "api.Document.scrollend_event", "window.addEventListener('scrollend', run);"],
+    ["scrollend", "api.Element.scrollend_event", "document.body.onscrollend = run;"],
+    [
+      "scrollend",
+      "api.Element.scrollend_event",
+      "window['document']?.documentElement?.addEventListener?.('scrollend', run);",
+    ],
+    ["beforeunload", "api.Window.beforeunload_event", "addEventListener('beforeunload', run);"],
+    ["beforeunload", "api.Window.beforeunload_event", "globalThis.onbeforeunload = run;"],
+    ["touch-events", "api.Element.touchmove_event", "document.ontouchmove = run;"],
+    [
+      "navigation",
+      "api.Navigation.navigate_event",
+      "navigation.addEventListener('navigate', run);",
+    ],
+    [
+      "notifications",
+      "api.ServiceWorkerGlobalScope.notificationclick_event",
+      "self.addEventListener('notificationclick', run);",
+    ],
+    [
+      "messageerror",
+      "api.ServiceWorkerContainer.messageerror_event",
+      "navigator.serviceWorker.onmessageerror = run;",
+    ],
+  ])("[%s] reports %s: %s", async (featureId, compatKey, code) => {
+    expect(await lintWithoutTypes(featureId, compatKey, code)).toEqual([featureId]);
+  });
+
+  it.each([
+    ["an unknown receiver", "scrollend", "el.addEventListener('scrollend', run);"],
+    [
+      "an element looked up by selector",
+      "scrollend",
+      "document.querySelector('a').onscrollend = run;",
+    ],
+    [
+      "a node that can be a custom element",
+      "scrollend",
+      "document.activeElement.onscrollend = run;",
+    ],
+    ["a property named after a global", "scrollend", "app.document.onscrollend = run;"],
+    [
+      "a shadowed global",
+      "scrollend",
+      "import document from './document.js'; document.addEventListener('scrollend', run);",
+    ],
+    [
+      "a local function",
+      "beforeunload",
+      "function addEventListener() {} addEventListener('beforeunload', run);",
+    ],
+    ["an event name from a variable", "scrollend", "document.addEventListener(type, run);"],
+    [
+      "an event name with a variable part",
+      "scrollend",
+      "document.addEventListener('scroll' + suffix, run);",
+    ],
+    ["another method", "scrollend", "document.on('scrollend', run);"],
+    ["removal", "scrollend", "document.removeEventListener('scrollend', run);"],
+    [
+      "an event the object does not hear",
+      "notifications",
+      "document.addEventListener('notificationclick', run);",
+    ],
+    [
+      "an event other scopes also hear",
+      "messageerror",
+      "self.addEventListener('messageerror', run);",
+    ],
+    ["the event label as a property", "scrollend", "document.scrollend_event;"],
+    ["a handler the object does not have", "focus-events", "document.body.onfocusin = run;"],
+    [
+      "an event of the same name in Cordova",
+      "page-lifecycle",
+      "document.addEventListener('resume', run);",
+    ],
+  ])("ignores %s", async (_reason, featureId, code) => {
+    expect(
+      await lintWithBaseline(
+        code,
+        NO_BASELINE,
+        { sourceType: "module" },
+        { includeWebApis: { preset: "auto", only: [featureId] }, includeJsBuiltins: false },
+      ),
+    ).toEqual([]);
+  });
+
+  it("covers every global that the data lists", async () => {
+    const rows = reported.flatMap(({ featureId, type, globals = [], handler }) =>
+      globals.flatMap((path) => {
+        const forms = [`${path}.addEventListener(${JSON.stringify(type)}, run);`];
+        if (handler) forms.push(`${path}.on${type} = run;`);
+        return forms.flatMap((code) => [
+          { code, featureId },
+          { code: `(function (${path.split(".")[0]}) { ${code} });`, featureId: undefined },
+        ]);
+      }),
+    );
+    expect(rows.length).toBeGreaterThan(0);
+    const eslint = new ESLint({
+      overrideConfigFile: true,
+      overrideConfig: {
+        languageOptions: { ecmaVersion: 2022, sourceType: "module" },
+        plugins: { "baseline-js": plugin as unknown as ESLint.Plugin },
+        rules: {
+          "baseline-js/use-baseline": [
+            "error",
+            {
+              available: NO_BASELINE,
+              includeWebApis: {
+                preset: "safe",
+                only: [...new Set(reported.map((e) => e.featureId))],
+              },
+            },
+          ],
+        },
+      },
+    });
+    const [result] = await eslint.lintText(rows.map(({ code }) => code).join("\n"));
+    const onEvents = result.messages.filter(({ message }) => message.includes(" event on "));
+    const lines = featuresByLine(onEvents);
+    const wrong = rows.filter(({ featureId }, index) => {
+      const features = lines.get(index + 1);
+      return featureId ? !features?.has(featureId) : features !== undefined;
+    });
+    expect(wrong).toEqual([]);
+  });
+});
+
+describe("events on typed receivers", () => {
+  it.each([
+    ["DOM", "lib.dom.d.ts"],
+    ["WebWorker", "lib.webworker.d.ts"],
+  ])("finds a listener on every interface that the %s library declares", async (lib) => {
+    const source = events.map(
+      ({ iface, type }, index) =>
+        `declare const value${index}: ${iface}; value${index}.addEventListener(${JSON.stringify(type)}, () => {});`,
+    );
+    const fixture = await createTypedFixture(source.join("\n"), { lib: ["ES2023", lib] });
+    try {
+      const program = ts.createProgram([fixture.samplePath], fixture.compilerOptions);
+      const file = program.getSourceFile(fixture.samplePath);
+      const undeclared = new Set(
+        ts
+          .getPreEmitDiagnostics(program, file)
+          .map(({ start = 0 }) => file?.getLineAndCharacterOfPosition(start).line),
+      );
+      const declared = events
+        .map((event, index) => ({ event, line: index + 1 }))
+        .filter(({ line }) => !undeclared.has(line - 1));
+      expect(declared.length).toBeGreaterThan(0);
+
+      const messages = await lintTypedFixture(fixture, {
+        available: NO_BASELINE,
+        includeWebApis: {
+          preset: "type-aware",
+          only: [...new Set(events.map((e) => e.featureId))],
+        },
+      });
+      const lines = featuresByLine(messages);
+      const missing = declared.filter(
+        ({ event, line }) => reported.includes(event) && !lines.get(line)?.has(event.featureId),
+      );
+      expect(missing).toEqual([]);
+    } finally {
+      await fs.rm(fixture.root, { recursive: true, force: true });
+    }
+  });
+
+  it("uses the closest interface that receives the event", async () => {
+    const source = `
+      declare const video: HTMLVideoElement;
+      video.addEventListener("error", () => {});
+      document.body.addEventListener("error", () => {});
+    `;
+    const lines = async (...only: string[]) => {
+      const messages = await lintTypedSource(source, {
+        available: NO_BASELINE,
+        includeWebApis: { preset: "type-aware", only },
+      });
+      return messages
+        .filter(({ message }) => message.includes("'error' event"))
+        .map(({ line, message }) => [line, featureIdOf(message)]);
+    };
+    expect(await lines("video")).toEqual([[3, "video"]]);
+    expect(await lines("dom")).toEqual([[4, "dom"]]);
+  });
+
+  it("does not take `self` for a window when workers hear the same event", async () => {
+    const messages = await lintTypedSource(
+      `
+        window.addEventListener("message", () => {});
+        self.addEventListener("message", () => {});
+        self.addEventListener("hashchange", () => {});
+      `,
+      {
+        available: NO_BASELINE,
+        includeWebApis: { preset: "type-aware", only: ["postmessage", "hashchange"] },
+      },
+    );
+    expect(messages.map(({ line, message }) => [line, featureIdOf(message)])).toEqual([
+      [2, "postmessage"],
+      [4, "hashchange"],
+    ]);
+  });
+
+  it("keeps types out of the check when Web API types are off", async () => {
+    const messages = await lintTypedSource(
+      `
+        declare var list: HTMLUListElement;
+        list.addEventListener("scrollend", () => {});
+        document.addEventListener("scrollend", () => {});
+      `,
+      {
+        available: NO_BASELINE,
+        includeWebApis: { preset: "safe", only: ["scrollend"] },
+        includeJsBuiltins: { preset: "type-aware" },
+      },
+    );
+    expect(messages.map(({ line, message }) => [line, featureIdOf(message)])).toEqual([
+      [4, "scrollend"],
+    ]);
+  });
+});

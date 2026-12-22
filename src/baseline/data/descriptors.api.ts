@@ -161,12 +161,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "signal"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "aborting",
+    "compatKey": "api.AbortSignal.abort_event",
+    "kind": "event",
+    "iface": "AbortSignal",
+    "type": "abort"
+  },
+  {
     "featureId": "aborting",
     "compatKey": "api.AbortSignal.abort_event",
     "kind": "instanceMember",
     "iface": "AbortSignal",
-    "prop": "abort_event"
+    "prop": "onabort"
   },
   {
     "featureId": "aborting",
@@ -1976,12 +1982,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "Audio"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "audio",
+    "compatKey": "api.HTMLMediaElement.abort_event",
+    "kind": "event",
+    "iface": "HTMLMediaElement",
+    "type": "abort"
+  },
+  {
     "featureId": "audio",
     "compatKey": "api.HTMLMediaElement.abort_event",
     "kind": "instanceMember",
     "iface": "HTMLMediaElement",
-    "prop": "abort_event"
+    "prop": "onabort"
   },
   {
     "featureId": "audio",
@@ -2005,20 +2017,32 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "canPlayType"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "audio",
+    "compatKey": "api.HTMLMediaElement.canplay_event",
+    "kind": "event",
+    "iface": "HTMLMediaElement",
+    "type": "canplay"
+  },
+  {
     "featureId": "audio",
     "compatKey": "api.HTMLMediaElement.canplay_event",
     "kind": "instanceMember",
     "iface": "HTMLMediaElement",
-    "prop": "canplay_event"
+    "prop": "oncanplay"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "audio",
+    "compatKey": "api.HTMLMediaElement.canplaythrough_event",
+    "kind": "event",
+    "iface": "HTMLMediaElement",
+    "type": "canplaythrough"
+  },
+  {
     "featureId": "audio",
     "compatKey": "api.HTMLMediaElement.canplaythrough_event",
     "kind": "instanceMember",
     "iface": "HTMLMediaElement",
-    "prop": "canplaythrough_event"
+    "prop": "oncanplaythrough"
   },
   {
     "featureId": "audio",
@@ -2070,20 +2094,32 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "duration"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "audio",
+    "compatKey": "api.HTMLMediaElement.durationchange_event",
+    "kind": "event",
+    "iface": "HTMLMediaElement",
+    "type": "durationchange"
+  },
+  {
     "featureId": "audio",
     "compatKey": "api.HTMLMediaElement.durationchange_event",
     "kind": "instanceMember",
     "iface": "HTMLMediaElement",
-    "prop": "durationchange_event"
+    "prop": "ondurationchange"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "audio",
+    "compatKey": "api.HTMLMediaElement.emptied_event",
+    "kind": "event",
+    "iface": "HTMLMediaElement",
+    "type": "emptied"
+  },
+  {
     "featureId": "audio",
     "compatKey": "api.HTMLMediaElement.emptied_event",
     "kind": "instanceMember",
     "iface": "HTMLMediaElement",
-    "prop": "emptied_event"
+    "prop": "onemptied"
   },
   {
     "featureId": "audio",
@@ -2093,12 +2129,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "ended"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "audio",
+    "compatKey": "api.HTMLMediaElement.ended_event",
+    "kind": "event",
+    "iface": "HTMLMediaElement",
+    "type": "ended"
+  },
+  {
     "featureId": "audio",
     "compatKey": "api.HTMLMediaElement.ended_event",
     "kind": "instanceMember",
     "iface": "HTMLMediaElement",
-    "prop": "ended_event"
+    "prop": "onended"
   },
   {
     "featureId": "audio",
@@ -2108,12 +2150,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "error"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "audio",
+    "compatKey": "api.HTMLMediaElement.error_event",
+    "kind": "event",
+    "iface": "HTMLMediaElement",
+    "type": "error"
+  },
+  {
     "featureId": "audio",
     "compatKey": "api.HTMLMediaElement.error_event",
     "kind": "instanceMember",
     "iface": "HTMLMediaElement",
-    "prop": "error_event"
+    "prop": "onerror"
   },
   {
     "featureId": "audio",
@@ -2123,28 +2171,46 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "load"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "audio",
+    "compatKey": "api.HTMLMediaElement.loadeddata_event",
+    "kind": "event",
+    "iface": "HTMLMediaElement",
+    "type": "loadeddata"
+  },
+  {
     "featureId": "audio",
     "compatKey": "api.HTMLMediaElement.loadeddata_event",
     "kind": "instanceMember",
     "iface": "HTMLMediaElement",
-    "prop": "loadeddata_event"
+    "prop": "onloadeddata"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "audio",
+    "compatKey": "api.HTMLMediaElement.loadedmetadata_event",
+    "kind": "event",
+    "iface": "HTMLMediaElement",
+    "type": "loadedmetadata"
+  },
+  {
     "featureId": "audio",
     "compatKey": "api.HTMLMediaElement.loadedmetadata_event",
     "kind": "instanceMember",
     "iface": "HTMLMediaElement",
-    "prop": "loadedmetadata_event"
+    "prop": "onloadedmetadata"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "audio",
+    "compatKey": "api.HTMLMediaElement.loadstart_event",
+    "kind": "event",
+    "iface": "HTMLMediaElement",
+    "type": "loadstart"
+  },
+  {
     "featureId": "audio",
     "compatKey": "api.HTMLMediaElement.loadstart_event",
     "kind": "instanceMember",
     "iface": "HTMLMediaElement",
-    "prop": "loadstart_event"
+    "prop": "onloadstart"
   },
   {
     "featureId": "audio",
@@ -2175,12 +2241,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "pause"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "audio",
+    "compatKey": "api.HTMLMediaElement.pause_event",
+    "kind": "event",
+    "iface": "HTMLMediaElement",
+    "type": "pause"
+  },
+  {
     "featureId": "audio",
     "compatKey": "api.HTMLMediaElement.pause_event",
     "kind": "instanceMember",
     "iface": "HTMLMediaElement",
-    "prop": "pause_event"
+    "prop": "onpause"
   },
   {
     "featureId": "audio",
@@ -2197,12 +2269,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "play"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "audio",
+    "compatKey": "api.HTMLMediaElement.play_event",
+    "kind": "event",
+    "iface": "HTMLMediaElement",
+    "type": "play"
+  },
+  {
     "featureId": "audio",
     "compatKey": "api.HTMLMediaElement.play_event",
     "kind": "instanceMember",
     "iface": "HTMLMediaElement",
-    "prop": "play_event"
+    "prop": "onplay"
   },
   {
     "featureId": "audio",
@@ -2219,12 +2297,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "played"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "audio",
+    "compatKey": "api.HTMLMediaElement.playing_event",
+    "kind": "event",
+    "iface": "HTMLMediaElement",
+    "type": "playing"
+  },
+  {
     "featureId": "audio",
     "compatKey": "api.HTMLMediaElement.playing_event",
     "kind": "instanceMember",
     "iface": "HTMLMediaElement",
-    "prop": "playing_event"
+    "prop": "onplaying"
   },
   {
     "featureId": "audio",
@@ -2234,20 +2318,32 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "preload"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "audio",
+    "compatKey": "api.HTMLMediaElement.progress_event",
+    "kind": "event",
+    "iface": "HTMLMediaElement",
+    "type": "progress"
+  },
+  {
     "featureId": "audio",
     "compatKey": "api.HTMLMediaElement.progress_event",
     "kind": "instanceMember",
     "iface": "HTMLMediaElement",
-    "prop": "progress_event"
+    "prop": "onprogress"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "audio",
+    "compatKey": "api.HTMLMediaElement.ratechange_event",
+    "kind": "event",
+    "iface": "HTMLMediaElement",
+    "type": "ratechange"
+  },
+  {
     "featureId": "audio",
     "compatKey": "api.HTMLMediaElement.ratechange_event",
     "kind": "instanceMember",
     "iface": "HTMLMediaElement",
-    "prop": "ratechange_event"
+    "prop": "onratechange"
   },
   {
     "featureId": "audio",
@@ -2264,12 +2360,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "seekable"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "audio",
+    "compatKey": "api.HTMLMediaElement.seeked_event",
+    "kind": "event",
+    "iface": "HTMLMediaElement",
+    "type": "seeked"
+  },
+  {
     "featureId": "audio",
     "compatKey": "api.HTMLMediaElement.seeked_event",
     "kind": "instanceMember",
     "iface": "HTMLMediaElement",
-    "prop": "seeked_event"
+    "prop": "onseeked"
   },
   {
     "featureId": "audio",
@@ -2279,12 +2381,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "seeking"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "audio",
+    "compatKey": "api.HTMLMediaElement.seeking_event",
+    "kind": "event",
+    "iface": "HTMLMediaElement",
+    "type": "seeking"
+  },
+  {
     "featureId": "audio",
     "compatKey": "api.HTMLMediaElement.seeking_event",
     "kind": "instanceMember",
     "iface": "HTMLMediaElement",
-    "prop": "seeking_event"
+    "prop": "onseeking"
   },
   {
     "featureId": "audio",
@@ -2294,44 +2402,74 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "src"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "audio",
+    "compatKey": "api.HTMLMediaElement.stalled_event",
+    "kind": "event",
+    "iface": "HTMLMediaElement",
+    "type": "stalled"
+  },
+  {
     "featureId": "audio",
     "compatKey": "api.HTMLMediaElement.stalled_event",
     "kind": "instanceMember",
     "iface": "HTMLMediaElement",
-    "prop": "stalled_event"
+    "prop": "onstalled"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "audio",
+    "compatKey": "api.HTMLMediaElement.suspend_event",
+    "kind": "event",
+    "iface": "HTMLMediaElement",
+    "type": "suspend"
+  },
+  {
     "featureId": "audio",
     "compatKey": "api.HTMLMediaElement.suspend_event",
     "kind": "instanceMember",
     "iface": "HTMLMediaElement",
-    "prop": "suspend_event"
+    "prop": "onsuspend"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "audio",
+    "compatKey": "api.HTMLMediaElement.timeupdate_event",
+    "kind": "event",
+    "iface": "HTMLMediaElement",
+    "type": "timeupdate"
+  },
+  {
     "featureId": "audio",
     "compatKey": "api.HTMLMediaElement.timeupdate_event",
     "kind": "instanceMember",
     "iface": "HTMLMediaElement",
-    "prop": "timeupdate_event"
+    "prop": "ontimeupdate"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "audio",
+    "compatKey": "api.HTMLMediaElement.volumechange_event",
+    "kind": "event",
+    "iface": "HTMLMediaElement",
+    "type": "volumechange"
+  },
+  {
     "featureId": "audio",
     "compatKey": "api.HTMLMediaElement.volumechange_event",
     "kind": "instanceMember",
     "iface": "HTMLMediaElement",
-    "prop": "volumechange_event"
+    "prop": "onvolumechange"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "audio",
+    "compatKey": "api.HTMLMediaElement.waiting_event",
+    "kind": "event",
+    "iface": "HTMLMediaElement",
+    "type": "waiting"
+  },
+  {
     "featureId": "audio",
     "compatKey": "api.HTMLMediaElement.waiting_event",
     "kind": "instanceMember",
     "iface": "HTMLMediaElement",
-    "prop": "waiting_event"
+    "prop": "onwaiting"
   },
   {
     "featureId": "audio-session",
@@ -2383,20 +2521,32 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "language"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "audio-video-tracks",
+    "compatKey": "api.AudioTrackList.addtrack_event",
+    "kind": "event",
+    "iface": "AudioTrackList",
+    "type": "addtrack"
+  },
+  {
     "featureId": "audio-video-tracks",
     "compatKey": "api.AudioTrackList.addtrack_event",
     "kind": "instanceMember",
     "iface": "AudioTrackList",
-    "prop": "addtrack_event"
+    "prop": "onaddtrack"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "audio-video-tracks",
+    "compatKey": "api.AudioTrackList.change_event",
+    "kind": "event",
+    "iface": "AudioTrackList",
+    "type": "change"
+  },
+  {
     "featureId": "audio-video-tracks",
     "compatKey": "api.AudioTrackList.change_event",
     "kind": "instanceMember",
     "iface": "AudioTrackList",
-    "prop": "change_event"
+    "prop": "onchange"
   },
   {
     "featureId": "audio-video-tracks",
@@ -2413,12 +2563,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "length"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "audio-video-tracks",
+    "compatKey": "api.AudioTrackList.removetrack_event",
+    "kind": "event",
+    "iface": "AudioTrackList",
+    "type": "removetrack"
+  },
+  {
     "featureId": "audio-video-tracks",
     "compatKey": "api.AudioTrackList.removetrack_event",
     "kind": "instanceMember",
     "iface": "AudioTrackList",
-    "prop": "removetrack_event"
+    "prop": "onremovetrack"
   },
   {
     "featureId": "audio-video-tracks",
@@ -2470,20 +2626,32 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "selected"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "audio-video-tracks",
+    "compatKey": "api.VideoTrackList.addtrack_event",
+    "kind": "event",
+    "iface": "VideoTrackList",
+    "type": "addtrack"
+  },
+  {
     "featureId": "audio-video-tracks",
     "compatKey": "api.VideoTrackList.addtrack_event",
     "kind": "instanceMember",
     "iface": "VideoTrackList",
-    "prop": "addtrack_event"
+    "prop": "onaddtrack"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "audio-video-tracks",
+    "compatKey": "api.VideoTrackList.change_event",
+    "kind": "event",
+    "iface": "VideoTrackList",
+    "type": "change"
+  },
+  {
     "featureId": "audio-video-tracks",
     "compatKey": "api.VideoTrackList.change_event",
     "kind": "instanceMember",
     "iface": "VideoTrackList",
-    "prop": "change_event"
+    "prop": "onchange"
   },
   {
     "featureId": "audio-video-tracks",
@@ -2500,12 +2668,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "length"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "audio-video-tracks",
+    "compatKey": "api.VideoTrackList.removetrack_event",
+    "kind": "event",
+    "iface": "VideoTrackList",
+    "type": "removetrack"
+  },
+  {
     "featureId": "audio-video-tracks",
     "compatKey": "api.VideoTrackList.removetrack_event",
     "kind": "instanceMember",
     "iface": "VideoTrackList",
-    "prop": "removetrack_event"
+    "prop": "onremovetrack"
   },
   {
     "featureId": "audio-video-tracks",
@@ -2575,12 +2749,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "port"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "audio-worklet",
+    "compatKey": "api.AudioWorkletNode.processorerror_event",
+    "kind": "event",
+    "iface": "AudioWorkletNode",
+    "type": "processorerror"
+  },
+  {
     "featureId": "audio-worklet",
     "compatKey": "api.AudioWorkletNode.processorerror_event",
     "kind": "instanceMember",
     "iface": "AudioWorkletNode",
-    "prop": "processorerror_event"
+    "prop": "onprocessorerror"
   },
   {
     "featureId": "audio-worklet",
@@ -2861,12 +3041,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "matchAll"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "background-fetch",
+    "compatKey": "api.BackgroundFetchRegistration.progress_event",
+    "kind": "event",
+    "iface": "BackgroundFetchRegistration",
+    "type": "progress"
+  },
+  {
     "featureId": "background-fetch",
     "compatKey": "api.BackgroundFetchRegistration.progress_event",
     "kind": "instanceMember",
     "iface": "BackgroundFetchRegistration",
-    "prop": "progress_event"
+    "prop": "onprogress"
   },
   {
     "featureId": "background-fetch",
@@ -2910,36 +3096,80 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "updateUI"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "background-fetch",
+    "compatKey": "api.ServiceWorkerGlobalScope.backgroundfetchabort_event",
+    "kind": "event",
+    "iface": "ServiceWorkerGlobalScope",
+    "type": "backgroundfetchabort",
+    "globals": [
+      "self"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
     "featureId": "background-fetch",
     "compatKey": "api.ServiceWorkerGlobalScope.backgroundfetchabort_event",
     "kind": "instanceMember",
     "iface": "ServiceWorkerGlobalScope",
-    "prop": "backgroundfetchabort_event"
+    "prop": "onbackgroundfetchabort"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "background-fetch",
+    "compatKey": "api.ServiceWorkerGlobalScope.backgroundfetchclick_event",
+    "kind": "event",
+    "iface": "ServiceWorkerGlobalScope",
+    "type": "backgroundfetchclick",
+    "globals": [
+      "self"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
     "featureId": "background-fetch",
     "compatKey": "api.ServiceWorkerGlobalScope.backgroundfetchclick_event",
     "kind": "instanceMember",
     "iface": "ServiceWorkerGlobalScope",
-    "prop": "backgroundfetchclick_event"
+    "prop": "onbackgroundfetchclick"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "background-fetch",
+    "compatKey": "api.ServiceWorkerGlobalScope.backgroundfetchfail_event",
+    "kind": "event",
+    "iface": "ServiceWorkerGlobalScope",
+    "type": "backgroundfetchfail",
+    "globals": [
+      "self"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
     "featureId": "background-fetch",
     "compatKey": "api.ServiceWorkerGlobalScope.backgroundfetchfail_event",
     "kind": "instanceMember",
     "iface": "ServiceWorkerGlobalScope",
-    "prop": "backgroundfetchfail_event"
+    "prop": "onbackgroundfetchfail"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "background-fetch",
+    "compatKey": "api.ServiceWorkerGlobalScope.backgroundfetchsuccess_event",
+    "kind": "event",
+    "iface": "ServiceWorkerGlobalScope",
+    "type": "backgroundfetchsuccess",
+    "globals": [
+      "self"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
     "featureId": "background-fetch",
     "compatKey": "api.ServiceWorkerGlobalScope.backgroundfetchsuccess_event",
     "kind": "instanceMember",
     "iface": "ServiceWorkerGlobalScope",
-    "prop": "backgroundfetchsuccess_event"
+    "prop": "onbackgroundfetchsuccess"
   },
   {
     "featureId": "background-fetch",
@@ -2957,12 +3187,23 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "permission_background-sync"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "background-sync",
+    "compatKey": "api.ServiceWorkerGlobalScope.sync_event",
+    "kind": "event",
+    "iface": "ServiceWorkerGlobalScope",
+    "type": "sync",
+    "globals": [
+      "self"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
     "featureId": "background-sync",
     "compatKey": "api.ServiceWorkerGlobalScope.sync_event",
     "kind": "instanceMember",
     "iface": "ServiceWorkerGlobalScope",
-    "prop": "sync_event"
+    "prop": "onsync"
   },
   {
     "featureId": "background-sync",
@@ -3153,20 +3394,32 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "chargingTime"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "battery",
+    "compatKey": "api.BatteryManager.chargingchange_event",
+    "kind": "event",
+    "iface": "BatteryManager",
+    "type": "chargingchange"
+  },
+  {
     "featureId": "battery",
     "compatKey": "api.BatteryManager.chargingchange_event",
     "kind": "instanceMember",
     "iface": "BatteryManager",
-    "prop": "chargingchange_event"
+    "prop": "onchargingchange"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "battery",
+    "compatKey": "api.BatteryManager.chargingtimechange_event",
+    "kind": "event",
+    "iface": "BatteryManager",
+    "type": "chargingtimechange"
+  },
+  {
     "featureId": "battery",
     "compatKey": "api.BatteryManager.chargingtimechange_event",
     "kind": "instanceMember",
     "iface": "BatteryManager",
-    "prop": "chargingtimechange_event"
+    "prop": "onchargingtimechange"
   },
   {
     "featureId": "battery",
@@ -3176,12 +3429,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "dischargingTime"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "battery",
+    "compatKey": "api.BatteryManager.dischargingtimechange_event",
+    "kind": "event",
+    "iface": "BatteryManager",
+    "type": "dischargingtimechange"
+  },
+  {
     "featureId": "battery",
     "compatKey": "api.BatteryManager.dischargingtimechange_event",
     "kind": "instanceMember",
     "iface": "BatteryManager",
-    "prop": "dischargingtimechange_event"
+    "prop": "ondischargingtimechange"
   },
   {
     "featureId": "battery",
@@ -3191,12 +3450,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "level"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "battery",
+    "compatKey": "api.BatteryManager.levelchange_event",
+    "kind": "event",
+    "iface": "BatteryManager",
+    "type": "levelchange"
+  },
+  {
     "featureId": "battery",
     "compatKey": "api.BatteryManager.levelchange_event",
     "kind": "instanceMember",
     "iface": "BatteryManager",
-    "prop": "levelchange_event"
+    "prop": "onlevelchange"
   },
   {
     "requiresLibraryDeclaration": true,
@@ -3252,16 +3517,42 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   {
     "featureId": "beforeinstallprompt",
     "compatKey": "api.Window.appinstalled_event",
-    "kind": "member",
-    "base": "window",
-    "prop": "appinstalled_event"
+    "kind": "event",
+    "iface": "Window",
+    "type": "appinstalled",
+    "globals": [
+      "self",
+      "window"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
+    "featureId": "beforeinstallprompt",
+    "compatKey": "api.Window.appinstalled_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "onappinstalled"
   },
   {
     "featureId": "beforeinstallprompt",
     "compatKey": "api.Window.beforeinstallprompt_event",
-    "kind": "member",
-    "base": "window",
-    "prop": "beforeinstallprompt_event"
+    "kind": "event",
+    "iface": "Window",
+    "type": "beforeinstallprompt",
+    "globals": [
+      "self",
+      "window"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
+    "featureId": "beforeinstallprompt",
+    "compatKey": "api.Window.beforeinstallprompt_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "onbeforeinstallprompt"
   },
   {
     "requiresLibraryDeclaration": true,
@@ -3274,9 +3565,22 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   {
     "featureId": "beforeunload",
     "compatKey": "api.Window.beforeunload_event",
-    "kind": "member",
-    "base": "window",
-    "prop": "beforeunload_event"
+    "kind": "event",
+    "iface": "Window",
+    "type": "beforeunload",
+    "globals": [
+      "self",
+      "window"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
+    "featureId": "beforeunload",
+    "compatKey": "api.Window.beforeunload_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "onbeforeunload"
   },
   {
     "featureId": "bfcache-blocking-reasons",
@@ -3383,20 +3687,32 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "close"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "broadcast-channel",
+    "compatKey": "api.BroadcastChannel.message_event",
+    "kind": "event",
+    "iface": "BroadcastChannel",
+    "type": "message"
+  },
+  {
     "featureId": "broadcast-channel",
     "compatKey": "api.BroadcastChannel.message_event",
     "kind": "instanceMember",
     "iface": "BroadcastChannel",
-    "prop": "message_event"
+    "prop": "onmessage"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "broadcast-channel",
+    "compatKey": "api.BroadcastChannel.messageerror_event",
+    "kind": "event",
+    "iface": "BroadcastChannel",
+    "type": "messageerror"
+  },
+  {
     "featureId": "broadcast-channel",
     "compatKey": "api.BroadcastChannel.messageerror_event",
     "kind": "instanceMember",
     "iface": "BroadcastChannel",
-    "prop": "messageerror_event"
+    "prop": "onmessageerror"
   },
   {
     "featureId": "broadcast-channel",
@@ -4238,36 +4554,60 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "isContextLost"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "canvas-context-lost",
+    "compatKey": "api.HTMLCanvasElement.contextlost_event",
+    "kind": "event",
+    "iface": "HTMLCanvasElement",
+    "type": "contextlost"
+  },
+  {
     "featureId": "canvas-context-lost",
     "compatKey": "api.HTMLCanvasElement.contextlost_event",
     "kind": "instanceMember",
     "iface": "HTMLCanvasElement",
-    "prop": "contextlost_event"
+    "prop": "oncontextlost"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "canvas-context-lost",
+    "compatKey": "api.HTMLCanvasElement.contextrestored_event",
+    "kind": "event",
+    "iface": "HTMLCanvasElement",
+    "type": "contextrestored"
+  },
+  {
     "featureId": "canvas-context-lost",
     "compatKey": "api.HTMLCanvasElement.contextrestored_event",
     "kind": "instanceMember",
     "iface": "HTMLCanvasElement",
-    "prop": "contextrestored_event"
+    "prop": "oncontextrestored"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "canvas-context-lost",
+    "compatKey": "api.OffscreenCanvas.contextlost_event",
+    "kind": "event",
+    "iface": "OffscreenCanvas",
+    "type": "contextlost"
+  },
+  {
     "featureId": "canvas-context-lost",
     "compatKey": "api.OffscreenCanvas.contextlost_event",
     "kind": "instanceMember",
     "iface": "OffscreenCanvas",
-    "prop": "contextlost_event"
+    "prop": "oncontextlost"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "canvas-context-lost",
+    "compatKey": "api.OffscreenCanvas.contextrestored_event",
+    "kind": "event",
+    "iface": "OffscreenCanvas",
+    "type": "contextrestored"
+  },
+  {
     "featureId": "canvas-context-lost",
     "compatKey": "api.OffscreenCanvas.contextrestored_event",
     "kind": "instanceMember",
     "iface": "OffscreenCanvas",
-    "prop": "contextrestored_event"
+    "prop": "oncontextrestored"
   },
   {
     "featureId": "canvas-context-lost",
@@ -4375,12 +4715,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "content"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "canvas-html",
     "compatKey": "api.HTMLCanvasElement.elementgeometryupdate_event",
-    "kind": "instanceMember",
+    "kind": "event",
     "iface": "HTMLCanvasElement",
-    "prop": "elementgeometryupdate_event"
+    "type": "elementgeometryupdate"
   },
   {
     "requiresLibraryDeclaration": true,
@@ -4399,12 +4738,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "getElementTransform"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "canvas-html",
     "compatKey": "api.HTMLCanvasElement.paint_event",
-    "kind": "instanceMember",
+    "kind": "event",
     "iface": "HTMLCanvasElement",
-    "prop": "paint_event"
+    "type": "paint"
   },
   {
     "requiresLibraryDeclaration": true,
@@ -4506,12 +4844,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "setCaptureHandleConfig"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "capture-handle",
+    "compatKey": "api.MediaStreamTrack.capturehandlechange_event",
+    "kind": "event",
+    "iface": "MediaStreamTrack",
+    "type": "capturehandlechange"
+  },
+  {
     "featureId": "capture-handle",
     "compatKey": "api.MediaStreamTrack.capturehandlechange_event",
     "kind": "instanceMember",
     "iface": "MediaStreamTrack",
-    "prop": "capturehandlechange_event"
+    "prop": "oncapturehandlechange"
   },
   {
     "featureId": "capture-handle",
@@ -4570,12 +4914,23 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "nameList"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "change-event",
+    "compatKey": "api.HTMLElement.change_event",
+    "kind": "event",
+    "iface": "HTMLElement",
+    "type": "change",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "change-event",
     "compatKey": "api.HTMLElement.change_event",
     "kind": "instanceMember",
     "iface": "HTMLElement",
-    "prop": "change_event"
+    "prop": "onchange"
   },
   {
     "featureId": "channel-messaging",
@@ -4612,12 +4967,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "close"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "channel-messaging",
+    "compatKey": "api.MessagePort.message_event",
+    "kind": "event",
+    "iface": "MessagePort",
+    "type": "message"
+  },
+  {
     "featureId": "channel-messaging",
     "compatKey": "api.MessagePort.message_event",
     "kind": "instanceMember",
     "iface": "MessagePort",
-    "prop": "message_event"
+    "prop": "onmessage"
   },
   {
     "featureId": "channel-messaging",
@@ -4684,28 +5045,217 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "clipboardData"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "clipboard-events",
+    "compatKey": "api.Element.copy_event",
+    "kind": "event",
+    "iface": "Element",
+    "type": "copy",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "clipboard-events",
     "compatKey": "api.Element.copy_event",
     "kind": "instanceMember",
-    "iface": "Element",
-    "prop": "copy_event"
+    "iface": "SVGElement",
+    "prop": "oncopy"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "clipboard-events",
+    "compatKey": "api.Element.copy_event",
+    "kind": "instanceMember",
+    "iface": "HTMLElement",
+    "prop": "oncopy"
+  },
+  {
+    "featureId": "clipboard-events",
+    "compatKey": "api.Element.copy_event",
+    "kind": "instanceMember",
+    "iface": "MathMLElement",
+    "prop": "oncopy"
+  },
+  {
+    "featureId": "clipboard-events",
+    "compatKey": "api.Element.copy_event",
+    "kind": "event",
+    "iface": "Document",
+    "type": "copy",
+    "globals": [
+      "document"
+    ],
+    "handler": true
+  },
+  {
+    "featureId": "clipboard-events",
+    "compatKey": "api.Element.copy_event",
+    "kind": "instanceMember",
+    "iface": "Document",
+    "prop": "oncopy"
+  },
+  {
+    "featureId": "clipboard-events",
+    "compatKey": "api.Element.copy_event",
+    "kind": "event",
+    "iface": "Window",
+    "type": "copy",
+    "globals": [
+      "self",
+      "window"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
+    "featureId": "clipboard-events",
+    "compatKey": "api.Element.copy_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "oncopy"
+  },
+  {
+    "featureId": "clipboard-events",
+    "compatKey": "api.Element.cut_event",
+    "kind": "event",
+    "iface": "Element",
+    "type": "cut",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "clipboard-events",
     "compatKey": "api.Element.cut_event",
     "kind": "instanceMember",
-    "iface": "Element",
-    "prop": "cut_event"
+    "iface": "SVGElement",
+    "prop": "oncut"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "clipboard-events",
+    "compatKey": "api.Element.cut_event",
+    "kind": "instanceMember",
+    "iface": "HTMLElement",
+    "prop": "oncut"
+  },
+  {
+    "featureId": "clipboard-events",
+    "compatKey": "api.Element.cut_event",
+    "kind": "instanceMember",
+    "iface": "MathMLElement",
+    "prop": "oncut"
+  },
+  {
+    "featureId": "clipboard-events",
+    "compatKey": "api.Element.cut_event",
+    "kind": "event",
+    "iface": "Document",
+    "type": "cut",
+    "globals": [
+      "document"
+    ],
+    "handler": true
+  },
+  {
+    "featureId": "clipboard-events",
+    "compatKey": "api.Element.cut_event",
+    "kind": "instanceMember",
+    "iface": "Document",
+    "prop": "oncut"
+  },
+  {
+    "featureId": "clipboard-events",
+    "compatKey": "api.Element.cut_event",
+    "kind": "event",
+    "iface": "Window",
+    "type": "cut",
+    "globals": [
+      "self",
+      "window"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
+    "featureId": "clipboard-events",
+    "compatKey": "api.Element.cut_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "oncut"
+  },
+  {
+    "featureId": "clipboard-events",
+    "compatKey": "api.Element.paste_event",
+    "kind": "event",
+    "iface": "Element",
+    "type": "paste",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "clipboard-events",
     "compatKey": "api.Element.paste_event",
     "kind": "instanceMember",
-    "iface": "Element",
-    "prop": "paste_event"
+    "iface": "SVGElement",
+    "prop": "onpaste"
+  },
+  {
+    "featureId": "clipboard-events",
+    "compatKey": "api.Element.paste_event",
+    "kind": "instanceMember",
+    "iface": "HTMLElement",
+    "prop": "onpaste"
+  },
+  {
+    "featureId": "clipboard-events",
+    "compatKey": "api.Element.paste_event",
+    "kind": "instanceMember",
+    "iface": "MathMLElement",
+    "prop": "onpaste"
+  },
+  {
+    "featureId": "clipboard-events",
+    "compatKey": "api.Element.paste_event",
+    "kind": "event",
+    "iface": "Document",
+    "type": "paste",
+    "globals": [
+      "document"
+    ],
+    "handler": true
+  },
+  {
+    "featureId": "clipboard-events",
+    "compatKey": "api.Element.paste_event",
+    "kind": "instanceMember",
+    "iface": "Document",
+    "prop": "onpaste"
+  },
+  {
+    "featureId": "clipboard-events",
+    "compatKey": "api.Element.paste_event",
+    "kind": "event",
+    "iface": "Window",
+    "type": "paste",
+    "globals": [
+      "self",
+      "window"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
+    "featureId": "clipboard-events",
+    "compatKey": "api.Element.paste_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "onpaste"
   },
   {
     "featureId": "clipboard-supports",
@@ -4749,12 +5299,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "CloseWatcher"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "closewatcher",
+    "compatKey": "api.CloseWatcher.cancel_event",
+    "kind": "event",
+    "iface": "CloseWatcher",
+    "type": "cancel"
+  },
+  {
     "featureId": "closewatcher",
     "compatKey": "api.CloseWatcher.cancel_event",
     "kind": "instanceMember",
     "iface": "CloseWatcher",
-    "prop": "cancel_event"
+    "prop": "oncancel"
   },
   {
     "featureId": "closewatcher",
@@ -4764,12 +5320,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "close"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "closewatcher",
+    "compatKey": "api.CloseWatcher.close_event",
+    "kind": "event",
+    "iface": "CloseWatcher",
+    "type": "close"
+  },
+  {
     "featureId": "closewatcher",
     "compatKey": "api.CloseWatcher.close_event",
     "kind": "instanceMember",
     "iface": "CloseWatcher",
-    "prop": "close_event"
+    "prop": "onclose"
   },
   {
     "featureId": "closewatcher",
@@ -4806,28 +5368,37 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "data"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "composition-events",
     "compatKey": "api.Element.compositionend_event",
-    "kind": "instanceMember",
+    "kind": "event",
     "iface": "Element",
-    "prop": "compositionend_event"
+    "type": "compositionend",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ]
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "composition-events",
     "compatKey": "api.Element.compositionstart_event",
-    "kind": "instanceMember",
+    "kind": "event",
     "iface": "Element",
-    "prop": "compositionstart_event"
+    "type": "compositionstart",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ]
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "composition-events",
     "compatKey": "api.Element.compositionupdate_event",
-    "kind": "instanceMember",
+    "kind": "event",
     "iface": "Element",
-    "prop": "compositionupdate_event"
+    "type": "compositionupdate",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ]
   },
   {
     "featureId": "compression-streams",
@@ -5709,12 +6280,23 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "id"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "content-index",
+    "compatKey": "api.ServiceWorkerGlobalScope.contentdelete_event",
+    "kind": "event",
+    "iface": "ServiceWorkerGlobalScope",
+    "type": "contentdelete",
+    "globals": [
+      "self"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
     "featureId": "content-index",
     "compatKey": "api.ServiceWorkerGlobalScope.contentdelete_event",
     "kind": "instanceMember",
     "iface": "ServiceWorkerGlobalScope",
-    "prop": "contentdelete_event"
+    "prop": "oncontentdelete"
   },
   {
     "featureId": "content-index",
@@ -5737,12 +6319,15 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "skipped"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "content-visibility",
     "compatKey": "api.Element.contentvisibilityautostatechange_event",
-    "kind": "instanceMember",
+    "kind": "event",
     "iface": "Element",
-    "prop": "contentvisibilityautostatechange_event"
+    "type": "contentvisibilityautostatechange",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ]
   },
   {
     "featureId": "contenteditable",
@@ -5794,12 +6379,22 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "deleted"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "cookie-store",
+    "compatKey": "api.CookieStore.change_event",
+    "kind": "event",
+    "iface": "CookieStore",
+    "type": "change",
+    "globals": [
+      "cookieStore"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "cookie-store",
     "compatKey": "api.CookieStore.change_event",
     "kind": "instanceMember",
     "iface": "CookieStore",
-    "prop": "change_event"
+    "prop": "onchange"
   },
   {
     "featureId": "cookie-store",
@@ -5879,12 +6474,23 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "cookieStore"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "cookie-store",
+    "compatKey": "api.ServiceWorkerGlobalScope.cookiechange_event",
+    "kind": "event",
+    "iface": "ServiceWorkerGlobalScope",
+    "type": "cookiechange",
+    "globals": [
+      "self"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
     "featureId": "cookie-store",
     "compatKey": "api.ServiceWorkerGlobalScope.cookiechange_event",
     "kind": "instanceMember",
     "iface": "ServiceWorkerGlobalScope",
-    "prop": "cookiechange_event"
+    "prop": "oncookiechange"
   },
   {
     "featureId": "cookie-store",
@@ -6138,20 +6744,74 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "types"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "csp",
+    "compatKey": "api.Document.securitypolicyviolation_event",
+    "kind": "event",
+    "iface": "Document",
+    "type": "securitypolicyviolation",
+    "globals": [
+      "document"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "csp",
     "compatKey": "api.Document.securitypolicyviolation_event",
     "kind": "instanceMember",
     "iface": "Document",
-    "prop": "securitypolicyviolation_event"
+    "prop": "onsecuritypolicyviolation"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "csp",
+    "compatKey": "api.Document.securitypolicyviolation_event",
+    "kind": "event",
+    "iface": "Window",
+    "type": "securitypolicyviolation",
+    "globals": [
+      "window"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
+    "featureId": "csp",
+    "compatKey": "api.Document.securitypolicyviolation_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "onsecuritypolicyviolation"
+  },
+  {
+    "featureId": "csp",
+    "compatKey": "api.Element.securitypolicyviolation_event",
+    "kind": "event",
+    "iface": "Element",
+    "type": "securitypolicyviolation",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "csp",
     "compatKey": "api.Element.securitypolicyviolation_event",
     "kind": "instanceMember",
-    "iface": "Element",
-    "prop": "securitypolicyviolation_event"
+    "iface": "SVGElement",
+    "prop": "onsecuritypolicyviolation"
+  },
+  {
+    "featureId": "csp",
+    "compatKey": "api.Element.securitypolicyviolation_event",
+    "kind": "instanceMember",
+    "iface": "HTMLElement",
+    "prop": "onsecuritypolicyviolation"
+  },
+  {
+    "featureId": "csp",
+    "compatKey": "api.Element.securitypolicyviolation_event",
+    "kind": "instanceMember",
+    "iface": "MathMLElement",
+    "prop": "onsecuritypolicyviolation"
   },
   {
     "featureId": "csp",
@@ -6266,12 +6926,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "worker_support"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "csp",
     "compatKey": "api.WorkerGlobalScope.securitypolicyviolation_event",
-    "kind": "instanceMember",
+    "kind": "event",
     "iface": "WorkerGlobalScope",
-    "prop": "securitypolicyviolation_event"
+    "type": "securitypolicyviolation"
   },
   {
     "featureId": "css-escape",
@@ -7717,12 +8376,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "Worker"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "dedicated-workers",
+    "compatKey": "api.Worker.error_event",
+    "kind": "event",
+    "iface": "Worker",
+    "type": "error"
+  },
+  {
     "featureId": "dedicated-workers",
     "compatKey": "api.Worker.error_event",
     "kind": "instanceMember",
     "iface": "Worker",
-    "prop": "error_event"
+    "prop": "onerror"
   },
   {
     "featureId": "dedicated-workers",
@@ -7740,12 +8405,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "worker_support"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "dedicated-workers",
+    "compatKey": "api.WorkerGlobalScope.error_event",
+    "kind": "event",
+    "iface": "WorkerGlobalScope",
+    "type": "error"
+  },
+  {
     "featureId": "dedicated-workers",
     "compatKey": "api.WorkerGlobalScope.error_event",
     "kind": "instanceMember",
     "iface": "WorkerGlobalScope",
-    "prop": "error_event"
+    "prop": "onerror"
   },
   {
     "featureId": "dedicated-workers",
@@ -7769,12 +8440,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "navigator"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "dedicated-workers",
+    "compatKey": "api.WorkerGlobalScope.rejectionhandled_event",
+    "kind": "event",
+    "iface": "WorkerGlobalScope",
+    "type": "rejectionhandled"
+  },
+  {
     "featureId": "dedicated-workers",
     "compatKey": "api.WorkerGlobalScope.rejectionhandled_event",
     "kind": "instanceMember",
     "iface": "WorkerGlobalScope",
-    "prop": "rejectionhandled_event"
+    "prop": "onrejectionhandled"
   },
   {
     "featureId": "dedicated-workers",
@@ -7784,12 +8461,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "self"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "dedicated-workers",
+    "compatKey": "api.WorkerGlobalScope.unhandledrejection_event",
+    "kind": "event",
+    "iface": "WorkerGlobalScope",
+    "type": "unhandledrejection"
+  },
+  {
     "featureId": "dedicated-workers",
     "compatKey": "api.WorkerGlobalScope.unhandledrejection_event",
     "kind": "instanceMember",
     "iface": "WorkerGlobalScope",
-    "prop": "unhandledrejection_event"
+    "prop": "onunhandledrejection"
   },
   {
     "featureId": "dedicated-workers",
@@ -7883,12 +8566,23 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "open"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "details",
+    "compatKey": "api.HTMLElement.toggle_event",
+    "kind": "event",
+    "iface": "HTMLElement",
+    "type": "toggle",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "details",
     "compatKey": "api.HTMLElement.toggle_event",
     "kind": "instanceMember",
     "iface": "HTMLElement",
-    "prop": "toggle_event"
+    "prop": "ontoggle"
   },
   {
     "featureId": "details-name",
@@ -8038,31 +8732,80 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   {
     "featureId": "device-orientation-events",
     "compatKey": "api.Window.devicemotion_event",
-    "kind": "member",
-    "base": "window",
-    "prop": "devicemotion_event"
+    "kind": "event",
+    "iface": "Window",
+    "type": "devicemotion",
+    "globals": [
+      "self",
+      "window"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
+    "featureId": "device-orientation-events",
+    "compatKey": "api.Window.devicemotion_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "ondevicemotion"
   },
   {
     "featureId": "device-orientation-events",
     "compatKey": "api.Window.deviceorientation_event",
-    "kind": "member",
-    "base": "window",
-    "prop": "deviceorientation_event"
+    "kind": "event",
+    "iface": "Window",
+    "type": "deviceorientation",
+    "globals": [
+      "self",
+      "window"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
+    "featureId": "device-orientation-events",
+    "compatKey": "api.Window.deviceorientation_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "ondeviceorientation"
   },
   {
     "featureId": "device-orientation-events",
     "compatKey": "api.Window.deviceorientationabsolute_event",
-    "kind": "member",
-    "base": "window",
-    "prop": "deviceorientationabsolute_event"
+    "kind": "event",
+    "iface": "Window",
+    "type": "deviceorientationabsolute",
+    "globals": [
+      "self",
+      "window"
+    ],
+    "handler": true
   },
   {
-    "requiresLibraryDeclaration": true,
+    "ownProperty": true,
+    "featureId": "device-orientation-events",
+    "compatKey": "api.Window.deviceorientationabsolute_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "ondeviceorientationabsolute"
+  },
+  {
+    "featureId": "device-posture",
+    "compatKey": "api.DevicePosture.change_event",
+    "kind": "event",
+    "iface": "DevicePosture",
+    "type": "change",
+    "globals": [
+      "navigator.devicePosture"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "device-posture",
     "compatKey": "api.DevicePosture.change_event",
     "kind": "instanceMember",
     "iface": "DevicePosture",
-    "prop": "change_event"
+    "prop": "onchange"
   },
   {
     "featureId": "device-posture",
@@ -8086,12 +8829,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "devicePixelRatio"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "dialog",
+    "compatKey": "api.HTMLDialogElement.cancel_event",
+    "kind": "event",
+    "iface": "HTMLDialogElement",
+    "type": "cancel"
+  },
+  {
     "featureId": "dialog",
     "compatKey": "api.HTMLDialogElement.cancel_event",
     "kind": "instanceMember",
     "iface": "HTMLDialogElement",
-    "prop": "cancel_event"
+    "prop": "oncancel"
   },
   {
     "featureId": "dialog",
@@ -8101,12 +8850,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "close"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "dialog",
+    "compatKey": "api.HTMLDialogElement.close_event",
+    "kind": "event",
+    "iface": "HTMLDialogElement",
+    "type": "close"
+  },
+  {
     "featureId": "dialog",
     "compatKey": "api.HTMLDialogElement.close_event",
     "kind": "instanceMember",
     "iface": "HTMLDialogElement",
-    "prop": "close_event"
+    "prop": "onclose"
   },
   {
     "featureId": "dialog",
@@ -8269,12 +9024,22 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "vlinkColor"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "document-picture-in-picture",
+    "compatKey": "api.DocumentPictureInPicture.enter_event",
+    "kind": "event",
+    "iface": "DocumentPictureInPicture",
+    "type": "enter",
+    "globals": [
+      "documentPictureInPicture"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "document-picture-in-picture",
     "compatKey": "api.DocumentPictureInPicture.enter_event",
     "kind": "instanceMember",
     "iface": "DocumentPictureInPicture",
-    "prop": "enter_event"
+    "prop": "onenter"
   },
   {
     "featureId": "document-picture-in-picture",
@@ -8661,12 +9426,14 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "values"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "dom",
     "compatKey": "api.Document.DOMContentLoaded_event",
-    "kind": "instanceMember",
+    "kind": "event",
     "iface": "Document",
-    "prop": "DOMContentLoaded_event"
+    "type": "DOMContentLoaded",
+    "globals": [
+      "document"
+    ]
   },
   {
     "featureId": "dom",
@@ -9011,12 +9778,22 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "readyState"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "dom",
+    "compatKey": "api.Document.readystatechange_event",
+    "kind": "event",
+    "iface": "Document",
+    "type": "readystatechange",
+    "globals": [
+      "document"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "dom",
     "compatKey": "api.Document.readystatechange_event",
     "kind": "instanceMember",
     "iface": "Document",
-    "prop": "readystatechange_event"
+    "prop": "onreadystatechange"
   },
   {
     "featureId": "dom",
@@ -9585,12 +10362,23 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "namedItem"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "dom",
+    "compatKey": "api.HTMLElement.error_event",
+    "kind": "event",
+    "iface": "HTMLElement",
+    "type": "error",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "dom",
     "compatKey": "api.HTMLElement.error_event",
     "kind": "instanceMember",
     "iface": "HTMLElement",
-    "prop": "error_event"
+    "prop": "onerror"
   },
   {
     "featureId": "dom",
@@ -9607,12 +10395,23 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "innerText"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "dom",
+    "compatKey": "api.HTMLElement.load_event",
+    "kind": "event",
+    "iface": "HTMLElement",
+    "type": "load",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "dom",
     "compatKey": "api.HTMLElement.load_event",
     "kind": "instanceMember",
     "iface": "HTMLElement",
-    "prop": "load_event"
+    "prop": "onload"
   },
   {
     "featureId": "dom",
@@ -11222,28 +12021,61 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "dataTransfer"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "draganddrop",
+    "compatKey": "api.HTMLElement.drag_event",
+    "kind": "event",
+    "iface": "HTMLElement",
+    "type": "drag",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "draganddrop",
     "compatKey": "api.HTMLElement.drag_event",
     "kind": "instanceMember",
     "iface": "HTMLElement",
-    "prop": "drag_event"
+    "prop": "ondrag"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "draganddrop",
+    "compatKey": "api.HTMLElement.dragend_event",
+    "kind": "event",
+    "iface": "HTMLElement",
+    "type": "dragend",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "draganddrop",
     "compatKey": "api.HTMLElement.dragend_event",
     "kind": "instanceMember",
     "iface": "HTMLElement",
-    "prop": "dragend_event"
+    "prop": "ondragend"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "draganddrop",
+    "compatKey": "api.HTMLElement.dragenter_event",
+    "kind": "event",
+    "iface": "HTMLElement",
+    "type": "dragenter",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "draganddrop",
     "compatKey": "api.HTMLElement.dragenter_event",
     "kind": "instanceMember",
     "iface": "HTMLElement",
-    "prop": "dragenter_event"
+    "prop": "ondragenter"
   },
   {
     "featureId": "draganddrop",
@@ -11253,36 +12085,80 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "draggable"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "draganddrop",
+    "compatKey": "api.HTMLElement.dragleave_event",
+    "kind": "event",
+    "iface": "HTMLElement",
+    "type": "dragleave",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "draganddrop",
     "compatKey": "api.HTMLElement.dragleave_event",
     "kind": "instanceMember",
     "iface": "HTMLElement",
-    "prop": "dragleave_event"
+    "prop": "ondragleave"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "draganddrop",
+    "compatKey": "api.HTMLElement.dragover_event",
+    "kind": "event",
+    "iface": "HTMLElement",
+    "type": "dragover",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "draganddrop",
     "compatKey": "api.HTMLElement.dragover_event",
     "kind": "instanceMember",
     "iface": "HTMLElement",
-    "prop": "dragover_event"
+    "prop": "ondragover"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "draganddrop",
+    "compatKey": "api.HTMLElement.dragstart_event",
+    "kind": "event",
+    "iface": "HTMLElement",
+    "type": "dragstart",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "draganddrop",
     "compatKey": "api.HTMLElement.dragstart_event",
     "kind": "instanceMember",
     "iface": "HTMLElement",
-    "prop": "dragstart_event"
+    "prop": "ondragstart"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "draganddrop",
+    "compatKey": "api.HTMLElement.drop_event",
+    "kind": "event",
+    "iface": "HTMLElement",
+    "type": "drop",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "draganddrop",
     "compatKey": "api.HTMLElement.drop_event",
     "kind": "instanceMember",
     "iface": "HTMLElement",
-    "prop": "drop_event"
+    "prop": "ondrop"
   },
   {
     "featureId": "edit-context",
@@ -11332,28 +12208,46 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "characterBoundsRangeStart"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "edit-context",
+    "compatKey": "api.EditContext.characterboundsupdate_event",
+    "kind": "event",
+    "iface": "EditContext",
+    "type": "characterboundsupdate"
+  },
+  {
     "featureId": "edit-context",
     "compatKey": "api.EditContext.characterboundsupdate_event",
     "kind": "instanceMember",
     "iface": "EditContext",
-    "prop": "characterboundsupdate_event"
+    "prop": "oncharacterboundsupdate"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "edit-context",
+    "compatKey": "api.EditContext.compositionend_event",
+    "kind": "event",
+    "iface": "EditContext",
+    "type": "compositionend"
+  },
+  {
     "featureId": "edit-context",
     "compatKey": "api.EditContext.compositionend_event",
     "kind": "instanceMember",
     "iface": "EditContext",
-    "prop": "compositionend_event"
+    "prop": "oncompositionend"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "edit-context",
+    "compatKey": "api.EditContext.compositionstart_event",
+    "kind": "event",
+    "iface": "EditContext",
+    "type": "compositionstart"
+  },
+  {
     "featureId": "edit-context",
     "compatKey": "api.EditContext.compositionstart_event",
     "kind": "instanceMember",
     "iface": "EditContext",
-    "prop": "compositionstart_event"
+    "prop": "oncompositionstart"
   },
   {
     "featureId": "edit-context",
@@ -11377,20 +12271,32 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "text"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "edit-context",
+    "compatKey": "api.EditContext.textformatupdate_event",
+    "kind": "event",
+    "iface": "EditContext",
+    "type": "textformatupdate"
+  },
+  {
     "featureId": "edit-context",
     "compatKey": "api.EditContext.textformatupdate_event",
     "kind": "instanceMember",
     "iface": "EditContext",
-    "prop": "textformatupdate_event"
+    "prop": "ontextformatupdate"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "edit-context",
+    "compatKey": "api.EditContext.textupdate_event",
+    "kind": "event",
+    "iface": "EditContext",
+    "type": "textupdate"
+  },
+  {
     "featureId": "edit-context",
     "compatKey": "api.EditContext.textupdate_event",
     "kind": "instanceMember",
     "iface": "EditContext",
-    "prop": "textupdate_event"
+    "prop": "ontextupdate"
   },
   {
     "featureId": "edit-context",
@@ -11663,12 +12569,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "width"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "encrypted-media-extensions",
+    "compatKey": "api.HTMLMediaElement.encrypted_event",
+    "kind": "event",
+    "iface": "HTMLMediaElement",
+    "type": "encrypted"
+  },
+  {
     "featureId": "encrypted-media-extensions",
     "compatKey": "api.HTMLMediaElement.encrypted_event",
     "kind": "instanceMember",
     "iface": "HTMLMediaElement",
-    "prop": "encrypted_event"
+    "prop": "onencrypted"
   },
   {
     "featureId": "encrypted-media-extensions",
@@ -11685,12 +12597,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "setMediaKeys"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "encrypted-media-extensions",
+    "compatKey": "api.HTMLMediaElement.waitingforkey_event",
+    "kind": "event",
+    "iface": "HTMLMediaElement",
+    "type": "waitingforkey"
+  },
+  {
     "featureId": "encrypted-media-extensions",
     "compatKey": "api.HTMLMediaElement.waitingforkey_event",
     "kind": "instanceMember",
     "iface": "HTMLMediaElement",
-    "prop": "waitingforkey_event"
+    "prop": "onwaitingforkey"
   },
   {
     "featureId": "encrypted-media-extensions",
@@ -11768,12 +12686,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "keyStatuses"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "encrypted-media-extensions",
+    "compatKey": "api.MediaKeySession.keystatuseschange_event",
+    "kind": "event",
+    "iface": "MediaKeySession",
+    "type": "keystatuseschange"
+  },
+  {
     "featureId": "encrypted-media-extensions",
     "compatKey": "api.MediaKeySession.keystatuseschange_event",
     "kind": "instanceMember",
     "iface": "MediaKeySession",
-    "prop": "keystatuseschange_event"
+    "prop": "onkeystatuseschange"
   },
   {
     "featureId": "encrypted-media-extensions",
@@ -11783,12 +12707,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "load"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "encrypted-media-extensions",
+    "compatKey": "api.MediaKeySession.message_event",
+    "kind": "event",
+    "iface": "MediaKeySession",
+    "type": "message"
+  },
+  {
     "featureId": "encrypted-media-extensions",
     "compatKey": "api.MediaKeySession.message_event",
     "kind": "instanceMember",
     "iface": "MediaKeySession",
-    "prop": "message_event"
+    "prop": "onmessage"
   },
   {
     "featureId": "encrypted-media-extensions",
@@ -13073,12 +14003,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "abort"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "file",
+    "compatKey": "api.FileReader.abort_event",
+    "kind": "event",
+    "iface": "FileReader",
+    "type": "abort"
+  },
+  {
     "featureId": "file",
     "compatKey": "api.FileReader.abort_event",
     "kind": "instanceMember",
     "iface": "FileReader",
-    "prop": "abort_event"
+    "prop": "onabort"
   },
   {
     "featureId": "file",
@@ -13088,44 +14024,74 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "error"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "file",
+    "compatKey": "api.FileReader.error_event",
+    "kind": "event",
+    "iface": "FileReader",
+    "type": "error"
+  },
+  {
     "featureId": "file",
     "compatKey": "api.FileReader.error_event",
     "kind": "instanceMember",
     "iface": "FileReader",
-    "prop": "error_event"
+    "prop": "onerror"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "file",
+    "compatKey": "api.FileReader.load_event",
+    "kind": "event",
+    "iface": "FileReader",
+    "type": "load"
+  },
+  {
     "featureId": "file",
     "compatKey": "api.FileReader.load_event",
     "kind": "instanceMember",
     "iface": "FileReader",
-    "prop": "load_event"
+    "prop": "onload"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "file",
+    "compatKey": "api.FileReader.loadend_event",
+    "kind": "event",
+    "iface": "FileReader",
+    "type": "loadend"
+  },
+  {
     "featureId": "file",
     "compatKey": "api.FileReader.loadend_event",
     "kind": "instanceMember",
     "iface": "FileReader",
-    "prop": "loadend_event"
+    "prop": "onloadend"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "file",
+    "compatKey": "api.FileReader.loadstart_event",
+    "kind": "event",
+    "iface": "FileReader",
+    "type": "loadstart"
+  },
+  {
     "featureId": "file",
     "compatKey": "api.FileReader.loadstart_event",
     "kind": "instanceMember",
     "iface": "FileReader",
-    "prop": "loadstart_event"
+    "prop": "onloadstart"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "file",
+    "compatKey": "api.FileReader.progress_event",
+    "kind": "event",
+    "iface": "FileReader",
+    "type": "progress"
+  },
+  {
     "featureId": "file",
     "compatKey": "api.FileReader.progress_event",
     "kind": "instanceMember",
     "iface": "FileReader",
-    "prop": "progress_event"
+    "prop": "onprogress"
   },
   {
     "featureId": "file",
@@ -13308,36 +14274,128 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "showSaveFilePicker"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "focus-events",
+    "compatKey": "api.Element.blur_event",
+    "kind": "event",
+    "iface": "Element",
+    "type": "blur",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "focus-events",
     "compatKey": "api.Element.blur_event",
     "kind": "instanceMember",
-    "iface": "Element",
-    "prop": "blur_event"
+    "iface": "SVGElement",
+    "prop": "onblur"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "focus-events",
+    "compatKey": "api.Element.blur_event",
+    "kind": "instanceMember",
+    "iface": "HTMLElement",
+    "prop": "onblur"
+  },
+  {
+    "featureId": "focus-events",
+    "compatKey": "api.Element.blur_event",
+    "kind": "instanceMember",
+    "iface": "MathMLElement",
+    "prop": "onblur"
+  },
+  {
+    "featureId": "focus-events",
+    "compatKey": "api.Element.blur_event",
+    "kind": "event",
+    "iface": "Document",
+    "type": "blur",
+    "globals": [
+      "document"
+    ],
+    "handler": true
+  },
+  {
+    "featureId": "focus-events",
+    "compatKey": "api.Element.blur_event",
+    "kind": "instanceMember",
+    "iface": "Document",
+    "prop": "onblur"
+  },
+  {
+    "featureId": "focus-events",
+    "compatKey": "api.Element.focus_event",
+    "kind": "event",
+    "iface": "Element",
+    "type": "focus",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "focus-events",
     "compatKey": "api.Element.focus_event",
     "kind": "instanceMember",
-    "iface": "Element",
-    "prop": "focus_event"
+    "iface": "SVGElement",
+    "prop": "onfocus"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "focus-events",
+    "compatKey": "api.Element.focus_event",
+    "kind": "instanceMember",
+    "iface": "HTMLElement",
+    "prop": "onfocus"
+  },
+  {
+    "featureId": "focus-events",
+    "compatKey": "api.Element.focus_event",
+    "kind": "instanceMember",
+    "iface": "MathMLElement",
+    "prop": "onfocus"
+  },
+  {
+    "featureId": "focus-events",
+    "compatKey": "api.Element.focus_event",
+    "kind": "event",
+    "iface": "Document",
+    "type": "focus",
+    "globals": [
+      "document"
+    ],
+    "handler": true
+  },
+  {
+    "featureId": "focus-events",
+    "compatKey": "api.Element.focus_event",
+    "kind": "instanceMember",
+    "iface": "Document",
+    "prop": "onfocus"
+  },
+  {
     "featureId": "focus-events",
     "compatKey": "api.Element.focusin_event",
-    "kind": "instanceMember",
+    "kind": "event",
     "iface": "Element",
-    "prop": "focusin_event"
+    "type": "focusin",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ]
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "focus-events",
     "compatKey": "api.Element.focusout_event",
-    "kind": "instanceMember",
+    "kind": "event",
     "iface": "Element",
-    "prop": "focusout_event"
+    "type": "focusout",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ]
   },
   {
     "featureId": "focus-events",
@@ -13582,28 +14640,58 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "load"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "font-loading",
+    "compatKey": "api.FontFaceSet.loading_event",
+    "kind": "event",
+    "iface": "FontFaceSet",
+    "type": "loading",
+    "globals": [
+      "document.fonts"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "font-loading",
     "compatKey": "api.FontFaceSet.loading_event",
     "kind": "instanceMember",
     "iface": "FontFaceSet",
-    "prop": "loading_event"
+    "prop": "onloading"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "font-loading",
+    "compatKey": "api.FontFaceSet.loadingdone_event",
+    "kind": "event",
+    "iface": "FontFaceSet",
+    "type": "loadingdone",
+    "globals": [
+      "document.fonts"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "font-loading",
     "compatKey": "api.FontFaceSet.loadingdone_event",
     "kind": "instanceMember",
     "iface": "FontFaceSet",
-    "prop": "loadingdone_event"
+    "prop": "onloadingdone"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "font-loading",
+    "compatKey": "api.FontFaceSet.loadingerror_event",
+    "kind": "event",
+    "iface": "FontFaceSet",
+    "type": "loadingerror",
+    "globals": [
+      "document.fonts"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "font-loading",
     "compatKey": "api.FontFaceSet.loadingerror_event",
     "kind": "instanceMember",
     "iface": "FontFaceSet",
-    "prop": "loadingerror_event"
+    "prop": "onloadingerror"
   },
   {
     "featureId": "font-loading",
@@ -13914,12 +15002,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "enctype"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "form",
+    "compatKey": "api.HTMLFormElement.formdata_event",
+    "kind": "event",
+    "iface": "HTMLFormElement",
+    "type": "formdata"
+  },
+  {
     "featureId": "form",
     "compatKey": "api.HTMLFormElement.formdata_event",
     "kind": "instanceMember",
     "iface": "HTMLFormElement",
-    "prop": "formdata_event"
+    "prop": "onformdata"
   },
   {
     "featureId": "form",
@@ -13978,12 +15072,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "reset"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "form",
+    "compatKey": "api.HTMLFormElement.reset_event",
+    "kind": "event",
+    "iface": "HTMLFormElement",
+    "type": "reset"
+  },
+  {
     "featureId": "form",
     "compatKey": "api.HTMLFormElement.reset_event",
     "kind": "instanceMember",
     "iface": "HTMLFormElement",
-    "prop": "reset_event"
+    "prop": "onreset"
   },
   {
     "featureId": "form",
@@ -13993,12 +15093,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "submit"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "form",
+    "compatKey": "api.HTMLFormElement.submit_event",
+    "kind": "event",
+    "iface": "HTMLFormElement",
+    "type": "submit"
+  },
+  {
     "featureId": "form",
     "compatKey": "api.HTMLFormElement.submit_event",
     "kind": "instanceMember",
     "iface": "HTMLFormElement",
-    "prop": "submit_event"
+    "prop": "onsubmit"
   },
   {
     "featureId": "form",
@@ -14125,36 +15231,78 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "fullscreenEnabled"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "fullscreen",
+    "compatKey": "api.Document.fullscreenchange_event",
+    "kind": "event",
+    "iface": "Document",
+    "type": "fullscreenchange",
+    "globals": [
+      "document"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "fullscreen",
     "compatKey": "api.Document.fullscreenchange_event",
     "kind": "instanceMember",
     "iface": "Document",
-    "prop": "fullscreenchange_event"
+    "prop": "onfullscreenchange"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "fullscreen",
+    "compatKey": "api.Document.fullscreenerror_event",
+    "kind": "event",
+    "iface": "Document",
+    "type": "fullscreenerror",
+    "globals": [
+      "document"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "fullscreen",
     "compatKey": "api.Document.fullscreenerror_event",
     "kind": "instanceMember",
     "iface": "Document",
-    "prop": "fullscreenerror_event"
+    "prop": "onfullscreenerror"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "fullscreen",
+    "compatKey": "api.Element.fullscreenchange_event",
+    "kind": "event",
+    "iface": "Element",
+    "type": "fullscreenchange",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "fullscreen",
     "compatKey": "api.Element.fullscreenchange_event",
     "kind": "instanceMember",
     "iface": "Element",
-    "prop": "fullscreenchange_event"
+    "prop": "onfullscreenchange"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "fullscreen",
+    "compatKey": "api.Element.fullscreenerror_event",
+    "kind": "event",
+    "iface": "Element",
+    "type": "fullscreenerror",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "fullscreen",
     "compatKey": "api.Element.fullscreenerror_event",
     "kind": "instanceMember",
     "iface": "Element",
-    "prop": "fullscreenerror_event"
+    "prop": "onfullscreenerror"
   },
   {
     "featureId": "fullscreen",
@@ -14298,16 +15446,42 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   {
     "featureId": "gamepad",
     "compatKey": "api.Window.gamepadconnected_event",
-    "kind": "member",
-    "base": "window",
-    "prop": "gamepadconnected_event"
+    "kind": "event",
+    "iface": "Window",
+    "type": "gamepadconnected",
+    "globals": [
+      "self",
+      "window"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
+    "featureId": "gamepad",
+    "compatKey": "api.Window.gamepadconnected_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "ongamepadconnected"
   },
   {
     "featureId": "gamepad",
     "compatKey": "api.Window.gamepaddisconnected_event",
-    "kind": "member",
-    "base": "window",
-    "prop": "gamepaddisconnected_event"
+    "kind": "event",
+    "iface": "Window",
+    "type": "gamepaddisconnected",
+    "globals": [
+      "self",
+      "window"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
+    "featureId": "gamepad",
+    "compatKey": "api.Window.gamepaddisconnected_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "ongamepaddisconnected"
   },
   {
     "featureId": "gamepad-haptics",
@@ -14612,12 +15786,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "isValid"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "geolocation-element",
+    "compatKey": "api.HTMLGeolocationElement.location_event",
+    "kind": "event",
+    "iface": "HTMLGeolocationElement",
+    "type": "location"
+  },
+  {
     "featureId": "geolocation-element",
     "compatKey": "api.HTMLGeolocationElement.location_event",
     "kind": "instanceMember",
     "iface": "HTMLGeolocationElement",
-    "prop": "location_event"
+    "prop": "onlocation"
   },
   {
     "featureId": "geolocation-element",
@@ -14634,28 +15814,46 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "position"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "geolocation-element",
+    "compatKey": "api.HTMLGeolocationElement.promptaction_event",
+    "kind": "event",
+    "iface": "HTMLGeolocationElement",
+    "type": "promptaction"
+  },
+  {
     "featureId": "geolocation-element",
     "compatKey": "api.HTMLGeolocationElement.promptaction_event",
     "kind": "instanceMember",
     "iface": "HTMLGeolocationElement",
-    "prop": "promptaction_event"
+    "prop": "onpromptaction"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "geolocation-element",
+    "compatKey": "api.HTMLGeolocationElement.promptdismiss_event",
+    "kind": "event",
+    "iface": "HTMLGeolocationElement",
+    "type": "promptdismiss"
+  },
+  {
     "featureId": "geolocation-element",
     "compatKey": "api.HTMLGeolocationElement.promptdismiss_event",
     "kind": "instanceMember",
     "iface": "HTMLGeolocationElement",
-    "prop": "promptdismiss_event"
+    "prop": "onpromptdismiss"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "geolocation-element",
+    "compatKey": "api.HTMLGeolocationElement.validationstatuschange_event",
+    "kind": "event",
+    "iface": "HTMLGeolocationElement",
+    "type": "validationstatuschange"
+  },
+  {
     "featureId": "geolocation-element",
     "compatKey": "api.HTMLGeolocationElement.validationstatuschange_event",
     "kind": "instanceMember",
     "iface": "HTMLGeolocationElement",
-    "prop": "validationstatuschange_event"
+    "prop": "onvalidationstatuschange"
   },
   {
     "featureId": "geolocation-element",
@@ -14819,9 +16017,22 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   {
     "featureId": "hashchange",
     "compatKey": "api.Window.hashchange_event",
-    "kind": "member",
-    "base": "window",
-    "prop": "hashchange_event"
+    "kind": "event",
+    "iface": "Window",
+    "type": "hashchange",
+    "globals": [
+      "self",
+      "window"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
+    "featureId": "hashchange",
+    "compatKey": "api.Window.hashchange_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "onhashchange"
   },
   {
     "featureId": "heading-offset",
@@ -14838,12 +16049,75 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "headingReset"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "hidden-until-found",
+    "compatKey": "api.Element.beforematch_event",
+    "kind": "event",
+    "iface": "Element",
+    "type": "beforematch",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "hidden-until-found",
     "compatKey": "api.Element.beforematch_event",
     "kind": "instanceMember",
-    "iface": "Element",
-    "prop": "beforematch_event"
+    "iface": "SVGElement",
+    "prop": "onbeforematch"
+  },
+  {
+    "featureId": "hidden-until-found",
+    "compatKey": "api.Element.beforematch_event",
+    "kind": "instanceMember",
+    "iface": "HTMLElement",
+    "prop": "onbeforematch"
+  },
+  {
+    "featureId": "hidden-until-found",
+    "compatKey": "api.Element.beforematch_event",
+    "kind": "instanceMember",
+    "iface": "MathMLElement",
+    "prop": "onbeforematch"
+  },
+  {
+    "featureId": "hidden-until-found",
+    "compatKey": "api.Element.beforematch_event",
+    "kind": "event",
+    "iface": "Document",
+    "type": "beforematch",
+    "globals": [
+      "document"
+    ],
+    "handler": true
+  },
+  {
+    "featureId": "hidden-until-found",
+    "compatKey": "api.Element.beforematch_event",
+    "kind": "instanceMember",
+    "iface": "Document",
+    "prop": "onbeforematch"
+  },
+  {
+    "featureId": "hidden-until-found",
+    "compatKey": "api.Element.beforematch_event",
+    "kind": "event",
+    "iface": "Window",
+    "type": "beforematch",
+    "globals": [
+      "self",
+      "window"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
+    "featureId": "hidden-until-found",
+    "compatKey": "api.Element.beforematch_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "onbeforematch"
   },
   {
     "featureId": "highlight",
@@ -15112,9 +16386,22 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   {
     "featureId": "history",
     "compatKey": "api.Window.popstate_event",
-    "kind": "member",
-    "base": "window",
-    "prop": "popstate_event"
+    "kind": "event",
+    "iface": "Window",
+    "type": "popstate",
+    "globals": [
+      "self",
+      "window"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
+    "featureId": "history",
+    "compatKey": "api.Window.popstate_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "onpopstate"
   },
   {
     "featureId": "html-media-capture",
@@ -15558,12 +16845,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "IdleDetector"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "idle-detection",
+    "compatKey": "api.IdleDetector.change_event",
+    "kind": "event",
+    "iface": "IdleDetector",
+    "type": "change"
+  },
+  {
     "featureId": "idle-detection",
     "compatKey": "api.IdleDetector.change_event",
     "kind": "instanceMember",
     "iface": "IdleDetector",
-    "prop": "change_event"
+    "prop": "onchange"
   },
   {
     "featureId": "idle-detection",
@@ -16050,12 +17343,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "close"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "indexeddb",
+    "compatKey": "api.IDBDatabase.close_event",
+    "kind": "event",
+    "iface": "IDBDatabase",
+    "type": "close"
+  },
+  {
     "featureId": "indexeddb",
     "compatKey": "api.IDBDatabase.close_event",
     "kind": "instanceMember",
     "iface": "IDBDatabase",
-    "prop": "close_event"
+    "prop": "onclose"
   },
   {
     "featureId": "indexeddb",
@@ -16100,12 +17399,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "version"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "indexeddb",
+    "compatKey": "api.IDBDatabase.versionchange_event",
+    "kind": "event",
+    "iface": "IDBDatabase",
+    "type": "versionchange"
+  },
+  {
     "featureId": "indexeddb",
     "compatKey": "api.IDBDatabase.versionchange_event",
     "kind": "instanceMember",
     "iface": "IDBDatabase",
-    "prop": "versionchange_event"
+    "prop": "onversionchange"
   },
   {
     "requiresLibraryDeclaration": true,
@@ -16456,20 +17761,32 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "worker_support"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "indexeddb",
+    "compatKey": "api.IDBOpenDBRequest.blocked_event",
+    "kind": "event",
+    "iface": "IDBOpenDBRequest",
+    "type": "blocked"
+  },
+  {
     "featureId": "indexeddb",
     "compatKey": "api.IDBOpenDBRequest.blocked_event",
     "kind": "instanceMember",
     "iface": "IDBOpenDBRequest",
-    "prop": "blocked_event"
+    "prop": "onblocked"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "indexeddb",
+    "compatKey": "api.IDBOpenDBRequest.upgradeneeded_event",
+    "kind": "event",
+    "iface": "IDBOpenDBRequest",
+    "type": "upgradeneeded"
+  },
+  {
     "featureId": "indexeddb",
     "compatKey": "api.IDBOpenDBRequest.upgradeneeded_event",
     "kind": "instanceMember",
     "iface": "IDBOpenDBRequest",
-    "prop": "upgradeneeded_event"
+    "prop": "onupgradeneeded"
   },
   {
     "requiresLibraryDeclaration": true,
@@ -16487,12 +17804,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "error"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "indexeddb",
+    "compatKey": "api.IDBRequest.error_event",
+    "kind": "event",
+    "iface": "IDBRequest",
+    "type": "error"
+  },
+  {
     "featureId": "indexeddb",
     "compatKey": "api.IDBRequest.error_event",
     "kind": "instanceMember",
     "iface": "IDBRequest",
-    "prop": "error_event"
+    "prop": "onerror"
   },
   {
     "featureId": "indexeddb",
@@ -16516,12 +17839,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "source"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "indexeddb",
+    "compatKey": "api.IDBRequest.success_event",
+    "kind": "event",
+    "iface": "IDBRequest",
+    "type": "success"
+  },
+  {
     "featureId": "indexeddb",
     "compatKey": "api.IDBRequest.success_event",
     "kind": "instanceMember",
     "iface": "IDBRequest",
-    "prop": "success_event"
+    "prop": "onsuccess"
   },
   {
     "featureId": "indexeddb",
@@ -16546,12 +17875,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "abort"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "indexeddb",
+    "compatKey": "api.IDBTransaction.abort_event",
+    "kind": "event",
+    "iface": "IDBTransaction",
+    "type": "abort"
+  },
+  {
     "featureId": "indexeddb",
     "compatKey": "api.IDBTransaction.abort_event",
     "kind": "instanceMember",
     "iface": "IDBTransaction",
-    "prop": "abort_event"
+    "prop": "onabort"
   },
   {
     "featureId": "indexeddb",
@@ -16561,12 +17896,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "commit"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "indexeddb",
+    "compatKey": "api.IDBTransaction.complete_event",
+    "kind": "event",
+    "iface": "IDBTransaction",
+    "type": "complete"
+  },
+  {
     "featureId": "indexeddb",
     "compatKey": "api.IDBTransaction.complete_event",
     "kind": "instanceMember",
     "iface": "IDBTransaction",
-    "prop": "complete_event"
+    "prop": "oncomplete"
   },
   {
     "featureId": "indexeddb",
@@ -16590,12 +17931,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "error"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "indexeddb",
+    "compatKey": "api.IDBTransaction.error_event",
+    "kind": "event",
+    "iface": "IDBTransaction",
+    "type": "error"
+  },
+  {
     "featureId": "indexeddb",
     "compatKey": "api.IDBTransaction.error_event",
     "kind": "instanceMember",
     "iface": "IDBTransaction",
-    "prop": "error_event"
+    "prop": "onerror"
   },
   {
     "featureId": "indexeddb",
@@ -16726,12 +18073,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "autocomplete"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "input",
+    "compatKey": "api.HTMLInputElement.cancel_event",
+    "kind": "event",
+    "iface": "HTMLInputElement",
+    "type": "cancel"
+  },
+  {
     "featureId": "input",
     "compatKey": "api.HTMLInputElement.cancel_event",
     "kind": "instanceMember",
     "iface": "HTMLInputElement",
-    "prop": "cancel_event"
+    "prop": "oncancel"
   },
   {
     "featureId": "input",
@@ -16804,12 +18157,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "height"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "input",
+    "compatKey": "api.HTMLInputElement.invalid_event",
+    "kind": "event",
+    "iface": "HTMLInputElement",
+    "type": "invalid"
+  },
+  {
     "featureId": "input",
     "compatKey": "api.HTMLInputElement.invalid_event",
     "kind": "instanceMember",
     "iface": "HTMLInputElement",
-    "prop": "invalid_event"
+    "prop": "oninvalid"
   },
   {
     "featureId": "input",
@@ -16882,12 +18241,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "select"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "input",
+    "compatKey": "api.HTMLInputElement.select_event",
+    "kind": "event",
+    "iface": "HTMLInputElement",
+    "type": "select"
+  },
+  {
     "featureId": "input",
     "compatKey": "api.HTMLInputElement.select_event",
     "kind": "instanceMember",
     "iface": "HTMLInputElement",
-    "prop": "select_event"
+    "prop": "onselect"
   },
   {
     "featureId": "input",
@@ -16988,20 +18353,146 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "valueAsDate"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "input-event",
+    "compatKey": "api.Element.beforeinput_event",
+    "kind": "event",
+    "iface": "Element",
+    "type": "beforeinput",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "input-event",
     "compatKey": "api.Element.beforeinput_event",
     "kind": "instanceMember",
-    "iface": "Element",
-    "prop": "beforeinput_event"
+    "iface": "SVGElement",
+    "prop": "onbeforeinput"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "input-event",
+    "compatKey": "api.Element.beforeinput_event",
+    "kind": "instanceMember",
+    "iface": "HTMLElement",
+    "prop": "onbeforeinput"
+  },
+  {
+    "featureId": "input-event",
+    "compatKey": "api.Element.beforeinput_event",
+    "kind": "instanceMember",
+    "iface": "MathMLElement",
+    "prop": "onbeforeinput"
+  },
+  {
+    "featureId": "input-event",
+    "compatKey": "api.Element.beforeinput_event",
+    "kind": "event",
+    "iface": "Document",
+    "type": "beforeinput",
+    "globals": [
+      "document"
+    ],
+    "handler": true
+  },
+  {
+    "featureId": "input-event",
+    "compatKey": "api.Element.beforeinput_event",
+    "kind": "instanceMember",
+    "iface": "Document",
+    "prop": "onbeforeinput"
+  },
+  {
+    "featureId": "input-event",
+    "compatKey": "api.Element.beforeinput_event",
+    "kind": "event",
+    "iface": "Window",
+    "type": "beforeinput",
+    "globals": [
+      "self",
+      "window"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
+    "featureId": "input-event",
+    "compatKey": "api.Element.beforeinput_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "onbeforeinput"
+  },
+  {
+    "featureId": "input-event",
+    "compatKey": "api.Element.input_event",
+    "kind": "event",
+    "iface": "Element",
+    "type": "input",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "input-event",
     "compatKey": "api.Element.input_event",
     "kind": "instanceMember",
-    "iface": "Element",
-    "prop": "input_event"
+    "iface": "SVGElement",
+    "prop": "oninput"
+  },
+  {
+    "featureId": "input-event",
+    "compatKey": "api.Element.input_event",
+    "kind": "instanceMember",
+    "iface": "HTMLElement",
+    "prop": "oninput"
+  },
+  {
+    "featureId": "input-event",
+    "compatKey": "api.Element.input_event",
+    "kind": "instanceMember",
+    "iface": "MathMLElement",
+    "prop": "oninput"
+  },
+  {
+    "featureId": "input-event",
+    "compatKey": "api.Element.input_event",
+    "kind": "event",
+    "iface": "Document",
+    "type": "input",
+    "globals": [
+      "document"
+    ],
+    "handler": true
+  },
+  {
+    "featureId": "input-event",
+    "compatKey": "api.Element.input_event",
+    "kind": "instanceMember",
+    "iface": "Document",
+    "prop": "oninput"
+  },
+  {
+    "featureId": "input-event",
+    "compatKey": "api.Element.input_event",
+    "kind": "event",
+    "iface": "Window",
+    "type": "input",
+    "globals": [
+      "self",
+      "window"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
+    "featureId": "input-event",
+    "compatKey": "api.Element.input_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "oninput"
   },
   {
     "featureId": "input-event",
@@ -17176,12 +18667,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "writable"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "install",
+    "compatKey": "api.HTMLInstallElement.installresult_event",
+    "kind": "event",
+    "iface": "HTMLInstallElement",
+    "type": "installresult"
+  },
+  {
     "featureId": "install",
     "compatKey": "api.HTMLInstallElement.installresult_event",
     "kind": "instanceMember",
     "iface": "HTMLInstallElement",
-    "prop": "installresult_event"
+    "prop": "oninstallresult"
   },
   {
     "featureId": "install",
@@ -17212,12 +18709,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "manifestId"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "install",
+    "compatKey": "api.HTMLInstallElement.validationstatuschange_event",
+    "kind": "event",
+    "iface": "HTMLInstallElement",
+    "type": "validationstatuschange"
+  },
+  {
     "featureId": "install",
     "compatKey": "api.HTMLInstallElement.validationstatuschange_event",
     "kind": "instanceMember",
     "iface": "HTMLInstallElement",
-    "prop": "validationstatuschange_event"
+    "prop": "onvalidationstatuschange"
   },
   {
     "featureId": "install",
@@ -17300,20 +18803,26 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "interestForElement"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "interest-invokers",
     "compatKey": "api.HTMLElement.interest_event",
-    "kind": "instanceMember",
+    "kind": "event",
     "iface": "HTMLElement",
-    "prop": "interest_event"
+    "type": "interest",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ]
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "interest-invokers",
     "compatKey": "api.HTMLElement.loseinterest_event",
-    "kind": "instanceMember",
+    "kind": "event",
     "iface": "HTMLElement",
-    "prop": "loseinterest_event"
+    "type": "loseinterest",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ]
   },
   {
     "featureId": "interest-invokers",
@@ -17510,12 +19019,23 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "commandForElement"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "invoker-commands",
+    "compatKey": "api.HTMLElement.command_event",
+    "kind": "event",
+    "iface": "HTMLElement",
+    "type": "command",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "invoker-commands",
     "compatKey": "api.HTMLElement.command_event",
     "kind": "instanceMember",
     "iface": "HTMLElement",
-    "prop": "command_event"
+    "prop": "oncommand"
   },
   {
     "featureId": "is-input-pending",
@@ -17563,20 +19083,146 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "ecmascript_modules"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "keyboard-events",
+    "compatKey": "api.Element.keydown_event",
+    "kind": "event",
+    "iface": "Element",
+    "type": "keydown",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "keyboard-events",
     "compatKey": "api.Element.keydown_event",
     "kind": "instanceMember",
-    "iface": "Element",
-    "prop": "keydown_event"
+    "iface": "SVGElement",
+    "prop": "onkeydown"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "keyboard-events",
+    "compatKey": "api.Element.keydown_event",
+    "kind": "instanceMember",
+    "iface": "HTMLElement",
+    "prop": "onkeydown"
+  },
+  {
+    "featureId": "keyboard-events",
+    "compatKey": "api.Element.keydown_event",
+    "kind": "instanceMember",
+    "iface": "MathMLElement",
+    "prop": "onkeydown"
+  },
+  {
+    "featureId": "keyboard-events",
+    "compatKey": "api.Element.keydown_event",
+    "kind": "event",
+    "iface": "Document",
+    "type": "keydown",
+    "globals": [
+      "document"
+    ],
+    "handler": true
+  },
+  {
+    "featureId": "keyboard-events",
+    "compatKey": "api.Element.keydown_event",
+    "kind": "instanceMember",
+    "iface": "Document",
+    "prop": "onkeydown"
+  },
+  {
+    "featureId": "keyboard-events",
+    "compatKey": "api.Element.keydown_event",
+    "kind": "event",
+    "iface": "Window",
+    "type": "keydown",
+    "globals": [
+      "self",
+      "window"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
+    "featureId": "keyboard-events",
+    "compatKey": "api.Element.keydown_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "onkeydown"
+  },
+  {
+    "featureId": "keyboard-events",
+    "compatKey": "api.Element.keyup_event",
+    "kind": "event",
+    "iface": "Element",
+    "type": "keyup",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "keyboard-events",
     "compatKey": "api.Element.keyup_event",
     "kind": "instanceMember",
-    "iface": "Element",
-    "prop": "keyup_event"
+    "iface": "SVGElement",
+    "prop": "onkeyup"
+  },
+  {
+    "featureId": "keyboard-events",
+    "compatKey": "api.Element.keyup_event",
+    "kind": "instanceMember",
+    "iface": "HTMLElement",
+    "prop": "onkeyup"
+  },
+  {
+    "featureId": "keyboard-events",
+    "compatKey": "api.Element.keyup_event",
+    "kind": "instanceMember",
+    "iface": "MathMLElement",
+    "prop": "onkeyup"
+  },
+  {
+    "featureId": "keyboard-events",
+    "compatKey": "api.Element.keyup_event",
+    "kind": "event",
+    "iface": "Document",
+    "type": "keyup",
+    "globals": [
+      "document"
+    ],
+    "handler": true
+  },
+  {
+    "featureId": "keyboard-events",
+    "compatKey": "api.Element.keyup_event",
+    "kind": "instanceMember",
+    "iface": "Document",
+    "prop": "onkeyup"
+  },
+  {
+    "featureId": "keyboard-events",
+    "compatKey": "api.Element.keyup_event",
+    "kind": "event",
+    "iface": "Window",
+    "type": "keyup",
+    "globals": [
+      "self",
+      "window"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
+    "featureId": "keyboard-events",
+    "compatKey": "api.Element.keyup_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "onkeyup"
   },
   {
     "featureId": "keyboard-events",
@@ -17783,17 +19429,35 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   {
     "featureId": "language",
     "compatKey": "api.Window.languagechange_event",
-    "kind": "member",
-    "base": "window",
-    "prop": "languagechange_event"
+    "kind": "event",
+    "iface": "Window",
+    "type": "languagechange",
+    "globals": [
+      "window"
+    ],
+    "handler": true
   },
   {
-    "requiresLibraryDeclaration": true,
+    "ownProperty": true,
+    "featureId": "language",
+    "compatKey": "api.Window.languagechange_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "onlanguagechange"
+  },
+  {
+    "featureId": "language",
+    "compatKey": "api.WorkerGlobalScope.languagechange_event",
+    "kind": "event",
+    "iface": "WorkerGlobalScope",
+    "type": "languagechange"
+  },
+  {
     "featureId": "language",
     "compatKey": "api.WorkerGlobalScope.languagechange_event",
     "kind": "instanceMember",
     "iface": "WorkerGlobalScope",
-    "prop": "languagechange_event"
+    "prop": "onlanguagechange"
   },
   {
     "featureId": "language",
@@ -17894,12 +19558,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "contextWindow"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "languagemodel",
+    "compatKey": "api.LanguageModel.contextoverflow_event",
+    "kind": "event",
+    "iface": "LanguageModel",
+    "type": "contextoverflow"
+  },
+  {
     "featureId": "languagemodel",
     "compatKey": "api.LanguageModel.contextoverflow_event",
     "kind": "instanceMember",
     "iface": "LanguageModel",
-    "prop": "contextoverflow_event"
+    "prop": "oncontextoverflow"
   },
   {
     "featureId": "languagemodel",
@@ -18340,9 +20010,22 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   {
     "featureId": "localstorage",
     "compatKey": "api.Window.storage_event",
-    "kind": "member",
-    "base": "window",
-    "prop": "storage_event"
+    "kind": "event",
+    "iface": "Window",
+    "type": "storage",
+    "globals": [
+      "self",
+      "window"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
+    "featureId": "localstorage",
+    "compatKey": "api.Window.storage_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "onstorage"
   },
   {
     "ownProperty": true,
@@ -18681,20 +20364,32 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "ManagedMediaSource"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "managed-media-source",
+    "compatKey": "api.ManagedMediaSource.endstreaming_event",
+    "kind": "event",
+    "iface": "ManagedMediaSource",
+    "type": "endstreaming"
+  },
+  {
     "featureId": "managed-media-source",
     "compatKey": "api.ManagedMediaSource.endstreaming_event",
     "kind": "instanceMember",
     "iface": "ManagedMediaSource",
-    "prop": "endstreaming_event"
+    "prop": "onendstreaming"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "managed-media-source",
+    "compatKey": "api.ManagedMediaSource.startstreaming_event",
+    "kind": "event",
+    "iface": "ManagedMediaSource",
+    "type": "startstreaming"
+  },
+  {
     "featureId": "managed-media-source",
     "compatKey": "api.ManagedMediaSource.startstreaming_event",
     "kind": "instanceMember",
     "iface": "ManagedMediaSource",
-    "prop": "startstreaming_event"
+    "prop": "onstartstreaming"
   },
   {
     "featureId": "managed-media-source",
@@ -18704,12 +20399,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "streaming"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "managed-media-source",
+    "compatKey": "api.ManagedSourceBuffer.bufferedchange_event",
+    "kind": "event",
+    "iface": "ManagedSourceBuffer",
+    "type": "bufferedchange"
+  },
+  {
     "featureId": "managed-media-source",
     "compatKey": "api.ManagedSourceBuffer.bufferedchange_event",
     "kind": "instanceMember",
     "iface": "ManagedSourceBuffer",
-    "prop": "bufferedchange_event"
+    "prop": "onbufferedchange"
   },
   {
     "requiresLibraryDeclaration": true,
@@ -18720,12 +20421,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "EventTarget_inheritance"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "matchmedia",
+    "compatKey": "api.MediaQueryList.change_event",
+    "kind": "event",
+    "iface": "MediaQueryList",
+    "type": "change"
+  },
+  {
     "featureId": "matchmedia",
     "compatKey": "api.MediaQueryList.change_event",
     "kind": "instanceMember",
     "iface": "MediaQueryList",
-    "prop": "change_event"
+    "prop": "onchange"
   },
   {
     "featureId": "matchmedia",
@@ -18894,12 +20601,22 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "toJSON"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "media-capture",
+    "compatKey": "api.MediaDevices.devicechange_event",
+    "kind": "event",
+    "iface": "MediaDevices",
+    "type": "devicechange",
+    "globals": [
+      "navigator.mediaDevices"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "media-capture",
     "compatKey": "api.MediaDevices.devicechange_event",
     "kind": "instanceMember",
     "iface": "MediaDevices",
-    "prop": "devicechange_event"
+    "prop": "ondevicechange"
   },
   {
     "featureId": "media-capture",
@@ -18943,12 +20660,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "addTrack"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "media-capture",
+    "compatKey": "api.MediaStream.addtrack_event",
+    "kind": "event",
+    "iface": "MediaStream",
+    "type": "addtrack"
+  },
+  {
     "featureId": "media-capture",
     "compatKey": "api.MediaStream.addtrack_event",
     "kind": "instanceMember",
     "iface": "MediaStream",
-    "prop": "addtrack_event"
+    "prop": "onaddtrack"
   },
   {
     "featureId": "media-capture",
@@ -19000,12 +20723,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "removeTrack"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "media-capture",
+    "compatKey": "api.MediaStream.removetrack_event",
+    "kind": "event",
+    "iface": "MediaStream",
+    "type": "removetrack"
+  },
+  {
     "featureId": "media-capture",
     "compatKey": "api.MediaStream.removetrack_event",
     "kind": "instanceMember",
     "iface": "MediaStream",
-    "prop": "removetrack_event"
+    "prop": "onremovetrack"
   },
   {
     "featureId": "media-capture",
@@ -19029,12 +20758,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "enabled"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "media-capture",
+    "compatKey": "api.MediaStreamTrack.ended_event",
+    "kind": "event",
+    "iface": "MediaStreamTrack",
+    "type": "ended"
+  },
+  {
     "featureId": "media-capture",
     "compatKey": "api.MediaStreamTrack.ended_event",
     "kind": "instanceMember",
     "iface": "MediaStreamTrack",
-    "prop": "ended_event"
+    "prop": "onended"
   },
   {
     "featureId": "media-capture",
@@ -19079,12 +20814,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "label"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "media-capture",
+    "compatKey": "api.MediaStreamTrack.mute_event",
+    "kind": "event",
+    "iface": "MediaStreamTrack",
+    "type": "mute"
+  },
+  {
     "featureId": "media-capture",
     "compatKey": "api.MediaStreamTrack.mute_event",
     "kind": "instanceMember",
     "iface": "MediaStreamTrack",
-    "prop": "mute_event"
+    "prop": "onmute"
   },
   {
     "featureId": "media-capture",
@@ -19108,12 +20849,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "stop"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "media-capture",
+    "compatKey": "api.MediaStreamTrack.unmute_event",
+    "kind": "event",
+    "iface": "MediaStreamTrack",
+    "type": "unmute"
+  },
+  {
     "featureId": "media-capture",
     "compatKey": "api.MediaStreamTrack.unmute_event",
     "kind": "instanceMember",
     "iface": "MediaStreamTrack",
-    "prop": "unmute_event"
+    "prop": "onunmute"
   },
   {
     "featureId": "media-capture",
@@ -19435,28 +21182,46 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "sourceBuffers"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "media-source",
+    "compatKey": "api.MediaSource.sourceclose_event",
+    "kind": "event",
+    "iface": "MediaSource",
+    "type": "sourceclose"
+  },
+  {
     "featureId": "media-source",
     "compatKey": "api.MediaSource.sourceclose_event",
     "kind": "instanceMember",
     "iface": "MediaSource",
-    "prop": "sourceclose_event"
+    "prop": "onsourceclose"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "media-source",
+    "compatKey": "api.MediaSource.sourceended_event",
+    "kind": "event",
+    "iface": "MediaSource",
+    "type": "sourceended"
+  },
+  {
     "featureId": "media-source",
     "compatKey": "api.MediaSource.sourceended_event",
     "kind": "instanceMember",
     "iface": "MediaSource",
-    "prop": "sourceended_event"
+    "prop": "onsourceended"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "media-source",
+    "compatKey": "api.MediaSource.sourceopen_event",
+    "kind": "event",
+    "iface": "MediaSource",
+    "type": "sourceopen"
+  },
+  {
     "featureId": "media-source",
     "compatKey": "api.MediaSource.sourceopen_event",
     "kind": "instanceMember",
     "iface": "MediaSource",
-    "prop": "sourceopen_event"
+    "prop": "onsourceopen"
   },
   {
     "requiresLibraryDeclaration": true,
@@ -19474,12 +21239,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "abort"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "media-source",
+    "compatKey": "api.SourceBuffer.abort_event",
+    "kind": "event",
+    "iface": "SourceBuffer",
+    "type": "abort"
+  },
+  {
     "featureId": "media-source",
     "compatKey": "api.SourceBuffer.abort_event",
     "kind": "instanceMember",
     "iface": "SourceBuffer",
-    "prop": "abort_event"
+    "prop": "onabort"
   },
   {
     "featureId": "media-source",
@@ -19524,12 +21295,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "changeType"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "media-source",
+    "compatKey": "api.SourceBuffer.error_event",
+    "kind": "event",
+    "iface": "SourceBuffer",
+    "type": "error"
+  },
+  {
     "featureId": "media-source",
     "compatKey": "api.SourceBuffer.error_event",
     "kind": "instanceMember",
     "iface": "SourceBuffer",
-    "prop": "error_event"
+    "prop": "onerror"
   },
   {
     "featureId": "media-source",
@@ -19560,28 +21337,46 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "timestampOffset"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "media-source",
+    "compatKey": "api.SourceBuffer.update_event",
+    "kind": "event",
+    "iface": "SourceBuffer",
+    "type": "update"
+  },
+  {
     "featureId": "media-source",
     "compatKey": "api.SourceBuffer.update_event",
     "kind": "instanceMember",
     "iface": "SourceBuffer",
-    "prop": "update_event"
+    "prop": "onupdate"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "media-source",
+    "compatKey": "api.SourceBuffer.updateend_event",
+    "kind": "event",
+    "iface": "SourceBuffer",
+    "type": "updateend"
+  },
+  {
     "featureId": "media-source",
     "compatKey": "api.SourceBuffer.updateend_event",
     "kind": "instanceMember",
     "iface": "SourceBuffer",
-    "prop": "updateend_event"
+    "prop": "onupdateend"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "media-source",
+    "compatKey": "api.SourceBuffer.updatestart_event",
+    "kind": "event",
+    "iface": "SourceBuffer",
+    "type": "updatestart"
+  },
+  {
     "featureId": "media-source",
     "compatKey": "api.SourceBuffer.updatestart_event",
     "kind": "instanceMember",
     "iface": "SourceBuffer",
-    "prop": "updatestart_event"
+    "prop": "onupdatestart"
   },
   {
     "featureId": "media-source",
@@ -19598,12 +21393,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "videoTracks"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "media-source",
+    "compatKey": "api.SourceBufferList.addsourcebuffer_event",
+    "kind": "event",
+    "iface": "SourceBufferList",
+    "type": "addsourcebuffer"
+  },
+  {
     "featureId": "media-source",
     "compatKey": "api.SourceBufferList.addsourcebuffer_event",
     "kind": "instanceMember",
     "iface": "SourceBufferList",
-    "prop": "addsourcebuffer_event"
+    "prop": "onaddsourcebuffer"
   },
   {
     "featureId": "media-source",
@@ -19613,12 +21414,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "length"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "media-source",
+    "compatKey": "api.SourceBufferList.removesourcebuffer_event",
+    "kind": "event",
+    "iface": "SourceBufferList",
+    "type": "removesourcebuffer"
+  },
+  {
     "featureId": "media-source",
     "compatKey": "api.SourceBufferList.removesourcebuffer_event",
     "kind": "instanceMember",
     "iface": "SourceBufferList",
-    "prop": "removesourcebuffer_event"
+    "prop": "onremovesourcebuffer"
   },
   {
     "featureId": "media-source",
@@ -19801,20 +21608,32 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "audioBitsPerSecond"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "mediastream-recording",
+    "compatKey": "api.MediaRecorder.dataavailable_event",
+    "kind": "event",
+    "iface": "MediaRecorder",
+    "type": "dataavailable"
+  },
+  {
     "featureId": "mediastream-recording",
     "compatKey": "api.MediaRecorder.dataavailable_event",
     "kind": "instanceMember",
     "iface": "MediaRecorder",
-    "prop": "dataavailable_event"
+    "prop": "ondataavailable"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "mediastream-recording",
+    "compatKey": "api.MediaRecorder.error_event",
+    "kind": "event",
+    "iface": "MediaRecorder",
+    "type": "error"
+  },
+  {
     "featureId": "mediastream-recording",
     "compatKey": "api.MediaRecorder.error_event",
     "kind": "instanceMember",
     "iface": "MediaRecorder",
-    "prop": "error_event"
+    "prop": "onerror"
   },
   {
     "featureId": "mediastream-recording",
@@ -19838,12 +21657,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "pause"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "mediastream-recording",
+    "compatKey": "api.MediaRecorder.pause_event",
+    "kind": "event",
+    "iface": "MediaRecorder",
+    "type": "pause"
+  },
+  {
     "featureId": "mediastream-recording",
     "compatKey": "api.MediaRecorder.pause_event",
     "kind": "instanceMember",
     "iface": "MediaRecorder",
-    "prop": "pause_event"
+    "prop": "onpause"
   },
   {
     "featureId": "mediastream-recording",
@@ -19860,12 +21685,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "resume"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "mediastream-recording",
+    "compatKey": "api.MediaRecorder.resume_event",
+    "kind": "event",
+    "iface": "MediaRecorder",
+    "type": "resume"
+  },
+  {
     "featureId": "mediastream-recording",
     "compatKey": "api.MediaRecorder.resume_event",
     "kind": "instanceMember",
     "iface": "MediaRecorder",
-    "prop": "resume_event"
+    "prop": "onresume"
   },
   {
     "featureId": "mediastream-recording",
@@ -19875,12 +21706,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "start"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "mediastream-recording",
+    "compatKey": "api.MediaRecorder.start_event",
+    "kind": "event",
+    "iface": "MediaRecorder",
+    "type": "start"
+  },
+  {
     "featureId": "mediastream-recording",
     "compatKey": "api.MediaRecorder.start_event",
     "kind": "instanceMember",
     "iface": "MediaRecorder",
-    "prop": "start_event"
+    "prop": "onstart"
   },
   {
     "featureId": "mediastream-recording",
@@ -19897,12 +21734,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "stop"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "mediastream-recording",
+    "compatKey": "api.MediaRecorder.stop_event",
+    "kind": "event",
+    "iface": "MediaRecorder",
+    "type": "stop"
+  },
+  {
     "featureId": "mediastream-recording",
     "compatKey": "api.MediaRecorder.stop_event",
     "kind": "instanceMember",
     "iface": "MediaRecorder",
-    "prop": "stop_event"
+    "prop": "onstop"
   },
   {
     "featureId": "mediastream-recording",
@@ -19919,51 +21762,99 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "videoBitsPerSecond"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "messageerror",
+    "compatKey": "api.DedicatedWorkerGlobalScope.messageerror_event",
+    "kind": "event",
+    "iface": "DedicatedWorkerGlobalScope",
+    "type": "messageerror"
+  },
+  {
+    "ownProperty": true,
     "featureId": "messageerror",
     "compatKey": "api.DedicatedWorkerGlobalScope.messageerror_event",
     "kind": "instanceMember",
     "iface": "DedicatedWorkerGlobalScope",
-    "prop": "messageerror_event"
+    "prop": "onmessageerror"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "messageerror",
+    "compatKey": "api.MessagePort.messageerror_event",
+    "kind": "event",
+    "iface": "MessagePort",
+    "type": "messageerror"
+  },
+  {
     "featureId": "messageerror",
     "compatKey": "api.MessagePort.messageerror_event",
     "kind": "instanceMember",
     "iface": "MessagePort",
-    "prop": "messageerror_event"
+    "prop": "onmessageerror"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "messageerror",
+    "compatKey": "api.ServiceWorkerContainer.messageerror_event",
+    "kind": "event",
+    "iface": "ServiceWorkerContainer",
+    "type": "messageerror",
+    "globals": [
+      "navigator.serviceWorker"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "messageerror",
     "compatKey": "api.ServiceWorkerContainer.messageerror_event",
     "kind": "instanceMember",
     "iface": "ServiceWorkerContainer",
-    "prop": "messageerror_event"
+    "prop": "onmessageerror"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "messageerror",
+    "compatKey": "api.ServiceWorkerGlobalScope.messageerror_event",
+    "kind": "event",
+    "iface": "ServiceWorkerGlobalScope",
+    "type": "messageerror"
+  },
+  {
+    "ownProperty": true,
     "featureId": "messageerror",
     "compatKey": "api.ServiceWorkerGlobalScope.messageerror_event",
     "kind": "instanceMember",
     "iface": "ServiceWorkerGlobalScope",
-    "prop": "messageerror_event"
+    "prop": "onmessageerror"
   },
   {
     "featureId": "messageerror",
     "compatKey": "api.Window.messageerror_event",
-    "kind": "member",
-    "base": "window",
-    "prop": "messageerror_event"
+    "kind": "event",
+    "iface": "Window",
+    "type": "messageerror",
+    "globals": [
+      "window"
+    ],
+    "handler": true
   },
   {
-    "requiresLibraryDeclaration": true,
+    "ownProperty": true,
+    "featureId": "messageerror",
+    "compatKey": "api.Window.messageerror_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "onmessageerror"
+  },
+  {
+    "featureId": "messageerror",
+    "compatKey": "api.Worker.messageerror_event",
+    "kind": "event",
+    "iface": "Worker",
+    "type": "messageerror"
+  },
+  {
     "featureId": "messageerror",
     "compatKey": "api.Worker.messageerror_event",
     "kind": "instanceMember",
     "iface": "Worker",
-    "prop": "messageerror_event"
+    "prop": "onmessageerror"
   },
   {
     "featureId": "meta",
@@ -20050,92 +21941,785 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "name"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.auxclick_event",
+    "kind": "event",
+    "iface": "Element",
+    "type": "auxclick",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "mouse-events",
     "compatKey": "api.Element.auxclick_event",
     "kind": "instanceMember",
-    "iface": "Element",
-    "prop": "auxclick_event"
+    "iface": "SVGElement",
+    "prop": "onauxclick"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.auxclick_event",
+    "kind": "instanceMember",
+    "iface": "HTMLElement",
+    "prop": "onauxclick"
+  },
+  {
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.auxclick_event",
+    "kind": "instanceMember",
+    "iface": "MathMLElement",
+    "prop": "onauxclick"
+  },
+  {
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.auxclick_event",
+    "kind": "event",
+    "iface": "Document",
+    "type": "auxclick",
+    "globals": [
+      "document"
+    ],
+    "handler": true
+  },
+  {
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.auxclick_event",
+    "kind": "instanceMember",
+    "iface": "Document",
+    "prop": "onauxclick"
+  },
+  {
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.auxclick_event",
+    "kind": "event",
+    "iface": "Window",
+    "type": "auxclick",
+    "globals": [
+      "self",
+      "window"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.auxclick_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "onauxclick"
+  },
+  {
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.click_event",
+    "kind": "event",
+    "iface": "Element",
+    "type": "click",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "mouse-events",
     "compatKey": "api.Element.click_event",
     "kind": "instanceMember",
-    "iface": "Element",
-    "prop": "click_event"
+    "iface": "SVGElement",
+    "prop": "onclick"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.click_event",
+    "kind": "instanceMember",
+    "iface": "HTMLElement",
+    "prop": "onclick"
+  },
+  {
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.click_event",
+    "kind": "instanceMember",
+    "iface": "MathMLElement",
+    "prop": "onclick"
+  },
+  {
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.click_event",
+    "kind": "event",
+    "iface": "Document",
+    "type": "click",
+    "globals": [
+      "document"
+    ],
+    "handler": true
+  },
+  {
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.click_event",
+    "kind": "instanceMember",
+    "iface": "Document",
+    "prop": "onclick"
+  },
+  {
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.click_event",
+    "kind": "event",
+    "iface": "Window",
+    "type": "click",
+    "globals": [
+      "self",
+      "window"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.click_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "onclick"
+  },
+  {
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.contextmenu_event",
+    "kind": "event",
+    "iface": "Element",
+    "type": "contextmenu",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "mouse-events",
     "compatKey": "api.Element.contextmenu_event",
     "kind": "instanceMember",
-    "iface": "Element",
-    "prop": "contextmenu_event"
+    "iface": "SVGElement",
+    "prop": "oncontextmenu"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.contextmenu_event",
+    "kind": "instanceMember",
+    "iface": "HTMLElement",
+    "prop": "oncontextmenu"
+  },
+  {
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.contextmenu_event",
+    "kind": "instanceMember",
+    "iface": "MathMLElement",
+    "prop": "oncontextmenu"
+  },
+  {
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.contextmenu_event",
+    "kind": "event",
+    "iface": "Document",
+    "type": "contextmenu",
+    "globals": [
+      "document"
+    ],
+    "handler": true
+  },
+  {
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.contextmenu_event",
+    "kind": "instanceMember",
+    "iface": "Document",
+    "prop": "oncontextmenu"
+  },
+  {
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.contextmenu_event",
+    "kind": "event",
+    "iface": "Window",
+    "type": "contextmenu",
+    "globals": [
+      "self",
+      "window"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.contextmenu_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "oncontextmenu"
+  },
+  {
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.dblclick_event",
+    "kind": "event",
+    "iface": "Element",
+    "type": "dblclick",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "mouse-events",
     "compatKey": "api.Element.dblclick_event",
     "kind": "instanceMember",
-    "iface": "Element",
-    "prop": "dblclick_event"
+    "iface": "SVGElement",
+    "prop": "ondblclick"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.dblclick_event",
+    "kind": "instanceMember",
+    "iface": "HTMLElement",
+    "prop": "ondblclick"
+  },
+  {
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.dblclick_event",
+    "kind": "instanceMember",
+    "iface": "MathMLElement",
+    "prop": "ondblclick"
+  },
+  {
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.dblclick_event",
+    "kind": "event",
+    "iface": "Document",
+    "type": "dblclick",
+    "globals": [
+      "document"
+    ],
+    "handler": true
+  },
+  {
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.dblclick_event",
+    "kind": "instanceMember",
+    "iface": "Document",
+    "prop": "ondblclick"
+  },
+  {
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.dblclick_event",
+    "kind": "event",
+    "iface": "Window",
+    "type": "dblclick",
+    "globals": [
+      "self",
+      "window"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.dblclick_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "ondblclick"
+  },
+  {
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.mousedown_event",
+    "kind": "event",
+    "iface": "Element",
+    "type": "mousedown",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "mouse-events",
     "compatKey": "api.Element.mousedown_event",
     "kind": "instanceMember",
-    "iface": "Element",
-    "prop": "mousedown_event"
+    "iface": "SVGElement",
+    "prop": "onmousedown"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.mousedown_event",
+    "kind": "instanceMember",
+    "iface": "HTMLElement",
+    "prop": "onmousedown"
+  },
+  {
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.mousedown_event",
+    "kind": "instanceMember",
+    "iface": "MathMLElement",
+    "prop": "onmousedown"
+  },
+  {
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.mousedown_event",
+    "kind": "event",
+    "iface": "Document",
+    "type": "mousedown",
+    "globals": [
+      "document"
+    ],
+    "handler": true
+  },
+  {
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.mousedown_event",
+    "kind": "instanceMember",
+    "iface": "Document",
+    "prop": "onmousedown"
+  },
+  {
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.mousedown_event",
+    "kind": "event",
+    "iface": "Window",
+    "type": "mousedown",
+    "globals": [
+      "self",
+      "window"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.mousedown_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "onmousedown"
+  },
+  {
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.mouseenter_event",
+    "kind": "event",
+    "iface": "Element",
+    "type": "mouseenter",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "mouse-events",
     "compatKey": "api.Element.mouseenter_event",
     "kind": "instanceMember",
-    "iface": "Element",
-    "prop": "mouseenter_event"
+    "iface": "SVGElement",
+    "prop": "onmouseenter"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.mouseenter_event",
+    "kind": "instanceMember",
+    "iface": "HTMLElement",
+    "prop": "onmouseenter"
+  },
+  {
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.mouseenter_event",
+    "kind": "instanceMember",
+    "iface": "MathMLElement",
+    "prop": "onmouseenter"
+  },
+  {
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.mouseenter_event",
+    "kind": "event",
+    "iface": "Document",
+    "type": "mouseenter",
+    "globals": [
+      "document"
+    ],
+    "handler": true
+  },
+  {
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.mouseenter_event",
+    "kind": "instanceMember",
+    "iface": "Document",
+    "prop": "onmouseenter"
+  },
+  {
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.mouseenter_event",
+    "kind": "event",
+    "iface": "Window",
+    "type": "mouseenter",
+    "globals": [
+      "self",
+      "window"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.mouseenter_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "onmouseenter"
+  },
+  {
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.mouseleave_event",
+    "kind": "event",
+    "iface": "Element",
+    "type": "mouseleave",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "mouse-events",
     "compatKey": "api.Element.mouseleave_event",
     "kind": "instanceMember",
-    "iface": "Element",
-    "prop": "mouseleave_event"
+    "iface": "SVGElement",
+    "prop": "onmouseleave"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.mouseleave_event",
+    "kind": "instanceMember",
+    "iface": "HTMLElement",
+    "prop": "onmouseleave"
+  },
+  {
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.mouseleave_event",
+    "kind": "instanceMember",
+    "iface": "MathMLElement",
+    "prop": "onmouseleave"
+  },
+  {
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.mouseleave_event",
+    "kind": "event",
+    "iface": "Document",
+    "type": "mouseleave",
+    "globals": [
+      "document"
+    ],
+    "handler": true
+  },
+  {
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.mouseleave_event",
+    "kind": "instanceMember",
+    "iface": "Document",
+    "prop": "onmouseleave"
+  },
+  {
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.mouseleave_event",
+    "kind": "event",
+    "iface": "Window",
+    "type": "mouseleave",
+    "globals": [
+      "self",
+      "window"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.mouseleave_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "onmouseleave"
+  },
+  {
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.mousemove_event",
+    "kind": "event",
+    "iface": "Element",
+    "type": "mousemove",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "mouse-events",
     "compatKey": "api.Element.mousemove_event",
     "kind": "instanceMember",
-    "iface": "Element",
-    "prop": "mousemove_event"
+    "iface": "SVGElement",
+    "prop": "onmousemove"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.mousemove_event",
+    "kind": "instanceMember",
+    "iface": "HTMLElement",
+    "prop": "onmousemove"
+  },
+  {
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.mousemove_event",
+    "kind": "instanceMember",
+    "iface": "MathMLElement",
+    "prop": "onmousemove"
+  },
+  {
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.mousemove_event",
+    "kind": "event",
+    "iface": "Document",
+    "type": "mousemove",
+    "globals": [
+      "document"
+    ],
+    "handler": true
+  },
+  {
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.mousemove_event",
+    "kind": "instanceMember",
+    "iface": "Document",
+    "prop": "onmousemove"
+  },
+  {
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.mousemove_event",
+    "kind": "event",
+    "iface": "Window",
+    "type": "mousemove",
+    "globals": [
+      "self",
+      "window"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.mousemove_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "onmousemove"
+  },
+  {
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.mouseout_event",
+    "kind": "event",
+    "iface": "Element",
+    "type": "mouseout",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "mouse-events",
     "compatKey": "api.Element.mouseout_event",
     "kind": "instanceMember",
-    "iface": "Element",
-    "prop": "mouseout_event"
+    "iface": "SVGElement",
+    "prop": "onmouseout"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.mouseout_event",
+    "kind": "instanceMember",
+    "iface": "HTMLElement",
+    "prop": "onmouseout"
+  },
+  {
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.mouseout_event",
+    "kind": "instanceMember",
+    "iface": "MathMLElement",
+    "prop": "onmouseout"
+  },
+  {
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.mouseout_event",
+    "kind": "event",
+    "iface": "Document",
+    "type": "mouseout",
+    "globals": [
+      "document"
+    ],
+    "handler": true
+  },
+  {
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.mouseout_event",
+    "kind": "instanceMember",
+    "iface": "Document",
+    "prop": "onmouseout"
+  },
+  {
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.mouseout_event",
+    "kind": "event",
+    "iface": "Window",
+    "type": "mouseout",
+    "globals": [
+      "self",
+      "window"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.mouseout_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "onmouseout"
+  },
+  {
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.mouseover_event",
+    "kind": "event",
+    "iface": "Element",
+    "type": "mouseover",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "mouse-events",
     "compatKey": "api.Element.mouseover_event",
     "kind": "instanceMember",
-    "iface": "Element",
-    "prop": "mouseover_event"
+    "iface": "SVGElement",
+    "prop": "onmouseover"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.mouseover_event",
+    "kind": "instanceMember",
+    "iface": "HTMLElement",
+    "prop": "onmouseover"
+  },
+  {
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.mouseover_event",
+    "kind": "instanceMember",
+    "iface": "MathMLElement",
+    "prop": "onmouseover"
+  },
+  {
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.mouseover_event",
+    "kind": "event",
+    "iface": "Document",
+    "type": "mouseover",
+    "globals": [
+      "document"
+    ],
+    "handler": true
+  },
+  {
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.mouseover_event",
+    "kind": "instanceMember",
+    "iface": "Document",
+    "prop": "onmouseover"
+  },
+  {
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.mouseover_event",
+    "kind": "event",
+    "iface": "Window",
+    "type": "mouseover",
+    "globals": [
+      "self",
+      "window"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.mouseover_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "onmouseover"
+  },
+  {
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.mouseup_event",
+    "kind": "event",
+    "iface": "Element",
+    "type": "mouseup",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "mouse-events",
     "compatKey": "api.Element.mouseup_event",
     "kind": "instanceMember",
-    "iface": "Element",
-    "prop": "mouseup_event"
+    "iface": "SVGElement",
+    "prop": "onmouseup"
+  },
+  {
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.mouseup_event",
+    "kind": "instanceMember",
+    "iface": "HTMLElement",
+    "prop": "onmouseup"
+  },
+  {
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.mouseup_event",
+    "kind": "instanceMember",
+    "iface": "MathMLElement",
+    "prop": "onmouseup"
+  },
+  {
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.mouseup_event",
+    "kind": "event",
+    "iface": "Document",
+    "type": "mouseup",
+    "globals": [
+      "document"
+    ],
+    "handler": true
+  },
+  {
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.mouseup_event",
+    "kind": "instanceMember",
+    "iface": "Document",
+    "prop": "onmouseup"
+  },
+  {
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.mouseup_event",
+    "kind": "event",
+    "iface": "Window",
+    "type": "mouseup",
+    "globals": [
+      "self",
+      "window"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
+    "featureId": "mouse-events",
+    "compatKey": "api.Element.mouseup_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "onmouseup"
   },
   {
     "featureId": "mouse-events",
@@ -20623,12 +23207,22 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "currentEntry"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "navigation",
+    "compatKey": "api.Navigation.currententrychange_event",
+    "kind": "event",
+    "iface": "Navigation",
+    "type": "currententrychange",
+    "globals": [
+      "navigation"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "navigation",
     "compatKey": "api.Navigation.currententrychange_event",
     "kind": "instanceMember",
     "iface": "Navigation",
-    "prop": "currententrychange_event"
+    "prop": "oncurrententrychange"
   },
   {
     "featureId": "navigation",
@@ -20652,28 +23246,58 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "navigate"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "navigation",
+    "compatKey": "api.Navigation.navigate_event",
+    "kind": "event",
+    "iface": "Navigation",
+    "type": "navigate",
+    "globals": [
+      "navigation"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "navigation",
     "compatKey": "api.Navigation.navigate_event",
     "kind": "instanceMember",
     "iface": "Navigation",
-    "prop": "navigate_event"
+    "prop": "onnavigate"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "navigation",
+    "compatKey": "api.Navigation.navigateerror_event",
+    "kind": "event",
+    "iface": "Navigation",
+    "type": "navigateerror",
+    "globals": [
+      "navigation"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "navigation",
     "compatKey": "api.Navigation.navigateerror_event",
     "kind": "instanceMember",
     "iface": "Navigation",
-    "prop": "navigateerror_event"
+    "prop": "onnavigateerror"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "navigation",
+    "compatKey": "api.Navigation.navigatesuccess_event",
+    "kind": "event",
+    "iface": "Navigation",
+    "type": "navigatesuccess",
+    "globals": [
+      "navigation"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "navigation",
     "compatKey": "api.Navigation.navigatesuccess_event",
     "kind": "instanceMember",
     "iface": "Navigation",
-    "prop": "navigatesuccess_event"
+    "prop": "onnavigatesuccess"
   },
   {
     "featureId": "navigation",
@@ -20787,12 +23411,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "url"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "navigation",
+    "compatKey": "api.NavigationHistoryEntry.dispose_event",
+    "kind": "event",
+    "iface": "NavigationHistoryEntry",
+    "type": "dispose"
+  },
+  {
     "featureId": "navigation",
     "compatKey": "api.NavigationHistoryEntry.dispose_event",
     "kind": "instanceMember",
     "iface": "NavigationHistoryEntry",
-    "prop": "dispose_event"
+    "prop": "ondispose"
   },
   {
     "featureId": "navigation",
@@ -21033,12 +23663,22 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "connection"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "network-information",
+    "compatKey": "api.NetworkInformation.change_event",
+    "kind": "event",
+    "iface": "NetworkInformation",
+    "type": "change",
+    "globals": [
+      "navigator.connection"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "network-information",
     "compatKey": "api.NetworkInformation.change_event",
     "kind": "instanceMember",
     "iface": "NetworkInformation",
-    "prop": "change_event"
+    "prop": "onchange"
   },
   {
     "featureId": "network-information",
@@ -21202,12 +23842,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "body"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "notifications",
+    "compatKey": "api.Notification.click_event",
+    "kind": "event",
+    "iface": "Notification",
+    "type": "click"
+  },
+  {
     "featureId": "notifications",
     "compatKey": "api.Notification.click_event",
     "kind": "instanceMember",
     "iface": "Notification",
-    "prop": "click_event"
+    "prop": "onclick"
   },
   {
     "featureId": "notifications",
@@ -21217,12 +23863,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "close"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "notifications",
+    "compatKey": "api.Notification.close_event",
+    "kind": "event",
+    "iface": "Notification",
+    "type": "close"
+  },
+  {
     "featureId": "notifications",
     "compatKey": "api.Notification.close_event",
     "kind": "instanceMember",
     "iface": "Notification",
-    "prop": "close_event"
+    "prop": "onclose"
   },
   {
     "featureId": "notifications",
@@ -21239,12 +23891,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "dir"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "notifications",
+    "compatKey": "api.Notification.error_event",
+    "kind": "event",
+    "iface": "Notification",
+    "type": "error"
+  },
+  {
     "featureId": "notifications",
     "compatKey": "api.Notification.error_event",
     "kind": "instanceMember",
     "iface": "Notification",
-    "prop": "error_event"
+    "prop": "onerror"
   },
   {
     "featureId": "notifications",
@@ -21311,12 +23969,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "secure_context_required"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "notifications",
+    "compatKey": "api.Notification.show_event",
+    "kind": "event",
+    "iface": "Notification",
+    "type": "show"
+  },
+  {
     "featureId": "notifications",
     "compatKey": "api.Notification.show_event",
     "kind": "instanceMember",
     "iface": "Notification",
-    "prop": "show_event"
+    "prop": "onshow"
   },
   {
     "featureId": "notifications",
@@ -21383,20 +24047,42 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "permission_notifications"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "notifications",
+    "compatKey": "api.ServiceWorkerGlobalScope.notificationclick_event",
+    "kind": "event",
+    "iface": "ServiceWorkerGlobalScope",
+    "type": "notificationclick",
+    "globals": [
+      "self"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
     "featureId": "notifications",
     "compatKey": "api.ServiceWorkerGlobalScope.notificationclick_event",
     "kind": "instanceMember",
     "iface": "ServiceWorkerGlobalScope",
-    "prop": "notificationclick_event"
+    "prop": "onnotificationclick"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "notifications",
+    "compatKey": "api.ServiceWorkerGlobalScope.notificationclose_event",
+    "kind": "event",
+    "iface": "ServiceWorkerGlobalScope",
+    "type": "notificationclose",
+    "globals": [
+      "self"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
     "featureId": "notifications",
     "compatKey": "api.ServiceWorkerGlobalScope.notificationclose_event",
     "kind": "instanceMember",
     "iface": "ServiceWorkerGlobalScope",
-    "prop": "notificationclose_event"
+    "prop": "onnotificationclose"
   },
   {
     "featureId": "notifications",
@@ -22159,12 +24845,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "OfflineAudioContext"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "offline-audio-context",
+    "compatKey": "api.OfflineAudioContext.complete_event",
+    "kind": "event",
+    "iface": "OfflineAudioContext",
+    "type": "complete"
+  },
+  {
     "featureId": "offline-audio-context",
     "compatKey": "api.OfflineAudioContext.complete_event",
     "kind": "instanceMember",
     "iface": "OfflineAudioContext",
-    "prop": "complete_event"
+    "prop": "oncomplete"
   },
   {
     "featureId": "offline-audio-context",
@@ -22721,32 +25413,68 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   {
     "featureId": "online",
     "compatKey": "api.Window.offline_event",
-    "kind": "member",
-    "base": "window",
-    "prop": "offline_event"
+    "kind": "event",
+    "iface": "Window",
+    "type": "offline",
+    "globals": [
+      "window"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
+    "featureId": "online",
+    "compatKey": "api.Window.offline_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "onoffline"
   },
   {
     "featureId": "online",
     "compatKey": "api.Window.online_event",
-    "kind": "member",
-    "base": "window",
-    "prop": "online_event"
+    "kind": "event",
+    "iface": "Window",
+    "type": "online",
+    "globals": [
+      "window"
+    ],
+    "handler": true
   },
   {
-    "requiresLibraryDeclaration": true,
+    "ownProperty": true,
+    "featureId": "online",
+    "compatKey": "api.Window.online_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "ononline"
+  },
+  {
+    "featureId": "online",
+    "compatKey": "api.WorkerGlobalScope.offline_event",
+    "kind": "event",
+    "iface": "WorkerGlobalScope",
+    "type": "offline"
+  },
+  {
     "featureId": "online",
     "compatKey": "api.WorkerGlobalScope.offline_event",
     "kind": "instanceMember",
     "iface": "WorkerGlobalScope",
-    "prop": "offline_event"
+    "prop": "onoffline"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "online",
+    "compatKey": "api.WorkerGlobalScope.online_event",
+    "kind": "event",
+    "iface": "WorkerGlobalScope",
+    "type": "online"
+  },
+  {
     "featureId": "online",
     "compatKey": "api.WorkerGlobalScope.online_event",
     "kind": "instanceMember",
     "iface": "WorkerGlobalScope",
-    "prop": "online_event"
+    "prop": "ononline"
   },
   {
     "featureId": "online",
@@ -22782,12 +25510,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "RelativeOrientationSensor"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "orientation-sensor",
+    "compatKey": "api.Sensor.activate_event",
+    "kind": "event",
+    "iface": "Sensor",
+    "type": "activate"
+  },
+  {
     "featureId": "orientation-sensor",
     "compatKey": "api.Sensor.activate_event",
     "kind": "instanceMember",
     "iface": "Sensor",
-    "prop": "activate_event"
+    "prop": "onactivate"
   },
   {
     "featureId": "orientation-sensor",
@@ -22797,12 +25531,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "activated"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "orientation-sensor",
+    "compatKey": "api.Sensor.error_event",
+    "kind": "event",
+    "iface": "Sensor",
+    "type": "error"
+  },
+  {
     "featureId": "orientation-sensor",
     "compatKey": "api.Sensor.error_event",
     "kind": "instanceMember",
     "iface": "Sensor",
-    "prop": "error_event"
+    "prop": "onerror"
   },
   {
     "featureId": "orientation-sensor",
@@ -22812,12 +25552,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "hasReading"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "orientation-sensor",
+    "compatKey": "api.Sensor.reading_event",
+    "kind": "event",
+    "iface": "Sensor",
+    "type": "reading"
+  },
+  {
     "featureId": "orientation-sensor",
     "compatKey": "api.Sensor.reading_event",
     "kind": "instanceMember",
     "iface": "Sensor",
-    "prop": "reading_event"
+    "prop": "onreading"
   },
   {
     "featureId": "orientation-sensor",
@@ -23077,20 +25823,29 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "framebufferTextureMultiviewOVR"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "page-lifecycle",
+    "compatKey": "api.Document.freeze_event",
+    "kind": "event",
+    "iface": "Document",
+    "type": "freeze",
+    "globals": [
+      "document"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "page-lifecycle",
     "compatKey": "api.Document.freeze_event",
     "kind": "instanceMember",
     "iface": "Document",
-    "prop": "freeze_event"
+    "prop": "onfreeze"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "page-lifecycle",
     "compatKey": "api.Document.resume_event",
     "kind": "instanceMember",
     "iface": "Document",
-    "prop": "resume_event"
+    "prop": "onresume"
   },
   {
     "featureId": "page-lifecycle",
@@ -23115,16 +25870,42 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   {
     "featureId": "page-transition-events",
     "compatKey": "api.Window.pagehide_event",
-    "kind": "member",
-    "base": "window",
-    "prop": "pagehide_event"
+    "kind": "event",
+    "iface": "Window",
+    "type": "pagehide",
+    "globals": [
+      "self",
+      "window"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
+    "featureId": "page-transition-events",
+    "compatKey": "api.Window.pagehide_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "onpagehide"
   },
   {
     "featureId": "page-transition-events",
     "compatKey": "api.Window.pageshow_event",
-    "kind": "member",
-    "base": "window",
-    "prop": "pageshow_event"
+    "kind": "event",
+    "iface": "Window",
+    "type": "pageshow",
+    "globals": [
+      "self",
+      "window"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
+    "featureId": "page-transition-events",
+    "compatKey": "api.Window.pageshow_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "onpageshow"
   },
   {
     "featureId": "page-visibility",
@@ -23141,12 +25922,22 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "visibilityState"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "page-visibility",
+    "compatKey": "api.Document.visibilitychange_event",
+    "kind": "event",
+    "iface": "Document",
+    "type": "visibilitychange",
+    "globals": [
+      "document"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "page-visibility",
     "compatKey": "api.Document.visibilitychange_event",
     "kind": "instanceMember",
     "iface": "Document",
-    "prop": "visibilitychange_event"
+    "prop": "onvisibilitychange"
   },
   {
     "featureId": "page-visibility-state",
@@ -23692,20 +26483,42 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "permission_payment-handler"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "payment-handler",
+    "compatKey": "api.ServiceWorkerGlobalScope.canmakepayment_event",
+    "kind": "event",
+    "iface": "ServiceWorkerGlobalScope",
+    "type": "canmakepayment",
+    "globals": [
+      "self"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
     "featureId": "payment-handler",
     "compatKey": "api.ServiceWorkerGlobalScope.canmakepayment_event",
     "kind": "instanceMember",
     "iface": "ServiceWorkerGlobalScope",
-    "prop": "canmakepayment_event"
+    "prop": "oncanmakepayment"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "payment-handler",
+    "compatKey": "api.ServiceWorkerGlobalScope.paymentrequest_event",
+    "kind": "event",
+    "iface": "ServiceWorkerGlobalScope",
+    "type": "paymentrequest",
+    "globals": [
+      "self"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
     "featureId": "payment-handler",
     "compatKey": "api.ServiceWorkerGlobalScope.paymentrequest_event",
     "kind": "instanceMember",
     "iface": "ServiceWorkerGlobalScope",
-    "prop": "paymentrequest_event"
+    "prop": "onpaymentrequest"
   },
   {
     "featureId": "payment-handler",
@@ -23762,12 +26575,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "id"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "payment-request",
+    "compatKey": "api.PaymentRequest.paymentmethodchange_event",
+    "kind": "event",
+    "iface": "PaymentRequest",
+    "type": "paymentmethodchange"
+  },
+  {
     "featureId": "payment-request",
     "compatKey": "api.PaymentRequest.paymentmethodchange_event",
     "kind": "instanceMember",
     "iface": "PaymentRequest",
-    "prop": "paymentmethodchange_event"
+    "prop": "onpaymentmethodchange"
   },
   {
     "featureId": "payment-request",
@@ -23840,12 +26659,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "payerPhone"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "payment-request",
+    "compatKey": "api.PaymentResponse.payerdetailchange_event",
+    "kind": "event",
+    "iface": "PaymentResponse",
+    "type": "payerdetailchange"
+  },
+  {
     "featureId": "payment-request",
     "compatKey": "api.PaymentResponse.payerdetailchange_event",
     "kind": "instanceMember",
     "iface": "PaymentResponse",
-    "prop": "payerdetailchange_event"
+    "prop": "onpayerdetailchange"
   },
   {
     "featureId": "payment-request",
@@ -24331,12 +27156,23 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "unregister"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "periodic-background-sync",
+    "compatKey": "api.ServiceWorkerGlobalScope.periodicsync_event",
+    "kind": "event",
+    "iface": "ServiceWorkerGlobalScope",
+    "type": "periodicsync",
+    "globals": [
+      "self"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
     "featureId": "periodic-background-sync",
     "compatKey": "api.ServiceWorkerGlobalScope.periodicsync_event",
     "kind": "instanceMember",
     "iface": "ServiceWorkerGlobalScope",
-    "prop": "periodicsync_event"
+    "prop": "onperiodicsync"
   },
   {
     "featureId": "periodic-background-sync",
@@ -24353,12 +27189,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "permissions"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "permissions",
+    "compatKey": "api.PermissionStatus.change_event",
+    "kind": "event",
+    "iface": "PermissionStatus",
+    "type": "change"
+  },
+  {
     "featureId": "permissions",
     "compatKey": "api.PermissionStatus.change_event",
     "kind": "instanceMember",
     "iface": "PermissionStatus",
-    "prop": "change_event"
+    "prop": "onchange"
   },
   {
     "featureId": "permissions",
@@ -24431,20 +27273,32 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "disablePictureInPicture"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "picture-in-picture",
+    "compatKey": "api.HTMLVideoElement.enterpictureinpicture_event",
+    "kind": "event",
+    "iface": "HTMLVideoElement",
+    "type": "enterpictureinpicture"
+  },
+  {
     "featureId": "picture-in-picture",
     "compatKey": "api.HTMLVideoElement.enterpictureinpicture_event",
     "kind": "instanceMember",
     "iface": "HTMLVideoElement",
-    "prop": "enterpictureinpicture_event"
+    "prop": "onenterpictureinpicture"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "picture-in-picture",
+    "compatKey": "api.HTMLVideoElement.leavepictureinpicture_event",
+    "kind": "event",
+    "iface": "HTMLVideoElement",
+    "type": "leavepictureinpicture"
+  },
+  {
     "featureId": "picture-in-picture",
     "compatKey": "api.HTMLVideoElement.leavepictureinpicture_event",
     "kind": "instanceMember",
     "iface": "HTMLVideoElement",
-    "prop": "leavepictureinpicture_event"
+    "prop": "onleavepictureinpicture"
   },
   {
     "featureId": "picture-in-picture",
@@ -24474,12 +27328,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "height"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "picture-in-picture",
+    "compatKey": "api.PictureInPictureWindow.resize_event",
+    "kind": "event",
+    "iface": "PictureInPictureWindow",
+    "type": "resize"
+  },
+  {
     "featureId": "picture-in-picture",
     "compatKey": "api.PictureInPictureWindow.resize_event",
     "kind": "instanceMember",
     "iface": "PictureInPictureWindow",
-    "prop": "resize_event"
+    "prop": "onresize"
   },
   {
     "featureId": "picture-in-picture",
@@ -24517,12 +27377,75 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "ping"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.gotpointercapture_event",
+    "kind": "event",
+    "iface": "Element",
+    "type": "gotpointercapture",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "pointer-events-api",
     "compatKey": "api.Element.gotpointercapture_event",
     "kind": "instanceMember",
-    "iface": "Element",
-    "prop": "gotpointercapture_event"
+    "iface": "SVGElement",
+    "prop": "ongotpointercapture"
+  },
+  {
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.gotpointercapture_event",
+    "kind": "instanceMember",
+    "iface": "HTMLElement",
+    "prop": "ongotpointercapture"
+  },
+  {
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.gotpointercapture_event",
+    "kind": "instanceMember",
+    "iface": "MathMLElement",
+    "prop": "ongotpointercapture"
+  },
+  {
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.gotpointercapture_event",
+    "kind": "event",
+    "iface": "Document",
+    "type": "gotpointercapture",
+    "globals": [
+      "document"
+    ],
+    "handler": true
+  },
+  {
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.gotpointercapture_event",
+    "kind": "instanceMember",
+    "iface": "Document",
+    "prop": "ongotpointercapture"
+  },
+  {
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.gotpointercapture_event",
+    "kind": "event",
+    "iface": "Window",
+    "type": "gotpointercapture",
+    "globals": [
+      "self",
+      "window"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.gotpointercapture_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "ongotpointercapture"
   },
   {
     "featureId": "pointer-events-api",
@@ -24532,84 +27455,714 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "hasPointerCapture"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.lostpointercapture_event",
+    "kind": "event",
+    "iface": "Element",
+    "type": "lostpointercapture",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "pointer-events-api",
     "compatKey": "api.Element.lostpointercapture_event",
     "kind": "instanceMember",
-    "iface": "Element",
-    "prop": "lostpointercapture_event"
+    "iface": "SVGElement",
+    "prop": "onlostpointercapture"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.lostpointercapture_event",
+    "kind": "instanceMember",
+    "iface": "HTMLElement",
+    "prop": "onlostpointercapture"
+  },
+  {
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.lostpointercapture_event",
+    "kind": "instanceMember",
+    "iface": "MathMLElement",
+    "prop": "onlostpointercapture"
+  },
+  {
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.lostpointercapture_event",
+    "kind": "event",
+    "iface": "Document",
+    "type": "lostpointercapture",
+    "globals": [
+      "document"
+    ],
+    "handler": true
+  },
+  {
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.lostpointercapture_event",
+    "kind": "instanceMember",
+    "iface": "Document",
+    "prop": "onlostpointercapture"
+  },
+  {
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.lostpointercapture_event",
+    "kind": "event",
+    "iface": "Window",
+    "type": "lostpointercapture",
+    "globals": [
+      "self",
+      "window"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.lostpointercapture_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "onlostpointercapture"
+  },
+  {
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.pointercancel_event",
+    "kind": "event",
+    "iface": "Element",
+    "type": "pointercancel",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "pointer-events-api",
     "compatKey": "api.Element.pointercancel_event",
     "kind": "instanceMember",
-    "iface": "Element",
-    "prop": "pointercancel_event"
+    "iface": "SVGElement",
+    "prop": "onpointercancel"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.pointercancel_event",
+    "kind": "instanceMember",
+    "iface": "HTMLElement",
+    "prop": "onpointercancel"
+  },
+  {
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.pointercancel_event",
+    "kind": "instanceMember",
+    "iface": "MathMLElement",
+    "prop": "onpointercancel"
+  },
+  {
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.pointercancel_event",
+    "kind": "event",
+    "iface": "Document",
+    "type": "pointercancel",
+    "globals": [
+      "document"
+    ],
+    "handler": true
+  },
+  {
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.pointercancel_event",
+    "kind": "instanceMember",
+    "iface": "Document",
+    "prop": "onpointercancel"
+  },
+  {
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.pointercancel_event",
+    "kind": "event",
+    "iface": "Window",
+    "type": "pointercancel",
+    "globals": [
+      "self",
+      "window"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.pointercancel_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "onpointercancel"
+  },
+  {
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.pointerdown_event",
+    "kind": "event",
+    "iface": "Element",
+    "type": "pointerdown",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "pointer-events-api",
     "compatKey": "api.Element.pointerdown_event",
     "kind": "instanceMember",
-    "iface": "Element",
-    "prop": "pointerdown_event"
+    "iface": "SVGElement",
+    "prop": "onpointerdown"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.pointerdown_event",
+    "kind": "instanceMember",
+    "iface": "HTMLElement",
+    "prop": "onpointerdown"
+  },
+  {
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.pointerdown_event",
+    "kind": "instanceMember",
+    "iface": "MathMLElement",
+    "prop": "onpointerdown"
+  },
+  {
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.pointerdown_event",
+    "kind": "event",
+    "iface": "Document",
+    "type": "pointerdown",
+    "globals": [
+      "document"
+    ],
+    "handler": true
+  },
+  {
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.pointerdown_event",
+    "kind": "instanceMember",
+    "iface": "Document",
+    "prop": "onpointerdown"
+  },
+  {
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.pointerdown_event",
+    "kind": "event",
+    "iface": "Window",
+    "type": "pointerdown",
+    "globals": [
+      "self",
+      "window"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.pointerdown_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "onpointerdown"
+  },
+  {
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.pointerenter_event",
+    "kind": "event",
+    "iface": "Element",
+    "type": "pointerenter",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "pointer-events-api",
     "compatKey": "api.Element.pointerenter_event",
     "kind": "instanceMember",
-    "iface": "Element",
-    "prop": "pointerenter_event"
+    "iface": "SVGElement",
+    "prop": "onpointerenter"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.pointerenter_event",
+    "kind": "instanceMember",
+    "iface": "HTMLElement",
+    "prop": "onpointerenter"
+  },
+  {
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.pointerenter_event",
+    "kind": "instanceMember",
+    "iface": "MathMLElement",
+    "prop": "onpointerenter"
+  },
+  {
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.pointerenter_event",
+    "kind": "event",
+    "iface": "Document",
+    "type": "pointerenter",
+    "globals": [
+      "document"
+    ],
+    "handler": true
+  },
+  {
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.pointerenter_event",
+    "kind": "instanceMember",
+    "iface": "Document",
+    "prop": "onpointerenter"
+  },
+  {
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.pointerenter_event",
+    "kind": "event",
+    "iface": "Window",
+    "type": "pointerenter",
+    "globals": [
+      "self",
+      "window"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.pointerenter_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "onpointerenter"
+  },
+  {
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.pointerleave_event",
+    "kind": "event",
+    "iface": "Element",
+    "type": "pointerleave",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "pointer-events-api",
     "compatKey": "api.Element.pointerleave_event",
     "kind": "instanceMember",
-    "iface": "Element",
-    "prop": "pointerleave_event"
+    "iface": "SVGElement",
+    "prop": "onpointerleave"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.pointerleave_event",
+    "kind": "instanceMember",
+    "iface": "HTMLElement",
+    "prop": "onpointerleave"
+  },
+  {
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.pointerleave_event",
+    "kind": "instanceMember",
+    "iface": "MathMLElement",
+    "prop": "onpointerleave"
+  },
+  {
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.pointerleave_event",
+    "kind": "event",
+    "iface": "Document",
+    "type": "pointerleave",
+    "globals": [
+      "document"
+    ],
+    "handler": true
+  },
+  {
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.pointerleave_event",
+    "kind": "instanceMember",
+    "iface": "Document",
+    "prop": "onpointerleave"
+  },
+  {
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.pointerleave_event",
+    "kind": "event",
+    "iface": "Window",
+    "type": "pointerleave",
+    "globals": [
+      "self",
+      "window"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.pointerleave_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "onpointerleave"
+  },
+  {
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.pointermove_event",
+    "kind": "event",
+    "iface": "Element",
+    "type": "pointermove",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "pointer-events-api",
     "compatKey": "api.Element.pointermove_event",
     "kind": "instanceMember",
-    "iface": "Element",
-    "prop": "pointermove_event"
+    "iface": "SVGElement",
+    "prop": "onpointermove"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.pointermove_event",
+    "kind": "instanceMember",
+    "iface": "HTMLElement",
+    "prop": "onpointermove"
+  },
+  {
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.pointermove_event",
+    "kind": "instanceMember",
+    "iface": "MathMLElement",
+    "prop": "onpointermove"
+  },
+  {
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.pointermove_event",
+    "kind": "event",
+    "iface": "Document",
+    "type": "pointermove",
+    "globals": [
+      "document"
+    ],
+    "handler": true
+  },
+  {
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.pointermove_event",
+    "kind": "instanceMember",
+    "iface": "Document",
+    "prop": "onpointermove"
+  },
+  {
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.pointermove_event",
+    "kind": "event",
+    "iface": "Window",
+    "type": "pointermove",
+    "globals": [
+      "self",
+      "window"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.pointermove_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "onpointermove"
+  },
+  {
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.pointerout_event",
+    "kind": "event",
+    "iface": "Element",
+    "type": "pointerout",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "pointer-events-api",
     "compatKey": "api.Element.pointerout_event",
     "kind": "instanceMember",
-    "iface": "Element",
-    "prop": "pointerout_event"
+    "iface": "SVGElement",
+    "prop": "onpointerout"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.pointerout_event",
+    "kind": "instanceMember",
+    "iface": "HTMLElement",
+    "prop": "onpointerout"
+  },
+  {
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.pointerout_event",
+    "kind": "instanceMember",
+    "iface": "MathMLElement",
+    "prop": "onpointerout"
+  },
+  {
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.pointerout_event",
+    "kind": "event",
+    "iface": "Document",
+    "type": "pointerout",
+    "globals": [
+      "document"
+    ],
+    "handler": true
+  },
+  {
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.pointerout_event",
+    "kind": "instanceMember",
+    "iface": "Document",
+    "prop": "onpointerout"
+  },
+  {
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.pointerout_event",
+    "kind": "event",
+    "iface": "Window",
+    "type": "pointerout",
+    "globals": [
+      "self",
+      "window"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.pointerout_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "onpointerout"
+  },
+  {
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.pointerover_event",
+    "kind": "event",
+    "iface": "Element",
+    "type": "pointerover",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "pointer-events-api",
     "compatKey": "api.Element.pointerover_event",
     "kind": "instanceMember",
-    "iface": "Element",
-    "prop": "pointerover_event"
+    "iface": "SVGElement",
+    "prop": "onpointerover"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.pointerover_event",
+    "kind": "instanceMember",
+    "iface": "HTMLElement",
+    "prop": "onpointerover"
+  },
+  {
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.pointerover_event",
+    "kind": "instanceMember",
+    "iface": "MathMLElement",
+    "prop": "onpointerover"
+  },
+  {
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.pointerover_event",
+    "kind": "event",
+    "iface": "Document",
+    "type": "pointerover",
+    "globals": [
+      "document"
+    ],
+    "handler": true
+  },
+  {
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.pointerover_event",
+    "kind": "instanceMember",
+    "iface": "Document",
+    "prop": "onpointerover"
+  },
+  {
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.pointerover_event",
+    "kind": "event",
+    "iface": "Window",
+    "type": "pointerover",
+    "globals": [
+      "self",
+      "window"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.pointerover_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "onpointerover"
+  },
+  {
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.pointerrawupdate_event",
+    "kind": "event",
+    "iface": "Element",
+    "type": "pointerrawupdate",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "pointer-events-api",
     "compatKey": "api.Element.pointerrawupdate_event",
     "kind": "instanceMember",
-    "iface": "Element",
-    "prop": "pointerrawupdate_event"
+    "iface": "SVGElement",
+    "prop": "onpointerrawupdate"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.pointerrawupdate_event",
+    "kind": "instanceMember",
+    "iface": "HTMLElement",
+    "prop": "onpointerrawupdate"
+  },
+  {
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.pointerrawupdate_event",
+    "kind": "instanceMember",
+    "iface": "MathMLElement",
+    "prop": "onpointerrawupdate"
+  },
+  {
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.pointerrawupdate_event",
+    "kind": "event",
+    "iface": "Document",
+    "type": "pointerrawupdate",
+    "globals": [
+      "document"
+    ],
+    "handler": true
+  },
+  {
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.pointerrawupdate_event",
+    "kind": "instanceMember",
+    "iface": "Document",
+    "prop": "onpointerrawupdate"
+  },
+  {
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.pointerrawupdate_event",
+    "kind": "event",
+    "iface": "Window",
+    "type": "pointerrawupdate",
+    "globals": [
+      "self",
+      "window"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.pointerrawupdate_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "onpointerrawupdate"
+  },
+  {
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.pointerup_event",
+    "kind": "event",
+    "iface": "Element",
+    "type": "pointerup",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "pointer-events-api",
     "compatKey": "api.Element.pointerup_event",
     "kind": "instanceMember",
-    "iface": "Element",
-    "prop": "pointerup_event"
+    "iface": "SVGElement",
+    "prop": "onpointerup"
+  },
+  {
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.pointerup_event",
+    "kind": "instanceMember",
+    "iface": "HTMLElement",
+    "prop": "onpointerup"
+  },
+  {
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.pointerup_event",
+    "kind": "instanceMember",
+    "iface": "MathMLElement",
+    "prop": "onpointerup"
+  },
+  {
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.pointerup_event",
+    "kind": "event",
+    "iface": "Document",
+    "type": "pointerup",
+    "globals": [
+      "document"
+    ],
+    "handler": true
+  },
+  {
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.pointerup_event",
+    "kind": "instanceMember",
+    "iface": "Document",
+    "prop": "onpointerup"
+  },
+  {
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.pointerup_event",
+    "kind": "event",
+    "iface": "Window",
+    "type": "pointerup",
+    "globals": [
+      "self",
+      "window"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
+    "featureId": "pointer-events-api",
+    "compatKey": "api.Element.pointerup_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "onpointerup"
   },
   {
     "featureId": "pointer-events-api",
@@ -24758,20 +28311,40 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "pointerLockElement"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "pointer-lock",
+    "compatKey": "api.Document.pointerlockchange_event",
+    "kind": "event",
+    "iface": "Document",
+    "type": "pointerlockchange",
+    "globals": [
+      "document"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "pointer-lock",
     "compatKey": "api.Document.pointerlockchange_event",
     "kind": "instanceMember",
     "iface": "Document",
-    "prop": "pointerlockchange_event"
+    "prop": "onpointerlockchange"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "pointer-lock",
+    "compatKey": "api.Document.pointerlockerror_event",
+    "kind": "event",
+    "iface": "Document",
+    "type": "pointerlockerror",
+    "globals": [
+      "document"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "pointer-lock",
     "compatKey": "api.Document.pointerlockerror_event",
     "kind": "instanceMember",
     "iface": "Document",
-    "prop": "pointerlockerror_event"
+    "prop": "onpointerlockerror"
   },
   {
     "featureId": "pointer-lock",
@@ -24795,12 +28368,23 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "popoverTargetElement"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "popover",
+    "compatKey": "api.HTMLElement.beforetoggle_event",
+    "kind": "event",
+    "iface": "HTMLElement",
+    "type": "beforetoggle",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "popover",
     "compatKey": "api.HTMLElement.beforetoggle_event",
     "kind": "instanceMember",
     "iface": "HTMLElement",
-    "prop": "beforetoggle_event"
+    "prop": "onbeforetoggle"
   },
   {
     "featureId": "popover",
@@ -24865,12 +28449,19 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "oldState"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "postmessage",
+    "compatKey": "api.DedicatedWorkerGlobalScope.message_event",
+    "kind": "event",
+    "iface": "DedicatedWorkerGlobalScope",
+    "type": "message"
+  },
+  {
+    "ownProperty": true,
     "featureId": "postmessage",
     "compatKey": "api.DedicatedWorkerGlobalScope.message_event",
     "kind": "instanceMember",
     "iface": "DedicatedWorkerGlobalScope",
-    "prop": "message_event"
+    "prop": "onmessage"
   },
   {
     "ownProperty": true,
@@ -24917,9 +28508,21 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   {
     "featureId": "postmessage",
     "compatKey": "api.Window.message_event",
-    "kind": "member",
-    "base": "window",
-    "prop": "message_event"
+    "kind": "event",
+    "iface": "Window",
+    "type": "message",
+    "globals": [
+      "window"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
+    "featureId": "postmessage",
+    "compatKey": "api.Window.message_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "onmessage"
   },
   {
     "featureId": "postmessage",
@@ -24935,12 +28538,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "postMessage"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "postmessage",
+    "compatKey": "api.Worker.message_event",
+    "kind": "event",
+    "iface": "Worker",
+    "type": "message"
+  },
+  {
     "featureId": "postmessage",
     "compatKey": "api.Worker.message_event",
     "kind": "instanceMember",
     "iface": "Worker",
-    "prop": "message_event"
+    "prop": "onmessage"
   },
   {
     "featureId": "postmessage",
@@ -24985,12 +28594,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "receiver"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "presentation-api",
+    "compatKey": "api.PresentationAvailability.change_event",
+    "kind": "event",
+    "iface": "PresentationAvailability",
+    "type": "change"
+  },
+  {
     "featureId": "presentation-api",
     "compatKey": "api.PresentationAvailability.change_event",
     "kind": "instanceMember",
     "iface": "PresentationAvailability",
-    "prop": "change_event"
+    "prop": "onchange"
   },
   {
     "featureId": "presentation-api",
@@ -25014,20 +28629,32 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "close"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "presentation-api",
+    "compatKey": "api.PresentationConnection.close_event",
+    "kind": "event",
+    "iface": "PresentationConnection",
+    "type": "close"
+  },
+  {
     "featureId": "presentation-api",
     "compatKey": "api.PresentationConnection.close_event",
     "kind": "instanceMember",
     "iface": "PresentationConnection",
-    "prop": "close_event"
+    "prop": "onclose"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "presentation-api",
+    "compatKey": "api.PresentationConnection.connect_event",
+    "kind": "event",
+    "iface": "PresentationConnection",
+    "type": "connect"
+  },
+  {
     "featureId": "presentation-api",
     "compatKey": "api.PresentationConnection.connect_event",
     "kind": "instanceMember",
     "iface": "PresentationConnection",
-    "prop": "connect_event"
+    "prop": "onconnect"
   },
   {
     "featureId": "presentation-api",
@@ -25037,12 +28664,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "id"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "presentation-api",
+    "compatKey": "api.PresentationConnection.message_event",
+    "kind": "event",
+    "iface": "PresentationConnection",
+    "type": "message"
+  },
+  {
     "featureId": "presentation-api",
     "compatKey": "api.PresentationConnection.message_event",
     "kind": "instanceMember",
     "iface": "PresentationConnection",
-    "prop": "message_event"
+    "prop": "onmessage"
   },
   {
     "featureId": "presentation-api",
@@ -25066,12 +28699,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "terminate"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "presentation-api",
+    "compatKey": "api.PresentationConnection.terminate_event",
+    "kind": "event",
+    "iface": "PresentationConnection",
+    "type": "terminate"
+  },
+  {
     "featureId": "presentation-api",
     "compatKey": "api.PresentationConnection.terminate_event",
     "kind": "instanceMember",
     "iface": "PresentationConnection",
-    "prop": "terminate_event"
+    "prop": "onterminate"
   },
   {
     "featureId": "presentation-api",
@@ -25114,12 +28753,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "reason"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "presentation-api",
+    "compatKey": "api.PresentationConnectionList.connectionavailable_event",
+    "kind": "event",
+    "iface": "PresentationConnectionList",
+    "type": "connectionavailable"
+  },
+  {
     "featureId": "presentation-api",
     "compatKey": "api.PresentationConnectionList.connectionavailable_event",
     "kind": "instanceMember",
     "iface": "PresentationConnectionList",
-    "prop": "connectionavailable_event"
+    "prop": "onconnectionavailable"
   },
   {
     "featureId": "presentation-api",
@@ -25142,12 +28787,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "PresentationRequest"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "presentation-api",
+    "compatKey": "api.PresentationRequest.connectionavailable_event",
+    "kind": "event",
+    "iface": "PresentationRequest",
+    "type": "connectionavailable"
+  },
+  {
     "featureId": "presentation-api",
     "compatKey": "api.PresentationRequest.connectionavailable_event",
     "kind": "instanceMember",
     "iface": "PresentationRequest",
-    "prop": "connectionavailable_event"
+    "prop": "onconnectionavailable"
   },
   {
     "featureId": "presentation-api",
@@ -25201,16 +28852,42 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   {
     "featureId": "print-events",
     "compatKey": "api.Window.afterprint_event",
-    "kind": "member",
-    "base": "window",
-    "prop": "afterprint_event"
+    "kind": "event",
+    "iface": "Window",
+    "type": "afterprint",
+    "globals": [
+      "self",
+      "window"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
+    "featureId": "print-events",
+    "compatKey": "api.Window.afterprint_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "onafterprint"
   },
   {
     "featureId": "print-events",
     "compatKey": "api.Window.beforeprint_event",
-    "kind": "member",
-    "base": "window",
-    "prop": "beforeprint_event"
+    "kind": "event",
+    "iface": "Window",
+    "type": "beforeprint",
+    "globals": [
+      "self",
+      "window"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
+    "featureId": "print-events",
+    "compatKey": "api.Window.beforeprint_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "onbeforeprint"
   },
   {
     "featureId": "private-click-measurement",
@@ -25529,20 +29206,42 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "userVisibleOnly"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "push",
+    "compatKey": "api.ServiceWorkerGlobalScope.push_event",
+    "kind": "event",
+    "iface": "ServiceWorkerGlobalScope",
+    "type": "push",
+    "globals": [
+      "self"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
     "featureId": "push",
     "compatKey": "api.ServiceWorkerGlobalScope.push_event",
     "kind": "instanceMember",
     "iface": "ServiceWorkerGlobalScope",
-    "prop": "push_event"
+    "prop": "onpush"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "push",
+    "compatKey": "api.ServiceWorkerGlobalScope.pushsubscriptionchange_event",
+    "kind": "event",
+    "iface": "ServiceWorkerGlobalScope",
+    "type": "pushsubscriptionchange",
+    "globals": [
+      "self"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
     "featureId": "push",
     "compatKey": "api.ServiceWorkerGlobalScope.pushsubscriptionchange_event",
     "kind": "instanceMember",
     "iface": "ServiceWorkerGlobalScope",
-    "prop": "pushsubscriptionchange_event"
+    "prop": "onpushsubscriptionchange"
   },
   {
     "featureId": "push",
@@ -25834,28 +29533,46 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "cancelWatchAvailability"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "remote-playback",
+    "compatKey": "api.RemotePlayback.connect_event",
+    "kind": "event",
+    "iface": "RemotePlayback",
+    "type": "connect"
+  },
+  {
     "featureId": "remote-playback",
     "compatKey": "api.RemotePlayback.connect_event",
     "kind": "instanceMember",
     "iface": "RemotePlayback",
-    "prop": "connect_event"
+    "prop": "onconnect"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "remote-playback",
+    "compatKey": "api.RemotePlayback.connecting_event",
+    "kind": "event",
+    "iface": "RemotePlayback",
+    "type": "connecting"
+  },
+  {
     "featureId": "remote-playback",
     "compatKey": "api.RemotePlayback.connecting_event",
     "kind": "instanceMember",
     "iface": "RemotePlayback",
-    "prop": "connecting_event"
+    "prop": "onconnecting"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "remote-playback",
+    "compatKey": "api.RemotePlayback.disconnect_event",
+    "kind": "event",
+    "iface": "RemotePlayback",
+    "type": "disconnect"
+  },
+  {
     "featureId": "remote-playback",
     "compatKey": "api.RemotePlayback.disconnect_event",
     "kind": "instanceMember",
     "iface": "RemotePlayback",
-    "prop": "disconnect_event"
+    "prop": "ondisconnect"
   },
   {
     "featureId": "remote-playback",
@@ -26197,12 +29914,22 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "clearResourceTimings"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "resource-timing",
+    "compatKey": "api.Performance.resourcetimingbufferfull_event",
+    "kind": "event",
+    "iface": "Performance",
+    "type": "resourcetimingbufferfull",
+    "globals": [
+      "performance"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "resource-timing",
     "compatKey": "api.Performance.resourcetimingbufferfull_event",
     "kind": "instanceMember",
     "iface": "Performance",
-    "prop": "resourcetimingbufferfull_event"
+    "prop": "onresourcetimingbufferfull"
   },
   {
     "featureId": "resource-timing",
@@ -26511,12 +30238,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "priority"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "scheduler",
+    "compatKey": "api.TaskSignal.prioritychange_event",
+    "kind": "event",
+    "iface": "TaskSignal",
+    "type": "prioritychange"
+  },
+  {
     "featureId": "scheduler",
     "compatKey": "api.TaskSignal.prioritychange_event",
     "kind": "instanceMember",
     "iface": "TaskSignal",
-    "prop": "prioritychange_event"
+    "prop": "onprioritychange"
   },
   {
     "featureId": "scheduler",
@@ -26657,12 +30390,22 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "angle"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "screen-orientation",
+    "compatKey": "api.ScreenOrientation.change_event",
+    "kind": "event",
+    "iface": "ScreenOrientation",
+    "type": "change",
+    "globals": [
+      "screen.orientation"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "screen-orientation",
     "compatKey": "api.ScreenOrientation.change_event",
     "kind": "instanceMember",
     "iface": "ScreenOrientation",
-    "prop": "change_event"
+    "prop": "onchange"
   },
   {
     "featureId": "screen-orientation",
@@ -26715,12 +30458,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "release"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "screen-wake-lock",
+    "compatKey": "api.WakeLockSentinel.release_event",
+    "kind": "event",
+    "iface": "WakeLockSentinel",
+    "type": "release"
+  },
+  {
     "featureId": "screen-wake-lock",
     "compatKey": "api.WakeLockSentinel.release_event",
     "kind": "instanceMember",
     "iface": "WakeLockSentinel",
-    "prop": "release_event"
+    "prop": "onrelease"
   },
   {
     "featureId": "screen-wake-lock",
@@ -26847,12 +30596,42 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "subject"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "scroll-elements",
+    "compatKey": "api.Document.scroll_event",
+    "kind": "event",
+    "iface": "Document",
+    "type": "scroll",
+    "globals": [
+      "document"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "scroll-elements",
     "compatKey": "api.Document.scroll_event",
     "kind": "instanceMember",
     "iface": "Document",
-    "prop": "scroll_event"
+    "prop": "onscroll"
+  },
+  {
+    "featureId": "scroll-elements",
+    "compatKey": "api.Document.scroll_event",
+    "kind": "event",
+    "iface": "Window",
+    "type": "scroll",
+    "globals": [
+      "self",
+      "window"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
+    "featureId": "scroll-elements",
+    "compatKey": "api.Document.scroll_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "onscroll"
   },
   {
     "featureId": "scroll-elements",
@@ -26911,12 +30690,37 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "scrollWidth"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "scroll-elements",
+    "compatKey": "api.Element.scroll_event",
+    "kind": "event",
+    "iface": "Element",
+    "type": "scroll",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "scroll-elements",
     "compatKey": "api.Element.scroll_event",
     "kind": "instanceMember",
-    "iface": "Element",
-    "prop": "scroll_event"
+    "iface": "SVGElement",
+    "prop": "onscroll"
+  },
+  {
+    "featureId": "scroll-elements",
+    "compatKey": "api.Element.scroll_event",
+    "kind": "instanceMember",
+    "iface": "HTMLElement",
+    "prop": "onscroll"
+  },
+  {
+    "featureId": "scroll-elements",
+    "compatKey": "api.Element.scroll_event",
+    "kind": "instanceMember",
+    "iface": "MathMLElement",
+    "prop": "onscroll"
   },
   {
     "featureId": "scroll-elements",
@@ -26979,36 +30783,46 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "scrollIntoView"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "scroll-snap-events",
     "compatKey": "api.Document.scrollsnapchange_event",
-    "kind": "instanceMember",
+    "kind": "event",
     "iface": "Document",
-    "prop": "scrollsnapchange_event"
+    "type": "scrollsnapchange",
+    "globals": [
+      "document"
+    ]
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "scroll-snap-events",
     "compatKey": "api.Document.scrollsnapchanging_event",
-    "kind": "instanceMember",
+    "kind": "event",
     "iface": "Document",
-    "prop": "scrollsnapchanging_event"
+    "type": "scrollsnapchanging",
+    "globals": [
+      "document"
+    ]
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "scroll-snap-events",
     "compatKey": "api.Element.scrollsnapchange_event",
-    "kind": "instanceMember",
+    "kind": "event",
     "iface": "Element",
-    "prop": "scrollsnapchange_event"
+    "type": "scrollsnapchange",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ]
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "scroll-snap-events",
     "compatKey": "api.Element.scrollsnapchanging_event",
-    "kind": "instanceMember",
+    "kind": "event",
     "iface": "Element",
-    "prop": "scrollsnapchanging_event"
+    "type": "scrollsnapchanging",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ]
   },
   {
     "featureId": "scroll-snap-events",
@@ -27033,16 +30847,24 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   {
     "featureId": "scroll-snap-events",
     "compatKey": "api.Window.scrollsnapchange_event",
-    "kind": "member",
-    "base": "window",
-    "prop": "scrollsnapchange_event"
+    "kind": "event",
+    "iface": "Window",
+    "type": "scrollsnapchange",
+    "globals": [
+      "self",
+      "window"
+    ]
   },
   {
     "featureId": "scroll-snap-events",
     "compatKey": "api.Window.scrollsnapchanging_event",
-    "kind": "member",
-    "base": "window",
-    "prop": "scrollsnapchanging_event"
+    "kind": "event",
+    "iface": "Window",
+    "type": "scrollsnapchanging",
+    "globals": [
+      "self",
+      "window"
+    ]
   },
   {
     "featureId": "scroll-to-text-fragment",
@@ -27052,20 +30874,75 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "fragmentDirective"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "scrollend",
+    "compatKey": "api.Document.scrollend_event",
+    "kind": "event",
+    "iface": "Document",
+    "type": "scrollend",
+    "globals": [
+      "document"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "scrollend",
     "compatKey": "api.Document.scrollend_event",
     "kind": "instanceMember",
     "iface": "Document",
-    "prop": "scrollend_event"
+    "prop": "onscrollend"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "scrollend",
+    "compatKey": "api.Document.scrollend_event",
+    "kind": "event",
+    "iface": "Window",
+    "type": "scrollend",
+    "globals": [
+      "self",
+      "window"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
+    "featureId": "scrollend",
+    "compatKey": "api.Document.scrollend_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "onscrollend"
+  },
+  {
+    "featureId": "scrollend",
+    "compatKey": "api.Element.scrollend_event",
+    "kind": "event",
+    "iface": "Element",
+    "type": "scrollend",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "scrollend",
     "compatKey": "api.Element.scrollend_event",
     "kind": "instanceMember",
-    "iface": "Element",
-    "prop": "scrollend_event"
+    "iface": "SVGElement",
+    "prop": "onscrollend"
+  },
+  {
+    "featureId": "scrollend",
+    "compatKey": "api.Element.scrollend_event",
+    "kind": "instanceMember",
+    "iface": "HTMLElement",
+    "prop": "onscrollend"
+  },
+  {
+    "featureId": "scrollend",
+    "compatKey": "api.Element.scrollend_event",
+    "kind": "instanceMember",
+    "iface": "MathMLElement",
+    "prop": "onscrollend"
   },
   {
     "featureId": "secure-payment-confirmation",
@@ -27340,36 +31217,131 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "getSelection"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "selection-api",
+    "compatKey": "api.Document.selectionchange_event",
+    "kind": "event",
+    "iface": "Document",
+    "type": "selectionchange",
+    "globals": [
+      "document"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "selection-api",
     "compatKey": "api.Document.selectionchange_event",
     "kind": "instanceMember",
     "iface": "Document",
-    "prop": "selectionchange_event"
+    "prop": "onselectionchange"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "selection-api",
+    "compatKey": "api.Document.selectionchange_event",
+    "kind": "event",
+    "iface": "Window",
+    "type": "selectionchange",
+    "globals": [
+      "self",
+      "window"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
+    "featureId": "selection-api",
+    "compatKey": "api.Document.selectionchange_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "onselectionchange"
+  },
+  {
+    "featureId": "selection-api",
+    "compatKey": "api.HTMLInputElement.selectionchange_event",
+    "kind": "event",
+    "iface": "HTMLInputElement",
+    "type": "selectionchange"
+  },
+  {
     "featureId": "selection-api",
     "compatKey": "api.HTMLInputElement.selectionchange_event",
     "kind": "instanceMember",
     "iface": "HTMLInputElement",
-    "prop": "selectionchange_event"
+    "prop": "onselectionchange"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "selection-api",
+    "compatKey": "api.HTMLTextAreaElement.selectionchange_event",
+    "kind": "event",
+    "iface": "HTMLTextAreaElement",
+    "type": "selectionchange"
+  },
+  {
     "featureId": "selection-api",
     "compatKey": "api.HTMLTextAreaElement.selectionchange_event",
     "kind": "instanceMember",
     "iface": "HTMLTextAreaElement",
-    "prop": "selectionchange_event"
+    "prop": "onselectionchange"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "selection-api",
+    "compatKey": "api.Node.selectstart_event",
+    "kind": "event",
+    "iface": "Node",
+    "type": "selectstart",
+    "globals": [
+      "document",
+      "document.body",
+      "document.documentElement"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "selection-api",
     "compatKey": "api.Node.selectstart_event",
     "kind": "instanceMember",
-    "iface": "Node",
-    "prop": "selectstart_event"
+    "iface": "SVGElement",
+    "prop": "onselectstart"
+  },
+  {
+    "featureId": "selection-api",
+    "compatKey": "api.Node.selectstart_event",
+    "kind": "instanceMember",
+    "iface": "Document",
+    "prop": "onselectstart"
+  },
+  {
+    "featureId": "selection-api",
+    "compatKey": "api.Node.selectstart_event",
+    "kind": "instanceMember",
+    "iface": "HTMLElement",
+    "prop": "onselectstart"
+  },
+  {
+    "featureId": "selection-api",
+    "compatKey": "api.Node.selectstart_event",
+    "kind": "instanceMember",
+    "iface": "MathMLElement",
+    "prop": "onselectstart"
+  },
+  {
+    "featureId": "selection-api",
+    "compatKey": "api.Node.selectstart_event",
+    "kind": "event",
+    "iface": "Window",
+    "type": "selectstart",
+    "globals": [
+      "self",
+      "window"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
+    "featureId": "selection-api",
+    "compatKey": "api.Node.selectstart_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "onselectstart"
   },
   {
     "featureId": "selection-api",
@@ -27831,12 +31803,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "close"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "serial",
+    "compatKey": "api.SerialPort.connect_event",
+    "kind": "event",
+    "iface": "SerialPort",
+    "type": "connect"
+  },
+  {
     "featureId": "serial",
     "compatKey": "api.SerialPort.connect_event",
     "kind": "instanceMember",
     "iface": "SerialPort",
-    "prop": "connect_event"
+    "prop": "onconnect"
   },
   {
     "featureId": "serial",
@@ -27846,12 +31824,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "connected"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "serial",
+    "compatKey": "api.SerialPort.disconnect_event",
+    "kind": "event",
+    "iface": "SerialPort",
+    "type": "disconnect"
+  },
+  {
     "featureId": "serial",
     "compatKey": "api.SerialPort.disconnect_event",
     "kind": "instanceMember",
     "iface": "SerialPort",
-    "prop": "disconnect_event"
+    "prop": "ondisconnect"
   },
   {
     "featureId": "serial",
@@ -27931,28 +31915,46 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "close"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "server-sent-events",
+    "compatKey": "api.EventSource.error_event",
+    "kind": "event",
+    "iface": "EventSource",
+    "type": "error"
+  },
+  {
     "featureId": "server-sent-events",
     "compatKey": "api.EventSource.error_event",
     "kind": "instanceMember",
     "iface": "EventSource",
-    "prop": "error_event"
+    "prop": "onerror"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "server-sent-events",
+    "compatKey": "api.EventSource.message_event",
+    "kind": "event",
+    "iface": "EventSource",
+    "type": "message"
+  },
+  {
     "featureId": "server-sent-events",
     "compatKey": "api.EventSource.message_event",
     "kind": "instanceMember",
     "iface": "EventSource",
-    "prop": "message_event"
+    "prop": "onmessage"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "server-sent-events",
+    "compatKey": "api.EventSource.open_event",
+    "kind": "event",
+    "iface": "EventSource",
+    "type": "open"
+  },
+  {
     "featureId": "server-sent-events",
     "compatKey": "api.EventSource.open_event",
     "kind": "instanceMember",
     "iface": "EventSource",
-    "prop": "open_event"
+    "prop": "onopen"
   },
   {
     "featureId": "server-sent-events",
@@ -28348,12 +32350,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "state"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "service-workers",
+    "compatKey": "api.ServiceWorker.statechange_event",
+    "kind": "event",
+    "iface": "ServiceWorker",
+    "type": "statechange"
+  },
+  {
     "featureId": "service-workers",
     "compatKey": "api.ServiceWorker.statechange_event",
     "kind": "instanceMember",
     "iface": "ServiceWorker",
-    "prop": "statechange_event"
+    "prop": "onstatechange"
   },
   {
     "featureId": "service-workers",
@@ -28363,12 +32371,22 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "controller"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "service-workers",
+    "compatKey": "api.ServiceWorkerContainer.controllerchange_event",
+    "kind": "event",
+    "iface": "ServiceWorkerContainer",
+    "type": "controllerchange",
+    "globals": [
+      "navigator.serviceWorker"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "service-workers",
     "compatKey": "api.ServiceWorkerContainer.controllerchange_event",
     "kind": "instanceMember",
     "iface": "ServiceWorkerContainer",
-    "prop": "controllerchange_event"
+    "prop": "oncontrollerchange"
   },
   {
     "featureId": "service-workers",
@@ -28385,12 +32403,22 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "getRegistrations"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "service-workers",
+    "compatKey": "api.ServiceWorkerContainer.message_event",
+    "kind": "event",
+    "iface": "ServiceWorkerContainer",
+    "type": "message",
+    "globals": [
+      "navigator.serviceWorker"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "service-workers",
     "compatKey": "api.ServiceWorkerContainer.message_event",
     "kind": "instanceMember",
     "iface": "ServiceWorkerContainer",
-    "prop": "message_event"
+    "prop": "onmessage"
   },
   {
     "featureId": "service-workers",
@@ -28422,12 +32450,23 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "worker_support"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "service-workers",
+    "compatKey": "api.ServiceWorkerGlobalScope.activate_event",
+    "kind": "event",
+    "iface": "ServiceWorkerGlobalScope",
+    "type": "activate",
+    "globals": [
+      "self"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
     "featureId": "service-workers",
     "compatKey": "api.ServiceWorkerGlobalScope.activate_event",
     "kind": "instanceMember",
     "iface": "ServiceWorkerGlobalScope",
-    "prop": "activate_event"
+    "prop": "onactivate"
   },
   {
     "ownProperty": true,
@@ -28438,28 +32477,57 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "clients"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "service-workers",
+    "compatKey": "api.ServiceWorkerGlobalScope.fetch_event",
+    "kind": "event",
+    "iface": "ServiceWorkerGlobalScope",
+    "type": "fetch",
+    "globals": [
+      "self"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
     "featureId": "service-workers",
     "compatKey": "api.ServiceWorkerGlobalScope.fetch_event",
     "kind": "instanceMember",
     "iface": "ServiceWorkerGlobalScope",
-    "prop": "fetch_event"
+    "prop": "onfetch"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "service-workers",
+    "compatKey": "api.ServiceWorkerGlobalScope.install_event",
+    "kind": "event",
+    "iface": "ServiceWorkerGlobalScope",
+    "type": "install",
+    "globals": [
+      "self"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
     "featureId": "service-workers",
     "compatKey": "api.ServiceWorkerGlobalScope.install_event",
     "kind": "instanceMember",
     "iface": "ServiceWorkerGlobalScope",
-    "prop": "install_event"
+    "prop": "oninstall"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "service-workers",
+    "compatKey": "api.ServiceWorkerGlobalScope.message_event",
+    "kind": "event",
+    "iface": "ServiceWorkerGlobalScope",
+    "type": "message"
+  },
+  {
+    "ownProperty": true,
     "featureId": "service-workers",
     "compatKey": "api.ServiceWorkerGlobalScope.message_event",
     "kind": "instanceMember",
     "iface": "ServiceWorkerGlobalScope",
-    "prop": "message_event"
+    "prop": "onmessage"
   },
   {
     "ownProperty": true,
@@ -28535,12 +32603,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "updateViaCache"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "service-workers",
+    "compatKey": "api.ServiceWorkerRegistration.updatefound_event",
+    "kind": "event",
+    "iface": "ServiceWorkerRegistration",
+    "type": "updatefound"
+  },
+  {
     "featureId": "service-workers",
     "compatKey": "api.ServiceWorkerRegistration.updatefound_event",
     "kind": "instanceMember",
     "iface": "ServiceWorkerRegistration",
-    "prop": "updatefound_event"
+    "prop": "onupdatefound"
   },
   {
     "featureId": "service-workers",
@@ -28963,12 +33037,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "SharedWorker"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "shared-workers",
+    "compatKey": "api.SharedWorker.error_event",
+    "kind": "event",
+    "iface": "SharedWorker",
+    "type": "error"
+  },
+  {
     "featureId": "shared-workers",
     "compatKey": "api.SharedWorker.error_event",
     "kind": "instanceMember",
     "iface": "SharedWorker",
-    "prop": "error_event"
+    "prop": "onerror"
   },
   {
     "featureId": "shared-workers",
@@ -28986,12 +33066,23 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "close"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "shared-workers",
+    "compatKey": "api.SharedWorkerGlobalScope.connect_event",
+    "kind": "event",
+    "iface": "SharedWorkerGlobalScope",
+    "type": "connect",
+    "globals": [
+      "self"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
     "featureId": "shared-workers",
     "compatKey": "api.SharedWorkerGlobalScope.connect_event",
     "kind": "instanceMember",
     "iface": "SharedWorkerGlobalScope",
-    "prop": "connect_event"
+    "prop": "onconnect"
   },
   {
     "ownProperty": true,
@@ -29063,12 +33154,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "name"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "slot",
+    "compatKey": "api.HTMLSlotElement.slotchange_event",
+    "kind": "event",
+    "iface": "HTMLSlotElement",
+    "type": "slotchange"
+  },
+  {
     "featureId": "slot",
     "compatKey": "api.HTMLSlotElement.slotchange_event",
     "kind": "instanceMember",
     "iface": "HTMLSlotElement",
-    "prop": "slotchange_event"
+    "prop": "onslotchange"
   },
   {
     "featureId": "slot",
@@ -29274,12 +33371,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "beginElementAt"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "smil-svg-animations",
     "compatKey": "api.SVGAnimationElement.beginEvent_event",
-    "kind": "instanceMember",
+    "kind": "event",
     "iface": "SVGAnimationElement",
-    "prop": "beginEvent_event"
+    "type": "beginEvent"
   },
   {
     "featureId": "smil-svg-animations",
@@ -29296,12 +33392,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "endElementAt"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "smil-svg-animations",
     "compatKey": "api.SVGAnimationElement.endEvent_event",
-    "kind": "instanceMember",
+    "kind": "event",
     "iface": "SVGAnimationElement",
-    "prop": "endEvent_event"
+    "type": "endEvent"
   },
   {
     "featureId": "smil-svg-animations",
@@ -29325,12 +33420,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "getStartTime"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "smil-svg-animations",
     "compatKey": "api.SVGAnimationElement.repeatEvent_event",
-    "kind": "instanceMember",
+    "kind": "event",
     "iface": "SVGAnimationElement",
-    "prop": "repeatEvent_event"
+    "type": "repeatEvent"
   },
   {
     "featureId": "smil-svg-animations",
@@ -29494,12 +33588,22 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "prerendering"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "speculation-rules",
+    "compatKey": "api.Document.prerenderingchange_event",
+    "kind": "event",
+    "iface": "Document",
+    "type": "prerenderingchange",
+    "globals": [
+      "document"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "speculation-rules",
     "compatKey": "api.Document.prerenderingchange_event",
     "kind": "instanceMember",
     "iface": "Document",
-    "prop": "prerenderingchange_event"
+    "prop": "onprerenderingchange"
   },
   {
     "featureId": "speculation-rules",
@@ -29522,20 +33626,32 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "abort"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "speech-recognition",
+    "compatKey": "api.SpeechRecognition.audioend_event",
+    "kind": "event",
+    "iface": "SpeechRecognition",
+    "type": "audioend"
+  },
+  {
     "featureId": "speech-recognition",
     "compatKey": "api.SpeechRecognition.audioend_event",
     "kind": "instanceMember",
     "iface": "SpeechRecognition",
-    "prop": "audioend_event"
+    "prop": "onaudioend"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "speech-recognition",
+    "compatKey": "api.SpeechRecognition.audiostart_event",
+    "kind": "event",
+    "iface": "SpeechRecognition",
+    "type": "audiostart"
+  },
+  {
     "featureId": "speech-recognition",
     "compatKey": "api.SpeechRecognition.audiostart_event",
     "kind": "instanceMember",
     "iface": "SpeechRecognition",
-    "prop": "audiostart_event"
+    "prop": "onaudiostart"
   },
   {
     "featureId": "speech-recognition",
@@ -29545,20 +33661,32 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "continuous"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "speech-recognition",
+    "compatKey": "api.SpeechRecognition.end_event",
+    "kind": "event",
+    "iface": "SpeechRecognition",
+    "type": "end"
+  },
+  {
     "featureId": "speech-recognition",
     "compatKey": "api.SpeechRecognition.end_event",
     "kind": "instanceMember",
     "iface": "SpeechRecognition",
-    "prop": "end_event"
+    "prop": "onend"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "speech-recognition",
+    "compatKey": "api.SpeechRecognition.error_event",
+    "kind": "event",
+    "iface": "SpeechRecognition",
+    "type": "error"
+  },
+  {
     "featureId": "speech-recognition",
     "compatKey": "api.SpeechRecognition.error_event",
     "kind": "instanceMember",
     "iface": "SpeechRecognition",
-    "prop": "error_event"
+    "prop": "onerror"
   },
   {
     "featureId": "speech-recognition",
@@ -29582,52 +33710,88 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "maxAlternatives"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "speech-recognition",
+    "compatKey": "api.SpeechRecognition.nomatch_event",
+    "kind": "event",
+    "iface": "SpeechRecognition",
+    "type": "nomatch"
+  },
+  {
     "featureId": "speech-recognition",
     "compatKey": "api.SpeechRecognition.nomatch_event",
     "kind": "instanceMember",
     "iface": "SpeechRecognition",
-    "prop": "nomatch_event"
+    "prop": "onnomatch"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "speech-recognition",
+    "compatKey": "api.SpeechRecognition.result_event",
+    "kind": "event",
+    "iface": "SpeechRecognition",
+    "type": "result"
+  },
+  {
     "featureId": "speech-recognition",
     "compatKey": "api.SpeechRecognition.result_event",
     "kind": "instanceMember",
     "iface": "SpeechRecognition",
-    "prop": "result_event"
+    "prop": "onresult"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "speech-recognition",
+    "compatKey": "api.SpeechRecognition.soundend_event",
+    "kind": "event",
+    "iface": "SpeechRecognition",
+    "type": "soundend"
+  },
+  {
     "featureId": "speech-recognition",
     "compatKey": "api.SpeechRecognition.soundend_event",
     "kind": "instanceMember",
     "iface": "SpeechRecognition",
-    "prop": "soundend_event"
+    "prop": "onsoundend"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "speech-recognition",
+    "compatKey": "api.SpeechRecognition.soundstart_event",
+    "kind": "event",
+    "iface": "SpeechRecognition",
+    "type": "soundstart"
+  },
+  {
     "featureId": "speech-recognition",
     "compatKey": "api.SpeechRecognition.soundstart_event",
     "kind": "instanceMember",
     "iface": "SpeechRecognition",
-    "prop": "soundstart_event"
+    "prop": "onsoundstart"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "speech-recognition",
+    "compatKey": "api.SpeechRecognition.speechend_event",
+    "kind": "event",
+    "iface": "SpeechRecognition",
+    "type": "speechend"
+  },
+  {
     "featureId": "speech-recognition",
     "compatKey": "api.SpeechRecognition.speechend_event",
     "kind": "instanceMember",
     "iface": "SpeechRecognition",
-    "prop": "speechend_event"
+    "prop": "onspeechend"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "speech-recognition",
+    "compatKey": "api.SpeechRecognition.speechstart_event",
+    "kind": "event",
+    "iface": "SpeechRecognition",
+    "type": "speechstart"
+  },
+  {
     "featureId": "speech-recognition",
     "compatKey": "api.SpeechRecognition.speechstart_event",
     "kind": "instanceMember",
     "iface": "SpeechRecognition",
-    "prop": "speechstart_event"
+    "prop": "onspeechstart"
   },
   {
     "featureId": "speech-recognition",
@@ -29637,12 +33801,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "start"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "speech-recognition",
+    "compatKey": "api.SpeechRecognition.start_event",
+    "kind": "event",
+    "iface": "SpeechRecognition",
+    "type": "start"
+  },
+  {
     "featureId": "speech-recognition",
     "compatKey": "api.SpeechRecognition.start_event",
     "kind": "instanceMember",
     "iface": "SpeechRecognition",
-    "prop": "start_event"
+    "prop": "onstart"
   },
   {
     "featureId": "speech-recognition",
@@ -29878,12 +34048,22 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "speaking"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "speech-synthesis",
+    "compatKey": "api.SpeechSynthesis.voiceschanged_event",
+    "kind": "event",
+    "iface": "SpeechSynthesis",
+    "type": "voiceschanged",
+    "globals": [
+      "speechSynthesis"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "speech-synthesis",
     "compatKey": "api.SpeechSynthesis.voiceschanged_event",
     "kind": "instanceMember",
     "iface": "SpeechSynthesis",
-    "prop": "voiceschanged_event"
+    "prop": "onvoiceschanged"
   },
   {
     "featureId": "speech-synthesis",
@@ -29946,28 +34126,46 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "name": "SpeechSynthesisUtterance"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "speech-synthesis",
+    "compatKey": "api.SpeechSynthesisUtterance.boundary_event",
+    "kind": "event",
+    "iface": "SpeechSynthesisUtterance",
+    "type": "boundary"
+  },
+  {
     "featureId": "speech-synthesis",
     "compatKey": "api.SpeechSynthesisUtterance.boundary_event",
     "kind": "instanceMember",
     "iface": "SpeechSynthesisUtterance",
-    "prop": "boundary_event"
+    "prop": "onboundary"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "speech-synthesis",
+    "compatKey": "api.SpeechSynthesisUtterance.end_event",
+    "kind": "event",
+    "iface": "SpeechSynthesisUtterance",
+    "type": "end"
+  },
+  {
     "featureId": "speech-synthesis",
     "compatKey": "api.SpeechSynthesisUtterance.end_event",
     "kind": "instanceMember",
     "iface": "SpeechSynthesisUtterance",
-    "prop": "end_event"
+    "prop": "onend"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "speech-synthesis",
+    "compatKey": "api.SpeechSynthesisUtterance.error_event",
+    "kind": "event",
+    "iface": "SpeechSynthesisUtterance",
+    "type": "error"
+  },
+  {
     "featureId": "speech-synthesis",
     "compatKey": "api.SpeechSynthesisUtterance.error_event",
     "kind": "instanceMember",
     "iface": "SpeechSynthesisUtterance",
-    "prop": "error_event"
+    "prop": "onerror"
   },
   {
     "featureId": "speech-synthesis",
@@ -29977,20 +34175,32 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "lang"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "speech-synthesis",
+    "compatKey": "api.SpeechSynthesisUtterance.mark_event",
+    "kind": "event",
+    "iface": "SpeechSynthesisUtterance",
+    "type": "mark"
+  },
+  {
     "featureId": "speech-synthesis",
     "compatKey": "api.SpeechSynthesisUtterance.mark_event",
     "kind": "instanceMember",
     "iface": "SpeechSynthesisUtterance",
-    "prop": "mark_event"
+    "prop": "onmark"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "speech-synthesis",
+    "compatKey": "api.SpeechSynthesisUtterance.pause_event",
+    "kind": "event",
+    "iface": "SpeechSynthesisUtterance",
+    "type": "pause"
+  },
+  {
     "featureId": "speech-synthesis",
     "compatKey": "api.SpeechSynthesisUtterance.pause_event",
     "kind": "instanceMember",
     "iface": "SpeechSynthesisUtterance",
-    "prop": "pause_event"
+    "prop": "onpause"
   },
   {
     "featureId": "speech-synthesis",
@@ -30007,20 +34217,32 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "rate"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "speech-synthesis",
+    "compatKey": "api.SpeechSynthesisUtterance.resume_event",
+    "kind": "event",
+    "iface": "SpeechSynthesisUtterance",
+    "type": "resume"
+  },
+  {
     "featureId": "speech-synthesis",
     "compatKey": "api.SpeechSynthesisUtterance.resume_event",
     "kind": "instanceMember",
     "iface": "SpeechSynthesisUtterance",
-    "prop": "resume_event"
+    "prop": "onresume"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "speech-synthesis",
+    "compatKey": "api.SpeechSynthesisUtterance.start_event",
+    "kind": "event",
+    "iface": "SpeechSynthesisUtterance",
+    "type": "start"
+  },
+  {
     "featureId": "speech-synthesis",
     "compatKey": "api.SpeechSynthesisUtterance.start_event",
     "kind": "instanceMember",
     "iface": "SpeechSynthesisUtterance",
-    "prop": "start_event"
+    "prop": "onstart"
   },
   {
     "featureId": "speech-synthesis",
@@ -30983,12 +35205,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "blur"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "svg",
+    "compatKey": "api.SVGElement.error_event",
+    "kind": "event",
+    "iface": "SVGElement",
+    "type": "error"
+  },
+  {
     "featureId": "svg",
     "compatKey": "api.SVGElement.error_event",
     "kind": "instanceMember",
     "iface": "SVGElement",
-    "prop": "error_event"
+    "prop": "onerror"
   },
   {
     "featureId": "svg",
@@ -30998,12 +35226,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "focus"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "svg",
+    "compatKey": "api.SVGElement.load_event",
+    "kind": "event",
+    "iface": "SVGElement",
+    "type": "load"
+  },
+  {
     "featureId": "svg",
     "compatKey": "api.SVGElement.load_event",
     "kind": "instanceMember",
     "iface": "SVGElement",
-    "prop": "load_event"
+    "prop": "onload"
   },
   {
     "featureId": "svg",
@@ -34664,12 +38898,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "textTracks"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "text-tracks",
+    "compatKey": "api.HTMLTrackElement.cuechange_event",
+    "kind": "event",
+    "iface": "HTMLTrackElement",
+    "type": "cuechange"
+  },
+  {
     "featureId": "text-tracks",
     "compatKey": "api.HTMLTrackElement.cuechange_event",
     "kind": "instanceMember",
     "iface": "HTMLTrackElement",
-    "prop": "cuechange_event"
+    "prop": "oncuechange"
   },
   {
     "featureId": "text-tracks",
@@ -34735,12 +38975,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "addCue"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "text-tracks",
+    "compatKey": "api.TextTrack.cuechange_event",
+    "kind": "event",
+    "iface": "TextTrack",
+    "type": "cuechange"
+  },
+  {
     "featureId": "text-tracks",
     "compatKey": "api.TextTrack.cuechange_event",
     "kind": "instanceMember",
     "iface": "TextTrack",
-    "prop": "cuechange_event"
+    "prop": "oncuechange"
   },
   {
     "featureId": "text-tracks",
@@ -34806,20 +39052,32 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "endTime"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "text-tracks",
+    "compatKey": "api.TextTrackCue.enter_event",
+    "kind": "event",
+    "iface": "TextTrackCue",
+    "type": "enter"
+  },
+  {
     "featureId": "text-tracks",
     "compatKey": "api.TextTrackCue.enter_event",
     "kind": "instanceMember",
     "iface": "TextTrackCue",
-    "prop": "enter_event"
+    "prop": "onenter"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "text-tracks",
+    "compatKey": "api.TextTrackCue.exit_event",
+    "kind": "event",
+    "iface": "TextTrackCue",
+    "type": "exit"
+  },
+  {
     "featureId": "text-tracks",
     "compatKey": "api.TextTrackCue.exit_event",
     "kind": "instanceMember",
     "iface": "TextTrackCue",
-    "prop": "exit_event"
+    "prop": "onexit"
   },
   {
     "featureId": "text-tracks",
@@ -34864,20 +39122,32 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "length"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "text-tracks",
+    "compatKey": "api.TextTrackList.addtrack_event",
+    "kind": "event",
+    "iface": "TextTrackList",
+    "type": "addtrack"
+  },
+  {
     "featureId": "text-tracks",
     "compatKey": "api.TextTrackList.addtrack_event",
     "kind": "instanceMember",
     "iface": "TextTrackList",
-    "prop": "addtrack_event"
+    "prop": "onaddtrack"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "text-tracks",
+    "compatKey": "api.TextTrackList.change_event",
+    "kind": "event",
+    "iface": "TextTrackList",
+    "type": "change"
+  },
+  {
     "featureId": "text-tracks",
     "compatKey": "api.TextTrackList.change_event",
     "kind": "instanceMember",
     "iface": "TextTrackList",
-    "prop": "change_event"
+    "prop": "onchange"
   },
   {
     "featureId": "text-tracks",
@@ -34894,12 +39164,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "length"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "text-tracks",
+    "compatKey": "api.TextTrackList.removetrack_event",
+    "kind": "event",
+    "iface": "TextTrackList",
+    "type": "removetrack"
+  },
+  {
     "featureId": "text-tracks",
     "compatKey": "api.TextTrackList.removetrack_event",
     "kind": "instanceMember",
     "iface": "TextTrackList",
-    "prop": "removetrack_event"
+    "prop": "onremovetrack"
   },
   {
     "featureId": "textarea",
@@ -35000,12 +39276,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "select"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "textarea",
+    "compatKey": "api.HTMLTextAreaElement.select_event",
+    "kind": "event",
+    "iface": "HTMLTextAreaElement",
+    "type": "select"
+  },
+  {
     "featureId": "textarea",
     "compatKey": "api.HTMLTextAreaElement.select_event",
     "kind": "instanceMember",
     "iface": "HTMLTextAreaElement",
-    "prop": "select_event"
+    "prop": "onselect"
   },
   {
     "featureId": "textarea",
@@ -35115,36 +39397,288 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "browsingTopics"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "touch-events",
+    "compatKey": "api.Element.touchcancel_event",
+    "kind": "event",
+    "iface": "Element",
+    "type": "touchcancel",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "touch-events",
     "compatKey": "api.Element.touchcancel_event",
     "kind": "instanceMember",
-    "iface": "Element",
-    "prop": "touchcancel_event"
+    "iface": "SVGElement",
+    "prop": "ontouchcancel"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "touch-events",
+    "compatKey": "api.Element.touchcancel_event",
+    "kind": "instanceMember",
+    "iface": "HTMLElement",
+    "prop": "ontouchcancel"
+  },
+  {
+    "featureId": "touch-events",
+    "compatKey": "api.Element.touchcancel_event",
+    "kind": "instanceMember",
+    "iface": "MathMLElement",
+    "prop": "ontouchcancel"
+  },
+  {
+    "featureId": "touch-events",
+    "compatKey": "api.Element.touchcancel_event",
+    "kind": "event",
+    "iface": "Document",
+    "type": "touchcancel",
+    "globals": [
+      "document"
+    ],
+    "handler": true
+  },
+  {
+    "featureId": "touch-events",
+    "compatKey": "api.Element.touchcancel_event",
+    "kind": "instanceMember",
+    "iface": "Document",
+    "prop": "ontouchcancel"
+  },
+  {
+    "featureId": "touch-events",
+    "compatKey": "api.Element.touchcancel_event",
+    "kind": "event",
+    "iface": "Window",
+    "type": "touchcancel",
+    "globals": [
+      "self",
+      "window"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
+    "featureId": "touch-events",
+    "compatKey": "api.Element.touchcancel_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "ontouchcancel"
+  },
+  {
+    "featureId": "touch-events",
+    "compatKey": "api.Element.touchend_event",
+    "kind": "event",
+    "iface": "Element",
+    "type": "touchend",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "touch-events",
     "compatKey": "api.Element.touchend_event",
     "kind": "instanceMember",
-    "iface": "Element",
-    "prop": "touchend_event"
+    "iface": "SVGElement",
+    "prop": "ontouchend"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "touch-events",
+    "compatKey": "api.Element.touchend_event",
+    "kind": "instanceMember",
+    "iface": "HTMLElement",
+    "prop": "ontouchend"
+  },
+  {
+    "featureId": "touch-events",
+    "compatKey": "api.Element.touchend_event",
+    "kind": "instanceMember",
+    "iface": "MathMLElement",
+    "prop": "ontouchend"
+  },
+  {
+    "featureId": "touch-events",
+    "compatKey": "api.Element.touchend_event",
+    "kind": "event",
+    "iface": "Document",
+    "type": "touchend",
+    "globals": [
+      "document"
+    ],
+    "handler": true
+  },
+  {
+    "featureId": "touch-events",
+    "compatKey": "api.Element.touchend_event",
+    "kind": "instanceMember",
+    "iface": "Document",
+    "prop": "ontouchend"
+  },
+  {
+    "featureId": "touch-events",
+    "compatKey": "api.Element.touchend_event",
+    "kind": "event",
+    "iface": "Window",
+    "type": "touchend",
+    "globals": [
+      "self",
+      "window"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
+    "featureId": "touch-events",
+    "compatKey": "api.Element.touchend_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "ontouchend"
+  },
+  {
+    "featureId": "touch-events",
+    "compatKey": "api.Element.touchmove_event",
+    "kind": "event",
+    "iface": "Element",
+    "type": "touchmove",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "touch-events",
     "compatKey": "api.Element.touchmove_event",
     "kind": "instanceMember",
-    "iface": "Element",
-    "prop": "touchmove_event"
+    "iface": "SVGElement",
+    "prop": "ontouchmove"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "touch-events",
+    "compatKey": "api.Element.touchmove_event",
+    "kind": "instanceMember",
+    "iface": "HTMLElement",
+    "prop": "ontouchmove"
+  },
+  {
+    "featureId": "touch-events",
+    "compatKey": "api.Element.touchmove_event",
+    "kind": "instanceMember",
+    "iface": "MathMLElement",
+    "prop": "ontouchmove"
+  },
+  {
+    "featureId": "touch-events",
+    "compatKey": "api.Element.touchmove_event",
+    "kind": "event",
+    "iface": "Document",
+    "type": "touchmove",
+    "globals": [
+      "document"
+    ],
+    "handler": true
+  },
+  {
+    "featureId": "touch-events",
+    "compatKey": "api.Element.touchmove_event",
+    "kind": "instanceMember",
+    "iface": "Document",
+    "prop": "ontouchmove"
+  },
+  {
+    "featureId": "touch-events",
+    "compatKey": "api.Element.touchmove_event",
+    "kind": "event",
+    "iface": "Window",
+    "type": "touchmove",
+    "globals": [
+      "self",
+      "window"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
+    "featureId": "touch-events",
+    "compatKey": "api.Element.touchmove_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "ontouchmove"
+  },
+  {
+    "featureId": "touch-events",
+    "compatKey": "api.Element.touchstart_event",
+    "kind": "event",
+    "iface": "Element",
+    "type": "touchstart",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "touch-events",
     "compatKey": "api.Element.touchstart_event",
     "kind": "instanceMember",
-    "iface": "Element",
-    "prop": "touchstart_event"
+    "iface": "SVGElement",
+    "prop": "ontouchstart"
+  },
+  {
+    "featureId": "touch-events",
+    "compatKey": "api.Element.touchstart_event",
+    "kind": "instanceMember",
+    "iface": "HTMLElement",
+    "prop": "ontouchstart"
+  },
+  {
+    "featureId": "touch-events",
+    "compatKey": "api.Element.touchstart_event",
+    "kind": "instanceMember",
+    "iface": "MathMLElement",
+    "prop": "ontouchstart"
+  },
+  {
+    "featureId": "touch-events",
+    "compatKey": "api.Element.touchstart_event",
+    "kind": "event",
+    "iface": "Document",
+    "type": "touchstart",
+    "globals": [
+      "document"
+    ],
+    "handler": true
+  },
+  {
+    "featureId": "touch-events",
+    "compatKey": "api.Element.touchstart_event",
+    "kind": "instanceMember",
+    "iface": "Document",
+    "prop": "ontouchstart"
+  },
+  {
+    "featureId": "touch-events",
+    "compatKey": "api.Element.touchstart_event",
+    "kind": "event",
+    "iface": "Window",
+    "type": "touchstart",
+    "globals": [
+      "self",
+      "window"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
+    "featureId": "touch-events",
+    "compatKey": "api.Element.touchstart_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "ontouchstart"
   },
   {
     "featureId": "touch-events",
@@ -35358,36 +39892,288 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "transitionProperty"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "transitions",
+    "compatKey": "api.Element.transitioncancel_event",
+    "kind": "event",
+    "iface": "Element",
+    "type": "transitioncancel",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "transitions",
     "compatKey": "api.Element.transitioncancel_event",
     "kind": "instanceMember",
-    "iface": "Element",
-    "prop": "transitioncancel_event"
+    "iface": "SVGElement",
+    "prop": "ontransitioncancel"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "transitions",
+    "compatKey": "api.Element.transitioncancel_event",
+    "kind": "instanceMember",
+    "iface": "HTMLElement",
+    "prop": "ontransitioncancel"
+  },
+  {
+    "featureId": "transitions",
+    "compatKey": "api.Element.transitioncancel_event",
+    "kind": "instanceMember",
+    "iface": "MathMLElement",
+    "prop": "ontransitioncancel"
+  },
+  {
+    "featureId": "transitions",
+    "compatKey": "api.Element.transitioncancel_event",
+    "kind": "event",
+    "iface": "Document",
+    "type": "transitioncancel",
+    "globals": [
+      "document"
+    ],
+    "handler": true
+  },
+  {
+    "featureId": "transitions",
+    "compatKey": "api.Element.transitioncancel_event",
+    "kind": "instanceMember",
+    "iface": "Document",
+    "prop": "ontransitioncancel"
+  },
+  {
+    "featureId": "transitions",
+    "compatKey": "api.Element.transitioncancel_event",
+    "kind": "event",
+    "iface": "Window",
+    "type": "transitioncancel",
+    "globals": [
+      "self",
+      "window"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
+    "featureId": "transitions",
+    "compatKey": "api.Element.transitioncancel_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "ontransitioncancel"
+  },
+  {
+    "featureId": "transitions",
+    "compatKey": "api.Element.transitionend_event",
+    "kind": "event",
+    "iface": "Element",
+    "type": "transitionend",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "transitions",
     "compatKey": "api.Element.transitionend_event",
     "kind": "instanceMember",
-    "iface": "Element",
-    "prop": "transitionend_event"
+    "iface": "SVGElement",
+    "prop": "ontransitionend"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "transitions",
+    "compatKey": "api.Element.transitionend_event",
+    "kind": "instanceMember",
+    "iface": "HTMLElement",
+    "prop": "ontransitionend"
+  },
+  {
+    "featureId": "transitions",
+    "compatKey": "api.Element.transitionend_event",
+    "kind": "instanceMember",
+    "iface": "MathMLElement",
+    "prop": "ontransitionend"
+  },
+  {
+    "featureId": "transitions",
+    "compatKey": "api.Element.transitionend_event",
+    "kind": "event",
+    "iface": "Document",
+    "type": "transitionend",
+    "globals": [
+      "document"
+    ],
+    "handler": true
+  },
+  {
+    "featureId": "transitions",
+    "compatKey": "api.Element.transitionend_event",
+    "kind": "instanceMember",
+    "iface": "Document",
+    "prop": "ontransitionend"
+  },
+  {
+    "featureId": "transitions",
+    "compatKey": "api.Element.transitionend_event",
+    "kind": "event",
+    "iface": "Window",
+    "type": "transitionend",
+    "globals": [
+      "self",
+      "window"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
+    "featureId": "transitions",
+    "compatKey": "api.Element.transitionend_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "ontransitionend"
+  },
+  {
+    "featureId": "transitions",
+    "compatKey": "api.Element.transitionrun_event",
+    "kind": "event",
+    "iface": "Element",
+    "type": "transitionrun",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "transitions",
     "compatKey": "api.Element.transitionrun_event",
     "kind": "instanceMember",
-    "iface": "Element",
-    "prop": "transitionrun_event"
+    "iface": "SVGElement",
+    "prop": "ontransitionrun"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "transitions",
+    "compatKey": "api.Element.transitionrun_event",
+    "kind": "instanceMember",
+    "iface": "HTMLElement",
+    "prop": "ontransitionrun"
+  },
+  {
+    "featureId": "transitions",
+    "compatKey": "api.Element.transitionrun_event",
+    "kind": "instanceMember",
+    "iface": "MathMLElement",
+    "prop": "ontransitionrun"
+  },
+  {
+    "featureId": "transitions",
+    "compatKey": "api.Element.transitionrun_event",
+    "kind": "event",
+    "iface": "Document",
+    "type": "transitionrun",
+    "globals": [
+      "document"
+    ],
+    "handler": true
+  },
+  {
+    "featureId": "transitions",
+    "compatKey": "api.Element.transitionrun_event",
+    "kind": "instanceMember",
+    "iface": "Document",
+    "prop": "ontransitionrun"
+  },
+  {
+    "featureId": "transitions",
+    "compatKey": "api.Element.transitionrun_event",
+    "kind": "event",
+    "iface": "Window",
+    "type": "transitionrun",
+    "globals": [
+      "self",
+      "window"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
+    "featureId": "transitions",
+    "compatKey": "api.Element.transitionrun_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "ontransitionrun"
+  },
+  {
+    "featureId": "transitions",
+    "compatKey": "api.Element.transitionstart_event",
+    "kind": "event",
+    "iface": "Element",
+    "type": "transitionstart",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "transitions",
     "compatKey": "api.Element.transitionstart_event",
     "kind": "instanceMember",
-    "iface": "Element",
-    "prop": "transitionstart_event"
+    "iface": "SVGElement",
+    "prop": "ontransitionstart"
+  },
+  {
+    "featureId": "transitions",
+    "compatKey": "api.Element.transitionstart_event",
+    "kind": "instanceMember",
+    "iface": "HTMLElement",
+    "prop": "ontransitionstart"
+  },
+  {
+    "featureId": "transitions",
+    "compatKey": "api.Element.transitionstart_event",
+    "kind": "instanceMember",
+    "iface": "MathMLElement",
+    "prop": "ontransitionstart"
+  },
+  {
+    "featureId": "transitions",
+    "compatKey": "api.Element.transitionstart_event",
+    "kind": "event",
+    "iface": "Document",
+    "type": "transitionstart",
+    "globals": [
+      "document"
+    ],
+    "handler": true
+  },
+  {
+    "featureId": "transitions",
+    "compatKey": "api.Element.transitionstart_event",
+    "kind": "instanceMember",
+    "iface": "Document",
+    "prop": "ontransitionstart"
+  },
+  {
+    "featureId": "transitions",
+    "compatKey": "api.Element.transitionstart_event",
+    "kind": "event",
+    "iface": "Window",
+    "type": "transitionstart",
+    "globals": [
+      "self",
+      "window"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
+    "featureId": "transitions",
+    "compatKey": "api.Element.transitionstart_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "ontransitionstart"
   },
   {
     "featureId": "transitions",
@@ -36144,12 +40930,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "vibrate"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "video",
+    "compatKey": "api.HTMLMediaElement.abort_event",
+    "kind": "event",
+    "iface": "HTMLMediaElement",
+    "type": "abort"
+  },
+  {
     "featureId": "video",
     "compatKey": "api.HTMLMediaElement.abort_event",
     "kind": "instanceMember",
     "iface": "HTMLMediaElement",
-    "prop": "abort_event"
+    "prop": "onabort"
   },
   {
     "featureId": "video",
@@ -36173,20 +40965,32 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "canPlayType"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "video",
+    "compatKey": "api.HTMLMediaElement.canplay_event",
+    "kind": "event",
+    "iface": "HTMLMediaElement",
+    "type": "canplay"
+  },
+  {
     "featureId": "video",
     "compatKey": "api.HTMLMediaElement.canplay_event",
     "kind": "instanceMember",
     "iface": "HTMLMediaElement",
-    "prop": "canplay_event"
+    "prop": "oncanplay"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "video",
+    "compatKey": "api.HTMLMediaElement.canplaythrough_event",
+    "kind": "event",
+    "iface": "HTMLMediaElement",
+    "type": "canplaythrough"
+  },
+  {
     "featureId": "video",
     "compatKey": "api.HTMLMediaElement.canplaythrough_event",
     "kind": "instanceMember",
     "iface": "HTMLMediaElement",
-    "prop": "canplaythrough_event"
+    "prop": "oncanplaythrough"
   },
   {
     "featureId": "video",
@@ -36238,20 +41042,32 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "duration"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "video",
+    "compatKey": "api.HTMLMediaElement.durationchange_event",
+    "kind": "event",
+    "iface": "HTMLMediaElement",
+    "type": "durationchange"
+  },
+  {
     "featureId": "video",
     "compatKey": "api.HTMLMediaElement.durationchange_event",
     "kind": "instanceMember",
     "iface": "HTMLMediaElement",
-    "prop": "durationchange_event"
+    "prop": "ondurationchange"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "video",
+    "compatKey": "api.HTMLMediaElement.emptied_event",
+    "kind": "event",
+    "iface": "HTMLMediaElement",
+    "type": "emptied"
+  },
+  {
     "featureId": "video",
     "compatKey": "api.HTMLMediaElement.emptied_event",
     "kind": "instanceMember",
     "iface": "HTMLMediaElement",
-    "prop": "emptied_event"
+    "prop": "onemptied"
   },
   {
     "featureId": "video",
@@ -36261,12 +41077,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "ended"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "video",
+    "compatKey": "api.HTMLMediaElement.ended_event",
+    "kind": "event",
+    "iface": "HTMLMediaElement",
+    "type": "ended"
+  },
+  {
     "featureId": "video",
     "compatKey": "api.HTMLMediaElement.ended_event",
     "kind": "instanceMember",
     "iface": "HTMLMediaElement",
-    "prop": "ended_event"
+    "prop": "onended"
   },
   {
     "featureId": "video",
@@ -36276,12 +41098,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "error"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "video",
+    "compatKey": "api.HTMLMediaElement.error_event",
+    "kind": "event",
+    "iface": "HTMLMediaElement",
+    "type": "error"
+  },
+  {
     "featureId": "video",
     "compatKey": "api.HTMLMediaElement.error_event",
     "kind": "instanceMember",
     "iface": "HTMLMediaElement",
-    "prop": "error_event"
+    "prop": "onerror"
   },
   {
     "featureId": "video",
@@ -36291,28 +41119,46 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "load"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "video",
+    "compatKey": "api.HTMLMediaElement.loadeddata_event",
+    "kind": "event",
+    "iface": "HTMLMediaElement",
+    "type": "loadeddata"
+  },
+  {
     "featureId": "video",
     "compatKey": "api.HTMLMediaElement.loadeddata_event",
     "kind": "instanceMember",
     "iface": "HTMLMediaElement",
-    "prop": "loadeddata_event"
+    "prop": "onloadeddata"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "video",
+    "compatKey": "api.HTMLMediaElement.loadedmetadata_event",
+    "kind": "event",
+    "iface": "HTMLMediaElement",
+    "type": "loadedmetadata"
+  },
+  {
     "featureId": "video",
     "compatKey": "api.HTMLMediaElement.loadedmetadata_event",
     "kind": "instanceMember",
     "iface": "HTMLMediaElement",
-    "prop": "loadedmetadata_event"
+    "prop": "onloadedmetadata"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "video",
+    "compatKey": "api.HTMLMediaElement.loadstart_event",
+    "kind": "event",
+    "iface": "HTMLMediaElement",
+    "type": "loadstart"
+  },
+  {
     "featureId": "video",
     "compatKey": "api.HTMLMediaElement.loadstart_event",
     "kind": "instanceMember",
     "iface": "HTMLMediaElement",
-    "prop": "loadstart_event"
+    "prop": "onloadstart"
   },
   {
     "featureId": "video",
@@ -36343,12 +41189,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "pause"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "video",
+    "compatKey": "api.HTMLMediaElement.pause_event",
+    "kind": "event",
+    "iface": "HTMLMediaElement",
+    "type": "pause"
+  },
+  {
     "featureId": "video",
     "compatKey": "api.HTMLMediaElement.pause_event",
     "kind": "instanceMember",
     "iface": "HTMLMediaElement",
-    "prop": "pause_event"
+    "prop": "onpause"
   },
   {
     "featureId": "video",
@@ -36365,12 +41217,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "play"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "video",
+    "compatKey": "api.HTMLMediaElement.play_event",
+    "kind": "event",
+    "iface": "HTMLMediaElement",
+    "type": "play"
+  },
+  {
     "featureId": "video",
     "compatKey": "api.HTMLMediaElement.play_event",
     "kind": "instanceMember",
     "iface": "HTMLMediaElement",
-    "prop": "play_event"
+    "prop": "onplay"
   },
   {
     "featureId": "video",
@@ -36387,12 +41245,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "played"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "video",
+    "compatKey": "api.HTMLMediaElement.playing_event",
+    "kind": "event",
+    "iface": "HTMLMediaElement",
+    "type": "playing"
+  },
+  {
     "featureId": "video",
     "compatKey": "api.HTMLMediaElement.playing_event",
     "kind": "instanceMember",
     "iface": "HTMLMediaElement",
-    "prop": "playing_event"
+    "prop": "onplaying"
   },
   {
     "featureId": "video",
@@ -36402,20 +41266,32 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "preload"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "video",
+    "compatKey": "api.HTMLMediaElement.progress_event",
+    "kind": "event",
+    "iface": "HTMLMediaElement",
+    "type": "progress"
+  },
+  {
     "featureId": "video",
     "compatKey": "api.HTMLMediaElement.progress_event",
     "kind": "instanceMember",
     "iface": "HTMLMediaElement",
-    "prop": "progress_event"
+    "prop": "onprogress"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "video",
+    "compatKey": "api.HTMLMediaElement.ratechange_event",
+    "kind": "event",
+    "iface": "HTMLMediaElement",
+    "type": "ratechange"
+  },
+  {
     "featureId": "video",
     "compatKey": "api.HTMLMediaElement.ratechange_event",
     "kind": "instanceMember",
     "iface": "HTMLMediaElement",
-    "prop": "ratechange_event"
+    "prop": "onratechange"
   },
   {
     "featureId": "video",
@@ -36432,12 +41308,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "seekable"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "video",
+    "compatKey": "api.HTMLMediaElement.seeked_event",
+    "kind": "event",
+    "iface": "HTMLMediaElement",
+    "type": "seeked"
+  },
+  {
     "featureId": "video",
     "compatKey": "api.HTMLMediaElement.seeked_event",
     "kind": "instanceMember",
     "iface": "HTMLMediaElement",
-    "prop": "seeked_event"
+    "prop": "onseeked"
   },
   {
     "featureId": "video",
@@ -36447,12 +41329,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "seeking"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "video",
+    "compatKey": "api.HTMLMediaElement.seeking_event",
+    "kind": "event",
+    "iface": "HTMLMediaElement",
+    "type": "seeking"
+  },
+  {
     "featureId": "video",
     "compatKey": "api.HTMLMediaElement.seeking_event",
     "kind": "instanceMember",
     "iface": "HTMLMediaElement",
-    "prop": "seeking_event"
+    "prop": "onseeking"
   },
   {
     "featureId": "video",
@@ -36462,28 +41350,46 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "src"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "video",
+    "compatKey": "api.HTMLMediaElement.stalled_event",
+    "kind": "event",
+    "iface": "HTMLMediaElement",
+    "type": "stalled"
+  },
+  {
     "featureId": "video",
     "compatKey": "api.HTMLMediaElement.stalled_event",
     "kind": "instanceMember",
     "iface": "HTMLMediaElement",
-    "prop": "stalled_event"
+    "prop": "onstalled"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "video",
+    "compatKey": "api.HTMLMediaElement.suspend_event",
+    "kind": "event",
+    "iface": "HTMLMediaElement",
+    "type": "suspend"
+  },
+  {
     "featureId": "video",
     "compatKey": "api.HTMLMediaElement.suspend_event",
     "kind": "instanceMember",
     "iface": "HTMLMediaElement",
-    "prop": "suspend_event"
+    "prop": "onsuspend"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "video",
+    "compatKey": "api.HTMLMediaElement.timeupdate_event",
+    "kind": "event",
+    "iface": "HTMLMediaElement",
+    "type": "timeupdate"
+  },
+  {
     "featureId": "video",
     "compatKey": "api.HTMLMediaElement.timeupdate_event",
     "kind": "instanceMember",
     "iface": "HTMLMediaElement",
-    "prop": "timeupdate_event"
+    "prop": "ontimeupdate"
   },
   {
     "featureId": "video",
@@ -36493,20 +41399,32 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "volume"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "video",
+    "compatKey": "api.HTMLMediaElement.volumechange_event",
+    "kind": "event",
+    "iface": "HTMLMediaElement",
+    "type": "volumechange"
+  },
+  {
     "featureId": "video",
     "compatKey": "api.HTMLMediaElement.volumechange_event",
     "kind": "instanceMember",
     "iface": "HTMLMediaElement",
-    "prop": "volumechange_event"
+    "prop": "onvolumechange"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "video",
+    "compatKey": "api.HTMLMediaElement.waiting_event",
+    "kind": "event",
+    "iface": "HTMLMediaElement",
+    "type": "waiting"
+  },
+  {
     "featureId": "video",
     "compatKey": "api.HTMLMediaElement.waiting_event",
     "kind": "instanceMember",
     "iface": "HTMLMediaElement",
-    "prop": "waiting_event"
+    "prop": "onwaiting"
   },
   {
     "featureId": "video",
@@ -36530,12 +41448,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "poster"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "video",
+    "compatKey": "api.HTMLVideoElement.resize_event",
+    "kind": "event",
+    "iface": "HTMLVideoElement",
+    "type": "resize"
+  },
+  {
     "featureId": "video",
     "compatKey": "api.HTMLVideoElement.resize_event",
     "kind": "instanceMember",
     "iface": "HTMLVideoElement",
-    "prop": "resize_event"
+    "prop": "onresize"
   },
   {
     "featureId": "video",
@@ -36664,16 +41588,42 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   {
     "featureId": "view-transitions",
     "compatKey": "api.Window.pagereveal_event",
-    "kind": "member",
-    "base": "window",
-    "prop": "pagereveal_event"
+    "kind": "event",
+    "iface": "Window",
+    "type": "pagereveal",
+    "globals": [
+      "self",
+      "window"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
+    "featureId": "view-transitions",
+    "compatKey": "api.Window.pagereveal_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "onpagereveal"
   },
   {
     "featureId": "view-transitions",
     "compatKey": "api.Window.pageswap_event",
-    "kind": "member",
-    "base": "window",
-    "prop": "pageswap_event"
+    "kind": "event",
+    "iface": "Window",
+    "type": "pageswap",
+    "globals": [
+      "self",
+      "window"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
+    "featureId": "view-transitions",
+    "compatKey": "api.Window.pageswap_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "onpageswap"
   },
   {
     "featureId": "view-transitions-element-scoped",
@@ -36732,12 +41682,22 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "boundingRect"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "virtual-keyboard",
+    "compatKey": "api.VirtualKeyboard.geometrychange_event",
+    "kind": "event",
+    "iface": "VirtualKeyboard",
+    "type": "geometrychange",
+    "globals": [
+      "navigator.virtualKeyboard"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "virtual-keyboard",
     "compatKey": "api.VirtualKeyboard.geometrychange_event",
     "kind": "instanceMember",
     "iface": "VirtualKeyboard",
-    "prop": "geometrychange_event"
+    "prop": "ongeometrychange"
   },
   {
     "featureId": "virtual-keyboard",
@@ -36796,12 +41756,22 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "pageTop"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "visual-viewport",
+    "compatKey": "api.VisualViewport.resize_event",
+    "kind": "event",
+    "iface": "VisualViewport",
+    "type": "resize",
+    "globals": [
+      "visualViewport"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "visual-viewport",
     "compatKey": "api.VisualViewport.resize_event",
     "kind": "instanceMember",
     "iface": "VisualViewport",
-    "prop": "resize_event"
+    "prop": "onresize"
   },
   {
     "featureId": "visual-viewport",
@@ -36811,20 +41781,40 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "scale"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "visual-viewport",
+    "compatKey": "api.VisualViewport.scroll_event",
+    "kind": "event",
+    "iface": "VisualViewport",
+    "type": "scroll",
+    "globals": [
+      "visualViewport"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "visual-viewport",
     "compatKey": "api.VisualViewport.scroll_event",
     "kind": "instanceMember",
     "iface": "VisualViewport",
-    "prop": "scroll_event"
+    "prop": "onscroll"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "visual-viewport",
+    "compatKey": "api.VisualViewport.scrollend_event",
+    "kind": "event",
+    "iface": "VisualViewport",
+    "type": "scrollend",
+    "globals": [
+      "visualViewport"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "visual-viewport",
     "compatKey": "api.VisualViewport.scrollend_event",
     "kind": "instanceMember",
     "iface": "VisualViewport",
-    "prop": "scrollend_event"
+    "prop": "onscrollend"
   },
   {
     "featureId": "visual-viewport",
@@ -36854,12 +41844,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "cancel"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "web-animations",
+    "compatKey": "api.Animation.cancel_event",
+    "kind": "event",
+    "iface": "Animation",
+    "type": "cancel"
+  },
+  {
     "featureId": "web-animations",
     "compatKey": "api.Animation.cancel_event",
     "kind": "instanceMember",
     "iface": "Animation",
-    "prop": "cancel_event"
+    "prop": "oncancel"
   },
   {
     "featureId": "web-animations",
@@ -36890,12 +41886,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "finish"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "web-animations",
+    "compatKey": "api.Animation.finish_event",
+    "kind": "event",
+    "iface": "Animation",
+    "type": "finish"
+  },
+  {
     "featureId": "web-animations",
     "compatKey": "api.Animation.finish_event",
     "kind": "instanceMember",
     "iface": "Animation",
-    "prop": "finish_event"
+    "prop": "onfinish"
   },
   {
     "featureId": "web-animations",
@@ -36961,12 +41963,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "ready"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "web-animations",
+    "compatKey": "api.Animation.remove_event",
+    "kind": "event",
+    "iface": "Animation",
+    "type": "remove"
+  },
+  {
     "featureId": "web-animations",
     "compatKey": "api.Animation.remove_event",
     "kind": "instanceMember",
     "iface": "Animation",
-    "prop": "remove_event"
+    "prop": "onremove"
   },
   {
     "requiresLibraryDeclaration": true,
@@ -37094,36 +42102,288 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "animate"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "web-animations",
+    "compatKey": "api.Element.animationcancel_event",
+    "kind": "event",
+    "iface": "Element",
+    "type": "animationcancel",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "web-animations",
     "compatKey": "api.Element.animationcancel_event",
     "kind": "instanceMember",
-    "iface": "Element",
-    "prop": "animationcancel_event"
+    "iface": "SVGElement",
+    "prop": "onanimationcancel"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "web-animations",
+    "compatKey": "api.Element.animationcancel_event",
+    "kind": "instanceMember",
+    "iface": "HTMLElement",
+    "prop": "onanimationcancel"
+  },
+  {
+    "featureId": "web-animations",
+    "compatKey": "api.Element.animationcancel_event",
+    "kind": "instanceMember",
+    "iface": "MathMLElement",
+    "prop": "onanimationcancel"
+  },
+  {
+    "featureId": "web-animations",
+    "compatKey": "api.Element.animationcancel_event",
+    "kind": "event",
+    "iface": "Document",
+    "type": "animationcancel",
+    "globals": [
+      "document"
+    ],
+    "handler": true
+  },
+  {
+    "featureId": "web-animations",
+    "compatKey": "api.Element.animationcancel_event",
+    "kind": "instanceMember",
+    "iface": "Document",
+    "prop": "onanimationcancel"
+  },
+  {
+    "featureId": "web-animations",
+    "compatKey": "api.Element.animationcancel_event",
+    "kind": "event",
+    "iface": "Window",
+    "type": "animationcancel",
+    "globals": [
+      "self",
+      "window"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
+    "featureId": "web-animations",
+    "compatKey": "api.Element.animationcancel_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "onanimationcancel"
+  },
+  {
+    "featureId": "web-animations",
+    "compatKey": "api.Element.animationend_event",
+    "kind": "event",
+    "iface": "Element",
+    "type": "animationend",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "web-animations",
     "compatKey": "api.Element.animationend_event",
     "kind": "instanceMember",
-    "iface": "Element",
-    "prop": "animationend_event"
+    "iface": "SVGElement",
+    "prop": "onanimationend"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "web-animations",
+    "compatKey": "api.Element.animationend_event",
+    "kind": "instanceMember",
+    "iface": "HTMLElement",
+    "prop": "onanimationend"
+  },
+  {
+    "featureId": "web-animations",
+    "compatKey": "api.Element.animationend_event",
+    "kind": "instanceMember",
+    "iface": "MathMLElement",
+    "prop": "onanimationend"
+  },
+  {
+    "featureId": "web-animations",
+    "compatKey": "api.Element.animationend_event",
+    "kind": "event",
+    "iface": "Document",
+    "type": "animationend",
+    "globals": [
+      "document"
+    ],
+    "handler": true
+  },
+  {
+    "featureId": "web-animations",
+    "compatKey": "api.Element.animationend_event",
+    "kind": "instanceMember",
+    "iface": "Document",
+    "prop": "onanimationend"
+  },
+  {
+    "featureId": "web-animations",
+    "compatKey": "api.Element.animationend_event",
+    "kind": "event",
+    "iface": "Window",
+    "type": "animationend",
+    "globals": [
+      "self",
+      "window"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
+    "featureId": "web-animations",
+    "compatKey": "api.Element.animationend_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "onanimationend"
+  },
+  {
+    "featureId": "web-animations",
+    "compatKey": "api.Element.animationiteration_event",
+    "kind": "event",
+    "iface": "Element",
+    "type": "animationiteration",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "web-animations",
     "compatKey": "api.Element.animationiteration_event",
     "kind": "instanceMember",
-    "iface": "Element",
-    "prop": "animationiteration_event"
+    "iface": "SVGElement",
+    "prop": "onanimationiteration"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "web-animations",
+    "compatKey": "api.Element.animationiteration_event",
+    "kind": "instanceMember",
+    "iface": "HTMLElement",
+    "prop": "onanimationiteration"
+  },
+  {
+    "featureId": "web-animations",
+    "compatKey": "api.Element.animationiteration_event",
+    "kind": "instanceMember",
+    "iface": "MathMLElement",
+    "prop": "onanimationiteration"
+  },
+  {
+    "featureId": "web-animations",
+    "compatKey": "api.Element.animationiteration_event",
+    "kind": "event",
+    "iface": "Document",
+    "type": "animationiteration",
+    "globals": [
+      "document"
+    ],
+    "handler": true
+  },
+  {
+    "featureId": "web-animations",
+    "compatKey": "api.Element.animationiteration_event",
+    "kind": "instanceMember",
+    "iface": "Document",
+    "prop": "onanimationiteration"
+  },
+  {
+    "featureId": "web-animations",
+    "compatKey": "api.Element.animationiteration_event",
+    "kind": "event",
+    "iface": "Window",
+    "type": "animationiteration",
+    "globals": [
+      "self",
+      "window"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
+    "featureId": "web-animations",
+    "compatKey": "api.Element.animationiteration_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "onanimationiteration"
+  },
+  {
+    "featureId": "web-animations",
+    "compatKey": "api.Element.animationstart_event",
+    "kind": "event",
+    "iface": "Element",
+    "type": "animationstart",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "web-animations",
     "compatKey": "api.Element.animationstart_event",
     "kind": "instanceMember",
-    "iface": "Element",
-    "prop": "animationstart_event"
+    "iface": "SVGElement",
+    "prop": "onanimationstart"
+  },
+  {
+    "featureId": "web-animations",
+    "compatKey": "api.Element.animationstart_event",
+    "kind": "instanceMember",
+    "iface": "HTMLElement",
+    "prop": "onanimationstart"
+  },
+  {
+    "featureId": "web-animations",
+    "compatKey": "api.Element.animationstart_event",
+    "kind": "instanceMember",
+    "iface": "MathMLElement",
+    "prop": "onanimationstart"
+  },
+  {
+    "featureId": "web-animations",
+    "compatKey": "api.Element.animationstart_event",
+    "kind": "event",
+    "iface": "Document",
+    "type": "animationstart",
+    "globals": [
+      "document"
+    ],
+    "handler": true
+  },
+  {
+    "featureId": "web-animations",
+    "compatKey": "api.Element.animationstart_event",
+    "kind": "instanceMember",
+    "iface": "Document",
+    "prop": "onanimationstart"
+  },
+  {
+    "featureId": "web-animations",
+    "compatKey": "api.Element.animationstart_event",
+    "kind": "event",
+    "iface": "Window",
+    "type": "animationstart",
+    "globals": [
+      "self",
+      "window"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
+    "featureId": "web-animations",
+    "compatKey": "api.Element.animationstart_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "onanimationstart"
   },
   {
     "featureId": "web-animations",
@@ -37415,12 +42675,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "createMediaStreamTrackSource"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "web-audio",
+    "compatKey": "api.AudioContext.error_event",
+    "kind": "event",
+    "iface": "AudioContext",
+    "type": "error"
+  },
+  {
     "featureId": "web-audio",
     "compatKey": "api.AudioContext.error_event",
     "kind": "instanceMember",
     "iface": "AudioContext",
-    "prop": "error_event"
+    "prop": "onerror"
   },
   {
     "featureId": "web-audio",
@@ -37458,12 +42724,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "sinkId"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "web-audio",
+    "compatKey": "api.AudioContext.sinkchange_event",
+    "kind": "event",
+    "iface": "AudioContext",
+    "type": "sinkchange"
+  },
+  {
     "featureId": "web-audio",
     "compatKey": "api.AudioContext.sinkchange_event",
     "kind": "instanceMember",
     "iface": "AudioContext",
-    "prop": "sinkchange_event"
+    "prop": "onsinkchange"
   },
   {
     "featureId": "web-audio",
@@ -37676,12 +42948,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "values"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "web-audio",
+    "compatKey": "api.AudioScheduledSourceNode.ended_event",
+    "kind": "event",
+    "iface": "AudioScheduledSourceNode",
+    "type": "ended"
+  },
+  {
     "featureId": "web-audio",
     "compatKey": "api.AudioScheduledSourceNode.ended_event",
     "kind": "instanceMember",
     "iface": "AudioScheduledSourceNode",
-    "prop": "ended_event"
+    "prop": "onended"
   },
   {
     "featureId": "web-audio",
@@ -37866,12 +43144,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "state"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "web-audio",
+    "compatKey": "api.BaseAudioContext.statechange_event",
+    "kind": "event",
+    "iface": "BaseAudioContext",
+    "type": "statechange"
+  },
+  {
     "featureId": "web-audio",
     "compatKey": "api.BaseAudioContext.statechange_event",
     "kind": "instanceMember",
     "iface": "BaseAudioContext",
-    "prop": "statechange_event"
+    "prop": "onstatechange"
   },
   {
     "featureId": "web-audio",
@@ -38367,12 +43651,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "gatt"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "web-bluetooth",
+    "compatKey": "api.BluetoothDevice.gattserverdisconnected_event",
+    "kind": "event",
+    "iface": "BluetoothDevice",
+    "type": "gattserverdisconnected"
+  },
+  {
     "featureId": "web-bluetooth",
     "compatKey": "api.BluetoothDevice.gattserverdisconnected_event",
     "kind": "instanceMember",
     "iface": "BluetoothDevice",
-    "prop": "gattserverdisconnected_event"
+    "prop": "ongattserverdisconnected"
   },
   {
     "featureId": "web-bluetooth",
@@ -38389,12 +43679,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "name"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "web-bluetooth",
+    "compatKey": "api.BluetoothRemoteGATTCharacteristic.characteristicvaluechanged_event",
+    "kind": "event",
+    "iface": "BluetoothRemoteGATTCharacteristic",
+    "type": "characteristicvaluechanged"
+  },
+  {
     "featureId": "web-bluetooth",
     "compatKey": "api.BluetoothRemoteGATTCharacteristic.characteristicvaluechanged_event",
     "kind": "instanceMember",
     "iface": "BluetoothRemoteGATTCharacteristic",
-    "prop": "characteristicvaluechanged_event"
+    "prop": "oncharacteristicvaluechanged"
   },
   {
     "featureId": "web-bluetooth",
@@ -38841,12 +44137,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "outputs"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "web-midi",
+    "compatKey": "api.MIDIAccess.statechange_event",
+    "kind": "event",
+    "iface": "MIDIAccess",
+    "type": "statechange"
+  },
+  {
     "featureId": "web-midi",
     "compatKey": "api.MIDIAccess.statechange_event",
     "kind": "instanceMember",
     "iface": "MIDIAccess",
-    "prop": "statechange_event"
+    "prop": "onstatechange"
   },
   {
     "featureId": "web-midi",
@@ -38869,12 +44171,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "port"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "web-midi",
+    "compatKey": "api.MIDIInput.midimessage_event",
+    "kind": "event",
+    "iface": "MIDIInput",
+    "type": "midimessage"
+  },
+  {
     "featureId": "web-midi",
     "compatKey": "api.MIDIInput.midimessage_event",
     "kind": "instanceMember",
     "iface": "MIDIInput",
-    "prop": "midimessage_event"
+    "prop": "onmidimessage"
   },
   {
     "featureId": "web-midi",
@@ -39065,12 +44373,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "state"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "web-midi",
+    "compatKey": "api.MIDIPort.statechange_event",
+    "kind": "event",
+    "iface": "MIDIPort",
+    "type": "statechange"
+  },
+  {
     "featureId": "web-midi",
     "compatKey": "api.MIDIPort.statechange_event",
     "kind": "instanceMember",
     "iface": "MIDIPort",
-    "prop": "statechange_event"
+    "prop": "onstatechange"
   },
   {
     "featureId": "web-midi",
@@ -39136,20 +44450,32 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "makeReadOnly"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "web-nfc",
+    "compatKey": "api.NDEFReader.reading_event",
+    "kind": "event",
+    "iface": "NDEFReader",
+    "type": "reading"
+  },
+  {
     "featureId": "web-nfc",
     "compatKey": "api.NDEFReader.reading_event",
     "kind": "instanceMember",
     "iface": "NDEFReader",
-    "prop": "reading_event"
+    "prop": "onreading"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "web-nfc",
+    "compatKey": "api.NDEFReader.readingerror_event",
+    "kind": "event",
+    "iface": "NDEFReader",
+    "type": "readingerror"
+  },
+  {
     "featureId": "web-nfc",
     "compatKey": "api.NDEFReader.readingerror_event",
     "kind": "instanceMember",
     "iface": "NDEFReader",
-    "prop": "readingerror_event"
+    "prop": "onreadingerror"
   },
   {
     "featureId": "web-nfc",
@@ -39536,12 +44862,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "decodeQueueSize"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "webcodecs",
+    "compatKey": "api.AudioDecoder.dequeue_event",
+    "kind": "event",
+    "iface": "AudioDecoder",
+    "type": "dequeue"
+  },
+  {
     "featureId": "webcodecs",
     "compatKey": "api.AudioDecoder.dequeue_event",
     "kind": "instanceMember",
     "iface": "AudioDecoder",
-    "prop": "dequeue_event"
+    "prop": "ondequeue"
   },
   {
     "featureId": "webcodecs",
@@ -39592,12 +44924,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "configure"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "webcodecs",
+    "compatKey": "api.AudioEncoder.dequeue_event",
+    "kind": "event",
+    "iface": "AudioEncoder",
+    "type": "dequeue"
+  },
+  {
     "featureId": "webcodecs",
     "compatKey": "api.AudioEncoder.dequeue_event",
     "kind": "instanceMember",
     "iface": "AudioEncoder",
-    "prop": "dequeue_event"
+    "prop": "ondequeue"
   },
   {
     "featureId": "webcodecs",
@@ -39917,12 +45255,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "decodeQueueSize"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "webcodecs",
+    "compatKey": "api.VideoDecoder.dequeue_event",
+    "kind": "event",
+    "iface": "VideoDecoder",
+    "type": "dequeue"
+  },
+  {
     "featureId": "webcodecs",
     "compatKey": "api.VideoDecoder.dequeue_event",
     "kind": "instanceMember",
     "iface": "VideoDecoder",
-    "prop": "dequeue_event"
+    "prop": "ondequeue"
   },
   {
     "featureId": "webcodecs",
@@ -39973,12 +45317,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "configure"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "webcodecs",
+    "compatKey": "api.VideoEncoder.dequeue_event",
+    "kind": "event",
+    "iface": "VideoEncoder",
+    "type": "dequeue"
+  },
+  {
     "featureId": "webcodecs",
     "compatKey": "api.VideoEncoder.dequeue_event",
     "kind": "instanceMember",
     "iface": "VideoEncoder",
-    "prop": "dequeue_event"
+    "prop": "ondequeue"
   },
   {
     "featureId": "webcodecs",
@@ -40148,28 +45498,25 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "webdriver"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webgl",
     "compatKey": "api.HTMLCanvasElement.webglcontextcreationerror_event",
-    "kind": "instanceMember",
+    "kind": "event",
     "iface": "HTMLCanvasElement",
-    "prop": "webglcontextcreationerror_event"
+    "type": "webglcontextcreationerror"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webgl",
     "compatKey": "api.HTMLCanvasElement.webglcontextlost_event",
-    "kind": "instanceMember",
+    "kind": "event",
     "iface": "HTMLCanvasElement",
-    "prop": "webglcontextlost_event"
+    "type": "webglcontextlost"
   },
   {
-    "requiresLibraryDeclaration": true,
     "featureId": "webgl",
     "compatKey": "api.HTMLCanvasElement.webglcontextrestored_event",
-    "kind": "instanceMember",
+    "kind": "event",
     "iface": "HTMLCanvasElement",
-    "prop": "webglcontextrestored_event"
+    "type": "webglcontextrestored"
   },
   {
     "featureId": "webgl",
@@ -43633,12 +48980,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "queue"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "webgpu",
+    "compatKey": "api.GPUDevice.uncapturederror_event",
+    "kind": "event",
+    "iface": "GPUDevice",
+    "type": "uncapturederror"
+  },
+  {
     "featureId": "webgpu",
     "compatKey": "api.GPUDevice.uncapturederror_event",
     "kind": "instanceMember",
     "iface": "GPUDevice",
-    "prop": "uncapturederror_event"
+    "prop": "onuncapturederror"
   },
   {
     "featureId": "webgpu",
@@ -44628,20 +49981,40 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "feature_subgroups"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "webhid",
+    "compatKey": "api.HID.connect_event",
+    "kind": "event",
+    "iface": "HID",
+    "type": "connect",
+    "globals": [
+      "navigator.hid"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "webhid",
     "compatKey": "api.HID.connect_event",
     "kind": "instanceMember",
     "iface": "HID",
-    "prop": "connect_event"
+    "prop": "onconnect"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "webhid",
+    "compatKey": "api.HID.disconnect_event",
+    "kind": "event",
+    "iface": "HID",
+    "type": "disconnect",
+    "globals": [
+      "navigator.hid"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "webhid",
     "compatKey": "api.HID.disconnect_event",
     "kind": "instanceMember",
     "iface": "HID",
-    "prop": "disconnect_event"
+    "prop": "ondisconnect"
   },
   {
     "featureId": "webhid",
@@ -44708,12 +50081,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "forget"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "webhid",
+    "compatKey": "api.HIDDevice.inputreport_event",
+    "kind": "event",
+    "iface": "HIDDevice",
+    "type": "inputreport"
+  },
+  {
     "featureId": "webhid",
     "compatKey": "api.HIDDevice.inputreport_event",
     "kind": "instanceMember",
     "iface": "HIDDevice",
-    "prop": "inputreport_event"
+    "prop": "oninputreport"
   },
   {
     "featureId": "webhid",
@@ -45690,12 +51069,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "toneBuffer"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "webrtc",
+    "compatKey": "api.RTCDTMFSender.tonechange_event",
+    "kind": "event",
+    "iface": "RTCDTMFSender",
+    "type": "tonechange"
+  },
+  {
     "featureId": "webrtc",
     "compatKey": "api.RTCDTMFSender.tonechange_event",
     "kind": "instanceMember",
     "iface": "RTCDTMFSender",
-    "prop": "tonechange_event"
+    "prop": "ontonechange"
   },
   {
     "featureId": "webrtc",
@@ -45732,12 +51117,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "bufferedAmountLowThreshold"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "webrtc",
+    "compatKey": "api.RTCDataChannel.bufferedamountlow_event",
+    "kind": "event",
+    "iface": "RTCDataChannel",
+    "type": "bufferedamountlow"
+  },
+  {
     "featureId": "webrtc",
     "compatKey": "api.RTCDataChannel.bufferedamountlow_event",
     "kind": "instanceMember",
     "iface": "RTCDataChannel",
-    "prop": "bufferedamountlow_event"
+    "prop": "onbufferedamountlow"
   },
   {
     "featureId": "webrtc",
@@ -45747,28 +51138,46 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "close"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "webrtc",
+    "compatKey": "api.RTCDataChannel.close_event",
+    "kind": "event",
+    "iface": "RTCDataChannel",
+    "type": "close"
+  },
+  {
     "featureId": "webrtc",
     "compatKey": "api.RTCDataChannel.close_event",
     "kind": "instanceMember",
     "iface": "RTCDataChannel",
-    "prop": "close_event"
+    "prop": "onclose"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "webrtc",
+    "compatKey": "api.RTCDataChannel.closing_event",
+    "kind": "event",
+    "iface": "RTCDataChannel",
+    "type": "closing"
+  },
+  {
     "featureId": "webrtc",
     "compatKey": "api.RTCDataChannel.closing_event",
     "kind": "instanceMember",
     "iface": "RTCDataChannel",
-    "prop": "closing_event"
+    "prop": "onclosing"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "webrtc",
+    "compatKey": "api.RTCDataChannel.error_event",
+    "kind": "event",
+    "iface": "RTCDataChannel",
+    "type": "error"
+  },
+  {
     "featureId": "webrtc",
     "compatKey": "api.RTCDataChannel.error_event",
     "kind": "instanceMember",
     "iface": "RTCDataChannel",
-    "prop": "error_event"
+    "prop": "onerror"
   },
   {
     "featureId": "webrtc",
@@ -45799,12 +51208,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "maxRetransmits"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "webrtc",
+    "compatKey": "api.RTCDataChannel.message_event",
+    "kind": "event",
+    "iface": "RTCDataChannel",
+    "type": "message"
+  },
+  {
     "featureId": "webrtc",
     "compatKey": "api.RTCDataChannel.message_event",
     "kind": "instanceMember",
     "iface": "RTCDataChannel",
-    "prop": "message_event"
+    "prop": "onmessage"
   },
   {
     "featureId": "webrtc",
@@ -45814,12 +51229,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "negotiated"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "webrtc",
+    "compatKey": "api.RTCDataChannel.open_event",
+    "kind": "event",
+    "iface": "RTCDataChannel",
+    "type": "open"
+  },
+  {
     "featureId": "webrtc",
     "compatKey": "api.RTCDataChannel.open_event",
     "kind": "instanceMember",
     "iface": "RTCDataChannel",
-    "prop": "open_event"
+    "prop": "onopen"
   },
   {
     "featureId": "webrtc",
@@ -45879,12 +51300,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "channel"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "webrtc",
+    "compatKey": "api.RTCDtlsTransport.error_event",
+    "kind": "event",
+    "iface": "RTCDtlsTransport",
+    "type": "error"
+  },
+  {
     "featureId": "webrtc",
     "compatKey": "api.RTCDtlsTransport.error_event",
     "kind": "instanceMember",
     "iface": "RTCDtlsTransport",
-    "prop": "error_event"
+    "prop": "onerror"
   },
   {
     "featureId": "webrtc",
@@ -45908,12 +51335,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "state"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "webrtc",
+    "compatKey": "api.RTCDtlsTransport.statechange_event",
+    "kind": "event",
+    "iface": "RTCDtlsTransport",
+    "type": "statechange"
+  },
+  {
     "featureId": "webrtc",
     "compatKey": "api.RTCDtlsTransport.statechange_event",
     "kind": "instanceMember",
     "iface": "RTCDtlsTransport",
-    "prop": "statechange_event"
+    "prop": "onstatechange"
   },
   {
     "featureId": "webrtc",
@@ -46102,12 +51535,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "gatheringState"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "webrtc",
+    "compatKey": "api.RTCIceTransport.gatheringstatechange_event",
+    "kind": "event",
+    "iface": "RTCIceTransport",
+    "type": "gatheringstatechange"
+  },
+  {
     "featureId": "webrtc",
     "compatKey": "api.RTCIceTransport.gatheringstatechange_event",
     "kind": "instanceMember",
     "iface": "RTCIceTransport",
-    "prop": "gatheringstatechange_event"
+    "prop": "ongatheringstatechange"
   },
   {
     "featureId": "webrtc",
@@ -46152,12 +51591,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "role"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "webrtc",
+    "compatKey": "api.RTCIceTransport.selectedcandidatepairchange_event",
+    "kind": "event",
+    "iface": "RTCIceTransport",
+    "type": "selectedcandidatepairchange"
+  },
+  {
     "featureId": "webrtc",
     "compatKey": "api.RTCIceTransport.selectedcandidatepairchange_event",
     "kind": "instanceMember",
     "iface": "RTCIceTransport",
-    "prop": "selectedcandidatepairchange_event"
+    "prop": "onselectedcandidatepairchange"
   },
   {
     "featureId": "webrtc",
@@ -46167,12 +51612,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "state"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "webrtc",
+    "compatKey": "api.RTCIceTransport.statechange_event",
+    "kind": "event",
+    "iface": "RTCIceTransport",
+    "type": "statechange"
+  },
+  {
     "featureId": "webrtc",
     "compatKey": "api.RTCIceTransport.statechange_event",
     "kind": "instanceMember",
     "iface": "RTCIceTransport",
-    "prop": "statechange_event"
+    "prop": "onstatechange"
   },
   {
     "featureId": "webrtc",
@@ -46223,12 +51674,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "connectionState"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "webrtc",
+    "compatKey": "api.RTCPeerConnection.connectionstatechange_event",
+    "kind": "event",
+    "iface": "RTCPeerConnection",
+    "type": "connectionstatechange"
+  },
+  {
     "featureId": "webrtc",
     "compatKey": "api.RTCPeerConnection.connectionstatechange_event",
     "kind": "instanceMember",
     "iface": "RTCPeerConnection",
-    "prop": "connectionstatechange_event"
+    "prop": "onconnectionstatechange"
   },
   {
     "featureId": "webrtc",
@@ -46266,12 +51723,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "currentRemoteDescription"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "webrtc",
+    "compatKey": "api.RTCPeerConnection.datachannel_event",
+    "kind": "event",
+    "iface": "RTCPeerConnection",
+    "type": "datachannel"
+  },
+  {
     "featureId": "webrtc",
     "compatKey": "api.RTCPeerConnection.datachannel_event",
     "kind": "instanceMember",
     "iface": "RTCPeerConnection",
-    "prop": "datachannel_event"
+    "prop": "ondatachannel"
   },
   {
     "featureId": "webrtc",
@@ -46323,36 +51786,60 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "iceGatheringState"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "webrtc",
+    "compatKey": "api.RTCPeerConnection.icecandidate_event",
+    "kind": "event",
+    "iface": "RTCPeerConnection",
+    "type": "icecandidate"
+  },
+  {
     "featureId": "webrtc",
     "compatKey": "api.RTCPeerConnection.icecandidate_event",
     "kind": "instanceMember",
     "iface": "RTCPeerConnection",
-    "prop": "icecandidate_event"
+    "prop": "onicecandidate"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "webrtc",
+    "compatKey": "api.RTCPeerConnection.icecandidateerror_event",
+    "kind": "event",
+    "iface": "RTCPeerConnection",
+    "type": "icecandidateerror"
+  },
+  {
     "featureId": "webrtc",
     "compatKey": "api.RTCPeerConnection.icecandidateerror_event",
     "kind": "instanceMember",
     "iface": "RTCPeerConnection",
-    "prop": "icecandidateerror_event"
+    "prop": "onicecandidateerror"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "webrtc",
+    "compatKey": "api.RTCPeerConnection.iceconnectionstatechange_event",
+    "kind": "event",
+    "iface": "RTCPeerConnection",
+    "type": "iceconnectionstatechange"
+  },
+  {
     "featureId": "webrtc",
     "compatKey": "api.RTCPeerConnection.iceconnectionstatechange_event",
     "kind": "instanceMember",
     "iface": "RTCPeerConnection",
-    "prop": "iceconnectionstatechange_event"
+    "prop": "oniceconnectionstatechange"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "webrtc",
+    "compatKey": "api.RTCPeerConnection.icegatheringstatechange_event",
+    "kind": "event",
+    "iface": "RTCPeerConnection",
+    "type": "icegatheringstatechange"
+  },
+  {
     "featureId": "webrtc",
     "compatKey": "api.RTCPeerConnection.icegatheringstatechange_event",
     "kind": "instanceMember",
     "iface": "RTCPeerConnection",
-    "prop": "icegatheringstatechange_event"
+    "prop": "onicegatheringstatechange"
   },
   {
     "featureId": "webrtc",
@@ -46362,12 +51849,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "localDescription"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "webrtc",
+    "compatKey": "api.RTCPeerConnection.negotiationneeded_event",
+    "kind": "event",
+    "iface": "RTCPeerConnection",
+    "type": "negotiationneeded"
+  },
+  {
     "featureId": "webrtc",
     "compatKey": "api.RTCPeerConnection.negotiationneeded_event",
     "kind": "instanceMember",
     "iface": "RTCPeerConnection",
-    "prop": "negotiationneeded_event"
+    "prop": "onnegotiationneeded"
   },
   {
     "featureId": "webrtc",
@@ -46433,20 +51926,32 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "signalingState"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "webrtc",
+    "compatKey": "api.RTCPeerConnection.signalingstatechange_event",
+    "kind": "event",
+    "iface": "RTCPeerConnection",
+    "type": "signalingstatechange"
+  },
+  {
     "featureId": "webrtc",
     "compatKey": "api.RTCPeerConnection.signalingstatechange_event",
     "kind": "instanceMember",
     "iface": "RTCPeerConnection",
-    "prop": "signalingstatechange_event"
+    "prop": "onsignalingstatechange"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "webrtc",
+    "compatKey": "api.RTCPeerConnection.track_event",
+    "kind": "event",
+    "iface": "RTCPeerConnection",
+    "type": "track"
+  },
+  {
     "featureId": "webrtc",
     "compatKey": "api.RTCPeerConnection.track_event",
     "kind": "instanceMember",
     "iface": "RTCPeerConnection",
-    "prop": "track_event"
+    "prop": "ontrack"
   },
   {
     "featureId": "webrtc",
@@ -46749,12 +52254,23 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "transceiver"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "webrtc-encoded-transform",
+    "compatKey": "api.DedicatedWorkerGlobalScope.rtctransform_event",
+    "kind": "event",
+    "iface": "DedicatedWorkerGlobalScope",
+    "type": "rtctransform",
+    "globals": [
+      "self"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
     "featureId": "webrtc-encoded-transform",
     "compatKey": "api.DedicatedWorkerGlobalScope.rtctransform_event",
     "kind": "instanceMember",
     "iface": "DedicatedWorkerGlobalScope",
-    "prop": "rtctransform_event"
+    "prop": "onrtctransform"
   },
   {
     "featureId": "webrtc-encoded-transform",
@@ -46894,12 +52410,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "state"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "webrtc-sctp",
+    "compatKey": "api.RTCSctpTransport.statechange_event",
+    "kind": "event",
+    "iface": "RTCSctpTransport",
+    "type": "statechange"
+  },
+  {
     "featureId": "webrtc-sctp",
     "compatKey": "api.RTCSctpTransport.statechange_event",
     "kind": "instanceMember",
     "iface": "RTCSctpTransport",
-    "prop": "statechange_event"
+    "prop": "onstatechange"
   },
   {
     "featureId": "webrtc-sctp",
@@ -47152,20 +52674,32 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "close"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "websockets",
+    "compatKey": "api.WebSocket.close_event",
+    "kind": "event",
+    "iface": "WebSocket",
+    "type": "close"
+  },
+  {
     "featureId": "websockets",
     "compatKey": "api.WebSocket.close_event",
     "kind": "instanceMember",
     "iface": "WebSocket",
-    "prop": "close_event"
+    "prop": "onclose"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "websockets",
+    "compatKey": "api.WebSocket.error_event",
+    "kind": "event",
+    "iface": "WebSocket",
+    "type": "error"
+  },
+  {
     "featureId": "websockets",
     "compatKey": "api.WebSocket.error_event",
     "kind": "instanceMember",
     "iface": "WebSocket",
-    "prop": "error_event"
+    "prop": "onerror"
   },
   {
     "featureId": "websockets",
@@ -47175,20 +52709,32 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "extensions"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "websockets",
+    "compatKey": "api.WebSocket.message_event",
+    "kind": "event",
+    "iface": "WebSocket",
+    "type": "message"
+  },
+  {
     "featureId": "websockets",
     "compatKey": "api.WebSocket.message_event",
     "kind": "instanceMember",
     "iface": "WebSocket",
-    "prop": "message_event"
+    "prop": "onmessage"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "websockets",
+    "compatKey": "api.WebSocket.open_event",
+    "kind": "event",
+    "iface": "WebSocket",
+    "type": "open"
+  },
+  {
     "featureId": "websockets",
     "compatKey": "api.WebSocket.open_event",
     "kind": "instanceMember",
     "iface": "WebSocket",
-    "prop": "open_event"
+    "prop": "onopen"
   },
   {
     "featureId": "websockets",
@@ -47460,20 +53006,40 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "usb"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "webusb",
+    "compatKey": "api.USB.connect_event",
+    "kind": "event",
+    "iface": "USB",
+    "type": "connect",
+    "globals": [
+      "navigator.usb"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "webusb",
     "compatKey": "api.USB.connect_event",
     "kind": "instanceMember",
     "iface": "USB",
-    "prop": "connect_event"
+    "prop": "onconnect"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "webusb",
+    "compatKey": "api.USB.disconnect_event",
+    "kind": "event",
+    "iface": "USB",
+    "type": "disconnect",
+    "globals": [
+      "navigator.usb"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "webusb",
     "compatKey": "api.USB.disconnect_event",
     "kind": "instanceMember",
     "iface": "USB",
-    "prop": "disconnect_event"
+    "prop": "ondisconnect"
   },
   {
     "featureId": "webusb",
@@ -48562,37 +54128,57 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   {
     "featureId": "webvr",
     "compatKey": "api.Window.vrdisplayactivate_event",
-    "kind": "member",
-    "base": "window",
-    "prop": "vrdisplayactivate_event"
+    "kind": "event",
+    "iface": "Window",
+    "type": "vrdisplayactivate",
+    "globals": [
+      "self",
+      "window"
+    ]
   },
   {
     "featureId": "webvr",
     "compatKey": "api.Window.vrdisplayconnect_event",
-    "kind": "member",
-    "base": "window",
-    "prop": "vrdisplayconnect_event"
+    "kind": "event",
+    "iface": "Window",
+    "type": "vrdisplayconnect",
+    "globals": [
+      "self",
+      "window"
+    ]
   },
   {
     "featureId": "webvr",
     "compatKey": "api.Window.vrdisplaydeactivate_event",
-    "kind": "member",
-    "base": "window",
-    "prop": "vrdisplaydeactivate_event"
+    "kind": "event",
+    "iface": "Window",
+    "type": "vrdisplaydeactivate",
+    "globals": [
+      "self",
+      "window"
+    ]
   },
   {
     "featureId": "webvr",
     "compatKey": "api.Window.vrdisplaydisconnect_event",
-    "kind": "member",
-    "base": "window",
-    "prop": "vrdisplaydisconnect_event"
+    "kind": "event",
+    "iface": "Window",
+    "type": "vrdisplaydisconnect",
+    "globals": [
+      "self",
+      "window"
+    ]
   },
   {
     "featureId": "webvr",
     "compatKey": "api.Window.vrdisplaypresentchange_event",
-    "kind": "member",
-    "base": "window",
-    "prop": "vrdisplaypresentchange_event"
+    "kind": "event",
+    "iface": "Window",
+    "type": "vrdisplaypresentchange",
+    "globals": [
+      "self",
+      "window"
+    ]
   },
   {
     "featureId": "webvtt",
@@ -49158,12 +54744,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "getOffsetReferenceSpace"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "webxr-device",
+    "compatKey": "api.XRReferenceSpace.reset_event",
+    "kind": "event",
+    "iface": "XRReferenceSpace",
+    "type": "reset"
+  },
+  {
     "featureId": "webxr-device",
     "compatKey": "api.XRReferenceSpace.reset_event",
     "kind": "instanceMember",
     "iface": "XRReferenceSpace",
-    "prop": "reset_event"
+    "prop": "onreset"
   },
   {
     "featureId": "webxr-device",
@@ -49269,12 +54861,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "end"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "webxr-device",
+    "compatKey": "api.XRSession.end_event",
+    "kind": "event",
+    "iface": "XRSession",
+    "type": "end"
+  },
+  {
     "featureId": "webxr-device",
     "compatKey": "api.XRSession.end_event",
     "kind": "instanceMember",
     "iface": "XRSession",
-    "prop": "end_event"
+    "prop": "onend"
   },
   {
     "featureId": "webxr-device",
@@ -49284,12 +54882,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "inputSources"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "webxr-device",
+    "compatKey": "api.XRSession.inputsourceschange_event",
+    "kind": "event",
+    "iface": "XRSession",
+    "type": "inputsourceschange"
+  },
+  {
     "featureId": "webxr-device",
     "compatKey": "api.XRSession.inputsourceschange_event",
     "kind": "instanceMember",
     "iface": "XRSession",
-    "prop": "inputsourceschange_event"
+    "prop": "oninputsourceschange"
   },
   {
     "featureId": "webxr-device",
@@ -49313,52 +54917,88 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "requestReferenceSpace"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "webxr-device",
+    "compatKey": "api.XRSession.select_event",
+    "kind": "event",
+    "iface": "XRSession",
+    "type": "select"
+  },
+  {
     "featureId": "webxr-device",
     "compatKey": "api.XRSession.select_event",
     "kind": "instanceMember",
     "iface": "XRSession",
-    "prop": "select_event"
+    "prop": "onselect"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "webxr-device",
+    "compatKey": "api.XRSession.selectend_event",
+    "kind": "event",
+    "iface": "XRSession",
+    "type": "selectend"
+  },
+  {
     "featureId": "webxr-device",
     "compatKey": "api.XRSession.selectend_event",
     "kind": "instanceMember",
     "iface": "XRSession",
-    "prop": "selectend_event"
+    "prop": "onselectend"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "webxr-device",
+    "compatKey": "api.XRSession.selectstart_event",
+    "kind": "event",
+    "iface": "XRSession",
+    "type": "selectstart"
+  },
+  {
     "featureId": "webxr-device",
     "compatKey": "api.XRSession.selectstart_event",
     "kind": "instanceMember",
     "iface": "XRSession",
-    "prop": "selectstart_event"
+    "prop": "onselectstart"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "webxr-device",
+    "compatKey": "api.XRSession.squeeze_event",
+    "kind": "event",
+    "iface": "XRSession",
+    "type": "squeeze"
+  },
+  {
     "featureId": "webxr-device",
     "compatKey": "api.XRSession.squeeze_event",
     "kind": "instanceMember",
     "iface": "XRSession",
-    "prop": "squeeze_event"
+    "prop": "onsqueeze"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "webxr-device",
+    "compatKey": "api.XRSession.squeezeend_event",
+    "kind": "event",
+    "iface": "XRSession",
+    "type": "squeezeend"
+  },
+  {
     "featureId": "webxr-device",
     "compatKey": "api.XRSession.squeezeend_event",
     "kind": "instanceMember",
     "iface": "XRSession",
-    "prop": "squeezeend_event"
+    "prop": "onsqueezeend"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "webxr-device",
+    "compatKey": "api.XRSession.squeezestart_event",
+    "kind": "event",
+    "iface": "XRSession",
+    "type": "squeezestart"
+  },
+  {
     "featureId": "webxr-device",
     "compatKey": "api.XRSession.squeezestart_event",
     "kind": "instanceMember",
     "iface": "XRSession",
-    "prop": "squeezestart_event"
+    "prop": "onsqueezestart"
   },
   {
     "featureId": "webxr-device",
@@ -49375,12 +55015,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "visibilityState"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "webxr-device",
+    "compatKey": "api.XRSession.visibilitychange_event",
+    "kind": "event",
+    "iface": "XRSession",
+    "type": "visibilitychange"
+  },
+  {
     "featureId": "webxr-device",
     "compatKey": "api.XRSession.visibilitychange_event",
     "kind": "instanceMember",
     "iface": "XRSession",
-    "prop": "visibilitychange_event"
+    "prop": "onvisibilitychange"
   },
   {
     "featureId": "webxr-device",
@@ -49396,12 +55042,22 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "session"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "webxr-device",
+    "compatKey": "api.XRSystem.devicechange_event",
+    "kind": "event",
+    "iface": "XRSystem",
+    "type": "devicechange",
+    "globals": [
+      "navigator.xr"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "webxr-device",
     "compatKey": "api.XRSystem.devicechange_event",
     "kind": "instanceMember",
     "iface": "XRSystem",
-    "prop": "devicechange_event"
+    "prop": "ondevicechange"
   },
   {
     "featureId": "webxr-device",
@@ -49550,12 +55206,75 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "ignoreDepthValues"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "webxr-dom-overlays",
+    "compatKey": "api.Element.beforexrselect_event",
+    "kind": "event",
+    "iface": "Element",
+    "type": "beforexrselect",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "webxr-dom-overlays",
     "compatKey": "api.Element.beforexrselect_event",
     "kind": "instanceMember",
-    "iface": "Element",
-    "prop": "beforexrselect_event"
+    "iface": "SVGElement",
+    "prop": "onbeforexrselect"
+  },
+  {
+    "featureId": "webxr-dom-overlays",
+    "compatKey": "api.Element.beforexrselect_event",
+    "kind": "instanceMember",
+    "iface": "HTMLElement",
+    "prop": "onbeforexrselect"
+  },
+  {
+    "featureId": "webxr-dom-overlays",
+    "compatKey": "api.Element.beforexrselect_event",
+    "kind": "instanceMember",
+    "iface": "MathMLElement",
+    "prop": "onbeforexrselect"
+  },
+  {
+    "featureId": "webxr-dom-overlays",
+    "compatKey": "api.Element.beforexrselect_event",
+    "kind": "event",
+    "iface": "Document",
+    "type": "beforexrselect",
+    "globals": [
+      "document"
+    ],
+    "handler": true
+  },
+  {
+    "featureId": "webxr-dom-overlays",
+    "compatKey": "api.Element.beforexrselect_event",
+    "kind": "instanceMember",
+    "iface": "Document",
+    "prop": "onbeforexrselect"
+  },
+  {
+    "featureId": "webxr-dom-overlays",
+    "compatKey": "api.Element.beforexrselect_event",
+    "kind": "event",
+    "iface": "Window",
+    "type": "beforexrselect",
+    "globals": [
+      "self",
+      "window"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
+    "featureId": "webxr-dom-overlays",
+    "compatKey": "api.Element.beforexrselect_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "onbeforexrselect"
   },
   {
     "featureId": "webxr-dom-overlays",
@@ -49795,12 +55514,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "orientation"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "webxr-layers",
+    "compatKey": "api.XRCubeLayer.redraw_event",
+    "kind": "event",
+    "iface": "XRCubeLayer",
+    "type": "redraw"
+  },
+  {
     "featureId": "webxr-layers",
     "compatKey": "api.XRCubeLayer.redraw_event",
     "kind": "instanceMember",
     "iface": "XRCubeLayer",
-    "prop": "redraw_event"
+    "prop": "onredraw"
   },
   {
     "featureId": "webxr-layers",
@@ -49831,12 +55556,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "radius"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "webxr-layers",
+    "compatKey": "api.XRCylinderLayer.redraw_event",
+    "kind": "event",
+    "iface": "XRCylinderLayer",
+    "type": "redraw"
+  },
+  {
     "featureId": "webxr-layers",
     "compatKey": "api.XRCylinderLayer.redraw_event",
     "kind": "instanceMember",
     "iface": "XRCylinderLayer",
-    "prop": "redraw_event"
+    "prop": "onredraw"
   },
   {
     "featureId": "webxr-layers",
@@ -49874,12 +55605,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "radius"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "webxr-layers",
+    "compatKey": "api.XREquirectLayer.redraw_event",
+    "kind": "event",
+    "iface": "XREquirectLayer",
+    "type": "redraw"
+  },
+  {
     "featureId": "webxr-layers",
     "compatKey": "api.XREquirectLayer.redraw_event",
     "kind": "instanceMember",
     "iface": "XREquirectLayer",
-    "prop": "redraw_event"
+    "prop": "onredraw"
   },
   {
     "featureId": "webxr-layers",
@@ -49985,12 +55722,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "height"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "webxr-layers",
+    "compatKey": "api.XRQuadLayer.redraw_event",
+    "kind": "event",
+    "iface": "XRQuadLayer",
+    "type": "redraw"
+  },
+  {
     "featureId": "webxr-layers",
     "compatKey": "api.XRQuadLayer.redraw_event",
     "kind": "instanceMember",
     "iface": "XRQuadLayer",
-    "prop": "redraw_event"
+    "prop": "onredraw"
   },
   {
     "featureId": "webxr-layers",
@@ -50160,12 +55903,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "probeSpace"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "webxr-lighting-estimation",
+    "compatKey": "api.XRLightProbe.reflectionchange_event",
+    "kind": "event",
+    "iface": "XRLightProbe",
+    "type": "reflectionchange"
+  },
+  {
     "featureId": "webxr-lighting-estimation",
     "compatKey": "api.XRLightProbe.reflectionchange_event",
     "kind": "instanceMember",
     "iface": "XRLightProbe",
-    "prop": "reflectionchange_event"
+    "prop": "onreflectionchange"
   },
   {
     "featureId": "webxr-lighting-estimation",
@@ -50189,12 +55938,75 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "getReflectionCubeMap"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "wheel-events",
+    "compatKey": "api.Element.wheel_event",
+    "kind": "event",
+    "iface": "Element",
+    "type": "wheel",
+    "globals": [
+      "document.body",
+      "document.documentElement"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "wheel-events",
     "compatKey": "api.Element.wheel_event",
     "kind": "instanceMember",
-    "iface": "Element",
-    "prop": "wheel_event"
+    "iface": "SVGElement",
+    "prop": "onwheel"
+  },
+  {
+    "featureId": "wheel-events",
+    "compatKey": "api.Element.wheel_event",
+    "kind": "instanceMember",
+    "iface": "HTMLElement",
+    "prop": "onwheel"
+  },
+  {
+    "featureId": "wheel-events",
+    "compatKey": "api.Element.wheel_event",
+    "kind": "instanceMember",
+    "iface": "MathMLElement",
+    "prop": "onwheel"
+  },
+  {
+    "featureId": "wheel-events",
+    "compatKey": "api.Element.wheel_event",
+    "kind": "event",
+    "iface": "Document",
+    "type": "wheel",
+    "globals": [
+      "document"
+    ],
+    "handler": true
+  },
+  {
+    "featureId": "wheel-events",
+    "compatKey": "api.Element.wheel_event",
+    "kind": "instanceMember",
+    "iface": "Document",
+    "prop": "onwheel"
+  },
+  {
+    "featureId": "wheel-events",
+    "compatKey": "api.Element.wheel_event",
+    "kind": "event",
+    "iface": "Window",
+    "type": "wheel",
+    "globals": [
+      "self",
+      "window"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
+    "featureId": "wheel-events",
+    "compatKey": "api.Element.wheel_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "onwheel"
   },
   {
     "featureId": "wheel-events",
@@ -50248,9 +56060,22 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   {
     "featureId": "window",
     "compatKey": "api.Window.blur_event",
-    "kind": "member",
-    "base": "window",
-    "prop": "blur_event"
+    "kind": "event",
+    "iface": "Window",
+    "type": "blur",
+    "globals": [
+      "self",
+      "window"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
+    "featureId": "window",
+    "compatKey": "api.Window.blur_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "onblur"
   },
   {
     "featureId": "window",
@@ -50275,9 +56100,21 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   {
     "featureId": "window",
     "compatKey": "api.Window.error_event",
-    "kind": "member",
-    "base": "window",
-    "prop": "error_event"
+    "kind": "event",
+    "iface": "Window",
+    "type": "error",
+    "globals": [
+      "window"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
+    "featureId": "window",
+    "compatKey": "api.Window.error_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "onerror"
   },
   {
     "featureId": "window",
@@ -50295,9 +56132,22 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   {
     "featureId": "window",
     "compatKey": "api.Window.focus_event",
-    "kind": "member",
-    "base": "window",
-    "prop": "focus_event"
+    "kind": "event",
+    "iface": "Window",
+    "type": "focus",
+    "globals": [
+      "self",
+      "window"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
+    "featureId": "window",
+    "compatKey": "api.Window.focus_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "onfocus"
   },
   {
     "featureId": "window",
@@ -50337,9 +56187,22 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   {
     "featureId": "window",
     "compatKey": "api.Window.load_event",
-    "kind": "member",
-    "base": "window",
-    "prop": "load_event"
+    "kind": "event",
+    "iface": "Window",
+    "type": "load",
+    "globals": [
+      "self",
+      "window"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
+    "featureId": "window",
+    "compatKey": "api.Window.load_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "onload"
   },
   {
     "featureId": "window",
@@ -50444,9 +56307,22 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   {
     "featureId": "window",
     "compatKey": "api.Window.resize_event",
-    "kind": "member",
-    "base": "window",
-    "prop": "resize_event"
+    "kind": "event",
+    "iface": "Window",
+    "type": "resize",
+    "globals": [
+      "self",
+      "window"
+    ],
+    "handler": true
+  },
+  {
+    "ownProperty": true,
+    "featureId": "window",
+    "compatKey": "api.Window.resize_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "onresize"
   },
   {
     "featureId": "window",
@@ -50525,12 +56401,22 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "windowControlsOverlay"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "window-controls-overlay",
+    "compatKey": "api.WindowControlsOverlay.geometrychange_event",
+    "kind": "event",
+    "iface": "WindowControlsOverlay",
+    "type": "geometrychange",
+    "globals": [
+      "navigator.windowControlsOverlay"
+    ],
+    "handler": true
+  },
+  {
     "featureId": "window-controls-overlay",
     "compatKey": "api.WindowControlsOverlay.geometrychange_event",
     "kind": "instanceMember",
     "iface": "WindowControlsOverlay",
-    "prop": "geometrychange_event"
+    "prop": "ongeometrychange"
   },
   {
     "featureId": "window-controls-overlay",
@@ -50575,12 +56461,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "permission_window-management"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "window-management",
+    "compatKey": "api.Screen.change_event",
+    "kind": "event",
+    "iface": "Screen",
+    "type": "change"
+  },
+  {
     "featureId": "window-management",
     "compatKey": "api.Screen.change_event",
     "kind": "instanceMember",
     "iface": "Screen",
-    "prop": "change_event"
+    "prop": "onchange"
   },
   {
     "featureId": "window-management",
@@ -50653,12 +56545,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "currentScreen"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "window-management",
+    "compatKey": "api.ScreenDetails.currentscreenchange_event",
+    "kind": "event",
+    "iface": "ScreenDetails",
+    "type": "currentscreenchange"
+  },
+  {
     "featureId": "window-management",
     "compatKey": "api.ScreenDetails.currentscreenchange_event",
     "kind": "instanceMember",
     "iface": "ScreenDetails",
-    "prop": "currentscreenchange_event"
+    "prop": "oncurrentscreenchange"
   },
   {
     "featureId": "window-management",
@@ -50668,12 +56566,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "screens"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "window-management",
+    "compatKey": "api.ScreenDetails.screenschange_event",
+    "kind": "event",
+    "iface": "ScreenDetails",
+    "type": "screenschange"
+  },
+  {
     "featureId": "window-management",
     "compatKey": "api.ScreenDetails.screenschange_event",
     "kind": "instanceMember",
     "iface": "ScreenDetails",
-    "prop": "screenschange_event"
+    "prop": "onscreenschange"
   },
   {
     "featureId": "window-management",
@@ -50887,12 +56791,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "abort"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "xhr",
+    "compatKey": "api.XMLHttpRequest.abort_event",
+    "kind": "event",
+    "iface": "XMLHttpRequest",
+    "type": "abort"
+  },
+  {
     "featureId": "xhr",
     "compatKey": "api.XMLHttpRequest.abort_event",
     "kind": "instanceMember",
     "iface": "XMLHttpRequest",
-    "prop": "abort_event"
+    "prop": "onabort"
   },
   {
     "requiresLibraryDeclaration": true,
@@ -50903,12 +56813,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "authorization_removed_cross_origin"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "xhr",
+    "compatKey": "api.XMLHttpRequest.error_event",
+    "kind": "event",
+    "iface": "XMLHttpRequest",
+    "type": "error"
+  },
+  {
     "featureId": "xhr",
     "compatKey": "api.XMLHttpRequest.error_event",
     "kind": "instanceMember",
     "iface": "XMLHttpRequest",
-    "prop": "error_event"
+    "prop": "onerror"
   },
   {
     "featureId": "xhr",
@@ -50925,28 +56841,46 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "getResponseHeader"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "xhr",
+    "compatKey": "api.XMLHttpRequest.load_event",
+    "kind": "event",
+    "iface": "XMLHttpRequest",
+    "type": "load"
+  },
+  {
     "featureId": "xhr",
     "compatKey": "api.XMLHttpRequest.load_event",
     "kind": "instanceMember",
     "iface": "XMLHttpRequest",
-    "prop": "load_event"
+    "prop": "onload"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "xhr",
+    "compatKey": "api.XMLHttpRequest.loadend_event",
+    "kind": "event",
+    "iface": "XMLHttpRequest",
+    "type": "loadend"
+  },
+  {
     "featureId": "xhr",
     "compatKey": "api.XMLHttpRequest.loadend_event",
     "kind": "instanceMember",
     "iface": "XMLHttpRequest",
-    "prop": "loadend_event"
+    "prop": "onloadend"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "xhr",
+    "compatKey": "api.XMLHttpRequest.loadstart_event",
+    "kind": "event",
+    "iface": "XMLHttpRequest",
+    "type": "loadstart"
+  },
+  {
     "featureId": "xhr",
     "compatKey": "api.XMLHttpRequest.loadstart_event",
     "kind": "instanceMember",
     "iface": "XMLHttpRequest",
-    "prop": "loadstart_event"
+    "prop": "onloadstart"
   },
   {
     "featureId": "xhr",
@@ -50963,12 +56897,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "overrideMimeType"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "xhr",
+    "compatKey": "api.XMLHttpRequest.progress_event",
+    "kind": "event",
+    "iface": "XMLHttpRequest",
+    "type": "progress"
+  },
+  {
     "featureId": "xhr",
     "compatKey": "api.XMLHttpRequest.progress_event",
     "kind": "instanceMember",
     "iface": "XMLHttpRequest",
-    "prop": "progress_event"
+    "prop": "onprogress"
   },
   {
     "featureId": "xhr",
@@ -50978,12 +56918,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "readyState"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "xhr",
+    "compatKey": "api.XMLHttpRequest.readystatechange_event",
+    "kind": "event",
+    "iface": "XMLHttpRequest",
+    "type": "readystatechange"
+  },
+  {
     "featureId": "xhr",
     "compatKey": "api.XMLHttpRequest.readystatechange_event",
     "kind": "instanceMember",
     "iface": "XMLHttpRequest",
-    "prop": "readystatechange_event"
+    "prop": "onreadystatechange"
   },
   {
     "featureId": "xhr",
@@ -51056,12 +57002,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "timeout"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "xhr",
+    "compatKey": "api.XMLHttpRequest.timeout_event",
+    "kind": "event",
+    "iface": "XMLHttpRequest",
+    "type": "timeout"
+  },
+  {
     "featureId": "xhr",
     "compatKey": "api.XMLHttpRequest.timeout_event",
     "kind": "instanceMember",
     "iface": "XMLHttpRequest",
-    "prop": "timeout_event"
+    "prop": "ontimeout"
   },
   {
     "featureId": "xhr",
@@ -51086,60 +57038,102 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "worker_support"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "xhr",
+    "compatKey": "api.XMLHttpRequestUpload.abort_event",
+    "kind": "event",
+    "iface": "XMLHttpRequestUpload",
+    "type": "abort"
+  },
+  {
     "featureId": "xhr",
     "compatKey": "api.XMLHttpRequestUpload.abort_event",
     "kind": "instanceMember",
     "iface": "XMLHttpRequestUpload",
-    "prop": "abort_event"
+    "prop": "onabort"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "xhr",
+    "compatKey": "api.XMLHttpRequestUpload.error_event",
+    "kind": "event",
+    "iface": "XMLHttpRequestUpload",
+    "type": "error"
+  },
+  {
     "featureId": "xhr",
     "compatKey": "api.XMLHttpRequestUpload.error_event",
     "kind": "instanceMember",
     "iface": "XMLHttpRequestUpload",
-    "prop": "error_event"
+    "prop": "onerror"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "xhr",
+    "compatKey": "api.XMLHttpRequestUpload.load_event",
+    "kind": "event",
+    "iface": "XMLHttpRequestUpload",
+    "type": "load"
+  },
+  {
     "featureId": "xhr",
     "compatKey": "api.XMLHttpRequestUpload.load_event",
     "kind": "instanceMember",
     "iface": "XMLHttpRequestUpload",
-    "prop": "load_event"
+    "prop": "onload"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "xhr",
+    "compatKey": "api.XMLHttpRequestUpload.loadend_event",
+    "kind": "event",
+    "iface": "XMLHttpRequestUpload",
+    "type": "loadend"
+  },
+  {
     "featureId": "xhr",
     "compatKey": "api.XMLHttpRequestUpload.loadend_event",
     "kind": "instanceMember",
     "iface": "XMLHttpRequestUpload",
-    "prop": "loadend_event"
+    "prop": "onloadend"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "xhr",
+    "compatKey": "api.XMLHttpRequestUpload.loadstart_event",
+    "kind": "event",
+    "iface": "XMLHttpRequestUpload",
+    "type": "loadstart"
+  },
+  {
     "featureId": "xhr",
     "compatKey": "api.XMLHttpRequestUpload.loadstart_event",
     "kind": "instanceMember",
     "iface": "XMLHttpRequestUpload",
-    "prop": "loadstart_event"
+    "prop": "onloadstart"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "xhr",
+    "compatKey": "api.XMLHttpRequestUpload.progress_event",
+    "kind": "event",
+    "iface": "XMLHttpRequestUpload",
+    "type": "progress"
+  },
+  {
     "featureId": "xhr",
     "compatKey": "api.XMLHttpRequestUpload.progress_event",
     "kind": "instanceMember",
     "iface": "XMLHttpRequestUpload",
-    "prop": "progress_event"
+    "prop": "onprogress"
   },
   {
-    "requiresLibraryDeclaration": true,
+    "featureId": "xhr",
+    "compatKey": "api.XMLHttpRequestUpload.timeout_event",
+    "kind": "event",
+    "iface": "XMLHttpRequestUpload",
+    "type": "timeout"
+  },
+  {
     "featureId": "xhr",
     "compatKey": "api.XMLHttpRequestUpload.timeout_event",
     "kind": "instanceMember",
     "iface": "XMLHttpRequestUpload",
-    "prop": "timeout_event"
+    "prop": "ontimeout"
   },
   {
     "featureId": "xml-serializer",
