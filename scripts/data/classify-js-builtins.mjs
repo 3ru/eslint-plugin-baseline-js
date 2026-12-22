@@ -146,6 +146,13 @@ export function classifyJsBuiltinCompatFeature(compatKey) {
     return classifyConstructorOption(owner, option);
   }
 
+  const withoutArguments = /^javascript\.builtins\.(\w+)\.\1\.constructor_without_parameters$/.exec(
+    compatKey,
+  );
+  if (withoutArguments) {
+    return [{ kind: "newIdent", name: withoutArguments[1], withoutArguments: true }];
+  }
+
   const member = /^javascript\.builtins\.((?:\w+\.)?(\w+))\.(\w+)$/.exec(compatKey);
   if (!member) return [];
   const [, owner, ownerName, prop] = member;

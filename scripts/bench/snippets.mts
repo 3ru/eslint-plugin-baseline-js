@@ -132,7 +132,7 @@ function untypedCandidate(d: BenchDescriptor): Candidate | null {
     case "callGlobal":
       return of(d.kind, `${d.name}(0);`, [d.name]);
     case "newIdent":
-      return of(d.kind, `new ${d.name}(0);`, [d.name]);
+      return of(d.kind, `new ${d.name}(${d.withoutArguments ? "" : "0"});`, [d.name]);
     case "member":
     case "staticMember":
       // generator.mts parses this form (MEMBER_SNIPPET).

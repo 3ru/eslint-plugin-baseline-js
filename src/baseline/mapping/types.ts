@@ -17,9 +17,17 @@ type Find<T extends Node["type"]> = (
 
 export type SyntaxFinder = { readonly [T in Node["type"]]?: Find<T> };
 
+/** A web-features feature, or one of its compatibility keys. */
+export interface StatusSource {
+  featureId: string;
+  compatKey?: string;
+}
+
 interface KeyScope {
   compatKey: string;
   subject: string;
+  /** An older check of the same source, which speaks alone at the targets that it exceeds. */
+  coveredBy?: StatusSource;
 }
 
 /**

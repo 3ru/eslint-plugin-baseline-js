@@ -2,14 +2,27 @@
  * @fileoverview Mapping of web-features JavaScript feature IDs to the rules and node checks that
  * find them.
  */
-import type { Rule } from "eslint";
-import type { MetaProperty, ModuleDeclaration, Node, PropertyDefinition } from "estree";
-import type { Delegate, SyntaxFinder, SyntaxMapping } from "./types";
+import type { AST, Rule, SourceCode } from "eslint";
+import type {
+  FunctionDeclaration,
+  FunctionExpression,
+  Literal,
+  MetaProperty,
+  ModuleDeclaration,
+  Node,
+  PropertyDefinition,
+} from "estree";
+import type { Delegate, StatusSource, SyntaxFinder, SyntaxMapping } from "./types";
 
 type WithParent<T extends Node> = T & Rule.NodeParentExtension;
 
-function key(compatKey: string, subject: string, delegate: Delegate): Delegate {
-  return { ...delegate, compatKey, subject };
+function key(
+  compatKey: string,
+  subject: string,
+  delegate: Delegate,
+  coveredBy?: StatusSource,
+): Delegate {
+  return { ...delegate, compatKey, subject, coveredBy };
 }
 
 function find(finder: SyntaxFinder): Delegate {
@@ -30,6 +43,44 @@ const OWNERS_OF_DEFAULTS: ReadonlySet<string> = new Set([
   "FunctionExpression",
   "TSParameterProperty",
 ]);
+
+/** Engines without block-level functions accept one in sloppy code and reject it in strict code. */
+function strictBlockFunction(
+  declaration: WithParent<FunctionDeclaration>,
+  sourceCode: SourceCode,
+): Node | false {
+  const { parent: block } = declaration;
+  return (
+    block.type === "BlockStatement" &&
+    !block.parent.type.includes("Function") &&
+    sourceCode.getScope(block).isStrict &&
+    declaration
+  );
+}
+
+function isMethodValue({ parent }: WithParent<FunctionExpression>): boolean {
+  return parent.type === "MethodDefinition" || (parent.type === "Property" && parent.method);
+}
+
+function trailingParameterComma(
+  { params }: FunctionExpression,
+  sourceCode: SourceCode,
+): AST.Token | false {
+  if (params.length === 0) return false;
+  const token = sourceCode.getTokenAfter(params[params.length - 1]);
+  return token?.value === "," && token;
+}
+
+/** U+2028 and U+2029 were valid in JSON strings before JavaScript strings accepted them. */
+function lineSeparatorString(literal: WithParent<Literal>): Node | false {
+  const parentType: string = literal.parent.type;
+  return (
+    typeof literal.value === "string" &&
+    /[\u2028\u2029]/.test(literal.raw ?? "") &&
+    parentType !== "JSXAttribute" &&
+    literal
+  );
+}
 
 /** TypeScript compiles `export` in a namespace to a property. */
 function moduleStatement(statement: WithParent<ModuleDeclaration>): Node | false {
@@ -119,10 +170,32 @@ const mapping: SyntaxMapping = {
       rule: "no-private-in",
     }),
     key("javascript.operators.new_target", "new.target", { plugin: "es-x", rule: "no-new-target" }),
+    key(
+      "javascript.statements.class",
+      "Class declarations",
+      find({ ClassDeclaration: (declaration) => declaration }),
+      { featureId: "class-syntax" },
+    ),
   ],
   destructuring: [{ plugin: "es-x", rule: "no-destructuring" }],
   exponentiation: [{ plugin: "es-x", rule: "no-exponential-operators" }],
-  generators: [{ plugin: "es-x", rule: "no-generators" }],
+  generators: [
+    { plugin: "es-x", rule: "no-generators" },
+    key(
+      "javascript.operators.generator_function.trailing_comma",
+      "Trailing commas in generator expressions",
+      find({
+        FunctionExpression: (expression, sourceCode) =>
+          expression.generator &&
+          !isMethodValue(expression) &&
+          trailingParameterComma(expression, sourceCode),
+      }),
+      {
+        featureId: "functions",
+        compatKey: "javascript.grammar.trailing_commas.trailing_commas_in_functions",
+      },
+    ),
+  ],
   globalthis: [{ plugin: "es-x", rule: "no-global-this" }],
   "html-wrapper-methods": [{ plugin: "es-x", rule: "no-string-create-html-methods" }],
   "let-const": [{ plugin: "es-x", rule: "no-block-scoped-variables" }],
@@ -190,6 +263,11 @@ const mapping: SyntaxMapping = {
       "javascript.grammar.trailing_commas.trailing_commas_in_functions",
       "Trailing commas in functions",
       { plugin: "es-x", rule: "no-trailing-function-commas" },
+    ),
+    key(
+      "javascript.functions.block_level_functions",
+      "Functions in blocks",
+      find({ FunctionDeclaration: strictBlockFunction }),
     ),
   ],
   "js-modules": [
@@ -303,6 +381,13 @@ const mapping: SyntaxMapping = {
     key("javascript.builtins.RegExp.dotAll", "The RegExp s flag", regexpFlag("s")),
     key("javascript.builtins.RegExp.hasIndices", "The RegExp d flag", regexpFlag("d")),
     key("javascript.builtins.RegExp.unicodeSets", "The RegExp v flag", regexpFlag("v")),
+  ],
+  json: [
+    key(
+      "javascript.builtins.JSON.json_superset",
+      "Line separators in strings",
+      find({ Literal: lineSeparatorString }),
+    ),
   ],
   "json-raw": [
     key(

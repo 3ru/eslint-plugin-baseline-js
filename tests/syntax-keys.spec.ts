@@ -92,6 +92,48 @@ const examples: readonly Example[] = [
     lookalikes: ["const holder = { new: { target: 1 } }; holder.new.target;"],
   },
   {
+    featureId: "class-syntax",
+    compatKey: "javascript.statements.class",
+    subject: "Class declarations",
+    use: "«class Declared {}»",
+    lookalikes: ["(class Expression {});"],
+  },
+  {
+    featureId: "generators",
+    compatKey: "javascript.operators.generator_function.trailing_comma",
+    subject: "Trailing commas in generator expressions",
+    use: "(function* (value«,») { yield value; });",
+    lookalikes: [
+      "function* declared(value,) { yield value; }",
+      "({ *method(value,) { yield value; } });",
+      "(function (value,) { return value; });",
+      "(function* (value) { yield [value,]; });",
+      "(function* () {});",
+    ],
+  },
+  {
+    featureId: "functions",
+    compatKey: "javascript.functions.block_level_functions",
+    subject: "Functions in blocks",
+    use: "{ «function inBlock() {}» }",
+    lookalikes: [
+      "function outer() { function inFunction() {} }",
+      "{ const inBlock = function () {}; String(inBlock); }",
+    ],
+  },
+  {
+    featureId: "json",
+    compatKey: "javascript.builtins.JSON.json_superset",
+    subject: "Line separators in strings",
+    use: 'String(«"a\u2028b"»);',
+    lookalikes: [
+      'String("a\\u2028b");',
+      "String(`a\u2028b`);",
+      String.raw`String(/a\u2028b/);`,
+      'String("a\\nb");',
+    ],
+  },
+  {
     featureId: "functions",
     compatKey: "javascript.functions.arrow_functions",
     subject: "Arrow functions",
@@ -294,9 +336,14 @@ const BEFORE_BASELINE = 1900;
 
 const typescript = typescriptParser as unknown as Linter.Parser;
 
-function lint(code: string, available: number, parser?: Linter.Parser): Linter.LintMessage[] {
+function lint(
+  code: string,
+  available: number,
+  parser?: Linter.Parser,
+  sourceType: "module" | "script" = "module",
+): Linter.LintMessage[] {
   const messages = new Linter().verify(code, {
-    languageOptions: { sourceType: "module", ...(parser && { parser }) },
+    languageOptions: { sourceType, ...(parser && { parser }) },
     plugins: { "baseline-js": { rules: plugin.rules } },
     rules: { "baseline-js/use-baseline": ["error", { available }] },
   } as Linter.Config);
@@ -313,7 +360,10 @@ function reportsOf(subject: string, messages: readonly Linter.LintMessage[], lin
 /** Splits `«` and `»` from a use, and returns the columns that they enclose. */
 function readUse(use: string) {
   const start = use.indexOf("«") + 1;
-  return { code: use.replace(/[«»]/g, ""), start, end: use.indexOf("»") };
+  const end = use.indexOf("»");
+  // ESLint starts a new line after a line separator in a string.
+  const line = Math.max(use.lastIndexOf("\u2028", end), 0);
+  return { code: use.replace(/[«»]/g, ""), start, end: end - line };
 }
 
 describe("syntax keys", () => {
@@ -369,11 +419,14 @@ describe("syntax keys", () => {
   it.each([
     ["Namespace re-exports", '«export * as shapes from "./shape.js";»'],
     ["import.meta.resolve", '«import.meta.resolve»("./shape.js");'],
+    ["Classes", "«class Declared {}»"],
+    ["Trailing commas in functions", "(function* (value«,») {});"],
   ])("reports one use once, as %s, when a target excludes a broader key too", (subject, use) => {
     const { code, start, end } = readUse(use);
+    const features = ["js-modules", "class-syntax", "functions"];
     for (const parser of [undefined, typescript]) {
       const reports = lint(code, BEFORE_BASELINE, parser).filter(({ message }) =>
-        message.endsWith("Feature ID: js-modules."),
+        features.some((id) => message.endsWith(`Feature ID: ${id}.`)),
       );
       expect(
         reports.map(({ message, column, endColumn }) => [
@@ -382,6 +435,18 @@ describe("syntax keys", () => {
           endColumn,
         ]),
       ).toEqual([[`'${subject}'`, start, end]]);
+    }
+  });
+
+  it("does not report a function in a block of sloppy code, which older engines accept", () => {
+    const code = "{ function inBlock() {} }";
+    for (const parser of [undefined, typescript]) {
+      const reports = (source: string) =>
+        reportsOf("Functions in blocks", lint(source, BEFORE_BASELINE, parser, "script"));
+      expect(reports(code)).toEqual([]);
+      expect(reports(`"use strict"; ${code}`)).toHaveLength(1);
+      expect(reports(`(function () { "use strict"; ${code} });`)).toHaveLength(1);
+      expect(reports(`{ function inBlock() { "use strict"; } }`)).toEqual([]);
     }
   });
 
@@ -410,10 +475,21 @@ describe("syntax keys", () => {
   });
 
   describe("with type information", () => {
-    const lines = examples.flatMap(({ subject, use, lookalikes }) => [
-      { subject, code: readUse(use).code, reports: 1 },
+    const covered = new Set(
+      Object.values(mapping).flatMap((delegates) =>
+        delegates.flatMap(({ compatKey, coveredBy }) => (coveredBy ? compatKey : [])),
+      ),
+    );
+    const lines = examples.flatMap(({ compatKey, subject, use, lookalikes }) => [
+      { subject, code: readUse(use).code, reports: covered.has(compatKey) ? 0 : 1 },
       ...lookalikes.map((code) => ({ subject, code, reports: 0 })),
     ]);
+    const lineOf = (index: number) =>
+      lines
+        .slice(0, index)
+        .map(({ code }) => code)
+        .join("\n")
+        .split(/[\n\u2028]/).length + (index > 0 ? 1 : 0);
     let messages: Linter.LintMessage[];
 
     beforeAll(async () => {
@@ -435,7 +511,7 @@ describe("syntax keys", () => {
       expect(
         lines.map(({ subject, code }, index) => [
           code,
-          reportsOf(subject, messages, index + 1).length,
+          reportsOf(subject, messages, lineOf(index)).length,
         ]),
       ).toEqual(lines.map(({ code, reports }) => [code, reports]));
     });

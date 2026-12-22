@@ -45,6 +45,7 @@ export function delegateSubject(name: string): string {
 export function descriptorSubject(descriptor: Descriptor): string {
   switch (descriptor.kind) {
     case "newIdent":
+      return descriptor.withoutArguments ? `new ${descriptor.name}()` : `'${descriptor.name}'`;
     case "callGlobal":
       return `'${descriptor.name}'`;
     case "newMember":

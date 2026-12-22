@@ -75,6 +75,25 @@ describe("descriptor compatibility validation", () => {
     );
   });
 
+  it("tells a constructor from its call without arguments", () => {
+    const constructor = {
+      featureId: "typed-arrays",
+      kind: "newIdent",
+      name: "Uint8Array",
+      compatKey: "javascript.builtins.Uint8Array.Uint8Array",
+    };
+    const withoutArguments = {
+      ...constructor,
+      withoutArguments: true,
+      compatKey: `${constructor.compatKey}.constructor_without_parameters`,
+    };
+    const problems = (descriptor: object) =>
+      checkDescriptors([descriptor], webFeatures, "javascript.builtins.");
+    expect(problems(constructor)).toEqual([]);
+    expect(problems(withoutArguments)).toEqual([]);
+    expect(problems({ ...withoutArguments, compatKey: constructor.compatKey })).toHaveLength(1);
+  });
+
   it("accepts an explicitly keyed constructor option", () => {
     expect(
       checkDescriptors(

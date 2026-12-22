@@ -42,7 +42,12 @@ const receiver = {
 
 // Strict, with no catch-all kind: the rule throws on data it does not know, so must the bench.
 const DescriptorSchema = z.discriminatedUnion("kind", [
-  z.strictObject({ ...common, kind: z.literal("newIdent"), name: z.string() }),
+  z.strictObject({
+    ...common,
+    kind: z.literal("newIdent"),
+    name: z.string(),
+    withoutArguments: z.literal(true).exactOptional(),
+  }),
   z.strictObject({ ...common, kind: z.literal("newMember"), base: z.string(), prop: z.string() }),
   z.strictObject({ ...common, kind: z.literal("callStatic"), base: z.string(), prop: z.string() }),
   z.strictObject({ ...common, kind: z.literal("callGlobal"), name: z.string() }),

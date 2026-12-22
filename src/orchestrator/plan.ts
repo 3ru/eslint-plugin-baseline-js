@@ -64,8 +64,10 @@ function compilePlan(options: CommonRuleOptions, typesAvailable: boolean): RuleP
   for (const [featureId, entries] of Object.entries(mapping)) {
     if (ignoresFeature(featureId)) continue;
     for (const delegate of entries) {
-      if (!isBeyondBaseline(featureId, target, delegate.compatKey)) continue;
-      if (!delegate.compatKey) mappedFeatureIds.add(featureId);
+      const { compatKey, coveredBy } = delegate;
+      if (!isBeyondBaseline(featureId, target, compatKey)) continue;
+      if (coveredBy && isBeyondBaseline(coveredBy.featureId, target, coveredBy.compatKey)) continue;
+      if (!compatKey) mappedFeatureIds.add(featureId);
       const rule = delegate.find
         ? createFinderRule(delegate.find)
         : resolveDelegateRule(delegate.plugin, delegate.rule);

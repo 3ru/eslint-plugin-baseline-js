@@ -50,6 +50,7 @@ export interface BaseDescriptor {
 export interface NewIdentDescriptor extends BaseDescriptor {
   kind: "newIdent";
   name: string; // e.g. 'PaymentRequest'
+  withoutArguments?: true; // e.g. `new Uint8Array()`
 }
 
 export interface NewMemberDescriptor extends BaseDescriptor {

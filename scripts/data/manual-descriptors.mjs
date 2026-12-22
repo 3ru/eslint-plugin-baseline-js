@@ -201,8 +201,8 @@ export const manualApi = [
 ];
 
 /**
- * Built-ins that TypeScript's library does not declare, and constructor options whose key does not
- * name the property.
+ * Built-ins that TypeScript's library does not declare, and options whose key does not name the
+ * property.
  *
  * @type {GeneratedDescriptor[]}
  */
@@ -305,6 +305,65 @@ export const manualJsbi = [
     kind: "newWithOptions",
     name: "AggregateError",
     objectArg: { index: 2, keyValues: [{ key: "cause" }] },
+  },
+  {
+    featureId: "intl",
+    compatKey:
+      "javascript.builtins.Intl.DateTimeFormat.DateTimeFormat.options_parameter.options_timeZoneName_parameter.extended_values",
+    kind: "newWithOptions",
+    name: "Intl.DateTimeFormat",
+    objectArg: {
+      index: 1,
+      keyValues: [
+        {
+          key: "timeZoneName",
+          values: ["shortOffset", "longOffset", "shortGeneric", "longGeneric"],
+        },
+      ],
+    },
+  },
+  {
+    featureId: "intl",
+    compatKey:
+      "javascript.builtins.Intl.NumberFormat.NumberFormat.options_parameter.options_signDisplay_parameter.negative",
+    kind: "newWithOptions",
+    name: "Intl.NumberFormat",
+    objectArg: { index: 1, keyValues: [{ key: "signDisplay", values: ["negative"] }] },
+  },
+  {
+    featureId: "intl",
+    compatKey:
+      "javascript.builtins.Intl.NumberFormat.NumberFormat.options_parameter.options_useGrouping_parameter.string_values",
+    kind: "newWithOptions",
+    name: "Intl.NumberFormat",
+    objectArg: {
+      index: 1,
+      keyValues: [{ key: "useGrouping", values: ["always", "auto", "min2"] }],
+    },
+  },
+  {
+    featureId: "intl",
+    compatKey: "javascript.builtins.Date.toLocaleString.iana_time_zone_names",
+    kind: "callMemberWithArgs",
+    iface: "Date",
+    prop: "toLocaleString",
+    objectArg: { index: 1, hasKeys: ["timeZone"] },
+  },
+  {
+    featureId: "intl",
+    compatKey: "javascript.builtins.Date.toLocaleDateString.iana_time_zone_names",
+    kind: "callMemberWithArgs",
+    iface: "Date",
+    prop: "toLocaleDateString",
+    objectArg: { index: 1, hasKeys: ["timeZone"] },
+  },
+  {
+    featureId: "intl",
+    compatKey: "javascript.builtins.Date.toLocaleTimeString.iana_time_zone_names",
+    kind: "callMemberWithArgs",
+    iface: "Date",
+    prop: "toLocaleTimeString",
+    objectArg: { index: 1, hasKeys: ["timeZone"] },
   },
   {
     featureId: "proxy-reflect",

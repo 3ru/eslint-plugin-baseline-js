@@ -83,6 +83,31 @@ const cases = [
     ],
   },
   {
+    featureId: "intl",
+    key: "Intl.DateTimeFormat.DateTimeFormat.options_parameter.options_timeZoneName_parameter.extended_values",
+    subject:
+      'new Intl.DateTimeFormat(..., { timeZoneName: "shortOffset" | "longOffset" | "shortGeneric" | "longGeneric" })',
+    uses: [
+      'new Intl.DateTimeFormat("en", { timeZoneName: "shortOffset" });',
+      'new Intl.DateTimeFormat("en", { timeZoneName: "longGeneric" });',
+    ],
+    lookalikes: ['new Intl.DateTimeFormat("en", { timeZoneName: "short" });'],
+  },
+  {
+    featureId: "intl",
+    key: "Intl.NumberFormat.NumberFormat.options_parameter.options_signDisplay_parameter.negative",
+    subject: 'new Intl.NumberFormat(..., { signDisplay: "negative" })',
+    uses: ['new Intl.NumberFormat("en", { signDisplay: "negative" });'],
+    lookalikes: ['new Intl.NumberFormat("en", { signDisplay: "always" });'],
+  },
+  {
+    featureId: "intl",
+    key: "Intl.NumberFormat.NumberFormat.options_parameter.options_useGrouping_parameter.string_values",
+    subject: 'new Intl.NumberFormat(..., { useGrouping: "always" | "auto" | "min2" })',
+    uses: ['new Intl.NumberFormat("en", { useGrouping: "min2" });'],
+    lookalikes: ['new Intl.NumberFormat("en", { useGrouping: true });'],
+  },
+  {
     featureId: "intl-duration-format",
     key: "Intl.DurationFormat.DurationFormat",
     subject: "'Intl.DurationFormat'",
@@ -95,6 +120,18 @@ const cases = [
       "class Clock extends DurationFormat {}",
       "function local(Intl) { return class extends Intl.DurationFormat {}; }",
       "class DurationFormat {}",
+    ],
+  },
+  {
+    featureId: "typed-arrays",
+    key: "Uint8Array.Uint8Array.constructor_without_parameters",
+    subject: "new Uint8Array()",
+    uses: ["new Uint8Array();", "new window.Uint8Array;"],
+    lookalikes: [
+      "new Uint8Array(1);",
+      "new Uint8Array(...sizes);",
+      "class Bytes extends Uint8Array {}",
+      "function local(Uint8Array) { new Uint8Array(); }",
     ],
   },
   {
@@ -160,6 +197,33 @@ describe("built-in constructors and static members", () => {
       messages.flatMap(({ line, message }) => (message.startsWith("'Iterator' ") ? line : [])),
     ).toEqual([2]);
   });
+});
+
+describe("time zones of date methods", () => {
+  it.each(["toLocaleString", "toLocaleDateString", "toLocaleTimeString"])(
+    "reports the timeZone option of %s",
+    async (method) => {
+      const compatKey = `javascript.builtins.Date.${method}.iana_time_zone_names`;
+      const messages = await lintTypedSource(
+        [
+          `new Date().${method}("en", { timeZone: "Asia/Tokyo" });`,
+          `new Date().${method}("en", { month: "long" });`,
+          `new Date().${method}("en", { timeZone: undefined });`,
+          `const local = { ${method}: (...values: unknown[]) => values };`,
+          `local.${method}("en", { timeZone: "Asia/Tokyo" });`,
+        ].join("\n"),
+        {
+          available: reportingPolicyForCompat("intl", compatKey),
+          includeJsBuiltins: { preset: "type-aware", only: ["intl"] },
+        },
+      );
+      expect(
+        messages.flatMap(({ line, message }) =>
+          message.endsWith("Feature ID: intl.") ? line : [],
+        ),
+      ).toEqual([1]);
+    },
+  );
 });
 
 describe("Temporal", () => {

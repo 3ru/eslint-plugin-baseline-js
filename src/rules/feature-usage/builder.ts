@@ -1,5 +1,6 @@
 import type { Rule } from "eslint";
 import type { CallExpression, Class, MemberExpression, NewExpression, Node } from "estree";
+import { needsTypes } from "../../baseline/loader";
 import type {
   CallGlobalDescriptor,
   CallMemberWithArgsDescriptor,
@@ -121,13 +122,20 @@ export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Ru
       case "callStatic":
         return matchGlobalMember(context, node.callee, descriptor.base);
       case "callMemberWithArgs":
-        return matchMethodCall(context, receivers, typedWebMembers, node, descriptor);
+        return matchMethodCall(
+          context,
+          receivers,
+          needsTypes(descriptor) ? typedMembers : typedWebMembers,
+          node,
+          descriptor,
+        );
     }
   }
 
   function matchConstruction(node: NewExpression, descriptor: ConstructionDescriptor) {
     switch (descriptor.kind) {
       case "newIdent":
+        if (descriptor.withoutArguments && node.arguments.length > 0) return;
         return matchGlobalReference(context, node.callee, descriptor.name);
       case "newMember":
         return matchGlobalMember(context, node.callee, descriptor.base);
@@ -138,7 +146,7 @@ export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Ru
 
   /** `super()` runs the constructor of the superclass. */
   function matchSuperclass(superClass: Node, descriptor: ConstructionDescriptor) {
-    if (descriptor.kind === "newIdent")
+    if (descriptor.kind === "newIdent" && !descriptor.withoutArguments)
       return matchGlobalReference(context, superClass, descriptor.name);
     if (descriptor.kind === "newMember")
       return matchGlobalMember(context, superClass, descriptor.base);

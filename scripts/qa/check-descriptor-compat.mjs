@@ -117,6 +117,10 @@ function matchesJsbiDescriptor(desc, keys) {
     case "member":
       return builtinMemberKeys(desc.base, desc.prop).some(hasKey);
     case "newIdent":
+      if (desc.withoutArguments) {
+        const { name } = desc;
+        return hasKey(`javascript.builtins.${name}.${name}.constructor_without_parameters`);
+      }
       return (
         hasKey(`javascript.builtins.${desc.name}.${desc.name}`) ||
         hasKey(`javascript.builtins.${desc.name}`)

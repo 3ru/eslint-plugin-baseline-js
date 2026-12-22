@@ -23,6 +23,7 @@
     "json-raw",
     "float16array",
     "error-cause",
+    "intl",
     "proxy-reflect",
     "resizable-buffers"
   ]
