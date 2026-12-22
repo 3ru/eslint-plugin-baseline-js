@@ -88,7 +88,7 @@ jobs:
         if: matrix.backend == 'tsgo'
         run: |
           mkdir -p "$RUNNER_TEMP/tsgo"
-          pnpm --dir "$RUNNER_TEMP/tsgo" add --ignore-scripts @typescript/native@npm:typescript@7.1.0-dev.20261202.1
+          pnpm --dir "$RUNNER_TEMP/tsgo" add --ignore-scripts @typescript/native@npm:typescript@7.1.2
           echo "NODE_PATH=$RUNNER_TEMP/tsgo/node_modules" >> "$GITHUB_ENV"
 
       - name: Run tests
