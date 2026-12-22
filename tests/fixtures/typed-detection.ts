@@ -98,6 +98,19 @@ export const examples: Example[] = [
   ],
   [
     "report",
+    "scrollend",
+    "document.createElement('div').addEventListener('scrollend', () => {});",
+    "'scrollend'",
+  ],
+  [
+    "report",
+    "scrollend",
+    "document.querySelector('ul.tab-list, x-tabs')?.addEventListener('scrollend', () => {});",
+    "'scrollend'",
+  ],
+  ["report", "scrollend", "document.createElement('x-tabs').onscrollend = null;", "onscrollend"],
+  [
+    "report",
     "fullscreen",
     "declare const el: Element; el.onfullscreenchange = null;",
     "onfullscreenchange",
@@ -265,6 +278,26 @@ export const examples: Example[] = [
     "silent",
     "scrollend",
     "interface Carousel extends HTMLElement { settle(): void } declare const el: Carousel; el.addEventListener('scrollend', () => {});",
+  ],
+  [
+    "silent",
+    "invoker-commands",
+    "document.createElement('command-palette').addEventListener('command', () => {});",
+  ],
+  [
+    "silent",
+    "invoker-commands",
+    "const palette = document.querySelector<HTMLElement>('command-palette')!; palette.addEventListener('command', () => {});",
+  ],
+  [
+    "silent",
+    "scrollend",
+    "(document.querySelector('main > x-tabs.wide[title=\"a b\"]') as HTMLElement).addEventListener('scrollend', () => {});",
+  ],
+  [
+    "silent",
+    "scrollend",
+    "declare const el: Element; el.closest('x-tabs')?.addEventListener('scrollend', () => {});",
   ],
   [
     "silent",

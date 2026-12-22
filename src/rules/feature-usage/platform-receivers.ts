@@ -2,7 +2,13 @@ import type { Rule, SourceCode } from "eslint";
 import type { Node } from "estree";
 import type ts from "typescript";
 import type { ReceiverDescriptor } from "../../baseline/types";
-import { getGlobalPath, getStaticMemberName, getValueSource, stripChain } from "../../util/ast";
+import {
+  getGlobalPath,
+  getStaticMemberName,
+  getStaticPropertyName,
+  getValueSource,
+  stripChain,
+} from "../../util/ast";
 import type { TypedParserServices } from "../../util/typed-parser-services";
 import type { TypedMemberResolver } from "./typed-members";
 
@@ -18,7 +24,8 @@ export interface PlatformReceivers {
   /**
    * The browser interfaces that the receiver's type names, nearest first. Each type the receiver can
    * have gives one list. A type that the program declares gives none, because its objects can behave
-   * differently from the browser interface that they extend.
+   * differently from the browser interface that they extend. A custom element that the program looks
+   * up by name gives none for the same reason.
    */
   interfacesOf(reference: Node): readonly (readonly string[])[];
 }
@@ -48,12 +55,36 @@ export function createPlatformReceivers(
       if (
         !types ||
         reference.type !== "MemberExpression" ||
+        isCustomElementRequest(reference.object, sourceCode) ||
         !typed.members.selectInstanceDescriptors(reference).length
       )
         return [];
       return types.lineagesOf(reference.object);
     },
   };
+}
+
+const TAG_NAME_ARGUMENTS: ReadonlyMap<string, number> = new Map([
+  ["createElement", 0],
+  ["createElementNS", 1],
+  ["querySelector", 0],
+  ["closest", 0],
+]);
+
+// https://html.spec.whatwg.org/multipage/custom-elements.html#valid-custom-element-name
+const CUSTOM_ELEMENT_SUBJECT = /(?:^|[\s>+~])[a-z][^\s>+~.#:]*-[^\s>+~]*$/i;
+
+function isCustomElementRequest(node: Node, sourceCode: SourceCode): boolean {
+  const call = getValueSource(node, sourceCode);
+  if (call.type !== "CallExpression") return false;
+  const index = TAG_NAME_ARGUMENTS.get(getStaticMemberName(call.callee, sourceCode) ?? "");
+  const argument = index === undefined ? undefined : call.arguments[index];
+  const selector = argument && getStaticPropertyName(argument, true, sourceCode);
+  if (!selector) return false;
+  return selector
+    .replace(/\[[^\]]*\]|\([^)]*\)/g, "")
+    .split(",")
+    .every((alternative) => CUSTOM_ELEMENT_SUBJECT.test(alternative.trim()));
 }
 
 function createReceiverTypes(
