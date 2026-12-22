@@ -6,6 +6,7 @@ import type { PlatformTypes } from "../platform-types";
 import { interfaceName } from "../program-types";
 import { effectOnName, effectOnType, type WriteEffect } from "../write-effects";
 import { builtinMethods, builtins as operations } from "./builtins";
+import type { Heap } from "./heap";
 import { AbstractObject, type Origin, type Realm, type Supplied, type Value } from "./objects";
 import { unseen } from "./state";
 
@@ -23,7 +24,7 @@ function isAttribute(kind: ReturnType<PlatformTypes["kindOf"]>): boolean {
 export function createRealm(
   types: PlatformTypes,
   tracked: ReadonlySet<string>,
-  adopt: (object: AbstractObject) => AbstractObject,
+  { adopt, beforeWrite }: Pick<Heap, "adopt" | "beforeWrite">,
   /** The prototype that the class of a type made, if the class is in the file. */
   prototypeOfClass: (type: ts.Type) => AbstractObject | undefined,
 ) {
@@ -140,8 +141,11 @@ export function createRealm(
     at: Node,
   ): AbstractObject | undefined {
     if (!tracked.has(prop)) return;
-    const receiver = at.type === "MemberExpression" ? types.typeAt(at.object) : undefined;
-    return methodOf(types.branches(receiver), prop) ?? methodOf(branchesOf(object), prop);
+    return methodOf(receiversAt(at), prop) ?? methodOf(branchesOf(object), prop);
+  }
+
+  function receiversAt(at: Node): readonly ts.Type[] {
+    return at.type === "MemberExpression" ? types.branches(types.typeAt(at.object)) : [];
   }
 
   function methodOf(branches: readonly ts.Type[], prop: string): AbstractObject | undefined {
@@ -191,7 +195,11 @@ export function createRealm(
     const operation = builtinMember(describedBy, key);
     if (operation) return builtin(operation, { type, member: method?.origin.member });
     if (method) return method;
-    const names = [origin.builtin ?? "", ...chainsOf(describedBy).flat().map(interfaceName)];
+    // Only the place of the read names the type of a primitive value.
+    const chains = chainsOf(describedBy).length
+      ? chainsOf(describedBy)
+      : receiversAt(at).map((type) => types.prototypeChain(type));
+    const names = [origin.builtin ?? "", ...chains.flat().map(interfaceName)];
     const isLanguage = names.some((name) => isLanguageObject(name));
     return adopt(new AbstractObject({ type, home, suppliedBy: origin.type?.(), isLanguage }));
   }
@@ -221,6 +229,7 @@ export function createRealm(
 
   const realm: Realm = {
     tracked,
+    beforeWrite,
     prototypesOf,
     noteSetter(object, key) {
       const { type, builtin: name, invoke } = object.origin;
@@ -237,7 +246,10 @@ export function createRealm(
     describe(object, describedBy, key, at) {
       let value = object.described.get(key);
       if (!value) {
-        value = [describeMember(object, describedBy, key, at)];
+        const member = describeMember(object, describedBy, key, at);
+        if (object.isVague && !member.origin.member && !member.origin.builtin)
+          member.isVague = true;
+        value = [member];
         object.described.set(key, value);
       }
       return value;

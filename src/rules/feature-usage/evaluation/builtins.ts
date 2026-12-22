@@ -49,11 +49,15 @@ function defineProperty(onFailure: "throw" | "ignore"): Operation {
     const target = argument(invocation, 0, machine);
     const descriptor = readDescriptor(machine, argument(invocation, 2, machine), invocation.at);
     const keys = keysIn(argument(invocation, 1, machine));
-    if (!keys.length) machine.calls.callPlatform(invocation.args, invocation.at, true);
-    for (const key of keys)
+    if (!keys.length) {
+      machine.calls.callPlatform(invocation.args, invocation.at, true);
+      machine.model.each(target, machine.model.changeAny);
+    }
+    machine.model.each(keys, (key) => {
       machine.model.each(target, (thing) => {
         machine.model.define(thing, key, descriptor, onFailure);
       });
+    });
     return onFailure === "throw" ? target : [unseen];
   };
 }
@@ -144,6 +148,13 @@ const freeze: Operation = (machine, invocation) => {
   return target;
 };
 
+/** Later writes of new members do nothing, or throw. */
+const preventExtensions: Operation = (machine, invocation) => {
+  const target = argument(invocation, 0, machine);
+  for (const thing of target) if (thing instanceof AbstractObject) thing.mayRefuse = true;
+  return target;
+};
+
 const callFunction: Operation = (machine, invocation) => {
   const { self, args, at } = invocation;
   const values = args.values.slice(1);
@@ -225,7 +236,8 @@ const push: Operation = (machine, { self, args }) => {
   const [array] = self;
   const isKnown = machine.state.certain && !args.open;
   if (elements && array instanceof AbstractObject)
-    machine.heap.setElements(array, isKnown ? [...elements, ...args.values] : undefined);
+    if (isKnown) machine.heap.append(array, elements, args.values);
+    else machine.heap.loseElements(array, args.values);
   return [unseen];
 };
 
@@ -285,6 +297,9 @@ export const builtins: ReadonlyMap<string, Operation> = new Map(
       machine.heap.makeArray(at, [[key], value()], key),
     ]),
     "Object.freeze": freeze,
+    "Object.seal": preventExtensions,
+    "Object.preventExtensions": preventExtensions,
+    "Reflect.preventExtensions": preventExtensions,
     "Reflect.get": (machine, invocation) => {
       const { args, at } = invocation;
       const keys = keysIn(argument(invocation, 1, machine));
@@ -297,17 +312,22 @@ export const builtins: ReadonlyMap<string, Operation> = new Map(
       );
     },
     "Reflect.set": (machine, invocation) => {
-      for (const key of keysIn(argument(invocation, 1, machine)))
+      machine.model.each(keysIn(argument(invocation, 1, machine)), (key) => {
         machine.model.each(argument(invocation, 0, machine), (thing) => {
           machine.model.set(thing, key, argument(invocation, 2, machine), invocation.at);
         });
+      });
       return [unseen];
     },
     "Reflect.deleteProperty": (machine, invocation) => {
-      for (const key of keysIn(argument(invocation, 1, machine)))
-        machine.model.each(argument(invocation, 0, machine), (thing) => {
+      const keys = keysIn(argument(invocation, 1, machine));
+      const target = argument(invocation, 0, machine);
+      if (!keys.length) machine.model.each(target, machine.model.changeAny);
+      machine.model.each(keys, (key) => {
+        machine.model.each(target, (thing) => {
           machine.model.remove(thing, key);
         });
+      });
       return [unseen];
     },
     "Reflect.apply": (machine, invocation) => {
@@ -400,3 +420,18 @@ export const builtins: ReadonlyMap<string, Operation> = new Map(
 export const builtinMethods: ReadonlySet<string> = new Set(
   [...builtins.keys()].flatMap((name) => name.split(".prototype.")[1] ?? []),
 );
+
+/** The operations that change the member that an argument names, and the position of the argument. */
+export const namedWrites: ReadonlyMap<string, number> = new Map([
+  ["Object.defineProperty", 1],
+  ["Reflect.defineProperty", 1],
+  ["Reflect.set", 1],
+  ["Reflect.deleteProperty", 1],
+]);
+
+/** The operations after which any member may differ from what the declared type says. */
+export const openWrites: ReadonlySet<string> = new Set([
+  ...["Object.create", "Object.defineProperties", "Object.getOwnPropertyDescriptors"],
+  ...["Object.setPrototypeOf", "Reflect.setPrototypeOf", "Reflect.apply", "Reflect.construct"],
+  ...["Proxy", "toJSON"],
+]);

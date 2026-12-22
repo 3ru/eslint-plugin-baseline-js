@@ -1,5 +1,6 @@
 import type { Node } from "estree";
 import type ts from "typescript";
+import { maxAlternatives } from "./limits";
 import { Cell, type State, union, unseen } from "./state";
 
 type Primitive = string | number | bigint | boolean | null | undefined;
@@ -71,6 +72,18 @@ export class AbstractObject {
   prototype?: Cell<Thing>;
   /** The elements of an array while every write to it is visible. */
   readonly elements = new Cell<readonly Value[] | typeof unseen>([unseen], this.exists);
+  /** Whether only a declared type describes the object, because no visible code gave the value. */
+  isTyped = false;
+  /** Whether the value comes from code that did not run, so that it may be any object. */
+  isVague = false;
+  /**
+   * Whether a write can leave it as it is. It takes no new members, or it stands for several objects
+   * that one place made, of which the write reaches one.
+   */
+  mayRefuse = false;
+  madeAt = 0;
+  /** When the elements changed for the last time. */
+  filledAt = 0;
   /** A type that the program asserts for an object that no visible code made. */
   assertedType?: () => ts.Type | undefined;
   /** Values that only a declared type describes. Two reads of one key give the same object. */
@@ -117,6 +130,8 @@ export interface Realm {
   classPrototypesOf(object: AbstractObject, key: string): Value | undefined;
   /** Records a setter on an object that nothing identifies. It may be any prototype. */
   noteSetter(object: AbstractObject, key: string): void;
+  /** Takes note of a write before the model carries it out. */
+  beforeWrite(target: Thing): void;
   /** Whether such a setter exists for the key. */
   isAmbiguous(key: string): boolean;
   /** Whether visible code changed the key on a prototype that the platform provides. */
@@ -169,12 +184,13 @@ export function createObjectModel(state: State, realm: Realm, call: Call) {
 
   /** Applies an action to each alternative from the same state. */
   function each<T>(alternatives: readonly T[], action: (alternative: T) => void): void {
-    state.branch(
-      alternatives.map((alternative) => () => {
-        action(alternative);
-        return true;
-      }),
-    );
+    const paths = alternatives.map((alternative) => () => {
+      action(alternative);
+      return true;
+    });
+    const [only] = alternatives;
+    const mayRefuse = only instanceof AbstractObject && only.mayRefuse;
+    state.branch(mayRefuse ? [() => true, ...paths] : paths);
   }
 
   /** What an action gives for any of the alternatives. */
@@ -183,7 +199,10 @@ export function createObjectModel(state: State, realm: Realm, call: Call) {
     each(alternatives, (alternative) => {
       values.push(produce(alternative));
     });
-    return union(values);
+    const all = union(values);
+    if (all.length <= maxAlternatives) return all;
+    state.isLossy = true;
+    return [unseen];
   }
 
   /** `below` holds the objects on the way here. An object made in a loop can be its own prototype. */
@@ -193,6 +212,7 @@ export function createObjectModel(state: State, realm: Realm, call: Call) {
     below: readonly AbstractObject[] = [],
   ): readonly Found[] {
     if (below.includes(object)) return [];
+    state.spend(1);
     const slots = (object.properties.get(key) ?? object.others).holds;
     return union(
       slots.map((slot): readonly Found[] => {
@@ -262,6 +282,7 @@ export function createObjectModel(state: State, realm: Realm, call: Call) {
 
   /** Returns whether the write may run a platform setter. Otherwise it runs nothing of the platform. */
   function set(target: Thing, key: string, value: Value, at: Node): boolean {
+    realm.beforeWrite(target);
     if (!(target instanceof AbstractObject)) return true;
     let runsPlatform = false;
     each(find(target, key), (found) => {
@@ -299,6 +320,7 @@ export function createObjectModel(state: State, realm: Realm, call: Call) {
     descriptor: Descriptor | undefined,
     onFailure: "throw" | "ignore" = "throw",
   ): void {
+    realm.beforeWrite(target);
     if (!(target instanceof AbstractObject)) return;
     if (descriptor?.set) realm.noteSetter(target, key);
     const slot = target.slot(key);
@@ -354,7 +376,14 @@ export function createObjectModel(state: State, realm: Realm, call: Call) {
       );
   }
 
+  /** Applies a write or a delete of a member whose name is not visible. */
+  function changeAny(target: Thing): void {
+    realm.beforeWrite(target);
+    if (target instanceof AbstractObject) hide(target);
+  }
+
   function remove(target: Thing, key: string): void {
+    realm.beforeWrite(target);
     if (!(target instanceof AbstractObject)) return;
     const slot = target.slot(key);
     state.write(
@@ -406,7 +435,10 @@ export function createObjectModel(state: State, realm: Realm, call: Call) {
       );
   }
 
-  return { each, collect, find, get, set, write, define, fill, hide, freeze, remove, copy };
+  return {
+    ...{ each, collect, find, get, set, write, define },
+    ...{ fill, hide, freeze, remove, changeAny, copy },
+  };
 }
 
 export type ObjectModel = ReturnType<typeof createObjectModel>;

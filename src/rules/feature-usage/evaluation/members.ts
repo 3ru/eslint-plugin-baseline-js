@@ -26,22 +26,62 @@ export interface Reads {
   readonly suppliedBy: Set<ts.Type>;
 }
 
+/** What a stretch of code read. */
+export interface Trace {
+  readonly reads: Map<Node, Reads>;
+  /** Code that did not run. The declared types answer for what it reads. */
+  readonly skipped: Set<Node>;
+}
+
 /** Owns the record of what each place read. */
 export class Members {
-  private readonly records = new Map<Node, Reads>();
+  private trace: Trace = { reads: new Map(), skipped: new Set() };
 
   constructor(private readonly machine: Machine) {}
 
   /** What a place read, if it ran on an object. */
   readsAt(node: Node): Reads | undefined {
-    const reads = this.records.get(node);
+    if (this.isSkipped(node)) this.recordAt(node).described = true;
+    const reads = this.trace.reads.get(node);
     if (!reads) return;
     const { described, program, members, kept } = reads;
     return described || program || members.size || kept.size ? reads : undefined;
   }
 
+  skip(code: Node): void {
+    this.trace.skipped.add(code);
+  }
+
+  private isSkipped(node: Node): boolean {
+    for (let code: Node | undefined = node; code; code = (code as { parent?: Node }).parent)
+      if (this.trace.skipped.has(code)) return true;
+    return false;
+  }
+
+  /** Runs code and keeps what it reads out of the record. */
+  apart(action: () => void): Trace {
+    const { trace } = this;
+    this.trace = { reads: new Map(), skipped: new Set() };
+    action();
+    const found = this.trace;
+    this.trace = trace;
+    return found;
+  }
+
+  include({ reads, skipped }: Trace): void {
+    for (const code of skipped) this.skip(code);
+    for (const [node, read] of reads) {
+      const record = this.recordAt(node);
+      record.described ||= read.described;
+      record.program ||= read.program;
+      for (const member of read.members) record.members.add(member);
+      for (const type of read.kept) record.kept.add(type);
+      for (const type of read.suppliedBy) record.suppliedBy.add(type);
+    }
+  }
+
   private recordAt(node: Node): Reads {
-    return entryOf(this.records, node, () => ({
+    return entryOf(this.trace.reads, node, () => ({
       ...{ described: false, program: false },
       ...{ members: new Set<PlatformMember>(), kept: new Set<ts.Type>() },
       suppliedBy: new Set<ts.Type>(),
@@ -50,9 +90,9 @@ export class Members {
 
   /** Reads a member and records at `site` where each value comes from. */
   read(target: Value, key: string, site: Node, at = site, receiver?: Value): Value {
-    const { heap, model } = this.machine;
+    const { heap, model, region } = this.machine;
     const record = this.recordAt(site);
-    return model.collect(target, (thing) => {
+    const value = model.collect(target, (thing) => {
       if (thing === unseen) {
         record.described = true;
         return [heap.typed(at)];
@@ -60,11 +100,14 @@ export class Members {
       const onRead = (found: Found, value: Value) => noteRead(record, key, found, value);
       return model.get(thing, key, at, onRead, receiver);
     });
+    return region.isOpen(key) ? union([value, [unseen]]) : value;
   }
 
   assign(target: Value, key: string, value: Value, site: Node): void {
-    const { model } = this.machine;
+    const { heap, model } = this.machine;
     model.each(target, (thing) => {
+      if (key === "length" && thing instanceof AbstractObject)
+        heap.setElements(thing, value.length === 1 && value[0] === 0 ? [] : undefined);
       const runsPlatform = model.set(thing, key, value, site);
       this.recordAt(site)[runsPlatform ? "described" : "program"] = true;
     });

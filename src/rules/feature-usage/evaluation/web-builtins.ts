@@ -119,6 +119,16 @@ const addEventListener: Operation = (machine, invocation) => {
   return machine.calls.callPlatform(invocation.args, invocation.at, false);
 };
 
+/** A listener that was removed may have been added again, so an event may still run it. */
+const removeEventListener: Operation = ({ document: { listeners } }, { self }) => {
+  for (const target of self)
+    listeners.set(
+      target,
+      (listeners.get(target) ?? []).map((listener) => ({ ...listener, types: [unseen] })),
+    );
+  return undefinedValue;
+};
+
 /** Runs the listeners of the event type before it returns. */
 const dispatchEvent: Operation = (machine, invocation) => {
   const [event] = argument(invocation, 0, machine);
@@ -147,6 +157,7 @@ export const webBuiltins: Readonly<Record<string, Operation>> = {
   ),
   "Element.prototype.hasAttribute": hasAttribute,
   "EventTarget.prototype.addEventListener": addEventListener,
+  "EventTarget.prototype.removeEventListener": removeEventListener,
   "EventTarget.prototype.dispatchEvent": dispatchEvent,
 };
 
@@ -157,10 +168,11 @@ export interface Callbacks {
 
 /** The callbacks that any other DOM call may run before it returns. */
 export function reactionsTo(
-  { document, model }: Machine,
+  { document, model, spend }: Machine,
   given: Value,
   at: Node,
 ): readonly Callbacks[] {
+  spend(document.customElements.size);
   const reactions = [...document.customElements].flatMap((self) => {
     // Any call can move an element. Only a call on the element, or on an object that it gives, such
     // as `classList`, can change its attributes.

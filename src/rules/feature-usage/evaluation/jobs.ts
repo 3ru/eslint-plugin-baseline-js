@@ -16,10 +16,13 @@ export class Jobs {
   /** Callbacks of Web APIs. Each runs after every queued job. */
   private readonly tasks: (() => void)[] = [];
 
+  /** Whether the current code runs only to see what it reads, so that it starts nothing. */
+  isIdle = false;
+
   constructor(private readonly machine: Machine) {}
 
   addTask(task: () => void): void {
-    this.tasks.push(task);
+    if (!this.isIdle) this.tasks.push(task);
   }
 
   private settlementOf(thing: Thing): Settlement | undefined {
@@ -51,6 +54,7 @@ export class Jobs {
 
   /** Queues a job for the time when the promises among the values have settled. */
   afterwards(value: Value, job: (settled: Value) => void): void {
+    if (this.isIdle) return;
     const { model, state } = this.machine;
     const isCertain = state.certain;
     const queued = () =>
@@ -73,6 +77,7 @@ export class Jobs {
   }
 
   private settle(settlement: Settlement, value: Value): void {
+    if (this.isIdle) return;
     settlement.isSettled = true;
     settlement.result = union([settlement.result, value]);
     this.jobs.push(...settlement.waiting.splice(0));

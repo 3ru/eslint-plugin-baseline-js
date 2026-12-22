@@ -1,16 +1,22 @@
-import type { CallExpression, Expression, Node, SpreadElement } from "estree";
+import type {
+  CallExpression,
+  Expression,
+  Node,
+  SpreadElement,
+  TaggedTemplateExpression,
+} from "estree";
 import { unwrap } from "../../../util/ast";
+import { type Child, type SourceIndex, wrapped } from "../source-index";
 import { builtins } from "./builtins";
 import type { Context, Frame } from "./frames";
+import { maxCallDepth, maxRuns } from "./limits";
 import type { Machine } from "./machine";
+import type { Trace } from "./members";
 import { AbstractObject, type Arguments, type Thing, type Value } from "./objects";
-import { anyArguments } from "./operation";
+import { anyArguments, callEach } from "./operation";
 import { unseen } from "./state";
 import type { FunctionNode } from "./syntax";
 import { type Callbacks, isVisibleFunction, reactionsTo } from "./web-builtins";
-
-const maxCallDepth = 8;
-const maxRuns = 12;
 
 interface Closure {
   readonly node: FunctionNode;
@@ -26,10 +32,13 @@ export class Calls {
   private readonly runs = new Map<Node, number>();
   private readonly running = new Set<Node>();
   private readonly spreadLengths = new Map<SpreadElement, number | undefined>();
+  /** What each function that is given away reads right after it is made. */
+  private readonly early = new Map<Node, Trace>();
+  /** The functions that a call in the region ran, so that the time of the call is known. */
+  private readonly called = new Set<Node>();
+  private isEarly = false;
   private depth = 0;
   private isCallingBack = false;
-  /** Counts the operations that may throw. */
-  risks = 0;
 
   constructor(private readonly machine: Machine) {}
 
@@ -52,19 +61,50 @@ export class Calls {
       model.define(prototype, "constructor", { value: [object], writable: true });
       model.define(object, "prototype", { value: [prototype], writable: true });
     }
+    if (this.machine.region.isInvolved(node) && isGivenAway(node as Child, this.machine.index))
+      this.runEarly(object, node, home);
     return object;
+  }
+
+  /** Code that is not visible may call a function from the moment that it is made. */
+  private runEarly(object: AbstractObject, node: FunctionNode, home?: AbstractObject): void {
+    if (this.isEarly || this.early.has(node)) return;
+    const { jobs, members, state } = this.machine;
+    const { isLossy } = state;
+    this.isEarly = true;
+    jobs.isIdle = true;
+    const path = () => {
+      this.call(object, [home ?? unseen], anyArguments, node);
+      // Whether the call happens is not known, so it leaves no trace but its reads.
+      return false;
+    };
+    const trace = members.apart(() => state.apart(() => state.branch([() => true, path])));
+    this.isEarly = false;
+    jobs.isIdle = false;
+    state.isLossy = isLossy;
+    this.early.set(node, trace);
+  }
+
+  /** Counts the early reads of the functions that no visible call ran. */
+  settle(): void {
+    for (const [node, trace] of this.early)
+      if (!this.called.has(node)) this.machine.members.include(trace);
   }
 
   /** The functions that code outside the file can call, or that no visible code called. */
   *entries(): Iterable<[AbstractObject, Closure]> {
-    for (const [method, closure] of this.closures)
+    for (const [method, closure] of this.closures) {
+      if (!this.machine.region.isInvolved(closure.node)) continue;
       if (this.exposed.has(method) || !this.runs.has(closure.node)) yield [method, closure];
+    }
   }
 
   call(callee: Thing, self: Value, args: Arguments, at: Node): Value {
     this.machine.spend(1);
-    this.risks++;
-    if (this.depth >= maxCallDepth) return [this.machine.heap.typed(at)];
+    if (this.depth >= maxCallDepth) {
+      this.machine.giveUp(at);
+      return this.skip(at);
+    }
     this.depth++;
     const result = this.enter(callee, self, args, at);
     this.depth--;
@@ -108,11 +148,13 @@ export class Calls {
    * that they get. Web APIs run it from a later task.
    */
   callPlatform({ values }: Arguments, at: Node, isLanguage: boolean): Value {
-    const { heap, jobs } = this.machine;
+    const { heap, jobs, state } = this.machine;
     const given = values.flat();
+    if (!isErrorMade(at)) state.noteRisk();
     this.expose(given);
     const callbacks: Callbacks[] = [{ self: unseen, callbacks: given.filter(isVisibleFunction) }];
-    if (isLanguage) this.mayCall(callbacks, at);
+    // A Web API runs a callback later, except for the `forEach` of its collections.
+    if (isLanguage || this.isForEach(at)) this.mayCall(callbacks, at);
     else {
       this.mayCall(reactionsTo(this.machine, given, at), at);
       if (callbacks[0].callbacks.length) jobs.addTask(() => this.mayCall(callbacks, at));
@@ -120,9 +162,18 @@ export class Calls {
     return [heap.typed(at)];
   }
 
+  private isForEach(at: Node): boolean {
+    const callee = at.type === "CallExpression" ? unwrap(at.callee) : at;
+    return callee.type === "MemberExpression" && this.machine.index.keyOf(callee) === "forEach";
+  }
+
   /** A callback that itself gives away callbacks leaves them to the entries. */
   private mayCall(entries: readonly Callbacks[], at: Node): void {
-    if (this.isCallingBack) return;
+    if (this.isCallingBack) {
+      for (const { callbacks } of entries)
+        for (const callback of callbacks) this.giveUpOn(callback);
+      return;
+    }
     this.isCallingBack = true;
     const paths = entries.flatMap(({ self, callbacks }) =>
       callbacks.map((callback) => () => {
@@ -135,11 +186,12 @@ export class Calls {
   }
 
   expose(value: Value): void {
-    const { classes, state } = this.machine;
+    const { classes, heap } = this.machine;
     for (const thing of value) {
       if (!(thing instanceof AbstractObject)) continue;
-      if (this.closures.has(thing) || classes.has(thing)) this.exposed.add(thing);
-      if (thing.elements.holds[0] !== unseen) state.write(thing.elements, [unseen]);
+      const isKnown = this.closures.has(thing) || classes.has(thing);
+      if (isKnown && !this.isEarly) this.exposed.add(thing);
+      heap.loseElements(thing);
     }
   }
 
@@ -149,28 +201,45 @@ export class Calls {
   }
 
   invoke(node: FunctionNode, closure: Frame, context: Context, args: Arguments, at: Node): Value {
-    const { bindings, expressions, frames, jobs, sourceCode, state, statements } = this.machine;
+    const { bindings, expressions, frames, jobs, region, sourceCode, statements } = this.machine;
+    if (!node.body || !(region.has(node.body) || region.isInvolved(node))) return this.skip(at);
     const runs = this.runs.get(node) ?? 0;
-    // An entry passes its own node. It always runs, so that every read in the file has a result.
-    const isRepeated = !state.certain && at !== node && runs >= maxRuns;
-    if (node.generator || !node.body || this.running.has(node) || isRepeated)
-      return this.callUnseen(args, at);
-    this.runs.set(node, runs + 1);
+    // An entry passes its own node. It always runs, so that every read in the region has a result.
+    const isEndless = this.running.has(node) && !canEnd(args);
+    const isRepeated = isEndless || (at !== node && runs >= maxRuns);
+    if (node.generator || isRepeated) {
+      if (region.isInvolved(node)) this.machine.giveUp(node);
+      return this.skip(at);
+    }
+    if (!this.isEarly) this.runs.set(node, runs + 1);
+    if (!this.isEarly && at !== node) this.called.add(node);
+    const isInner = this.running.has(node);
     this.running.add(node);
     const scope = sourceCode.scopeManager.acquire(node, true);
     const activation = frames.activate(at, node, scope, closure, context);
     const pending = node.async ? jobs.makePromise(at) : undefined;
     frames.within(activation, () => {
       statements.complete(() => {
-        bindings.bindParameters(node.params, args);
+        bindings.bindParameters(node, args);
         if (node.body.type === "BlockStatement")
-          return statements.runBody(node.body.body, 0, pending?.settle);
+          return statements.runBody(node.body, pending?.settle);
         activation.returned.push(...expressions.evaluate(node.body));
         return false;
       }, pending?.settle);
     });
-    this.running.delete(node);
+    if (!isInner) this.running.delete(node);
     return pending ? [pending.promise] : [...new Set(activation.returned)];
+  }
+
+  private giveUpOn(callback: Thing): void {
+    const closure = callback instanceof AbstractObject ? this.closures.get(callback) : undefined;
+    if (closure && this.machine.region.isInvolved(closure.node)) this.machine.giveUp(closure.node);
+  }
+
+  /** Leaves out a call. The declared type describes its result. */
+  private skip(at: Node): Value {
+    this.machine.state.noteRisk();
+    return [this.machine.heap.vague(at)];
   }
 
   evaluateArguments(nodes: readonly (Expression | SpreadElement | null)[]): Arguments {
@@ -197,19 +266,16 @@ export class Calls {
   }
 
   evaluate(node: CallExpression): Value {
-    const { bindings, classes, expressions, members, model } = this.machine;
+    const { classes, index, model } = this.machine;
     const callee = unwrap(node.callee);
     if (callee.type === "Super") {
       classes.initializeParent(this.evaluateArguments(node.arguments));
       return [undefined];
     }
-    const { self, value } =
-      callee.type === "MemberExpression"
-        ? members.evaluate(callee)
-        : { self: [undefined], value: expressions.evaluate(callee) };
+    const { self, value } = this.evaluateCallee(callee);
     const args = this.evaluateArguments(node.arguments);
     const isEval = callee.type === "Identifier" && callee.name === "eval";
-    if (isEval && !bindings.definedBy(callee)) this.evaluateCode(args.values[0] ?? []);
+    if (isEval && !index.variableOf(callee)) this.evaluateCode(args.values[0] ?? []);
     const isOptional = value.includes(undefined) && value.length > 1;
     const callees = isOptional ? value : value.filter((thing) => thing !== undefined);
     return model.collect(callees, (thing) =>
@@ -217,16 +283,66 @@ export class Calls {
     );
   }
 
+  evaluateTag({ quasi, tag }: TaggedTemplateExpression): Value {
+    const { expressions, heap } = this.machine;
+    const { self, value } = this.evaluateCallee(unwrap(tag));
+    const given = quasi.expressions.map((expression) => expressions.evaluate(expression));
+    const args = { values: [[heap.typed(quasi)], ...given], open: false };
+    return callEach(this.machine, value, self, args, quasi);
+  }
+
+  private evaluateCallee(node: Node): { readonly self: Value; readonly value: Value } {
+    const { expressions, members } = this.machine;
+    if (node.type === "MemberExpression") return members.evaluate(node);
+    return { self: [undefined], value: expressions.evaluate(node) };
+  }
+
   /** `eval` can write anything, unless its code is visible and names nothing in the file. */
   private evaluateCode(code: Value): void {
-    const { bindings, frames, heap, state, tracked } = this.machine;
-    const names: readonly string[] = code.join().match(/[\w$]+/g) ?? [];
-    const isVisible = code.every((item) => typeof item === "string");
-    if (isVisible && !names.some((name) => tracked.has(name) || bindings.isDeclared(name))) return;
-    heap.forget();
-    for (let owner: Frame | undefined = frames.current; owner; owner = owner.parent)
-      for (const [{ defs }, cell] of owner.memory.variables)
-        if (defs[0].type !== "Variable" || defs[0].parent.kind !== "const")
-          state.write(cell, [unseen]);
+    const { bindings, heap, tracked } = this.machine;
+    const isHarmless = code.every(
+      (text) =>
+        typeof text === "string" &&
+        !text.match(/[\w$]+/g)?.some((name) => tracked.has(name) || bindings.isDeclared(name)),
+    );
+    if (isHarmless) return;
+    heap.forget(unseen);
+    bindings.forget();
   }
+}
+
+/** Making an error to throw it does not throw another one. */
+function isErrorMade(at: Node): boolean {
+  if (at.type !== "NewExpression" || at.callee.type !== "Identifier") return false;
+  return at.callee.name.endsWith("Error");
+}
+
+/** The names of methods that an operator or a built-in function calls. */
+const implicitNames = ["toString", "valueOf", "toJSON", "handleEvent"];
+
+/** Whether a function is an argument, alone or inside a literal, or a method that runs implicitly. */
+function isGivenAway(node: Child, index: SourceIndex): boolean {
+  const { parent } = node;
+  if (parent.type === "Property" || (parent.type === "MethodDefinition" && parent.static)) {
+    const key = index.keyOf(parent);
+    if (key === null || key.startsWith("@@") || implicitNames.includes(key)) return true;
+    if (parent.kind === "get" || parent.kind === "set") return true;
+  }
+  let outer = wrapped(node);
+  if (outer.parent.type === "ArrayExpression") return true;
+  if (outer.parent.type === "AssignmentExpression" && outer.parent.right === outer) {
+    const key = index.keyOf(outer.parent.left as Node);
+    return key !== null && /^on[a-z]/.test(key);
+  }
+  while (/^(?:Property|SpreadElement|(?:Array|Object)Expression)$/.test(outer.parent.type))
+    outer = wrapped(outer.parent);
+  const call = outer.parent;
+  return /^(?:Call|New)Expression$/.test(call.type) && "callee" in call && call.callee !== outer;
+}
+
+/** Whether every argument is one known primitive, so that a test of them can end a recursion. */
+function canEnd({ open, values }: Arguments): boolean {
+  const isKnown = ([value, ...others]: Value) =>
+    !others.length && (typeof value === "number" || typeof value === "string");
+  return !open && values.length > 0 && values.every(isKnown);
 }

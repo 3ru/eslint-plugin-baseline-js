@@ -1,8 +1,11 @@
+import { promises as fs } from "node:fs";
 import { expect, it } from "vitest";
+import { reportingPolicyFor } from "./utils/policy";
 import {
   lintTypedCopyDiagnostics as diagnostics,
   inertStatements,
 } from "./utils/typed-copy-diagnostics";
+import { createTypedFixture, lintTypedFixture } from "./utils/typed-fixture";
 
 it("reports getHTML only after a reassignment restores the native method", async () => {
   expect(
@@ -723,4 +726,23 @@ it("uses the inherited constructor after deleting a replacement", async () => {
     copy.toHex();
   `),
   ).toEqual([[10, 10, "uint8array-base64-hex"]]);
+});
+
+it("tells a new method from a call if the library is too old to declare it", async () => {
+  const fixture = await createTypedFixture(
+    `const own = new Set([1]);
+(own as any).union = () => new Set();
+(own as any).union(own);
+(new Set([1]) as any).union(own);`,
+    { target: "ES2023" },
+  );
+  try {
+    const messages = await lintTypedFixture(fixture, {
+      available: reportingPolicyFor("set-methods"),
+      includeJsBuiltins: { preset: "type-aware", only: ["set-methods"] },
+    });
+    expect(messages.map(({ line }) => line)).toEqual([4]);
+  } finally {
+    await fs.rm(fixture.root, { recursive: true, force: true });
+  }
 });

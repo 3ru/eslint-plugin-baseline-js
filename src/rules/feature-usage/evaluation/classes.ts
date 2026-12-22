@@ -65,7 +65,7 @@ export class Classes {
     const statics: Path[] = [];
     for (const member of node.body.body) {
       if (member.type === "StaticBlock") {
-        statics.push(() => statements.runAll(member.body));
+        statics.push(() => statements.runAll(member));
       } else if (member.type === "MethodDefinition") {
         const home = member.static ? constructor : prototype;
         if (member.kind === "constructor") initializer = member.value;
@@ -132,7 +132,9 @@ export class Classes {
 
   private defineField(target: Value, node: PropertyDefinition): boolean {
     const { expressions, members, model } = this.machine;
-    const value = node.value ? expressions.evaluate(node.value) : [undefined];
+    const isRun = this.machine.region.has(node);
+    let value: Value = [node.value ? unseen : undefined];
+    if (isRun && node.value) value = expressions.evaluate(node.value);
     for (const key of members.keysOf(node))
       model.each(target, (thing) => {
         if (thing instanceof AbstractObject)

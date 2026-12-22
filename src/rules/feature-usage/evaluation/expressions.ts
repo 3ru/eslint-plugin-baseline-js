@@ -17,14 +17,14 @@ export class Expressions {
   constructor(private readonly machine: Machine) {}
 
   evaluate(node: Node): Value {
-    if (!this.machine.enter()) return [this.machine.heap.typed(node)];
+    if (!this.machine.enter(node)) return [this.machine.heap.typed(node)];
     const value = this.evaluateKind(node);
     this.machine.leave();
     return value;
   }
 
   private evaluateKind(node: Node): Value {
-    const { bindings, calls, classes, frames, heap, jobs, members, model } = this.machine;
+    const { bindings, calls, classes, frames, heap, jobs, members, model, state } = this.machine;
     switch (node.type) {
       case "Identifier":
         return bindings.read(node);
@@ -50,6 +50,8 @@ export class Expressions {
         return members.evaluate(node).value;
       case "CallExpression":
         return calls.evaluate(node);
+      case "TaggedTemplateExpression":
+        return calls.evaluateTag(node);
       case "NewExpression":
         return classes.evaluateNew(node);
       case "AssignmentExpression":
@@ -69,7 +71,10 @@ export class Expressions {
         return this.evaluateUnary(node);
       case "BinaryExpression": {
         const left = this.evaluate(node.left as Expression);
-        return [compute(node.operator, left, this.evaluate(node.right))];
+        const right = this.evaluate(node.right);
+        // A loop would compute another number in each round.
+        const sum = state.certain ? add(node.operator, left, right) : undefined;
+        return [sum ?? compute(node.operator, left, right)];
       }
       case "UpdateExpression":
         this.evaluate(node.argument);
@@ -123,8 +128,9 @@ export class Expressions {
       const member = unwrap(argument);
       if (member.type !== "MemberExpression" || member.object.type === "Super") return [unseen];
       const object = this.evaluate(member.object);
-      for (const key of members.keysOf(member))
-        model.each(object, (thing) => model.remove(thing, key));
+      const keys = members.keysOf(member);
+      if (!keys.length) model.each(object, model.changeAny);
+      else model.each(keys, (key) => model.each(object, (thing) => model.remove(thing, key)));
       return [unseen];
     }
     const isTrue = this.test(argument);
@@ -214,6 +220,12 @@ export function equality([left, ...others]: Value, [right, ...more]: Value): boo
   if (others.length || more.length || left === unseen || right === unseen) return;
   if (left instanceof AbstractObject || right instanceof AbstractObject) return;
   return left === right;
+}
+
+function add(operator: string, [left, ...a]: Value, [right, ...b]: Value): number | undefined {
+  if (a.length || b.length || typeof left !== "number" || typeof right !== "number") return;
+  if (operator === "+") return left + right;
+  return operator === "-" ? left - right : undefined;
 }
 
 /** The result of an operator on constants. */
