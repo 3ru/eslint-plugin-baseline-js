@@ -8867,6 +8867,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "iface": "DevicePosture",
     "type": "change",
     "globals": [
+      "clientInformation.devicePosture",
       "navigator.devicePosture"
     ]
   },
@@ -8877,6 +8878,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "iface": "DevicePosture",
     "prop": "onchange",
     "globals": [
+      "clientInformation.devicePosture",
       "navigator.devicePosture"
     ]
   },
@@ -20797,6 +20799,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "iface": "MediaDevices",
     "type": "devicechange",
     "globals": [
+      "clientInformation.mediaDevices",
       "navigator.mediaDevices"
     ]
   },
@@ -20807,6 +20810,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "iface": "MediaDevices",
     "prop": "ondevicechange",
     "globals": [
+      "clientInformation.mediaDevices",
       "navigator.mediaDevices"
     ]
   },
@@ -21989,6 +21993,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "iface": "ServiceWorkerContainer",
     "type": "messageerror",
     "globals": [
+      "clientInformation.serviceWorker",
       "navigator.serviceWorker"
     ]
   },
@@ -21999,6 +22004,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "iface": "ServiceWorkerContainer",
     "prop": "onmessageerror",
     "globals": [
+      "clientInformation.serviceWorker",
       "navigator.serviceWorker"
     ]
   },
@@ -23707,14 +23713,20 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.NavigationHistoryEntry.dispose_event",
     "kind": "event",
     "iface": "NavigationHistoryEntry",
-    "type": "dispose"
+    "type": "dispose",
+    "globals": [
+      "navigation.currentEntry"
+    ]
   },
   {
     "featureId": "navigation",
     "compatKey": "api.NavigationHistoryEntry.dispose_event",
     "kind": "instanceMember",
     "iface": "NavigationHistoryEntry",
-    "prop": "ondispose"
+    "prop": "ondispose",
+    "globals": [
+      "navigation.currentEntry"
+    ]
   },
   {
     "featureId": "navigation",
@@ -23961,6 +23973,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "iface": "NetworkInformation",
     "type": "change",
     "globals": [
+      "clientInformation.connection",
       "navigator.connection"
     ]
   },
@@ -23971,6 +23984,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "iface": "NetworkInformation",
     "prop": "onchange",
     "globals": [
+      "clientInformation.connection",
       "navigator.connection"
     ]
   },
@@ -32839,6 +32853,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "iface": "ServiceWorkerContainer",
     "type": "controllerchange",
     "globals": [
+      "clientInformation.serviceWorker",
       "navigator.serviceWorker"
     ]
   },
@@ -32849,6 +32864,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "iface": "ServiceWorkerContainer",
     "prop": "oncontrollerchange",
     "globals": [
+      "clientInformation.serviceWorker",
       "navigator.serviceWorker"
     ]
   },
@@ -32873,6 +32889,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "iface": "ServiceWorkerContainer",
     "type": "message",
     "globals": [
+      "clientInformation.serviceWorker",
       "navigator.serviceWorker"
     ]
   },
@@ -32883,6 +32900,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "iface": "ServiceWorkerContainer",
     "prop": "onmessage",
     "globals": [
+      "clientInformation.serviceWorker",
       "navigator.serviceWorker"
     ]
   },
@@ -42236,6 +42254,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "iface": "VirtualKeyboard",
     "type": "geometrychange",
     "globals": [
+      "clientInformation.virtualKeyboard",
       "navigator.virtualKeyboard"
     ]
   },
@@ -42246,6 +42265,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "iface": "VirtualKeyboard",
     "prop": "ongeometrychange",
     "globals": [
+      "clientInformation.virtualKeyboard",
       "navigator.virtualKeyboard"
     ]
   },
@@ -50575,6 +50595,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "iface": "HID",
     "type": "connect",
     "globals": [
+      "clientInformation.hid",
       "navigator.hid"
     ]
   },
@@ -50585,6 +50606,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "iface": "HID",
     "prop": "onconnect",
     "globals": [
+      "clientInformation.hid",
       "navigator.hid"
     ]
   },
@@ -50595,6 +50617,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "iface": "HID",
     "type": "disconnect",
     "globals": [
+      "clientInformation.hid",
       "navigator.hid"
     ]
   },
@@ -50605,6 +50628,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "iface": "HID",
     "prop": "ondisconnect",
     "globals": [
+      "clientInformation.hid",
       "navigator.hid"
     ]
   },
@@ -53606,6 +53630,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "iface": "USB",
     "type": "connect",
     "globals": [
+      "clientInformation.usb",
       "navigator.usb"
     ]
   },
@@ -53616,6 +53641,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "iface": "USB",
     "prop": "onconnect",
     "globals": [
+      "clientInformation.usb",
       "navigator.usb"
     ]
   },
@@ -53626,6 +53652,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "iface": "USB",
     "type": "disconnect",
     "globals": [
+      "clientInformation.usb",
       "navigator.usb"
     ]
   },
@@ -53636,6 +53663,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "iface": "USB",
     "prop": "ondisconnect",
     "globals": [
+      "clientInformation.usb",
       "navigator.usb"
     ]
   },
@@ -55646,6 +55674,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "iface": "XRSystem",
     "type": "devicechange",
     "globals": [
+      "clientInformation.xr",
       "navigator.xr"
     ]
   },
@@ -55656,6 +55685,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "iface": "XRSystem",
     "prop": "ondevicechange",
     "globals": [
+      "clientInformation.xr",
       "navigator.xr"
     ]
   },
@@ -57037,6 +57067,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "iface": "WindowControlsOverlay",
     "type": "geometrychange",
     "globals": [
+      "clientInformation.windowControlsOverlay",
       "navigator.windowControlsOverlay"
     ]
   },
@@ -57047,6 +57078,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "iface": "WindowControlsOverlay",
     "prop": "ongeometrychange",
     "globals": [
+      "clientInformation.windowControlsOverlay",
       "navigator.windowControlsOverlay"
     ]
   },
