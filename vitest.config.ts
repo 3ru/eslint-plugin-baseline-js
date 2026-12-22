@@ -5,11 +5,9 @@ export default defineConfig({
     exclude: [
       "**/node_modules/**",
       "**/dist/**",
-      "**/.claude/**",
-      "**/.codex/**",
+      "**/.*/**",
       "**/docs/website/**",
       "**/conformance/**",
-      "**/.bench-cache/**",
     ],
   },
 });
