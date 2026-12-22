@@ -2,9 +2,11 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { parseAll } from "@webref/idl";
 import { features as wfFeatures } from "web-features";
-import { parseEventKey } from "../data/classify-events.mjs";
+import { createEventKeyFinder, parseEventKey } from "../data/classify-events.mjs";
 import { classifyWindowMember, LEGACY_FACTORY_COMPAT_KEYS } from "../data/classify-web-apis.mjs";
+import { buildWebIdlInstanceMembers, readDefinitions } from "../data/web-idl-members.mjs";
 
 /** @typedef {import("../../src/baseline/types").GeneratedDescriptor} GeneratedDescriptor */
 /** @typedef {typeof import("web-features").features} SourceFeatures */
@@ -31,10 +33,12 @@ const CUSTOMIZED_BUILT_IN_CALLS = new Set([
   "Document.createElementNS",
 ]);
 
-/** @param {Set<string>} keys @param {string} type */
-function hasEventKey(keys, type) {
-  return [...keys].some((key) => parseEventKey(key)?.type === type);
-}
+const definitions = readDefinitions(await parseAll());
+const instanceMembers = buildWebIdlInstanceMembers(definitions);
+const findEventKey = createEventKeyFinder(
+  definitions,
+  Object.values(wfFeatures).flatMap((f) => (f.kind === "feature" ? (f.compat_features ?? []) : [])),
+);
 
 /** @param {string} pathFromRoot @returns {GeneratedDescriptor[]} */
 function parseGeneratedDescriptorFile(pathFromRoot) {
@@ -66,7 +70,7 @@ function matchesApiDescriptor(desc, keys, feature) {
         keys.has(`api.${desc.base}.${desc.prop}`)
       );
     case "event":
-      return hasEventKey(keys, desc.type);
+      return findEventKey(desc.iface, desc.type) === desc.compatKey;
     case "member":
       if (desc.base === "window") {
         return keys.has(`api.Window.${desc.prop}`) || keys.has(`api.${desc.prop}`);
@@ -78,7 +82,9 @@ function matchesApiDescriptor(desc, keys, feature) {
     case "instanceMember":
       return (
         keys.has(`api.${desc.iface}.${desc.prop}`) ||
-        (desc.prop.startsWith("on") && hasEventKey(keys, desc.prop.slice(2)))
+        (desc.prop.startsWith("on") &&
+          !!instanceMembers.get(desc.iface)?.has(desc.prop) &&
+          findEventKey(desc.iface, desc.prop.slice(2)) === desc.compatKey)
       );
     case "callMemberWithArgs":
       if (keys.has(CUSTOMIZED_BUILT_IN_KEY)) {

@@ -104,6 +104,19 @@ export function readDefinitions(specs) {
 
 /**
  * @param {ReadonlyMap<string, Definition>} definitions
+ * @param {string} iface
+ * @returns {string[]} The interface, then what it includes and inherits, nearest first.
+ */
+export function lineageOf(definitions, iface) {
+  const names = new Set([iface]);
+  for (const name of names) {
+    for (const parent of definitions.get(name)?.parents ?? []) names.add(parent);
+  }
+  return [...names];
+}
+
+/**
+ * @param {ReadonlyMap<string, Definition>} definitions
  * @returns {Map<string, ReadonlyMap<string, "own" | "prototype">>}
  */
 export function buildWebIdlInstanceMembers(definitions) {

@@ -30,6 +30,28 @@ describe("descriptor compatibility validation", () => {
     }
   });
 
+  it("requires the key of the nearest interface for listeners and handlers", () => {
+    const patterns = apiDescriptors.filter(
+      (descriptor) => descriptor.kind === "event" || /_event$/.test(descriptor.compatKey),
+    );
+    expect(new Set(patterns.map(({ kind }) => kind))).toEqual(new Set(["event", "instanceMember"]));
+    const accepted = patterns
+      .map((pattern) => ({ ...pattern, iface: "Range" }))
+      .filter((mutation) => checkDescriptors([mutation], webFeatures, "api.").length === 0);
+    expect(accepted).toEqual([]);
+
+    const scrollend = {
+      featureId: "scrollend",
+      kind: "event",
+      type: "scrollend",
+      compatKey: "api.Element.scrollend_event",
+    };
+    const rejected = ["Element", "SVGElement", "Document", "Window"].filter(
+      (iface) => checkDescriptors([{ ...scrollend, iface }], webFeatures, "api.").length > 0,
+    );
+    expect(rejected).toEqual(["Document", "Window"]);
+  });
+
   it("rejects an owned key that describes the wrong API", () => {
     const descriptor = { ...urlParse, compatKey: "api.URL" };
     expect(checkDescriptors([descriptor], webFeatures, "api.")).toEqual([
