@@ -281,6 +281,79 @@ describe("events on typed receivers", () => {
     ]);
   });
 
+  it.each([
+    {
+      owner: "the platform",
+      lib: ["ESNext", "DOM"],
+      declarations: "",
+      expected: [
+        [2, "navigation"],
+        [3, "navigation"],
+        [4, "customized-built-in-elements"],
+        [5, "customized-built-in-elements"],
+        [6, "hashchange"],
+        [7, "hashchange"],
+      ],
+    },
+    {
+      owner: "the program",
+      lib: ["ESNext"],
+      declarations: `
+        interface Listens { addEventListener(type: string, listener: () => void): void }
+        declare const navigation: Listens & { onnavigate: unknown };
+        declare const document: { createElement(tag: string, options: { is: string }): unknown };
+        declare const customElements: { define(...args: unknown[]): void };
+        declare function addEventListener(type: string, listener: () => void): void;
+        declare var onhashchange: unknown;
+      `,
+      expected: [],
+    },
+  ])("asks the types who declares a global: $owner", async ({ lib, declarations, expected }) => {
+    const only = ["customized-built-in-elements", "hashchange", "navigation"];
+    const fixture = await createTypedFixture(
+      `/// <reference path="./globals.d.ts" />
+navigation.addEventListener("navigate", () => {});
+navigation.onnavigate = null;
+document.createElement("button", { is: "x-button" });
+customElements.define("x-button", class {} as never, { extends: "button" });
+addEventListener("hashchange", () => {});
+globalThis.onhashchange = null;`,
+      { lib, files: { "globals.d.ts": declarations } },
+    );
+    try {
+      const program = ts.createProgram([fixture.samplePath], fixture.compilerOptions);
+      expect(ts.getPreEmitDiagnostics(program)).toEqual([]);
+      const messages = await lintTypedFixture(fixture, {
+        available: NO_BASELINE,
+        includeWebApis: { preset: "type-aware", only },
+      });
+      expect(linesReporting(only, messages)).toEqual(expected);
+    } finally {
+      await fs.rm(fixture.root, { recursive: true, force: true });
+    }
+  });
+
+  it("reports a browser API that no declaration describes", async () => {
+    const only = ["webusb"];
+    const fixture = await createTypedFixture(
+      `navigator.usb.addEventListener("connect", () => {});
+navigator.usb.onconnect = null;`,
+      { sample: "sample.js" },
+    );
+    try {
+      const messages = await lintTypedFixture(fixture, {
+        available: NO_BASELINE,
+        includeWebApis: { preset: "type-aware", only },
+      });
+      expect(messages.filter(({ message }) => message.includes("connect'"))).toMatchObject([
+        { line: 1 },
+        { line: 2 },
+      ]);
+    } finally {
+      await fs.rm(fixture.root, { recursive: true, force: true });
+    }
+  });
+
   it("names a listener by its event and a handler by its property on every receiver", async () => {
     const messages = await lintTypedSource(
       `

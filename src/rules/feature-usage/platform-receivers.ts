@@ -1,8 +1,8 @@
-import type { Rule } from "eslint";
+import type { Rule, SourceCode } from "eslint";
 import type { Node } from "estree";
 import type ts from "typescript";
 import type { ReceiverDescriptor } from "../../baseline/types";
-import { getGlobalPath, getValueSource } from "../../util/ast";
+import { getGlobalPath, getStaticMemberName, getValueSource, stripChain } from "../../util/ast";
 import type { TypedParserServices } from "../../util/typed-parser-services";
 import type { TypedMemberResolver } from "./typed-members";
 
@@ -28,7 +28,7 @@ export function createPlatformReceivers(
   typed: { services: TypedParserServices; members: TypedMemberResolver } | undefined,
 ): PlatformReceivers {
   const { sourceCode } = context;
-  const types = typed && createReceiverTypes(typed.services);
+  const types = typed && createReceiverTypes(typed.services, sourceCode);
 
   return {
     isListedGlobal(reference, { globals }) {
@@ -36,7 +36,8 @@ export function createPlatformReceivers(
       const isMember = reference.type === "MemberExpression";
       const receiver = isMember ? reference.object : reference;
       const path = getGlobalPath(context, receiver);
-      return path !== null && globals.includes(isMember ? path : "self");
+      if (path === null || !globals.includes(isMember ? path : "self")) return false;
+      return !types || types.isPlatformGlobal(receiver);
     },
     trustsType(reference, { iface, globals }) {
       if (iface !== "Window" || reference.type !== "MemberExpression") return true;
@@ -55,7 +56,10 @@ export function createPlatformReceivers(
   };
 }
 
-function createReceiverTypes({ program, esTreeNodeToTSNodeMap }: TypedParserServices) {
+function createReceiverTypes(
+  { program, esTreeNodeToTSNodeMap }: TypedParserServices,
+  sourceCode: SourceCode,
+) {
   const checker = program.getTypeChecker();
   const lineages = new Map<ts.Type, readonly string[]>();
 
@@ -65,9 +69,35 @@ function createReceiverTypes({ program, esTreeNodeToTSNodeMap }: TypedParserServ
       ?.some((declaration) => program.isSourceFileDefaultLibrary(declaration.getSourceFile()));
   }
 
+  function isProgramSymbol(symbol: ts.Symbol | undefined): boolean {
+    return !!symbol?.getDeclarations()?.length && !isLibrarySymbol(symbol);
+  }
+
   function typeOf(node: Node): ts.Type | undefined {
     const tsNode = esTreeNodeToTSNodeMap.get(node);
     return tsNode && checker.getNonNullableType(checker.getTypeAtLocation(tsNode));
+  }
+
+  function propertyOf(node: Node, name: string): ts.Symbol | undefined {
+    const type = typeOf(node);
+    return type && checker.getPropertyOfType(type, name);
+  }
+
+  function isPlatformGlobal(node: Node): boolean {
+    const expression = stripChain(node);
+    if (expression.type === "MemberExpression") {
+      const name = getStaticMemberName(expression, sourceCode);
+      return (
+        name !== null &&
+        !isProgramSymbol(propertyOf(expression.object, name)) &&
+        isPlatformGlobal(expression.object)
+      );
+    }
+    // `globalThis` has no declaration of its own.
+    if (expression.type === "Identifier" && expression.name === "globalThis")
+      return isLibrarySymbol(propertyOf(expression, "self"));
+    const tsNode = esTreeNodeToTSNodeMap.get(expression);
+    return !!tsNode && isLibrarySymbol(checker.getSymbolAtLocation(tsNode));
   }
 
   function possibleTypes(type: ts.Type): readonly ts.Type[] {
@@ -75,16 +105,12 @@ function createReceiverTypes({ program, esTreeNodeToTSNodeMap }: TypedParserServ
     return constraint.isUnion() ? constraint.types : [constraint];
   }
 
-  function isProgramType(type: ts.Type): boolean {
-    const symbol = type.getSymbol();
-    return !!symbol?.getDeclarations()?.length && !isLibrarySymbol(symbol);
-  }
-
   function lineageOf(type: ts.Type): readonly string[] {
     const known = lineages.get(type);
     if (known) return known;
     const parts = type.isIntersection() ? type.types : [type];
-    const types = parts.some(isProgramType) ? [] : [...parts];
+    const isProgramType = parts.some((part) => isProgramSymbol(part.getSymbol()));
+    const types = isProgramType ? [] : [...parts];
     for (const current of types) types.push(...(current.getBaseTypes() ?? []));
     const lineage = types.flatMap((current) => current.getSymbol()?.getName() ?? []);
     lineages.set(type, lineage);
@@ -92,6 +118,7 @@ function createReceiverTypes({ program, esTreeNodeToTSNodeMap }: TypedParserServ
   }
 
   return {
+    isPlatformGlobal,
     lineagesOf(node: Node): readonly (readonly string[])[] {
       const type = typeOf(node);
       return type ? possibleTypes(type).map(lineageOf) : [];
