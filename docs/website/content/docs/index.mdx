@@ -154,8 +154,15 @@ Start with `level: 'warn'` to review existing code. Change it to `'error'` when 
 
 ## Add TypeScript
 
-Type information lets the rule recognize supported instance members, such as `Set.prototype.difference()`.
-The plugin supports TypeScript 6 for typed linting. If you compile with TypeScript 7, see the [TypeScript 7 setup](/docs/meta/faq#can-i-use-typescript-7).
+ESLint needs a parser to read TypeScript files. The parser also gives the rule type information, which it needs for instance members such as `Map.prototype.getOrInsert()`.
+
+<Steps>
+<Step>
+
+### Install the parser
+
+If your project compiles with TypeScript 7, use the [TypeScript 7 setup](/docs/meta/faq#can-i-use-typescript-7) instead of these commands, which install TypeScript 6 as `typescript`.
+For other versions, see the [requirements](https://github.com/3ru/eslint-plugin-baseline-js#requirements).
 
 ```bash tab="pnpm" tab-group="package-manager"
 pnpm add -D @typescript-eslint/parser typescript@^6
@@ -173,6 +180,11 @@ yarn add -D @typescript-eslint/parser typescript@^6
 bun add -D @typescript-eslint/parser typescript@^6
 ```
 
+</Step>
+<Step>
+
+### Configure TypeScript
+
 Add the TypeScript block alongside the JavaScript preset. The green lines mark the parser and type-aware settings:
 
 ```js title="eslint.config.mjs" lineNumbers
@@ -184,6 +196,7 @@ export default [
   baselineJs.configs.recommended({ available: 'widely', level: 'warn' }),
   {
     ...baselineJs.configs['recommended-ts']({ available: 'widely', level: 'warn' }), // [!code ++]
+    files: ['**/*.{ts,tsx,mts,cts}'], // [!code ++]
     languageOptions: {
       parser: tsParser, // [!code ++]
       parserOptions: {
@@ -195,16 +208,68 @@ export default [
 ];
 ```
 
-<Callout title="Point the parser at your project" type="info">
-The parser uses the nearest `tsconfig.json` for each file. Include the files you lint and the declarations for the APIs you use.
-See the [complete TypeScript example](/docs/examples#typescript) for a starter config.
-</Callout>
+</Step>
+<Step>
+
+### Add your files to a TypeScript project
+
+The parser uses the nearest `tsconfig.json` for each file and stops with an error on a TypeScript file that no project includes.
+If you have no `tsconfig.json`, create this one. It includes every TypeScript file in the folder.
+
+```json title="tsconfig.json"
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "strict": true,
+    "noEmit": true
+  }
+}
+```
+
+</Step>
+<Step>
+
+### Check a TypeScript file
+
+This file calls an instance method that only a typed check can recognize:
+
+```ts title="example.ts"
+const visits = new Map<string, number>();
+visits.getOrInsert('/home', 0); // [!code highlight]
+```
+
+```bash tab="pnpm" tab-group="package-manager"
+pnpm exec eslint example.ts
+```
+
+```bash tab="npm"
+npx eslint example.ts
+```
+
+```bash tab="yarn"
+yarn eslint example.ts
+```
+
+```bash tab="bun"
+bunx eslint example.ts
+```
+
+ESLint reports the method:
+
+```text title="ESLint report" noCopy
+The 'getOrInsert' member of Map instances does not meet your Baseline Widely available target. It is Baseline Newly available. Feature ID: getorinsert.
+```
+
+</Step>
+</Steps>
+
+If ESLint prints a parsing error instead, see [Why was a file "not found by the project service"?](/docs/meta/faq#why-was-a-file-not-found-by-the-project-service).
 
 <details>
 <summary>File scopes and checks that need types</summary>
 
 `recommended` matches `.js`, `.cjs`, `.mjs`, and `.jsx`. JSX also needs [parser settings](/docs/examples#javascript).
-`recommended-ts` matches `.ts` and `.tsx`, so use both presets for a mixed project.
+`recommended-ts` matches `.ts` and `.tsx`, and the `files` line adds `.mts` and `.cts`. Use both presets for a mixed project.
 
 Without parser type information, the rule skips instance-member and other type-dependent checks.
 The preset does not configure a parser or throw an error itself. See [Configuration](/docs/config) for the detection options.

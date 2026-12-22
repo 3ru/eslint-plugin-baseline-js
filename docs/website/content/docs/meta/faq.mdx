@@ -8,33 +8,97 @@ Start with the checks below. If you still need help, open a
 
 ## Can I use TypeScript 7?
 
-The plugin supports TypeScript 6 for typed linting. TypeScript 7.0 lacks the compiler API that `@typescript-eslint/parser` needs.
-If you compile with 7.0, use [Microsoft's side-by-side setup](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/#running-side-by-side-with-typescript-6.0) so the parser can load TypeScript 6 as `typescript`.
+Yes, with TypeScript 6 installed beside it. The parser loads the package named `typescript` and stops if that package is version 7:
 
-<details>
-<summary>Try the experimental tsgo backend with a TypeScript 7.1 nightly</summary>
+```text title="ESLint output" noCopy
+Error: typescript-eslint does not support TS 7.0.
+```
 
-Start with the [TypeScript example](/docs/examples#typescript). Keep `typescript@^6` and install a TypeScript 7.1 nightly under the name `@typescript/native`.
-Both versions provide `tsc`, so the install can change which compiler runs. To run TypeScript 6 explicitly, use `node node_modules/typescript/bin/tsc`.
+Install TypeScript 6 as `typescript` and TypeScript 7 as `@typescript/native`. [Microsoft recommends the same two aliases](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/#running-side-by-side-with-typescript-60).
 
 ```bash tab="pnpm" tab-group="package-manager"
-pnpm add -D --save-exact @typescript-eslint/parser@8.75.0 @typescript/native@npm:typescript@7.1.0-dev.20261202.1
+pnpm add -D eslint eslint-plugin-baseline-js @typescript-eslint/parser typescript@npm:@typescript/typescript6 @typescript/native@npm:typescript@^7.1.2
 ```
 
 ```bash tab="npm"
-npm install -D --save-exact @typescript-eslint/parser@8.75.0 @typescript/native@npm:typescript@7.1.0-dev.20261202.1
+npm install -D eslint eslint-plugin-baseline-js @typescript-eslint/parser typescript@npm:@typescript/typescript6 @typescript/native@npm:typescript@^7.1.2
 ```
 
-pnpm 10 can warn about the optional `@typescript/native` peer dependency with this alias.
+```bash tab="yarn"
+yarn add -D eslint eslint-plugin-baseline-js @typescript-eslint/parser typescript@npm:@typescript/typescript6 @typescript/native@npm:typescript@^7.1.2
+```
 
-In `eslint.config.mjs`, replace `projectService: true` with `projectService: { EXPERIMENTAL_backend: 'tsgo' }`.
-The parser's [experimental backend](https://typescript-eslint.io/packages/parser/#experimental-tsgo-backend) does not support `parserOptions.project` or `parserOptions.programs`.
+```bash tab="bun"
+bun add -D eslint eslint-plugin-baseline-js @typescript-eslint/parser typescript@npm:@typescript/typescript6 @typescript/native@npm:typescript@^7.1.2
+```
+
+The `tsc` command then runs TypeScript 7, and `tsc6` runs TypeScript 6. ESLint reads types from TypeScript 6.
+Use the ESLint config from [Quick Start](/docs#add-typescript). It does not change.
+
+<details>
+<summary>Try the experimental tsgo backend</summary>
+
+ESLint can read types from TypeScript 7 instead. After the install above, replace this line in `eslint.config.mjs`:
+
+```js title="Inside parserOptions"
+projectService: true, // [!code --]
+projectService: { EXPERIMENTAL_backend: 'tsgo' }, // [!code ++]
+```
+
+The backend needs `@typescript-eslint/parser` 8.73 or later and `@typescript/native` 7.1 or later.
+It does not support `parserOptions.project` or `parserOptions.programs`. See the parser's [experimental native backends](https://typescript-eslint.io/packages/parser/#experimental-native-backends) for the other limits.
+
+pnpm 10 can warn about an unmet `@typescript/native` peer dependency with this alias. The backend still loads.
 
 </details>
 
+## Why was a file "not found by the project service"?
+
+ESLint prints this parsing error for a TypeScript file that your `tsconfig.json` does not include. Config files in the project root are a common case:
+
+```text title="ESLint output" noCopy
+Parsing error: /path/to/project/vite.config.ts was not found by the project service. Consider either including it in the tsconfig.json or including it in allowDefaultProject
+```
+
+To check the file, add it to `include`:
+
+```json title="tsconfig.json"
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "strict": true,
+    "noEmit": true
+  },
+  "include": ["src", "*.config.ts"]
+}
+```
+
+To skip the file, add `ignores` to the TypeScript block. To skip a whole extension, such as `.mts`, remove it from `files`.
+
+```js title="eslint.config.mjs"
+import tsParser from '@typescript-eslint/parser';
+import baselineJs from 'eslint-plugin-baseline-js';
+
+export default [
+  { plugins: { 'baseline-js': baselineJs } },
+  {
+    ...baselineJs.configs['recommended-ts']({ available: 'widely' }),
+    files: ['**/*.{ts,tsx,mts,cts}'],
+    ignores: ['*.config.ts'], // [!code ++]
+    languageOptions: {
+      parser: tsParser,
+      parserOptions: {
+        projectService: true,
+        tsconfigRootDir: import.meta.dirname,
+      },
+    },
+  },
+];
+```
+
 ## Why is an API not reported?
 
-1. **Check the file scope.** `recommended` covers JavaScript; `recommended-ts` covers `.ts` and `.tsx`.
+1. **Check the file scope.** `recommended` covers JavaScript. `recommended-ts` covers `.ts` and `.tsx`. For `.mts` and `.cts`, set `files` as in [Quick Start](/docs#add-typescript).
 2. **Enable the detector.** The `baseline` preset leaves Web API and JS builtin descriptor checks disabled.
 3. **Connect type information.** Instance-member descriptors need a configured TypeScript parser and declarations for the member.
 4. **Check the policy and coverage.** Reports need a matching detector and a feature that exceeds your Baseline threshold.
@@ -66,6 +130,7 @@ The rule can resolve [fixed string keys](/docs/config#feature-detection) in brac
 Event names in `addEventListener(...)` or handler assignments such as `onbeforeunload` do not have general detection. Option values and behavioral subfeatures need their own descriptors.
 
 For instance checks, the object's type must identify a native interface and include the member.
+If you replace TypeScript's DOM types with `@types/web`, set `"libReplacement": true` in `tsconfig.json`. TypeScript 6 ignores the replacement without it.
 Your project or a dependency can [supply a missing declaration](/docs/config#feature-detection). A value typed as `any` or a class override can prevent a report.
 
 </details>
@@ -98,17 +163,43 @@ Use `ignoreNodeTypes` when you need to suppress reports on an ESTree node type.
 <details>
 <summary>Add a feature exception</summary>
 
-Copy the value after `Feature ID:` from the report, without the final period. For example, `Feature ID: iterator-join.` identifies `iterator-join`.
-Keep your existing options and add the ID to `ignoreFeatures`:
+Copy the value after `Feature ID:` from the report, without the final period. For example, `Feature ID: getorinsert.` identifies `getorinsert`.
 
-```js title="Inside your rule options"
-{
-  available: "widely",
-  includeWebApis: { preset: "auto" },
-  includeJsBuiltins: { preset: "auto" },
-  ignoreFeatures: ["iterator-join"], // [!code ++]
-}
+The presets do not take `ignoreFeatures`. Add a block after the preset and repeat the detection options.
+ESLint replaces a rule's options instead of merging them. A block that sets only `ignoreFeatures` turns off the Web API and built-in checks without an error.
+
+```js title="eslint.config.mjs"
+import tsParser from '@typescript-eslint/parser';
+import baselineJs from 'eslint-plugin-baseline-js';
+
+export default [
+  { plugins: { 'baseline-js': baselineJs } },
+  {
+    ...baselineJs.configs['recommended-ts']({ available: 'widely' }),
+    files: ['**/*.{ts,tsx,mts,cts}'],
+    languageOptions: {
+      parser: tsParser,
+      parserOptions: {
+        projectService: true,
+        tsconfigRootDir: import.meta.dirname,
+      },
+    },
+  },
+  {
+    files: ['**/*.{ts,tsx,mts,cts}'], // [!code ++]
+    rules: { // [!code ++]
+      'baseline-js/use-baseline': ['error', { // [!code ++]
+        available: 'widely', // [!code ++]
+        includeWebApis: { preset: 'type-aware' }, // [!code ++]
+        includeJsBuiltins: { preset: 'type-aware' }, // [!code ++]
+        ignoreFeatures: ['getorinsert'], // [!code ++]
+      }], // [!code ++]
+    }, // [!code ++]
+  },
+];
 ```
+
+For JavaScript files, match `**/*.{js,cjs,mjs,jsx}` and use `preset: 'auto'` in both options.
 
 Record why your project allows the feature, such as a tested polyfill or fallback.
 The plugin does not verify that exception's runtime behavior.
@@ -122,7 +213,7 @@ The plugin does not verify that exception's runtime behavior.
 
 ```js title="Inside your rule options"
 ignoreFeatures: ["nullish-coalescing", "/^iterator-/"],
-ignoreNodeTypes: ["WithStatement", "/Expression$/"],
+ignoreNodeTypes: ["WithStatement"],
 ```
 
 Regex strings must start and end with `/`. Flags such as `/pattern/i` are not supported.
