@@ -63,6 +63,26 @@ export function unwrap(node: Node): Node {
   return inner;
 }
 
+/** Whether a statement stores a value in the expression without reading it, alone or in a pattern. */
+export function isAssignmentTarget(node: Node): boolean {
+  const { parent } = node as Rule.Node;
+  switch (parent?.type) {
+    case "AssignmentExpression":
+      return parent.left === node && parent.operator === "=";
+    case "AssignmentPattern":
+    case "ForInStatement":
+    case "ForOfStatement":
+      return parent.left === node;
+    case "ArrayPattern":
+    case "RestElement":
+      return true;
+    case "Property":
+      return parent.value === node && parent.parent.type === "ObjectPattern";
+    default:
+      return !!parent && unwrap(parent) !== parent && isAssignmentTarget(parent);
+  }
+}
+
 /** The TypeScript syntax that becomes JavaScript. The rest describes types. */
 const RUNTIME_SYNTAX: ReadonlySet<string> = new Set([
   "TSAsExpression",

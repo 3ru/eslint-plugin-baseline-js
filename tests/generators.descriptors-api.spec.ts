@@ -80,12 +80,15 @@ it("keeps Web IDL collection bindings distinct", () => {
   }
 });
 
-it("preserves own properties across partial interfaces, mixins and inheritance", () => {
+it("preserves own properties and setters across partial interfaces, mixins and inheritance", () => {
   const members = buildWebIdlInstanceMembers(
     readDefinitions({
       dom: parse(`
         interface Entry { readonly attribute long started; };
         partial interface Entry { [LegacyUnforgeable] readonly attribute long id; };
+        partial interface Entry { attribute long limit; undefined stop(); };
+        partial interface Entry { [Replaceable] readonly attribute long rank; };
+        partial interface Entry { [PutForwards=value] readonly attribute Tokens tokens; };
         interface Detail : Entry {};
         interface mixin Links { [LegacyUnforgeable] stringifier attribute USVString href; };
         Detail includes Links;
@@ -95,12 +98,13 @@ it("preserves own properties across partial interfaces, mixins and inheritance",
       `),
     }),
   );
-  expect(members.get("Detail")?.get("started")).toBe("prototype");
-  expect(members.get("Detail")?.get("id")).toBe("own");
-  expect(members.get("Detail")?.get("toString")).toBe("own");
-  expect(members.get("Root")?.get("size")).toBe("own");
-  expect(members.get("Root")?.get("started")).toBe("prototype");
-  expect(members.get("Root")?.get("version")).toBe("own");
+  const own = (iface: string) =>
+    [...(members.get(iface) ?? [])].flatMap(([name, member]) => (member.own ? name : []));
+  expect(own("Detail").sort()).toEqual(["href", "id", "toString"]);
+  expect(own("Root").sort()).toEqual(["id", "size", "version"]);
+  expect(members.get("Root")?.get("started")).toMatchObject({ own: false });
+  const settable = [...(members.get("Detail") ?? [])].filter(([, member]) => member.setter);
+  expect(settable.map(([name]) => name).sort()).toEqual(["href", "limit", "tokens"]);
   expect(members.get("Detail")?.get("unknown")).toBeUndefined();
 });
 

@@ -2,6 +2,7 @@ import type { Node } from "estree";
 import type ts from "typescript";
 import { GLOBAL_OBJECT_NAMES } from "../../../util/ast";
 import { interfaceName, languageObjects, ownerOf, type PlatformTypes } from "../platform-types";
+import { effectOnType } from "../write-effects";
 import { builtinMethods, builtins as operations } from "./builtins";
 import { AbstractObject, type Origin, type Realm, type Supplied, type Value } from "./objects";
 import { unseen } from "./state";
@@ -216,22 +217,18 @@ export function createRealm(
     },
     effectOfWrite(describedBy, key, value, at) {
       if (!tracked.has(key)) return "replaces";
+      const effectsOn = (type: ts.Type | undefined) =>
+        types.branches(type).flatMap((branch) => effectOnType(types, branch, { prop: key }) ?? []);
       // The place of the write names the object too. The rule has asked for its type already.
       const place = types.typeAt(at.type === "MemberExpression" ? at.object : at);
-      const kindIn = (type: ts.Type | undefined) =>
-        types.branches(type).flatMap((branch) => types.kindOf(branch, key) ?? []);
-      const [kind] = [place, ...(kindIn(place).length ? [] : [typeOf(describedBy)])].flatMap(
-        kindIn,
-      );
-      if (kind) return kind === "writable" ? "sets" : "replaces";
-      // Only an attribute gets a primitive value. The loaded library does not say if it has a setter.
+      const type = typeOf(describedBy);
+      const [effect = "replaces"] = [...effectsOn(place), ...effectsOn(type)];
+      if (effect !== "either") return effect;
+      // Only an attribute gets a primitive value.
       const isPrimitive = value.every(
         (item) => item !== unseen && !(item instanceof AbstractObject),
       );
-      const isMember = [place, typeOf(describedBy)]
-        .flatMap(types.branches)
-        .some((branch) => types.membersOf(branch, { prop: key }).length > 0);
-      return isPrimitive && isMember ? "either" : "replaces";
+      return isPrimitive ? "either" : "replaces";
     },
     supply(source, key) {
       const known = supplies.get(source) ?? new Map<string, ReturnType<typeof supply>>();

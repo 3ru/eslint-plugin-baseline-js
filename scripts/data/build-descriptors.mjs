@@ -120,14 +120,29 @@ function isBehaviorLabel(prop) {
 }
 
 const webIdlInstanceMembers = buildWebIdlInstanceMembers(definitions);
+/** The interfaces of the global objects that `member` descriptors read. */
+const GLOBAL_INTERFACES = new Map([
+  ["navigator", "Navigator"],
+  ["window", "Window"],
+]);
+
+/** @param {import("../../src/baseline/types").GeneratedDescriptor} descriptor */
+function interfaceOf(descriptor) {
+  if (descriptor.kind === "instanceMember") return descriptor.iface;
+  return descriptor.kind === "member" ? GLOBAL_INTERFACES.get(descriptor.base) : undefined;
+}
+
 /** @type {import("../../src/baseline/types").GeneratedDescriptor[]} */
 const dedupedApiDescs = canonicalizeDescriptors(apiDescs).map((descriptor) => {
-  if (descriptor.kind !== "instanceMember") return descriptor;
-  const placement = webIdlInstanceMembers.get(descriptor.iface)?.get(descriptor.prop);
-  if (!placement && isBehaviorLabel(descriptor.prop))
-    return { requiresLibraryDeclaration: true, ...descriptor };
-  if (placement === "own") return { ownProperty: true, ...descriptor };
-  return descriptor;
+  if (descriptor.kind !== "instanceMember" && descriptor.kind !== "member") return descriptor;
+  const member = webIdlInstanceMembers.get(interfaceOf(descriptor) ?? "")?.get(descriptor.prop);
+  const isLabel = !member && isBehaviorLabel(descriptor.prop);
+  return {
+    ...(isLabel && { requiresLibraryDeclaration: true }),
+    ...(member?.own && descriptor.kind === "instanceMember" && { ownProperty: true }),
+    ...(member ? member.setter && { setter: true } : { setter: "unspecified" }),
+    ...descriptor,
+  };
 });
 const dedupedJsbiDescs = canonicalizeDescriptors(jsbiDescs);
 const delegatedKeys = Object.entries(mapping).flatMap(([featureId, delegates]) =>

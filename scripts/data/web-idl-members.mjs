@@ -41,11 +41,30 @@ function* instanceMemberNames(member) {
 }
 
 /**
+ * Whether an assignment runs a setter. An assignment to an operation or to a replaceable attribute
+ * defines a property on the object, and an assignment to any other read-only attribute throws.
+ * https://webidl.spec.whatwg.org/#dfn-attribute-setter
+ *
+ * @param {import("webidl2").IDLInterfaceMemberType | AsyncIterableMember} member
+ */
+function hasSetter(member) {
+  return (
+    member.type === "attribute" &&
+    (!member.readonly || member.extAttrs.some((attr) => attr.name === "PutForwards"))
+  );
+}
+
+/**
+ * `own` tells whether objects have the member themselves instead of inheriting it.
+ * @typedef {{ own: boolean, setter: boolean }} InstanceMember
+ */
+
+/**
  * Partial definitions of one name are merged. `parents` holds the inherited interface and the mixins.
  * `attributes` holds the named type of each attribute, or null for a union or a generic type.
  * @typedef {{
  *   kind: "interface" | "mixin" | null,
- *   members: Map<string, "own" | "prototype">,
+ *   members: Map<string, InstanceMember>,
  *   attributes: Map<string, string | null>,
  *   parents: Set<string>,
  *   global: boolean,
@@ -90,7 +109,11 @@ export function readDefinitions(specs) {
       for (const member of definition.members) {
         const own = member.extAttrs.some((attr) => attr.name === "LegacyUnforgeable");
         for (const name of instanceMemberNames(member)) {
-          if (own || !entry.members.has(name)) entry.members.set(name, own ? "own" : "prototype");
+          if (own || !entry.members.has(name))
+            entry.members.set(name, {
+              own,
+              setter: hasSetter(member) && "name" in member && name === member.name,
+            });
         }
         if (member.type === "attribute" && member.special !== "static") {
           const { idlType } = member.idlType;
@@ -117,14 +140,14 @@ export function lineageOf(definitions, iface) {
 
 /**
  * @param {ReadonlyMap<string, Definition>} definitions
- * @returns {Map<string, ReadonlyMap<string, "own" | "prototype">>}
+ * @returns {Map<string, ReadonlyMap<string, InstanceMember>>}
  */
 export function buildWebIdlInstanceMembers(definitions) {
-  /** @type {Map<string, ReadonlyMap<string, "own" | "prototype">>} */
+  /** @type {Map<string, ReadonlyMap<string, InstanceMember>>} */
   const instanceMembers = new Map();
   for (const [iface, { kind }] of definitions) {
     if (kind !== "interface") continue;
-    /** @type {Map<string, "own" | "prototype">} */
+    /** @type {Map<string, InstanceMember>} */
     const members = new Map();
     /** @type {Set<string>} */
     const seen = new Set();
@@ -135,9 +158,9 @@ export function buildWebIdlInstanceMembers(definitions) {
       seen.add(name);
       const definition = definitions.get(name);
       if (!definition) return;
-      for (const [member, placement] of definition.members) {
-        if (globalMixin || definition.global || placement === "own") members.set(member, "own");
-        else if (!members.has(member)) members.set(member, "prototype");
+      for (const [name, member] of definition.members) {
+        const own = globalMixin || definition.global || member.own;
+        if (own || !members.has(name)) members.set(name, { ...member, own });
       }
       for (const parent of definition.parents)
         collectMembers(parent, definition.global && definitions.get(parent)?.kind !== "interface");

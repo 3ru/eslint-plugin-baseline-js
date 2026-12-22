@@ -46,6 +46,10 @@ export const REGEXP_ALIASES = new Map([
   ["$9", "n"],
 ]);
 
+// The other static properties of `RegExp` are read-only.
+// https://github.com/tc39/proposal-regexp-legacy-features#additional-properties-of-the-regexp-constructor
+const REGEXP_SETTERS = new Set(["input", "$_"]);
+
 /** @returns {{ checker: ts.TypeChecker, location: ts.SourceFile }} */
 function createLibraryProgram() {
   const fileName = "__baseline_js_builtin_classifier__.ts";
@@ -170,5 +174,11 @@ export function classifyJsBuiltinCompatFeature(compatKey) {
   }
   if (owner !== "RegExp") return classifyMember(owner, prop);
   const aliases = [...REGEXP_ALIASES].filter(([, name]) => name === prop).map(([alias]) => alias);
-  return [prop, ...aliases].flatMap((name) => classifyMember(owner, name));
+  return [prop, ...aliases].flatMap((name) =>
+    classifyMember(owner, name).map((pattern) =>
+      pattern.kind === "staticMember" && REGEXP_SETTERS.has(name)
+        ? { ...pattern, setter: true }
+        : pattern,
+    ),
+  );
 }

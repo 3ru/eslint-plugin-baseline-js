@@ -4568,14 +4568,16 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.RegExp.input",
     "kind": "staticMember",
     "base": "RegExp",
-    "prop": "input"
+    "prop": "input",
+    "setter": true
   },
   {
     "featureId": "regexp-static-properties",
     "compatKey": "javascript.builtins.RegExp.input",
     "kind": "staticMember",
     "base": "RegExp",
-    "prop": "$_"
+    "prop": "$_",
+    "setter": true
   },
   {
     "featureId": "regexp-static-properties",

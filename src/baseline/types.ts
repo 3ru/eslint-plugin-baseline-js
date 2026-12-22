@@ -74,6 +74,7 @@ export interface StaticMemberDescriptor extends BaseDescriptor {
   kind: "staticMember";
   base: string; // e.g. 'Number'
   prop: string; // e.g. 'EPSILON'
+  setter?: true; // an assignment runs a setter, e.g. of 'RegExp.input'
 }
 
 /** What Web IDL and the data say about a member of an interface. */
@@ -82,6 +83,11 @@ interface MemberTraits {
   requiresLibraryDeclaration?: true;
   /** Objects have the member themselves instead of inheriting it. */
   ownProperty?: true;
+  /**
+   * An assignment runs a setter. Without one it replaces the member. Web IDL does not list the
+   * `unspecified` members. No field on a JavaScript built-in says anything about a setter.
+   */
+  setter?: true | "unspecified";
 }
 
 export interface MemberDescriptor extends BaseDescriptor, MemberTraits {

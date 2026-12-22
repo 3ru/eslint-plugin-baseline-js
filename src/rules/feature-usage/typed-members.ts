@@ -6,12 +6,14 @@ import {
   getInferredInitializer,
   getStaticMemberName,
   getStaticPropertyName,
+  isAssignmentTarget,
   unwrap,
 } from "../../util/ast";
 import type { TypedParserServices } from "../../util/typed-parser-services";
 import type { DescriptorIndex } from "./builder";
 import { type Evaluation, evaluate, type Reads } from "./evaluation/evaluate";
 import { createPlatformTypes, type MemberKey, noTypes } from "./platform-types";
+import { effectOnType } from "./write-effects";
 import { createWriteIndex, type WriteIndex } from "./write-index";
 
 /** A place that reads a member: `object.key`, or `key` in a pattern. */
@@ -130,6 +132,14 @@ export function createMemberResolver(
     return typed.has(descriptor);
   }
 
+  /** Whether an assignment runs no setter of the platform on any of the types. */
+  function isReplacement(branches: readonly ts.Type[], key: MemberKey): boolean {
+    return branches.every((branch) => {
+      const effect = effectOnType(types, branch, key);
+      return effect === undefined || effect === "replaces";
+    });
+  }
+
   function selectForKey({ node, receiver }: MemberSite, key: MemberKey) {
     let branches = receiverBranches(receiver);
     let described = membersOf(branches, key);
@@ -140,6 +150,7 @@ export function createMemberResolver(
       branches = receiverBranches(unwrap(receiver));
       described = membersOf(branches, key);
     }
+    if (isAssignmentTarget(node) && isReplacement(branches, key)) return [];
     // Values matter only if the receiver's type leads to a member that the target can report.
     const isRelated = () =>
       described.length > 0 ||

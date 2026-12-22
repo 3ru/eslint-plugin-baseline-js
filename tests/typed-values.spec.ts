@@ -186,6 +186,23 @@ it.each([
     [2],
   ],
   [
+    "an assignment that no run of the file reaches",
+    "gethtml",
+    `export const patch = () => function (this: Element) { this.getHTML = () => ""; };
+    export function* later(element: Element) { [element.getHTML] = [() => ""]; }
+    export const read = () => function (this: Element) { return this.getHTML; };
+    export function* fallback(element: Element) { element.getHTML ||= () => ""; }`,
+    [3, 4],
+  ],
+  [
+    "an assignment to an attribute that no run of the file reaches",
+    "popover",
+    `export const open = () => function (this: HTMLElement) { this.popover = "auto"; };
+    export function* later(element: HTMLElement) { ({ mode: element.popover } = { mode: "auto" }); }
+    export const other = () => function (this: { popover: string }) { this.popover = "auto"; };`,
+    [1, 2],
+  ],
+  [
     "worker options after a spread of known length",
     "js-modules-workers",
     `const fixed = ["worker.js"] as const;

@@ -40,6 +40,8 @@ const receiver = {
   globals: z.tuple([z.string()], z.string()).exactOptional(),
 };
 
+const setter = z.literal([true, "unspecified"]).exactOptional();
+
 // Strict, with no catch-all kind: the rule throws on data it does not know, so must the bench.
 const DescriptorSchema = z.discriminatedUnion("kind", [
   z.strictObject({
@@ -56,14 +58,22 @@ const DescriptorSchema = z.discriminatedUnion("kind", [
     kind: z.literal("staticMember"),
     base: z.string(),
     prop: z.string(),
+    setter: z.literal(true).exactOptional(),
   }),
-  z.strictObject({ ...common, kind: z.literal("member"), base: z.string(), prop: z.string() }),
+  z.strictObject({
+    ...common,
+    kind: z.literal("member"),
+    base: z.string(),
+    prop: z.string(),
+    setter,
+  }),
   z.strictObject({
     ...receiver,
     kind: z.literal("instanceMember"),
     prop: z.string(),
     requiresLibraryDeclaration: z.literal(true).exactOptional(),
     ownProperty: z.literal(true).exactOptional(),
+    setter,
   }),
   z.strictObject({
     ...receiver,
