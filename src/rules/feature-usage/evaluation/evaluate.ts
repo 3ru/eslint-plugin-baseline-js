@@ -331,8 +331,11 @@ export function evaluate(
         (found, value) => {
           if (found === "skipped") record.program = true;
           else if (found === "absent") record.described = true;
-          else if ("property" in found) for (const item of value) recordValue(record, key, item);
-          else {
+          else if ("property" in found) {
+            for (const item of value)
+              if (isAtHome(item, found.holder, key)) record.described = true;
+              else recordValue(record, key, item);
+          } else {
             const type = found.isKept && found.describedBy.origin.type?.();
             if (type) record.kept.add(type);
             else record.described = true;
@@ -1339,6 +1342,13 @@ function entryOf<Key, Entry>(map: Map<Key, Entry>, key: Key, create: () => Entry
     map.set(key, entry);
   }
   return entry;
+}
+
+/** Whether a built-in object holds the value that it has from the start. */
+function isAtHome(value: Thing, holder: AbstractObject, key: string): boolean {
+  if (!(value instanceof AbstractObject)) return false;
+  const { home } = value.origin;
+  return home?.holder === holder && home.key === key;
 }
 
 /** The truth value of one thing, unless only a type describes it. */

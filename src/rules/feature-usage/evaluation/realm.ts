@@ -2,7 +2,7 @@ import type { Node } from "estree";
 import type ts from "typescript";
 import { GLOBAL_OBJECT_NAMES } from "../../../util/ast";
 import { interfaceName, languageObjects, ownerOf, type PlatformTypes } from "../platform-types";
-import { effectOnType } from "../write-effects";
+import { effectOnName, effectOnType } from "../write-effects";
 import { builtinMethods, builtins as operations } from "./builtins";
 import { AbstractObject, type Origin, type Realm, type Supplied, type Value } from "./objects";
 import { unseen } from "./state";
@@ -149,8 +149,9 @@ export function createRealm(
   ): AbstractObject {
     const { origin } = describedBy;
     const type = () => types.typeAt(at);
+    const home = origin.builtin ? { holder: describedBy, key } : undefined;
     if (describedBy === globalObject)
-      return GLOBAL_OBJECT_NAMES.has(key) ? globalObject : builtin(key, { type });
+      return GLOBAL_OBJECT_NAMES.has(key) ? globalObject : builtin(key, { type, home });
     if (key === "prototype" && origin.builtin)
       return nextPrototype(types.instanceOf(origin.type?.()), origin.builtin);
     if (key === "constructor") {
@@ -166,7 +167,7 @@ export function createRealm(
     if (method) return method;
     const names = [origin.builtin ?? "", ...chainsOf(describedBy).flat().map(interfaceName)];
     const isLanguage = names.some((name) => languageObjects.has(name));
-    return adopt(new AbstractObject({ type, suppliedBy: origin.type?.(), isLanguage }));
+    return adopt(new AbstractObject({ type, home, suppliedBy: origin.type?.(), isLanguage }));
   }
 
   function supply(source: AbstractObject, prop: string): ReturnType<Realm["supply"]> {
@@ -222,6 +223,7 @@ export function createRealm(
       // The place of the write names the object too. The rule has asked for its type already.
       const place = types.typeAt(at.type === "MemberExpression" ? at.object : at);
       const type = typeOf(describedBy);
+      if (!place && !type) return effectOnName(key);
       const [effect = "replaces"] = [...effectsOn(place), ...effectsOn(type)];
       if (effect !== "either") return effect;
       // Only an attribute gets a primitive value.

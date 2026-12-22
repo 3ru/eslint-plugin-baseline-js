@@ -1,4 +1,5 @@
 import type ts from "typescript";
+import { getIncludedDescriptors } from "../../baseline/loader";
 import type { MemberKey, PlatformTypes } from "./platform-types";
 
 /** An assignment runs the platform's setter, or it replaces the member. `either` if nothing tells. */
@@ -17,4 +18,16 @@ export function effectOnType(
   if (kind) return kind === "writable" ? "sets" : "replaces";
   // A built-in that is newer than the library is a method.
   if (member) return member.setter ? "either" : "replaces";
+}
+
+let settableNames: ReadonlySet<string> | undefined;
+
+/** The effect on a member of a platform object that no type describes. */
+export function effectOnName(prop: string): WriteEffect {
+  settableNames ??= new Set(
+    getIncludedDescriptors({ webApis: true, jsBuiltins: true }).flatMap((descriptor) =>
+      "setter" in descriptor && descriptor.setter === true ? descriptor.prop : [],
+    ),
+  );
+  return settableNames.has(prop) ? "sets" : "replaces";
 }

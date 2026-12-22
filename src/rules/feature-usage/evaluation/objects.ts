@@ -48,6 +48,8 @@ export interface Origin {
   /** The name that the specification gives to a built-in object, such as `Reflect.get`. */
   readonly builtin?: string;
   readonly member?: PlatformMember;
+  /** Where a built-in object has the value from the start. Storing it there again changes nothing. */
+  readonly home?: { readonly holder: AbstractObject; readonly key: string };
   /** Whether the function belongs to ECMAScript, whose functions call back before they return. */
   readonly isLanguage?: boolean;
   /** The type that describes the object holding this value, when the value itself is not visible. */

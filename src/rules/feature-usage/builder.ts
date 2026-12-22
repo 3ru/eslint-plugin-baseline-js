@@ -22,7 +22,13 @@ import type {
   StaticMemberDescriptor,
   TypedDescriptor,
 } from "../../baseline/types";
-import { getGlobalPath, getStaticMemberName, getStaticPropertyName, unwrap } from "../../util/ast";
+import {
+  getGlobalPath,
+  getStaticMemberName,
+  getStaticPropertyName,
+  isAssignmentTarget,
+  unwrap,
+} from "../../util/ast";
 import { getTypedParserServices } from "../../util/typed-parser-services";
 import { startsAtTemporal } from "../no-temporal";
 import { matchEventListener } from "./detectors/events";
@@ -101,6 +107,7 @@ export function indexDescriptors(
         break;
       case "staticMember":
         add(members, descriptor.prop, descriptor);
+        if (descriptor.setter) receiverNames.add(descriptor.prop);
         break;
       case "member":
         add(members, descriptor.prop, descriptor);
@@ -182,6 +189,7 @@ export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Ru
   }
 
   function matchMember(node: MemberExpression, descriptor: GlobalMemberDescriptor) {
+    if (descriptor.setter !== true && isAssignmentTarget(node)) return;
     if (descriptor.kind !== "instanceMember")
       return matchGlobalReference(sourceCode, node, nameOf(descriptor));
     if (receivers.isListedGlobal(node, descriptor)) return { node: node.property, reference: node };

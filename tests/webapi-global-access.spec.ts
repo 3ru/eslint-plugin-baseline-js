@@ -192,6 +192,48 @@ describe("Web API global access forms", () => {
     expect(await messages(code, featureId)).toEqual([]);
   });
 
+  it.each([
+    ["window.navigation = shim;", "navigation"],
+    ["window.navigation = shim; window.navigation;", "navigation"],
+    ["({ a: window.navigation } = shims); window.navigation;", "navigation"],
+    ["globalThis.structuredClone = clone; structuredClone({});", "structured-clone"],
+    [
+      "Object.assign(globalThis, { structuredClone: (x) => x }); structuredClone({});",
+      "structured-clone",
+    ],
+    ["AbortSignal.any = any; AbortSignal.any([]);", "abortsignal-any"],
+  ])("ignores a global that the file replaces: %s", async (code, featureId) => {
+    expect(await messages(code, featureId)).toEqual([]);
+  });
+
+  it.each([
+    ["window.navigation; window.navigation = shim;", "navigation"],
+    ["app.navigation = null; window.navigation;", "navigation"],
+    ["/* global structuredClone */ structuredClone({});", "structured-clone"],
+    [
+      "if (typeof structuredClone !== 'function') globalThis.structuredClone = clone; structuredClone({});",
+      "structured-clone",
+    ],
+    ["globalThis.structuredClone ??= clone; structuredClone({});", "structured-clone"],
+    [
+      "globalThis.structuredClone = globalThis.structuredClone || clone; structuredClone({});",
+      "structured-clone",
+    ],
+    [
+      "const native = AbortSignal.any; AbortSignal.any = any; AbortSignal.any = native; AbortSignal.any([]);",
+      "abortsignal-any",
+    ],
+  ])("reports a global that can still be the browser's: %s", async (code, featureId) => {
+    expect(await messages(code, featureId)).toHaveLength(1);
+  });
+
+  it("reports an assignment that runs a setter, and a later read", async () => {
+    expect(await messages("window.onscrollend = () => {};", "scrollend")).toHaveLength(1);
+    expect(
+      await messages("window.onscrollend = null; window.onscrollend;", "scrollend"),
+    ).toHaveLength(2);
+  });
+
   it("honors script-scope declarations of a qualified global root", async () => {
     expect(
       await messages("var self = {}; self.structuredClone({});", "structured-clone", "script"),
