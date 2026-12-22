@@ -1,17 +1,9 @@
-export type DelegatePlugin = "es-x" | "core" | "self";
-
-export interface DelegateMappingEntry {
-  plugin: DelegatePlugin;
+/** A rule that finds one feature: from eslint-plugin-es-x, ESLint core, or this plugin. */
+export interface Delegate {
+  plugin: "es-x" | "core" | "self";
   rule: string;
   options?: readonly unknown[];
-  level?: "error" | "warn";
 }
 
-export type MappingKind = "syntax" | "api" | "meta";
-
-export interface FeatureMapping {
-  kind: MappingKind;
-  delegates: ReadonlyArray<DelegateMappingEntry>;
-}
-
-export type SyntaxMapping = Readonly<Record<string, FeatureMapping>>;
+/** Delegates by web-features ID. */
+export type SyntaxMapping = Readonly<Record<string, readonly Delegate[]>>;

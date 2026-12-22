@@ -2,6 +2,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
+import mapping from "../../src/baseline/mapping/syntax.ts";
 import { formatBaselineYear, readGeneratedFeatures } from "./parse-generated-features.mjs";
 
 function parseDescriptorsArray(tsPath) {
@@ -14,25 +15,6 @@ function parseDescriptorsArray(tsPath) {
 function readJson(jsonPath) {
   return JSON.parse(readFileSync(jsonPath, "utf8"));
 }
-function parseMappingSyntax(tsPath) {
-  const src = readFileSync(tsPath, "utf8");
-  // Very simple extractor: find top-level entries like "feature-id": { ... delegates: [ ... ] }
-  const out = {};
-  const entryRegex =
-    /(?:"([^"]+)"|([A-Za-z_][A-Za-z0-9_-]*))\s*:\s*\{[\s\S]*?delegates\s*:\s*\[([\s\S]*?)\][\s\S]*?\}/g;
-  for (const m of src.matchAll(entryRegex)) {
-    const id = m[1] || m[2];
-    const block = m[3];
-    const dels = [];
-    const delRegex = /\{[\s\S]*?plugin\s*:\s*"([^"]+)"[\s\S]*?rule\s*:\s*"([^"]+)"[\s\S]*?\}/g;
-    for (const d of block.matchAll(delRegex)) {
-      dels.push({ plugin: d[1], rule: d[2] });
-    }
-    out[id] = { delegates: dels };
-  }
-  return out;
-}
-
 function mapBaseline(b) {
   if (b === "high") return "widely";
   if (b === "low") return "newly";
@@ -47,14 +29,12 @@ const wfPkgPath = resolve(root, "node_modules/web-features/package.json");
 const jsFeaturesPath = resolve(root, "src/baseline/data/features.javascript.ts");
 const apiFeaturesPath = resolve(root, "src/baseline/data/features.api.ts");
 const jsbiFeaturesPath = resolve(root, "src/baseline/data/features.jsbi.ts");
-const mappingPath = resolve(root, "src/baseline/mapping/syntax.ts");
 const descriptorsApiPath = resolve(root, "src/baseline/data/descriptors.api.ts");
 const descriptorsJsbiPath = resolve(root, "src/baseline/data/descriptors.jsbi.ts");
 
 const jsFeatures = readGeneratedFeatures(jsFeaturesPath);
 const apiFeatures = readGeneratedFeatures(apiFeaturesPath);
 const jsbiFeatures = readGeneratedFeatures(jsbiFeaturesPath);
-const mapping = parseMappingSyntax(mappingPath);
 const descApi = parseDescriptorsArray(descriptorsApiPath);
 const descJsbi = parseDescriptorsArray(descriptorsJsbiPath);
 let wfVersion = "unknown";
@@ -66,7 +46,7 @@ try {
 const rowsJs = [];
 const jsIds = Object.keys(jsFeatures);
 const seenJs = new Set();
-const mappedSyntaxIds = Object.keys(mapping);
+const describedIds = new Set(descJsbi.map((d) => d.featureId));
 let mappedJs = 0;
 for (const id of jsIds.sort()) {
   if (seenJs.has(id)) continue;
@@ -75,16 +55,14 @@ for (const id of jsIds.sort()) {
   const status = f.status || {};
   const bucket = mapBaseline(status.baseline);
   const year = formatBaselineYear(status);
-  const mapped = mappedSyntaxIds.includes(id);
+  const dels = mapping[id] ?? [];
+  const delegates = dels.map((d) => `\`${d.plugin}:${d.rule}\``).join(", ");
   let mechanism = "-";
-  let delegates = "";
-  if (mapped) {
-    const dels = mapping[id].delegates || [];
-    delegates = dels.map((d) => `\`${d.plugin}:${d.rule}\``).join(", ");
-    const hasSelf = dels.some((d) => d.plugin === "self");
-    mechanism = hasSelf ? "self" : "delegate"; // delegate = es-x/core
-    mappedJs++;
-  }
+  if (dels.some((d) => d.plugin === "self")) mechanism = "self";
+  else if (dels.length > 0) mechanism = "delegate";
+  else if (describedIds.has(id)) mechanism = "descriptor";
+  const mapped = mechanism !== "-";
+  if (mapped) mappedJs++;
   rowsJs.push({ id, name: f.name || id, bucket, year, mapped, mechanism, delegates });
 }
 function pct1(mapped, total) {
@@ -179,7 +157,7 @@ for (const id of jsbiIds.sort()) {
   const memo = entryCfg.memo || "";
   const exclude = !!entryCfg.exclude;
   const mappedVia = entryCfg.mappedVia || null; // 'delegate' | 'self' | null
-  const hasSyntaxDelegate = mappedSyntaxIds.includes(id);
+  const hasSyntaxDelegate = Object.hasOwn(mapping, id);
   const mapped = patterns.length > 0 || !!mappedVia || hasSyntaxDelegate;
   if (exclude) {
     excludedJsbi++;

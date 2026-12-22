@@ -78,7 +78,7 @@ type Pass = "js" | "ts" | "type-aware";
 /** Descriptors the expected-report pass can see: a dated Baseline status and no syntax delegate. */
 function eligible(descriptors: readonly BenchDescriptor[]): BenchDescriptor[] {
   const features = loadFeatures();
-  const mapped = new Set(syntaxMappingIds().all);
+  const mapped = new Set(syntaxMappingIds());
   let undated = 0;
 
   const kept = descriptors.filter((d) => {

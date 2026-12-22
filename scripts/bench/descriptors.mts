@@ -10,7 +10,6 @@ import type {
   FeatureMap,
   ListenerBuckets,
   OracleRuleOptions,
-  SyntaxMappingIds,
   TimingRuleOptions,
 } from "./types.mts";
 
@@ -130,32 +129,24 @@ export function loadFeatures(): FeatureMap {
   };
 }
 
-export function syntaxMappingIds(): SyntaxMappingIds {
-  const ids: SyntaxMappingIds = { all: [], syntax: [], meta: [] };
-
+export function syntaxMappingIds(): string[] {
   // Each two-space-indented line opens an entry, so one the pattern cannot read fails loudly.
   const entries = readFileSync(SYNTAX_MAPPING, "utf8")
-    .split(/^(?= {2}[^\s/}])/m)
+    .split(/^(?= {2}[^\s\]])/m)
     .slice(1);
 
-  for (const entry of entries) {
-    const match =
-      /^ {2}(?:"([a-z0-9-]+)"|([a-z][a-z0-9]*)): \{[\s\S]*?\bkind: "(syntax|meta)"/.exec(entry);
+  if (entries.length === 0) throw new Error("syntax.ts: no mapping entries found");
 
+  return entries.map((entry) => {
+    const match = /^ {2}(?:"([a-z0-9-]+)"|([a-z][a-z0-9]*)): \[/.exec(entry);
     const id = match?.[1] ?? match?.[2];
-    const kind = match?.[3];
 
-    if (id === undefined || (kind !== "syntax" && kind !== "meta")) {
+    if (id === undefined) {
       throw new Error(`syntax.ts: unexpected mapping entry ${entry.split("\n", 1).join("")}`);
     }
 
-    ids.all.push(id);
-    ids[kind].push(id);
-  }
-
-  if (ids.all.length === 0) throw new Error("syntax.ts: no mapping entries found");
-
-  return ids;
+    return id;
+  });
 }
 
 /** Keyed exactly as src/rules/feature-usage/builder.ts keys its listeners. */
@@ -240,7 +231,7 @@ export function timingRuleOptions(): TimingRuleOptions {
 /** Every descriptor reports (nothing was Baseline in 1900) and every syntax.ts key is ignored. */
 export function oracleRuleOptions(): OracleRuleOptions {
   // One regex: the timed create() tests each pattern against each descriptor. Keys are [a-z0-9-].
-  const pattern = `/^(?:${syntaxMappingIds().all.join("|")})$/`;
+  const pattern = `/^(?:${syntaxMappingIds().join("|")})$/`;
 
   return { ...timingRuleOptions(), available: 1900, ignoreFeatures: [pattern] };
 }

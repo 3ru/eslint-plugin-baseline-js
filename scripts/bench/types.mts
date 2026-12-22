@@ -36,12 +36,6 @@ export type DescriptorKind = Descriptor["kind"];
 
 export type FeatureMap = z.infer<typeof FeatureMapSchema>;
 
-export interface SyntaxMappingIds {
-  all: string[];
-  syntax: string[];
-  meta: string[];
-}
-
 /** Descriptors by the name the rule's listeners dispatch on; instance members need types. */
 export interface ListenerBuckets {
   calls: Map<string, BenchDescriptor[]>;

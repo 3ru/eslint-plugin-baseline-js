@@ -1,7 +1,7 @@
 import type { Rule } from "eslint";
 import { getIncludedDescriptors, needsTypes } from "../baseline/loader";
 import mapping from "../baseline/mapping/syntax";
-import type { FeatureMapping } from "../baseline/mapping/types";
+import type { Delegate } from "../baseline/mapping/types";
 import { isBeyondBaseline } from "../baseline/resolve";
 import type { Descriptor } from "../baseline/types";
 import {
@@ -17,7 +17,7 @@ import {
 } from "../rules/feature-usage/builder";
 import { resolveDelegateRule } from "../utils/delegate-resolver";
 
-interface Delegate {
+interface ResolvedDelegate {
   readonly featureId: string;
   readonly rule: Rule.RuleModule;
   readonly options: readonly unknown[];
@@ -25,7 +25,7 @@ interface Delegate {
 
 export interface RulePlan {
   readonly target: BaselineOption;
-  readonly delegates: readonly Delegate[];
+  readonly delegates: readonly ResolvedDelegate[];
   readonly mappedFeatureIds: ReadonlySet<string>;
   readonly descriptors: DescriptorIndex;
   readonly beyondBaseline: ReadonlySet<Descriptor>;
@@ -58,13 +58,12 @@ function compilePlan(options: CommonRuleOptions, typesAvailable: boolean): RuleP
   const { target, webApis, jsBuiltins, ignoresFeature, ignoresNodeType } =
     parseRuleOptions(options);
 
-  const delegates: Delegate[] = [];
+  const delegates: ResolvedDelegate[] = [];
   const mappedFeatureIds = new Set<string>();
-  for (const [featureId, entry] of Object.entries<FeatureMapping>(mapping)) {
-    if (entry.kind !== "syntax" || ignoresFeature(featureId)) continue;
-    if (!isBeyondBaseline(featureId, target)) continue;
-    for (const { plugin, rule: name, options: delegateOptions } of entry.delegates) {
-      mappedFeatureIds.add(featureId);
+  for (const [featureId, entries] of Object.entries<readonly Delegate[]>(mapping)) {
+    if (ignoresFeature(featureId) || !isBeyondBaseline(featureId, target)) continue;
+    mappedFeatureIds.add(featureId);
+    for (const { plugin, rule: name, options: delegateOptions } of entries) {
       const rule = resolveDelegateRule(plugin, name);
       if (rule) delegates.push({ featureId, rule, options: delegateOptions ?? [] });
     }
