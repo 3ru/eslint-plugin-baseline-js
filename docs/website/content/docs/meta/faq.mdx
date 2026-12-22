@@ -163,10 +163,15 @@ To stop with an error instead, set [`useTypes: 'require'`](/docs/config#feature-
 
 ## Does it report code that TypeScript removes?
 
-It skips declaration files, `declare` blocks, and import or export statements that this file uses only as types. They never reach a browser.
+It skips declaration files, `declare` blocks, and imports that the file uses only as types, with their attributes. They never reach a browser.
 
-- Compiler options such as `verbatimModuleSyntax`, `preserveConstEnums`, `emitDecoratorMetadata`, and `jsx` can keep some of these statements. The plugin does not read the options and stays silent.
-- Only the other file shows that an imported name is a type or a `const enum`. The plugin reports `export { Shape } from "./shape"` even if `Shape` is an interface. Write `export type` for types.
+Compiler options such as `verbatimModuleSyntax`, `emitDecoratorMetadata`, and `jsx` can keep some of these imports. The plugin does not read the options and stays silent.
+
+## Does it report `import` and `export`?
+
+No. Your build decides the module format that a browser gets, so the statements themselves have no report.
+
+The rule checks the newer syntax: `import()`, `import.meta`, `import defer`, import attributes, `export * as name from`, and string names in import and export lists.
 
 ## Can I use oxlint?
 

@@ -1,9 +1,10 @@
 import type { Rule, Scope } from "eslint";
 import type {
+  ExportAllDeclaration,
+  ExportNamedDeclaration,
   ExportSpecifier,
   Identifier,
   ImportDeclaration,
-  ModuleDeclaration,
   Node,
 } from "estree";
 
@@ -25,7 +26,6 @@ const JAVASCRIPT_FILE = /\.[cm]?jsx?$/;
 
 const MODULE_STATEMENTS: ReadonlySet<string> = new Set([
   "ExportAllDeclaration",
-  "ExportDefaultDeclaration",
   "ExportNamedDeclaration",
   "ImportDeclaration",
 ]);
@@ -41,7 +41,10 @@ export function isDeclarationFile(filename: string): boolean {
   return DECLARATION_FILE.test(filename);
 }
 
-function isModuleStatement(node: TypeScriptNode): node is ModuleDeclaration & TypeScriptNode {
+type ModuleStatement = (ImportDeclaration | ExportNamedDeclaration | ExportAllDeclaration) &
+  TypeScriptNode;
+
+function isModuleStatement(node: TypeScriptNode): node is ModuleStatement {
   return MODULE_STATEMENTS.has(node.type);
 }
 
@@ -119,13 +122,10 @@ export function createErasedCheck({ filename, sourceCode }: Rule.RuleContext) {
     return definitions.length > 0 && definitions.every(({ node }) => isErasedDeclaration(node));
   }
 
-  function isErasedStatement(statement: ModuleDeclaration & TypeScriptNode): boolean {
+  function isErasedStatement(statement: ModuleStatement): boolean {
     if (statement.type === "ImportDeclaration") return isErasedImport(statement);
     if (statement.exportKind === "type") return true;
     if (statement.type === "ExportAllDeclaration") return false;
-    const { declaration } = statement;
-    if (declaration) return isErasedDeclaration(declaration) || namesOnlyTypes(declaration);
-    if (statement.type === "ExportDefaultDeclaration") return false;
     const { source, specifiers } = statement;
     if (specifiers.length === 0) return Boolean(source);
     return specifiers.every(

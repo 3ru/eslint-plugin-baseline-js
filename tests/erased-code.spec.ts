@@ -107,7 +107,7 @@ describe("decorators of a declared field", () => {
   ].join("\n");
 
   it("are reported, because they run", async () => {
-    const expected = ["1 'JavaScript modules'", "2 'Classes'", "2 'Arrow functions'"];
+    const expected = ["2 'Classes'", "2 'Arrow functions'"];
     expect(subjects(lint(code, "sample.ts"))).toEqual(expected);
     expect(subjects(await lintWithTypes(code, "sample.ts"))).toEqual(expected);
   });
@@ -119,35 +119,38 @@ describe("decorators of a declared field", () => {
   });
 });
 
-/** The module statements and attributes that a run reports. */
+/** Reports on import attributes and string names show which module statements reach the output. */
 function moduleReports(messages: readonly Linter.LintMessage[]) {
   return subjects(messages.filter(({ message }) => /ID: (js|json)-modules\.$/.test(message)));
 }
 
+const SHAPE = '"./shape.json" with { type: "json" }';
+
 describe("module statements", () => {
   it.each([
-    ['import { Shape } from "./shape";', "const area = (shape: Shape) => shape;"],
-    ['import { type Shape } from "./shape";', "const area = (shape: Shape) => shape;"],
-    ['import { unused } from "./shape";', ""],
-    ['import {} from "./shape";', ""],
-    ['import * as shapes from "./shape";', "let side: typeof shapes.side;"],
-    ['import { key } from "./shape";', "interface Keyed { [key]: string }"],
-    ['import { key } from "./shape";', "let keyed: { [key]: string };"],
-    ['import { Base } from "./shape";', "declare class Derived extends Base {}"],
-    ['import { Shape } from "./shape";', "class Square implements Shape {}"],
-    ['import shapes from "./shape";', "import Side = shapes.Side;"],
-    ['import shapes from "./shape";', "import Side = shapes.Side; let side: Side;"],
-    ['import shapes from "./shape";', "import A = shapes.B; import B = A.C; import C = B.A;"],
-    ['import shapes from "./shape";', "import A = B.C; import B = A.D;"],
-    ['import data from "./data.json" with { type: "json" };', "type Data = typeof data;"],
-    ['import type data from "./data.json" with { type: "json" };', "type Data = typeof data;"],
-    ["interface Shape { side: number }", "export { Shape };"],
-    ["interface Shape { side: number }", "export default Shape;"],
-    ["type Side = number;", "export { Side as Edge };"],
-    ['export { type Shape } from "./shape";', 'export { type Shape as Square } from "./shape";'],
-    ["namespace Shapes { export type Side = number }", "export { Shapes };"],
-    ["export namespace Shapes { interface Shape {} namespace Sides { type Side = number } }", ""],
-    ["export const enum Side { Left }", "const enum Edge { Top } export { Edge };"],
+    [`import { Shape } from ${SHAPE};`, "const area = (shape: Shape) => shape;"],
+    [`import { type Shape } from ${SHAPE};`, "const area = (shape: Shape) => shape;"],
+    [`import type shape from ${SHAPE};`, "type Shape = typeof shape;"],
+    [`import { unused } from ${SHAPE};`, ""],
+    [`import {} from ${SHAPE};`, ""],
+    [`import * as shapes from ${SHAPE};`, "let side: typeof shapes.side;"],
+    [`import { key } from ${SHAPE};`, "interface Keyed { [key]: string }"],
+    [`import { key } from ${SHAPE};`, "let keyed: { [key]: string };"],
+    [`import { Base } from ${SHAPE};`, "declare class Derived extends Base {}"],
+    [`import { Shape } from ${SHAPE};`, "class Square implements Shape {}"],
+    [`import shapes from ${SHAPE};`, "import Side = shapes.Side;"],
+    [`import shapes from ${SHAPE};`, "import Side = shapes.Side; let side: Side;"],
+    [`import shapes from ${SHAPE};`, "import A = shapes.B; import B = A.C; import C = B.A;"],
+    [`import shapes from ${SHAPE};`, "import A = B.C; import B = A.D;"],
+    [`export { type Shape } from ${SHAPE};`, `export { type Shape as Square } from ${SHAPE};`],
+    ["interface Shape { side: number }", 'export { Shape as "a shape" };'],
+    ["type Side = number;", 'export { Side as "a side" };'],
+    ["namespace Shapes { export type Side = number }", 'export { Shapes as "all shapes" };'],
+    [
+      "namespace Shapes { interface Shape {} namespace Sides { type Side = number } }",
+      'export { Shapes as "all shapes" };',
+    ],
+    ["const enum Edge { Top }", 'export { Edge as "an edge" };'],
   ])("does not report what TypeScript erases: %s %s", async (...lines) => {
     const code = lines.join("\n");
     expect(moduleReports(lint(code, "sample.ts"))).toEqual([]);
@@ -155,20 +158,17 @@ describe("module statements", () => {
   });
 
   it.each([
-    ['import "./shape";', "", 1],
-    ['import { side } from "./shape";', "String(side);", 1],
-    ['import { side, type Shape } from "./shape";', "const shape: Shape = side;", 1],
-    ['import { side } from "./shape";', "const copy: typeof side = side;", 1],
-    ['import { Base } from "./shape";', "class Derived extends Base {}", 1],
-    ['import { side } from "./shape";', "export { side };", 2],
-    ['import { side } from "./shape";', "export default side;", 2],
-    ['import shapes from "./shape";', "import Side = shapes.Side; String(Side);", 1],
-    ['import data from "./data.json" with { type: "json" };', "String(data);", 2],
-    ["export {};", "", 1],
-    ["interface Shape {} class Shape {}", "export { Shape };", 1],
-    ["interface Shape {}", "const side = 1; export { Shape, side };", 1],
-    ['export { type Shape, side } from "./shape";', 'export * from "./shape";', 2],
-    ["export namespace Shapes { export const side = 1 }", "export enum Side { Left }", 2],
+    [`import ${SHAPE};`, "", 1],
+    [`import { side } from ${SHAPE};`, "String(side);", 1],
+    [`import { side, type Shape } from ${SHAPE};`, "const shape: Shape = side;", 1],
+    [`import { side } from ${SHAPE};`, "const copy: typeof side = side;", 1],
+    [`import { Base } from ${SHAPE};`, "class Derived extends Base {}", 1],
+    [`import { side } from ${SHAPE};`, "export { side };", 1],
+    [`import { side } from ${SHAPE};`, "export default side;", 1],
+    [`import shapes from ${SHAPE};`, "import Side = shapes.Side; String(Side);", 1],
+    [`export { type Shape, side } from ${SHAPE};`, `export * from ${SHAPE};`, 2],
+    ["interface Shape {} class Shape {}", 'export { Shape as "a shape" };', 1],
+    ["interface Shape {}", 'const side = 1; export { Shape, side as "a side" };', 1],
   ])("reports what runs: %s %s", async (first, second, count) => {
     const code = `${first}\n${second}`;
     expect(moduleReports(lint(code, "sample.ts"))).toHaveLength(count);
@@ -176,15 +176,15 @@ describe("module statements", () => {
   });
 
   it("keeps an unused import in a JavaScript file", () => {
-    const code = 'import data from "./data.json" with { type: "json" };';
+    const code = `import shape from ${SHAPE};`;
     expect(moduleReports(lint(code, "sample.ts"))).toEqual([]);
     for (const filename of ["sample.js", "sample.mjs", "sample.jsx"]) {
-      expect(moduleReports(lint(code, filename)), filename).toHaveLength(2);
+      expect(moduleReports(lint(code, filename)), filename).toHaveLength(1);
     }
   });
 
   it("does not report the JSX factory import, which the jsx option can remove", () => {
-    const code = 'import React from "react";\nString(<p />);';
+    const code = `import React from ${SHAPE};\nString(<p />);`;
     expect(moduleReports(lint(code, "sample.tsx"))).toEqual([]);
     expect(moduleReports(lint(`${code}\nReact.version;`, "sample.tsx"))).toHaveLength(1);
   });

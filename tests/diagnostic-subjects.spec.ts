@@ -278,7 +278,6 @@ describe("diagnostic subjects", () => {
                 {
                   available: policy,
                   includeWebApis: { preset: "type-aware", only: ["dom"] },
-                  ignoreFeatures: ["js-modules"],
                 },
               ],
             },

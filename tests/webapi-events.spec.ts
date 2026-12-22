@@ -187,7 +187,6 @@ describe("events on global objects without type information", () => {
         {
           includeWebApis: { preset: "auto", only: [featureId] },
           includeJsBuiltins: false,
-          ignoreFeatures: ["js-modules"],
         },
       ),
     ).toEqual([]);

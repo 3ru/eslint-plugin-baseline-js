@@ -45,6 +45,15 @@ export const UNDETECTED_KEYS = [
     ],
   },
   {
+    reason:
+      "The build decides the module format that a browser gets. The source shows only the format that it is written in.",
+    keys: [
+      "javascript.statements.export",
+      "javascript.statements.export.default",
+      "javascript.statements.import",
+    ],
+  },
+  {
     reason: "This depends on where the module runs, which one file does not show.",
     keys: [
       "javascript.operators.import.worker_support",

@@ -8,7 +8,6 @@ import type {
   FunctionExpression,
   Literal,
   MetaProperty,
-  ModuleDeclaration,
   Node,
   PropertyDefinition,
 } from "estree";
@@ -80,11 +79,6 @@ function lineSeparatorString(literal: WithParent<Literal>): Node | false {
     parentType !== "JSXAttribute" &&
     literal
   );
-}
-
-/** TypeScript compiles `export` in a namespace to a property. */
-function moduleStatement(statement: WithParent<ModuleDeclaration>): Node | false {
-  return statement.parent.type === "Program" && statement;
 }
 
 /** The `import.meta.resolve` of a call, which has a newer key than `import.meta`. */
@@ -271,12 +265,6 @@ const mapping: SyntaxMapping = {
     ),
   ],
   "js-modules": [
-    find({
-      ImportDeclaration: moduleStatement,
-      ExportNamedDeclaration: moduleStatement,
-      ExportDefaultDeclaration: moduleStatement,
-      ExportAllDeclaration: (statement) => !statement.exported && moduleStatement(statement),
-    }),
     key(
       "javascript.operators.import",
       "Dynamic import",

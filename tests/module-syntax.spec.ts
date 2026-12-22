@@ -31,35 +31,30 @@ function reportedText(
     .map(({ column, endColumn }) => code.slice(column - 1, (endColumn ?? column) - 1));
 }
 
-describe("JavaScript modules", () => {
-  const modules = ["js-modules", "javascript.statements.import"] as const;
-
+describe("import and export statements", () => {
   it.each([
-    'String(value); import value from "./module.js";',
+    'import value from "./module.js"; String(value);',
     'import "./module.js";',
     "const value = 1; export { value };",
     "export const value = 1;",
     'export * from "./module.js";',
     "export default 1;",
-  ])("reports %s", (code) => {
+  ])("does not report %s, because the build decides the module format", (code) => {
     for (const parser of [espree, typescript]) {
-      const statement = code.slice(code.search(/import|export/));
-      expect(reportedText(...modules, code, parser)).toEqual([statement]);
+      expect(reportedText("js-modules", "javascript.statements.import", code, parser)).toEqual([]);
     }
   });
 
-  it.each([
-    'import type { Shape } from "./module.js";',
-    'export type { Shape } from "./module.js";',
-    "export interface Shape { side: number }",
-    "export default interface Shape { side: number }",
-    "export declare const value: number;",
-    "export function overloaded(value: string): void;",
-    "export default function overloaded(value: string): void;",
-    "namespace Shapes { export const side = 1; }",
-    'import legacy = require("./module.js");',
-  ])("does not report %s, which TypeScript removes or compiles to other code", (code) => {
-    expect(reportedText(...modules, code, typescript)).toEqual([]);
+  it("reports the newer syntax inside them", () => {
+    const code = 'export * as shapes from "./shapes.json" with { type: "json" };';
+    for (const parser of [espree, typescript]) {
+      const reports = (...source: [featureId: string, compatKey: string]) =>
+        reportedText(...source, code, parser);
+      expect(reports("js-modules", "javascript.statements.import")).toEqual([code]);
+      expect(
+        reports("json-modules", "javascript.statements.import.import_attributes.type_json"),
+      ).toEqual(['type: "json"']);
+    }
   });
 });
 
