@@ -252,6 +252,52 @@ describe("diagnostic subjects", () => {
     expect(messages[0].message.endsWith(`Feature ID: ${id}.`)).toBe(true);
   });
 
+  it("names the same owner of a union receiver whichever file is linted first", async () => {
+    const policy = Math.min(
+      reportingPolicyForCompat("dom", "api.CharacterData.before"),
+      reportingPolicyForCompat("dom", "api.Element.before"),
+    );
+
+    async function lintInOrder(...names: string[]) {
+      const fixture = await createTypedFixture(
+        'import "./text";\ndeclare const node: Element | CharacterData;\nnode.before("a");',
+        { files: { "text.ts": "declare const text: CharacterData;\ntext.before();\n" } },
+      );
+      try {
+        const eslint = new ESLint({
+          cwd: fixture.root,
+          overrideConfigFile: true,
+          overrideConfig: {
+            files: ["**/*.ts"],
+            languageOptions: typedLanguageOptions(fixture.root),
+            plugins: { "baseline-js": plugin },
+            rules: {
+              "baseline-js/use-baseline": [
+                "error",
+                {
+                  available: policy,
+                  includeWebApis: { preset: "type-aware", only: ["dom"] },
+                },
+              ],
+            },
+          },
+        });
+        const messages: string[] = [];
+        for (const name of names) {
+          const [result] = await eslint.lintFiles([name]);
+          if (name === "sample.ts") messages.push(...result.messages.map(({ message }) => message));
+        }
+        return messages;
+      } finally {
+        await rm(fixture.root, { recursive: true, force: true });
+      }
+    }
+
+    const messages = await lintInOrder("sample.ts", "text.ts");
+    expect(messages).toHaveLength(1);
+    await expect(lintInOrder("text.ts", "sample.ts")).resolves.toEqual(messages);
+  });
+
   it.each([
     ["widely", "Widely"],
     ["newly", "Newly"],

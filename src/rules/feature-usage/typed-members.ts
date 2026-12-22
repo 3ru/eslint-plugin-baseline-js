@@ -508,7 +508,11 @@ export function createTypedMemberResolver(
         for (const descriptor of selectForBranch(branch, key, descriptorsByOwner))
           selected.add(descriptor);
       }
-      return [...selected];
+      if (selected.size < 2) return [...selected];
+      // TypeScript's union order depends on which files it checked earlier.
+      return [...descriptorsByOwner.values()]
+        .flat()
+        .filter((descriptor) => selected.has(descriptor));
     },
     provesOwner(member, iface) {
       const key = memberKey(member);
