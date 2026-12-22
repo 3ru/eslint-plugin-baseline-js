@@ -239,4 +239,22 @@ describe("Web API global access forms", () => {
       await messages("var self = {}; self.structuredClone({});", "structured-clone", "script"),
     ).toEqual([]);
   });
+
+  it.each([
+    "delete navigator.gpu;",
+    "delete window.navigator['gpu'];",
+    "typeof navigator.gpu;",
+    "typeof navigator?.gpu === 'object';",
+  ])("stays silent for a member that nothing reads: %s", async (code) => {
+    expect(await messages(code, "webgpu")).toEqual([]);
+  });
+
+  it.each([
+    "delete navigator.gpu.custom;",
+    "typeof navigator.gpu.requestAdapter;",
+    "delete cache[navigator.gpu];",
+    "void navigator.gpu;",
+  ])("reports a member that a delete or a check reads on the way: %s", async (code) => {
+    expect(await messages(code, "webgpu")).toHaveLength(1);
+  });
 });

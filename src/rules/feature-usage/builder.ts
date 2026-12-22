@@ -26,8 +26,8 @@ import {
   getGlobalPath,
   getStaticMemberName,
   getStaticPropertyName,
-  isAssignmentTarget,
   isGlobalBaseNotShadowed,
+  isMemberUse,
   unwrap,
 } from "../../util/ast";
 import { getTypedParserServices } from "../../util/typed-parser-services";
@@ -198,7 +198,7 @@ export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Ru
   }
 
   function matchMember(node: MemberExpression, descriptor: GlobalMemberDescriptor) {
-    if (descriptor.setter !== true && isAssignmentTarget(node)) return;
+    if (!isMemberUse(node, () => descriptor.setter === true)) return;
     if (descriptor.kind !== "instanceMember")
       return matchGlobalReference(sourceCode, node, nameOf(descriptor));
     if (receivers.isListedGlobal(node, descriptor)) return { node: node.property, reference: node };

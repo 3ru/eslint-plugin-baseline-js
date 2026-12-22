@@ -64,24 +64,39 @@ export function unwrap(node: Node): Node {
   return inner;
 }
 
-/** Whether a statement stores a value in the expression without reading it, alone or in a pattern. */
-export function isAssignmentTarget(node: Node): boolean {
+/** What the code around an expression does with the place that the expression names. */
+export type Access = "read" | "write" | "update" | "delete" | "typeof";
+
+export function accessOf(node: Node): Access {
   const { parent } = node as Rule.Node;
   switch (parent?.type) {
     case "AssignmentExpression":
-      return parent.left === node && parent.operator === "=";
+      if (parent.left !== node) return "read";
+      return parent.operator === "=" ? "write" : "update";
+    case "UpdateExpression":
+      return "update";
+    case "UnaryExpression":
+      return parent.operator === "delete" || parent.operator === "typeof"
+        ? parent.operator
+        : "read";
     case "AssignmentPattern":
     case "ForInStatement":
     case "ForOfStatement":
-      return parent.left === node;
+      return parent.left === node ? "write" : "read";
     case "ArrayPattern":
     case "RestElement":
-      return true;
+      return "write";
     case "Property":
-      return parent.value === node && parent.parent.type === "ObjectPattern";
+      return parent.value === node && parent.parent.type === "ObjectPattern" ? "write" : "read";
     default:
-      return !!parent && unwrap(parent) !== parent && isAssignmentTarget(parent);
+      return parent && unwrap(parent) !== parent ? accessOf(parent) : "read";
   }
+}
+
+/** Whether the place needs the member. An assignment needs a setter, and a check needs nothing. */
+export function isMemberUse(node: Node, hasSetter: () => boolean): boolean {
+  const access = accessOf(node);
+  return access === "write" ? hasSetter() : access !== "delete" && access !== "typeof";
 }
 
 /** The TypeScript syntax that becomes JavaScript. The rest describes types. */

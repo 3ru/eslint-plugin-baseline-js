@@ -169,6 +169,18 @@ it.each([
     [1],
   ],
   [
+    "a member that a statement deletes or tests for, instead of reading it",
+    "gethtml",
+    `declare const el: Element;
+    delete (el as any).getHTML;
+    delete (el as { getHTML?: unknown }).getHTML;
+    if (typeof el.getHTML === "function") el.getHTML();
+    typeof (el as any).getHTML;
+    typeof el.getHTML();
+    void (el as any).getHTML;`,
+    [4, 6, 7],
+  ],
+  [
     "a key whose every value belongs to one feature",
     "set-methods",
     `declare const same: "union" | "difference", mixed: "union" | "add";

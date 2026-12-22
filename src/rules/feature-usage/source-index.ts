@@ -1,6 +1,6 @@
 import type { Scope, SourceCode } from "eslint";
 import type { Class, Identifier, Node } from "estree";
-import { getStaticPropertyName, isTypeSyntax, unwrap } from "../../util/ast";
+import { accessOf, getStaticPropertyName, isTypeSyntax, unwrap } from "../../util/ast";
 import { maxUses } from "./evaluation/limits";
 import { enclosingFunction, type FunctionNode, isClass } from "./evaluation/syntax";
 import { entryOf, memoize } from "./memoize";
@@ -320,21 +320,6 @@ function mayMutate(identifier: Child): boolean {
 
 /** Whether a statement assigns to the expression, alone or as a part of a pattern. */
 export function isTarget(node: Child): boolean {
-  const target = wrapped(node);
-  const { parent } = target;
-  switch (parent.type) {
-    case "AssignmentExpression":
-    case "AssignmentPattern":
-    case "ForInStatement":
-    case "ForOfStatement":
-      return parent.left === target;
-    case "UpdateExpression":
-    case "ArrayPattern":
-    case "RestElement":
-      return true;
-    case "Property":
-      return parent.value === target && parent.parent.type === "ObjectPattern";
-    default:
-      return false;
-  }
+  const access = accessOf(node);
+  return access === "write" || access === "update";
 }

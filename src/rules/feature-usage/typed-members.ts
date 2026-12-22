@@ -6,7 +6,7 @@ import {
   getInferredInitializer,
   getStaticMemberName,
   getStaticPropertyName,
-  isAssignmentTarget,
+  isMemberUse,
   unwrap,
 } from "../../util/ast";
 import type { TypedParserServices } from "../../util/typed-parser-services";
@@ -113,7 +113,7 @@ export function createMemberResolver(
       branches = receiverBranches(unwrap(receiver));
       described = membersOf(branches, key);
     }
-    if (isAssignmentTarget(node) && isReplacement(branches, key)) return [];
+    if (!isMemberUse(node, () => !isReplacement(branches, key))) return [];
     // Values matter only if the receiver's type leads to a member that the target can report.
     const isRelated =
       described.length > 0 ||
