@@ -1,5 +1,5 @@
 import type { Rule } from "eslint";
-import type { CallExpression, MemberExpression, NewExpression, Node } from "estree";
+import type { Node } from "estree";
 import type { Descriptor } from "../../../baseline/types";
 import { getMemberPropertyNode, isGlobalBaseNotShadowed, stripChain } from "../../../util/ast";
 
@@ -22,20 +22,13 @@ export function matchGlobalReference(
   return { node: getMemberPropertyNode(reference) ?? reference, reference };
 }
 
-export function matchMemberCallee(
-  context: Rule.RuleContext,
-  node: CallExpression | NewExpression,
-  base: string,
-): Match | undefined {
-  const callee = stripChain(node.callee);
-  if (callee.type === "MemberExpression") return matchGlobalMember(context, callee, base);
-}
-
 export function matchGlobalMember(
   context: Rule.RuleContext,
-  node: MemberExpression,
+  node: Node,
   base: string,
 ): Match | undefined {
-  if (!isGlobalBaseNotShadowed(context, node.object, base, node)) return;
-  return { node: node.property, reference: node };
+  const member = stripChain(node);
+  if (member.type !== "MemberExpression") return;
+  if (!isGlobalBaseNotShadowed(context, member.object, base, member)) return;
+  return { node: member.property, reference: member };
 }

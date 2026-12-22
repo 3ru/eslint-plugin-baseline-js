@@ -22,7 +22,6 @@ import {
   type Match,
   matchGlobalMember,
   matchGlobalReference,
-  matchMemberCallee,
 } from "./detectors/safe-core";
 import { createPlatformReceivers } from "./platform-receivers";
 import { canBeSymbol } from "./symbol-keys";
@@ -120,7 +119,7 @@ export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Ru
       case "callGlobal":
         return matchGlobalReference(context, node.callee, descriptor.name);
       case "callStatic":
-        return matchMemberCallee(context, node, descriptor.base);
+        return matchGlobalMember(context, node.callee, descriptor.base);
       case "callMemberWithArgs":
         return matchMethodCall(context, receivers, typedWebMembers, node, descriptor);
     }
@@ -131,7 +130,7 @@ export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Ru
       case "newIdent":
         return matchGlobalReference(context, node.callee, descriptor.name);
       case "newMember":
-        return matchMemberCallee(context, node, descriptor.base);
+        return matchGlobalMember(context, node.callee, descriptor.base);
       case "newWithOptions":
         return matchConstructorOptions(context, node, descriptor);
     }
@@ -141,6 +140,8 @@ export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Ru
   function matchSuperclass(superClass: Node, descriptor: ConstructionDescriptor) {
     if (descriptor.kind === "newIdent")
       return matchGlobalReference(context, superClass, descriptor.name);
+    if (descriptor.kind === "newMember")
+      return matchGlobalMember(context, superClass, descriptor.base);
   }
 
   function matchMember(node: MemberExpression, descriptor: GlobalMemberDescriptor) {

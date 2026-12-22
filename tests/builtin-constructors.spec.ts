@@ -80,6 +80,21 @@ const cases = [
   },
   {
     featureId: "intl-duration-format",
+    key: "Intl.DurationFormat.DurationFormat",
+    subject: "'Intl.DurationFormat'",
+    uses: [
+      'new Intl.DurationFormat("en");',
+      "class Clock extends Intl.DurationFormat {}",
+      "(class extends globalThis.Intl.DurationFormat {});",
+    ],
+    lookalikes: [
+      "class Clock extends DurationFormat {}",
+      "function local(Intl) { return class extends Intl.DurationFormat {}; }",
+      "class DurationFormat {}",
+    ],
+  },
+  {
+    featureId: "intl-duration-format",
     key: "Intl.DurationFormat.supportedLocalesOf",
     subject: "'Intl.DurationFormat.supportedLocalesOf'",
     uses: ['Intl.DurationFormat.supportedLocalesOf("en");'],
