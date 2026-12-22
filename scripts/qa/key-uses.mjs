@@ -226,6 +226,9 @@ export const REGEXP_PROPERTIES = new Map([
   ["n", ["$1", "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9"]],
 ]);
 
+/** Static members, whose report names the namespace. */
+const TEMPORAL_STATICS = /^Temporal\.(?:Now\.\w+|\w+\.(?:compare|from\w*))$/;
+
 /** The instance types that no constructor gives. */
 const INSTANCE_TYPES = new Map([
   ["AsyncGenerator", "AsyncGenerator<unknown>"],
@@ -279,6 +282,8 @@ export function usesOf(compatKey) {
   const trap = /^Proxy\.handler\.(\w+)$/.exec(path)?.[1];
   if (trap) return [{ code: `new Proxy({}, { ${trap}() {} });` }];
 
+  if (TEMPORAL_STATICS.test(path))
+    return [{ code: `${path}();`, subjects: ["'Temporal'", "'Temporal.Now'"] }];
   const [, owner, property] = /^((?:(?:Intl|Temporal)\.)?\w+)\.(\w+)$/.exec(path) ?? [];
   if (!owner) return path.includes(".") ? [] : [{ code: `${path}; new ${path}();` }];
   if (owner === "TypedArray") return TYPED_ARRAYS.map((name) => memberUse(name, property));

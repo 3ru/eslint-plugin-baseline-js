@@ -16,6 +16,7 @@ import type {
 } from "../../baseline/types";
 import { getCalleeName, getStaticMemberName } from "../../util/ast";
 import { getTypedParserServices } from "../../util/typed-parser-services";
+import { startsAtTemporal } from "../no-temporal";
 import { matchEventListener } from "./detectors/events";
 import { matchConstructorOptions, matchMethodCall } from "./detectors/safe-args";
 import {
@@ -148,7 +149,7 @@ export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Ru
   function matchSuperclass(superClass: Node, descriptor: ConstructionDescriptor) {
     if (descriptor.kind === "newIdent" && !descriptor.withoutArguments)
       return matchGlobalReference(context, superClass, descriptor.name);
-    if (descriptor.kind === "newMember")
+    if (descriptor.kind === "newMember" && !startsAtTemporal(context, superClass))
       return matchGlobalMember(context, superClass, descriptor.base);
   }
 
@@ -202,9 +203,9 @@ export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Ru
       if (name !== null) reportMatches(node, members.get(name), matchMember);
       if (!typedMembers || !mayNameInstanceMember(node, name)) return;
       for (const descriptor of typedMembers.selectInstanceDescriptors(node)) {
-        if (instances.has(descriptor) && receivers.trustsType(node, descriptor)) {
-          opt.onMatch({ node: node.property, reference: node, descriptor });
-        }
+        if (!instances.has(descriptor) || !receivers.trustsType(node, descriptor)) continue;
+        if (descriptor.featureId === "temporal" && startsAtTemporal(context, node)) continue;
+        opt.onMatch({ node: node.property, reference: node, descriptor });
       }
     };
   }

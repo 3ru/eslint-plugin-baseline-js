@@ -1,11 +1,25 @@
 import type { Rule } from "eslint";
-import type { Node } from "estree";
-import { isGlobalBaseNotShadowed } from "../../util/ast";
+import type { MemberExpression, Node } from "estree";
+import { isGlobalBaseNotShadowed, stripChain } from "../../util/ast";
 
 // TODO(improve-detection)
 // - Detect deeper aliasing: const T = Temporal; T.Now.instant().
 // - Consider ReferenceTracker to follow global Temporal across scopes.
 // - Expand coverage to key namespaces (PlainDate, ZonedDateTime, Duration, etc.).
+
+function isMemberOfTemporal(context: Rule.RuleContext, node: MemberExpression): boolean {
+  return !node.computed && isGlobalBaseNotShadowed(context, node.object, "Temporal", node);
+}
+
+/** Whether the rule reports the namespace in a path such as `Temporal.Duration.prototype.add`. */
+export function startsAtTemporal(context: Rule.RuleContext, path: Node): boolean {
+  let node = stripChain(path);
+  while (node.type === "MemberExpression") {
+    if (isMemberOfTemporal(context, node)) return true;
+    node = stripChain(node.object);
+  }
+  return false;
+}
 
 const rule: Rule.RuleModule = {
   meta: {
@@ -25,12 +39,7 @@ const rule: Rule.RuleModule = {
       MemberExpression(node) {
         const parent = node.parent;
         if (parent.type === "NewExpression" && parent.callee === node) return;
-        if (
-          node.computed === false &&
-          isGlobalBaseNotShadowed(context, node.object, "Temporal", node)
-        ) {
-          report(node.object);
-        }
+        if (isMemberOfTemporal(context, node)) report(node.object);
       },
       NewExpression(node) {
         const callee = node.callee;

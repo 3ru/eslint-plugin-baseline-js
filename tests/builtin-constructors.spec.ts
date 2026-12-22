@@ -227,34 +227,44 @@ describe("time zones of date methods", () => {
 });
 
 describe("Temporal", () => {
-  it("reports one use once, at the most specific member", async () => {
-    const lines = [
-      "Temporal.Now.instant();",
-      'Temporal.Duration.from("P1D");',
-      "new Temporal.Instant(0n);",
-      "class Span extends Temporal.Duration {}",
-      "Temporal.Now;",
-      "Temporal.PlainDate;",
-      'Temporal["Now"].timeZoneId();',
-    ];
-    const messages = await lintWithBaseline(
-      lines.join("\n"),
-      reportingPolicyFor("temporal"),
-      { sourceType: "module" },
-      { includeJsBuiltins: { preset: "safe" } },
-    );
-    const subjects = messages
-      .filter((message) => message.endsWith("Feature ID: temporal."))
-      .map((message) => message.split(" does not meet")[0]);
-    expect(subjects).toEqual([
-      "'Temporal.Now.instant'",
-      "'Temporal.Duration.from'",
-      "'Temporal.Instant'",
-      "'Temporal.Duration'",
-      "'Temporal.Now'",
-      "'Temporal'",
-      "'Temporal.Now.timeZoneId'",
-    ]);
+  /** The code of each Temporal report, as «code» in the source. */
+  async function mark(code: string, preset: "safe" | "type-aware") {
+    const messages = await lintTypedSource(code, {
+      available: reportingPolicyFor("temporal"),
+      includeJsBuiltins: { preset, only: ["temporal"] },
+    });
+    return messages
+      .filter(({ message }) => message.endsWith("Feature ID: temporal."))
+      .sort((a, b) => b.column - a.column)
+      .reduce((text, { column, endColumn = column }) => {
+        const [start, end] = [column - 1, endColumn - 1];
+        return `${text.slice(0, start)}«${text.slice(start, end)}»${text.slice(end)}`;
+      }, code);
+  }
+
+  it.each([
+    "Temporal.«Now».instant();",
+    'Temporal[«"Now"»].timeZoneId();',
+    "«Temporal».Duration.from({ days: 1 });",
+    "«Temporal».PlainDate;",
+    "«Temporal».Duration.prototype.add;",
+    "new Temporal.«Instant»(0n);",
+    "new window.Temporal.«Duration»();",
+    "class Span extends «Temporal».Duration {}",
+    "(class extends «globalThis.Temporal».Duration {});",
+    "const Temporal = { Now: { instant: () => 0 } }; Temporal.Now.instant();",
+    "class Duration { days = 1 } class Span extends Duration {} new Span().days;",
+  ])("has one report for each use: %s", async (expected) => {
+    const code = expected.replace(/[«»]/g, "");
+    expect(await mark(code, "safe")).toBe(expected);
+    expect(await mark(code, "type-aware")).toBe(expected);
+  });
+
+  it("reports members of its values in code that does not name it", async () => {
+    const expected = "new Date().«toTemporalInstant»().«epochMilliseconds»;";
+    const code = expected.replace(/[«»]/g, "");
+    expect(await mark(code, "type-aware")).toBe(expected);
+    expect(await mark(code, "safe")).toBe(code);
   });
 });
 

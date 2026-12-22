@@ -94,6 +94,8 @@ function classifyMember(owner, prop) {
   // `Math` is one object, so its value has the interface type and there are no instances.
   if (instance !== value && instance.getProperty(prop))
     return [{ kind: "instanceMember", iface: symbol.name, prop }];
+  // `no-temporal` reports a static member at the namespace. All of Temporal has one status.
+  if (owner.startsWith("Temporal.")) return [];
   const member = value.getProperty(prop);
   if (!member) return [];
   const use = useOf(member);

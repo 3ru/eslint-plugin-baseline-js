@@ -136,16 +136,6 @@ const rule: Rule.RuleModule = {
       }
     }
 
-    /** `Temporal.Now` is not a second use when `Temporal.Now.instant` is reported. */
-    function isPartOfReport(reference: Rule.Node, featureId: string) {
-      const { parent } = reference;
-      return (
-        parent?.type === "MemberExpression" &&
-        parent.object === reference &&
-        reportedFeatures.get(parent.property)?.has(featureId)
-      );
-    }
-
     if (process.env.BASELINE_DEBUG === "1") {
       // eslint-disable-next-line no-console
       console.log(
@@ -171,10 +161,8 @@ const rule: Rule.RuleModule = {
       descriptors: plan.descriptors,
       typed: plan.typed,
       onMatch({ node, reference, descriptor }) {
-        const { featureId } = descriptor;
-        if (mappedFeatureIds.has(featureId)) {
-          if (isPartOfReport(reference as Rule.Node, featureId)) return;
-          claimReference(reference, featureId);
+        if (mappedFeatureIds.has(descriptor.featureId)) {
+          claimReference(reference, descriptor.featureId);
         }
         if (!beyondBaseline.has(descriptor)) return;
         if (plan.ignoresNodeType(node.type) || isErased(node)) return;
