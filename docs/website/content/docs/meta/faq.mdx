@@ -96,6 +96,17 @@ export default [
 ];
 ```
 
+## Why does ESLint print a parsing error for a `.jsx` or `.ts` file?
+
+A preset selects files, but it does not configure a parser. By default, ESLint cannot read JSX or TypeScript syntax.
+
+```text title="ESLint output" noCopy
+1:18  error  Parsing error: Unexpected token <
+```
+
+`recommended` selects `.jsx` files. `baseline` also selects `.ts` and `.tsx` files.
+For JSX, set the [JSX parser option](/docs/examples#javascript). For TypeScript, [add the parser](/docs#add-typescript).
+
 ## Why is an API not reported?
 
 1. **Check the file scope.** `recommended` covers JavaScript. `recommended-ts` covers `.ts` and `.tsx`. For `.mts` and `.cts`, set `files` as in [Quick Start](/docs#add-typescript).
@@ -137,12 +148,8 @@ Your project or a dependency can [supply a missing declaration](/docs/config#fea
 
 ## Does `type-aware` fail when types are missing?
 
-No. The plugin keeps other checks active and skips instance-member and `typedOnly` descriptors when parser type information is missing.
-
-<Callout title="Check the parser project" type="info">
-The parser can report an error if a file is outside its TypeScript project.
-Include the file in `tsconfig.json` or adjust the config's `files` scope.
-</Callout>
+No. The plugin keeps other checks active and skips the checks that need types when the parser provides no type information.
+To stop with an error instead, set [`useTypes: 'require'`](/docs/config#feature-detection) in both detection options.
 
 ## Can I use oxlint?
 

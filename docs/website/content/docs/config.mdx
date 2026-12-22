@@ -15,6 +15,8 @@ They also accept `baseline` as an alias for `available`.
 | `configs.recommended()` | Config object | `js`, `cjs`, `mjs`, `jsx` | `auto` for Web APIs and built-ins |
 | `configs['recommended-ts']()` | Config object | `ts`, `tsx` | `type-aware` for Web APIs and built-ins |
 
+No preset selects `mts` or `cts` files. To check them, set `files` in the object that holds the preset and the parser, as in the `recommended-ts` tab below.
+
 <Callout type="info" title="Choose a starting point">
 Use `recommended` for JavaScript. Choose `recommended-ts` for TypeScript with type information.
 Use `baseline` when you only want the mapped rules.
@@ -77,6 +79,23 @@ export default [
 
 </Tab>
 </Tabs>
+
+With ESLint's `defineConfig`, you can name a preset in `extends`. It then uses the default options:
+
+```js title="eslint.config.mjs"
+import { defineConfig } from 'eslint/config';
+import baselineJs from 'eslint-plugin-baseline-js';
+
+export default defineConfig({
+  plugins: { 'baseline-js': baselineJs },
+  extends: ['baseline-js/recommended'], // [!code focus]
+});
+```
+
+To set options, call the preset inside `extends`, for example `baselineJs.configs.recommended({ level: 'warn' })`.
+A `files` key beside `extends` can only narrow a preset. To add `mts` and `cts` files, spread the preset as in the `recommended-ts` tab.
+
+Always call a preset when you pass it by value. Without the call, ESLint stops with an error on `defineConfig(baselineJs.configs.recommended)`.
 
 <Callout type="warn" title="A preset does not configure your parser">
 TypeScript needs a TypeScript parser and a project. JSX also needs parser support.

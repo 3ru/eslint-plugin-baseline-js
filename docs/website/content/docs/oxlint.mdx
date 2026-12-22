@@ -79,6 +79,7 @@ The rule can check mapped syntax and built-ins, plus supported global constructo
 It skips instance member checks that need type information, such as `Set.prototype.difference` and iterator helper methods.
 
 Setting `preset: 'type-aware'` or enabling Oxlint's own type-aware rules does not provide those parser services to this plugin.
+With `useTypes: 'require'`, the rule stops with an error on every file.
 Use the [ESLint TypeScript setup](/docs#add-typescript) when you need these checks.
 
 JavaScript plugin support in Oxlint is still in alpha. Check the [upstream limitations](https://oxc.rs/docs/guide/usage/linter/js-plugins.html#api-support) when upgrading.
