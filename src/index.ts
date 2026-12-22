@@ -1,6 +1,6 @@
 import { createRequire } from "node:module";
-import type { Rule } from "eslint";
-import { baselineConfigs, recommendedConfig, recommendedTsConfig } from "./configs/baseline";
+import type { ESLint, Rule } from "eslint";
+import { configs } from "./configs/baseline";
 
 export { BASELINE } from "./config";
 
@@ -31,9 +31,5 @@ export default {
     version: pkg.version,
   },
   rules,
-  configs: {
-    baseline: baselineConfigs,
-    recommended: recommendedConfig,
-    "recommended-ts": recommendedTsConfig,
-  },
-} as const;
+  configs,
+} satisfies ESLint.Plugin;

@@ -215,7 +215,7 @@ export function globalBaseNames(list: readonly BenchDescriptor[]): Set<string> {
   return names;
 }
 
-/** What adopters run: the options of `recommendedConfig()` in src/configs/baseline.ts. */
+/** What adopters run: the rule options of the `recommended` preset in src/configs/baseline.ts. */
 export function timingRuleOptions(): TimingRuleOptions {
   return {
     available: "widely",
