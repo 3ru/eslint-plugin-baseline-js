@@ -61,8 +61,8 @@ export function matchEventListener(
   node: CallExpression,
   events: ReadonlyMap<string, readonly EventDescriptor[]>,
 ): readonly DescriptorMatch[] {
-  const [type] = node.arguments;
-  if (type?.type !== "Literal" || typeof type.value !== "string") return [];
+  const [type, listener] = node.arguments;
+  if (type?.type !== "Literal" || typeof type.value !== "string" || !listener) return [];
   const candidates = events.get(type.value);
   const interfaces = interfacesByType.get(type.value);
   if (!candidates || !interfaces) return [];

@@ -150,6 +150,7 @@ describe("events on global objects without type information", () => {
       "document.addEventListener('scroll' + suffix, run);",
     ],
     ["another method", "scrollend", "document.on('scrollend', run);"],
+    ["a call without a listener", "scrollend", "document.addEventListener('scrollend');"],
     ["removal", "scrollend", "document.removeEventListener('scrollend', run);"],
     [
       "a global that the file assigns",
