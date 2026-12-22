@@ -2,7 +2,10 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
+import { features as webFeatures } from "web-features";
 import mapping from "../../src/baseline/mapping/syntax.ts";
+import { accountForJavaScriptKeys, findProblems } from "../qa/check-mapping.mjs";
+import { UNDETECTED_KEYS } from "../qa/javascript-keys.mjs";
 import { formatBaselineYear, readGeneratedFeatures } from "./parse-generated-features.mjs";
 
 function parseDescriptorsArray(tsPath) {
@@ -47,7 +50,11 @@ const rowsJs = [];
 const jsIds = Object.keys(jsFeatures);
 const seenJs = new Set();
 const describedIds = new Set(descJsbi.map((d) => d.featureId));
+const accounts = accountForJavaScriptKeys(webFeatures, mapping, descJsbi);
+const undetected = accounts.filter(({ detectedBy }) => !detectedBy);
+const { missing } = findProblems(accounts);
 let mappedJs = 0;
+let explainedJs = 0;
 for (const id of jsIds.sort()) {
   if (seenJs.has(id)) continue;
   seenJs.add(id);
@@ -63,12 +70,13 @@ for (const id of jsIds.sort()) {
   else if (describedIds.has(id)) mechanism = "descriptor";
   const mapped = mechanism !== "-";
   if (mapped) mappedJs++;
+  else if (!missing.some(({ featureId }) => featureId === id)) explainedJs++;
   rowsJs.push({ id, name: f.name || id, bucket, year, mapped, mechanism, delegates });
 }
 function pct1(mapped, total) {
   return total ? ((mapped / total) * 100).toFixed(1) : "0.0";
 }
-const covJs = pct1(mappedJs, jsIds.length);
+const covJs = pct1(mappedJs, jsIds.length - explainedJs);
 
 // Load coverage exclusion config (memo / exclusions)
 let covConfig = { api: { byId: {} }, jsbi: { byId: {} } };
@@ -211,6 +219,7 @@ md += "# Baseline Coverage\n\n";
 md += `- web-features: [\`v${wfVersion}\`](https://github.com/web-platform-dx/web-features/releases/tag/v${wfVersion})\n`;
 md += "\n## JavaScript Language (syntax)\n\n";
 md += `- total: \`${jsIds.length}\`\n`;
+md += `- excluded (reasons below): \`${explainedJs}\`\n`;
 md += `- mapped: \`${mappedJs}\`\n`;
 md += `- coverage: \`${covJs}%\`\n\n`;
 md += "| Feature ID | Name | Baseline | Year | Mapped | Mechanism | Delegates |\n";
@@ -245,9 +254,24 @@ for (const r of rowsJsbi) {
   md += `| ${mdEscape(r.id)} | ${mdCode(r.name)} | ${r.bucket} | ${r.year || "-"} | ${r.mapped ? "✅" : "❌"} | ${pats} | ${r.mapped ? r.count : "-"} | ${r.memo ? r.memo : "-"} |\n`;
 }
 
+md += "\n## JavaScript compatibility keys without a check\n\n";
+md += `A feature can group several compatibility keys. The rule can report ${accounts.length - undetected.length} of the ${accounts.length} JavaScript keys that a Baseline target can exclude. It does not report these:\n\n`;
+md += "| Reason | Keys |\n";
+md += "| --- | --- |\n";
+for (const { reason, keys } of UNDETECTED_KEYS) {
+  const matching = undetected.filter(({ key }) => keys.some((pattern) => pattern.test(key)));
+  md += `| ${mdEscape(reason)} | ${matching.map(({ key }) => mdCode(key.replace("javascript.", ""))).join(", ")} |\n`;
+}
+
 // Aggregate stats
 const stats = {
-  javascript: { total: jsIds.length, mapped: mappedJs, coverage: `${covJs}%` },
+  javascript: {
+    total: jsIds.length,
+    excluded: explainedJs,
+    included: jsIds.length - explainedJs,
+    mapped: mappedJs,
+    coverage: `${covJs}%`,
+  },
   webApis: {
     total: apiIds.length,
     excluded: excludedApi,
@@ -282,7 +306,7 @@ try {
     `### Summary\n\n` +
     `| Category | Total | Excluded | Included | Mapped | Coverage |\n` +
     `| --- | ---:| ---:| ---:| ---:| ---:|\n` +
-    `| JavaScript (syntax) | ${stats.javascript.total} | — | — | ${stats.javascript.mapped} | ${stats.javascript.coverage} |\n` +
+    `| JavaScript (syntax) | ${stats.javascript.total} | ${stats.javascript.excluded} | ${stats.javascript.included} | ${stats.javascript.mapped} | ${stats.javascript.coverage} |\n` +
     `| Web APIs | ${stats.webApis.total} | ${stats.webApis.excluded} | ${stats.webApis.included} | ${stats.webApis.mapped} | ${stats.webApis.coverage} |\n` +
     `| JS Builtins | ${stats.jsBuiltins.total} | ${stats.jsBuiltins.excluded} | ${stats.jsBuiltins.included} | ${stats.jsBuiltins.mapped} | ${stats.jsBuiltins.coverage} |\n\n`;
 

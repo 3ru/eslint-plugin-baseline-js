@@ -16,16 +16,21 @@ Manual patterns live in `scripts/data/manual-descriptors.mjs` and declare their 
 
 The descriptor pipeline remains executable JavaScript on the supported Node versions. `pnpm typecheck` also checks its JSDoc contracts through `tsconfig.scripts.json`, including classifiers and manual mappings. Generated status overrides are checked as TypeScript. The large generated descriptor arrays retain `@ts-nocheck` because the 8,000+ element API array exceeds TypeScript's union complexity limit (TS2590); their producers are checked against the required-key `GeneratedDescriptor` contract and their emitted keys pass compatibility QA.
 
-## Mapping drift and issue automation
-- Workflow: `.github/workflows/mapping-drift.yml`
-  - When feature data or generator scripts change, the workflow compares web‑features coverage with our mappings.
-  - It outputs a drift report and automatically creates issues for any missing mappings.
-- Until we update the web‑features version, coverage is expected to be 100%, so no issues are opened.
+Built-in keys (`javascript.builtins.*`) are classified against TypeScript's library, which knows whether a member is static or belongs to an instance. TypeScript can lag behind web-features. A key it does not declare gets no generated descriptor and needs a manual row.
+
+## JavaScript key accounting
+A feature often groups keys with later dates than its headline. Optional chaining belongs to `object-object`, for example. `pnpm check:mapping` therefore works on keys, and CI fails when a Baseline target can exclude a `javascript.*` key that nothing reports. For each key it names, do one of these:
+
+- Detect it with a delegate in `src/baseline/mapping/syntax.ts` or a row in `scripts/data/manual-descriptors.mjs`, and add a use and a lookalike to `tests/syntax-keys.spec.ts` or `tests/builtin-constructors.spec.ts`.
+- Point it at the key that already reports the same source, in `REPORTED_AS` in `scripts/qa/javascript-keys.mjs`.
+- Give the reason that the rule cannot report it, in `UNDETECTED_KEYS` in the same file. The coverage page publishes these reasons.
+
+The check also fails when a reason no longer matches an undetected key. `.github/workflows/mapping-drift.yml` can open an issue for each feature with missing keys when you run it by hand.
 
 ## What to change (and when)
 - Do not manually add new feature IDs anywhere.
-- When the automation opens an issue for a missing mapping:
-  - JS syntax mapping: update `src/baseline/mapping/syntax.ts` to delegate to ESLint core or our internal rules as appropriate (prefer delegation).
+- When the key check or an issue names a missing mapping:
+  - JS syntax mapping: update `src/baseline/mapping/syntax.ts` to delegate to `eslint-plugin-es-x`, ESLint core or our internal rules as appropriate (prefer delegation). Name the compat key when its status differs from the feature's.
   - Web APIs / JS builtins: most coverage comes from generated descriptors. Only extend detection patterns if the issue demonstrates a gap or a false positive/negative.
 - Always add or update tests that reflect the mapping or detection change.
 
@@ -45,13 +50,14 @@ Classify new direct `api.Window.*` members in `scripts/data/classify-web-apis.mj
 - Type check: `pnpm typecheck`
 - Format check (Biome): `pnpm format:check`
 - Descriptor and compat-key consistency: `pnpm check:descriptor-compat`
+- Every JavaScript compat key is detected or explained: `pnpm check:mapping`
 - Generated data matches the checked-in files: `pnpm check:generated-data`
 - Coverage report (for docs): `pnpm gen:coverage`
 - Linter compatibility checks use a separate development package. See [conformance/README.md](../conformance/README.md) for npm-release measurements and local checkout diagnostics. The weekly and manual workflow measures both pinned and latest toolchains. These checks are separate from `pnpm test` and `pnpm typecheck`.
 
 ## Scope
-- Primary scope: JavaScript language features (`group: "javascript"`).
+- Primary scope: JavaScript language features (every feature with a `javascript.*` key).
 - Also supported: Web APIs (`api.*`) and JavaScript built‑ins (`javascript.*`) via generated descriptors.
-- Meta/umbrella features (e.g., `functions`, `javascript`) are non‑actionable and skipped by the orchestrator.
+- Umbrella features (e.g., `functions`, `object-object`) are reported through the keys that they group.
 
 Thanks again — by keeping feature data centralized in web‑features and leaning on automation, we avoid manual drift and preserve a clean contributor experience.

@@ -76,6 +76,9 @@ jobs:
       - name: Verify descriptor ↔ compat key integrity
         run: pnpm check:descriptor-compat
 
+      - name: Verify every JavaScript compat key is detected or explained
+        run: pnpm check:mapping
+
       - name: Verify generated data is committed
         run: pnpm check:generated-data
 
