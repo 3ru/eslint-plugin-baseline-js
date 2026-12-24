@@ -10,7 +10,7 @@ import noFunctionCallerArguments from "../rules/no-function-caller-arguments";
 import noMathSumPrecise from "../rules/no-math-sum-precise";
 import noTemporal from "../rules/no-temporal";
 import regexpFlag from "../rules/regexp-flag";
-import { unwrap } from "../util/ast";
+import { isOnlyTested, unwrap } from "../util/ast";
 import { createErasedCheck, isDeclarationFile } from "../util/erased-code";
 import { getTypedParserServices } from "../util/typed-parser-services";
 import { listResolverPlugins, registerSelfRules } from "../utils/delegate-resolver";
@@ -151,6 +151,7 @@ const rule: Rule.RuleModule = {
         report(report: Rule.ReportDescriptor) {
           if ("node" in report && plan.ignoresNodeType(report.node.type)) return;
           if ("node" in report && isErased(report.node as Node)) return;
+          if ("node" in report && isOnlyTested(report.node as Node)) return;
           pendingDelegates.push({ featureId, delegate, report });
         },
       };

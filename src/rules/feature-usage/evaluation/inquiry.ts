@@ -6,9 +6,11 @@ import { memoize, once } from "../memoize";
 import type { PlatformTypes } from "../platform-types";
 import { type Child, createSourceIndex, isTarget, wrapped } from "../source-index";
 import { Aliases } from "./aliases";
+import { Callers } from "./callers";
 import { type Evaluation, evaluate, nothing } from "./evaluate";
+import { Gaps } from "./gaps";
 import { find, type Group } from "./groups";
-import { maxRegionSize, maxSources, repeatsPerToken } from "./limits";
+import { maxAttempts, maxSources, maxStrangers } from "./limits";
 import type { Reads } from "./members";
 import { type Region, RegionBuilder } from "./region";
 
@@ -36,11 +38,14 @@ export interface Answer {
 
 /** Decides what a place reads. It runs the part of the file that can change the declared answer. */
 export interface Inquiry {
-  /** Whether some statement of the file spells the name to change or to supply a member. */
-  isNamed(name: string): boolean;
   /** Whether some statement can give an object another member under the name, also by a copy. */
   mayChange(name: string): boolean;
   answer(question: Question): Answer;
+  /**
+   * Whether the last of some reads finds what the program supplied. Each read has the object of the
+   * next one, and an object of the program can have the platform's member too.
+   */
+  isReplaced(path: readonly Question[]): boolean;
   /** How many values a spread gives, if every run agrees. */
   spreadLength(spread: SpreadElement): number | undefined;
 }
@@ -59,11 +64,10 @@ export function createInquiry(
 ): Inquiry {
   const index = createSourceIndex(sourceCode);
   const aliases = new Aliases(index);
+  const callers = new Callers(aliases, index, types);
+  const gaps = new Gaps(callers);
   /** The last evaluation for each group of a region. */
   const answered = new Map<Group, Answers>();
-  /** The nodes of the regions so far. */
-  const nodes = new Set<Node>();
-  let repeats = maxRegionSize + sourceCode.ast.tokens.length * repeatsPerToken;
   /** Expressions whose every value comes from outside. */
   const foreign = new Set<Node>();
   /** The members that some value in a copy has. */
@@ -179,8 +183,8 @@ export function createInquiry(
   /** Whether a statement of the file can change the member on an object of the group. */
   function isChanged(group: Group, name: string, hasSetter = false): boolean {
     const mayName = (keys: Group) => {
-      const { changed, strings, supplied } = find(keys);
-      return strings.has(name) || supplied.has(name) || changed.has(name);
+      const { changed, isComputed, strings, supplied } = find(keys);
+      return isComputed || strings.has(name) || supplied.has(name) || changed.has(name);
     };
     return group.isOpen || [...group.keys].some(mayName) || (group.changed.has(name) && !hasSetter);
   }
@@ -225,27 +229,96 @@ export function createInquiry(
     return isDirect || patched.length ? groups : [];
   }
 
+  /** Where the file changes the member on an object that may be the one in question. */
+  function strangersOf(group: Group, { name, types: declared }: Question): readonly Node[] {
+    const others = aliases.changedAt(name).filter((object) => {
+      if (aliases.valueAt(object) === find(group) || !aliases.isForeign(aliases.valueAt(object)))
+        return false;
+      const type = types.typeAt(object);
+      return !declared.length || declared.some((branch) => types.mayOverlap(type, () => branch));
+    });
+    return others.length && aliases.isShared(group) ? others : [];
+  }
+
   // Evaluations
 
-  function evaluationFor(groups: readonly Group[], name?: string): Evaluation {
+  function evaluationFor(
+    groups: readonly Group[],
+    question?: Question,
+    ...others: readonly string[]
+  ): Evaluation {
     const [first] = groups;
     if (!first || groups.some((group) => find(group).isCrowded)) return nothing;
+    const strangers = question?.object ? strangersOf(first, question) : [];
+    if (strangers.length > maxStrangers) return nothing;
+    const name = question?.name;
+    const names = [...(name === undefined ? [] : [name]), ...others];
     const known = answered.get(find(first));
-    const isKnown = groups.every((group) => known?.region.covers(group));
-    if (known && isKnown && (name === undefined || known.tracked.has(name)))
-      return known.evaluation;
-    const builder = new RegionBuilder(aliases, index, nodes, repeats);
-    const region = builder.build(groups);
-    repeats = builder.repeats;
-    if (!region) {
-      for (const group of groups) aliases.crowd(group);
-      return nothing;
+    const isKnown =
+      groups.every((group) => known?.region.covers(group, name)) &&
+      strangers.every((node) => known?.region.has(node));
+    if (known && isKnown && names.every((it) => known.tracked.has(it))) return known.evaluation;
+    for (let attempt = 0; attempt < maxAttempts; attempt++) {
+      const builder = new RegionBuilder(aliases, index, callers, gaps, members, question);
+      const region = builder.build(groups, strangers);
+      if (!region) break;
+      const tracked = new Set([...[...region.names].filter((it) => members.has(it)), ...names]);
+      const evaluation = evaluate(index, types, region, tracked);
+      // The run can ask about an object that turns out to be one of the region's.
+      if (!groups.every((group) => region.covers(group))) continue;
+      for (const group of builder.groups.keys())
+        if (region.covers(group)) answered.set(find(group), { region, tracked, evaluation });
+      return evaluation;
     }
-    const tracked = new Set([...region.names].filter((it) => members.has(it)));
-    if (name !== undefined) tracked.add(name);
-    const evaluation = evaluate(index, types, region, tracked);
-    for (const group of builder.groups.keys()) answered.set(group, { region, tracked, evaluation });
-    return evaluation;
+    for (const group of groups) aliases.crowd(group);
+    return nothing;
+  }
+
+  /**
+   * Answers a question, unless the code nests too deeply for the analysis. That must not end the
+   * lint run.
+   */
+  function guarded<Result>(ask: () => Result, otherwise: Result): Result {
+    try {
+      return ask();
+    } catch (error) {
+      if (error instanceof RangeError) return otherwise;
+      throw error;
+    }
+  }
+
+  function answer(question: Question): Answer | undefined {
+    const { name, site, types: declared } = question;
+    const reads = evaluationFor(decidingGroups(question), question).readsAt(site);
+    if (!reads) return;
+    const { described, kept, members: found, program } = reads;
+    const open = described ? declared.filter((branch) => !isSupplied(branch, reads, name)) : [];
+    return {
+      types: [
+        ...[...found].flatMap(({ type }) => types.branches(type)),
+        ...[...kept].flatMap(types.branches),
+        ...open,
+      ],
+      hasPlatformMember: described || found.size > 0 || kept.size > 0,
+      hasProgramMember: program,
+    };
+  }
+
+  function isReplaced(path: readonly Question[]): boolean {
+    const last = path[path.length - 1];
+    for (const question of path) {
+      if (!index.hasChange(question.name)) continue;
+      const evaluation = evaluationFor(decidingGroups(question), question, last.name);
+      const isPlatform = ({ platform }: Reads) =>
+        platform.has(true) || path.some(({ name }) => platform.has(name));
+      const found = evaluation.readsAt(last.site);
+      if (found && isPlatform(found)) return false;
+      // What an unknown object has depends on whose object it is.
+      const isUnknown = !found || found.unknown || found.platform.size > 0;
+      const decisive = isUnknown ? evaluation.readsAt(question.site) : found;
+      if (decisive && !isPlatform(decisive) && !decisive.unknown) return true;
+    }
+    return false;
   }
 
   /** Whether narrowing left only a copied type that always supplies the member. */
@@ -259,33 +332,22 @@ export function createInquiry(
   }
 
   return {
-    isNamed: (name) => index.hasChange(name),
     mayChange(name) {
       if (index.hasChange(name)) return true;
       copied ??= namesInCopies();
       return copied === "any" || copied.has(name);
     },
-    answer(question) {
-      const { name, site, types: declared } = question;
-      const reads = evaluationFor(decidingGroups(question), name).readsAt(site);
-      if (!reads) return { types: declared, hasPlatformMember: true, hasProgramMember: false };
-      const { described, kept, members: found, program } = reads;
-      const open = described ? declared.filter((branch) => !isSupplied(branch, reads, name)) : [];
-      return {
-        types: [
-          ...[...found].map(({ type }) => type),
-          ...[...kept].flatMap(types.branches),
-          ...open,
-        ],
-        hasPlatformMember: described || found.size > 0 || kept.size > 0,
-        hasProgramMember: program,
-      };
-    },
-    spreadLength(spread) {
-      const group = aliases.groupAt(spread.argument);
-      if (!group.parts.has("element")) return types.tupleLength(types.typeAt(spread.argument));
-      return evaluationFor([group]).spreadLength(spread);
-    },
+    answer: (question) =>
+      guarded(() => answer(question), undefined) ?? {
+        ...{ types: question.types, hasPlatformMember: true, hasProgramMember: false },
+      },
+    isReplaced: (path) => guarded(() => isReplaced(path), false),
+    spreadLength: (spread) =>
+      guarded(() => {
+        const group = aliases.groupAt(spread.argument);
+        if (!group.parts.has("element")) return types.tupleLength(types.typeAt(spread.argument));
+        return evaluationFor([group]).spreadLength(spread);
+      }, undefined),
   };
 }
 

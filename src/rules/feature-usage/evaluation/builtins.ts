@@ -1,11 +1,16 @@
 import type { Node } from "estree";
+import { copies } from "./copies";
+import { maxElements } from "./limits";
+import { listMethods } from "./lists";
 import type { Machine } from "./machine";
+import { mapMethods } from "./maps";
 import {
   AbstractObject,
   type Arguments,
   argumentsOf,
   type Descriptor,
   type Origin,
+  plain,
   type Slot,
   type Thing,
   type Value,
@@ -14,12 +19,18 @@ import {
   anyArguments,
   argument,
   callEach,
+  eachKey,
   keysIn,
   type Operation,
+  present,
   undefinedValue,
 } from "./operation";
-import { union, unseen } from "./state";
-import { webBuiltins } from "./web-builtins";
+import { truthOf } from "./operators";
+import { Cell, union, unseen } from "./state";
+import { textMethods } from "./texts";
+import { isVisibleFunction, webBuiltins } from "./web-builtins";
+
+const noType = () => undefined;
 
 function readDescriptor({ model }: Machine, value: Value, at: Node): Descriptor | undefined {
   const [source] = value;
@@ -46,99 +57,164 @@ function writeDescriptor(machine: Machine, slot: Slot, at: Node, role: string): 
 
 function defineProperty(onFailure: "throw" | "ignore"): Operation {
   return (machine, invocation) => {
-    const target = argument(invocation, 0, machine);
-    const descriptor = readDescriptor(machine, argument(invocation, 2, machine), invocation.at);
-    const keys = keysIn(argument(invocation, 1, machine));
-    if (!keys.length) {
-      machine.calls.callPlatform(invocation.args, invocation.at, true);
-      machine.model.each(target, machine.model.changeAny);
-    }
-    machine.model.each(keys, (key) => {
-      machine.model.each(target, (thing) => {
-        machine.model.define(thing, key, descriptor, onFailure);
-      });
-    });
-    return onFailure === "throw" ? target : [unseen];
+    const { model } = machine;
+    const [target, key, field] = [0, 1, 2].map((index) => argument(invocation, index, machine));
+    const objects = present(target);
+    const descriptor = readDescriptor(machine, field, invocation.at);
+    const defineAny = () => {
+      machine.calls.callUnseen(invocation.args, invocation.at);
+      const added = descriptor?.value ?? [unseen];
+      model.each(objects, (thing) => model.setAny(thing, added));
+    };
+    const define = (name: string) =>
+      model.each(objects, (thing) => model.define(thing, name, descriptor, onFailure));
+    eachKey(machine, keysIn(key), define, defineAny);
+    return onFailure === "throw" ? objects : [unseen];
   };
 }
 
 function defineAll(machine: Machine, target: Value, descriptors: Value, at: Node): void {
-  machine.model.each(descriptors, (source) => {
-    if (!(source instanceof AbstractObject)) return;
-    for (const key of [...source.properties.keys()]) {
-      const descriptor = readDescriptor(machine, machine.model.get(source, key, at), at);
-      machine.model.each(target, (thing) => machine.model.define(thing, key, descriptor));
-    }
+  const { model } = machine;
+  model.each(present(descriptors), (source) => {
+    const names = source instanceof AbstractObject ? model.namesOf(source, true) : undefined;
+    const define = (name: string) => {
+      const descriptor = readDescriptor(machine, model.get(source, name, at), at);
+      model.each(names?.isExact ? [true] : [true, false], (isDefined) => {
+        if (isDefined) model.each(target, (thing) => model.define(thing, name, descriptor));
+      });
+    };
+    const defineAny = () => model.each(target, (thing) => model.setAny(thing, [unseen]));
+    for (const key of names?.items ?? [[unseen]]) eachKey(machine, keysIn(key), define, defineAny);
   });
 }
 
 const defineProperties: Operation = (machine, invocation) => {
-  const target = argument(invocation, 0, machine);
+  const target = present(argument(invocation, 0, machine));
   defineAll(machine, target, argument(invocation, 1, machine), invocation.at);
   return target;
 };
 
-const getPrototypeOf: Operation = (machine, invocation) =>
-  union(
-    argument(invocation, 0, machine).map((thing) =>
-      thing instanceof AbstractObject ? machine.realm.prototypesOf(thing) : [unseen],
-    ),
-  );
+const getPrototypeOf: Operation = (machine, invocation) => {
+  const prototypesOf = (value: Value): Value =>
+    union(
+      value.map((thing) => {
+        if (!(thing instanceof AbstractObject)) return [unseen];
+        return thing.oneOf ? prototypesOf(thing.oneOf.holds) : machine.realm.prototypesOf(thing);
+      }),
+    );
+  return prototypesOf(argument(invocation, 0, machine));
+};
 
 const setPrototypeOf: Operation = (machine, invocation) => {
-  const target = argument(invocation, 0, machine);
+  const target = present(argument(invocation, 0, machine));
   const prototype = argument(invocation, 1, machine);
   machine.model.each(target, (thing) => machine.heap.setPrototype(thing, prototype));
   return target;
 };
 
 const getOwnPropertyDescriptor: Operation = (machine, invocation) => {
-  const [source] = argument(invocation, 0, machine);
-  const [key] = keysIn(argument(invocation, 1, machine));
-  if (!(source instanceof AbstractObject) || key === undefined)
-    return [machine.heap.typed(invocation.at)];
-  return union(
-    source
-      .slot(key)
-      .holds.map((slot, index) =>
-        slot === "absent" && source.origin.type
-          ? [machine.heap.typed(invocation.at)]
-          : writeDescriptor(machine, slot, invocation.at, `descriptor ${index}`),
+  const { at } = invocation;
+  const { heap, model } = machine;
+  const [sources, key] = [0, 1].map((index) => argument(invocation, index, machine));
+  const names = keysIn(key);
+  return model.collect(sources, (source) => {
+    if (!(source instanceof AbstractObject) || source.oneOf || names === "any")
+      return [heap.typed(at)];
+    const role = `descriptor ${sources.indexOf(source)}`;
+    return model.collect(names, (name) =>
+      union(
+        source.slot(name).holds.map((slot, index) => {
+          if (slot === "absent" && source.origin.type) return [heap.typed(at)];
+          return writeDescriptor(machine, slot, at, `${role} ${name} ${index}`);
+        }),
       ),
-  );
+    );
+  });
 };
 
 const getOwnPropertyDescriptors: Operation = (machine, invocation) => {
-  const [source] = argument(invocation, 0, machine);
-  const result = machine.heap.make(invocation.at, {});
-  if (!(source instanceof AbstractObject)) return [machine.heap.typed(invocation.at)];
-  for (const [key, { holds }] of source.properties) {
-    if (holds.length === 1 && typeof holds[0] === "object")
-      machine.model.define(result, key, {
-        value: writeDescriptor(machine, holds[0], invocation.at, key),
-        enumerable: true,
-      });
-  }
-  return [result];
+  const { at } = invocation;
+  const { heap, model } = machine;
+  const sources = argument(invocation, 0, machine);
+  return model.collect(sources, (source) => {
+    if (!(source instanceof AbstractObject) || source.oneOf) return [heap.typed(at)];
+    const role = `descriptors ${sources.indexOf(source)}`;
+    const result = heap.make(at, {}, role);
+    // A member that the source may lack has no single descriptor.
+    if (source.others.holds.some((slot) => slot !== "absent")) model.hide(result);
+    for (const [key, { holds }] of source.properties) {
+      const isListed = holds.some((slot) => typeof slot === "object");
+      const isKnown = holds.length === 1 && isListed;
+      if (
+        isKnown ||
+        (!isListed && holds.every((slot) => slot === "absent" || slot === "skipped"))
+      ) {
+        if (isKnown)
+          model.define(result, key, {
+            value: writeDescriptor(machine, holds[0], at, `${role} ${key}`),
+            enumerable: true,
+          });
+      } else model.define(result, key, { value: [unseen], enumerable: true });
+    }
+    return [result];
+  });
 };
 
-/** Lists the properties of an object whose every property is visible, as an array. */
+/** Lists the members of an object as an array. */
 function listProperties(
-  entryOf: (key: string, value: () => Value, machine: Machine, at: Node) => Value,
+  isAll: boolean,
+  entryOf: (key: Value, value: () => Value, machine: Machine, at: Node, index: number) => Value,
 ): Operation {
   return (machine, invocation) => {
     const { at } = invocation;
-    const [source] = argument(invocation, 0, machine);
-    if (!(source instanceof AbstractObject) || source.origin.type) return [machine.heap.typed(at)];
-    const keys = [...source.properties].filter(([, { holds }]) => !holds.includes("absent"));
-    const entries = keys.map(([key]) =>
-      entryOf(key, () => machine.model.get(source, key, at), machine, at),
-    );
-    return [machine.heap.makeArray(at, entries)];
+    const { heap, model } = machine;
+    return model.collect(argument(invocation, 0, machine), (source) => {
+      const names = source instanceof AbstractObject ? model.namesOf(source, isAll) : undefined;
+      if (!names) return [heap.typed(at)];
+      const read = ([key]: Value) =>
+        typeof key === "string" ? model.get(source, key, at) : model.getAny(source, at);
+      const entries = names.items.map((key, index) =>
+        entryOf(key, () => read(key), machine, at, index),
+      );
+      return [heap.makeList(at, entries, names.isExact)];
+    });
   };
 }
 
-const listKeys = listProperties((key) => [key]);
+const listKeys = listProperties(false, (key) => key);
+const listAllKeys = listProperties(true, (key) => key);
+
+/** Whether an object has a member of its own. */
+function hasOwn(target: Value, key: Value): Value {
+  const names = keysIn(key);
+  if (names === "any") return [unseen];
+  const answers = target.flatMap((object) =>
+    names.flatMap((name): Value => {
+      if (!(object instanceof AbstractObject)) return [unseen];
+      const { holds } = object.properties.get(name) ?? object.others;
+      const isOwn = holds.map((slot) => {
+        if (typeof slot === "object") return true;
+        return (slot === "absent" || slot === "skipped") && !object.origin.type ? false : unseen;
+      });
+      return object.oneOf ? [unseen] : isOwn;
+    }),
+  );
+  return [...new Set(answers)];
+}
+
+const fromEntries: Operation = (machine, invocation) => {
+  const { at } = invocation;
+  const { heap, model } = machine;
+  const object = heap.make(at, {});
+  const entries = machine.protocols.toList(argument(invocation, 0, machine), at);
+  const known = heap.visibleElements(entries);
+  for (const entry of known ?? [heap.itemsIn(entries, at)]) {
+    const [key, value] = [0, 1].map((index) => heap.elementAt(entry, index, at));
+    const define = (name: string) => model.write(object, name, value, plain);
+    eachKey(machine, known ? keysIn(key) : "any", define, () => model.setAny(object, value));
+  }
+  return [object];
+};
 
 const freeze: Operation = (machine, invocation) => {
   const target = argument(invocation, 0, machine);
@@ -169,82 +245,195 @@ const applyFunction: Operation = (machine, invocation) => {
 
 const bindFunction: Operation = (machine, invocation) => {
   const { self, args, at } = invocation;
+  const { calls, heap, outside, region } = machine;
   const bound = argument(invocation, 0, machine);
   return self.map((target): Thing => {
     if (!(target instanceof AbstractObject)) return unseen;
-    const { member } = target.origin;
-    return machine.heap.make(
-      at,
-      {
-        type: () => undefined,
-        member,
-        invoke: member
-          ? undefined
-          : (_self, given, site) => {
-              const values = [...args.values.slice(1), ...given.values];
-              return machine.calls.call(target, bound, { values, open: given.open }, site);
-            },
-      },
-      target,
-    );
+    const invoke: Origin["invoke"] = (_self, given, site) => {
+      const values = [...args.values.slice(1), ...given.values];
+      return calls.call(target, bound, { ...given, values }, site);
+    };
+    const made = heap.make(at, { type: noType, member: target.origin.member, invoke }, target);
+    // Who gets the function gets it with the values that it is bound to.
+    const closure = calls.closureOf(target);
+    if (closure && region.isInvolved(closure.node))
+      outside.admitCode(made, region.callerOf(closure.node), () => {
+        calls.call(made, [unseen], anyArguments, at);
+      });
+    return made;
   });
 };
 
-/** Queues the callbacks for the time when the promise settles. `catch` may never run its callback. */
-function reactWith(callbacksOf: (args: Arguments) => { always?: Value; maybe?: Value }): Operation {
+/** What a handler has no trap for goes to the target. */
+const createProxy: Operation = (machine, invocation) => {
+  const { at } = invocation;
+  const { calls, heap, identity, model, state } = machine;
+  const [target, handler] = [0, 1].map((index) => argument(invocation, index, machine));
+  const [holder] = handler;
+  const names = holder instanceof AbstractObject ? model.namesOf(holder, true) : undefined;
+  const type = () => machine.types.typeAt(at);
+  if (handler.length !== 1 || !names?.isExact) {
+    identity.lose(target);
+    calls.disclose(handler, at);
+    const proxy = heap.make(at, { type }, "proxy");
+    model.fill(proxy, unseen);
+    return [proxy];
+  }
+  const traps = new Set(names.items.flat());
+  if (!traps.size) return target;
+  const trap = (name: string, args: readonly Value[], site: Node): Value | undefined =>
+    traps.has(name)
+      ? callEach(
+          machine,
+          model.get(holder, name, site),
+          handler,
+          argumentsOf(target, ...args),
+          site,
+        )
+      : undefined;
+  const listOf = ({ open, rest = [unseen], values }: Arguments, site: Node): Value => [
+    heap.makeList(site, open ? [...values, rest] : values, !open, "arguments"),
+  ];
+  const [first] = target;
+  const isCall = traps.has("apply") || traps.has("construct");
+  const origin: Origin = {
+    type,
+    trap,
+    member: first instanceof AbstractObject && !isCall ? first.origin.member : undefined,
+    read: (key, receiver, site) => trap("get", [[key], receiver], site),
+    ...((traps.has("apply") || target.some(isVisibleFunction)) && {
+      invoke: (self: Value, args: Arguments, site: Node) =>
+        trap("apply", [self, listOf(args, site)], site) ??
+        callEach(machine, target, self, args, site),
+    }),
+    ...(traps.has("construct") && {
+      construct: (args: Arguments, site: Node) => {
+        const made = trap("construct", [listOf(args, site), target], site) ?? [];
+        // The region does not follow an object back into the trap.
+        calls.disclose(made, site);
+        return made;
+      },
+    }),
+  };
+  const proxy = heap.make(at, origin, "proxy");
+  proxy.oneOf ??= new Cell<Thing>([], proxy.exists);
+  state.write(proxy.oneOf, target);
+  identity.refer(proxy);
+  // No operation runs this trap, which can do anything with the target.
+  if (traps.has("defineProperty")) model.fill(proxy, unseen);
+  return [proxy];
+};
+
+interface Reactions {
+  readonly onFulfilled?: Value;
+  readonly onRejected?: Value;
+  /** Whether the new promise settles like the one before, whatever a callback returns. */
+  readonly isTransparent?: boolean;
+}
+
+/** Queues the callbacks for the time when the promise settles. */
+function reactWith(reactionsOf: (args: Arguments) => Reactions): Operation {
   return (machine, { self, args, at }) => {
-    const { always = [], maybe = [] } = callbacksOf(args);
-    const { promise, settle } = machine.jobs.makePromise(at);
-    machine.jobs.afterwards(self, (settled) => {
-      const given = settled.includes(unseen) ? anyArguments : argumentsOf(settled);
-      const results = [callEach(machine, always, undefinedValue, given, at)];
-      machine.model.each([true, false], (isRejected) => {
-        if (isRejected) results.push(callEach(machine, maybe, undefinedValue, anyArguments, at));
-      });
-      settle(union(results));
+    const { jobs, model, state } = machine;
+    const { onFulfilled = [], onRejected = [], isTransparent } = reactionsOf(args);
+    const { doubt, promise, reject, settle } = jobs.makePromise(at);
+    jobs.afterwards(self, () => {
+      const { result, isFulfilled, isRejected } = jobs.outcomeOf(self);
+      const results: Value[] = [];
+      const run = (callbacks: Value, given: Arguments) => {
+        const call = () => {
+          const returned = callEach(machine, callbacks, undefinedValue, given, at);
+          results.push(isTransparent || !callbacks.length ? result : returned);
+          return true;
+        };
+        state.attempt(call, reject, doubt);
+      };
+      if (isFulfilled !== false)
+        run(onFulfilled, result.every((it) => it === unseen) ? anyArguments : argumentsOf(result));
+      // Whether another promise rejects is not known.
+      if (isRejected !== false && onRejected.length)
+        model.each(isFulfilled === false ? [true] : [true, false], (isRun) => {
+          if (isRun) run(onRejected, anyArguments);
+        });
+      if (isRejected !== false && (isTransparent || !onRejected.length))
+        if (isRejected) reject();
+        else doubt();
+      if (!results.length || (isTransparent && isFulfilled === false)) return;
+      // `finally` waits for what its callback returns.
+      if (isTransparent) jobs.queue(2, () => settle(union(results)));
+      else settle(union(results));
     });
     return [promise];
   };
 }
 
-/** Calls the first argument with each element, in the specified order. */
-const visitElements =
-  (isDescending: boolean): Operation =>
-  (machine, invocation) => {
-    const { self, args, at } = invocation;
-    const elements = machine.heap.visibleElements(self);
-    if (!elements)
-      return machine.calls.callPlatform({ ...args, values: [self, ...args.values] }, at, true);
-    const callbacks = argument(invocation, 0, machine);
-    const visits = [...elements.entries()];
-    for (const [index, element] of isDescending ? visits.reverse() : visits)
-      callEach(machine, callbacks, undefinedValue, argumentsOf(element, [index], self), at);
-    return [machine.heap.typed(at)];
-  };
+/** Settles when every item of a list has, with a list of what they give, or like one that rejects. */
+const waitForAll: Operation = (machine, invocation) => {
+  const { at } = invocation;
+  const { heap, jobs } = machine;
+  const { doubt, promise, reject, settle } = jobs.makePromise(at);
+  const given = machine.protocols.toList(argument(invocation, 0, machine), at);
+  const known = heap.visibleElements(given);
+  const items = known ?? [heap.itemsIn(given, at)];
+  const results = new Map<number, Value>();
+  const settleAll = () =>
+    settle([
+      heap.makeList(
+        at,
+        items.map((_item, index) => results.get(index) ?? []),
+        !!known,
+      ),
+    ]);
+  for (const [index, item] of items.entries())
+    jobs.afterwards(item, () => {
+      const { result, isFulfilled, isRejected } = jobs.outcomeOf(item);
+      if (isRejected) reject();
+      else if (isRejected === undefined) doubt();
+      if (isFulfilled === false) return;
+      results.set(index, result);
+      if (results.size === items.length) settleAll();
+    });
+  if (!items.length) settleAll();
+  return [promise];
+};
 
 const integers = ["Int8", "Uint8", "Uint8Clamped", "Int16", "Uint16", "Int32", "Uint32"];
 const others = ["BigInt64", "BigUint64", "Float16", "Float32", "Float64"];
 const arrays = ["", ...integers, ...others].map((name) => `${name}Array`);
 
-/** `from` and `of` construct an instance of the class that they are called on. */
+/** Constructs an instance of the class that a static method is called on. */
 const constructSelf: Operation = (machine, { self, args, at }) =>
   union(self.map((thing) => machine.classes.construct(thing, args, at)));
 
-/** `push` stores its arguments and calls none of them. A list that may grow again is unknown. */
-const push: Operation = (machine, { self, args }) => {
-  const elements = machine.heap.visibleElements(self);
-  const [array] = self;
-  const isKnown = machine.state.certain && !args.open;
-  if (elements && array instanceof AbstractObject)
-    if (isKnown) machine.heap.append(array, elements, args.values);
-    else machine.heap.loseElements(array, args.values);
-  return [unseen];
+/** `of` makes a list of its arguments, or an instance of a class of the file. */
+const listArguments: Operation = (machine, { self, args, at }) => {
+  const isVisible = (it: Thing) => it instanceof AbstractObject && machine.classes.has(it);
+  if (self.some(isVisible)) return constructSelf(machine, { self, args, at });
+  return [machine.heap.makeList(at, [...args.values, args.rest ?? []], !args.open)];
 };
 
-const visitors = [
-  ...["every", "filter", "find", "findIndex", "findLast", "findLastIndex"],
-  ...["flatMap", "forEach", "map", "some"],
-];
+/** `from` lists what an iteration gives, or what a function makes of it. */
+const listItems: Operation = (machine, invocation) => {
+  const { args, at } = invocation;
+  const { heap, model, protocols } = machine;
+  const [given, mapper, self] = [0, 1, 2].map((index) => argument(invocation, index, machine));
+  const items = protocols.toList(given, at);
+  if (mapper.every((thing) => thing === undefined))
+    return constructSelf(machine, { ...invocation, args: { ...args, values: [items] } });
+  const [length, ...others] = heap.isListed(items)
+    ? []
+    : model.collect(items, (it) =>
+        it instanceof AbstractObject && !it.origin.type ? model.get(it, "length", at) : [],
+      );
+  const isLength = !others.length && typeof length === "number" && length <= maxElements;
+  const known =
+    heap.visibleElements(items) ??
+    (isLength ? Array.from({ length }, () => undefinedValue) : undefined);
+  const source = heap.makeList(at, known ?? [heap.itemsIn(items, at)], !!known, "source");
+  const map = listMethods["Array.prototype.map"];
+  const mapped = map(machine, { self: [source], args: argumentsOf(mapper, self), at });
+  return constructSelf(machine, { ...invocation, args: argumentsOf(mapped) });
+};
 
 /**
  * The operations that write members, move them, or run a callback at a specified time. Each has the
@@ -254,18 +443,26 @@ const visitors = [
 export const builtins: ReadonlyMap<string, Operation> = new Map(
   Object.entries<Operation>({
     ...Object.fromEntries(
-      arrays.flatMap((name) => [`${name}.from`, `${name}.of`]).map((name) => [name, constructSelf]),
+      arrays.flatMap((name) => [
+        [`${name}.from`, listItems],
+        [`${name}.of`, listArguments],
+      ]),
     ),
-    ...Object.fromEntries(
-      visitors.map((name) => [`Array.prototype.${name}`, visitElements(name.includes("Last"))]),
-    ),
-    "Array.prototype.push": push,
+    ...copies,
+    ...listMethods,
+    ...mapMethods,
+    ...textMethods,
     "Object.assign": (machine, invocation) => {
-      const target = argument(invocation, 0, machine);
-      machine.model.each(target, (thing) => {
+      const { args, at } = invocation;
+      const { model } = machine;
+      const target = present(argument(invocation, 0, machine));
+      model.each(target, (thing) => {
         if (!(thing instanceof AbstractObject)) return;
-        for (const source of invocation.args.values.slice(1))
-          machine.model.copy(thing, source, "set", invocation.at);
+        for (const source of args.values.slice(1)) model.copy(thing, source, "set", at);
+        if (!args.open) return;
+        model.each([true, false], (isGiven) => {
+          if (isGiven) model.copy(thing, args.rest ?? [unseen], "set", at);
+        });
       });
       return target;
     },
@@ -289,45 +486,57 @@ export const builtins: ReadonlyMap<string, Operation> = new Map(
     "Object.getOwnPropertyDescriptor": getOwnPropertyDescriptor,
     "Reflect.getOwnPropertyDescriptor": getOwnPropertyDescriptor,
     "Object.getOwnPropertyDescriptors": getOwnPropertyDescriptors,
-    "Object.getOwnPropertyNames": listKeys,
+    "Object.getOwnPropertyNames": listAllKeys,
     "Object.keys": listKeys,
-    "Reflect.ownKeys": listKeys,
-    "Object.values": listProperties((_key, value) => value()),
-    "Object.entries": listProperties((key, value, machine, at) => [
-      machine.heap.makeArray(at, [[key], value()], key),
+    "Reflect.ownKeys": listAllKeys,
+    "Object.values": listProperties(false, (_key, value) => value()),
+    "Object.entries": listProperties(false, (key, value, machine, at, index) => [
+      machine.heap.makeEntry(at, [key, value()], index),
     ]),
+    "Object.fromEntries": fromEntries,
+    "Object.hasOwn": (machine, invocation) =>
+      hasOwn(argument(invocation, 0, machine), argument(invocation, 1, machine)),
+    "Object.prototype.hasOwnProperty": (machine, invocation) =>
+      hasOwn(invocation.self, argument(invocation, 0, machine)),
     "Object.freeze": freeze,
     "Object.seal": preventExtensions,
     "Object.preventExtensions": preventExtensions,
     "Reflect.preventExtensions": preventExtensions,
     "Reflect.get": (machine, invocation) => {
       const { args, at } = invocation;
+      const { heap, model } = machine;
       const keys = keysIn(argument(invocation, 1, machine));
-      if (!keys.length) return [machine.heap.typed(at)];
-      const target = argument(invocation, 0, machine);
+      if (keys === "any") return [heap.typed(at)];
       return union(
-        target.flatMap((thing) =>
-          keys.map((key) => machine.model.get(thing, key, at, undefined, args.values[2])),
+        argument(invocation, 0, machine).flatMap((thing) =>
+          keys.map((key) => model.get(thing, key, at, undefined, args.values[2])),
         ),
       );
     },
     "Reflect.set": (machine, invocation) => {
-      machine.model.each(keysIn(argument(invocation, 1, machine)), (key) => {
-        machine.model.each(argument(invocation, 0, machine), (thing) => {
-          machine.model.set(thing, key, argument(invocation, 2, machine), invocation.at);
-        });
-      });
+      const { model } = machine;
+      const [target, key, value] = [0, 1, 2].map((index) => argument(invocation, index, machine));
+      model.each(present(target), (thing) =>
+        eachKey(
+          machine,
+          keysIn(key),
+          (name) => model.set(thing, name, value, invocation.at),
+          () => model.setAny(thing, value),
+        ),
+      );
       return [unseen];
     },
     "Reflect.deleteProperty": (machine, invocation) => {
-      const keys = keysIn(argument(invocation, 1, machine));
-      const target = argument(invocation, 0, machine);
-      if (!keys.length) machine.model.each(target, machine.model.changeAny);
-      machine.model.each(keys, (key) => {
-        machine.model.each(target, (thing) => {
-          machine.model.remove(thing, key);
-        });
-      });
+      const { model } = machine;
+      const [target, key] = [0, 1].map((index) => argument(invocation, index, machine));
+      model.each(present(target), (thing) =>
+        eachKey(
+          machine,
+          keysIn(key),
+          (name) => model.remove(thing, name, invocation.at),
+          () => model.removeAny(thing),
+        ),
+      );
       return [unseen];
     },
     "Reflect.apply": (machine, invocation) => {
@@ -355,49 +564,49 @@ export const builtins: ReadonlyMap<string, Operation> = new Map(
       settle(value);
       return [promise];
     },
-    "Promise.prototype.then": reactWith(({ values: [always, maybe] }) => ({ always, maybe })),
-    "Promise.prototype.catch": reactWith(({ values: [maybe] }) => ({ maybe })),
-    "Promise.prototype.finally": reactWith(({ values: [always] }) => ({ always })),
+    "Promise.all": waitForAll,
+    "Promise.reject": (machine, { at }) => {
+      const { promise, reject } = machine.jobs.makePromise(at);
+      reject();
+      return [promise];
+    },
+    "Promise.prototype.then": reactWith(({ values: [onFulfilled, onRejected] }) => ({
+      onFulfilled,
+      onRejected,
+    })),
+    "Promise.prototype.catch": reactWith(({ values: [onRejected] }) => ({ onRejected })),
+    "Promise.prototype.finally": reactWith(({ values: [callback] }) => ({
+      onFulfilled: callback,
+      onRejected: callback,
+      isTransparent: true,
+    })),
     toJSON: (machine, { self, at }) =>
       self.map((thing) => {
         const { type } = thing instanceof AbstractObject ? thing.origin : {};
         return machine.heap.make(at, { type, isSnapshot: true }, thing);
       }),
     Promise: (machine, invocation) => {
-      const { promise, settle } = machine.jobs.makePromise(invocation.at);
-      const invoke: Origin["invoke"] = (_self, { values: [result = undefinedValue] }) => {
-        settle(result);
-        return undefinedValue;
-      };
-      const settler = [
-        machine.heap.make(invocation.at, { type: () => undefined, invoke }, "settler"),
-      ];
+      const { at } = invocation;
+      const { doubt, makeSettlers, promise, reject } = machine.jobs.makePromise(at);
+      const args = argumentsOf(...makeSettlers());
       const executor = argument(invocation, 0, machine);
-      callEach(machine, executor, undefinedValue, argumentsOf(settler, settler), invocation.at);
+      const run = () => {
+        callEach(machine, executor, undefinedValue, args, at);
+        return true;
+      };
+      machine.state.attempt(run, reject, doubt);
       return [promise];
     },
-    Proxy: (machine, invocation) => {
-      const [target, handler] = [0, 1].map((index) => argument(invocation, index, machine));
-      const { at } = invocation;
-      const traps = handler.flatMap((thing) => machine.model.get(thing, "get", at));
-      const isVisible = traps.length > 0 && traps.every((trap) => trap instanceof AbstractObject);
-      const read: Origin["read"] = (key, receiver, site) =>
-        callEach(machine, traps, handler, argumentsOf(target, [key], receiver), site);
-      const proxy = machine.heap.make(
-        at,
-        { type: machine.heap.typed(at).origin.type, read: isVisible ? read : undefined },
-        "proxy",
-      );
-      machine.model.fill(proxy, unseen);
-      return [proxy];
-    },
+    Proxy: createProxy,
+    Boolean: (machine, invocation) =>
+      argument(invocation, 0, machine).map((thing) => truthOf(thing) ?? unseen),
+    Symbol: ({ heap }, { at }) => [heap.makeSymbol(at)],
     String: (machine, invocation) =>
       union(
         argument(invocation, 0, machine).map((thing): Value => {
           if (typeof thing === "symbol") return [unseen];
           if (!(thing instanceof AbstractObject)) return [String(thing)];
-          const convert = machine.model.get(thing, "toString", invocation.at);
-          return callEach(machine, convert, [thing], argumentsOf(), invocation.at);
+          return machine.protocols.toPrimitive([thing], "string", invocation.at);
         }),
       ),
     queueMicrotask: (machine, invocation) => {
@@ -429,9 +638,16 @@ export const namedWrites: ReadonlyMap<string, number> = new Map([
   ["Reflect.deleteProperty", 1],
 ]);
 
+/** The operations that leave the object that they get as it is. */
+export const readings: ReadonlySet<string> = new Set([
+  ...["Object.keys", "Object.values", "Object.entries", "Object.hasOwn", "Reflect.ownKeys"],
+  ...["Object.getOwnPropertyNames", "Object.getOwnPropertyDescriptor", "Object.getPrototypeOf"],
+  ...["Reflect.get", "Reflect.getOwnPropertyDescriptor", "Reflect.getPrototypeOf"],
+]);
+
 /** The operations after which any member may differ from what the declared type says. */
 export const openWrites: ReadonlySet<string> = new Set([
   ...["Object.create", "Object.defineProperties", "Object.getOwnPropertyDescriptors"],
   ...["Object.setPrototypeOf", "Reflect.setPrototypeOf", "Reflect.apply", "Reflect.construct"],
-  ...["Proxy", "toJSON"],
+  ...["Proxy", "toJSON", "JSON.stringify", "structuredClone", "Object.fromEntries"],
 ]);

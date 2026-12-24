@@ -19,6 +19,10 @@ import {
 export interface PlatformTypes {
   typeAt(node: Node): ts.Type | undefined;
   isAny(type: ts.Type | undefined): boolean;
+  /** Whether a value of the type can be `null` or `undefined`. */
+  isNullable(type: ts.Type | undefined): boolean;
+  /** The type of the elements that an array type names. */
+  elementOf(type: ts.Type | undefined): ts.Type | undefined;
   /** The key that a computed property of a well-known symbol type names. */
   symbolKey(property: Node): MemberKey | undefined;
   /** The keys that a computed property of a literal type names. */
@@ -38,12 +42,18 @@ export interface PlatformTypes {
   provesOwner(branch: ts.Type, key: MemberKey, iface: string): boolean;
   /** Whether the library declares a method, or an attribute with or without a setter. */
   kindOf(type: ts.Type, prop: string): "method" | "writable" | "readonly" | undefined;
-  /** What `Object.assign` copies from a value of the type. An optional member counts as missing. */
+  /** What `Object.assign` copies from a value of the type. */
   placementOf(type: ts.Type, prop: string): Placement;
   /** The type of the instances that a constructor type makes. */
   instanceOf(constructor: ts.Type | undefined): ts.Type | undefined;
+  isCallable(type: ts.Type): boolean;
   /** Whether a function type belongs to the platform. */
   isPlatformFunction(type: ts.Type | undefined): boolean;
+  /**
+   * Whether the types leave open that one object has both. A literal of the file has no type of its
+   * own, and it is never an instance of a library interface.
+   */
+  mayOverlap(type: ts.Type | undefined, other: (() => ts.Type | undefined) | undefined): boolean;
   /** The declarations of the classes in the program that a type names instances of. */
   classesOf(branch: ts.Type): readonly ts.Declaration[];
   declarationOf(node: Class): ts.Node | undefined;
@@ -52,6 +62,8 @@ export interface PlatformTypes {
   /** The names of all library interfaces of one branch, nearest first. None if the program declares a part. */
   interfacesOf(branch: ts.Type): readonly string[];
 }
+
+type Chain = readonly (ts.Symbol | undefined)[];
 
 interface NativeMember {
   readonly owner: ts.Type;
@@ -72,6 +84,8 @@ export const noTypes: PlatformTypes = {
   isAny: () => false,
   symbolKey: () => undefined,
   literalKeys: () => [],
+  isNullable: () => false,
+  elementOf: () => undefined,
   tupleLength: () => undefined,
   branches: () => [],
   membersOf: () => [],
@@ -82,7 +96,9 @@ export const noTypes: PlatformTypes = {
   kindOf: () => undefined,
   placementOf: () => undefined,
   instanceOf: () => undefined,
+  isCallable: () => false,
   isPlatformFunction: () => false,
+  mayOverlap: () => true,
   classesOf: () => [],
   declarationOf: () => undefined,
   prototypeChain: () => [],
@@ -269,6 +285,13 @@ export function createPlatformTypes(services: TypedParserServices, ast: Node): P
     return byOwner ? selectDescriptors(branch, key, byOwner) : [];
   }
 
+  /** The library interfaces of each branch, nearest first. */
+  function librarySymbolsOf(type: ts.Type | undefined): readonly Chain[] {
+    return (type ? branches(type) : [])
+      .map((branch) => prototypeChain(branch).map((it) => it.getSymbol()))
+      .filter((chain) => chain.length > 0);
+  }
+
   return {
     typeAt,
     isAny,
@@ -319,6 +342,11 @@ export function createPlatformTypes(services: TypedParserServices, ast: Node): P
       const isClosed = parts.length > 0 && parts.every((part) => part.isStringLiteral());
       return isClosed ? parts.map((part) => (part as ts.StringLiteralType).value) : [];
     },
+    isNullable: (type) => !!type && types.isNullable(type),
+    elementOf(type) {
+      if (type && checker.isArrayType(type))
+        return checker.getTypeArguments(type as ts.TypeReference)[0];
+    },
     tupleLength(type) {
       if (!type || !checker.isTupleType(type)) return;
       const length = propertyOf(type, "length");
@@ -348,8 +376,21 @@ export function createPlatformTypes(services: TypedParserServices, ast: Node): P
       const declaration = prototype?.getDeclarations()?.[0];
       return declaration && checker.getTypeOfSymbolAtLocation(prototype, declaration);
     },
+    isCallable: (type) => type.getCallSignatures().length > 0,
     isPlatformFunction: (type) =>
       !!type?.getSymbol()?.getDeclarations()?.every(isLibraryDeclaration),
+    mayOverlap(type, other) {
+      const chains = librarySymbolsOf(type);
+      if (!chains.length || !other) return !chains.length;
+      const others = librarySymbolsOf(other());
+      const extendsOneOf = ([own]: Chain, parents: readonly Chain[]) =>
+        parents.some((chain) => chain.includes(own));
+      return (
+        !others.length ||
+        chains.some((chain) => extendsOneOf(chain, others)) ||
+        others.some((chain) => extendsOneOf(chain, chains))
+      );
+    },
     classesOf: (branch) =>
       programParts(branch).flatMap(({ symbol }) => symbol.valueDeclaration ?? []),
     declarationOf: (node) => esTreeNodeToTSNodeMap.get(node),

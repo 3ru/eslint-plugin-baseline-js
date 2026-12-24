@@ -1,12 +1,25 @@
 import type { Scope, SourceCode } from "eslint";
 import type { Class, Identifier, Node } from "estree";
-import { accessOf, getStaticPropertyName, isTypeSyntax, unwrap } from "../../util/ast";
+import {
+  accessOf,
+  getGlobalPath,
+  getStaticPropertyName,
+  isTypeSyntax,
+  unwrap,
+} from "../../util/ast";
 import { maxUses } from "./evaluation/limits";
-import { enclosingFunction, type FunctionNode, isClass } from "./evaluation/syntax";
-import { entryOf, memoize } from "./memoize";
+import { enclosingFunction, type FunctionNode, isClass, isFunction } from "./evaluation/syntax";
+import { entryOf, memoize, once } from "./memoize";
 
 export type Child = Node & { readonly parent: Child };
 type Range = readonly [number, number];
+
+export interface ThrowingCall {
+  readonly call: Child;
+  readonly statement: Child;
+  /** Whether every call throws, because the `throw` stands in no other statement. */
+  readonly isCertain: boolean;
+}
 
 /**
  * Finds the places in a file that name something. It looks names up in the tokens and visits only
@@ -21,20 +34,24 @@ export interface SourceIndex {
   hasChange(name: string): boolean;
   /** Whether more places spell the name than an evaluation can follow. */
   isCommon(name: string): boolean;
-  /** The nodes at the tokens with a text inside a node. */
-  nodesWithin(node: Node, text: string): readonly Child[];
+  /** The nodes at the tokens with a text inside a node or another stretch of the file. */
+  nodesWithin(code: Pick<Node, "range">, text: string): readonly Child[];
   /** Those that belong to a function, or to the file, and not to a function inside it. */
   nodesOwnedBy(owner: Node, text: string): readonly Child[];
+  /** The calls in a function, or in the file, of functions that have a `throw`. */
+  throwsIn(owner: Node): readonly ThrowingCall[];
   countTokens(range: Range | undefined, text: string): number;
   classes(): readonly Class[];
   /** What spreads, rest patterns and `Object.assign` copy from. Null if the file passes it on. */
   copies(): readonly (Node | null)[];
   /** The variable that the file defines under a name. */
   variableOf(node: Identifier): Scope.Variable | undefined;
-  /** The places that give a variable another value, or change an object that its declaration shows. */
+  /** The places that give a variable another value than its declaration. */
   changesTo(variable: Scope.Variable): readonly Child[];
   /** The variables that name a function or a class. A class has one inside and one outside. */
   namesOf(node: FunctionNode | Class): readonly Scope.Variable[];
+  /** The function or the class that an expression certainly names. */
+  definitionOf(expression: Node): FunctionNode | Class | undefined;
   /** The name that a member, a property or a class member gives. Null if only a run can tell. */
   keyOf(node: Node): string | null;
 }
@@ -102,6 +119,8 @@ export function createSourceIndex(sourceCode: SourceCode): SourceIndex {
   }
 
   function isGlobal(name: string): boolean {
+    // The file does not declare this name, although a scope has it.
+    if (name === "arguments") return true;
     const { through = [], set } = sourceCode.scopeManager.globalScope ?? {};
     globals ??= new Set(through.map(({ identifier }) => (identifier as Identifier).name));
     return globals.has(name) || set?.get(name)?.defs.length === 0;
@@ -143,12 +162,44 @@ export function createSourceIndex(sourceCode: SourceCode): SourceIndex {
     return owned;
   });
 
+  const throwingCalls = once((): ReadonlyMap<Node, readonly ThrowingCall[]> => {
+    const owned = new Map<Node, ThrowingCall[]>();
+    for (const [thrower, statements] of ownedNodes("throw"))
+      for (const { references } of isFunction(thrower) ? namesOf(thrower) : [])
+        for (const { identifier } of references) {
+          const callee = wrapped(identifier as Child);
+          const call = callee.parent;
+          if (call.type !== "CallExpression" || call.callee !== callee) continue;
+          const owner = enclosingFunction(call) ?? ast;
+          for (const statement of statements)
+            entryOf(owned, owner, (): ThrowingCall[] => []).push({
+              ...{ call, statement },
+              isCertain: statement.parent.parent === thrower,
+            });
+        }
+    return owned;
+  });
+
+  const namesOf = (node: FunctionNode | Class): readonly Scope.Variable[] =>
+    sourceCode.scopeManager
+      .getDeclaredVariables(node)
+      .filter(({ defs }) => defs.some((definition) => definition.type !== "Parameter"));
+
   function keyOf(node: Node): string | null {
     const key = "key" in node ? node.key : "property" in node ? node.property : null;
     if (!key) return null;
     if (key.type === "PrivateIdentifier") return `#${key.name}`;
-    return getStaticPropertyName(key, "computed" in node && node.computed, sourceCode);
+    const isComputed = "computed" in node && node.computed;
+    return (
+      getStaticPropertyName(key, isComputed, sourceCode) ?? (isComputed ? symbolOf(key) : null)
+    );
   }
+
+  /** The name that the data gives to a well-known symbol. */
+  const symbolOf = memoize((key: Node): string | null => {
+    const [owner, name, ...others] = getGlobalPath(key, sourceCode)?.names ?? [];
+    return owner === "Symbol" && name && !others.length ? `@@${name}` : null;
+  });
 
   const variableOf = memoize((node: Identifier): Scope.Variable | undefined => {
     for (let scope: Scope.Scope | null = sourceCode.getScope(node); scope; scope = scope.upper) {
@@ -161,7 +212,7 @@ export function createSourceIndex(sourceCode: SourceCode): SourceIndex {
 
   /** The nodes that spell a name at a position: a member or a property instead of its key. */
   function sitesAt(position: number, name: string): readonly Child[] {
-    const node = nodeAt(position);
+    const node = isSymbol(name) ? nodeAt(position)?.parent : nodeAt(position);
     if (!node) return [];
     const { parent } = node;
     const isKey =
@@ -173,6 +224,7 @@ export function createSourceIndex(sourceCode: SourceCode): SourceIndex {
       const isGlobal = value && value.type === "Identifier" && !variableOf(value);
       return isGlobal ? [parent, value] : [parent];
     }
+    if (isSymbol(name)) return [];
     if (node.type === "Literal" || node.type === "TemplateElement") return [node];
     const isGlobal = node.type === "Identifier" && !/^JSX|Specifier$/.test(parent.type);
     return isGlobal && !variableOf(node) ? [node] : [];
@@ -219,6 +271,8 @@ export function createSourceIndex(sourceCode: SourceCode): SourceIndex {
     return [...patterns, ...calls];
   }
 
+  const changesOf = memoize((name: string): readonly Child[] => [...changesAt(name)]);
+
   let classList: readonly Class[] | undefined;
   return {
     sourceCode,
@@ -228,7 +282,7 @@ export function createSourceIndex(sourceCode: SourceCode): SourceIndex {
       ),
     ),
     isCommon: (name) => positionsOf(textOf(name)).length > maxUses,
-    changesOf: memoize((name: string) => [...changesAt(name)]),
+    changesOf,
     hasChange: memoize((name: string) => {
       for (const _site of changesAt(name)) return true;
       return false;
@@ -236,23 +290,30 @@ export function createSourceIndex(sourceCode: SourceCode): SourceIndex {
     countTokens: (range, text) => (range ? positionsIn(range, text).length : 0),
     nodesWithin: (owner, text) => nodesOf(positionsIn(owner.range ?? [0, 0], text)),
     nodesOwnedBy: (owner, text) => ownedNodes(text).get(owner) ?? [],
+    throwsIn: (owner) => throwingCalls().get(owner) ?? [],
     classes() {
       classList ??= nodesOf(positionsOf("class")).flatMap((node) => (isClass(node) ? [node] : []));
       return classList;
     },
     variableOf,
-    changesTo: memoize(({ defs: [definition], references }: Scope.Variable) => {
-      const value = definition?.type === "Variable" && definition.node.init;
-      const isVisible = !!value && /^(?:Array|Object)Expression$/.test(unwrap(value).type);
-      return references.flatMap(({ identifier, init }) => {
-        const node = identifier as Child;
-        return !init && (isTarget(node) || (isVisible && mayMutate(node))) ? [node] : [];
-      });
-    }),
-    namesOf: (node) =>
-      sourceCode.scopeManager
-        .getDeclaredVariables(node)
-        .filter(({ defs }) => defs.some((definition) => definition.type !== "Parameter")),
+    changesTo: memoize(({ references }: Scope.Variable) =>
+      references.flatMap(({ identifier, init }) =>
+        !init && isTarget(identifier as Child) ? [identifier as Child] : [],
+      ),
+    ),
+    namesOf,
+    definitionOf(expression) {
+      const node = unwrap(expression);
+      if (isFunction(node) || isClass(node)) return node;
+      const variable = node.type === "Identifier" ? variableOf(node) : undefined;
+      if (variable?.defs.length !== 1 || variable.references.some((it) => it.isWrite() && !it.init))
+        return;
+      const [definition] = variable.defs;
+      if (definition.type === "Parameter") return;
+      const value = definition.type === "Variable" ? definition.node.init : definition.node;
+      const made = value && unwrap(value);
+      return made && (isFunction(made) || isClass(made)) ? made : undefined;
+    },
     keyOf,
     copies: findCopies,
   };
@@ -260,7 +321,12 @@ export function createSourceIndex(sourceCode: SourceCode): SourceIndex {
 
 /** The text of the token that spells a name. A private name has no token with its `#`. */
 function textOf(name: string): string {
+  if (isSymbol(name)) return name.slice(2);
   return name[0] === "#" ? name.slice(1) : name;
+}
+
+function isSymbol(name: string): boolean {
+  return name.startsWith("@@");
 }
 
 /** The tokens of each text as a chain, which costs no list for a text that nothing asks for. */
@@ -303,19 +369,6 @@ export function wrapped(node: Child): Child {
   let outer = node;
   while (outer.parent && unwrap(outer.parent) !== outer.parent) outer = outer.parent;
   return outer;
-}
-
-/** Whether the use of a variable can change the members of the object that it holds. */
-function mayMutate(identifier: Child): boolean {
-  const node = wrapped(identifier);
-  const { parent } = node;
-  if (parent.type !== "MemberExpression" || parent.object !== node)
-    return !/^(?:VariableDeclarator|Binary|Unary|Template|If|Conditional|ForOf|Spread)/.test(
-      parent.type,
-    );
-  const member = wrapped(parent as Child);
-  const isCalled = member.parent.type === "CallExpression" && member.parent.callee === member;
-  return isTarget(member) || isCalled || member.parent.type === "UnaryExpression";
 }
 
 /** Whether a statement assigns to the expression, alone or as a part of a pattern. */

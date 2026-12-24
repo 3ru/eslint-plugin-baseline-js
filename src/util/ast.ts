@@ -86,6 +86,9 @@ export function accessOf(node: Node): Access {
     case "ArrayPattern":
     case "RestElement":
       return "write";
+    case "MemberExpression":
+      // The name of a member stands for the member.
+      return parent.property === node && !parent.computed ? accessOf(parent) : "read";
     case "Property":
       return parent.value === node && parent.parent.type === "ObjectPattern" ? "write" : "read";
     default:
@@ -93,10 +96,16 @@ export function accessOf(node: Node): Access {
   }
 }
 
-/** Whether the place needs the member. An assignment needs a setter, and a check needs nothing. */
-export function isMemberUse(node: Node, hasSetter: () => boolean): boolean {
+/** Whether `delete` or `typeof` gets the variable or the member itself, which needs nothing. */
+export function isOnlyTested(node: Node): boolean {
+  if (node.type !== "Identifier" && node.type !== "MemberExpression") return false;
   const access = accessOf(node);
-  return access === "write" ? hasSetter() : access !== "delete" && access !== "typeof";
+  return access === "delete" || access === "typeof";
+}
+
+/** Whether the place needs the member. An assignment needs a setter. */
+export function isMemberUse(node: Node, hasSetter: () => boolean): boolean {
+  return accessOf(node) === "write" ? hasSetter() : !isOnlyTested(node);
 }
 
 /** The TypeScript syntax that becomes JavaScript. The rest describes types. */

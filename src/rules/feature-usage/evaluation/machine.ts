@@ -7,15 +7,22 @@ import { Calls } from "./calls";
 import { Classes } from "./classes";
 import { Expressions } from "./expressions";
 import { Frames } from "./frames";
+import { Generators } from "./generators";
 import { Heap } from "./heap";
+import { Identity } from "./identity";
 import { Jobs } from "./jobs";
 import { maxNesting, maxSteps } from "./limits";
+import { Listeners } from "./listeners";
 import { Members } from "./members";
 import { createObjectModel, type ObjectModel } from "./objects";
+import { Outside } from "./outside";
+import { Passes } from "./passes";
+import { Protocols } from "./protocols";
 import { createRealm } from "./realm";
 import type { Region } from "./region";
 import { State } from "./state";
 import { Statements } from "./statements";
+import { Tasks } from "./tasks";
 import { createDocumentState } from "./web-builtins";
 
 export class OutOfSteps extends Error {}
@@ -34,13 +41,20 @@ export class Machine {
   readonly frames: Frames;
   readonly sourceCode: SourceCode;
   readonly heap: Heap;
+  readonly identity: Identity;
   readonly members: Members;
   readonly bindings: Bindings;
   readonly calls: Calls;
   readonly classes: Classes;
   readonly jobs: Jobs;
+  readonly listeners: Listeners;
+  readonly outside: Outside;
+  readonly protocols: Protocols;
+  readonly generators: Generators;
   readonly expressions: Expressions;
   readonly statements: Statements;
+  readonly tasks: Tasks;
+  readonly passes: Passes;
 
   private steps = maxSteps;
   /** How many expressions and statements are under way. */
@@ -57,24 +71,34 @@ export class Machine {
     this.state = new State(this.spend);
     this.frames = new Frames(this);
     this.heap = new Heap(this);
+    this.identity = new Identity(this);
     this.members = new Members(this);
     this.bindings = new Bindings(this);
     this.calls = new Calls(this);
     this.classes = new Classes(this);
     this.jobs = new Jobs(this);
+    this.listeners = new Listeners(this);
+    this.outside = new Outside(this);
+    this.protocols = new Protocols(this);
+    this.generators = new Generators(this);
     this.expressions = new Expressions(this);
     this.statements = new Statements(this);
+    this.tasks = new Tasks(this);
+    this.passes = new Passes(this);
     this.realm = createRealm(
       types,
       tracked,
       {
-        adopt: (object) => this.heap.adopt(object),
-        beforeWrite: (target) => this.heap.beforeWrite(target),
+        adopt: (...object) => this.heap.adopt(...object),
       },
+      this.identity,
       (type) => this.classes.prototypeOf(type),
     );
-    this.model = createObjectModel(this.state, this.realm, (callee, self, args, at) =>
-      this.calls.call(callee, self, args, at),
+    this.model = createObjectModel(
+      this.state,
+      this.realm,
+      this.identity,
+      (callee, self, args, at) => this.calls.call(callee, self, args, at),
     );
   }
 
@@ -84,14 +108,16 @@ export class Machine {
   };
 
   /**
-   * Notes that code of the region did not run. It may have written every object and variable that it
-   * reaches, and the declared types answer for what it reads.
+   * Notes that a part of the region did not run. The declared types answer for what it reads, and
+   * what it may write is unknown from here on.
    */
-  giveUp(code: Node): void {
-    this.members.skip(code);
-    if (!this.region.mayChange(code)) return;
-    this.heap.forget("hidden");
-    this.bindings.forget();
+  giveUp(part: Node): void {
+    const { code, leavesFile, restored } = this.region.effectsOf(part);
+    for (const node of code) this.members.skip(node);
+    if (restored === "any") this.heap.forget("now");
+    else for (const name of restored) this.heap.mayRestore(name);
+    this.bindings.forget(code);
+    if (leavesFile) this.outside.run();
   }
 
   /** Starts an expression or a statement, unless too many enclose it. */

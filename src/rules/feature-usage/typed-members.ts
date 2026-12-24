@@ -114,10 +114,15 @@ export function createMemberResolver(
       described = membersOf(branches, key);
     }
     if (!isMemberUse(node, () => !isReplacement(branches, key))) return [];
-    // Values matter only if the receiver's type leads to a member that the target can report.
+    // Values matter only if the receiver's type leads to a member that the target can report. An
+    // intersection can hide the member of one part behind that of another.
     const isRelated =
       described.length > 0 ||
-      branches.some((branch) => types.namesOf(branch, key).some(isReportable));
+      branches.some(
+        (branch) =>
+          types.namesOf(branch, key).some(isReportable) ||
+          (branch.isIntersection() && membersOf(branch.types, key).length > 0),
+      );
     return isRelated ? membersOf(holdersAt(node, receiver, branches, key), key) : described;
   }
 
@@ -162,17 +167,12 @@ export function createMemberResolver(
       return holdersAt(member, member.object, branches, { prop }).map(types.interfacesOf);
     },
     isReplaced: (reads) =>
-      reads.some((site) => {
-        const name = nameOf(site);
-        if (name === null || !inquiry.isNamed(name)) return false;
-        const { hasPlatformMember } = inquiry.answer({
-          site,
-          object: objectOf(site),
-          name,
-          types: [],
-        });
-        return !hasPlatformMember;
-      }),
+      inquiry.isReplaced(
+        reads.flatMap((site) => {
+          const name = nameOf(site);
+          return name === null ? [] : [{ site, object: objectOf(site), name, types: [] }];
+        }),
+      ),
     spreadLength: (spread) => inquiry.spreadLength(spread),
   };
 }

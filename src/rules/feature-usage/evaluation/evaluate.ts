@@ -4,10 +4,9 @@ import type { Child, SourceIndex } from "../source-index";
 import type { Context } from "./frames";
 import { Machine } from "./machine";
 import type { Reads } from "./members";
-import type { AbstractObject, Value } from "./objects";
 import { anyArguments } from "./operation";
 import type { Region } from "./region";
-import { type Path, unseen } from "./state";
+import { unseen } from "./state";
 import { enclosingFunction, type FunctionNode } from "./syntax";
 
 export interface Evaluation {
@@ -34,10 +33,13 @@ export function evaluate(
 ): Evaluation {
   const machine = new Machine(index, types, region, tracked);
   try {
+    // Other files run once the module has run, and so before a function that they call.
+    const isLate = region.root.type !== "Program";
+    if (isLate) machine.heap.publish();
     const roots = runRoot(machine);
     machine.jobs.run();
-    runEntries(machine, roots);
-    machine.calls.settle();
+    if (!isLate) machine.heap.publish();
+    machine.outside.finish(roots);
   } catch {
     return nothing;
   }
@@ -53,10 +55,11 @@ function runRoot({
   frames,
   region: { isClosed, root },
   sourceCode,
+  state,
   statements,
-}: Machine): Path[] {
+}: Machine): readonly (() => void)[] {
   if (root.type === "Program") {
-    statements.complete(() => statements.runBody(root));
+    statements.complete(() => statements.runAll(root));
     return [];
   }
   const outer: FunctionNode[] = [];
@@ -70,38 +73,8 @@ function runRoot({
   const { current } = frames;
   const run = () => {
     calls.invoke(root, current, context, anyArguments, root);
-    return true;
   };
-  run();
+  state.turn(run);
   // Another run finds the same state, unless something outlives the first one.
   return isClosed ? [] : [run];
-}
-
-/** Runs every function and class that code outside the region can reach, in any order. */
-function runEntries(machine: Machine, roots: readonly Path[]): void {
-  const { calls, classes, jobs, model, state, statements } = machine;
-  for (const value of statements.exportedValues()) calls.expose(value);
-  const instances = new Map<AbstractObject, Value>();
-  const entries = new Map<AbstractObject, Path>();
-  state.repeat(() => {
-    for (const [constructor, { node, prototype }] of classes.entries()) {
-      if (instances.has(prototype)) continue;
-      const instance = model.collect([true, false], (isMade) =>
-        isMade ? classes.construct(constructor, anyArguments, node) : [],
-      );
-      instances.set(prototype, instance);
-    }
-    for (const [method, { node, home }] of calls.entries()) {
-      const self = (home && instances.get(home)) ?? [home ?? unseen];
-      entries.set(method, () => {
-        calls.call(method, self, anyArguments, node);
-        return true;
-      });
-    }
-    return [...roots, ...entries.values()].map((enter) => () => {
-      enter();
-      jobs.run();
-      return true;
-    });
-  });
 }

@@ -8,7 +8,7 @@ import { isGlobalBaseNotShadowed, unwrap } from "../../util/ast";
 // - Expand coverage to key namespaces (PlainDate, ZonedDateTime, Duration, etc.).
 
 function isMemberOfTemporal(context: Rule.RuleContext, node: MemberExpression): boolean {
-  return !node.computed && isGlobalBaseNotShadowed(context, node.object, "Temporal");
+  return isGlobalBaseNotShadowed(context, node.object, "Temporal");
 }
 
 /** Whether the rule reports the namespace in a path such as `Temporal.Duration.prototype.add`. */

@@ -19,7 +19,7 @@ describe("accounting for JavaScript compatibility keys", () => {
 
   beforeAll(async () => {
     accounts = await accountForJavaScriptKeys(features);
-  }, 60_000);
+  });
 
   function keysOf(problems: ReturnType<typeof findProblems>) {
     return { ...problems, missing: problems.missing.map(({ key }) => key) };
@@ -75,7 +75,7 @@ describe("reports that a use must have", () => {
       { ...use, target: 9999 },
     ];
     expect(await findMissingReports(expected)).toEqual(expected.slice(2));
-  }, 60_000);
+  });
 
   it("rejects a program that does not parse", async () => {
     const use = { featureId: "array-at", code: "[1].at(", target: 1900 };

@@ -290,7 +290,7 @@ const alphaStatements: ReadonlyArray<readonly [string, ("described" | "declared"
   ["declare const mixed: HTMLInputElement & CanvasRenderingContext2DSettings;"],
   ["mixed.alpha;", "declared"],
   // The native setter takes the copied value.
-  ["Object.assign(element, settings).alpha;", "declared"],
+  ["Object.assign(element, settings).alpha;", "described"],
   ["(element as HTMLInputElement & { alpha: boolean }).alpha;", "described"],
   ["declare global { interface ImageBitmapOptions { alpha?: boolean; } }"],
   ["declare const augmented: HTMLInputElement & ImageBitmapOptions;"],

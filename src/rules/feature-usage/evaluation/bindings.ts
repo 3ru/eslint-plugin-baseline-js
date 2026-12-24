@@ -1,16 +1,32 @@
 import type { Scope } from "eslint";
-import type { Identifier, Node } from "estree";
+import type { AssignmentPattern, Identifier, Node } from "estree";
 import { unwrap } from "../../../util/ast";
+import { entryOf } from "../memoize";
 import type { Child } from "../source-index";
+import { isIn } from "./effects";
+import type { Memory } from "./frames";
 import type { Machine } from "./machine";
 import { AbstractObject, type Arguments, type Thing, type Value } from "./objects";
-import { Cell, union, unseen } from "./state";
-import { type FunctionNode, isAmbient, parametersOf } from "./syntax";
+import { eachKey, type Keys, present } from "./operation";
+import { truthOf } from "./operators";
+import { Cell, Condition, union, unseen } from "./state";
+import { definitionOf, type FunctionNode, isAmbient, parametersOf } from "./syntax";
+
+/** The global names that no program can give another value. */
+const constants: ReadonlyMap<string, undefined | number> = new Map([
+  ["undefined", undefined],
+  ["NaN", Number.NaN],
+  ["Infinity", Number.POSITIVE_INFINITY],
+]);
 
 /** Owns what each variable holds. */
 export class Bindings {
   /** The variables that a statement can write again. */
-  private readonly changeable = new Set<Cell<Thing>>();
+  private readonly changeable = new Map<Cell<Thing>, Scope.Variable>();
+  private readonly conditions = new Map<Cell<Thing>, Condition>();
+  /** Everything that is not a constant. An `eval` can write it. */
+  private readonly assignable = new Set<Cell<Thing>>();
+  private hasEval = false;
 
   constructor(private readonly machine: Machine) {}
 
@@ -20,30 +36,81 @@ export class Bindings {
     );
   }
 
-  /** Makes every variable unknown that a statement can write again. */
-  forget(): void {
-    for (const cell of this.changeable) this.machine.state.write(cell, [unseen]);
+  /** Makes every variable unknown that some code can write. */
+  forget(code: readonly Node[]): void {
+    for (const [cell, { references }] of this.changeable)
+      if (references.some((it) => it.isWrite() && isIn(code, it.identifier as Node)))
+        this.write(cell, [unseen]);
+  }
+
+  private write(cell: Cell<Thing>, value: Value): void {
+    const { state } = this.machine;
+    const condition = this.conditions.get(cell);
+    if (condition) state.write(condition, [true, false]);
+    state.write(cell, value);
+  }
+
+  /** The cell of a variable whose tests tell something about each other. */
+  private testedCellOf(node: Node): Cell<Thing> | undefined {
+    const variable = node.type === "Identifier" ? this.machine.index.variableOf(node) : undefined;
+    const cell = variable && this.cellOf(variable);
+    return cell?.isOpen ? undefined : cell;
+  }
+
+  /** The truth value that an earlier test of a variable showed. */
+  truthOf(node: Node): boolean | undefined {
+    const cell = this.testedCellOf(node);
+    const [isTrue, ...others] = (cell && this.conditions.get(cell)?.holds) ?? [];
+    return others.length ? undefined : isTrue;
+  }
+
+  /** Runs the rest of the path for one truth value of a variable. */
+  assume(node: Node, isTrue: boolean): void {
+    const cell = this.testedCellOf(node);
+    if (!cell) return;
+    const condition = entryOf(this.conditions, cell, () => new Condition());
+    this.machine.state.assume(condition, isTrue);
+  }
+
+  /** Notes that an `eval` may have written every variable. */
+  expose(): void {
+    this.hasEval = true;
+    for (const cell of this.assignable) this.write(cell, union([cell.holds, [unseen]]));
   }
 
   /** What a variable holds in the current activation, or in the outer one that has the variable. */
   cellOf(variable: Scope.Variable): Cell<Thing> {
     const { frames } = this.machine;
-    const { variableScope } = variable.scope;
-    let owner = frames.current;
-    while (owner.scope !== variableScope && owner.parent) owner = owner.parent;
+    const owner = frames.ownerOf(variable);
     const known = owner.memory.variables.get(variable);
     if (known) return known;
-    const cell = new Cell<Thing>([]);
-    owner.memory.variables.set(variable, cell);
-    if (variable.references.some((reference) => reference.isWrite() && !reference.init))
-      this.changeable.add(cell);
+    const cell = this.makeCell(variable, owner.memory);
     frames.within(owner, () => this.initialize(variable, cell));
+    const isUnknown = cell.isOpen || (this.hasEval && this.assignable.has(cell));
+    if (isUnknown) cell.holds = union([cell.holds, [unseen]]);
     return cell;
+  }
+
+  private makeCell(variable: Scope.Variable, { variables }: Memory): Cell<Thing> {
+    const { references, scope } = variable;
+    const isPrivate = references.every(({ from }) => from.variableScope === scope.variableScope);
+    const isOpen = this.machine.region.isOpen(variable);
+    const cell = new Cell<Thing>([], undefined, { isOpen, isPrivate });
+    variables.set(variable, cell);
+    if (this.machine.index.changesTo(variable).length) this.changeable.set(cell, variable);
+    if (!isConstant(variable)) this.assignable.add(cell);
+    return cell;
+  }
+
+  /** Gives the current pass of a loop its own copy of a variable. */
+  carry(variable: Scope.Variable, value: Value): void {
+    const { memory } = this.machine.frames.current;
+    this.write(memory.variables.get(variable) ?? this.makeCell(variable, memory), value);
   }
 
   /** Gives a variable what it holds before a statement of the region writes it. */
   private initialize(variable: Scope.Variable, cell: Cell<Thing>): void {
-    const [definition] = variable.defs;
+    const definition = definitionOf(variable);
     const { calls, classes, expressions, heap, region, state, types } = this.machine;
     const { name, node, type } = definition;
     if (type === "FunctionName" && node.type === "FunctionDeclaration") {
@@ -52,10 +119,14 @@ export class Bindings {
     }
     const isMade = type === "ClassName" || type === "Variable";
     if (!isMade || isAmbient(node) || isAmbient(definition.parent)) {
-      cell.holds = [heap.adopt(new AbstractObject({ type: () => types.typeAt(name) }))];
+      const object = new AbstractObject({ type: () => types.typeAt(name) }, "type");
+      cell.holds = [heap.adopt(object, name)];
       return;
     }
-    if (region.has(node)) return;
+    if (region.has(node)) {
+      if (type === "Variable" && definition.parent.kind === "var") cell.holds = [undefined];
+      return;
+    }
     const loop = (definition.parent as Child | null)?.parent.type ?? "";
     if (type === "Variable" && !node.init && !/^For(?:In|Of)/.test(loop)) cell.holds = [undefined];
     else if (this.changeable.has(cell)) cell.holds = [unseen];
@@ -66,64 +137,115 @@ export class Bindings {
           node.id,
           expressions.assertType(expressions.evaluate(node.init as Node), node.id),
         );
-        if (region.isOpen(variable)) for (const thing of cell.holds) heap.blur(thing);
+        // The region runs some of what the initializer reads at another time than the program.
+        if (!region.isConstant(node.init as Node)) cell.holds = union([cell.holds, [unseen]]);
       });
   }
 
   read(node: Identifier): Value {
     const { heap, members, realm } = this.machine;
-    if (node.name === "undefined") return [undefined];
-    if (node.name === "arguments") return [unseen];
+    if (node.name === "arguments") return this.readArguments();
     const variable = this.machine.index.variableOf(node);
-    if (!variable) return members.read([realm.globalObject], node.name, node);
-    const { holds } = this.cellOf(variable);
-    if (this.changeable.has(this.cellOf(variable)) && this.machine.region.isOpen(variable))
-      return union([holds, [unseen]]);
-    return holds.length ? holds : [heap.typed(node)];
+    if (!variable)
+      return constants.has(node.name)
+        ? [constants.get(node.name)]
+        : members.read([realm.globalObject], node.name, node);
+    const cell = this.cellOf(variable);
+    const isTrue = this.truthOf(node);
+    const kept = cell.holds.filter((thing) => isTrue === undefined || truthOf(thing) !== !isTrue);
+    return kept.length ? kept : cell.holds.length ? cell.holds : [heap.typed(node)];
+  }
+
+  /** The object that has the arguments of the current call. An arrow function has none. */
+  private readArguments(): Value {
+    const { frames, heap } = this.machine;
+    const owner = frames.called;
+    const passed = owner?.passed;
+    if (!passed) return [unseen];
+    const { args, node } = passed;
+    const items = args.open ? [...args.values, args.rest ?? [unseen]] : args.values;
+    passed.list ??= frames.within(owner, () => heap.makeList(node, items, !args.open, "arguments"));
+    return [passed.list];
+  }
+
+  /** Outside strict mode, a parameter and its element of `arguments` are one variable. */
+  private assignArgument(object: Value, keys: Keys, value: Value): void {
+    const { frames, sourceCode } = this.machine;
+    const { list, node } = frames.called?.passed ?? {};
+    if (!node || !list || !object.includes(list)) return;
+    const isMapped = !sourceCode.scopeManager.acquire(node, true)?.isStrict;
+    const parameter = isMapped && keys.length === 1 && node.params[Number(keys[0])];
+    if (parameter && parameter.type === "Identifier") this.bind(parameter, value);
   }
 
   /** Writes every variable that a declaration declares. */
   declare(node: Node, value: Value): void {
     for (const variable of this.machine.sourceCode.scopeManager.getDeclaredVariables(node))
-      this.machine.state.write(this.cellOf(variable), value);
+      this.write(this.cellOf(variable), value);
+  }
+
+  /** Finds the place that an assignment writes, before the value is known. Gives what writes it. */
+  locate(target: Node): (value: Value) => void {
+    const { expressions, frames, members, model, realm, state } = this.machine;
+    const node = unwrap(target);
+    if (node.type !== "MemberExpression") return (value) => this.bind(node, value);
+    const isSuper = node.object.type === "Super";
+    const object = isSuper ? frames.current.self : expressions.evaluate(node.object);
+    const keys = members.keysOf(node);
+    return (value) => {
+      if (!object.every(realm.isPresent)) state.noteRisk();
+      eachKey(
+        this.machine,
+        keys,
+        (key) => members.assign(object, key, value, node),
+        () => model.each(present(object), (thing) => model.setAny(thing, value)),
+      );
+      this.assignArgument(object, keys, value);
+    };
   }
 
   /** Assigns to a binding pattern or to the target of an assignment. */
   bind(target: Node, value: Value): void {
-    const { expressions, frames, heap, members, model, realm, state } = this.machine;
+    const { expressions, heap, members, model, protocols, realm, state } = this.machine;
     this.machine.spend(1);
     const node = unwrap(target);
     switch (node.type) {
       case "Identifier": {
         const variable = this.machine.index.variableOf(node);
-        if (variable) state.write(this.cellOf(variable), value);
+        if (variable) this.write(this.cellOf(variable), value);
         else members.assign([realm.globalObject], node.name, value, node);
         break;
       }
-      case "MemberExpression": {
-        const isSuper = node.object.type === "Super";
-        const object = isSuper ? frames.current.self : expressions.evaluate(node.object);
-        const keys = members.keysOf(node);
-        model.each(keys, (key) => members.assign(object, key, value, node));
-        // A value that the file does not make can be the platform's own member.
-        if (!keys.length && value.some((item) => !this.machine.calls.isClosure(item)))
-          model.each(object, model.changeAny);
+      case "MemberExpression":
+        this.locate(node)(value);
         break;
-      }
       case "AssignmentPattern": {
         const given = value.filter((item) => item !== undefined);
-        const isMissing = given.length < value.length;
-        this.bind(node.left, isMissing ? union([given, expressions.evaluate(node.right)]) : value);
+        // The default says that the value can be missing, whatever its type says.
+        const isDefault =
+          given.length < value.length || given.some((item) => truthOf(item) === undefined);
+        const ways = [...(given.length ? [true] : []), ...(isDefault ? [false] : [])];
+        this.bind(
+          node.left,
+          model.collect(ways, (isKept) => (isKept ? given : expressions.evaluate(node.right))),
+        );
         break;
       }
-      case "ArrayPattern":
+      case "ArrayPattern": {
+        const hasRest = node.elements.some((element) => element?.type === "RestElement");
+        const list = protocols.toList(value, node, hasRest ? undefined : node.elements.length);
+        if (!heap.visibleElements(list)) state.noteRisk();
         for (const [index, element] of node.elements.entries()) {
-          if (element?.type === "RestElement")
-            this.bind(element.argument, [heap.typed(element.argument)]);
-          else if (element) this.bind(element, heap.elementAt(value, index, element));
+          if (element?.type === "RestElement") {
+            const items = heap.visibleElements(list)?.slice(index);
+            const rest = items ?? [heap.itemsIn(list, element.argument)];
+            this.bind(element.argument, [heap.makeList(element, rest, !!items)]);
+          } else if (element) this.bind(element, heap.elementAt(list, index, element));
         }
         break;
+      }
       case "ObjectPattern":
+        if (!value.every(realm.isPresent)) state.noteRisk();
         for (const property of node.properties) {
           if (property.type === "RestElement") {
             const rest = heap.make(property, {});
@@ -134,8 +256,11 @@ export class Bindings {
           const at =
             property.value.type === "AssignmentPattern" ? property.value.left : property.value;
           const keys = members.keysOf(property);
-          const values = keys.map((key) => members.read(value, key, property, at));
-          this.bind(property.value, keys.length ? union(values) : [heap.typed(at)]);
+          const given =
+            keys === "any"
+              ? members.readAny(value, at)
+              : union(keys.map((key) => members.read(value, key, property, at)));
+          this.bind(property.value, given);
         }
         break;
       default:
@@ -150,16 +275,38 @@ export class Bindings {
     });
   }
 
-  private bindParameter(parameter: Node, index: number, { values, open }: Arguments): void {
-    const { heap } = this.machine;
-    if (parameter.type === "RestElement") {
-      const { argument } = parameter;
-      const rest = open ? heap.typed(argument) : heap.makeArray(parameter, values.slice(index));
-      this.bind(argument, [rest]);
-    } else if (index < values.length || !open) this.bind(parameter, values[index] ?? [undefined]);
-    else {
-      const named = parameter.type === "AssignmentPattern" ? parameter.left : parameter;
-      this.bind(parameter, [heap.typed(named)]);
+  /** Stores the parameters that a constructor declares as properties of its object. */
+  storeProperties({ params }: FunctionNode): void {
+    const { frames, members } = this.machine;
+    for (const property of params as readonly Node[]) {
+      if (!("parameter" in property)) continue;
+      const { parameter } = property as { parameter: Identifier | AssignmentPattern };
+      const name = parameter.type === "AssignmentPattern" ? parameter.left : parameter;
+      if (name.type !== "Identifier") continue;
+      members.assign(frames.current.self, name.name, this.read(name), name);
     }
   }
+
+  private bindParameter(parameter: Node, index: number, args: Arguments): void {
+    const { heap } = this.machine;
+    const { open, rest, values } = args;
+    if (parameter.type === "RestElement") {
+      const { argument } = parameter;
+      const given = [...values.slice(index), ...(rest ? [rest] : [])];
+      const isTyped = open && !rest;
+      this.bind(argument, [
+        isTyped ? heap.typed(argument) : heap.makeList(parameter, given, !open),
+      ]);
+    } else if (index < values.length || !open) this.bind(parameter, values[index] ?? [undefined]);
+    else {
+      const isOptional = parameter.type === "AssignmentPattern";
+      const named = isOptional ? parameter.left : parameter;
+      const given = rest ? this.machine.identity.pick(rest, named) : [heap.typed(named)];
+      this.bind(parameter, rest || isOptional ? union([given, [undefined]]) : given);
+    }
+  }
+}
+
+function isConstant({ defs }: Scope.Variable): boolean {
+  return defs.every(({ type, parent }) => type === "Variable" && parent.kind === "const");
 }

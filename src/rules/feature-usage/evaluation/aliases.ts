@@ -1,17 +1,23 @@
 import type { Scope } from "eslint";
-import type { Class, MemberExpression, Node } from "estree";
-import { getGlobalPath, unwrap } from "../../../util/ast";
+import type { Class, ForInStatement, ForOfStatement, MemberExpression, Node } from "estree";
+import { getGlobalPath, getStaticPropertyName, isTypeSyntax, unwrap } from "../../../util/ast";
 import { entryOf, memoize } from "../memoize";
 import { type Child, contains, isTarget, type SourceIndex, wrapped } from "../source-index";
 import { builtinMethods, builtins, namedWrites, openWrites } from "./builtins";
+import { type Flow, flows } from "./flows";
 import { addAll, type Call, find, Group, Groups, isBusy, type Send } from "./groups";
-import { maxUses } from "./limits";
+import { maxNames, maxUses } from "./limits";
+import { isHandler } from "./listeners";
 import {
+  constructorOf,
+  definitionOf,
   enclosingFunction,
   type FunctionNode,
   homeOf,
+  isAmbient,
   isClass,
   isFunction,
+  isStep,
   parametersOf,
 } from "./syntax";
 import { webBuiltins } from "./web-builtins";
@@ -44,6 +50,100 @@ export class Aliases extends Groups {
     return this.settle(group);
   }
 
+  /** The functions and classes of the file that a call can run. */
+  calleesOf(call: Call): Group {
+    return this.settle(this.calleeOf(call));
+  }
+
+  /** The generator objects that the calls of a function make. */
+  generatorsOf(node: FunctionNode): Group {
+    return this.settle(this.partOf(this.at(node), "result"));
+  }
+
+  /** Whether an object, or one that has it, goes to a place that nothing here follows. */
+  isLeft(start: Group, seen = new Seen()): boolean {
+    const group = this.settle(start);
+    if (!seen.isNew("left", group)) return false;
+    return group.isLeft || [...group.owners].some((owner) => this.isLeft(owner, seen));
+  }
+
+  /** Whether an object comes from code that nothing here follows, which can have it twice. */
+  isForeign(start: Group, seen = new Seen()): boolean {
+    const group = this.settle(start);
+    if (!seen.isNew("foreign", group)) return false;
+    if (group.isCrowded || group.isForeign) return true;
+    if ([...group.receivers].some((node) => this.isReachable(this.at(node), seen))) return true;
+    const owners = new Set([...find(group).owners].map(find));
+    return [...find(group).givers].some(
+      (giver) => !owners.has(find(giver)) || this.isGivenAway(giver) || this.isForeign(giver, seen),
+    );
+  }
+
+  /** Whether code that nothing here follows can have the objects too. */
+  isShared(start: Group, seen = new Seen()): boolean {
+    const group = this.settle(start);
+    if (!seen.isNew("shared", group)) return false;
+    if (group.isCrowded || group.isLeft || group.isExported || group.isKept) return true;
+    if (this.isGivenAway(group) || this.isForeign(group, seen)) return true;
+    const { owners, returners } = find(group);
+    return (
+      [...owners].some((owner) => find(owner).isIndexed || this.isShared(owner, seen)) ||
+      [...returners].some((returner) => this.isReachable(returner, seen))
+    );
+  }
+
+  /** Whether code that nothing here follows can call a function. */
+  private isReachable(start: Group, seen: Seen): boolean {
+    const { calls, handed } = this.settle(start);
+    return !calls.size || handed.size > 0 || this.isShared(start, seen);
+  }
+
+  /** Whether some call gets the objects that can keep them, or what they have. */
+  private isGivenAway(group: Group): boolean {
+    return [...find(group).handed].some((call) => this.mayKeep(call as Call, group));
+  }
+
+  /** What an expression can hold, wherever else the value goes. */
+  valueAt(expression: Node): Group {
+    return this.settle(this.valueOf(expression));
+  }
+
+  /**
+   * The objects on which a statement changes a member of the name, apart from the statements that
+   * only give the member a function of the file or a constant.
+   */
+  readonly changedAt = memoize((name: string): readonly Child[] =>
+    this.index.changesOf(name).flatMap((site) => {
+      if (site.type === "MemberExpression") return isInstalled(site) ? [] : [site.object as Child];
+      if (site.type === "Property") {
+        const { parent } = wrapped(site.parent);
+        return this.changedBy(parent, 0);
+      }
+      if (site.type !== "Literal" && site.type !== "TemplateElement") return [];
+      const text = wrapped(site.type === "Literal" ? site : site.parent);
+      return [
+        ...this.changedBy(text.parent, text),
+        ...[...this.at(unwrap(text)).keyUses].flatMap((use) =>
+          use.type === "MemberExpression" && isTarget(use) && !isInstalled(use)
+            ? [use.object as Child]
+            : [],
+        ),
+      ];
+    }),
+  );
+
+  /** What a call changes, if it changes the member that an argument names. */
+  private changedBy(call: Child, key: Child | 0): readonly Child[] {
+    if (call.type !== "CallExpression") return [];
+    const operation = this.operationOf(call);
+    const position = namedWrites.get(operation ?? "");
+    const isNamed =
+      key === 0
+        ? openWrites.has(operation ?? "") || operation === "Object.assign"
+        : position !== undefined && call.arguments[position] === key;
+    return isNamed && call.arguments[0] ? [call.arguments[0] as Child] : [];
+  }
+
   /** The prototypes that the file names, whatever they belong to. */
   prototypes(): Group {
     this.merge(this.groupOf("prototype"), this.groupOf("__proto__"));
@@ -66,7 +166,7 @@ export class Aliases extends Groups {
   /** Whether code outside the file calls a function, because it is exported or nothing else can. */
   isEntry(node: FunctionNode): boolean {
     const { parent } = node as Child;
-    if (/^Export/.test(parent.type)) return true;
+    if (isExport(parent)) return true;
     const group = this.at(node);
     return !group.calls.size && !group.isPassed;
   }
@@ -87,58 +187,68 @@ export class Aliases extends Groups {
         return this.groupOf(this.index.variableOf(node) ?? node.name);
       case "MemberExpression": {
         const key = this.index.keyOf(node);
-        if (key === null || isIndex(key)) return this.elementOf(this.valueOf(node.object));
+        if (key === null) return this.anyMemberOf(node);
+        if (isIndex(key)) return this.elementOf(this.valueOf(node.object));
         const maker = key === "prototype" && this.makerOf(unwrap(node.object));
         return this.groupOf(maker || key);
       }
       case "ThisExpression": {
         const home = homeOf(node);
-        return home ? this.groupOf(home) : new Group();
+        return home ? this.groupOf(home) : unfollowed();
       }
-      case "ConditionalExpression":
-        return this.either(node.consequent, node.alternate);
-      case "LogicalExpression":
-        return this.either(node.left, node.right);
-      case "AssignmentExpression":
-        if (node.operator === "=") return this.valueOf(node.right);
-        return this.either(node.left as Node, node.right);
-      case "SequenceExpression":
-        return this.valueOf(node.expressions[node.expressions.length - 1]);
       case "AwaitExpression":
       case "SpreadElement":
         return this.valueOf(node.argument);
+      // A chain of these is as long as the code, so each link waits for its turn to be explored.
+      case "ConditionalExpression":
+      case "LogicalExpression":
+      case "AssignmentExpression":
+      case "SequenceExpression":
       case "Literal":
       case "TemplateLiteral":
+      case "BinaryExpression":
       case "ObjectExpression":
       case "ArrayExpression":
+      case "FunctionDeclaration":
       case "FunctionExpression":
       case "ArrowFunctionExpression":
+      case "ClassDeclaration":
       case "ClassExpression":
       case "NewExpression":
       case "CallExpression":
       case "ObjectPattern":
+      case "RestElement":
         return this.groupOf(node);
-      default:
+      case "UnaryExpression":
+      case "UpdateExpression":
         return new Group();
+      default:
+        return unfollowed();
     }
   }
 
   /** What stands for the instances of a class or a function of the file, and their prototype. */
   private makerOf(node: Node): Node | undefined {
     const variable = node.type === "Identifier" ? this.index.variableOf(node) : undefined;
-    const [definition] = variable?.defs ?? [];
+    const definition = variable && definitionOf(variable);
     if (definition?.type === "ClassName") return definition.node.body;
     if (definition?.type === "FunctionName") return definition.node.body ?? undefined;
   }
 
-  private elementOf(array: Group): Group {
-    return this.partOf(array, "element");
+  /** A member whose name only a run can tell. It can be any one that the file gives the object. */
+  private anyMemberOf({ object, property }: MemberExpression): Group {
+    const group = this.valueOf(object);
+    const member = this.elementOf(group);
+    find(group).isIndexed = true;
+    // The name can be one that the file does not give the object.
+    find(member).isForeign = true;
+    this.need(member, this.valueOf(property));
+    this.revisit(group);
+    return member;
   }
 
-  private either(left: Node, right: Node): Group {
-    const group = this.valueOf(left);
-    this.merge(group, this.valueOf(right));
-    return find(group);
+  private elementOf(array: Group): Group {
+    return this.partOf(array, "element");
   }
 
   /** Gives a value to a binding pattern or to the target of an assignment. */
@@ -181,6 +291,7 @@ export class Aliases extends Groups {
 
   private copy(source: Group, target: Group): void {
     find(source).copies.add(target);
+    find(target).sources.add(source);
     find(target).isMade = true;
     find(target).isDerived = true;
     this.need(target, source);
@@ -189,22 +300,25 @@ export class Aliases extends Groups {
   /** Joins the two sides of the assignment, the declaration or the loop around a node. */
   private joinWrite(node: Child): void {
     let write = node;
-    while (write.parent && !/^(Assignment|VariableDecl|ForOf|ForIn)/.test(write.type))
+    while (!writes.has(write.type)) {
       write = write.parent;
-    if (write.type === "AssignmentPattern") {
-      this.joinWrite(write.parent);
-      return;
+      // A call gives a parameter its value, and an exception the one of a `catch`.
+      if (!write || isFunction(write) || (isStep(write) && !writes.has(write.type))) return;
     }
     if (!this.isNew(write)) return;
     if (write.type === "AssignmentExpression")
       this.assign(write.left as Node, this.valueOf(write.right));
-    else if (write.type === "ForOfStatement") {
-      const { left } = write;
-      const target = left.type === "VariableDeclaration" ? left.declarations[0].id : left;
-      this.assign(target, this.elementOf(this.valueOf(write.right)));
-    } else if (write.type === "VariableDeclarator") {
+    else if (write.type === "ForInStatement") {
+      const names = this.valueOf(write.right);
+      // The names of the members are the strings that the loop gives.
+      find(names).isListed = true;
+      this.assign(targetOf(write), names);
+      this.revisit(names);
+    } else if (write.type === "ForOfStatement")
+      this.assign(targetOf(write), this.elementOf(this.valueOf(write.right)));
+    else if (write.type === "VariableDeclarator") {
       if (write.init) this.assign(write.id, this.valueOf(write.init));
-      else this.joinWrite(write.parent.parent);
+      else if (/^For(?:Of|In)/.test(write.parent.parent.type)) this.joinWrite(write.parent.parent);
     }
   }
 
@@ -223,15 +337,47 @@ export class Aliases extends Groups {
       this.merge(this.elementOf(rest), given);
       this.assign(parameter, rest);
     });
-    if (node.type !== "ArrowFunctionExpression")
-      this.merge(this.partOf(group, "self"), this.groupOf(homeOf(node.body as Child) ?? node.body));
+    // A method that never uses `this` says nothing about the objects that have it.
+    const home = node.type === "ArrowFunctionExpression" ? undefined : homeOf(node.body as Child);
+    if (home && (home === node.body || this.usesSelf(node)))
+      this.merge(this.partOf(group, "self"), this.groupOf(home));
+    if (node.type !== "ArrowFunctionExpression") this.joinArguments(node, group);
     if (!node.body) return;
-    const result = this.partOf(group, "result");
-    if (node.body.type !== "BlockStatement") this.merge(result, this.valueOf(node.body));
+    const given = this.givenBy(node);
+    if (node.body.type !== "BlockStatement") this.merge(given, this.valueOf(node.body));
     else
       for (const statement of this.index.nodesOwnedBy(node, "return"))
         if (statement.type === "ReturnStatement" && statement.argument)
-          this.merge(result, this.valueOf(statement.argument));
+          this.merge(given, this.valueOf(statement.argument));
+    if (!node.generator) return;
+    for (const site of this.index.nodesOwnedBy(node, "yield"))
+      if (site.type === "YieldExpression" && site.argument) {
+        const value = this.valueOf(site.argument);
+        this.merge(given, site.delegate ? this.elementOf(value) : value);
+      }
+  }
+
+  /** Every argument is an element of `arguments`. */
+  private joinArguments(node: FunctionNode, group: Group): void {
+    if (!this.index.countTokens(node.range, "arguments")) return;
+    const element = this.elementOf(this.groupOf("arguments"));
+    find(element).receivers.add(node);
+    // The last parameter stands for the arguments after it, and for all of them if there is none.
+    const { length } = parametersOf(node);
+    for (const index of length ? Array(length).keys() : [-1])
+      this.merge(element, this.partOf(group, index));
+  }
+
+  /**
+   * What a function gives its callers. A generator function gives an object whose elements, and the
+   * `value` of its results, are what the body yields.
+   */
+  private givenBy(node: FunctionNode): Group {
+    const result = this.partOf(this.groupOf(node), "result");
+    if (!node.generator) return result;
+    const element = this.elementOf(result);
+    if (this.index.sitesOf("next").length) this.merge(element, this.groupOf("value"));
+    return find(element);
   }
 
   private joinCall(call: Call, callee: Group): void {
@@ -287,10 +433,45 @@ export class Aliases extends Groups {
 
   private calleeOf({ callee }: Call): Group {
     if (callee.type !== "Super") return this.valueOf(callee);
-    const [start] = (callee as Node).range ?? [0];
+    const parent = this.classAround(callee)?.superClass;
+    return parent ? this.valueOf(parent) : unfollowed();
+  }
+
+  private classAround(node: Node): Class | undefined {
+    const [start] = node.range ?? [0];
     let owner: Class | undefined;
-    for (const node of this.index.classes()) if (contains(node, start)) owner = node;
-    return owner?.superClass ? this.valueOf(owner.superClass) : new Group();
+    for (const candidate of this.index.classes()) if (contains(candidate, start)) owner = candidate;
+    return owner;
+  }
+
+  /**
+   * Whether a call surely runs a function or a class of the file. The parameters then show what
+   * happens to each argument.
+   */
+  private readonly isInFile = memoize((callee: Node): boolean => {
+    const node = unwrap(callee);
+    if (node.type === "Super") {
+      const owner = this.classAround(node);
+      return !!owner?.superClass && this.isInFile(owner.superClass);
+    }
+    const variable = node.type === "Identifier" ? this.index.variableOf(node) : undefined;
+    if (variable && (variable.defs.length !== 1 || this.index.changesTo(variable).length))
+      return false;
+    const [definition] = variable?.defs ?? [];
+    const value =
+      definition?.type === "Variable" ? definition.node.init : (definition?.node ?? node);
+    const made = value && unwrap(value as Node);
+    if (!made || isAmbient(made)) return false;
+    if (isClass(made)) return !made.superClass || this.isInFile(made.superClass);
+    return isFunction(made) && !!made.body && !this.index.countTokens(made.range, "arguments");
+  });
+
+  /** Whether a call gives what a collection has, so that the collection tells where it is from. */
+  private isItem(call: Call): boolean {
+    return (
+      unwrap(call.callee).type === "MemberExpression" &&
+      flows.get(this.operationOf(call) ?? "")?.gives !== undefined
+    );
   }
 
   /** Whether the file defines something that the expression may name. */
@@ -303,12 +484,29 @@ export class Aliases extends Groups {
   }
 
   /** The name of the built-in operation that a call runs, if its effect is known. */
-  private operationOf(call: Call): string | undefined {
+  operationOf(call: Call): string | undefined {
     const callee = unwrap(call.callee);
     const key = callee.type === "MemberExpression" ? this.index.keyOf(callee) : null;
     const path = key === null || staticOperations.has(key) ? this.operationAt(callee) : undefined;
-    if (path !== undefined || key === null || !builtinMethods.has(key)) return path;
+    const isMethod = key !== null && builtinMethods.has(key);
+    if (!isMethod || (path !== undefined && !webBuiltins[path])) return path;
     return webMethods.has(key) && !this.hasWebOperations() ? undefined : key;
+  }
+
+  /** Whether a call can keep an object that it gets, so that another expression gives it later. */
+  private mayKeep(call: Call, group: Group): boolean {
+    const operation = this.operationOf(call);
+    // ECMAScript says where each value goes. The parameters of a method of the file show it.
+    if (operation !== undefined) return webMethods.has(operation);
+    return !this.isOwnMethod(call, group);
+  }
+
+  /** Whether a call names a member that the file gives to the objects. */
+  isOwnMethod({ callee }: Call, group: Group): boolean {
+    const member = unwrap(callee);
+    const name = member.type === "MemberExpression" ? this.index.keyOf(member) : null;
+    const { changed, supplied } = find(group);
+    return name !== null && (supplied.has(name) || changed.has(name));
   }
 
   private operationAt(node: Node): string | undefined {
@@ -318,24 +516,20 @@ export class Aliases extends Groups {
 
   /** The effects of the web operations show only if the file defines an element or an event. */
   private hasWebOperations(): boolean {
-    return ["define", "dispatchEvent"].some((name) => this.index.sitesOf(name).length > 0);
+    return ["define", "dispatchEvent", "click"].some((name) => this.index.sitesOf(name).length > 0);
   }
 
   /** An operation can pass each value on to every other one, and to the functions that it gets. */
   private joinOperation(call: Call, operation: string): void {
     const callee = unwrap(call.callee);
-    if (callee.type === "MemberExpression" && builtins.has(`Array.prototype.${operation}`)) {
-      const element = this.elementOf(this.valueOf(callee.object));
-      for (const argument of call.arguments) {
-        const given = this.valueOf(argument);
-        this.merge(element, operation === "push" ? given : this.partOf(given, 0));
-      }
+    const flow = flows.get(operation);
+    if (callee.type === "MemberExpression" && flow) {
+      this.joinCollection(call, this.valueOf(callee.object), flow);
       return;
     }
     const [first = call, ...others] = call.arguments;
-    const isList = /^Object\.(?:entries|values|keys|getOwnPropertyNames)$|\.(?:ownKeys|from|of)$/;
     const result = this.groupOf(call);
-    const value = isList.test(operation) ? this.elementOf(result) : result;
+    const value = listing.has(operation) ? this.elementOf(result) : result;
     if (operation.endsWith(".getPrototypeOf")) {
       this.merge(value, this.groupOf("prototype"));
       this.needOwner(value, unwrap(first));
@@ -343,11 +537,14 @@ export class Aliases extends Groups {
     }
     // The arguments of an operation have other positions if a spread or `call` passes them.
     let isMoved = call.arguments.some(({ type }) => type === "SpreadElement");
-    if (callee.type === "MemberExpression" && /^(?:call|apply|bind)$/.test(operation)) {
+    if (callee.type === "MemberExpression" && passing.has(operation)) {
       this.joinPassedOn(call, operation, this.valueOf(callee.object));
       isMoved ||= this.operationAt(unwrap(callee.object)) !== undefined;
     }
-    if (operation === "createElement") this.joinDefinitions(value);
+    if (operation === "createElement") {
+      if (isPlainName(call)) return;
+      this.joinDefinitions(value);
+    }
     if (operation === "Object.create") {
       this.copy(this.valueOf(first), value);
       return;
@@ -370,12 +567,50 @@ export class Aliases extends Groups {
     this.merge(value, this.elementOf(value));
     if (callee.type === "MemberExpression" && builtinMethods.has(operation))
       this.merge(value, this.valueOf(callee.object));
-    if (value !== result) find(value).isListed = true;
+    if (value !== result || operation === "Object.fromEntries") find(value).isListed = true;
     if (operation.endsWith("Attribute")) this.need(value, this.groupOf("observedAttributes"));
+    // A signal among the options lets `abort` remove the listener.
+    if (operation === "addEventListener" && others.length > 1)
+      this.need(value, this.groupOf("abort"));
     if (operation === "Object.assign")
       for (const source of others) this.changeFrom(source, find(value));
     if (openWrites.has(operation) || others.length > maxArguments || isMoved)
       find(value).isOpen = true;
+  }
+
+  /** Joins the items of a collection with what a method puts in, passes on and gives. */
+  private joinCollection(
+    call: Call,
+    collection: Group,
+    { stores, passes = [], gives }: Flow,
+  ): void {
+    const items = this.elementOf(collection);
+    const result = this.groupOf(call);
+    const [callback, ...others] = call.arguments.map((argument) =>
+      argument.type === "SpreadElement"
+        ? this.elementOf(this.valueOf(argument.argument))
+        : this.valueOf(argument),
+    );
+    if (stores)
+      for (const given of [callback, ...others]) {
+        if (!given) continue;
+        this.merge(items, given);
+        this.merge(items, this.elementOf(given));
+      }
+    else if (callback) {
+      for (const role of passes) this.merge(items, this.partOf(callback, role));
+      if (passes[0] === 0)
+        for (const receiver of others) this.merge(this.partOf(callback, "self"), receiver);
+      if (gives === "results") this.merge(this.elementOf(result), this.partOf(callback, "result"));
+      // `reduce` passes the result on from one call to the next.
+      if (passes[0] === 1)
+        for (const given of [this.partOf(callback, 0), this.partOf(callback, "result"), ...others])
+          this.merge(result, given);
+    }
+    if (gives === "text") find(result).isComputed = true;
+    else if (gives === "item") this.merge(result, items);
+    else if (gives === "items") this.merge(this.elementOf(result), items);
+    else if (gives === "itself") this.merge(result, collection);
   }
 
   /** Gives the member that an argument names the value of the next argument, or of its descriptor. */
@@ -459,6 +694,8 @@ export class Aliases extends Groups {
     if (find(start).isListed)
       for (const name of [...find(start).strings]) this.merge(find(start), this.groupOf(name));
     const group = find(start);
+    if (group.isIndexed && group.supplied.size <= maxNames)
+      for (const name of [...group.supplied]) this.merge(this.elementOf(group), this.groupOf(name));
     for (const node of group.unjoined.splice(0))
       if (isFunction(node)) this.joinFunction(node);
       else this.merge(this.partOf(group, "self"), this.groupOf(node.body));
@@ -480,9 +717,13 @@ export class Aliases extends Groups {
     if (site.type === "Literal" || site.type === "TemplateElement") {
       // The name of the member may come from the string.
       const text = site.type === "Literal" ? site : site.parent;
-      if (/^(Call|Assign|Variable|Array|Property)/.test(wrapped(text).parent.type))
-        this.need(group, this.groupOf(text));
+      if (!isDropped(wrapped(text))) this.need(group, this.groupOf(text));
     } else if (site.type === "MemberExpression" || site.type === "Identifier") {
+      if (site.type === "Identifier") find(group).isForeign = true;
+      else {
+        const { givers, owners } = find(group);
+        (isTarget(site) ? owners : givers).add(this.valueOf(site.object));
+      }
       const isPrototype = name === "prototype" && site.type === "MemberExpression";
       if (isPrototype && this.makerOf(unwrap(site.object))) return;
       if (isPrototype) {
@@ -496,9 +737,13 @@ export class Aliases extends Groups {
       if (operation) find(group).operations.add(operation);
       if (isTarget(site)) this.join(site, group);
       else this.follow(wrapped(site), group);
-    } else if (site.type === "Property" && site.parent.type === "ObjectPattern")
+      // The platform calls the handler of an event when the event reaches the object.
+      if (site.type === "MemberExpression" && isHandler(name) && this.hasWebOperations())
+        this.need(group, this.valueOf(site.object));
+    } else if (site.type === "Property" && site.parent.type === "ObjectPattern") {
+      find(group).givers.add(this.groupOf(site.parent));
       this.join(site, group);
-    else this.exploreDefinition(site, group);
+    } else this.exploreDefinition(site, group);
   }
 
   /** A string that reaches a computed key names the member there. */
@@ -544,6 +789,7 @@ export class Aliases extends Groups {
   /** A property of a literal or a member of a class. */
   private exploreDefinition(site: Child, group: Group): void {
     find(group).uses.add(site);
+    find(group).owners.add(this.holderOf(site));
     if (!("value" in site) || !site.value) return;
     const value = this.valueOf(site.value as unknown as Node);
     const kind = "kind" in site ? site.kind : "init";
@@ -552,17 +798,34 @@ export class Aliases extends Groups {
     else if (kind !== "constructor") this.merge(group, value);
   }
 
+  /** The object that a property of a literal or a member of a class belongs to. */
+  private holderOf(member: Child): Group {
+    const isStatic = "static" in member && member.static;
+    return this.groupOf(isStatic ? member.parent.parent : member.parent);
+  }
+
   private exploreVariable(variable: Scope.Variable): void {
     const group = this.groupOf(variable);
-    for (const { type, node, name } of variable.defs) {
-      if (type === "Variable") this.joinWrite(name as Child);
-      else if (type === "Parameter") {
+    for (const definition of variable.defs) {
+      const { type, node, name } = definition;
+      const statement = exportOf(definition);
+      if (statement) this.exportAs(variable.name, statement, group);
+      if (type === "Variable") {
+        this.joinWrite(name as Child);
+        // Another file gives the value, or the end of the block runs a method of the object.
+        if (isAmbient(definition.parent)) find(group).isForeign = true;
+        if (disposing.has(definition.parent.kind)) find(group).isLeft = true;
+      } else if (type === "Parameter") {
+        find(group).receivers.add(node);
         this.need(group, this.groupOf(node));
         this.joinFunction(node);
-        if (/^TSParameterProperty/.test((name as Child).parent.type))
+        if (isStored(name as Child)) {
+          find(group).uses.add(name as Child);
           this.merge(group, this.groupOf(name.name));
+        }
       } else if (type === "FunctionName" || type === "ClassName")
         this.merge(group, this.groupOf(node));
+      else find(group).isForeign = true;
     }
     if (variable.references.length > maxUses) this.crowd(group);
     if (group.isCrowded) return;
@@ -573,6 +836,14 @@ export class Aliases extends Groups {
     }
   }
 
+  /** Another file can have what the module exports. A namespace gives it as a member. */
+  private exportAs(name: string, { parent }: Child, group: Group): void {
+    find(group).isExported = true;
+    if (parent.type === "Program") return;
+    find(group).isLeft = true;
+    this.merge(group, this.groupOf(name));
+  }
+
   private exploreNode(node: Child): void {
     const group = this.groupOf(node);
     if (isFunction(node) || isClass(node)) {
@@ -580,15 +851,13 @@ export class Aliases extends Groups {
       if (isFunction(node)) find(group).functions.add(node);
       else {
         find(group).classes.add(node);
-        const initializer = node.body.body.find(
-          (member) => member.type === "MethodDefinition" && member.kind === "constructor",
-        );
-        if (initializer?.type === "MethodDefinition")
-          this.merge(group, this.groupOf(initializer.value));
+        const initializer = constructorOf(node);
+        if (initializer) this.merge(group, this.groupOf(initializer));
         else if (node.superClass) this.merge(group, this.valueOf(node.superClass));
       }
       for (const variable of this.index.namesOf(node)) this.merge(group, this.groupOf(variable));
-      if (/Expression$/.test(node.type)) this.follow(wrapped(node), group);
+      if (node.type !== "FunctionDeclaration" && node.type !== "ClassDeclaration")
+        this.follow(wrapped(node), group);
       if (isClass(node)) this.followSelf(node, group);
       this.joinDecorators(node);
       return;
@@ -598,7 +867,8 @@ export class Aliases extends Groups {
         const owner = enclosingFunction(node);
         find(group).uses.add(node);
         this.joinWrite(node);
-        if (owner) this.need(group, this.groupOf(owner));
+        if (owner?.params.some((parameter) => contains(parameter, startOf(node))))
+          this.need(group, this.groupOf(owner));
         return;
       }
       case "ClassBody":
@@ -611,8 +881,10 @@ export class Aliases extends Groups {
         this.followSelf(node, group);
         this.followPrototype(node, group);
         this.extend(node.parent as Class, group);
+        this.followCreations(node.parent as Class);
         return;
       case "BlockStatement":
+        find(group).isForeign = true;
         this.need(group, this.groupOf(node.parent));
         this.followSelf(node, group);
         this.followPrototype(node, group);
@@ -644,18 +916,48 @@ export class Aliases extends Groups {
         if (typeof node.value !== "string") return;
         find(group).strings.add(node.value);
         break;
+      case "BinaryExpression":
+        if (node.operator !== "+") return;
+        find(group).isComputed = true;
+        break;
       case "TemplateLiteral":
-        if (node.expressions.length) return;
-        find(group).strings.add(node.quasis[0].value.cooked ?? "");
+        if (node.expressions.length) find(group).isComputed = true;
+        else find(group).strings.add(node.quasis[0].value.cooked ?? "");
         break;
       case "CallExpression":
       case "NewExpression":
         this.followCall(node as Call);
+        if (!this.isInFile(node.callee) && !isMaker(node, this.index) && !this.isItem(node as Call))
+          find(group).isForeign = true;
+        break;
+      case "ConditionalExpression":
+        this.merge(group, this.valueOf(node.consequent));
+        this.merge(group, this.valueOf(node.alternate));
+        break;
+      case "LogicalExpression":
+        this.merge(group, this.valueOf(node.left));
+        this.merge(group, this.valueOf(node.right));
+        break;
+      case "AssignmentExpression":
+        this.merge(group, this.valueOf(node.right));
+        if (node.operator !== "=") this.merge(group, this.valueOf(node.left as Node));
+        break;
+      case "SequenceExpression":
+        this.merge(group, this.valueOf(node.expressions[node.expressions.length - 1]));
         break;
       default:
         return;
     }
     this.follow(wrapped(node), group);
+  }
+
+  /** The platform makes an object of a class that the file defines for the name of an element. */
+  private followCreations({ superClass }: Class): void {
+    if (!superClass || !this.index.sitesOf("define").length) return;
+    for (const site of this.index.sitesOf("createElement")) {
+      const { parent } = wrapped(site);
+      if (parent.type === "CallExpression" && !isPlainName(parent)) this.followCall(parent);
+    }
   }
 
   /** An instance has what its parent class gives it. */
@@ -681,25 +983,31 @@ export class Aliases extends Groups {
   private follow(node: Child, group: Group): void {
     find(group).uses.add(node);
     const { parent } = node;
-    switch (parent?.type) {
+    switch (parent.type) {
       case "ConditionalExpression":
-        if (parent.test === node) return;
-        break;
+        if (parent.test !== node) this.merge(group, this.groupOf(parent));
+        return;
       case "SequenceExpression":
-        if (parent.expressions[parent.expressions.length - 1] !== node) return;
-        break;
+        if (parent.expressions[parent.expressions.length - 1] === node)
+          this.merge(group, this.groupOf(parent));
+        return;
       case "LogicalExpression":
-      case "AwaitExpression":
-        break;
+        this.merge(group, this.groupOf(parent));
+        return;
       case "AssignmentExpression":
         if (parent.right !== node) return;
         this.joinWrite(node);
-        break;
+        this.merge(group, this.groupOf(parent));
+        return;
+      case "AwaitExpression":
+        this.follow(wrapped(parent), group);
+        return;
       case "VariableDeclarator":
         // Both names of `const alias = name` are uses that do nothing with the object.
         if (node.type === "Identifier" && parent.id.type === "Identifier") find(group).aliases += 2;
         this.joinWrite(node);
         return;
+      case "ForInStatement":
       case "ForOfStatement":
         this.joinWrite(node);
         return;
@@ -719,15 +1027,18 @@ export class Aliases extends Groups {
         this.followExtension(parent, group);
         return;
       case "SpreadElement":
-        if (parent.parent.type === "ObjectExpression")
+        if (parent.parent.type === "ObjectExpression") {
           find(group).copies.add(this.groupOf(parent.parent));
-        else if (parent.parent.type === "ArrayExpression")
+          this.groupOf(parent.parent).sources.add(group);
+        } else if (parent.parent.type === "ArrayExpression")
           this.merge(this.elementOf(group), this.elementOf(this.groupOf(parent.parent)));
-        else this.followCall(parent.parent as Call);
+        else this.followArgument(parent.parent as Call, group);
         return;
-      case "ReturnStatement": {
+      case "ReturnStatement":
+      case "YieldExpression": {
         const owner = enclosingFunction(parent);
-        if (owner) this.merge(group, this.partOf(this.groupOf(owner), "result"));
+        const isDelegate = parent.type === "YieldExpression" && parent.delegate;
+        if (owner) this.merge(isDelegate ? this.elementOf(group) : group, this.givenBy(owner));
         return;
       }
       case "ArrowFunctionExpression":
@@ -739,14 +1050,40 @@ export class Aliases extends Groups {
         return;
       case "CallExpression":
       case "NewExpression":
-        this.followCall(parent as Call);
+        if (parent.callee === node) this.followCall(parent as Call);
+        else this.followArgument(parent as Call, group);
+        return;
+      case "ExportDefaultDeclaration":
+      case "ExportSpecifier":
+        find(group).isExported = true;
+        return;
+      case "BinaryExpression":
+      case "TaggedTemplateExpression":
+        return;
+      case "TemplateLiteral":
+        find(group).isLeft ||= parent.parent.type === "TaggedTemplateExpression";
+        return;
+      case "ExpressionStatement":
+      case "IfStatement":
+      case "WhileStatement":
+      case "DoWhileStatement":
+      case "ForStatement":
+      case "SwitchStatement":
+      case "SwitchCase":
+      case "UnaryExpression":
+      case "UpdateExpression":
+      case "ImportExpression":
         return;
       default:
-        if (/^Decorator/.test(parent?.type ?? "")) this.followDecorator(parent.parent, group);
-        return;
+        if (isDecorator(parent)) this.followDecorator(parent.parent, group);
+        else if (!isInType(parent)) find(group).isLeft = true;
     }
-    this.merge(group, this.valueOf(parent));
-    this.follow(wrapped(parent), group);
+  }
+
+  /** Follows a value that a call passes. Code that is not visible can get it. */
+  private followArgument(call: Call, group: Group): void {
+    if (!this.isInFile(call.callee)) find(group).handed.add(call);
+    this.followCall(call);
   }
 
   /** Whether the file reads members of an object at places that do not show their names. */
@@ -798,17 +1135,20 @@ export class Aliases extends Groups {
     const { parent } = wrapped(member.parent);
     if (parent.type === "CallExpression" && namedWrites.has(this.operationOf(parent) ?? "")) {
       // A descriptor gives its functions and its value to the member that the call names.
+      const name = parent.arguments[namedWrites.get(this.operationOf(parent) ?? "") ?? 0];
+      const isNamed = !!name && getStaticPropertyName(name, true, this.index.sourceCode) !== null;
+      if (!isNamed) find(group).isLeft = true;
       this.followCall(parent);
       return;
     }
     const key = this.index.keyOf(member);
     const kind = "kind" in member ? member.kind : "init";
-    // Reading or copying the object runs its accessors.
-    if (kind === "get" || kind === "set" || this.hasListing())
-      this.need(group, this.groupOf(member.parent));
+    find(group).owners.add(this.holderOf(member));
+    // Listing the members of the object or converting it can run the function.
+    if (isImplicit(key) || this.hasListing()) this.need(group, this.holderOf(member));
     if ((kind === "get" || kind === "set") && key !== null) this.need(group, this.groupOf(key));
     if (kind === "constructor") this.merge(group, this.groupOf(member.parent.parent));
-    else if (key === null) this.merge(group, this.groupOf(member.parent));
+    else if (key === null) this.merge(group, this.elementOf(this.holderOf(member)));
     else if (kind === "get") this.merge(this.partOf(group, "result"), this.groupOf(key));
     else if (kind === "set") this.merge(this.partOf(group, 0), this.groupOf(key));
     else this.merge(group, this.groupOf(key));
@@ -820,6 +1160,7 @@ export class Aliases extends Groups {
     const outer = wrapped(member);
     const { parent } = outer;
     if (isTarget(member) || (parent.type === "UnaryExpression" && parent.operator === "delete")) {
+      find(group).changes.add(member);
       if (key === null) this.changeUnder(group, member.property);
       else find(group).changed.add(key);
       this.revisit(group);
@@ -828,12 +1169,17 @@ export class Aliases extends Groups {
     if (find(group).parts.has("element") && (key === null || isIndex(key)))
       if (isTarget(member)) this.join(outer, this.elementOf(group));
       else this.follow(outer, this.elementOf(group));
-    if (parent.type === "CallExpression" && parent.callee === outer)
-      if (this.operationOf(parent as Call) || this.mayUseSelf(key)) this.followCall(parent as Call);
+    if (key === null) find(group).isIndexed = true;
+    if (parent.type !== "CallExpression" || parent.callee !== outer) return;
+    find(group).handed.add(parent);
+    const isBorrowed = this.mayBorrowSelf(key);
+    if (this.operationOf(parent as Call) || isBorrowed) this.followCall(parent as Call);
+    // The functions under the name decide what happens to the object, which each gets as `this`.
+    if (isBorrowed) this.need(group, this.valueOf(member));
   }
 
-  /** Whether the file gives a member of the name a function that uses the object that has it. */
-  private readonly mayUseSelf = memoize(
+  /** Whether the file gives a member of the name a function whose `this` only a call decides. */
+  private readonly mayBorrowSelf = memoize(
     (name: string | null) =>
       name === null ||
       this.index.changesOf(name).some((site) => {
@@ -841,7 +1187,8 @@ export class Aliases extends Groups {
         const value =
           parent.type === "AssignmentExpression" ? parent.right : "value" in site && site.value;
         if (!value || typeof value !== "object" || !("type" in value)) return false;
-        return isFunction(value) ? this.usesSelf(value) : value.type !== "Literal";
+        if (!isFunction(value)) return value.type !== "Literal";
+        return this.usesSelf(value) && homeOf(value.body as Child) === value.body;
       }),
   );
 
@@ -851,19 +1198,140 @@ export class Aliases extends Groups {
   );
 }
 
+/** The groups that a question about owners has met, for each kind of question. */
+class Seen {
+  private readonly groups = {
+    ...{ foreign: new Set<Group>(), shared: new Set<Group>(), left: new Set<Group>() },
+  };
+
+  isNew(kind: "foreign" | "shared" | "left", group: Group): boolean {
+    const known = this.groups[kind];
+    if (known.has(group)) return false;
+    known.add(group);
+    return true;
+  }
+}
+
+/** The group of a value that comes from a place which nothing here follows. */
+function unfollowed(): Group {
+  const group = new Group();
+  group.isForeign = true;
+  return group;
+}
+
+/** Whether TypeScript erases an expression with the syntax around it, such as `typeof list.at`. */
+function isInType(node: Child): boolean {
+  let syntax = node;
+  while ((syntax.type as string) === "TSQualifiedName") syntax = syntax.parent;
+  return isTypeSyntax(syntax);
+}
+
+function isExport({ type }: Node): boolean {
+  return type === "ExportNamedDeclaration" || type === "ExportDefaultDeclaration";
+}
+
+/** Whether the code around a string only tests, compares or drops it, so that it names no member. */
+function isDropped({ parent }: Child): boolean {
+  return (
+    parent.type === "ExpressionStatement" ||
+    parent.type === "BinaryExpression" ||
+    parent.type === "SwitchCase"
+  );
+}
+
+function startOf({ range }: Node): number {
+  return range?.[0] ?? 0;
+}
+
+function isDecorator({ type }: { readonly type: string }): boolean {
+  return type === "Decorator";
+}
+
+/** The statement that exports the name of a definition. */
+function exportOf({ node, parent, type }: Scope.Definition): Child | undefined {
+  if (type === "Parameter") return;
+  const { parent: around } = ((parent as Child | null) ?? node) as Child;
+  return around && isExport(around) ? around : undefined;
+}
+
+/** The methods of nodes that give a new node, which nothing else names. */
+const makers: ReadonlySet<string> = new Set([
+  ...["createElement", "createElementNS", "createTextNode", "createComment", "createRange"],
+  ...["createDocumentFragment", "createAttribute", "cloneNode", "importNode", "attachShadow"],
+]);
+
+/** Whether a statement gives a member a function that it shows, or a constant. */
+function isInstalled(member: Child): boolean {
+  const { parent } = wrapped(member);
+  if (parent.type !== "AssignmentExpression" || parent.operator !== "=") return false;
+  const value = unwrap(parent.right);
+  return isFunction(value) || value.type === "Literal";
+}
+
+/** Whether an expression gives an object that exists only since then. */
+export function isMaker(node: Node, index: SourceIndex): boolean {
+  if (node.type === "NewExpression") return true;
+  if (node.type !== "CallExpression" || node.callee.type !== "MemberExpression") return false;
+  return makers.has(index.keyOf(node.callee) ?? "");
+}
+
+const writes: ReadonlySet<string> = new Set<Node["type"]>([
+  ...(["AssignmentExpression", "VariableDeclarator", "ForOfStatement", "ForInStatement"] as const),
+]);
+
+/** The operations that give a list of what an object has. */
+const listing: ReadonlySet<string> = new Set([
+  ...["Object.entries", "Object.values", "Object.keys", "Object.getOwnPropertyNames"],
+  ...[...builtins.keys()].filter((path) => /\.(?:ownKeys|from|of)$/.test(path)),
+]);
+
+/** The operations that pass their arguments on to the function that has them as a method. */
+const passing: ReadonlySet<string> = new Set(["call", "apply", "bind"]);
+
+/** The declarations whose block runs a method of the object at its end. */
+const disposing: ReadonlySet<string> = new Set(["using", "await using"]);
+
 /** The last names of the operations that are not methods of an object, such as `assign`. */
 const staticOperations: ReadonlySet<string> = new Set(
   [...builtins.keys()].flatMap((path) =>
     path.includes(".prototype.") ? [] : path.slice(path.lastIndexOf(".") + 1),
   ),
 );
-const webMethods: ReadonlySet<string> = new Set(
+export const webMethods: ReadonlySet<string> = new Set(
   Object.keys(webBuiltins).map((path) => path.slice(path.lastIndexOf(".") + 1)),
 );
+
+/** Whether a call makes an element that no class of the file can define. */
+function isPlainName({ arguments: [name, ...options] }: Call): boolean {
+  if (name?.type !== "Literal" || options.length) return false;
+  return typeof name.value === "string" && !name.value.includes("-");
+}
+
+/** The names of the methods that the language or the platform calls. */
+const implicitNames: ReadonlySet<string> = new Set([
+  ...["toString", "valueOf", "toJSON", "next", "then", "handleEvent"],
+  ...["connectedCallback", "disconnectedCallback", "attributeChangedCallback"],
+]);
+
+function isImplicit(key: string | null): boolean {
+  return key !== null && (key.startsWith("@@") || implicitNames.has(key));
+}
 
 /** No operation of the file gives more values to a function. */
 const maxArguments = 8;
 
-function isIndex(key: string): boolean {
+/** Whether a constructor keeps a parameter as a property of its object. */
+function isStored({ parent }: Child): boolean {
+  const outer: { readonly type: string } =
+    parent.type === "AssignmentPattern" ? parent.parent : parent;
+  return outer.type === "TSParameterProperty";
+}
+
+/** What each pass of the loop assigns to. */
+function targetOf({ left }: ForInStatement | ForOfStatement): Node {
+  return left.type === "VariableDeclaration" ? left.declarations[0].id : left;
+}
+
+export function isIndex(key: string): boolean {
   return /^\d+$/.test(key);
 }

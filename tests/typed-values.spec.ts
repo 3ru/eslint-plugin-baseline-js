@@ -34,6 +34,7 @@ describe("equal programs", () => {
     "((target: Element) => Object.assign(target, local))(element);",
     "for (const target of [element]) Object.assign(target, local);",
     "[element].forEach((target) => Object.assign(target, local));",
+    "for (const key in local) (element as any)[key] = (local as any)[key];",
     "try { Object.assign(element, local); } finally { void 0; }",
     "element.getHTML = local.getHTML;",
     'element["getHTML"] = () => "local";',
@@ -179,6 +180,62 @@ it.each([
     typeof el.getHTML();
     void (el as any).getHTML;`,
     [4, 6, 7],
+  ],
+  [
+    "an object that each branch makes and changes",
+    "gethtml",
+    `declare const flag: boolean;
+    let made: Element;
+    if (flag) { made = document.createElement("p"); made.getHTML = () => "p"; }
+    else { made = document.createElement("a"); made.getHTML = () => "a"; }
+    made.getHTML();
+    if (flag) made = document.createElement("b");
+    made.getHTML();`,
+    [7],
+  ],
+  [
+    "an object that a class keeps in a parameter property",
+    "gethtml",
+    `class View {
+      constructor(private readonly root: Element, readonly other = root) {}
+      patch() { this.root.getHTML = () => ""; }
+      reset() { Reflect.deleteProperty(this.other, "getHTML"); }
+    }
+    const root: Element = document.createElement("p");
+    const view = new View(root);
+    view.patch();
+    root.getHTML();
+    view.reset();
+    root.getHTML();
+    class Panel extends View { constructor(root: Element, public name: Element) { super(name); void root; } }
+    const name: Element = document.createElement("a");
+    new Panel(root, name).patch();
+    root.getHTML();
+    name.getHTML();`,
+    [11, 15],
+  ],
+  [
+    "the object that a constructor returns",
+    "gethtml",
+    `class Shared {
+      static one?: Shared;
+      readonly root: Element = document.createElement("p");
+      constructor() { if (Shared.one) return Shared.one; Shared.one = this; }
+    }
+    const first = new Shared(), second = new Shared();
+    first.root.getHTML = () => "";
+    first.root.getHTML();
+    Reflect.deleteProperty(second.root, "getHTML");
+    first.root.getHTML();`,
+    [10],
+  ],
+  [
+    "a check of a built-in behind a cast",
+    "math-sum-precise",
+    `typeof (Math as any).sumPrecise;
+    delete (Math as any).sumPrecise;
+    (Math as any).sumPrecise([1]);`,
+    [3],
   ],
   [
     "a key whose every value belongs to one feature",

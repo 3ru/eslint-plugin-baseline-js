@@ -2,42 +2,54 @@ import type {
   AssignmentExpression,
   Expression,
   FunctionExpression,
+  LogicalExpression,
   Node,
   ObjectExpression,
+  TemplateLiteral,
   UnaryExpression,
 } from "estree";
 import { isTypeSyntax, unwrap } from "../../../util/ast";
 import type { Machine } from "./machine";
-import { AbstractObject, type Thing, type Value } from "./objects";
-import { union, unseen } from "./state";
-import { isNode } from "./syntax";
+import { AbstractObject, plain, type Thing, type Value } from "./objects";
+import { eachKey, isConstant, present } from "./operation";
+import { applyBinary, applyUnary, truthOf, unanimous } from "./operators";
+import { type Path, union, unseen } from "./state";
+import { isChain, isNode } from "./syntax";
 
 /** Gives the value of each kind of expression. */
 export class Expressions {
+  /** Goes to the end of the innermost optional chain. */
+  private leaveChain?: Path;
+
   constructor(private readonly machine: Machine) {}
 
   evaluate(node: Node): Value {
+    const { tasks } = this.machine;
+    const known = tasks.known(node);
+    if (known) return tasks.record(node, known);
     if (!this.machine.enter(node)) return [this.machine.heap.typed(node)];
-    const value = this.evaluateKind(node);
-    this.machine.leave();
-    return value;
+    try {
+      return tasks.record(node, this.evaluateKind(node));
+    } finally {
+      this.machine.leave();
+    }
   }
 
   private evaluateKind(node: Node): Value {
-    const { bindings, calls, classes, frames, heap, jobs, members, model, state } = this.machine;
+    const { bindings, calls, classes, frames, heap, members, model } = this.machine;
+    const { generators, protocols, tasks } = this.machine;
     switch (node.type) {
       case "Identifier":
         return bindings.read(node);
       case "Literal":
         return "regex" in node ? [heap.typed(node)] : [node.value as Thing];
       case "TemplateLiteral":
-        for (const expression of node.expressions) this.evaluate(expression);
-        return node.expressions.length ? [unseen] : [node.quasis[0].value.cooked ?? ""];
+        return this.evaluateTemplate(node);
       case "ThisExpression":
         return frames.current.self;
       case "ArrayExpression": {
-        const { values, open } = calls.evaluateArguments(node.elements);
-        return [open ? heap.typed(node) : heap.makeArray(node, values)];
+        const { values, open, rest = [unseen] } = calls.evaluateArguments(node.elements);
+        return [heap.makeList(node, open ? [...values, rest] : values, !open)];
       }
       case "ObjectExpression":
         return [this.evaluateObject(node)];
@@ -46,6 +58,8 @@ export class Expressions {
         return [calls.makeFunction(node)];
       case "ClassExpression":
         return classes.evaluate(node);
+      case "ChainExpression":
+        return this.evaluateChain(node, () => this.evaluate(node.expression));
       case "MemberExpression":
         return members.evaluate(node).value;
       case "CallExpression":
@@ -57,38 +71,38 @@ export class Expressions {
       case "AssignmentExpression":
         return this.evaluateAssignment(node);
       case "LogicalExpression":
-        return this.choose(node.operator, this.evaluate(node.left), () =>
-          this.evaluate(node.right),
-        );
+        return this.choose(node, this.evaluate(node.left), () => this.evaluate(node.right));
       case "ConditionalExpression": {
         const isTrue = this.test(node.test);
-        const paths = [node.consequent, node.alternate];
-        return isTrue === undefined
-          ? model.collect(paths, (path) => this.evaluate(path))
-          : this.evaluate(paths[isTrue ? 0 : 1]);
+        return model.collect(isTrue === undefined ? [true, false] : [isTrue], (isRun) => {
+          this.assume(node.test, isRun);
+          return this.evaluate(isRun ? node.consequent : node.alternate);
+        });
       }
       case "UnaryExpression":
         return this.evaluateUnary(node);
       case "BinaryExpression": {
-        const left = this.evaluate(node.left as Expression);
-        const right = this.evaluate(node.right);
-        // A loop would compute another number in each round.
-        const sum = state.certain ? add(node.operator, left, right) : undefined;
-        return [sum ?? compute(node.operator, left, right)];
+        const { left, operator, right } = node;
+        return this.compute(
+          operator,
+          this.evaluate(left as Expression),
+          this.evaluate(right),
+          node,
+        );
       }
-      case "UpdateExpression":
-        this.evaluate(node.argument);
-        bindings.bind(node.argument, [unseen]);
-        return [unseen];
+      case "UpdateExpression": {
+        const given = protocols.toPrimitive(this.evaluate(node.argument), "number", node);
+        const before = applyUnary("+", given);
+        const after = applyBinary(node.operator[0], before, [1]);
+        bindings.bind(node.argument, after);
+        return node.prefix ? after : before;
+      }
       case "SequenceExpression":
         return node.expressions.map((expression) => this.evaluate(expression)).pop() ?? [];
-      case "AwaitExpression": {
-        const { current } = frames;
-        const value = this.evaluate(node.argument);
-        current.awaited = union([current.awaited ?? [], value]);
-        const settled = jobs.settledValue(value);
-        return settled.length && !settled.includes(unseen) ? settled : [heap.typed(node)];
-      }
+      case "YieldExpression":
+        return generators.yield(node);
+      case "AwaitExpression":
+        return tasks.wait(node, protocols.toPromise(this.evaluate(node.argument), node));
       default: {
         const inner = unwrap(node);
         if (inner !== node) return this.assertType(this.evaluate(inner), node);
@@ -98,44 +112,133 @@ export class Expressions {
     }
   }
 
-  /** The truth value of an expression, if everything it can hold agrees. */
-  test(node: Node): boolean | undefined {
-    return unanimous(this.evaluate(node), truthOf);
+  /** The result of an operator, after the methods that it calls to convert its operands. */
+  private compute(operator: string, left: Value, right: Value, at: Node): Value {
+    const { protocols, realm, state } = this.machine;
+    if (/^[!=]==$/.test(operator)) return applyBinary(operator, left, right);
+    if (/^in/.test(operator)) {
+      if (!right.every(realm.isPresent)) state.noteRisk();
+      if (operator === "instanceof") protocols.hasInstance(left, right, at);
+      else protocols.hasProperty(left, right, at);
+      return [unseen];
+    }
+    const isLoose = /^[!=]=$/.test(operator);
+    const hint = isLoose || operator === "+" ? "default" : "number";
+    const convert = (operand: Value, other: Value) =>
+      isLoose && !other.some(mayConvert) ? operand : protocols.toPrimitive(operand, hint, at);
+    return applyBinary(operator, convert(left, right), convert(right, left));
   }
 
-  private evaluateAssignment({ operator, left, right }: AssignmentExpression): Value {
+  private evaluateTemplate({ expressions, quasis }: TemplateLiteral): Value {
+    const { protocols } = this.machine;
+    const values = expressions.map((expression) =>
+      protocols.toPrimitive(this.evaluate(expression), "string", expression),
+    );
+    if (!values.every((value) => value.length === 1 && isConstant(value[0]))) return [unseen];
+    const texts = [...values.map(([value]) => String(value)), ""];
+    return [quasis.map(({ value: { cooked } }, index) => `${cooked}${texts[index]}`).join("")];
+  }
+
+  /** The truth value of an expression, if everything it can hold agrees. */
+  test(node: Node): boolean | undefined {
+    const { argument, operator } = unwrap(node) as UnaryExpression;
+    if (operator !== "!") return this.truthOf(node, this.evaluate(node));
+    const isTrue = this.test(argument);
+    return isTrue === undefined ? undefined : !isTrue;
+  }
+
+  private truthOf(node: Node, value: Value): boolean | undefined {
+    return unanimous(value, truthOf) ?? this.machine.bindings.truthOf(unwrap(node));
+  }
+
+  /** Runs the rest of the path for one truth value of an expression that was evaluated. */
+  assume(test: Node, isTrue: boolean): void {
+    const node = unwrap(test);
+    if (node.type === "UnaryExpression" && node.operator === "!")
+      this.assume(node.argument, !isTrue);
+    else if (node.type === "LogicalExpression" && node.operator === (isTrue ? "&&" : "||")) {
+      this.assume(node.left, isTrue);
+      this.assume(node.right, isTrue);
+    } else this.machine.bindings.assume(node, isTrue);
+  }
+
+  /** Evaluates something inside a node. If the node is an optional chain, `?.` can skip the rest. */
+  evaluateChain(node: Node, action: () => Value): Value {
+    const { state } = this.machine;
+    if (!isChain(node)) return action();
+    const { leaveChain } = this;
+    const values: Value[] = [];
+    const isReached = state.region((leave) => {
+      this.leaveChain = () => {
+        values.push([undefined]);
+        return leave();
+      };
+      try {
+        values.push(action());
+      } finally {
+        this.leaveChain = leaveChain;
+      }
+      return true;
+    });
+    return isReached ? union(values) : state.depart();
+  }
+
+  /** What a chain goes on with after a link. Behind `?.`, `null` and `undefined` end the chain. */
+  passLink(link: Node, value: Value): Value {
+    const { leaveChain } = this;
+    if (!leaveChain || !("optional" in link && link.optional)) return value;
+    const given = value.filter((thing) => thing !== null && thing !== undefined);
+    const isKnown =
+      given.length === value.length && given.every((thing) => truthOf(thing) !== undefined);
+    if (isKnown) return value;
+    const paths = given.length ? [leaveChain, () => true] : [leaveChain];
+    return this.machine.state.branch(paths) ? given : this.machine.state.depart();
+  }
+
+  private evaluateAssignment(node: AssignmentExpression): Value {
+    const { operator, left, right } = node;
     const { bindings } = this.machine;
     if (operator === "=") {
+      const write = bindings.locate(left);
       const value = this.evaluate(right);
-      bindings.bind(left, value);
+      write(value);
       return value;
     }
     const current = this.evaluate(left);
     if (operator === "??=" || operator === "||=" || operator === "&&=")
-      return this.choose(operator, current, () => {
+      return this.choose(node, current, () => {
         const value = this.evaluate(right);
         bindings.bind(left, value);
         return value;
       });
-    this.evaluate(right);
-    bindings.bind(left, [unseen]);
-    return [unseen];
+    const value = this.compute(operator.slice(0, -1), current, this.evaluate(right), left);
+    bindings.bind(left, value);
+    return value;
   }
 
   private evaluateUnary({ operator, argument }: UnaryExpression): Value {
-    const { members, model } = this.machine;
+    const { members, model, protocols } = this.machine;
     if (operator === "delete") {
       const member = unwrap(argument);
       if (member.type !== "MemberExpression" || member.object.type === "Super") return [unseen];
-      const object = this.evaluate(member.object);
-      const keys = members.keysOf(member);
-      if (!keys.length) model.each(object, model.changeAny);
-      else model.each(keys, (key) => model.each(object, (thing) => model.remove(thing, key)));
+      this.evaluateChain(argument, () => {
+        const object = present(this.passLink(member, this.evaluate(member.object)));
+        eachKey(
+          this.machine,
+          members.keysOf(member),
+          (key) => model.each(object, (thing) => model.remove(thing, key, member)),
+          () => model.each(object, model.removeAny),
+        );
+        return [];
+      });
       return [unseen];
     }
-    const isTrue = this.test(argument);
-    if (operator === "void") return [undefined];
-    return operator === "!" && isTrue !== undefined ? [!isTrue] : [unseen];
+    const value = this.evaluate(argument);
+    const isNumeric = /^[-+~]$/.test(operator);
+    return applyUnary(
+      operator,
+      isNumeric ? protocols.toPrimitive(value, "number", argument) : value,
+    );
   }
 
   private evaluateObject(node: ObjectExpression): AbstractObject {
@@ -153,33 +256,37 @@ export class Expressions {
         const isPrototype = !property.computed && !property.shorthand && keys[0] === "__proto__";
         if (isPrototype) heap.setPrototype(object, value);
         else
-          model.each(keys, (key) => {
-            model.define(object, key, {
-              value,
-              enumerable: true,
-              writable: true,
-              configurable: true,
-            });
-          });
+          eachKey(
+            this.machine,
+            keys,
+            (key) => model.write(object, key, value, plain),
+            () => model.setAny(object, value),
+          );
       }
     }
     return object;
   }
 
   /** The left operand of a logical operator, the right one, or both if the left one does not tell. */
-  private choose(operator: string, left: Value, right: () => Value): Value {
-    const isKept = unanimous(left, (thing) => {
-      const isTrue = truthOf(thing);
-      if (operator.startsWith("??"))
-        return thing === null || thing === undefined
-          ? false
-          : isTrue === undefined
-            ? undefined
-            : true;
-      return operator.startsWith("&&") && isTrue !== undefined ? !isTrue : isTrue;
+  private choose(
+    { left, operator }: LogicalExpression | AssignmentExpression,
+    value: Value,
+    right: () => Value,
+  ): Value {
+    const { model } = this.machine;
+    if (operator.startsWith("??")) {
+      const isMissing = unanimous(value, (thing) => {
+        if (thing === null || thing === undefined) return true;
+        return truthOf(thing) === undefined ? undefined : false;
+      });
+      if (isMissing !== undefined) return isMissing ? right() : value;
+      return model.collect([true, false], (isKept) => (isKept ? value : right()));
+    }
+    const isTrue = this.truthOf(left, value);
+    return model.collect(isTrue === undefined ? [true, false] : [isTrue], (isRun) => {
+      this.assume(left, isRun);
+      return isRun === operator.startsWith("&&") ? right() : value;
     });
-    if (isKept !== undefined) return isKept ? left : right();
-    return this.machine.model.collect([true, false], (isLeft) => (isLeft ? left : right()));
   }
 
   /** Notes the type that the program gives to a value. */
@@ -199,46 +306,8 @@ export class Expressions {
   }
 }
 
-/** The truth value of one thing, unless only a type describes it. */
-function truthOf(thing: Thing): boolean | undefined {
-  if (thing === unseen) return undefined;
-  if (!(thing instanceof AbstractObject)) return !!thing;
-  return thing.origin.type && !thing.origin.invoke ? undefined : true;
-}
-
-/** The answer that everything an expression can hold agrees on. */
-function unanimous(
-  value: Value,
-  answer: (thing: Thing) => boolean | undefined,
-): boolean | undefined {
-  const answers = new Set(value.map(answer));
-  return answers.size === 1 ? [...answers][0] : undefined;
-}
-
-/** Whether two constants are equal. */
-export function equality([left, ...others]: Value, [right, ...more]: Value): boolean | undefined {
-  if (others.length || more.length || left === unseen || right === unseen) return;
-  if (left instanceof AbstractObject || right instanceof AbstractObject) return;
-  return left === right;
-}
-
-function add(operator: string, [left, ...a]: Value, [right, ...b]: Value): number | undefined {
-  if (a.length || b.length || typeof left !== "number" || typeof right !== "number") return;
-  if (operator === "+") return left + right;
-  return operator === "-" ? left - right : undefined;
-}
-
-/** The result of an operator on constants. */
-function compute(operator: string, left: Value, right: Value): Thing {
-  const isEqual = equality(left, right);
-  if (isEqual === undefined) return unseen;
-  const [[a], [b]] = [left, right];
-  if (operator === "===" || operator === "==") return isEqual;
-  if (operator === "!==" || operator === "!=") return !isEqual;
-  if (typeof a === "string" && typeof b === "string" && operator === "+") return a + b;
-  if (typeof a !== "number" || typeof b !== "number") return unseen;
-  if (operator === "<") return a < b;
-  if (operator === "<=") return a <= b;
-  if (operator === ">") return a > b;
-  return operator === ">=" ? a >= b : unseen;
+/** Whether `==` converts an object to compare it with something. */
+function mayConvert(other: Thing): boolean {
+  if (other instanceof AbstractObject) return other.knownBy !== "place";
+  return other !== null && other !== undefined;
 }

@@ -25,6 +25,12 @@ right.getHTML(); // native`,
 }
 new View().render();
 export const read = (target: Element) => target.getHTML(); // native`,
+  "a condition": `const state = { inner: { on: false } };
+const box: Element = document.createElement("div");
+box.getHTML = () => "local";
+if (state.inner.on) Reflect.deleteProperty(box, "getHTML");
+box.getHTML();
+document.createElement("div").getHTML(); // native`,
   "an exported function": `export function render() {
   const box: Element = document.createElement("div");
   box.getHTML = () => "local";
@@ -44,6 +50,10 @@ const unrelated: Record<string, string> = {
     "export function clear(item: any, key: string) { delete item[key]; delete item.getHTML; }",
   "a class with a method of the name":
     'class Doc { getHTML() { return "doc"; } } new Doc().getHTML();',
+  "members of the same names on other objects": `const view = { inner: { on: false }, root: "" };
+view.inner.on = true;
+view.root = "main";
+document.body.id = view.root;`,
   "a prototype of a class in the file":
     'class Tip extends HTMLElement {} Tip.prototype.getHTML = () => "tip";',
   "a loop that calls a function many times": `const helper = (value: number) => value + 1;
@@ -71,6 +81,29 @@ describe.each(Object.entries(programs))("%s", (_name, program) => {
     const source = `${program}\n${code}`;
     expect(await reportedLines(source)).toEqual(nativeLines(source));
   });
+});
+
+describe("a function with many jumps and many other objects", () => {
+  const jumps = "if (flags[0]) return; await tick(); for (const flag of flags) if (flag) break;";
+  const others = Array.from(
+    { length: 40 },
+    () => `{ const item = document.createElement("p"); item.getHTML = () => ""; item.getHTML(); }`,
+  ).join(" ");
+
+  it.each(["a write to a variable", "a copy", "a helper", "a condition"])(
+    "does not change the answers for %s",
+    async (name) => {
+      const body = programs[name].split("\n").map((line) => `${jumps} ${line}`);
+      const source = [
+        "export async function run(flags: boolean[], tick: () => Promise<void>) {",
+        Array.from({ length: 60 }, () => jumps).join(" "),
+        others,
+        ...body,
+        "}",
+      ].join("\n");
+      expect(await reportedLines(source)).toEqual(nativeLines(source));
+    },
+  );
 });
 
 describe("programs that do the same", () => {

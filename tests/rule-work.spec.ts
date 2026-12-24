@@ -216,6 +216,22 @@ const programs: Record<string, (size: number) => string> = {
           element = Object.assign(document.createElement("p"), { getHTML: () => "" });`,
     )}
     element.getHTML();`,
+  "operands of one nested expression": (size) =>
+    `declare const pick: number;
+    const element: Element = document.createElement("div");
+    element.getHTML = () => "";
+    const picked = ${repeat(size / 2, (index) => `pick === ${index} ? element :`)} element;
+    picked.getHTML();`,
+  "objects in one function with as many jumps": (size) =>
+    `export async function check(flags: boolean[], tick: () => Promise<void>) {
+      ${repeat(
+        size,
+        (index) =>
+          `{ const item = document.createElement("p"); item.getHTML = () => ""; item.getHTML(); }
+          if (flags[${index}]) return;
+          await tick();`,
+      )}
+    }`,
   "listeners that read a replaced member": (size) =>
     `${copiedPanel}
     ${repeat(size, (index) => `panel.addEventListener("${index}", () => panel.getHTML());`)}

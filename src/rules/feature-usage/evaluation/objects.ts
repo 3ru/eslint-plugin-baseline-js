@@ -1,7 +1,7 @@
 import type { Node } from "estree";
 import type ts from "typescript";
-import { maxAlternatives } from "./limits";
-import { Cell, type State, union, unseen } from "./state";
+import { maxAlternatives, maxElements } from "./limits";
+import { Cell, isSameSet, type State, union, unseen } from "./state";
 
 type Primitive = string | number | bigint | boolean | null | undefined;
 
@@ -30,74 +30,141 @@ export type Descriptor = Partial<Attributes & Record<"value" | "get" | "set", Va
  */
 export type Slot = Property | "absent" | "skipped" | "hidden" | typeof unseen;
 
-/** A platform member as a value, so that `bind`, copies and accessors can carry it. */
+/** Where the platform has a value. Without a type, the place that reads the value tells whose it is. */
 export interface PlatformMember {
-  readonly type: ts.Type;
+  readonly type?: ts.Type;
   readonly prop: string;
+  readonly isGlobal?: boolean;
+}
+
+/** The elements of an array, the values of a set, or the entries of a map. */
+export interface List {
+  readonly items: readonly Value[];
+  /** Whether the list has these items in this order. If not, the only item is all that it may have. */
+  readonly isExact: boolean;
 }
 
 export interface Arguments {
   readonly values: readonly Value[];
   /** Whether arguments that are not visible may follow the listed ones. */
   readonly open: boolean;
+  /** What each of them may be, if a visible list gives them. */
+  readonly rest?: Value;
 }
 
 /** What the expression that produced an object says about it. */
 export interface Origin {
   /** The declared type, which answers for every member that no visible code wrote. */
   readonly type?: () => ts.Type | undefined;
+  /** The interface of an object that a literal or a constructor makes, such as `Map`. */
+  readonly iface?: string;
+  /** The name of the members that a symbol is the key of. */
+  readonly key?: string;
   /** The name that the specification gives to a built-in object, such as `Reflect.get`. */
   readonly builtin?: string;
+  /** The member that the platform has the value under. No store, copy or `bind` changes it. */
   readonly member?: PlatformMember;
-  /** Where a built-in object has the value from the start. Storing it there again changes nothing. */
-  readonly home?: { readonly holder: AbstractObject; readonly key: string };
+  /** Whether the value is a method of the platform. */
+  readonly isMethod?: boolean;
   /** Whether the function belongs to ECMAScript, whose functions call back before they return. */
   readonly isLanguage?: boolean;
   /** The type that describes the object holding this value, when the value itself is not visible. */
   readonly suppliedBy?: ts.Type;
   /** Whether the object is a serialized copy, which holds the attributes of its type as data. */
   readonly isSnapshot?: boolean;
-  /** The `get` trap of a proxy. */
-  readonly read?: (key: string, receiver: Value, at: Node) => Value;
+  /** What a parser reads from a text that visible code made. */
+  readonly data?: Value;
+  /** What an exotic object gives for a key, instead of a property. */
+  readonly read?: (key: string, receiver: Value, at: Node) => Value | undefined;
+  /** Runs a trap of a proxy. Returns nothing if the proxy has no such trap. */
+  readonly trap?: (name: string, args: readonly Value[], at: Node) => Value | undefined;
   readonly invoke?: (self: Value, args: Arguments, at: Node) => Value;
+  /** What `new` does with a proxy that has a trap for it. */
+  readonly construct?: (args: Arguments, at: Node) => Value;
 }
+
+/** The lists that a collection may have. */
+export class Elements extends Cell<List | typeof unseen> {
+  private readonly known: List[] = [];
+
+  constructor(owner: Cell<true>) {
+    super([unseen], owner);
+  }
+
+  /** Equal lists are one object, so that a repeated write leaves the state as it was. */
+  listOf(items: readonly Value[], isExact: boolean): List {
+    const isEqual = (list: List) =>
+      list.isExact === isExact &&
+      list.items.length === items.length &&
+      list.items.every((value, index) => isSameSet(value, items[index]));
+    const known = this.known.find(isEqual);
+    if (known) return known;
+    const list = { items, isExact };
+    this.known.push(list);
+    return list;
+  }
+
+  override summaryOf(lists: readonly (List | typeof unseen)[]): List | undefined {
+    const items = lists.flatMap((list) => (list === unseen ? [] : list.items));
+    return lists.includes(unseen) ? undefined : this.listOf([summarize(items)], false);
+  }
+}
+
+interface Described {
+  readonly member: AbstractObject;
+  /** How often code of the platform had run by then. */
+  readonly platformRuns: number;
+}
+
+/**
+ * What tells which object it is. The place that makes an object tells it from every other one. The
+ * platform gives its own objects by name. One that only a declared type describes can be any object
+ * that went out of view, and the value of code that did not run can be any object at all.
+ */
+export type KnownBy = "place" | "name" | "type" | "nothing";
 
 /** An object, named by the place that makes it and the function activation that reaches the place. */
 export class AbstractObject {
-  readonly exists = new Cell<true>([]);
+  /** The place that made the object, or that got it from code that is not visible. */
+  place?: Node;
+  /** Tells whether code that does not run here may write a member at any time. */
+  isOpen: (key?: string) => boolean = () => false;
+  readonly exists = new Cell<true>([], undefined, { isPrivate: true });
   readonly properties = new Map<string, Cell<Slot>>();
   /** Every key without a cell of its own. */
   readonly others = new Cell<Slot>(["absent"], this.exists);
   /** Decided by visible code. Until then the origin names the prototype. */
   prototype?: Cell<Thing>;
-  /** The elements of an array while every write to it is visible. */
-  readonly elements = new Cell<readonly Value[] | typeof unseen>([unseen], this.exists);
-  /** Whether only a declared type describes the object, because no visible code gave the value. */
-  isTyped = false;
-  /** Whether the value comes from code that did not run, so that it may be any object. */
-  isVague = false;
+  /** What visible code put into a collection. */
+  readonly elements = new Elements(this.exists);
+  /** Whether it stands for several objects, of which a write reaches one. */
+  isSeveral = false;
   /**
-   * Whether a write can leave it as it is. It takes no new members, or it stands for several objects
-   * that one place made, of which the write reaches one.
+   * What a reference to one of several objects can be. A member that was not written through the
+   * reference is the one that the object has.
    */
+  oneOf?: Cell<Thing>;
+  /** The references that may be this object. */
+  readonly references = new Set<AbstractObject>();
+  /** Whether a write can leave it as it is, because it takes no new members. */
   mayRefuse = false;
-  madeAt = 0;
-  /** When the elements changed for the last time. */
-  filledAt = 0;
   /** A type that the program asserts for an object that no visible code made. */
   assertedType?: () => ts.Type | undefined;
-  /** Values that only a declared type describes. Two reads of one key give the same object. */
-  readonly described = new Map<string, Value>();
+  /** The members that only a declared type describes, by key, and when a read found them first. */
+  readonly described = new Map<string, Described>();
 
   constructor(
     public origin: Origin,
+    readonly knownBy: KnownBy,
     private readonly onNewKey?: (key: string) => void,
   ) {}
 
   slot(key: string): Cell<Slot> {
     let cell = this.properties.get(key);
     if (!cell) {
-      cell = new Cell<Slot>(this.others.holds, this.exists);
+      const isOpen = this.isOpen(key);
+      const { holds } = this.others;
+      cell = new Cell<Slot>(isOpen ? union([holds, [unseen]]) : holds, this.exists, { isOpen });
       this.properties.set(key, cell);
       this.onNewKey?.(key);
     }
@@ -130,8 +197,6 @@ export interface Realm {
   classPrototypesOf(object: AbstractObject, key: string): Value | undefined;
   /** Records a setter on an object that nothing identifies. It may be any prototype. */
   noteSetter(object: AbstractObject, key: string): void;
-  /** Takes note of a write before the model carries it out. */
-  beforeWrite(target: Thing): void;
   /** Whether such a setter exists for the key. */
   isAmbiguous(key: string): boolean;
   /** Whether visible code changed the key on a prototype that the platform provides. */
@@ -144,8 +209,21 @@ export interface Realm {
     value: Value,
     at: Node,
   ): "sets" | "replaces" | "either";
+  /** Whether the declared type gives the member as an attribute and not as a method. */
+  isAttribute(describedBy: AbstractObject, key: string): boolean;
   /** What a copy takes from a member that only the declared type of its source describes. */
   supply(describedBy: AbstractObject, key: string): Supplied | "inherited" | undefined;
+}
+
+/** What an object model asks about the objects that a value can be. */
+export interface Identities {
+  /** The other objects that can be the same one as a value and have what a write changes. */
+  mayBe(target: Thing, has: (object: AbstractObject) => boolean): readonly AbstractObject[];
+  /** A reference to one of the objects that a place may give. */
+  pick(value: Value, at: Node): Value;
+  /** Notes that a value went where no visible code can follow it. */
+  lose(value: Value): void;
+  isLost(thing: Thing): boolean;
 }
 
 export interface Supplied {
@@ -156,14 +234,26 @@ export interface Supplied {
 
 type Call = (callee: Thing, self: Value, args: Arguments, at: Node) => Value;
 
-const assigned: Attributes = { enumerable: true, writable: true, configurable: true };
+/** The attributes of a property that an assignment or a literal makes. */
+export const plain: Attributes = { enumerable: true, writable: true, configurable: true };
 
 export function argumentsOf(...values: Value[]): Arguments {
   return { values, open: false };
 }
 
+/** Everything that some values may be, as one value. Too many constants count as an unknown one. */
+export function summarize(values: readonly Value[]): Value {
+  const objects = new Set<Thing>();
+  const constants = new Set<Thing>();
+  for (const value of values)
+    for (const thing of value) (thing instanceof AbstractObject ? objects : constants).add(thing);
+  if (objects.size >= maxAlternatives) return [unseen];
+  const isKnown = objects.size + constants.size <= maxAlternatives;
+  return isKnown ? [...objects, ...constants] : [...objects, unseen];
+}
+
 /** The internal methods of ordinary objects in ECMAScript, applied to everything a location may hold. */
-export function createObjectModel(state: State, realm: Realm, call: Call) {
+export function createObjectModel(state: State, realm: Realm, identities: Identities, call: Call) {
   const properties = new Map<unknown, Property[]>();
 
   /** Equal properties are one object, so that a repeated write leaves the state as it was. */
@@ -184,13 +274,14 @@ export function createObjectModel(state: State, realm: Realm, call: Call) {
 
   /** Applies an action to each alternative from the same state. */
   function each<T>(alternatives: readonly T[], action: (alternative: T) => void): void {
+    if (!alternatives.length) return;
     const paths = alternatives.map((alternative) => () => {
       action(alternative);
       return true;
     });
     const [only] = alternatives;
-    const mayRefuse = only instanceof AbstractObject && only.mayRefuse;
-    state.branch(mayRefuse ? [() => true, ...paths] : paths);
+    const mayStay = only instanceof AbstractObject && (only.mayRefuse || only.isSeveral);
+    if (!state.branch(mayStay ? [() => true, ...paths] : paths)) state.depart();
   }
 
   /** What an action gives for any of the alternatives. */
@@ -201,7 +292,7 @@ export function createObjectModel(state: State, realm: Realm, call: Call) {
     });
     const all = union(values);
     if (all.length <= maxAlternatives) return all;
-    state.isLossy = true;
+    identities.lose(all);
     return [unseen];
   }
 
@@ -213,7 +304,7 @@ export function createObjectModel(state: State, realm: Realm, call: Call) {
   ): readonly Found[] {
     if (below.includes(object)) return [];
     state.spend(1);
-    const slots = (object.properties.get(key) ?? object.others).holds;
+    const slots = slotOf(object, key).holds;
     return union(
       slots.map((slot): readonly Found[] => {
         if (slot === "absent") return inherited(object, key, below);
@@ -236,6 +327,12 @@ export function createObjectModel(state: State, realm: Realm, call: Call) {
     key: string,
     below: readonly AbstractObject[] = [],
   ): readonly Found[] {
+    if (object.oneOf)
+      return union(
+        object.oneOf.holds.map((one) =>
+          one instanceof AbstractObject ? find(one, key, [...below, object]) : [],
+        ),
+      );
     const end: Found = object.origin.type ? { describedBy: object } : "absent";
     const made = realm.classPrototypesOf(object, key);
     const isOrdinary = !made && !object.prototype && !realm.isPatched(key);
@@ -258,9 +355,13 @@ export function createObjectModel(state: State, realm: Realm, call: Call) {
     receiver: Value = [target],
   ): Value {
     if (target === null || target === undefined) return [];
-    if (!(target instanceof AbstractObject))
-      return get(new AbstractObject({ type: noType }), key, at, onRead);
-    const element = target.origin.read?.(key, receiver, at) ?? elementAt(target, key);
+    if (typeof target === "string" && isElementKey(key))
+      return [key === "length" ? target.length : target[Number(key)]];
+    if (!(target instanceof AbstractObject)) {
+      const iface = typeof target === "string" ? "String" : undefined;
+      return get(new AbstractObject({ type: noType, iface }, "type"), key, at, onRead, receiver);
+    }
+    const element = target.origin.read?.(key, receiver, at) ?? readElement(target, key, at);
     if (element) {
       onRead?.({ describedBy: target }, element);
       return element;
@@ -269,8 +370,10 @@ export function createObjectModel(state: State, realm: Realm, call: Call) {
     each(find(target, key), (found) => {
       let value: Value = [undefined];
       if (typeof found === "object") {
-        if ("describedBy" in found) value = realm.describe(target, found.describedBy, key, at);
-        else if ("value" in found.property) value = [found.property.value];
+        if ("describedBy" in found) {
+          const holder = target.oneOf ? found.describedBy : target;
+          value = realm.describe(holder, found.describedBy, key, at);
+        } else if ("value" in found.property) value = [found.property.value];
         else if (found.property.get !== undefined)
           value = call(found.property.get, receiver, argumentsOf(), at);
       }
@@ -280,30 +383,64 @@ export function createObjectModel(state: State, realm: Realm, call: Call) {
     return union(values);
   }
 
+  /**
+   * Changes an object, and may change every other one that can be the same object and has what the
+   * action changes.
+   */
+  function change(
+    target: Thing,
+    action: (object: AbstractObject) => void,
+    has: (object: AbstractObject) => boolean,
+  ): void {
+    const others = identities.mayBe(target, has);
+    if (target instanceof AbstractObject) action(target);
+    for (const other of others)
+      state.branch([
+        () => true,
+        () => {
+          action(other);
+          return true;
+        },
+      ]);
+  }
+
   /** Returns whether the write may run a platform setter. Otherwise it runs nothing of the platform. */
   function set(target: Thing, key: string, value: Value, at: Node): boolean {
-    realm.beforeWrite(target);
-    if (!(target instanceof AbstractObject)) return true;
+    let runsPlatform = !(target instanceof AbstractObject);
+    if (trapOf(target)?.("set", [[key], value, [target]], at)) return false;
+    const setIn = (object: AbstractObject) => {
+      const isSetter = setOn(object, key, value, at);
+      if (object === target) runsPlatform = isSetter;
+    };
+    change(target, setIn, hasOwn(key));
+    return runsPlatform;
+  }
+
+  function setOn(target: AbstractObject, key: string, value: Value, at: Node): boolean {
+    if (isElementKey(key) && setElement(target, key, value)) return false;
     let runsPlatform = false;
     each(find(target, key), (found) => {
-      if (typeof found === "string") write(target, key, value, assigned);
+      if (typeof found === "string") write(target, key, value, plain);
       else if ("describedBy" in found) {
         const effect = realm.effectOfWrite(found.describedBy, key, value, at);
         if (found.isChanged) state.write(target.slot(key), [unseen]);
         else if (effect === "sets") skip(target, key);
-        else write(target, key, value, assigned);
+        else write(target, key, value, plain);
         runsPlatform ||= !found.isChanged && effect !== "replaces";
       } else if ("get" in found.property) {
         if (found.property.set !== undefined)
           call(found.property.set, [target], argumentsOf(value), at);
       } else if (found.property.writable)
-        write(target, key, value, found.holder === target ? found.property : assigned);
+        write(target, key, value, found.holder === target ? found.property : plain);
     });
     return runsPlatform;
   }
 
   function write(target: AbstractObject, key: string, value: Value, attributes: Attributes): void {
     const { enumerable, writable, configurable } = attributes;
+    // Putting a member of the platform back where it was takes it nowhere.
+    const isAtHome = (it: Thing) => it instanceof AbstractObject && it.origin.member?.prop === key;
+    if (identities.isLost(target)) identities.lose(value.filter((it) => !isAtHome(it)));
     state.write(
       target.slot(key),
       value.map((item) => intern({ value: item, enumerable, writable, configurable })),
@@ -320,8 +457,15 @@ export function createObjectModel(state: State, realm: Realm, call: Call) {
     descriptor: Descriptor | undefined,
     onFailure: "throw" | "ignore" = "throw",
   ): void {
-    realm.beforeWrite(target);
-    if (!(target instanceof AbstractObject)) return;
+    change(target, (object) => defineOn(object, key, descriptor, onFailure), hasOwn(key));
+  }
+
+  function defineOn(
+    target: AbstractObject,
+    key: string,
+    descriptor: Descriptor | undefined,
+    onFailure: "throw" | "ignore",
+  ): void {
     if (descriptor?.set) realm.noteSetter(target, key);
     const slot = target.slot(key);
     const redefined = slot.holds.map((current): readonly Slot[] => {
@@ -358,6 +502,7 @@ export function createObjectModel(state: State, realm: Realm, call: Call) {
 
   /** Marks the tracked members of an object as written by code that is not visible. */
   function hide(object: AbstractObject): void {
+    for (const one of object.oneOf?.holds ?? []) if (one instanceof AbstractObject) hide(one);
     if (object.others.holds[0] !== "hidden") state.write(object.others, ["hidden"]);
     for (const [key, cell] of object.properties)
       if (realm.tracked.has(key) && cell.holds[0] !== "hidden") state.write(cell, ["hidden"]);
@@ -376,30 +521,136 @@ export function createObjectModel(state: State, realm: Realm, call: Call) {
       );
   }
 
-  /** Applies a write or a delete of a member whose name is not visible. */
-  function changeAny(target: Thing): void {
-    realm.beforeWrite(target);
-    if (target instanceof AbstractObject) hide(target);
+  function remove(target: Thing, key: string, at: Node): void {
+    if (trapOf(target)?.("deleteProperty", [[key]], at)) return;
+    const removeFrom = (object: AbstractObject) => {
+      if (isElementKey(key) && setElement(object, key, [undefined])) return;
+      const slot = object.slot(key);
+      state.write(slot, slot.holds.map(afterDelete));
+    };
+    change(target, removeFrom, hasOwn(key));
   }
 
-  function remove(target: Thing, key: string): void {
-    realm.beforeWrite(target);
-    if (!(target instanceof AbstractObject)) return;
-    const slot = target.slot(key);
-    state.write(
-      slot,
-      slot.holds.map((held) => (typeof held === "object" && !held.configurable ? held : "skipped")),
-    );
+  // Keys that are not visible
+
+  /** A write or a delete under a name that is not visible may change any member. */
+  function changeAny(target: Thing, after: (held: Slot) => readonly Slot[], added: Value): void {
+    const changeAll = (object: AbstractObject) => {
+      for (const cell of [object.others, ...object.properties.values()])
+        state.write(cell, union([cell.holds, ...cell.holds.map(after)]));
+      const { holds } = object.elements;
+      if (!holds.includes(unseen)) setList(object, [summarize([...itemsOf(object), added])], false);
+      else identities.lose(added);
+    };
+    change(target, changeAll, ({ properties }) => properties.size > 0);
+  }
+
+  function setAny(target: Thing, value: Value): void {
+    const slots = value.map((item) => intern({ value: item, ...plain }));
+    changeAny(target, () => slots, value);
+  }
+
+  function removeAny(target: Thing): void {
+    changeAny(target, (held) => (typeof held === "object" ? [afterDelete(held)] : []), [undefined]);
+  }
+
+  /** What a read under a name that is not visible can give. */
+  function getAny(target: Thing, at: Node): Value {
+    if (!(target instanceof AbstractObject)) return [unseen];
+    const values: Value[] = [[undefined], ...itemsOf(target)];
+    for (const one of target.oneOf?.holds ?? []) values.push(getAny(one, at));
+    for (const { holds } of target.properties.values())
+      for (const held of holds)
+        if (typeof held === "object" && held.enumerable)
+          values.push("value" in held ? [held.value] : call(held.get, [target], argumentsOf(), at));
+    return summarize(values);
+  }
+
+  /**
+   * The names of an object's own members that an enumeration gives, or all of them. None if only a
+   * declared type describes the object.
+   */
+  function namesOf(object: AbstractObject, isAll = false): List | undefined {
+    const { elements, origin, others, properties } = object;
+    if (elements.holds.length === 1 && elements.holds[0] !== unseen) {
+      const [{ items, isExact }] = elements.holds;
+      if (origin.iface === "Array")
+        return {
+          items: isExact ? items.map((_item, index) => [String(index)]) : [[unseen]],
+          isExact,
+        };
+    }
+    if (origin.type || object.oneOf) return;
+    let isExact = !object.isOpen() && others.holds.every((slot) => slot === "absent");
+    const items: Value[] = isExact ? [] : [[unseen]];
+    for (const [key, { holds }] of properties) {
+      const isListed = (slot: Slot) =>
+        typeof slot === "object" ? isAll || slot.enumerable : slot === "hidden" || slot === unseen;
+      if (/^(?:@@|#|\[\[)/.test(key) || !holds.some(isListed)) continue;
+      items.push([key]);
+      isExact &&= holds.every((slot) => typeof slot === "object" && isListed(slot));
+    }
+    return { items, isExact };
+  }
+
+  // Collections
+
+  function readElement(object: AbstractObject, key: string, at: Node): Value | undefined {
+    const element = elementAt(object, key);
+    const isKnown = object.elements.holds.every((list) => list === unseen || list.isExact);
+    return !element || isKnown ? element : identities.pick(element, at);
+  }
+
+  /** Everything that a collection may have. */
+  function itemsOf({ elements }: AbstractObject): readonly Value[] {
+    return elements.holds.flatMap((list) => (list === unseen ? [] : list.items));
+  }
+
+  /** Long lists keep no order, so that growing one in a loop stays linear. */
+  function setList(object: AbstractObject, items: readonly Value[], isExact = true): void {
+    const isOpen = object.isOpen();
+    const isKept = isExact && !isOpen && items.length <= maxElements;
+    const all: readonly Value[] = isOpen ? [...items, [unseen]] : items;
+    const list = object.elements.listOf(isKept ? items : [summarize(all)], isKept);
+    if (identities.isLost(object) || (!isKept && list.items[0].includes(unseen)))
+      for (const item of items) identities.lose(item);
+    state.write(object.elements, [list]);
+  }
+
+  /** Changes an element or the length. Returns false if no visible code made the elements. */
+  function setElement(object: AbstractObject, key: string, value: Value): boolean {
+    const { elements, properties } = object;
+    if (elements.holds.includes(unseen) || properties.has(key)) return false;
+    each(elements.holds, (list) => {
+      if (list === unseen) return;
+      const index = Number(key);
+      const [length] = value;
+      if (key === "length") {
+        const isKnown = value.length === 1 && typeof length === "number" && list.isExact;
+        if (isKnown && length <= list.items.length) setList(object, list.items.slice(0, length));
+        else setList(object, [...list.items, [undefined]], false);
+      } else if (
+        !list.isExact ||
+        index > list.items.length ||
+        (index === list.items.length && !state.certain)
+      )
+        setList(object, [...list.items, value, [undefined]], false);
+      else setList(object, [...list.items.slice(0, index), value, ...list.items.slice(index + 1)]);
+    });
+    return true;
   }
 
   /** Copies own enumerable properties, through setters for `Object.assign` or directly for a spread. */
   function copy(target: AbstractObject, source: Value, through: "set" | "define", at: Node): void {
     function put(key: string, value: Value): void {
       if (through === "set") set(target, key, value, at);
-      else write(target, key, value, assigned);
+      else write(target, key, value, plain);
     }
     each(source, (from) => {
+      if (from === unseen) setAny(target, [unseen]);
       if (!(from instanceof AbstractObject)) return;
+      trapOf(from)?.("ownKeys", [], at);
+      if (from.oneOf) copy(target, from.oneOf.holds, through, at);
       for (const [key, slot] of [...from.properties]) {
         each(slot.holds, (held) => {
           if (typeof held !== "object") return;
@@ -409,18 +660,20 @@ export function createObjectModel(state: State, realm: Realm, call: Call) {
       }
       for (const key of realm.tracked) {
         const { holds } = from.properties.get(key) ?? from.others;
-        if (holds.includes(unseen) || holds.includes("hidden"))
-          state.write(target.slot(key), ["hidden"]);
-        if (!holds.includes("absent")) continue;
+        const isUnknown = holds.includes(unseen) || holds.includes("hidden");
+        if (!isUnknown && !holds.includes("absent")) continue;
         for (const found of inherited(from, key)) {
-          if (typeof found === "string") continue;
-          const supplied =
-            "describedBy" in found ? realm.supply(found.describedBy, key) : "inherited";
-          if (supplied === "inherited") skip(target, key);
-          else if (supplied)
-            each(supplied.certain ? [true] : [true, false], (isPresent) => {
+          const isDescribed = typeof found === "object" && "describedBy" in found;
+          const supplied = isDescribed ? realm.supply(found.describedBy, key) : undefined;
+          // Code that is not visible may have given the source a method of its own. An assignment to
+          // an attribute runs the accessor, which stays on the prototype.
+          const isOwn = isUnknown && !(isDescribed && realm.isAttribute(found.describedBy, key));
+          if (typeof supplied === "object")
+            each(supplied.certain && !isUnknown ? [true] : [true, false], (isPresent) => {
               if (isPresent) put(key, supplied.value);
             });
+          else if (isOwn) state.write(target.slot(key), ["hidden"]);
+          else if (supplied || typeof found === "object") skip(target, key);
         }
       }
     });
@@ -437,7 +690,8 @@ export function createObjectModel(state: State, realm: Realm, call: Call) {
 
   return {
     ...{ each, collect, find, get, set, write, define },
-    ...{ fill, hide, freeze, remove, changeAny, copy },
+    ...{ fill, hide, freeze, remove, copy, change },
+    ...{ getAny, setAny, removeAny, namesOf, itemsOf, setList, intern },
   };
 }
 
@@ -447,9 +701,43 @@ function noType(): undefined {
   return undefined;
 }
 
-function elementAt(array: AbstractObject, key: string): Value | undefined {
-  const [elements] = array.elements.holds;
-  if (array.elements.holds.length !== 1 || elements === unseen || array.properties.has(key)) return;
-  if (key === "length") return [elements.length];
-  return /^\d+$/.test(key) ? (elements[Number(key)] ?? [undefined]) : undefined;
+/** The slot of a key. A declared type already says that other code gives the object its members. */
+function slotOf(object: AbstractObject, key: string): Cell<Slot> {
+  const known = object.properties.get(key);
+  if (known) return known;
+  return !object.origin.type && object.isOpen(key) ? object.slot(key) : object.others;
+}
+
+function trapOf(thing: Thing): Origin["trap"] {
+  return thing instanceof AbstractObject ? thing.origin.trap : undefined;
+}
+
+/** Whether visible code named the member of an object, or put elements into it. */
+function hasOwn(key: string): (object: AbstractObject) => boolean {
+  return ({ elements, properties }) =>
+    properties.has(key) || (isElementKey(key) && !elements.holds.includes(unseen));
+}
+
+function afterDelete(held: Slot): Slot {
+  return typeof held === "object" && !held.configurable ? held : "skipped";
+}
+
+function isElementKey(key: string): boolean {
+  return key === "length" || /^\d+$/.test(key);
+}
+
+/** What visible code put at an index, or the length. */
+export function elementAt(
+  { elements, properties }: AbstractObject,
+  key: string,
+): Value | undefined {
+  if (!isElementKey(key) || properties.has(key)) return;
+  const values: Value[] = [];
+  for (const list of elements.holds) {
+    if (list === unseen) return;
+    if (key === "length") values.push([list.isExact ? list.items.length : unseen]);
+    else if (list.isExact) values.push(list.items[Number(key)] ?? [undefined]);
+    else values.push(...list.items, [undefined]);
+  }
+  return union(values);
 }

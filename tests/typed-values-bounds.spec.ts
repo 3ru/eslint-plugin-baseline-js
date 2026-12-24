@@ -52,12 +52,20 @@ const paths: Record<
     bound: limits.maxRounds,
     isPartial: true,
     lines: (size, effect) => [
+      "declare const rounds: number;",
       "let item0: Element = element;",
       repeat(size, (i) => `let item${i + 1}: Element = document.createElement("p");`),
-      "for (let round = 0; round < 100; round++) {",
+      "for (let round = 0; round < rounds; round++) {",
       repeat(size, (i) => `item${size - i} = item${size - i - 1};`),
       "}",
       `{ const target = item${size}; ${effect} }`,
+    ],
+  },
+  "passes of a loop": {
+    bound: limits.maxRounds,
+    lines: (size, effect) => [
+      "const target = element;",
+      `for (let pass = 0; pass < 100; pass++) if (pass === ${size}) { ${effect} }`,
     ],
   },
   "blocks inside blocks": {

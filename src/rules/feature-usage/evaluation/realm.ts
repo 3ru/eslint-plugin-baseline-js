@@ -7,7 +7,15 @@ import { interfaceName } from "../program-types";
 import { effectOnName, effectOnType, type WriteEffect } from "../write-effects";
 import { builtinMethods, builtins as operations } from "./builtins";
 import type { Heap } from "./heap";
-import { AbstractObject, type Origin, type Realm, type Supplied, type Value } from "./objects";
+import type { Identity } from "./identity";
+import {
+  AbstractObject,
+  type Origin,
+  type Realm,
+  type Supplied,
+  type Thing,
+  type Value,
+} from "./objects";
 import { unseen } from "./state";
 
 const noType = () => undefined;
@@ -24,7 +32,8 @@ function isAttribute(kind: ReturnType<PlatformTypes["kindOf"]>): boolean {
 export function createRealm(
   types: PlatformTypes,
   tracked: ReadonlySet<string>,
-  { adopt, beforeWrite }: Pick<Heap, "adopt" | "beforeWrite">,
+  { adopt }: Pick<Heap, "adopt">,
+  identity: Pick<Identity, "pick" | "platformRuns">,
   /** The prototype that the class of a type made, if the class is in the file. */
   prototypeOfClass: (type: ts.Type) => AbstractObject | undefined,
 ) {
@@ -41,7 +50,9 @@ export function createRealm(
     let object = builtins.get(name);
     if (!object) {
       const onNewKey = name.endsWith(".prototype") ? (key: string) => patched.add(key) : undefined;
-      object = adopt(new AbstractObject({ type: noType, ...origin, builtin: name }, onNewKey));
+      object = adopt(
+        new AbstractObject({ type: noType, ...origin, builtin: name }, "name", onNewKey),
+      );
       builtins.set(name, object);
     }
     return object;
@@ -84,13 +95,14 @@ export function createRealm(
 
   function prototypesOf(object: AbstractObject, key?: string): Value {
     if (object.prototype) return object.prototype.holds;
-    const { builtin: name, type } = object.origin;
+    const { builtin: name, iface, invoke, isMethod, type } = object.origin;
     if (name === "Object.prototype") return [null];
-    if (isFunction(object)) return [builtin("Function.prototype")];
+    if (invoke || isMethod || (name !== undefined && operations.has(name)))
+      return [builtin("Function.prototype")];
     if (!type || name === "Function.prototype") return [builtin("Object.prototype")];
     if (name && isTypedArray(name)) return [builtin("TypedArray")];
     const chain = chainsOf(object);
-    if (chain.length === 0) return [unseen];
+    if (chain.length === 0) return [iface ? builtin(`${iface}.prototype`) : unseen];
     if (!name?.endsWith(".prototype")) return chain.map(([next]) => nextPrototype(next));
     return chain.map(([current, next]) => {
       if (name !== "TypedArray.prototype" && inheritsFromTypedArray(current, key))
@@ -117,18 +129,24 @@ export function createRealm(
 
   /** The specified operation that a member runs, looked up by each interface that may own it. */
   function builtinMember(object: AbstractObject, key: string): string | undefined {
-    const { builtin: name } = object.origin;
-    const owners = [name ?? "", ...(isFunction(object) ? ["Function.prototype"] : [])];
+    const { builtin: name, iface } = object.origin;
+    const owners = [name ?? "", `${iface}.prototype`];
+    if (operations.has(`Function.prototype.${key}`) && isFunction(object))
+      owners.push("Function.prototype");
     if (builtinMethods.has(key)) {
       const interfaces = chainsOf(object).flat().map(interfaceName);
+      if (object.elements.holds.some((list) => list !== unseen)) interfaces.push("Array");
       owners.push(...[...interfaces, "Object"].map((owner) => `${owner}.prototype`));
     }
     return owners.map((owner) => `${owner}.${key}`).find((path) => operations.has(path));
   }
 
+  /** Without types, a value that the platform has under a name may be a function. */
   function isFunction({ origin }: AbstractObject): boolean {
-    const { invoke, member, builtin: name } = origin;
-    return !!invoke || !!member || (name !== undefined && operations.has(name));
+    const { invoke, isMethod, member, builtin: name } = origin;
+    if (invoke || isMethod || (name !== undefined && operations.has(name))) return true;
+    const type = origin.type?.();
+    return type ? types.isCallable(type) : !!member;
   }
 
   /**
@@ -156,12 +174,18 @@ export function createRealm(
       const known = methods.get(name);
       if (known) return known;
       const isLanguage = isLanguageObject(ownerOf(descriptor));
+      const member = { type, prop };
       const created = adopt(
-        new AbstractObject({ type: noType, member: { type, prop }, isLanguage }),
+        new AbstractObject({ type: noType, member, isMethod: true, isLanguage }, "name"),
       );
       methods.set(name, created);
       return created;
     }
+  }
+
+  /** `parentElement` can be another element later. An attribute that is never null keeps its object. */
+  function mayVary({ knownBy, origin }: AbstractObject, at: Node): boolean {
+    return knownBy === "type" && !!origin.member && types.isNullable(types.typeAt(at));
   }
 
   function effectOn(type: ts.Type | undefined, prop: string): WriteEffect | undefined {
@@ -179,9 +203,15 @@ export function createRealm(
   ): AbstractObject {
     const { origin } = describedBy;
     const type = () => types.typeAt(at);
-    const home = origin.builtin ? { holder: describedBy, key } : undefined;
-    if (describedBy === globalObject)
-      return GLOBAL_OBJECT_NAMES.has(key) ? globalObject : builtin(key, { type, home });
+    if (origin.builtin === "Symbol") return builtin(`Symbol.${key}`, { type, key: `@@${key}` });
+    if (describedBy === globalObject) {
+      const member = { prop: key, isGlobal: true };
+      const inherited = `EventTarget.prototype.${key}`;
+      const name = operations.has(inherited) ? inherited : key;
+      return GLOBAL_OBJECT_NAMES.has(key) ? globalObject : builtin(name, { type, member });
+    }
+    const isPlatform = !!origin.builtin || chainsOf(describedBy).length > 0;
+    const member = isPlatform ? { prop: key } : undefined;
     if (key === "prototype" && origin.builtin)
       return nextPrototype(types.instanceOf(origin.type?.()), origin.builtin);
     if (key === "constructor") {
@@ -193,7 +223,7 @@ export function createRealm(
     const method = platformMethod(describedBy, key, at);
     if (method && !builtinMethods.has(key)) return method;
     const operation = builtinMember(describedBy, key);
-    if (operation) return builtin(operation, { type, member: method?.origin.member });
+    if (operation) return builtin(operation, { type, member: method?.origin.member ?? member });
     if (method) return method;
     // Only the place of the read names the type of a primitive value.
     const chains = chainsOf(describedBy).length
@@ -201,12 +231,22 @@ export function createRealm(
       : receiversAt(at).map((type) => types.prototypeChain(type));
     const names = [origin.builtin ?? "", ...chains.flat().map(interfaceName)];
     const isLanguage = names.some((name) => isLanguageObject(name));
-    return adopt(new AbstractObject({ type, home, suppliedBy: origin.type?.(), isLanguage }));
+    const made = { type, member, suppliedBy: origin.type?.(), isLanguage };
+    const isUnknown = object.knownBy === "nothing" && !member;
+    return adopt(new AbstractObject(made, isUnknown ? "nothing" : "type"), at);
   }
 
   function supply(source: AbstractObject, prop: string): ReturnType<Realm["supply"]> {
     const { isSnapshot } = source.origin;
     const type = typeOf(source);
+    if (!type || types.isAny(type)) {
+      const { builtin: name } = source.origin;
+      // The static members of a Web IDL interface are enumerable, and those of ECMAScript are not.
+      if (name && /^[A-Z][^.]*$/.test(name) && !isLanguageObject(name))
+        return supplied({ type: noType, member: { prop } }, false);
+      const isVisible = !source.origin.type || !!name;
+      return isVisible ? undefined : { value: [unseen], certain: false };
+    }
     let isInherited = false;
     for (const branch of types.branches(type)) {
       const [descriptor] = types.membersOf(branch, { prop });
@@ -215,21 +255,38 @@ export function createRealm(
       isInherited ||= !!descriptor;
     }
     // The loaded library may be too old to declare the member that the prototype has.
-    const placement =
-      (type && types.placementOf(type, prop)) ?? (isInherited ? "inherited" : undefined);
-    if (!placement || placement === "inherited") return placement;
+    const placement = types.placementOf(type, prop) ?? (isInherited ? "inherited" : undefined);
+    if (placement === "inherited") return placement;
+    if (!placement) {
+      // `Partial<HTMLElement>` can have the members of an element as its own.
+      const isNamed = types.branches(type).some((it) => types.namesOf(it, { prop }).length > 0);
+      return isNamed ? supplied({ type: noType, member: { prop } }, false) : undefined;
+    }
     return supplied({ type: noType, suppliedBy: type }, placement === "own");
   }
 
   function supplied(origin: Origin, certain: boolean): Supplied {
-    return { value: [adopt(new AbstractObject(origin))], certain };
+    return { value: [adopt(new AbstractObject(origin, "type"))], certain };
+  }
+
+  /** Whether a value is an object for certain. A type of the program can be wrong about that. */
+  function isPresent(thing: Thing): boolean {
+    if (!(thing instanceof AbstractObject))
+      return thing !== unseen && thing !== null && thing !== undefined;
+    if (thing.oneOf) return thing.oneOf.holds.every(isPresent);
+    const { builtin: name, invoke, isMethod, type } = thing.origin;
+    if (!type || name || invoke || isMethod || thing.prototype) return true;
+    if (thing.knownBy === "place") return true;
+    const declared = type();
+    const isPlatform =
+      chainsOf(thing).length > 0 && chainsOf(thing).length === branchesOf(thing).length;
+    return isPlatform && !!declared && !types.isNullable(declared);
   }
 
   const supplies = new Map<AbstractObject, Map<string, ReturnType<typeof supply>>>();
 
   const realm: Realm = {
     tracked,
-    beforeWrite,
     prototypesOf,
     noteSetter(object, key) {
       const { type, builtin: name, invoke } = object.origin;
@@ -244,15 +301,13 @@ export function createRealm(
       return made.some((prototype) => prototype !== unseen) ? made : undefined;
     },
     describe(object, describedBy, key, at) {
-      let value = object.described.get(key);
-      if (!value) {
-        const member = describeMember(object, describedBy, key, at);
-        if (object.isVague && !member.origin.member && !member.origin.builtin)
-          member.isVague = true;
-        value = [member];
-        object.described.set(key, value);
-      }
-      return value;
+      const known = object.described.get(key);
+      if (known && !(known.platformRuns < identity.platformRuns && mayVary(known.member, at)))
+        return [known.member];
+      const member = describeMember(object, describedBy, key, at);
+      if (known) return identity.pick([known.member, member], at);
+      object.described.set(key, { member, platformRuns: identity.platformRuns });
+      return [member];
     },
     effectOfWrite(describedBy, key, value, at) {
       if (!tracked.has(key)) return "replaces";
@@ -271,6 +326,8 @@ export function createRealm(
       );
       return isPrimitive ? "either" : "replaces";
     },
+    isAttribute: (object, key) =>
+      branchesOf(object).some((branch) => isAttribute(types.kindOf(branch, key))),
     supply(source, key) {
       const known = supplies.get(source) ?? new Map<string, ReturnType<typeof supply>>();
       supplies.set(source, known);
@@ -279,5 +336,14 @@ export function createRealm(
     },
   };
 
-  return { ...realm, globalObject, builtin, classKeys };
+  return {
+    ...{ ...realm, globalObject, builtin, classKeys, isPresent },
+    /** Whether the object is one of the platform, and not data that was read from one. */
+    isPlatformObject: (object: AbstractObject) =>
+      !object.origin.isSnapshot && (!!object.origin.builtin || chainsOf(object).length > 0),
+    /** Whether the platform gives the object a `toJSON` method. */
+    hasData: (object: AbstractObject) =>
+      !object.origin.isSnapshot &&
+      branchesOf(object).some((branch) => types.kindOf(branch, "toJSON") === "method"),
+  };
 }

@@ -8,7 +8,7 @@ export interface MemberKey {
   readonly escapedName?: ts.__String;
 }
 
-/** Where a value of a type has a member. `sometimes` means that only some of its types own it. */
+/** Where a value of a type has a member. `sometimes` means that the value may lack an own one. */
 export type Placement = "own" | "sometimes" | "inherited" | undefined;
 
 type LibraryAncestry = ReadonlyMap<ts.Symbol, ts.Type>;
@@ -205,7 +205,7 @@ function createProgramTypes(program: ts.Program) {
     );
   }
 
-  function placementIn(branch: ts.Type, prop: string): Exclude<Placement, "sometimes"> {
+  function placementIn(branch: ts.Type, prop: string): Placement {
     if (!propertyOf(branch, prop)) return;
     // Members of a constructed type stay on its prototype. Dictionary types only describe data.
     const isInherited = [...libraryAncestry(branch).values(), ...programParts(branch)].some(
@@ -216,7 +216,13 @@ function createProgramTypes(program: ts.Program) {
       },
     );
     if (isInherited) return "inherited";
-    return requiresMember(branch, { prop }) ? "own" : undefined;
+    if (requiresMember(branch, { prop })) return "own";
+    // `Partial<HTMLElement>` describes the members of an element, which stay on its prototype.
+    const isMapped = memberDeclarations(branch, { prop })?.some((declaration) => {
+      const declaring = declaringType(declaration, { prop });
+      return !!declaring && constructsOwnType(declaring.symbol);
+    });
+    return isMapped ? undefined : "sometimes";
   }
 
   const prototypeChain = memoize((branch: ts.Type): readonly ts.Type[] => {
@@ -239,11 +245,13 @@ function createProgramTypes(program: ts.Program) {
     }
   });
 
+  const isNullable = memoize((type: ts.Type) => checker.getNonNullableType(type) !== type);
+
   const placementOf = memoizeByName((type, prop): Placement => {
     const placements = new Set(branches(type).map((branch) => placementIn(branch, prop)));
-    const isNullable = checker.getNonNullableType(type) !== type;
-    if (placements.size === 1 && !(isNullable && placements.has("own"))) return [...placements][0];
-    return placements.has("own") ? "sometimes" : "inherited";
+    if (placements.size === 1 && !(placements.has("own") && isNullable(type)))
+      return [...placements][0];
+    return placements.has("own") || placements.has("sometimes") ? "sometimes" : "inherited";
   });
 
   return {
@@ -264,6 +272,7 @@ function createProgramTypes(program: ts.Program) {
     describesAnotherLibraryType,
     prototypeChain,
     kindOf,
+    isNullable,
     placementOf,
   };
 }
