@@ -130,7 +130,7 @@ describe("static methods", () => {
     ["regexp-escape", "words.map(RegExp.«escape»);"],
     ["url-canparse", "let check; ({ «canParse»: check } = URL); links.filter(URL.«canParse»);"],
     ["array-group", "typeof Object.groupBy === 'function'; delete Object.groupBy;"],
-    ["array-group", "delete Object.groupBy; run(Object.groupBy); Object.«groupBy»(list, key);"],
+    ["array-group", "delete Object.groupBy; run(Object.groupBy); Object.groupBy(list, key);"],
     ["array-group", "delete Object.groupBy; const { groupBy } = Object;"],
     ["array-group", "delete groups.groupBy; run(Object.«groupBy»);"],
     ["array-group", "Object.groupBy = group; Object.groupBy(list, key); run(Object.groupBy);"],

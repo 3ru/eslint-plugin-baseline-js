@@ -59,7 +59,7 @@ export interface NewMemberDescriptor extends BaseDescriptor {
   prop: string; // e.g. 'Segmenter'
 }
 
-export interface CallStaticDescriptor extends BaseDescriptor {
+export interface CallStaticDescriptor extends BaseDescriptor, PropertyTraits {
   kind: "callStatic";
   base: string; // e.g. 'AbortSignal', or 'Intl.Segmenter' in a namespace
   prop: string; // e.g. 'any'

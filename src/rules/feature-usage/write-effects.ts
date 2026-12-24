@@ -1,13 +1,18 @@
 import type ts from "typescript";
 import webApiDescriptors from "../../baseline/data/descriptors.api";
 import builtInDescriptors from "../../baseline/data/descriptors.jsbi";
-import type { StaticMemberDescriptor, TypedDescriptor, WriteEffect } from "../../baseline/types";
+import type {
+  CallStaticDescriptor,
+  StaticMemberDescriptor,
+  TypedDescriptor,
+  WriteEffect,
+} from "../../baseline/types";
 import { entryOf, once } from "./memoize";
 import type { PlatformTypes } from "./platform-types";
 import type { MemberKey } from "./program-types";
 
 /** A member of the platform, with what the specification lets a program do to it. */
-export type PlatformProperty = TypedDescriptor | StaticMemberDescriptor;
+export type PlatformProperty = TypedDescriptor | StaticMemberDescriptor | CallStaticDescriptor;
 
 /** The effect on the member that a type has. None if the data lists no such member. */
 export function effectOnType(
@@ -33,7 +38,7 @@ export function propertyAt(path: string, prop: string): PlatformProperty | undef
 /** The path of the object from which a program can delete the member. None if the member stays. */
 export function deletableFrom(property: PlatformProperty): string | undefined {
   if (property.fixed) return;
-  if (property.kind === "staticMember") return property.base;
+  if (property.kind === "staticMember" || property.kind === "callStatic") return property.base;
   // Every other object with own members, such as `location`, keeps them.
   if (property.ownProperty || (property.kind === "member" && property.base === "window"))
     return "window";
@@ -47,11 +52,14 @@ function propertiesNamed(prop: string): readonly PlatformProperty[] {
 
 const properties = once(() => {
   const found = new Map<string, PlatformProperty[]>();
-  for (const descriptor of [...webApiDescriptors, ...builtInDescriptors]) {
-    const { kind } = descriptor;
-    if (kind === "member" || kind === "instanceMember" || kind === "staticMember")
-      entryOf(found, descriptor.prop, () => []).push(descriptor);
-  }
+  for (const descriptor of [...webApiDescriptors, ...builtInDescriptors])
+    switch (descriptor.kind) {
+      case "member":
+      case "instanceMember":
+      case "staticMember":
+      case "callStatic":
+        entryOf(found, descriptor.prop, () => []).push(descriptor);
+    }
   return found;
 });
 
