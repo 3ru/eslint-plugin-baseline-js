@@ -59,6 +59,8 @@ export interface MemberResolver {
   interfacesOf(member: MemberExpression): readonly (readonly string[])[];
   /** Whether the type of an expression allows a member. Without a type, any object can have it. */
   mayHave(expression: Node, prop: string): boolean;
+  /** The nearest interface of the library for each type of an expression, and of a list's items. */
+  nearestInterfaces(expression: Node): readonly string[];
   /** Whether the program replaced what one of the places reads. */
   isReplaced(reads: readonly Node[]): boolean;
   spreadLength(spread: SpreadElement): number | undefined;
@@ -199,6 +201,10 @@ export function createMemberResolver(
       return holders.map((branch) => types.interfacesOf(branch, prop));
     },
     mayHave: (expression, prop) => types.mayHave(types.typeAt(expression), prop),
+    nearestInterfaces: (expression) =>
+      receiverBranches(expression)
+        .flatMap((type) => [type, ...types.branches(type.getNumberIndexType())])
+        .flatMap((type) => types.interfacesOf(type).slice(0, 1)),
     isReplaced: (reads) =>
       inquiry.isReplaced(
         reads.flatMap((site) => {

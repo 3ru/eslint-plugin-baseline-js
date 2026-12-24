@@ -547,6 +547,38 @@ export const examples: Example[] = [
   [
     "silent",
     "scrollend",
+    "const tabs = document.querySelector('x-tabs') as HTMLDivElement; tabs.addEventListener('scrollend', () => {});",
+  ],
+  [
+    "silent",
+    "scrollend",
+    "document.querySelector<HTMLDivElement>('x-tabs')!.addEventListener('scrollend', () => {});",
+  ],
+  [
+    "silent",
+    "scrollend",
+    "const el = document.querySelector('x-tabs'); (el as HTMLDivElement).addEventListener('scrollend', () => {});",
+  ],
+  [
+    "silent",
+    "scrollend",
+    "document.querySelectorAll<HTMLDivElement>('x-tab').forEach((tab) => tab.addEventListener('scrollend', () => {}));",
+  ],
+  [
+    "report",
+    "scrollend",
+    "document.querySelector<HTMLDivElement>('x-tabs')?.remove(); document.createElement('canvas').addEventListener('scrollend', () => {});",
+    "'scrollend'",
+  ],
+  [
+    "report",
+    "scrollend",
+    "document.querySelector<HTMLDivElement>('div.x-tabs')!.addEventListener('scrollend', () => {});",
+    "'scrollend'",
+  ],
+  [
+    "silent",
+    "scrollend",
     "class Scroller extends EventTarget {} new Scroller().addEventListener('scrollend', () => {});",
   ],
   [

@@ -6,7 +6,7 @@ import { getStaticPropertyName, getValueSource, unwrap } from "../../../util/ast
 import type { PlatformReceivers } from "../platform-receivers";
 import type { OwnEvents } from "./own-events";
 import type { OwnMembers } from "./own-members";
-import type { DescriptorMatch } from "./safe-core";
+import { type DescriptorMatch, receiverOf } from "./safe-core";
 
 const interfacesByType = new Map<string, Set<string>>();
 for (const descriptor of webApiDescriptors) {
@@ -15,9 +15,6 @@ for (const descriptor of webApiDescriptors) {
   if (interfaces) interfaces.add(descriptor.iface);
   else interfacesByType.set(descriptor.type, new Set([descriptor.iface]));
 }
-
-/** Interfaces that a custom element can have as its only declared type. */
-const genericInterfaces: ReadonlySet<string> = new Set(["Element", "HTMLElement"]);
 
 /** Whether a member is a handler property that code of the program can explain. */
 export function isOwnHandler(
@@ -56,12 +53,12 @@ export function matchEventListener(
   if (canSupply("addEventListener") || ownEvents.canSend(name)) return [];
 
   const callee = unwrap(node.callee);
-  if (callee.type === "MemberExpression" && isEmpty(getValueSource(callee.object, sourceCode)))
-    return [];
-  const heardOn = receivers
-    .interfacesOf(callee)
-    .filter(([nearest]) => !genericInterfaces.has(nearest) || !ownEvents.requestsCustomElement())
-    .map((lineage) => lineage.find((iface) => interfaces.has(iface)));
+  const receiver = receiverOf(callee);
+  if (receiver && isEmpty(getValueSource(receiver, sourceCode))) return [];
+  const isCustom = !!receiver && ownEvents.mayBeCustomElement(receiver);
+  const heardOn = (isCustom ? [] : receivers.interfacesOf(callee)).map((lineage) =>
+    lineage.find((iface) => interfaces.has(iface)),
+  );
   const matches = candidates.filter(
     (descriptor) =>
       receivers.isListedGlobal(callee, descriptor) ||

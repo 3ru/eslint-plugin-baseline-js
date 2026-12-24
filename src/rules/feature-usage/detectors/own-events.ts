@@ -1,4 +1,4 @@
-import type { NewExpression } from "estree";
+import type { NewExpression, Node } from "estree";
 import { getGlobalPath, getStaticMemberName, getValueSource } from "../../../util/ast";
 import { memoize, once } from "../memoize";
 import { type Child, type SourceIndex, wrapped } from "../source-index";
@@ -12,8 +12,8 @@ import { callAt, type OwnNames } from "./own-names";
 export interface OwnEvents {
   /** Whether the file can send an event of a type. */
   canSend(type: string): boolean;
-  /** Whether the file can ask for an element by a custom element name. */
-  requestsCustomElement(): boolean;
+  /** Whether an object can be a custom element that the file asks for by its name. */
+  mayBeCustomElement(expression: Node): boolean;
 }
 
 /** The methods that take a tag name or a selector, by the position of that argument. */
@@ -37,7 +37,7 @@ function namesCustomElement(selector: string): boolean {
 export function createOwnEvents(
   index: SourceIndex,
   { fixedString, spellingsOf, usesOf }: OwnNames,
-  members: Pick<MemberResolver, "mayHave">,
+  members: Pick<MemberResolver, "mayHave" | "nearestInterfaces">,
 ): OwnEvents {
   const { sourceCode } = index;
 
@@ -109,18 +109,29 @@ export function createOwnEvents(
     );
   });
 
+  /** The interfaces of a custom element: the general ones, and those that a request by name gives. */
+  const customInterfaces = once((): ReadonlySet<string> => {
+    const requests = elementRequests.flatMap(([method, position]) =>
+      index.sitesOf(method).flatMap((site) => {
+        const call = callAt(wrapped(site));
+        const name = fixedString(call?.arguments[position]);
+        return call && (name === null || namesCustomElement(name)) ? { call, name } : [];
+      }),
+    );
+    if (!requests.length && !index.sitesOf("customElements").length) return new Set();
+    const declared = requests.flatMap(({ call, name }) =>
+      name === null ? [] : members.nearestInterfaces(wrapped(call as Child)),
+    );
+    return new Set(["Element", "HTMLElement", ...declared]);
+  });
+
   return {
     canSend: memoize((type) => isGiven(type) || sendsAnyType()),
-    requestsCustomElement: once(
-      () =>
-        index.sitesOf("customElements").length > 0 ||
-        elementRequests.some(([method, position]) =>
-          index.sitesOf(method).some((site) => {
-            const call = callAt(wrapped(site));
-            const name = fixedString(call?.arguments[position]);
-            return !!call && (name === null || namesCustomElement(name));
-          }),
-        ),
-    ),
+    mayBeCustomElement: (expression) =>
+      customInterfaces().size > 0 &&
+      [expression, getValueSource(expression, sourceCode)].some((node) => {
+        const names = members.nearestInterfaces(node);
+        return names.length > 0 && names.every((name) => customInterfaces().has(name));
+      }),
   };
 }
