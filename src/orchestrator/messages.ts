@@ -44,7 +44,8 @@ export function delegateSubject(name: string): string {
   return `'${name}'`;
 }
 
-export function descriptorSubject(descriptor: Descriptor): string {
+/** What a report is about. A key that can name several members gets no name. */
+export function descriptorSubject(descriptor: Descriptor, isOneOfSeveral = false): string {
   switch (descriptor.kind) {
     case "newIdent":
       return descriptor.withoutArguments ? `new ${descriptor.name}()` : `'${descriptor.name}'`;
@@ -52,10 +53,14 @@ export function descriptorSubject(descriptor: Descriptor): string {
       return `'${descriptor.name}'`;
     case "newMember":
     case "callStatic":
-    case "member":
     case "staticMember":
       return `'${descriptor.base}.${descriptor.prop}'`;
+    case "member":
+      return isOneOfSeveral
+        ? `A member of '${descriptor.base}'`
+        : `'${descriptor.base}.${descriptor.prop}'`;
     case "instanceMember": {
+      if (isOneOfSeveral) return `A member of ${descriptor.iface} instances`;
       const member = descriptor.prop.startsWith("@@")
         ? `[Symbol.${descriptor.prop.slice(2)}]`
         : descriptor.prop;

@@ -138,13 +138,18 @@ For TypeScript, use `recommended-ts` and configure the parser as shown in [Quick
 Check the [coverage report](/docs/meta/coverage) for a matching rule or descriptor.
 The rule can resolve [fixed string keys](/docs/config#feature-detection) in brackets. It follows `const` aliases, as in `const { parse } = URL`, and skips keys computed at runtime. Bare Window attribute reads and bare Window function references are also outside the current detectors. For example, `window.cookieStore` has a descriptor, while `cookieStore` alone does not.
 
-An event name in `addEventListener(...)` must be a string literal, and the receiver must be a browser object. That is a global such as `window`, `document`, or `document.body`, or a value whose type is a browser interface. The rule checks handler properties such as `onbeforeunload` like other members.
+An event name in `addEventListener(...)` must be a fixed string, or a `const` with one that the same function declares before the call. The receiver must be a browser object. That is a global such as `window`, `document`, or `document.body`, or a value whose type is a browser interface. The rule checks handler properties such as `onbeforeunload` like other members.
 
-The rule skips a listener that can hear your own event with the same name:
+A browser event and your own event can have the same name. The rule skips a listener if the file shows that your own code can be behind it:
 
-- The receiver's type is a class or interface that your project declares.
-- The receiver is an element that you create or look up by a custom element name, as in `document.querySelector("x-tabs")`. A custom element that you pass around as an `HTMLElement` is still checked.
-- The same file dispatches that event on the receiver, as in `document.dispatchEvent(new CustomEvent("freeze"))`.
+- **Your own type.** The receiver's type is a class or interface that your project declares. A part that only adds other members, as in `HTMLElement & { timer?: number }`, does not count.
+- **Your own event.** The file can send an event with that name, to any object. It dispatches one, as in `document.dispatchEvent(new CustomEvent("freeze"))`, or it uses the name as a string for something else than a listener or a comparison, as in `emit("freeze")`. A file that can make an event whose name the rule cannot read, as in `new CustomEvent(name)`, can send all names.
+- **Your own method.** The file can give an object its own `addEventListener`. It assigns or defines one on any object, or it sets members that the rule cannot read, as in `Object.assign(document.body, mixin)` or `target[key] = value`. Members that the rule cannot read count only if the object can be a browser object. Without type information, that is every object that the file does not create itself.
+- **A custom element.** The receiver's type is `Element` or `HTMLElement`, and the file uses `customElements`, or gives a method such as `createElement` or `querySelector` the name of a custom element or a name that the rule cannot read.
+
+The second and third cases also apply to handler properties such as `onfreeze`. An assignment to a handler property registers the handler, so it does not count as your own method.
+
+The rule looks at one file at a time. It still reports a listener for your own event if only another file sends it, or if your file hands over the name as a property key, as in `emitAll({ freeze: true })`, or in parts, as in `emit("free" + "ze")`. It also does not know which custom elements another file returns.
 
 A file that uses `self` or `globalThis` can run in a worker. There, the rule checks only the events that no other kind of global scope has.
 

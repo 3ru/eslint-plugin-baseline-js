@@ -59,8 +59,14 @@ export interface PlatformTypes {
   declarationOf(node: Class): ts.Node | undefined;
   /** The library interfaces of one branch on the prototype chain, nearest first. */
   prototypeChain(branch: ts.Type): readonly ts.Type[];
-  /** The names of all library interfaces of one branch, nearest first. None if the program declares a part. */
-  interfacesOf(branch: ts.Type): readonly string[];
+  /**
+   * The names of all library interfaces of one branch, nearest first. None if a part of the branch
+   * that the program declares has the member. Any other part only adds members to the object.
+   * Without a member, any part that the program declares counts.
+   */
+  interfacesOf(branch: ts.Type, prop?: string): readonly string[];
+  /** Whether a value of a type can have a member. A type that names no member says nothing. */
+  mayHave(type: ts.Type | undefined, prop: string): boolean;
 }
 
 type Chain = readonly (ts.Symbol | undefined)[];
@@ -103,6 +109,7 @@ export const noTypes: PlatformTypes = {
   declarationOf: () => undefined,
   prototypeChain: () => [],
   interfacesOf: () => [],
+  mayHave: () => true,
 };
 
 /** What the declared types of a file say. Answers about types are shared by the whole program. */
@@ -135,6 +142,10 @@ export function createPlatformTypes(services: TypedParserServices, ast: Node): P
   }
 
   const isAny = (type: ts.Type | undefined) => ((type?.flags ?? 0) & any) !== 0;
+
+  /** Whether a type, such as `unknown` or `object`, says nothing about the members of a value. */
+  const isOpen = (type: ts.Type) =>
+    !checker.getPropertiesOfType(type).length && !checker.getIndexInfosOfType(type).length;
 
   const typeAt = memoize((expression: Node): ts.Type | undefined => {
     // TypeScript resolves a call again for every query. It keeps the type of a variable, which is
@@ -392,13 +403,22 @@ export function createPlatformTypes(services: TypedParserServices, ast: Node): P
       programParts(branch).flatMap(({ symbol }) => symbol.valueDeclaration ?? []),
     declarationOf: (node) => esTreeNodeToTSNodeMap.get(node),
     prototypeChain,
-    interfacesOf(branch) {
-      // `typeof globalThis` has no declaration.
+    interfacesOf(branch, prop) {
       const isProgramType = programParts(branch).some(
-        (part) => part.symbol.getDeclarations()?.length,
+        (part) =>
+          (prop === undefined || propertyOf(part, prop)) &&
+          // `typeof globalThis` has no declaration, and `Readonly<T>` has one in the library.
+          part.symbol.getDeclarations()?.some((declaration) => !isLibraryDeclaration(declaration)),
       );
       return isProgramType ? [] : [...libraryAncestry(branch).values()].map(interfaceName);
     },
+    mayHave: (type, prop) =>
+      !type ||
+      branches(type).some((branch) => {
+        if (propertyOf(branch, prop) || isOpen(branch)) return true;
+        const value = branch.getStringIndexType();
+        return !!value && branches(value).some((it) => isOpen(it) || !!propertyOf(it, "call"));
+      }),
   };
 }
 

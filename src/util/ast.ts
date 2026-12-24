@@ -165,7 +165,8 @@ function readOnlyValue({ defs, references }: Scope.Variable): Node | null {
   return init ?? null;
 }
 
-function staticKeyValue(node: Node): string | null {
+function staticKeyValue(key: Node): string | null {
+  const node = unwrap(key);
   if (node.type === "Literal" && typeof node.value === "number") return String(node.value);
   if (node.type === "TemplateLiteral" && node.expressions.length === 0)
     return node.quasis[0].value.cooked ?? null;
@@ -327,14 +328,6 @@ export function isGlobalBaseNotShadowed(
 ): boolean {
   const path = getGlobalPath(node, context.sourceCode);
   return !!path && !path.isAlias && path.names.length === 1 && path.names[0] === baseName;
-}
-
-/** Every reference to a name that the file does not declare. */
-export function getGlobalReferences(sourceCode: SourceCode): readonly Scope.Reference[] {
-  const scope = sourceCode.scopeManager.globalScope;
-  if (!scope) return [];
-  const builtIns = scope.variables.filter((variable) => variable.defs.length === 0);
-  return [...scope.through, ...builtIns.flatMap((variable) => variable.references)];
 }
 
 export function getMemberPropertyNode(node: Node): Node | null {

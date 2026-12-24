@@ -15,6 +15,7 @@ import { getPatternSource } from "./detectors/safe-core";
 import { createInquiry } from "./evaluation/inquiry";
 import { createPlatformTypes, noTypes } from "./platform-types";
 import type { MemberKey } from "./program-types";
+import { createSourceIndex, type SourceIndex } from "./source-index";
 import { effectOnType } from "./write-effects";
 
 /** A place that reads a member: `object.key`, or `key` in a pattern. */
@@ -31,24 +32,37 @@ export function siteOf(node: MemberExpression): MemberSite {
   return { node, key: node.property, computed: node.computed, receiver: node.object };
 }
 
+/** The platform members that some value at a place has, in an order that only the data decides. */
+export interface SelectedMembers {
+  readonly descriptors: readonly TypedDescriptor[];
+  /**
+   * Whether the type of the key allows several names, so that the place can read any of the members.
+   * It counts as one use of each feature that all of the names belong to.
+   */
+  readonly isOneOfSeveral: boolean;
+}
+
 /**
  * Decides whether a place runs the platform's own member or the program's code. The declared type of
  * the receiver answers, unless the file visibly writes the member on the values that reach the place.
  */
 export interface MemberResolver {
-  /** The platform members that some value at the place has. */
-  selectDescriptors(site: MemberSite): readonly TypedDescriptor[];
+  selectMembers(site: MemberSite): SelectedMembers;
   /** Whether every value at the place has the platform member of the interface. */
   provesOwner(member: MemberExpression, iface: string): boolean;
   /**
    * The interfaces of each type on which the place can read the platform's member, nearest first. A
-   * type that the program declares gives none, because its objects can behave differently from the
-   * interface that they extend.
+   * type with the member that the program declares gives none, because its objects can behave
+   * differently from the interface that they extend.
    */
   interfacesOf(member: MemberExpression): readonly (readonly string[])[];
+  /** Whether the type of an expression allows a member. Without a type, any object can have it. */
+  mayHave(expression: Node, prop: string): boolean;
   /** Whether the program replaced what one of the places reads. */
   isReplaced(reads: readonly Node[]): boolean;
   spreadLength(spread: SpreadElement): number | undefined;
+  /** The names in the file, for other questions about it. */
+  readonly index: SourceIndex;
 }
 
 export function createMemberResolver(
@@ -57,7 +71,8 @@ export function createMemberResolver(
   { typed, receiverNames }: DescriptorIndex,
 ): MemberResolver {
   const types = services ? createPlatformTypes(services, sourceCode.ast) : noTypes;
-  const inquiry = createInquiry(sourceCode, types, receiverNames);
+  const index = createSourceIndex(sourceCode);
+  const inquiry = createInquiry(index, types, receiverNames);
 
   function keysOf({ key, computed }: MemberSite): readonly MemberKey[] {
     const prop = getStaticPropertyName(key, computed, sourceCode);
@@ -137,15 +152,17 @@ export function createMemberResolver(
   }
 
   return {
-    selectDescriptors(site) {
-      const selections = keysOf(site).map((key) => new Set(selectForKey(site, key)));
-      const [first = new Set<TypedDescriptor>(), ...others] = selections;
-      // A place with several possible keys counts as one use when they all name one feature.
-      const shared = [...first].filter(({ featureId }) =>
-        others.every((other) => [...other].some((entry) => entry.featureId === featureId)),
-      );
-      // The order of a union depends on which file TypeScript checked first.
-      return shared.length < 2 ? shared : shared.sort(byCompatKey);
+    selectMembers(site) {
+      const selections = keysOf(site).map((key) => selectForKey(site, key));
+      const features = selections.map((found) => new Set(found.map(({ featureId }) => featureId)));
+      const descriptors = new Set(selections.flat());
+      return {
+        descriptors: [...descriptors]
+          .filter(({ featureId }) => features.every((named) => named.has(featureId)))
+          // The order of a union depends on which file TypeScript checked first.
+          .sort(byCompatKey),
+        isOneOfSeveral: selections.length > 1,
+      };
     },
     provesOwner(member, iface) {
       const prop = getStaticMemberName(member, sourceCode);
@@ -161,8 +178,10 @@ export function createMemberResolver(
       const prop = getStaticMemberName(member, sourceCode);
       if (prop === null) return [];
       const branches = receiverBranches(member.object);
-      return holdersAt(member, member.object, branches, { prop }).map(types.interfacesOf);
+      const holders = holdersAt(member, member.object, branches, { prop });
+      return holders.map((branch) => types.interfacesOf(branch, prop));
     },
+    mayHave: (expression, prop) => types.mayHave(types.typeAt(expression), prop),
     isReplaced: (reads) =>
       inquiry.isReplaced(
         reads.flatMap((site) => {
@@ -171,11 +190,12 @@ export function createMemberResolver(
         }),
       ),
     spreadLength: (spread) => inquiry.spreadLength(spread),
+    index,
   };
 }
 
 function byCompatKey(a: TypedDescriptor, b: TypedDescriptor): number {
-  const [left = "", right = ""] = [a.compatKey, b.compatKey];
+  const [left, right] = [a, b].map(({ compatKey, featureId }) => `${compatKey} ${featureId}`);
   return left < right ? -1 : left > right ? 1 : 0;
 }
 

@@ -59,7 +59,7 @@ export interface SourceIndex {
 /** Tokens after a name that show that it is only read. */
 const afterRead = [
   ...[".", "?.", "[", "&&", "||", "??", "==", "!=", "===", "!==", "<", ">", "<=", ">="],
-  ...["+", "-", "*", "/", "%", "&", "|", "in", "instanceof", "as"],
+  ...["+", "-", "*", "/", "%", "&", "|", "in", "instanceof"],
 ];
 const afterVariable: ReadonlySet<string> = new Set([...afterRead, ")", "]"]);
 const afterMember: ReadonlySet<string> = new Set([...afterRead, "(", ";", "?", ":"]);

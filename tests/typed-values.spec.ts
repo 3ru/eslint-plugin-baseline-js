@@ -256,6 +256,17 @@ it.each([
     [2],
   ],
   [
+    "an assignment through a type assertion",
+    "gethtml",
+    `declare const panel: Element;
+    (panel.getHTML as unknown) = () => "local";
+    panel.getHTML();
+    declare const list: Element;
+    const read = list.getHTML as unknown;
+    list.getHTML();`,
+    [5, 6],
+  ],
+  [
     "an assignment that no run of the file reaches",
     "gethtml",
     `export const patch = () => function (this: Element) { this.getHTML = () => ""; };

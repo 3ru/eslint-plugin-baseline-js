@@ -32,7 +32,10 @@ import {
 } from "../../util/ast";
 import { getTypedParserServices } from "../../util/typed-parser-services";
 import { startsAtTemporal } from "../no-temporal";
-import { matchEventListener } from "./detectors/events";
+import { isOwnHandler, matchEventListener } from "./detectors/events";
+import { createOwnEvents } from "./detectors/own-events";
+import { createOwnMembers } from "./detectors/own-members";
+import { createOwnNames } from "./detectors/own-names";
 import { matchConstructorOptions, matchMethodCall } from "./detectors/safe-args";
 import {
   type DescriptorMatch,
@@ -141,6 +144,8 @@ export interface BuildOptions {
     readonly node: Node;
     readonly reference: Node;
     readonly descriptor: Descriptor;
+    /** Whether the key can also name other members than the one of the descriptor. */
+    readonly isOneOfSeveral?: boolean;
     /** Whether the use reaches the global through a `const`. */
     readonly isAlias: boolean;
   }) => void;
@@ -154,6 +159,9 @@ export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Ru
   const resolver = createMemberResolver(sourceCode, services, opt.descriptors);
   const webServices = opt.typed?.webApis ? services : undefined;
   const receivers = createPlatformReceivers(sourceCode, resolver, webServices);
+  const names = createOwnNames(resolver.index);
+  const ownEvents = createOwnEvents(resolver.index, names, resolver);
+  const canSupply = createOwnMembers(resolver.index, names, resolver);
 
   /** The last name that a callee stands for, through `const` aliases if its own is not listed. */
   function calleeName(callee: Node, listed: ReadonlyMap<string, unknown>): string | null {
@@ -170,8 +178,10 @@ export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Ru
       case "callStatic":
         return matchGlobalReference(sourceCode, node.callee, nameOf(descriptor));
       case "callMemberWithArgs": {
-        const typedMembers = webServices || !descriptor.globals ? resolver : undefined;
-        return matchMethodCall(sourceCode, receivers, typedMembers, node, descriptor);
+        const isUntyped = descriptor.globals && !webServices;
+        const typedMembers = isUntyped ? undefined : resolver;
+        const match = matchMethodCall(sourceCode, receivers, typedMembers, node, descriptor);
+        return match && isUntyped && canSupply(descriptor.prop) ? undefined : match;
       }
     }
   }
@@ -214,6 +224,7 @@ export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Ru
 
   function report({ path, ...match }: DescriptorMatch) {
     if (path && resolver.isReplaced(path.reads)) return;
+    if (isOwnHandler(match.descriptor, ownEvents, canSupply)) return;
     opt.onMatch({ ...match, isAlias: !!path?.isAlias });
   }
 
@@ -241,10 +252,11 @@ export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Ru
       if (!typedNames.has(name)) return;
     } else if (!computed || !canNameMember(key as Expression, sourceCode)) return;
     if (isNamespace(receiver)) return;
-    for (const descriptor of resolver.selectDescriptors(site)) {
+    const { descriptors, isOneOfSeveral } = resolver.selectMembers(site);
+    for (const descriptor of descriptors) {
       if (!receivers.trustsType(node, descriptor)) continue;
       if (descriptor.featureId === "temporal" && startsAtTemporal(context, node)) continue;
-      report({ node: key, reference: node, descriptor });
+      report({ node: key, reference: node, descriptor, isOneOfSeveral });
     }
   }
 
@@ -254,7 +266,8 @@ export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Ru
       const name = calleeName(node.callee, calls);
       if (name === null) return;
       if (name === "addEventListener") {
-        for (const match of matchEventListener(sourceCode, receivers, node, events)) report(match);
+        const found = matchEventListener(sourceCode, receivers, ownEvents, canSupply, node, events);
+        for (const match of found) report(match);
       }
       reportMatches(node, calls.get(name), matchCall);
     };

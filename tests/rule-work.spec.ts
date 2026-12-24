@@ -238,6 +238,24 @@ const programs: Record<string, (size: number) => string> = {
     `${copiedPanel}
     ${repeat(size, (index) => `panel.addEventListener("${index}", () => panel.getHTML());`)}
     panel.dispatchEvent(new Event("1"));`,
+  "classes that hear their own event": (size) =>
+    repeat(
+      size,
+      (index) =>
+        `export class Slider${index} {
+          constructor(private readonly root: HTMLElement) {}
+          settle() { this.root.dispatchEvent(new CustomEvent("scrollend")); }
+          watch() { this.root.addEventListener("scrollend", () => {}); }
+        }`,
+    ),
+  "members with a key that only a run can tell": (size) =>
+    `declare const panels: Record<string, Element>, key: string;
+    ${repeat(size, () => `panels[key] = document.body;`)}
+    document.body.addEventListener("scrollend", () => {});`,
+  "strings made of each other": (size) =>
+    `const name0 = "scrollend";
+    ${repeat(size, (index) => `const name${index + 1} = name${index} + "scrollend";`)}
+    ${repeat(size, () => `document.body.addEventListener("scrollend", () => {});`)}`,
 };
 
 beforeAll(async () => {

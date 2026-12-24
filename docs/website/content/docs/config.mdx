@@ -173,7 +173,7 @@ The rule can find an option after a spread of a fixed array literal, as in `new 
 
 For method calls, the rule checks inline options. In strict mode it also follows a local `const` initialized directly with an object literal and used only at that call in the same function or module. The option must have a fixed, noncomputed key. The rule skips exported variables and variables in scopes that can use `eval` to change the object.
 
-The rule recognizes fixed property names in brackets, including template literals without substitutions. For example, `const key = "parse"; URL[key](input)` gets the same check as `URL.parse(input)`. The rule follows a local `const` initialized before the access with a string literal or a template literal without substitutions. The declaration and access must be in the same function or at the top level of the same file. It skips mutable keys. A key captured from another function needs type information, and its type must be one or more fixed strings.
+The rule recognizes fixed property names in brackets, including template literals without substitutions. For example, `const key = "parse"; URL[key](input)` gets the same check as `URL.parse(input)`. The rule follows a local `const` initialized before the access with a string literal or a template literal without substitutions. The declaration and access must be in the same function or at the top level of the same file. It skips mutable keys. A key captured from another function needs type information, and its type must be one or more fixed strings. If the type allows several strings, the rule reports the access only if each of them names a member of the same feature that exceeds your target.
 
 Typed instance checks identify the native interface in TypeScript's standard library, including any replacement library the compiler loads.
 The library must declare the interface, but not the member. The rule reports `visits.getOrInsert()` on a `Map` even if your library is too old to declare that method.
@@ -363,7 +363,7 @@ See [oxlint](/docs/oxlint) for setup details and the [FAQ](/docs/meta/faq) for d
 
 The highlighted line shows the reported usage. Messages name the API or feature, your configured Baseline target, and the reason it does not meet that target. Each message ends with a `Feature ID` for use in `ignoreFeatures`. A `Compat key` before it names the [one API or syntax](#ignore-one-api-or-syntax) that the status belongs to.
 
-Static APIs use canonical paths such as `'Object.groupBy'`. Additional instance-member checks use descriptions such as `The 'union' member of Set instances`. These members can be methods or properties.
+Static APIs use canonical paths such as `'Object.groupBy'`. Additional instance-member checks use descriptions such as `The 'union' member of Set instances`. These members can be methods or properties. If the key can name several members, as in `element[key]` with the type `"showPopover" | "hidePopover"`, the description is `A member of HTMLElement instances`.
 
 In call patterns, `...` marks unspecified values and `|` separates alternatives.
 

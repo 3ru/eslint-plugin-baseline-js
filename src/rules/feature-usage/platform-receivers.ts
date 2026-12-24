@@ -8,7 +8,6 @@ import {
   getCalleeName,
   getGlobalPath,
   getStaticMemberName,
-  getStaticPropertyName,
   getValueSource,
   unwrap,
 } from "../../util/ast";
@@ -34,8 +33,7 @@ export interface PlatformReceivers {
   trustsType(reference: Node, descriptor: TypedDescriptor | ReceiverDescriptor): boolean;
   /**
    * The browser interfaces of the receivers on which the reference can read the browser's member, as
-   * `interfacesOf` of the member resolver gives them. A custom element that the program looks up by
-   * name gives none, because it can behave differently from the interface that its type names.
+   * `interfacesOf` of the member resolver gives them.
    */
   interfacesOf(reference: Node): readonly (readonly string[])[];
 }
@@ -51,11 +49,6 @@ function listedName({ names, reads }: GlobalPath, sourceCode: SourceCode): strin
   const name = names.join(".");
   if (!GLOBAL_OBJECT_NAMES.has(name)) return name;
   return reads.some((read) => getCalleeName(read, sourceCode) === "window") ? "window" : "self";
-}
-
-export function globalNameOf(node: Node, sourceCode: SourceCode): string | undefined {
-  const path = getGlobalPath(node, sourceCode);
-  return path ? listedName(path, sourceCode) : undefined;
 }
 
 /** The places that read the global at the start of a path, after the global object in front of it. */
@@ -90,33 +83,9 @@ export function createPlatformReceivers(
     },
     interfacesOf(reference) {
       if (!services || reference.type !== "MemberExpression") return [];
-      if (isCustomElementRequest(reference.object, sourceCode)) return [];
       return members.interfacesOf(reference);
     },
   };
-}
-
-const TAG_NAME_ARGUMENTS: ReadonlyMap<string, number> = new Map([
-  ["createElement", 0],
-  ["createElementNS", 1],
-  ["querySelector", 0],
-  ["closest", 0],
-]);
-
-// https://html.spec.whatwg.org/multipage/custom-elements.html#valid-custom-element-name
-const CUSTOM_ELEMENT_SUBJECT = /(?:^|[\s>+~])[a-z][^\s>+~.#:]*-[^\s>+~]*$/i;
-
-function isCustomElementRequest(node: Node, sourceCode: SourceCode): boolean {
-  const call = getValueSource(node, sourceCode);
-  if (call.type !== "CallExpression") return false;
-  const index = TAG_NAME_ARGUMENTS.get(getStaticMemberName(call.callee, sourceCode) ?? "");
-  const argument = index === undefined ? undefined : call.arguments[index];
-  const selector = argument && getStaticPropertyName(argument, true, sourceCode);
-  if (!selector) return false;
-  return selector
-    .replace(/\[[^\]]*\]|\([^)]*\)/g, "")
-    .split(",")
-    .every((alternative) => CUSTOM_ELEMENT_SUBJECT.test(alternative.trim()));
 }
 
 /** With types, the DOM library must declare a global, and the program must not declare a part of it. */

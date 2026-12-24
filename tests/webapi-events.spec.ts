@@ -48,11 +48,16 @@ function featuresByLine(messages: readonly { line: number; message: string }[]) 
   return lines;
 }
 
-async function lintWithoutTypes(featureId: string, compatKey: string, code: string) {
+async function lintWithoutTypes(
+  featureId: string,
+  compatKey: string,
+  code: string,
+  options: { sourceType?: "script" | "module"; jsx?: boolean } = {},
+) {
   const messages = await lintWithBaseline(
     code,
     reportingPolicyForCompat(featureId, compatKey),
-    { sourceType: "module" },
+    { sourceType: "module", ...options },
     { includeWebApis: { preset: "auto", only: [featureId] }, includeJsBuiltins: false },
   );
   return messages.map(featureIdOf);
@@ -92,16 +97,6 @@ describe("events on global objects without type information", () => {
       "navigation.dispatchEvent(new Event('custom')); navigation.addEventListener('navigate', run);",
     ],
     [
-      "page-lifecycle",
-      "api.Document.freeze_event",
-      "window.dispatchEvent(new CustomEvent('freeze')); document.addEventListener('freeze', run);",
-    ],
-    [
-      "navigation",
-      "api.Navigation.navigate_event",
-      "document.dispatchEvent(new CustomEvent('navigate')); navigation.addEventListener('navigate', run);",
-    ],
-    [
       "resource-timing",
       "api.Performance.resourcetimingbufferfull_event",
       "app.performance = null; performance.onresourcetimingbufferfull = run;",
@@ -109,12 +104,13 @@ describe("events on global objects without type information", () => {
     [
       "scrollend",
       "api.Element.scrollend_event",
-      "document.body.addEventListener = wrap; document.documentElement.addEventListener('scrollend', run);",
+      "const { body } = document; body.addEventListener('scrollend', run);",
     ],
+    ["scrollend", "api.Document.scrollend_event", "document.addEventListener(`scrollend`, run);"],
     [
       "scrollend",
-      "api.Element.scrollend_event",
-      "const { body } = document; body.addEventListener('scrollend', run);",
+      "api.Document.scrollend_event",
+      "const type = 'scrollend'; document.addEventListener(type, run);",
     ],
   ])("[%s] reports %s: %s", async (featureId, compatKey, code) => {
     expect(await lintWithoutTypes(featureId, compatKey, code)).toEqual([featureId]);
@@ -145,12 +141,27 @@ describe("events on global objects without type information", () => {
     ],
     ["an event name from a variable", "scrollend", "document.addEventListener(type, run);"],
     [
+      "an event name that can change",
+      "scrollend",
+      "var type = 'scrollend'; type = next(); document.addEventListener(type, run);",
+    ],
+    [
       "an event name with a variable part",
       "scrollend",
       "document.addEventListener('scroll' + suffix, run);",
     ],
     ["another method", "scrollend", "document.on('scrollend', run);"],
     ["a call without a listener", "scrollend", "document.addEventListener('scrollend');"],
+    [
+      "a call with an empty listener",
+      "scrollend",
+      "document.addEventListener('scrollend', null); document.addEventListener('scrollend', undefined);",
+    ],
+    [
+      "a call with a variable that is empty",
+      "scrollend",
+      "var none = null; document.addEventListener('scrollend', none); document.addEventListener('scrollend', void 0);",
+    ],
     ["removal", "scrollend", "document.removeEventListener('scrollend', run);"],
     [
       "a global that the file assigns",
@@ -166,16 +177,6 @@ describe("events on global objects without type information", () => {
       "a method that the file replaces",
       "scrollend",
       "document.body.addEventListener = record; document.body.addEventListener('scrollend', run);",
-    ],
-    [
-      "an event that the file dispatches on the same object",
-      "page-lifecycle",
-      "document.dispatchEvent(new CustomEvent('freeze', { detail: 1 })); document.addEventListener('freeze', run);",
-    ],
-    [
-      "an event that the file dispatches below the listener",
-      "page-lifecycle",
-      "el.dispatchEvent(new CustomEvent('freeze')); document.addEventListener('freeze', run);",
     ],
     [
       "an event the object does not hear",
@@ -206,6 +207,339 @@ describe("events on global objects without type information", () => {
         },
       ),
     ).toEqual([]);
+  });
+
+  const [pageLifecycle, freezeEvent] = ["page-lifecycle", "api.Document.freeze_event"];
+  const uses = ["document.addEventListener('freeze', run);", "document.onfreeze = run;"];
+
+  it.each([
+    [
+      "sends the event",
+      "document.dispatchEvent(new CustomEvent('freeze', { detail: 1 }));",
+      "document.dispatchEvent(new CustomEvent('frozen', { detail: 1 }));",
+    ],
+    [
+      "sends the event to another object",
+      "slider.dispatchEvent(new CustomEvent('freeze'));",
+      "slider.dispatchEvent(new CustomEvent('frozen'));",
+    ],
+    [
+      "sends the event from a constant",
+      "const event = new Event('freeze'); document.dispatchEvent(event);",
+      "const event = new Event('frozen'); document.dispatchEvent(event);",
+    ],
+    [
+      "names the event with a constant",
+      "const type = 'freeze'; document.dispatchEvent(new Event(type));",
+      "const type = 'frozen'; document.dispatchEvent(new Event(type));",
+    ],
+    [
+      "names the event with a template",
+      "document.dispatchEvent(new Event(`freeze`));",
+      "document.dispatchEvent(new Event(`frozen`));",
+    ],
+    [
+      "makes the event for another file",
+      "import { send } from './send.js'; send(new window.CustomEvent('freeze'));",
+      "import { send } from './send.js'; send(new window.CustomEvent('frozen'));",
+    ],
+    [
+      "makes the event with another constructor of the platform",
+      "document.dispatchEvent(new PageTransitionEvent('freeze'));",
+      "document.dispatchEvent(new PageTransitionEvent('frozen'));",
+    ],
+    [
+      "makes the event with `createEvent`",
+      "const event = document.createEvent('Event'); event.initEvent('freeze', true, true); document.dispatchEvent(event);",
+      "const range = document.createRange(); range.setStart(document, 0);",
+    ],
+    [
+      "has a class of the event",
+      "class Freeze extends Event { constructor() { super('freeze'); } } document.dispatchEvent(new Freeze());",
+      "class Freeze extends Note { constructor() { super('frozen'); } } document.append(new Freeze());",
+    ],
+    [
+      "gives the type to a function that sends events",
+      "function emit(type) { document.dispatchEvent(new Event(type)); } emit('freeze');",
+      "function emit(type) { document.title = type; } emit('frozen');",
+    ],
+    [
+      "gives the type to a function of another file",
+      "import { emit } from './emit.js'; emit(document, 'freeze');",
+      "import { emit } from './emit.js'; emit(document, 'frozen');",
+    ],
+    [
+      "puts a prefix before the type",
+      "import { emit } from './emit.js'; export const pause = (prefix) => emit(prefix + 'freeze');",
+      "import { emit } from './emit.js'; export const pause = () => emit('page:' + 'freeze');",
+    ],
+    [
+      "puts a prefix before the type in a template",
+      "import { emit } from './emit.js'; export const pause = (prefix) => emit(`${prefix}freeze`);",
+      "import { emit } from './emit.js'; export const pause = (id) => emit(`page:${id}freeze`);",
+    ],
+    [
+      "puts a suffix after the type",
+      "import { emit } from './emit.js'; export const pause = (suffix) => emit('freeze' + suffix);",
+      "import { emit } from './emit.js'; export const pause = () => emit('freeze' + ':page');",
+    ],
+    [
+      "puts a constant with the type into a longer string",
+      "const type = 'freeze'; export const pause = (prefix) => emit(prefix + type);",
+      "const type = 'frozen'; export const pause = (prefix) => emit(prefix + type);",
+    ],
+    [
+      "writes a letter of the type as an escape",
+      "document.dispatchEvent(new Event('fr\\u0065eze'));",
+      "document.dispatchEvent(new Event('fr\\u006fzen'));",
+    ],
+    ["exports the type", "export const type = 'freeze';", "export const type = 'frozen';"],
+    [
+      "keeps the type in an object",
+      "const types = { hide: 'freeze' }; document.dispatchEvent(new Event(types.hide));",
+      "const titles = { 'freeze': 'Page paused' }; document.title = titles['freeze']; document.dispatchEvent(new Event('frozen'));",
+    ],
+    [
+      "sends events of a type that it does not show",
+      "export const emit = (type) => document.dispatchEvent(new Event(type));",
+      "export const emit = (type) => document.append(new Text(type));",
+    ],
+    [
+      "makes events of a type that it does not show",
+      "export const make = (name) => new CustomEvent('fr' + name);",
+      "export const isOwn = (event) => event instanceof CustomEvent;",
+    ],
+    [
+      "gives a constructor of events to another file",
+      "import { build } from './build.js'; export const make = () => build(CustomEvent);",
+      "export const isBubbling = (event) => event.eventPhase === Event.BUBBLING_PHASE;",
+    ],
+    [
+      "makes events for another file with a type that it does not show",
+      "import { send } from './send.js'; export const pause = (name) => send(new MouseEvent('fr' + name));",
+      "import { send } from './send.js'; send(new MouseEvent('frozen'));",
+    ],
+    [
+      "extends another event class of the platform",
+      "class Pause extends UIEvent {} export const pause = (name) => send(new Pause(name));",
+      "class Pause extends UserNote {} export const pause = (name) => send(new Pause(name));",
+    ],
+    [
+      "takes one of several constructors",
+      "const Pause = window.PointerEvent ?? window.MouseEvent; send(new Pause(name));",
+      "const hasPointer = !!window.PointerEvent; if (window.MouseEvent) send(hasPointer);",
+    ],
+    [
+      "makes a copy of an event",
+      "export const again = (event) => send(new event.constructor(event.type, event));",
+      "export const again = (event) => send(new event.constructor({ name: event.constructor.name }));",
+    ],
+    [
+      "makes an event with `Reflect.construct`",
+      "send(Reflect.construct(MouseEvent, [name]));",
+      "if (event instanceof MouseEvent) send(event);",
+    ],
+    [
+      "names an event for another file with a type that it does not show",
+      "export const name = (event, suffix) => { event.initEvent('fr' + suffix, true, true); };",
+      "export const name = (event) => { event.initEvent('frozen', true, true); };",
+    ],
+    [
+      "names a mouse event with a type that it does not show",
+      "export const name = (event, type) => { event.initMouseEvent(type, true, true); };",
+      "export const name = (event) => { event.initMouseEvent('frozen', true, true); };",
+    ],
+    [
+      "sends an event that it does not show",
+      "export const forward = (event) => document.dispatchEvent(event);",
+      "export const wrap = (event) => ({ dispatchEvent: event });",
+    ],
+    [
+      "sends an event with a borrowed method",
+      "EventTarget.prototype.dispatchEvent.call(document, event);",
+      "if (typeof document.dispatchEvent === 'function') start(document);",
+    ],
+  ])("ignores a listener if the file %s", async (_name, own, other) => {
+    for (const use of uses) {
+      expect(await lintWithoutTypes(pageLifecycle, freezeEvent, `${own} ${use}`)).toEqual([]);
+      expect(await lintWithoutTypes(pageLifecycle, freezeEvent, `${other} ${use}`)).toEqual([
+        pageLifecycle,
+      ]);
+    }
+  });
+
+  it.each([
+    [[], "<Trigger event='freeze' />"],
+    [[pageLifecycle], "<Trigger event='frozen'>freeze</Trigger>"],
+  ])("reports %j for a listener beside the element %s", async (expected, element) => {
+    const code = `export const trigger = () => ${element}; ${uses[0]}`;
+    expect(await lintWithoutTypes(pageLifecycle, freezeEvent, code, { jsx: true })).toEqual(
+      expected,
+    );
+  });
+
+  it.each([
+    "document.removeEventListener('freeze', run);",
+    "document.dispatchEvent; if ('dispatchEvent' in document) start();",
+    "document.addEventListener('resume', ({ type }) => { if (type === 'freeze') run(); });",
+    "document.addEventListener('resume', ({ type }) => { switch (type) { case 'freeze': run(); } });",
+    "const type = 'freeze'; document.addEventListener(type, run); document.removeEventListener(type, run);",
+    "if ('page:' + type === 'page:' + 'freeze') run();",
+    "if (window.CustomEvent && !window.Event) start();",
+  ])("reports a listener beside code that only waits for the event: %s", async (code) => {
+    const features = await lintWithoutTypes(
+      pageLifecycle,
+      freezeEvent,
+      `document.addEventListener('freeze', run); ${code}`,
+    );
+    expect(new Set(features)).toEqual(new Set([pageLifecycle]));
+  });
+
+  it.each([
+    [
+      "assigns the method",
+      "document.body.addEventListener = wrap;",
+      "document.body.listen = document.body.addEventListener;",
+    ],
+    [
+      "assigns the method of a prototype",
+      "EventTarget.prototype.addEventListener = wrap;",
+      "const { addEventListener } = EventTarget.prototype;",
+    ],
+    [
+      "defines the method by its name",
+      "Object.defineProperty(document.body, 'addEventListener', { value: wrap });",
+      "if ('addEventListener' in document) start();",
+    ],
+    [
+      "assigns the method with a constant key",
+      "const key = 'addEventListener'; document.body[key] = wrap;",
+      "const key = 'addEventListener'; document.body[key]('click', wrap);",
+    ],
+    [
+      "copies the method from an object",
+      "Object.assign(document.body, { addEventListener: wrap });",
+      "Object.assign(document.body, { listen: wrap });",
+    ],
+    [
+      "joins the name of the method",
+      "for (const verb of ['add', 'remove']) document.body[verb + 'EventListener'] = wrap;",
+      "for (const state of ['hide', 'show']) document.body['on' + state] = wrap;",
+    ],
+    [
+      "gives the joined name of the method to a function",
+      "const patch = (target, name) => { target[name] = wrap(target); }; patch(document, 'add' + 'EventListener');",
+      "const count = (seen, name) => { seen[name] = 1; }; count({}, 'add' + 'Event');",
+    ],
+    [
+      "names the method with a template",
+      "for (const verb of ['add', 'remove']) wrap(document, `${verb}EventListener`);",
+      "for (const verb of ['add', 'remove']) document[`${verb}EventListener`]('click', wrap);",
+    ],
+    [
+      "sets members that it does not show",
+      "for (const key in mixin) document.body[key] = mixin[key];",
+      "for (const key in mixin) document.body.style[key] = mixin[key];",
+    ],
+    [
+      "sets members of an object that it does not show",
+      "export const extend = (target, mixin) => { for (const key in mixin) target[key] = mixin[key]; };",
+      "export const copy = (mixin) => { const made = {}; for (const key in mixin) made[key] = mixin[key]; };",
+    ],
+    [
+      "sets a member by a changing key",
+      "let key = 0; key = name; document.body[key] = wrap(key);",
+      "for (let i = 0; i < pages.length; i++) pages[i] = wrap(i);",
+    ],
+    [
+      "sets a member of a new object that gets its members elsewhere",
+      "const made = clone(document.body); made[name] = wrap;",
+      "const made = Object.create(null); made[name] = wrap;",
+    ],
+    [
+      "gives a member that it does not show a function",
+      "export const set = (target, name) => { target[name] ??= wrap; };",
+      "export const count = (seen, name) => { seen[name]++; seen[name] += step; seen[name] = 1; };",
+    ],
+    [
+      "sets a member with `Reflect.set`",
+      "Reflect.set(document.body, name, wrap);",
+      "cache.set(document.body, name, wrap);",
+    ],
+    [
+      "defines a member that it does not show",
+      "Reflect.defineProperty(document.body, name, { value: wrap });",
+      "Reflect.defineProperty(document.body, 'on' + name, { value: wrap });",
+    ],
+    [
+      "copies members that it does not show",
+      "const { assign } = Object; assign(document.body, { id: 'page', ...mixin });",
+      "const { assign } = Object; assign(document.body, { id: 'page', [Symbol.iterator]: wrap }); assign({}, mixin);",
+    ],
+    [
+      "copies the members of a list of objects",
+      "Object.assign(document.body, ...mixins);",
+      "Object.assign({}, ...mixins);",
+    ],
+    [
+      "passes on a function that copies members",
+      "mixins.reduce(Object.assign, document.body);",
+      "mixins.reduce(Array.of, document.body);",
+    ],
+    [
+      "gives an object another prototype",
+      "Object.setPrototypeOf(document.body, stub);",
+      "Object.setPrototypeOf(document.body, { id: 'page' });",
+    ],
+    [
+      "answers for an object with a proxy",
+      "const body = new Proxy(document.body, { get: () => wrap });",
+      "const options = new Proxy({}, { set: () => false }); app.start(new app.Proxy(options));",
+    ],
+    [
+      "makes a proxy that it can revoke",
+      "const { proxy, revoke } = Proxy.revocable(document.body, traps);",
+      "if (window.Proxy) start(document.body);",
+    ],
+  ])("ignores a listener if the file %s", async (_name, own, other) => {
+    const [listener] = uses;
+    expect(await lintWithoutTypes(pageLifecycle, freezeEvent, `${own} ${listener}`)).toEqual([]);
+    expect(await lintWithoutTypes(pageLifecycle, freezeEvent, `${other} ${listener}`)).toEqual([
+      pageLifecycle,
+    ]);
+  });
+
+  it("ignores a listener on an object that gets another prototype through `__proto__`", async () => {
+    const code = `document.body.__proto__ = stub; ${uses[0]}`;
+    const features = await lintWithoutTypes(pageLifecycle, freezeEvent, code);
+    expect(features).not.toContain(pageLifecycle);
+  });
+
+  it.each([
+    [[], "Object.defineProperty(document, 'onfreeze', { writable: true });"],
+    [[], "Object.defineProperties(document, descriptors);"],
+    [[], "Object.setPrototypeOf(document, stub);"],
+    [[], "const page = new Proxy(document, { set: () => true });"],
+    // These run the setter of the platform.
+    [[pageLifecycle], "Object.assign(document, handlers);"],
+    [[pageLifecycle], "for (const name in handlers) document['on' + name] = handlers[name];"],
+    [[pageLifecycle, pageLifecycle], "document.onfreeze = null;"],
+  ])("reports %j for a handler property beside: %s", async (expected, code) => {
+    const [, handler] = uses;
+    expect(await lintWithoutTypes(pageLifecycle, freezeEvent, `${code} ${handler}`)).toEqual(
+      expected,
+    );
+  });
+
+  it.each([
+    [[], "function addEventListener() {} var onfreeze;"],
+    [[pageLifecycle, pageLifecycle], "function listen() {} let addEventListener, onfreeze;"],
+  ])("reports %j in a script with: %s", async (expected, code) => {
+    const source = [code, ...uses].join(" ");
+    const features = await lintWithoutTypes(pageLifecycle, freezeEvent, source, {
+      sourceType: "script",
+    });
+    expect(features).toEqual(expected);
   });
 
   it("covers every global that the data lists", async () => {
@@ -466,6 +800,7 @@ describe("[customized-built-in-elements] without type information", () => {
     "const options = { extends: 'button' }; customElements.define('fancy-button', FancyButton, options);",
     "document.createElement('button', { is: 'fancy-button' });",
     "document.createElementNS('http://www.w3.org/1999/xhtml', 'button', { is: 'fancy-button' });",
+    "Document.prototype.createWidget = create; document.createElement('button', { is: 'fancy-button' });",
   ])("reports %s", async (code) => {
     expect(await lintWithoutTypes(featureId, compatKey, code)).toEqual([featureId]);
   });
@@ -482,6 +817,8 @@ describe("[customized-built-in-elements] without type information", () => {
     "React.createElement('button', { is: 'fancy-button' });",
     "function render(document) { document.createElement('button', { is: 'fancy-button' }); }",
     "document.createElement = create; document.createElement('button', { is: 'fancy-button' });",
+    "Document.prototype.createElement = create; document.createElement('button', { is: 'fancy-button' });",
+    "CustomElementRegistry.prototype.define = define; customElements.define('fancy-button', FancyButton, { extends: 'button' });",
   ])("ignores %s", async (code) => {
     expect(await lintWithoutTypes(featureId, compatKey, code)).toEqual([]);
   });

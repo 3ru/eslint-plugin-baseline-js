@@ -11,7 +11,7 @@ export {
 export async function lintWithBaseline(
   code: string,
   available: "widely" | "newly" | number,
-  opts: { filePath?: string; sourceType?: "script" | "module" } = {},
+  opts: { filePath?: string; sourceType?: "script" | "module"; jsx?: boolean } = {},
   ruleOptions: Record<string, unknown> = {},
 ) {
   const eslint = new ESLint({
@@ -20,6 +20,7 @@ export async function lintWithBaseline(
       languageOptions: {
         ecmaVersion: 2022,
         sourceType: opts.sourceType ?? "script",
+        parserOptions: { ecmaFeatures: { jsx: opts.jsx ?? false } },
       },
       plugins: { "baseline-js": plugin },
       rules: { "baseline-js/use-baseline": ["error", { available, ...ruleOptions }] },

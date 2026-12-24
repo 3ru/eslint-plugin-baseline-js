@@ -1,10 +1,10 @@
-import type { Scope, SourceCode } from "eslint";
+import type { Scope } from "eslint";
 import type { Node, SpreadElement } from "estree";
 import type ts from "typescript";
 import { GLOBAL_OBJECT_NAMES, unwrap } from "../../../util/ast";
 import { memoize, once } from "../memoize";
 import type { PlatformTypes } from "../platform-types";
-import { type Child, createSourceIndex, isTarget, wrapped } from "../source-index";
+import { type Child, isTarget, type SourceIndex, wrapped } from "../source-index";
 import { Aliases } from "./aliases";
 import { Callers } from "./callers";
 import { type Evaluation, evaluate, nothing } from "./evaluate";
@@ -57,12 +57,11 @@ interface Answers {
 }
 
 export function createInquiry(
-  sourceCode: SourceCode,
+  index: SourceIndex,
   types: PlatformTypes,
   /** The names of the members that a platform interface has. */
   members: ReadonlySet<string>,
 ): Inquiry {
-  const index = createSourceIndex(sourceCode);
   const aliases = new Aliases(index);
   const callers = new Callers(aliases, index, types);
   const gaps = new Gaps(callers);

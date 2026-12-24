@@ -18,6 +18,7 @@ export interface Match {
 
 export interface DescriptorMatch extends Match {
   readonly descriptor: Descriptor;
+  readonly isOneOfSeveral?: boolean;
 }
 
 /** The dotted name of a member. The base `window` stands for the global object. */

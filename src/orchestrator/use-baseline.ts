@@ -129,7 +129,7 @@ const rule: Rule.RuleModule = {
     const descriptorListeners = buildListeners(ctx, {
       descriptors: plan.descriptors,
       typed: plan.typed,
-      onMatch({ node, reference, descriptor, isAlias }) {
+      onMatch({ node, reference, descriptor, isAlias, isOneOfSeveral }) {
         if (mappedFeatureIds.has(descriptor.featureId)) {
           // The delegate already reports the global where the alias reads it.
           if (isAlias) return;
@@ -144,7 +144,7 @@ const rule: Rule.RuleModule = {
           message: baselineMessage(
             descriptor.featureId,
             target,
-            descriptorSubject(descriptor),
+            descriptorSubject(descriptor, isOneOfSeveral),
             descriptor.compatKey,
           ),
         });

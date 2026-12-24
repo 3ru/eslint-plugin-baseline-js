@@ -111,7 +111,10 @@ export class Callers {
     if (!isPlatform) return "unseen";
     const names = getGlobalPath(callee, index.sourceCode)?.names;
     const receiver = callee.type === "MemberExpression" ? types.typeAt(callee.object) : undefined;
-    const owners = [...types.branches(receiver).flatMap(types.interfacesOf), ...(names ?? [])];
+    const owners = [
+      ...types.branches(receiver).flatMap((branch) => types.interfacesOf(branch)),
+      ...(names ?? []),
+    ];
     return owners.some((name) => isLanguageObject(name)) ? "language" : "web";
   });
 
