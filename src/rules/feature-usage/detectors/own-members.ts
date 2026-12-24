@@ -14,17 +14,23 @@ import type { MemberResolver } from "../typed-members";
 import { callAt, type OwnNames } from "./own-names";
 import { getPatternSource } from "./safe-core";
 
-/** What the statements of the file can do to a member. An unclear case counts. */
+/** What the statements of the file can do to a member. */
 export interface OwnMembers {
-  /** Whether the file can give an object its own method or handler of a name. */
+  /**
+   * Whether the file gives an object its own method or handler of a name. A key or an object that
+   * the file does not show is not taken for that name.
+   */
   canSupply(name: string): boolean;
-  /** Whether a statement can change a global, or a member of one such as `Math.sumPrecise`. */
+  /**
+   * Whether a statement can change a global, or a member of one such as `Math.sumPrecise`. Members
+   * that the file does not show count if they go to the object that holds the global.
+   */
   canReplace(path: string): boolean;
   /** Whether the file makes an object itself, or can change the lookup that gives it. */
   isOwnObject(expression: Node): boolean;
 }
 
-/** A statement that gives an object members with names that the file does not spell. */
+/** A statement that gives an object members under names that a key or another object holds. */
 interface Supply {
   /** The object. Undefined if the file passes the function on that would get it. */
   readonly target?: Node;
@@ -32,7 +38,7 @@ interface Supply {
   readonly runsSetter: boolean;
   /** Whether the members can be functions. */
   readonly givesFunctions: boolean;
-  gives(name: string): boolean;
+  gives(name: string, reading: Reading): boolean;
 }
 
 /**
@@ -46,6 +52,16 @@ const suppliers = [
   { method: "set", owners: ["Reflect"], takesKey: true, runsSetter: true },
   { method: "setPrototypeOf", owners: ["Object", "Reflect"], takesKey: false, runsSetter: false },
 ] as const;
+
+/** How to read the members of an object that the file does not spell out. */
+interface Reading {
+  /** Whether a key in brackets stands for a name. */
+  readonly key: (node: Node, name: string) => boolean;
+  /** Whether an object that is not a literal has a member. */
+  readonly member: (object: Node, name: string) => boolean;
+  /** Whether sources that are not in sight at all, as in a spread, have the member. */
+  readonly unseen: boolean;
+}
 
 /** The expression that a pattern takes apart, or can take apart as the default of a parameter. */
 function sourceOf(pattern: Child): Node | undefined {
@@ -63,8 +79,8 @@ const windowNames: ReadonlySet<string> = new Set([
 
 export function createOwnMembers(
   index: SourceIndex,
-  { canBe, spellingsOf, usesOf }: OwnNames,
-  members: Pick<MemberResolver, "mayHave">,
+  { canBe, shows, spellingsOf, usesOf }: OwnNames,
+  members: Pick<MemberResolver, "mayHave" | "declares">,
 ): OwnMembers {
   const { sourceCode } = index;
 
@@ -76,21 +92,26 @@ export function createOwnMembers(
     return path?.names ?? [];
   }
 
-  function hasKey(property: Property, name: string): boolean {
+  /** What the file shows: a key that spells the name or one end of it, a type that declares it. */
+  const shown: Reading = { key: shows, member: members.declares, unseen: false };
+  /** What can be: all that the file does not rule out. */
+  const possible: Reading = { key: canBe, member: members.mayHave, unseen: true };
+
+  function hasKey(property: Property, name: string, { key: stands }: Reading): boolean {
     const key = index.keyOf(property);
     if (key !== null) return key === name;
-    return pathOf(property.key)[0] !== "Symbol" && canBe(property.key, name);
+    return pathOf(property.key)[0] !== "Symbol" && stands(property.key, name);
   }
 
-  /** Whether an object that another one gets its members from can have one of a name. */
-  function canHold(source: Node, name: string, values?: "descriptors"): boolean {
+  /** Whether an object that another one gets its members from has one of a name. */
+  function canHold(source: Node, name: string, reading: Reading): boolean {
     const object = unwrap(source);
-    if (object.type === "SpreadElement") return true;
-    if (object.type !== "ObjectExpression") return members.mayHave(object, name, values);
+    if (object.type === "SpreadElement") return reading.unseen;
+    if (object.type !== "ObjectExpression") return reading.member(object, name);
     return object.properties.some((property) =>
       property.type === "SpreadElement"
-        ? canHold(property.argument, name, values)
-        : hasKey(property, name),
+        ? canHold(property.argument, name, reading)
+        : hasKey(property, name, reading),
     );
   }
 
@@ -113,13 +134,14 @@ export function createOwnMembers(
         .map((use): Supply => {
           const call = callAt(use);
           const [target, ...given] = call?.arguments ?? [];
-          const values = method === "defineProperties" ? "descriptors" : undefined;
           return {
             ...{ target, runsSetter, givesFunctions: true },
-            gives(name) {
-              if (!call) return true;
-              if (takesKey) return given.slice(0, 1).some((key) => canBe(key, name));
-              return given.some((source) => canHold(source, name, values));
+            gives(name, reading) {
+              if (!call) return reading.unseen;
+              if (takesKey) return given.slice(0, 1).some((key) => reading.key(key, name));
+              // A new prototype stands in for every member that the object inherits.
+              const sources = method === "setPrototypeOf" ? possible : reading;
+              return given.some((source) => canHold(source, name, sources));
             },
           };
         }),
@@ -128,17 +150,17 @@ export function createOwnMembers(
       const { parent } = wrapped(site);
       if (site.type !== "MemberExpression" || parent.type !== "AssignmentExpression") return [];
       const { object: target } = site;
-      const gives = (name: string) => canHold(parent.right, name);
+      const gives = (name: string) => canHold(parent.right, name, possible);
       return { target, runsSetter: false, givesFunctions: true, gives };
     }),
   ]);
 
-  /** What an assignment to a member in brackets gives, if only a run can tell the key. */
+  /** What an assignment to a member in brackets gives, if the key is not one fixed name. */
   function suppliesAt(node: Child): Supply | [] {
     if (node.type !== "MemberExpression" || index.keyOf(node) !== null || !isTarget(node))
       return [];
     const { object: target, property } = node;
-    const gives = (name: string) => canBe(property, name);
+    const gives = (name: string, reading: Reading) => reading.key(property, name);
     return { target, runsSetter: true, givesFunctions: getsFunction(node), gives };
   }
 
@@ -181,7 +203,11 @@ export function createOwnMembers(
       .filter((use) => pathOf(use)[0] === "Proxy")
       .some(({ parent }) => {
         const handler = parent.type === "NewExpression" && parent.arguments[1];
-        return !handler || canHold(handler, "get") || (isHandler && canHold(handler, "set"));
+        return (
+          !handler ||
+          canHold(handler, "get", possible) ||
+          (isHandler && canHold(handler, "set", possible))
+        );
       });
   }
 
@@ -252,7 +278,7 @@ export function createOwnMembers(
       index
         .changesOf(name)
         .some((site) => site.type === "MemberExpression" && isTarget(site) && canBe(site.object)) ||
-      supplies().some(({ target, gives }) => (!target || canBe(target)) && gives(name))
+      supplies().some(({ target, gives }) => (!target || canBe(target)) && gives(name, possible))
     );
   }
 
@@ -287,7 +313,7 @@ export function createOwnMembers(
             givesFunctions &&
             !(runsSetter && isHandler) &&
             (!target || canTake(target, name)) &&
-            gives(name),
+            gives(name, shown),
         )
       );
     }),

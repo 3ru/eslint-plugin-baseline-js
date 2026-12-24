@@ -300,69 +300,70 @@ describe("events on global objects without type information", () => {
       "const titles = { 'freeze': 'Page paused' }; document.title = titles['freeze']; document.dispatchEvent(new Event('frozen'));",
     ],
     [
-      "sends events of a type that it does not show",
-      "export const emit = (type) => document.dispatchEvent(new Event(type));",
-      "export const emit = (type) => document.append(new Text(type));",
-    ],
-    [
-      "makes events of a type that it does not show",
+      "makes events of a type that it shows one end of",
       "export const make = (name) => new CustomEvent('fr' + name);",
       "export const isOwn = (event) => event instanceof CustomEvent;",
     ],
     [
-      "gives a constructor of events to another file",
-      "import { build } from './build.js'; export const make = () => build(CustomEvent);",
-      "export const isBubbling = (event) => event.eventPhase === Event.BUBBLING_PHASE;",
-    ],
-    [
-      "makes events for another file with a type that it does not show",
+      "makes events for another file with a type that it shows one end of",
       "import { send } from './send.js'; export const pause = (name) => send(new MouseEvent('fr' + name));",
       "import { send } from './send.js'; send(new MouseEvent('frozen'));",
     ],
     [
-      "extends another event class of the platform",
-      "class Pause extends UIEvent {} export const pause = (name) => send(new Pause(name));",
-      "class Pause extends UserNote {} export const pause = (name) => send(new Pause(name));",
-    ],
-    [
-      "takes one of several constructors",
-      "const Pause = window.PointerEvent ?? window.MouseEvent; send(new Pause(name));",
-      "const hasPointer = !!window.PointerEvent; if (window.MouseEvent) send(hasPointer);",
-    ],
-    [
-      "makes a copy of an event",
-      "export const again = (event) => send(new event.constructor(event.type, event));",
-      "export const again = (event) => send(new event.constructor({ name: event.constructor.name }));",
-    ],
-    [
-      "makes an event with `Reflect.construct`",
-      "send(Reflect.construct(MouseEvent, [name]));",
-      "if (event instanceof MouseEvent) send(event);",
-    ],
-    [
-      "names an event for another file with a type that it does not show",
+      "names an event for another file with a type that it shows one end of",
       "export const name = (event, suffix) => { event.initEvent('fr' + suffix, true, true); };",
-      "export const name = (event) => { event.initEvent('frozen', true, true); };",
-    ],
-    [
-      "names a mouse event with a type that it does not show",
-      "export const name = (event, type) => { event.initMouseEvent(type, true, true); };",
-      "export const name = (event) => { event.initMouseEvent('frozen', true, true); };",
-    ],
-    [
-      "sends an event that it does not show",
-      "export const forward = (event) => document.dispatchEvent(event);",
-      "export const wrap = (event) => ({ dispatchEvent: event });",
-    ],
-    [
-      "sends an event with a borrowed method",
-      "EventTarget.prototype.dispatchEvent.call(document, event);",
-      "if (typeof document.dispatchEvent === 'function') start(document);",
+      "export const name = (event, suffix) => { event.initEvent('un' + suffix, true, true); };",
     ],
   ])("ignores a listener if the file %s", async (_name, own, other) => {
     for (const use of uses) {
       expect(await lintWithoutTypes(pageLifecycle, freezeEvent, `${own} ${use}`)).toEqual([]);
       expect(await lintWithoutTypes(pageLifecycle, freezeEvent, `${other} ${use}`)).toEqual([
+        pageLifecycle,
+      ]);
+    }
+  });
+
+  it.each([
+    [
+      "sends events of a type from a parameter",
+      "export const emit = (type) => document.dispatchEvent(new Event(type));",
+    ],
+    [
+      "sends events of a type that a call gives",
+      "document.dispatchEvent(new CustomEvent('FREEZE'.toLowerCase()));",
+    ],
+    [
+      "sends an event that it gets",
+      "export const forward = (event) => document.dispatchEvent(event);",
+    ],
+    [
+      "sends an event with a borrowed method",
+      "EventTarget.prototype.dispatchEvent.call(document, event);",
+    ],
+    [
+      "makes a copy of an event",
+      "export const again = (event) => send(new event.constructor(event.type, event));",
+    ],
+    ["makes an event with `Reflect.construct`", "send(Reflect.construct(MouseEvent, [name]));"],
+    [
+      "makes an event of its own class with a type from a parameter",
+      "class Pause extends UIEvent {} export const pause = (name) => send(new Pause(name));",
+    ],
+    [
+      "takes one of several constructors",
+      "const Pause = window.PointerEvent ?? window.MouseEvent; send(new Pause(name));",
+    ],
+    [
+      "gives a constructor of events to another file",
+      "import { build } from './build.js'; export const make = () => build(CustomEvent);",
+    ],
+    [
+      "names a mouse event with a type from a parameter",
+      "export const name = (event, type) => { event.initMouseEvent(type, true, true); };",
+    ],
+  ])("reports a listener and a handler if the file %s", async (_name, code) => {
+    for (const use of uses) {
+      expect(await lintWithoutTypes(pageLifecycle, freezeEvent, `${code} ${use}`)).toEqual([
         pageLifecycle,
       ]);
     }
@@ -437,74 +438,24 @@ describe("events on global objects without type information", () => {
       "for (const verb of ['add', 'remove']) document[`${verb}EventListener`]('click', wrap);",
     ],
     [
-      "sets members that it does not show",
-      "for (const key in mixin) document.body[key] = mixin[key];",
-      "for (const key in mixin) document.body.style[key] = mixin[key];",
+      "sets a member with a key that shows one end of the name",
+      "Reflect.set(document.body, 'add' + kind, wrap);",
+      "Reflect.set(document.body, 'on' + kind, wrap);",
     ],
     [
-      "sets members of an object that it does not show",
-      "export const extend = (target, mixin) => { for (const key in mixin) target[key] = mixin[key]; };",
-      "export const copy = (mixin) => { const made = {}; for (const key in mixin) made[key] = mixin[key]; };",
-    ],
-    [
-      "sets a member by a changing key",
-      "let key = 0; key = name; document.body[key] = wrap(key);",
-      "for (let i = 0; i < pages.length; i++) pages[i] = wrap(i);",
-    ],
-    [
-      "sets a member of a new object that gets its members elsewhere",
-      "const made = clone(document.body); made[name] = wrap;",
-      "const made = Object.create(null); made[name] = wrap;",
-    ],
-    [
-      "gives a member that it does not show a function",
-      "export const set = (target, name) => { target[name] ??= wrap; };",
-      "export const count = (seen, name) => { seen[name]++; seen[name] += step; seen[name] = 1; };",
-    ],
-    [
-      "sets a member with `Reflect.set`",
-      "Reflect.set(document.body, name, wrap);",
-      "cache.set(document.body, name, wrap);",
-    ],
-    [
-      "defines a member that it does not show",
-      "Reflect.defineProperty(document.body, name, { value: wrap });",
-      "Reflect.defineProperty(document.body, 'on' + name, { value: wrap });",
-    ],
-    [
-      "copies members that it does not show",
-      "const { assign } = Object; assign(document.body, { id: 'page', ...mixin });",
-      "const { assign } = Object; assign(document.body, { id: 'page', [Symbol.iterator]: wrap }); assign({}, mixin);",
-    ],
-    [
-      "copies the members of a list of objects",
-      "Object.assign(document.body, ...mixins);",
-      "Object.assign({}, ...mixins);",
-    ],
-    [
-      "copies members with a function that a variable or a pattern holds",
-      "var { assign } = Object; assign(document.body, mixin);",
-      "var { assign } = lodash; assign(document.body, mixin);",
-    ],
-    [
-      "copies members with a pattern in a parameter",
-      "const extend = (target, { assign } = Object) => assign(target, mixin);",
-      "const extend = (target, { assign } = lodash) => assign(target, mixin);",
+      "copies a member with a key that shows one end of the name",
+      "Object.assign(document.body, { id: 'page', ['add' + kind]: wrap });",
+      "Object.assign(document.body, { id: 'page', [Symbol.iterator]: wrap, ['on' + kind]: wrap });",
     ],
     [
       "copies members with `Object` behind another name",
-      "var $Object = Object; $Object.assign(document.body, mixin);",
-      "var $Object = lodash; $Object.assign(document.body, mixin); value instanceof Object;",
+      "var $Object = Object; $Object.assign(document.body, { ['add' + kind]: wrap });",
+      "var $Object = lodash; $Object.assign(document.body, { ['add' + kind]: wrap }); value instanceof Object;",
     ],
     [
       "passes `Object` on",
-      "((O) => O.assign(document.body, mixin))(Object);",
-      "((O) => O.assign(document.body, mixin))(lodash); Object.keys(mixin);",
-    ],
-    [
-      "passes on a function that copies members",
-      "mixins.reduce(Object.assign, document.body);",
-      "mixins.reduce(Array.of, document.body);",
+      "((O) => O.assign(document.body, { ['add' + kind]: wrap }))(Object);",
+      "((O) => O.assign(document.body, { ['add' + kind]: wrap }))(lodash); Object.keys(mixin);",
     ],
     [
       "gives an object another prototype",
@@ -534,6 +485,42 @@ describe("events on global objects without type information", () => {
     ]);
   });
 
+  it.each([
+    [
+      "sets members under keys from a loop",
+      "for (const key in mixin) document.body[key] = mixin[key];",
+    ],
+    [
+      "sets members of an object that it gets",
+      "export const extend = (target, mixin) => { for (const key in mixin) target[key] = mixin[key]; };",
+    ],
+    [
+      "keeps handlers by name",
+      "class Bus { on(type, handler) { this.handlers[type] = handler; } }",
+    ],
+    ["sets a member by a changing key", "let key = 0; key = name; document.body[key] = wrap(key);"],
+    [
+      "gives a member a function if it has none",
+      "export const set = (target, name) => { target[name] ??= wrap; };",
+    ],
+    ["sets a member with `Reflect.set`", "Reflect.set(document.body, name, wrap);"],
+    [
+      "defines a member under a key that it gets",
+      "Reflect.defineProperty(document.body, name, { value: wrap });",
+    ],
+    [
+      "copies the members of an object that it gets",
+      "Object.assign(document.body, { id: 'page', ...mixin });",
+    ],
+    ["copies the members of a list of objects", "Object.assign(document.body, ...mixins);"],
+    ["passes on a function that copies members", "mixins.reduce(Object.assign, document.body);"],
+  ])("reports a listener if the file %s", async (_name, code) => {
+    const [listener] = uses;
+    expect(await lintWithoutTypes(pageLifecycle, freezeEvent, `${code} ${listener}`)).toEqual([
+      pageLifecycle,
+    ]);
+  });
+
   it("ignores a listener on an object that gets another prototype through `__proto__`", async () => {
     const code = `document.body.__proto__ = stub; ${uses[0]}`;
     const features = await lintWithoutTypes(pageLifecycle, freezeEvent, code);
@@ -542,9 +529,10 @@ describe("events on global objects without type information", () => {
 
   it.each([
     [[], "Object.defineProperty(document, 'onfreeze', { writable: true });"],
-    [[], "Object.defineProperties(document, descriptors);"],
     [[], "Object.setPrototypeOf(document, stub);"],
     [[], "const page = new Proxy(document, { set: () => true });"],
+    // The file does not show which members these define.
+    [[pageLifecycle], "Object.defineProperties(document, descriptors);"],
     // These run the setter of the platform.
     [[pageLifecycle], "Object.assign(document, handlers);"],
     [[pageLifecycle], "for (const name in handlers) document['on' + name] = handlers[name];"],

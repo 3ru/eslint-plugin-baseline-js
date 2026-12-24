@@ -466,9 +466,10 @@ export const examples: Example[] = [
     "'scrollend'",
   ],
   [
-    "silent",
+    "report",
     "scrollend",
     "declare const send: (event: Event) => void; const copy = (event: Event) => { const Kind = event.constructor as typeof Event; send(new Kind(event.type)); }; document.addEventListener('scrollend', () => {});",
+    "'scrollend'",
   ],
   [
     "silent",
@@ -498,9 +499,10 @@ export const examples: Example[] = [
     "'scrollend'",
   ],
   [
-    "silent",
+    "report",
     "scrollend",
     "declare const target: any, key: string, own: () => void; target[key] = own; document.body.addEventListener('scrollend', () => {});",
+    "'scrollend'",
   ],
   [
     "report",
@@ -509,14 +511,44 @@ export const examples: Example[] = [
     "'scrollend'",
   ],
   [
-    "silent",
+    "report",
     "scrollend",
     "declare const methods: Record<string, Function>; Object.assign(document.body, methods); document.body.addEventListener('scrollend', () => {});",
+    "'scrollend'",
+  ],
+  [
+    "report",
+    "scrollend",
+    "class Bus { handlers: Record<string, () => void> = {}; on(type: string, run: () => void) { this.handlers[type] = run; } } document.body.addEventListener('scrollend', () => {});",
+    "'scrollend'",
+  ],
+  [
+    "report",
+    "scrollend",
+    "const emit = (type: string) => document.body.dispatchEvent(new CustomEvent(type)); document.body.addEventListener('scrollend', () => {});",
+    "'scrollend'",
+  ],
+  [
+    "report",
+    "scrollend",
+    "class Feed extends EventTarget { emit(type: string) { this.dispatchEvent(new Event(type)); } } document.body.addEventListener('scrollend', () => {});",
+    "'scrollend'",
   ],
   [
     "silent",
     "scrollend",
+    "declare const methods: Pick<EventTarget, 'addEventListener'>; Object.assign(document.body, methods); document.body.addEventListener('scrollend', () => {});",
+  ],
+  [
+    "silent",
+    "scrollend",
+    "declare const kind: string, own: () => void; (document.body as any)['add' + kind] = own; document.body.addEventListener('scrollend', () => {});",
+  ],
+  [
+    "report",
+    "scrollend",
     "declare const actions: Record<string, () => void>, key: string; actions[key] = () => {}; document.body.addEventListener('scrollend', () => {});",
+    "'scrollend'",
   ],
   [
     "silent",
@@ -577,14 +609,16 @@ export const examples: Example[] = [
     "'scrollend'",
   ],
   [
-    "silent",
+    "report",
     "scrollend",
     "declare const stubs: PropertyDescriptorMap; Object.defineProperties(document.body, stubs); document.body.addEventListener('scrollend', () => {});",
+    "'scrollend'",
   ],
   [
-    "silent",
+    "report",
     "scrollend",
     "declare const stubs: Record<string, () => void>; Object.defineProperties(window, Object.getOwnPropertyDescriptors(stubs)); document.body.addEventListener('scrollend', () => {});",
+    "'scrollend'",
   ],
   [
     "report",

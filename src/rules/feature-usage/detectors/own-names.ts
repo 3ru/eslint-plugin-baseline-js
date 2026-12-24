@@ -9,6 +9,8 @@ export interface OwnNames {
   fixedString(node: Node | undefined): string | null;
   /** Whether an expression can stand for a name. The ends of a sum or a template can rule it out. */
   canBe(node: Node, name: string): boolean;
+  /** Whether an expression spells a name, or one end of it in a sum or a template. */
+  shows(node: Node, name: string): boolean;
   /** The strings that can be a name and have a text as one of their parts. */
   spellingsOf(name: string, part?: string): readonly Child[];
   /** The places that need the value at a node, also through the constants that hold it. */
@@ -127,6 +129,13 @@ export function createOwnNames(index: SourceIndex): OwnNames {
     return name.startsWith(endOf(node, "left")) && name.endsWith(endOf(node, "right"));
   }
 
+  function shows(node: Node, name: string): boolean {
+    if (isNumber(node)) return false;
+    const left = endOf(node, "left");
+    const right = endOf(node, "right");
+    return (left !== "" || right !== "") && name.startsWith(left) && name.endsWith(right);
+  }
+
   function usesOf(node: Child): readonly Child[] {
     const uses = new Set([wrapped(node)]);
     for (const use of uses) {
@@ -143,6 +152,7 @@ export function createOwnNames(index: SourceIndex): OwnNames {
   return {
     fixedString,
     canBe,
+    shows,
     spellingsOf: (name, part = name) => [
       ...new Set((strings().get(part) ?? []).map(wholeOf).filter((it) => canBe(it, name))),
     ],

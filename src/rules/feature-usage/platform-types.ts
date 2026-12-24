@@ -71,11 +71,10 @@ export interface PlatformTypes {
    * Without a member, any part that the program declares counts.
    */
   interfacesOf(branch: ts.Type, prop?: string): readonly string[];
-  /**
-   * Whether a value of a type can have a member, or a map of descriptors can define it. A type that
-   * names no member says nothing.
-   */
-  mayHave(type: ts.Type | undefined, prop: string, values?: "descriptors"): boolean;
+  /** Whether a value of a type can have a member. A type that names no member says nothing. */
+  mayHave(type: ts.Type | undefined, prop: string): boolean;
+  /** Whether a type names a member. An open type such as `any` and an index signature name none. */
+  declares(type: ts.Type | undefined, prop: string): boolean;
 }
 
 type Chain = readonly (ts.Symbol | undefined)[];
@@ -122,6 +121,7 @@ export const noTypes: PlatformTypes = {
   prototypeChain: () => [],
   interfacesOf: () => [],
   mayHave: () => true,
+  declares: () => false,
 };
 
 /** What the declared types of a file say. Answers about types are shared by the whole program. */
@@ -429,16 +429,13 @@ export function createPlatformTypes(services: TypedParserServices, ast: Node): P
       );
       return isProgramType ? [] : [...libraryAncestry(branch).values()].map(interfaceName);
     },
-    mayHave: (type, prop, values) =>
+    declares: (type, prop) => !!type && branches(type).some((branch) => !!propertyOf(branch, prop)),
+    mayHave: (type, prop) =>
       !type ||
       branches(type).some((branch) => {
         if (propertyOf(branch, prop) || isOpen(branch)) return true;
         const value = branch.getStringIndexType();
-        const needed = values ? ["get", "value"] : ["call"];
-        return (
-          !!value &&
-          branches(value).some((it) => isOpen(it) || needed.some((name) => propertyOf(it, name)))
-        );
+        return !!value && branches(value).some((it) => isOpen(it) || !!propertyOf(it, "call"));
       }),
   };
 }

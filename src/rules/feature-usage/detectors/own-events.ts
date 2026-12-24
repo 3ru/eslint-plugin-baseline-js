@@ -1,4 +1,4 @@
-import type { NewExpression, Node } from "estree";
+import type { Node } from "estree";
 import { getGlobalPath, getStaticMemberName, getValueSource } from "../../../util/ast";
 import { memoize, once } from "../memoize";
 import { type Child, type SourceIndex, wrapped } from "../source-index";
@@ -7,10 +7,11 @@ import { callAt, type OwnNames } from "./own-names";
 
 /**
  * The events and the elements of the program. It can send an event from any place to any object, so
- * each answer is about the whole file. An unclear case counts as the program's.
+ * each answer is about the whole file. A type that the file does not show is not taken for the
+ * event's.
  */
 export interface OwnEvents {
-  /** Whether the file can send an event of a type. */
+  /** Whether the file shows that it can send an event of a type. */
   canSend(type: string): boolean;
   /** Whether an object can be a custom element that the file asks for by its name. */
   mayBeCustomElement(expression: Node): boolean;
@@ -36,7 +37,7 @@ function namesCustomElement(selector: string): boolean {
 
 export function createOwnEvents(
   index: SourceIndex,
-  { fixedString, spellingsOf, usesOf }: OwnNames,
+  { fixedString, shows, spellingsOf, usesOf }: OwnNames,
   members: Pick<MemberResolver, "mayHave" | "nearestInterfaces">,
 ): OwnEvents {
   const { sourceCode } = index;
@@ -61,27 +62,6 @@ export function createOwnEvents(
     return spellingsOf(type).some((it) => !isKey(it) && !usesOf(it).every(isHeard));
   }
 
-  /** Whether the file does not show the type of an event that it makes. */
-  function isUnnamed({ arguments: [type] }: NewExpression): boolean {
-    return type?.type !== "ObjectExpression" && fixedString(type) === null;
-  }
-
-  /** Whether a use of `dispatchEvent` shows the type of the event. */
-  function showsType(use: Child): boolean {
-    const argument = callAt(use)?.arguments[0];
-    const event = argument && getValueSource(argument, sourceCode);
-    if (event?.type !== "NewExpression" || !getGlobalPath(event.callee, sourceCode)) return false;
-    return !isUnnamed(event);
-  }
-
-  /** Whether a use of an event constructor can make an event of a type that the file does not show. */
-  function makesAnyType(use: Child): boolean {
-    const { parent } = use;
-    if (parent.type === "NewExpression" && parent.callee === use) return isUnnamed(parent);
-    // Other code can make events with a constructor that it gets.
-    return parent.type !== "MemberExpression";
-  }
-
   /** Whether the member or the global at a site can be an event constructor. */
   function mayConstructEvent(site: Child): boolean {
     if (site.type !== "MemberExpression")
@@ -89,23 +69,27 @@ export function createOwnEvents(
     return index.keyOf(site) !== "constructor" || members.mayHave(site.object, "preventDefault");
   }
 
-  /** Whether the file makes or dispatches an event of a type that it does not show. */
-  const sendsAnyType = once(() => {
-    const words = new Set(sourceCode.ast.tokens.map(({ value }) => value.replace(/["'`]/g, "")));
-    const sitesLike = (pattern: RegExp) =>
-      [...words].filter((word) => pattern.test(word)).flatMap(index.sitesOf);
+  const words = once(
+    () => new Set(sourceCode.ast.tokens.map(({ value }) => value.replace(/["'`]/g, ""))),
+  );
+
+  /** The uses of the members and globals whose name fits a pattern. */
+  function usesLike(pattern: RegExp, counts: (site: Child) => boolean = () => true) {
+    return [...words()]
+      .filter((word) => pattern.test(word))
+      .flatMap(index.sitesOf)
+      .filter(counts)
+      .flatMap(usesOf);
+  }
+
+  /** Whether the file makes an event whose type spells the name, or one end of it. */
+  const makesLike = memoize((type: string) => {
+    const isLike = (given: Node | undefined) => !!given && shows(given, type);
     return (
-      index
-        .sitesOf("dispatchEvent")
-        .flatMap(usesOf)
-        .some((use) => !showsType(use)) ||
-      sitesLike(/^init\w*Event$/)
-        .flatMap(usesOf)
-        .some((use) => fixedString(callAt(use)?.arguments[0]) === null) ||
-      sitesLike(/^(?:constructor|(?:[A-Z]\w*)?Event)$/)
-        .filter(mayConstructEvent)
-        .flatMap(usesOf)
-        .some(makesAnyType)
+      usesLike(/^init\w*Event$/).some((use) => isLike(callAt(use)?.arguments[0])) ||
+      usesLike(/^(?:constructor|(?:[A-Z]\w*)?Event)$/, mayConstructEvent).some(
+        ({ parent }) => parent.type === "NewExpression" && isLike(parent.arguments[0]),
+      )
     );
   });
 
@@ -126,7 +110,7 @@ export function createOwnEvents(
   });
 
   return {
-    canSend: memoize((type) => isGiven(type) || sendsAnyType()),
+    canSend: memoize((type) => isGiven(type) || makesLike(type)),
     mayBeCustomElement: (expression) =>
       customInterfaces().size > 0 &&
       [expression, getValueSource(expression, sourceCode)].some((node) => {
