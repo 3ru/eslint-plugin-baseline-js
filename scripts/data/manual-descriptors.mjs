@@ -3,10 +3,45 @@
 /** @type {GeneratedDescriptor[]} */
 export const manualApi = [
   {
+    featureId: "customized-built-in-elements",
+    kind: "callMemberWithArgs",
+    iface: "CustomElementRegistry",
+    globals: ["customElements"],
+    prop: "define",
+    objectArg: {
+      index: 2,
+      nameKeys: ["extends"],
+    },
+    compatKey: "api.CustomElementRegistry.builtin_element_support",
+  },
+  {
+    featureId: "customized-built-in-elements",
+    kind: "callMemberWithArgs",
+    iface: "Document",
+    globals: ["document"],
+    prop: "createElement",
+    objectArg: {
+      index: 1,
+      nameKeys: ["is"],
+    },
+    compatKey: "api.CustomElementRegistry.builtin_element_support",
+  },
+  {
+    featureId: "customized-built-in-elements",
+    kind: "callMemberWithArgs",
+    iface: "Document",
+    globals: ["document"],
+    prop: "createElementNS",
+    objectArg: {
+      index: 2,
+      nameKeys: ["is"],
+    },
+    compatKey: "api.CustomElementRegistry.builtin_element_support",
+  },
+  {
     featureId: "canvas-2d-alpha",
     kind: "callMemberWithArgs",
     iface: "HTMLCanvasElement",
-    typedOnly: true,
     prop: "getContext",
     stringArg: {
       index: 0,
@@ -22,7 +57,6 @@ export const manualApi = [
     featureId: "canvas-2d-desynchronized",
     kind: "callMemberWithArgs",
     iface: "HTMLCanvasElement",
-    typedOnly: true,
     prop: "getContext",
     stringArg: {
       index: 0,
@@ -38,7 +72,6 @@ export const manualApi = [
     featureId: "canvas-2d-willreadfrequently",
     kind: "callMemberWithArgs",
     iface: "HTMLCanvasElement",
-    typedOnly: true,
     prop: "getContext",
     stringArg: {
       index: 0,
@@ -54,7 +87,6 @@ export const manualApi = [
     featureId: "canvas-2d-color-management",
     kind: "callMemberWithArgs",
     iface: "HTMLCanvasElement",
-    typedOnly: true,
     prop: "getContext",
     stringArg: {
       index: 0,
@@ -75,7 +107,6 @@ export const manualApi = [
     featureId: "webgl-desynchronized",
     kind: "callMemberWithArgs",
     iface: "HTMLCanvasElement",
-    typedOnly: true,
     prop: "getContext",
     stringArg: {
       index: 0,
@@ -91,7 +122,6 @@ export const manualApi = [
     featureId: "webgl2-desynchronized",
     kind: "callMemberWithArgs",
     iface: "HTMLCanvasElement",
-    typedOnly: true,
     prop: "getContext",
     stringArg: {
       index: 0,
@@ -147,7 +177,6 @@ export const manualApi = [
     featureId: "ext-srgb",
     kind: "callMemberWithArgs",
     iface: "WebGLRenderingContextBase",
-    typedOnly: true,
     prop: "getExtension",
     stringArg: {
       index: 0,
@@ -159,7 +188,6 @@ export const manualApi = [
     featureId: "ext-srgb",
     kind: "callMemberWithArgs",
     iface: "WebGLRenderingContextBase",
-    typedOnly: true,
     prop: "includes",
     stringArg: {
       index: 0,
@@ -172,315 +200,191 @@ export const manualApi = [
   },
 ];
 
-/** @type {GeneratedDescriptor[]} */
+/**
+ * Built-ins that TypeScript's library does not declare, and options whose key does not name the
+ * property.
+ *
+ * @type {GeneratedDescriptor[]}
+ */
 export const manualJsbi = [
   {
-    featureId: "error-cause",
-    kind: "newWithOptions",
-    name: "Error",
-    objectArg: {
-      index: 1,
-      hasKeys: ["cause"],
-    },
-    compatKey: "javascript.builtins.Error.Error.options_cause_parameter",
-  },
-  {
-    featureId: "error-cause",
-    kind: "newWithOptions",
-    name: "AggregateError",
-    objectArg: {
-      index: 2,
-      hasKeys: ["cause"],
-    },
-    compatKey: "javascript.builtins.Error.Error.options_cause_parameter",
-  },
-  {
-    featureId: "explicit-resource-management",
-    kind: "newIdent",
-    name: "DisposableStack",
-    compatKey: "javascript.builtins.DisposableStack.DisposableStack",
-  },
-  {
-    featureId: "explicit-resource-management",
-    kind: "newIdent",
-    name: "AsyncDisposableStack",
-    compatKey: "javascript.builtins.AsyncDisposableStack.AsyncDisposableStack",
-  },
-  {
-    featureId: "explicit-resource-management",
-    kind: "newIdent",
-    name: "SuppressedError",
-    compatKey: "javascript.builtins.SuppressedError.SuppressedError",
-  },
-  {
-    featureId: "explicit-resource-management",
-    kind: "staticMember",
-    base: "Symbol",
-    prop: "dispose",
-    compatKey: "javascript.builtins.Symbol.dispose",
-  },
-  {
-    featureId: "explicit-resource-management",
-    kind: "staticMember",
-    base: "Symbol",
-    prop: "asyncDispose",
-    compatKey: "javascript.builtins.Symbol.asyncDispose",
-  },
-  {
-    featureId: "is-error",
-    kind: "callStatic",
-    base: "Error",
-    prop: "isError",
-    compatKey: "javascript.builtins.Error.isError",
-  },
-  {
-    featureId: "resizable-buffers",
-    kind: "newWithOptions",
-    name: "ArrayBuffer",
-    objectArg: {
-      index: 1,
-      knownDefinedKeys: ["maxByteLength"],
-    },
-    compatKey: "javascript.builtins.ArrayBuffer.ArrayBuffer.maxByteLength_option",
-  },
-  {
-    featureId: "resizable-buffers",
-    kind: "newWithOptions",
-    name: "SharedArrayBuffer",
-    objectArg: {
-      index: 1,
-      knownDefinedKeys: ["maxByteLength"],
-    },
-    typedOnly: true,
-    compatKey: "javascript.builtins.SharedArrayBuffer.SharedArrayBuffer.maxByteLength_option",
-  },
-  {
-    featureId: "uint8array-base64-hex",
-    kind: "callStatic",
-    base: "Uint8Array",
-    prop: "fromBase64",
-    compatKey: "javascript.builtins.Uint8Array.fromBase64",
-  },
-  {
-    featureId: "uint8array-base64-hex",
-    kind: "callStatic",
-    base: "Uint8Array",
-    prop: "fromHex",
-    compatKey: "javascript.builtins.Uint8Array.fromHex",
-  },
-  {
-    featureId: "uint8array-base64-hex",
+    featureId: "date-get-year-set-year",
+    compatKey: "javascript.builtins.Date.getYear",
     kind: "instanceMember",
-    iface: "Uint8Array",
-    prop: "toBase64",
-    compatKey: "javascript.builtins.Uint8Array.toBase64",
+    iface: "Date",
+    prop: "getYear",
   },
   {
-    featureId: "uint8array-base64-hex",
+    featureId: "date-get-year-set-year",
+    compatKey: "javascript.builtins.Date.setYear",
     kind: "instanceMember",
-    iface: "Uint8Array",
-    prop: "toHex",
-    compatKey: "javascript.builtins.Uint8Array.toHex",
+    iface: "Date",
+    prop: "setYear",
   },
   {
-    featureId: "uint8array-base64-hex",
+    featureId: "date-to-gmt-string",
+    compatKey: "javascript.builtins.Date.toGMTString",
     kind: "instanceMember",
-    iface: "Uint8Array",
-    prop: "setFromBase64",
-    compatKey: "javascript.builtins.Uint8Array.setFromBase64",
+    iface: "Date",
+    prop: "toGMTString",
   },
   {
-    featureId: "uint8array-base64-hex",
-    kind: "instanceMember",
-    iface: "Uint8Array",
-    prop: "setFromHex",
-    compatKey: "javascript.builtins.Uint8Array.setFromHex",
-  },
-  {
-    featureId: "weak-references",
-    kind: "newIdent",
-    name: "WeakRef",
-    compatKey: "javascript.builtins.WeakRef.WeakRef",
-  },
-  {
-    featureId: "weak-references",
-    kind: "newIdent",
-    name: "FinalizationRegistry",
-    compatKey: "javascript.builtins.FinalizationRegistry.FinalizationRegistry",
-  },
-  {
-    featureId: "float16array",
-    kind: "newIdent",
-    name: "Float16Array",
-    compatKey: "javascript.builtins.Float16Array.Float16Array",
-  },
-  {
-    featureId: "intl-locale-info",
-    kind: "instanceMember",
-    iface: "Locale",
-    prop: "getCalendars",
-    compatKey: "javascript.builtins.Intl.Locale.getCalendars",
-  },
-  {
-    featureId: "intl-locale-info",
-    kind: "instanceMember",
-    iface: "Locale",
-    prop: "getCollations",
-    compatKey: "javascript.builtins.Intl.Locale.getCollations",
-  },
-  {
-    featureId: "intl-locale-info",
-    kind: "instanceMember",
-    iface: "Locale",
-    prop: "getHourCycles",
-    compatKey: "javascript.builtins.Intl.Locale.getHourCycles",
-  },
-  {
-    featureId: "intl-locale-info",
-    kind: "instanceMember",
-    iface: "Locale",
-    prop: "getNumberingSystems",
-    compatKey: "javascript.builtins.Intl.Locale.getNumberingSystems",
-  },
-  {
-    featureId: "intl-locale-info",
-    kind: "instanceMember",
-    iface: "Locale",
-    prop: "getTextInfo",
-    compatKey: "javascript.builtins.Intl.Locale.getTextInfo",
-  },
-  {
-    featureId: "intl-locale-info",
-    kind: "instanceMember",
-    iface: "Locale",
-    prop: "getTimeZones",
-    compatKey: "javascript.builtins.Intl.Locale.getTimeZones",
-  },
-  {
-    featureId: "intl-locale-info",
-    kind: "instanceMember",
-    iface: "Locale",
-    prop: "getWeekInfo",
-    compatKey: "javascript.builtins.Intl.Locale.getWeekInfo",
-  },
-  {
-    featureId: "iterator-methods",
+    featureId: "iterator-includes",
+    compatKey: "javascript.builtins.Iterator.includes",
     kind: "instanceMember",
     iface: "Iterator",
-    prop: "map",
-    compatKey: "javascript.builtins.Iterator.map",
+    prop: "includes",
   },
   {
-    featureId: "iterator-methods",
+    featureId: "iterator-join",
+    compatKey: "javascript.builtins.Iterator.join",
     kind: "instanceMember",
     iface: "Iterator",
-    prop: "filter",
-    compatKey: "javascript.builtins.Iterator.filter",
+    prop: "join",
   },
   {
-    featureId: "iterator-methods",
+    featureId: "intl-plural-rules",
+    compatKey: "javascript.builtins.Intl.PluralRules.selectRange",
     kind: "instanceMember",
-    iface: "Iterator",
-    prop: "take",
-    compatKey: "javascript.builtins.Iterator.take",
-  },
-  {
-    featureId: "iterator-methods",
-    kind: "instanceMember",
-    iface: "Iterator",
-    prop: "drop",
-    compatKey: "javascript.builtins.Iterator.drop",
-  },
-  {
-    featureId: "iterator-methods",
-    kind: "instanceMember",
-    iface: "Iterator",
-    prop: "flatMap",
-    compatKey: "javascript.builtins.Iterator.flatMap",
-  },
-  {
-    featureId: "iterator-methods",
-    kind: "instanceMember",
-    iface: "Iterator",
-    prop: "reduce",
-    compatKey: "javascript.builtins.Iterator.reduce",
-  },
-  {
-    featureId: "iterator-methods",
-    kind: "instanceMember",
-    iface: "Iterator",
-    prop: "toArray",
-    compatKey: "javascript.builtins.Iterator.toArray",
-  },
-  {
-    featureId: "iterator-methods",
-    kind: "callStatic",
-    base: "Iterator",
-    prop: "from",
-    compatKey: "javascript.builtins.Iterator.from",
+    iface: "PluralRules",
+    prop: "selectRange",
   },
   {
     featureId: "iterator-concat",
+    compatKey: "javascript.builtins.Iterator.concat",
     kind: "callStatic",
     base: "Iterator",
     prop: "concat",
-    compatKey: "javascript.builtins.Iterator.concat",
+  },
+  {
+    featureId: "iterator-zip-zipkeyed",
+    compatKey: "javascript.builtins.Iterator.zip",
+    kind: "callStatic",
+    base: "Iterator",
+    prop: "zip",
+  },
+  {
+    featureId: "iterator-zip-zipkeyed",
+    compatKey: "javascript.builtins.Iterator.zipKeyed",
+    kind: "callStatic",
+    base: "Iterator",
+    prop: "zipKeyed",
+  },
+  {
+    featureId: "json-raw",
+    compatKey: "javascript.builtins.JSON.isRawJSON",
+    kind: "callStatic",
+    base: "JSON",
+    prop: "isRawJSON",
+  },
+  {
+    featureId: "json-raw",
+    compatKey: "javascript.builtins.JSON.rawJSON",
+    kind: "callStatic",
+    base: "JSON",
+    prop: "rawJSON",
+  },
+  // The inherited key `TypedArray.from` is older than this constructor.
+  {
+    featureId: "float16array",
+    compatKey: "javascript.builtins.Float16Array",
+    kind: "callStatic",
+    base: "Float16Array",
+    prop: "from",
+  },
+  {
+    featureId: "float16array",
+    compatKey: "javascript.builtins.Float16Array",
+    kind: "callStatic",
+    base: "Float16Array",
+    prop: "of",
+  },
+  {
+    featureId: "error-cause",
+    compatKey: "javascript.builtins.Error.Error.options_cause_parameter",
+    kind: "newWithOptions",
+    name: "AggregateError",
+    objectArg: { index: 2, keyValues: [{ key: "cause" }] },
+  },
+  {
+    featureId: "intl",
+    compatKey:
+      "javascript.builtins.Intl.DateTimeFormat.DateTimeFormat.options_parameter.options_timeZoneName_parameter.extended_values",
+    kind: "newWithOptions",
+    name: "Intl.DateTimeFormat",
+    objectArg: {
+      index: 1,
+      keyValues: [
+        {
+          key: "timeZoneName",
+          values: ["shortOffset", "longOffset", "shortGeneric", "longGeneric"],
+        },
+      ],
+    },
+  },
+  {
+    featureId: "intl",
+    compatKey:
+      "javascript.builtins.Intl.NumberFormat.NumberFormat.options_parameter.options_signDisplay_parameter.negative",
+    kind: "newWithOptions",
+    name: "Intl.NumberFormat",
+    objectArg: { index: 1, keyValues: [{ key: "signDisplay", values: ["negative"] }] },
+  },
+  {
+    featureId: "intl",
+    compatKey:
+      "javascript.builtins.Intl.NumberFormat.NumberFormat.options_parameter.options_useGrouping_parameter.string_values",
+    kind: "newWithOptions",
+    name: "Intl.NumberFormat",
+    objectArg: {
+      index: 1,
+      keyValues: [{ key: "useGrouping", values: ["always", "auto", "min2"] }],
+    },
+  },
+  {
+    featureId: "intl",
+    compatKey: "javascript.builtins.Date.toLocaleString.iana_time_zone_names",
+    kind: "callMemberWithArgs",
+    iface: "Date",
+    prop: "toLocaleString",
+    objectArg: { index: 1, hasKeys: ["timeZone"] },
+  },
+  {
+    featureId: "intl",
+    compatKey: "javascript.builtins.Date.toLocaleDateString.iana_time_zone_names",
+    kind: "callMemberWithArgs",
+    iface: "Date",
+    prop: "toLocaleDateString",
+    objectArg: { index: 1, hasKeys: ["timeZone"] },
+  },
+  {
+    featureId: "intl",
+    compatKey: "javascript.builtins.Date.toLocaleTimeString.iana_time_zone_names",
+    kind: "callMemberWithArgs",
+    iface: "Date",
+    prop: "toLocaleTimeString",
+    objectArg: { index: 1, hasKeys: ["timeZone"] },
+  },
+  {
+    featureId: "proxy-reflect",
+    compatKey: "javascript.builtins.Proxy.handler.getPrototypeOf",
+    kind: "newWithOptions",
+    name: "Proxy",
+    objectArg: { index: 1, hasKeys: ["getPrototypeOf"] },
+  },
+  {
+    featureId: "resizable-buffers",
+    compatKey: "javascript.builtins.ArrayBuffer.ArrayBuffer.maxByteLength_option",
+    kind: "newWithOptions",
+    name: "ArrayBuffer",
+    objectArg: { index: 1, knownDefinedKeys: ["maxByteLength"] },
+  },
+  {
+    featureId: "resizable-buffers",
+    compatKey: "javascript.builtins.SharedArrayBuffer.SharedArrayBuffer.maxByteLength_option",
+    kind: "newWithOptions",
+    name: "SharedArrayBuffer",
+    objectArg: { index: 1, knownDefinedKeys: ["maxByteLength"] },
+    typedOnly: true,
   },
 ];
-
-for (const prop of ["forEach", "some", "every", "find"]) {
-  manualJsbi.push({
-    featureId: "iterator-methods",
-    kind: "instanceMember",
-    iface: "Iterator",
-    prop,
-    compatKey: `javascript.builtins.Iterator.${prop}`,
-  });
-}
-
-const TYPED_ARRAY_IFACES = [
-  "Int8Array",
-  "Uint8Array",
-  "Uint8ClampedArray",
-  "Int16Array",
-  "Uint16Array",
-  "Int32Array",
-  "Uint32Array",
-  "Float32Array",
-  "Float64Array",
-  "BigInt64Array",
-  "BigUint64Array",
-];
-for (const iface of TYPED_ARRAY_IFACES) {
-  for (const prop of ["entries", "keys", "values"]) {
-    manualJsbi.push({
-      featureId: "typed-array-iterators",
-      kind: "instanceMember",
-      iface,
-      prop,
-      compatKey: `javascript.builtins.TypedArray.${prop}`,
-    });
-  }
-}
-const TYPED_ITER_METHODS = [
-  "every",
-  "some",
-  "forEach",
-  "map",
-  "filter",
-  "reduce",
-  "reduceRight",
-  "indexOf",
-  "lastIndexOf",
-];
-for (const iface of TYPED_ARRAY_IFACES) {
-  for (const prop of TYPED_ITER_METHODS) {
-    manualJsbi.push({
-      featureId: "typed-array-iteration-methods",
-      kind: "instanceMember",
-      iface,
-      prop,
-      compatKey: `javascript.builtins.TypedArray.${prop}`,
-    });
-  }
-}

@@ -1,5 +1,11 @@
+import { promises as fs } from "node:fs";
 import { expect, it } from "vitest";
-import { lintTypedCopyDiagnostics as diagnostics } from "./utils/typed-copy-diagnostics";
+import { reportingPolicyFor } from "./utils/policy";
+import {
+  lintTypedCopyDiagnostics as diagnostics,
+  inertStatements,
+} from "./utils/typed-copy-diagnostics";
+import { createTypedFixture, lintTypedFixture } from "./utils/typed-fixture";
 
 it("reports getHTML only after a reassignment restores the native method", async () => {
   expect(
@@ -15,10 +21,12 @@ it("reports getHTML only after a reassignment restores the native method", async
   ).toEqual([[7, 13, "gethtml"]]);
 });
 
-it("reports only the native method returned through an identity function", async () => {
-  expect(
-    await diagnostics(`
-    function keep<T>(value: T) { return value; }
+it.each(inertStatements)(
+  "reports only the native method from an identity function: %s",
+  async (inert) => {
+    expect(
+      await diagnostics(`
+    function keep<T>(value: T) { return value; } ${inert}
     const preview: Element & { getHTML(): string } = keep(
       Object.assign(document.createElement("div"), { getHTML() { return "preview"; } })
     );
@@ -26,8 +34,9 @@ it("reports only the native method returned through an identity function", async
     const original = keep(document.createElement("div"));
     original.getHTML();
   `),
-  ).toEqual([[8, 14, "gethtml"]]);
-});
+    ).toEqual([[8, 14, "gethtml"]]);
+  },
+);
 
 it("reports the native method when an identity function can be replaced by eval", async () => {
   expect(
@@ -93,15 +102,15 @@ it.each([
   `,
     expected: [],
   },
-  {
-    name: "keeps local toReversed after a log",
+  ...inertStatements.map((inert) => ({
+    name: `keeps local toReversed: ${inert}`,
     source: `
-    console.log(Object.getPrototypeOf([]));
+    ${inert}
     const local: Pick<number[], "toReversed"> = { toReversed() { return [0]; } };
     Object.assign([1, 2], local).toReversed();
   `,
     expected: [],
-  },
+  })),
 ])("$name", async ({ source, expected }) => {
   expect(await diagnostics(source)).toEqual(expected);
 });
@@ -362,9 +371,9 @@ it.each([
 });
 
 it.each([
-  { name: "copy", write: 'Object.assign(bytes, { toHex() { return "local"; } });', lines: [7] },
-  { name: "direct write", write: 'bytes.toHex = () => "local";', lines: [6, 7] },
-])("reports native toHex after a $name hits its setter", async ({ write, lines }) => {
+  { name: "copy", write: 'Object.assign(bytes, { toHex() { return "local"; } });' },
+  { name: "direct write", write: 'bytes.toHex = () => "local";' },
+])("reports native toHex after a $name hits its setter", async ({ write }) => {
   expect(
     await diagnostics(`
     ${toHexAccessor}
@@ -373,7 +382,7 @@ it.each([
     ${write}
     bytes.toHex();
   `),
-  ).toEqual(lines.map((line) => [line, 11, "uint8array-base64-hex"]));
+  ).toEqual([[7, 11, "uint8array-base64-hex"]]);
 });
 
 const localToHex = '{ toHex() { return "local"; } }';
@@ -420,11 +429,11 @@ it.each([
 });
 
 it.each([
-  { name: "copy", write: assignToHex, lines: [13] },
-  { name: "direct write", write: 'bytes.toHex = () => "local";', lines: [12, 13] },
+  { name: "copy", write: assignToHex },
+  { name: "direct write", write: 'bytes.toHex = () => "local";' },
 ])(
   "reports native toHex after a $name when the getter has multiple statements",
-  async ({ write, lines }) => {
+  async ({ write }) => {
     expect(
       await diagnostics(`
     ${nativeToHex}
@@ -440,7 +449,7 @@ it.each([
     ${write}
     bytes.toHex();
   `),
-    ).toEqual(lines.map((line) => [line, 11, "uint8array-base64-hex"]));
+    ).toEqual([[13, 11, "uint8array-base64-hex"]]);
   },
 );
 
@@ -717,4 +726,23 @@ it("uses the inherited constructor after deleting a replacement", async () => {
     copy.toHex();
   `),
   ).toEqual([[10, 10, "uint8array-base64-hex"]]);
+});
+
+it("tells a new method from a call if the library is too old to declare it", async () => {
+  const fixture = await createTypedFixture(
+    `const own = new Set([1]);
+(own as any).union = () => new Set();
+(own as any).union(own);
+(new Set([1]) as any).union(own);`,
+    { target: "ES2023" },
+  );
+  try {
+    const messages = await lintTypedFixture(fixture, {
+      available: reportingPolicyFor("set-methods"),
+      includeJsBuiltins: { preset: "type-aware", only: ["set-methods"] },
+    });
+    expect(messages.map(({ line }) => line)).toEqual([4]);
+  } finally {
+    await fs.rm(fixture.root, { recursive: true, force: true });
+  }
 });

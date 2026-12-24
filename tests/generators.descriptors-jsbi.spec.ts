@@ -13,11 +13,11 @@ describe("descriptors.jsbi generation (manual JS builtins)", () => {
     const src = readDescriptorsJsbi();
     // Error(msg, { cause })
     expect(src).toMatch(
-      /(?:"featureId"|featureId):\s*"error-cause"[\s\S]*?(?:"kind"|kind):\s*"newWithOptions"[\s\S]*?(?:"name"|name):\s*"Error"[\s\S]*?(?:"index"|index):\s*1[\s\S]*?(?:"hasKeys"|hasKeys):\s*\[\s*"cause"\s*\]/,
+      /(?:"featureId"|featureId):\s*"error-cause"[\s\S]*?(?:"kind"|kind):\s*"newWithOptions"[\s\S]*?(?:"name"|name):\s*"Error"[\s\S]*?(?:"index"|index):\s*1[\s\S]*?(?:"key"|key):\s*"cause"/,
     );
     // AggregateError(errors, msg, { cause })
     expect(src).toMatch(
-      /(?:"featureId"|featureId):\s*"error-cause"[\s\S]*?(?:"kind"|kind):\s*"newWithOptions"[\s\S]*?(?:"name"|name):\s*"AggregateError"[\s\S]*?(?:"index"|index):\s*2[\s\S]*?(?:"hasKeys"|hasKeys):\s*\[\s*"cause"\s*\]/,
+      /(?:"featureId"|featureId):\s*"error-cause"[\s\S]*?(?:"kind"|kind):\s*"newWithOptions"[\s\S]*?(?:"name"|name):\s*"AggregateError"[\s\S]*?(?:"index"|index):\s*2[\s\S]*?(?:"key"|key):\s*"cause"/,
     );
   });
 

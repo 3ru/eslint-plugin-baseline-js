@@ -5,6 +5,7 @@ on:
     branches: [ main, master ]
   pull_request:
     branches: [ "**" ]
+  workflow_call:
 
 permissions:
   contents: read
@@ -37,6 +38,7 @@ jobs:
 
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     needs: [format]
     permissions:
       contents: read
@@ -74,6 +76,9 @@ jobs:
       - name: Verify descriptor ↔ compat key integrity
         run: pnpm check:descriptor-compat
 
+      - name: Verify every JavaScript compat key is detected or explained
+        run: pnpm check:mapping
+
       - name: Verify generated data is committed
         run: pnpm check:generated-data
 
@@ -87,7 +92,7 @@ jobs:
         if: matrix.backend == 'tsgo'
         run: |
           mkdir -p "$RUNNER_TEMP/tsgo"
-          pnpm --dir "$RUNNER_TEMP/tsgo" add --ignore-scripts @typescript/native@npm:typescript@7.1.0-dev.20261202.1
+          pnpm --dir "$RUNNER_TEMP/tsgo" add --ignore-scripts @typescript/native@npm:typescript@7.1.2
           echo "NODE_PATH=$RUNNER_TEMP/tsgo/node_modules" >> "$GITHUB_ENV"
 
       - name: Run tests

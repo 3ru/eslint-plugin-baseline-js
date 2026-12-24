@@ -61,6 +61,35 @@ const fixtures = [
     expected: ["check-visibility", "check-visibility", "check-visibility"],
   },
   {
+    name: "variables whose initializers lead back to them",
+    code: `
+      var own: Element = own!;
+      own.checkVisibility();
+      own.isConnected;
+      var first: Element = second!;
+      var second: Element = first;
+      first.checkVisibility();
+      second.checkVisibility();
+      first.isConnected;
+      var entry = second;
+      entry.checkVisibility();
+      entry.isConnected;
+      interface Panel { isConnected: boolean; checkVisibility(): boolean; }
+      var panel: Panel = panel!;
+      panel.checkVisibility();
+      panel.isConnected;
+    `,
+    expected: [
+      "check-visibility",
+      "shadow-dom",
+      "check-visibility",
+      "check-visibility",
+      "shadow-dom",
+      "check-visibility",
+      "shadow-dom",
+    ],
+  },
+  {
     name: "unrelated receivers and shadowed names",
     code: `
       declare const arbitrary: any;
@@ -105,6 +134,7 @@ describe("typed Web API receivers", () => {
             preset: "type-aware",
             only: ["check-visibility", "shadow-dom"],
           },
+          ignoreFeatures: ["object-object"],
           includeJsBuiltins: false,
         });
         expect(messages.some((message) => message.fatal)).toBe(false);

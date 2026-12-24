@@ -8,35 +8,110 @@ Start with the checks below. If you still need help, open a
 
 ## Can I use TypeScript 7?
 
-The plugin supports TypeScript 6 for typed linting. TypeScript 7.0 lacks the compiler API that `@typescript-eslint/parser` needs.
-If you compile with 7.0, use [Microsoft's side-by-side setup](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/#running-side-by-side-with-typescript-6.0) so the parser can load TypeScript 6 as `typescript`.
+Yes, with TypeScript 6 installed beside it. The parser loads the package named `typescript` and stops if that package is version 7:
 
-<details>
-<summary>Try the experimental tsgo backend with a TypeScript 7.1 nightly</summary>
+```text title="ESLint output" noCopy
+Error: typescript-eslint does not support TS 7.0.
+```
 
-Start with the [TypeScript example](/docs/examples#typescript). Keep `typescript@^6` and install a TypeScript 7.1 nightly under the name `@typescript/native`.
-Both versions provide `tsc`, so the install can change which compiler runs. To run TypeScript 6 explicitly, use `node node_modules/typescript/bin/tsc`.
+Install TypeScript 6 as `typescript` and TypeScript 7 as `@typescript/native`. [Microsoft recommends the same two aliases](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/#running-side-by-side-with-typescript-60).
 
 ```bash tab="pnpm" tab-group="package-manager"
-pnpm add -D --save-exact @typescript-eslint/parser@8.75.0 @typescript/native@npm:typescript@7.1.0-dev.20261202.1
+pnpm add -D eslint eslint-plugin-baseline-js @typescript-eslint/parser typescript@npm:@typescript/typescript6 @typescript/native@npm:typescript@^7.1.2
 ```
 
 ```bash tab="npm"
-npm install -D --save-exact @typescript-eslint/parser@8.75.0 @typescript/native@npm:typescript@7.1.0-dev.20261202.1
+npm install -D eslint eslint-plugin-baseline-js @typescript-eslint/parser typescript@npm:@typescript/typescript6 @typescript/native@npm:typescript@^7.1.2
 ```
 
-pnpm 10 can warn about the optional `@typescript/native` peer dependency with this alias.
+```bash tab="yarn"
+yarn add -D eslint eslint-plugin-baseline-js @typescript-eslint/parser typescript@npm:@typescript/typescript6 @typescript/native@npm:typescript@^7.1.2
+```
 
-In `eslint.config.mjs`, replace `projectService: true` with `projectService: { EXPERIMENTAL_backend: 'tsgo' }`.
-The parser's [experimental backend](https://typescript-eslint.io/packages/parser/#experimental-tsgo-backend) does not support `parserOptions.project` or `parserOptions.programs`.
+```bash tab="bun"
+bun add -D eslint eslint-plugin-baseline-js @typescript-eslint/parser typescript@npm:@typescript/typescript6 @typescript/native@npm:typescript@^7.1.2
+```
+
+The `tsc` command then runs TypeScript 7, and `tsc6` runs TypeScript 6. ESLint reads types from TypeScript 6.
+Use the ESLint config from [Quick Start](/docs#add-typescript). It does not change.
+
+<details>
+<summary>Try the experimental tsgo backend</summary>
+
+ESLint can read types from TypeScript 7 instead. After the install above, replace this line in `eslint.config.mjs`:
+
+```js title="Inside parserOptions"
+projectService: true, // [!code --]
+projectService: { EXPERIMENTAL_backend: 'tsgo' }, // [!code ++]
+```
+
+The backend needs `@typescript-eslint/parser` 8.73 or later and `@typescript/native` 7.1 or later.
+It does not support `parserOptions.project` or `parserOptions.programs`. See the parser's [experimental native backends](https://typescript-eslint.io/packages/parser/#experimental-native-backends) for the other limits.
+
+pnpm 10 can warn about an unmet `@typescript/native` peer dependency with this alias. The backend still loads.
 
 </details>
 
+## Why was a file "not found by the project service"?
+
+ESLint prints this parsing error for a TypeScript file that your `tsconfig.json` does not include. Config files in the project root are a common case:
+
+```text title="ESLint output" noCopy
+Parsing error: /path/to/project/vite.config.ts was not found by the project service. Consider either including it in the tsconfig.json or including it in allowDefaultProject
+```
+
+To check the file, add it to `include`:
+
+```json title="tsconfig.json"
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "strict": true,
+    "noEmit": true
+  },
+  "include": ["src", "*.config.ts"]
+}
+```
+
+To skip the file, add `ignores` to the TypeScript block. To skip a whole extension, such as `.mts`, remove it from `files`.
+
+```js title="eslint.config.mjs"
+import tsParser from '@typescript-eslint/parser';
+import baselineJs from 'eslint-plugin-baseline-js';
+
+export default [
+  { plugins: { 'baseline-js': baselineJs } },
+  {
+    ...baselineJs.configs['recommended-ts']({ available: 'widely' }),
+    files: ['**/*.{ts,tsx,mts,cts}'],
+    ignores: ['*.config.ts'], // [!code ++]
+    languageOptions: {
+      parser: tsParser,
+      parserOptions: {
+        projectService: true,
+        tsconfigRootDir: import.meta.dirname,
+      },
+    },
+  },
+];
+```
+
+## Why does ESLint print a parsing error for a `.jsx` or `.ts` file?
+
+A preset selects files, but it does not configure a parser. By default, ESLint cannot read JSX or TypeScript syntax.
+
+```text title="ESLint output" noCopy
+1:18  error  Parsing error: Unexpected token <
+```
+
+`recommended` selects `.jsx` files. `baseline` also selects `.ts` and `.tsx` files.
+For JSX, set the [JSX parser option](/docs/examples#javascript). For TypeScript, [add the parser](/docs#add-typescript).
+
 ## Why is an API not reported?
 
-1. **Check the file scope.** `recommended` covers JavaScript; `recommended-ts` covers `.ts` and `.tsx`.
+1. **Check the file scope.** `recommended` covers JavaScript. `recommended-ts` covers `.ts` and `.tsx`. For `.mts` and `.cts`, set `files` as in [Quick Start](/docs#add-typescript).
 2. **Enable the detector.** The `baseline` preset leaves Web API and JS builtin descriptor checks disabled.
-3. **Connect type information.** Instance-member descriptors need a configured TypeScript parser and declarations for the member.
+3. **Connect type information.** Checks of instance members need a configured TypeScript parser and a value whose type is a native interface.
 4. **Check the policy and coverage.** Reports need a matching detector and a feature that exceeds your Baseline threshold.
 
 <details>
@@ -61,30 +136,57 @@ For TypeScript, use `recommended-ts` and configure the parser as shown in [Quick
 <summary>The settings look right, but the report is still missing</summary>
 
 Check the [coverage report](/docs/meta/coverage) for a matching rule or descriptor.
-The rule can resolve [fixed string keys](/docs/config#feature-detection) in brackets. It skips keys computed at runtime and can miss calls through aliases. Bare Window attribute reads and bare Window function references are also outside the current detectors. For example, `window.cookieStore` has a descriptor, while `cookieStore` alone does not.
+The rule can resolve [fixed string keys](/docs/config#feature-detection) in brackets. It skips keys computed at runtime.
+A static method is reported where the code calls it, also through a `const`, as in `const { parse } = URL; parse(input)`. If the code only passes it on or keeps it, as in `inputs.map(URL.parse)`, the report is at that place.
+Bare Window attribute reads and bare Window function references are also outside the current detectors. For example, `window.cookieStore` has a descriptor, while `cookieStore` alone does not.
 
-Event names in `addEventListener(...)` or handler assignments such as `onbeforeunload` do not have general detection. Option values and behavioral subfeatures need their own descriptors.
+An event name in `addEventListener(...)` must be a fixed string, or a `const` with one that the same function declares before the call. The receiver must be a browser object. That is a global such as `window`, `document`, or `document.body`, or a value whose type is a browser interface. The rule checks handler properties such as `onbeforeunload` like other members.
 
-For instance checks, the object's type must identify a native interface and include the member.
-Your project or a dependency can [supply a missing declaration](/docs/config#feature-detection). A value typed as `any` or a class override can prevent a report.
+A browser event and your own event can have the same name. The rule skips a listener if the file shows that your own code can be behind it:
+
+- **Your own type.** The receiver's type is a class or interface that your project declares. A part that only adds other members, as in `HTMLElement & { timer?: number }`, does not count.
+- **Your own event.** The file can send an event with that name, to any object. It dispatches one, as in `document.dispatchEvent(new CustomEvent("freeze"))`, or it uses the name as a string for something else than a listener or a comparison, as in `emit("freeze")`. An event with a name in parts counts if the file shows one end of it, as in `new CustomEvent("fre" + suffix)`.
+- **Your own method.** The file gives an object its own `addEventListener` by name. It assigns or defines one on any object, as in `target.addEventListener = listen` or `Object.assign(document.body, { addEventListener })`, or it keeps the name in a list that a loop installs. A new prototype counts too, as in `Object.setPrototypeOf(document.body, stub)`.
+- **Your own object.** The file makes the receiver, as in `Object.assign({}, mixin) as HTMLElement`, or it replaces the lookup that gives it, as in `document.createElement = makeFake`.
+- **A custom element.** The file uses `customElements`, or gives a method such as `createElement` or `querySelector` the name of a custom element or a name that the rule cannot read. The receiver's type is `Element`, `HTMLElement`, or the type that the file gives to such a request, as in `document.querySelector("my-dialog") as HTMLDialogElement`.
+
+The second, third and fourth cases also apply to handler properties such as `onfreeze`. An assignment to a handler property registers the handler, so it does not count as your own method.
+
+The rule looks at one file at a time, and it goes by the names that the file spells. It still reports a listener for your own event if only another file sends it, or if your file hands over the name as a property key, as in `emitAll({ freeze: true })`, or in parts, as in `emit("free" + "ze")`. It also reports if the name is not in the file at all: an event with a name from a variable, as in `new CustomEvent(name)`, or a method that comes with members that the rule cannot read, as in `target[key] = value` or `Object.assign(document.body, mixin)`. It also does not know which custom elements another file returns.
+
+A file that uses `self` or `globalThis` can run in a worker. There, the rule checks only the events that no other kind of global scope has.
+
+Option values and behavioral subfeatures need their own descriptors.
+
+For instance checks, the object's type must identify a native interface that TypeScript's library declares. The library can [lack the member itself](/docs/config#feature-detection). A value typed as `any` or a class override can prevent a report.
+If you replace TypeScript's DOM library with an `@typescript/lib-dom` alias, set `"libReplacement": true` in `tsconfig.json`. TypeScript 6 ignores the replacement without it. DOM types from `"types": ["web"]` need no setting.
 
 </details>
 
 ## Does `type-aware` fail when types are missing?
 
-No. The plugin keeps other checks active and skips instance-member and `typedOnly` descriptors when parser type information is missing.
+No. The plugin keeps other checks active and skips the checks that need types when the parser provides no type information.
+To stop with an error instead, set [`useTypes: 'require'`](/docs/config#feature-detection) in both detection options.
 
-<Callout title="Check the parser project" type="info">
-The parser can report an error if a file is outside its TypeScript project.
-Include the file in `tsconfig.json` or adjust the config's `files` scope.
-</Callout>
+## Does it report code that TypeScript removes?
+
+It skips names in types such as `ref: WeakRef<object>`, declaration files, `declare` blocks, and imports that the file uses only as types, with their attributes. They never reach a browser.
+
+Compiler options such as `verbatimModuleSyntax`, `emitDecoratorMetadata`, and `jsx` can keep some of these imports. The plugin does not read the options and stays silent.
+
+## Does it report `import` and `export`?
+
+No. Your build decides the module format that a browser gets, so the statements themselves have no report.
+
+The rule checks the newer syntax: `import()`, `import.meta`, `import defer`, import attributes, `export * as name from`, and string names in import and export lists.
+An `import` or `export` statement `with { type: "json" }` has no report, because TypeScript requires the attribute under `module: "nodenext"` and your build decides whether a browser ever sees it.
 
 ## Can I use oxlint?
 
 Yes, through its JS plugin support. See [Use with oxlint](/docs/oxlint) for a complete config.
 
 Checks that need TypeScript parser services do not run there.
-Use ESLint with a configured TypeScript parser for checks such as `Set.prototype.difference()` and `Iterator.prototype.join()`.
+Use ESLint with a configured TypeScript parser for checks such as `Set.prototype.difference()` and `Iterator.prototype.map()`.
 
 The [linter compatibility report](/docs/compatibility) shows observed results for specific releases, with the inputs and output for each case.
 
@@ -92,23 +194,50 @@ The [linter compatibility report](/docs/compatibility) shows observed results fo
 
 Typed instance checks use the native interface in your TypeScript program. If you annotate a custom implementation with a native API type, the rule can report that API. See the [typed detection rules](/docs/config#feature-detection) for details.
 
-Use `ignoreFeatures` for a specific web-features ID.
-Use `ignoreNodeTypes` when you need to suppress reports on an ESTree node type.
+Use `ignoreFeatures` for a feature, or for [one API or syntax](/docs/config#ignore-one-api-or-syntax) that a feature groups.
+Use `ignoreNodeTypes` only to suppress every report that points at one [type of node](/docs/config#feature-filters).
 
 <details>
 <summary>Add a feature exception</summary>
 
-Copy the value after `Feature ID:` from the report, without the final period. For example, `Feature ID: iterator-join.` identifies `iterator-join`.
-Keep your existing options and add the ID to `ignoreFeatures`:
+Copy the value after `Feature ID:` from the report, without the final period. For example, `Feature ID: getorinsert.` identifies `getorinsert`.
+If the report also has a `Compat key:`, copy that value instead, also without its period, to allow only that API or syntax.
 
-```js title="Inside your rule options"
-{
-  available: "widely",
-  includeWebApis: { preset: "auto" },
-  includeJsBuiltins: { preset: "auto" },
-  ignoreFeatures: ["iterator-join"], // [!code ++]
-}
+The presets do not take `ignoreFeatures`. Add a block after the preset and repeat the detection options.
+ESLint replaces a rule's options instead of merging them. A block that sets only `ignoreFeatures` turns off the Web API and built-in checks without an error.
+
+```js title="eslint.config.mjs"
+import tsParser from '@typescript-eslint/parser';
+import baselineJs from 'eslint-plugin-baseline-js';
+
+export default [
+  { plugins: { 'baseline-js': baselineJs } },
+  {
+    ...baselineJs.configs['recommended-ts']({ available: 'widely' }),
+    files: ['**/*.{ts,tsx,mts,cts}'],
+    languageOptions: {
+      parser: tsParser,
+      parserOptions: {
+        projectService: true,
+        tsconfigRootDir: import.meta.dirname,
+      },
+    },
+  },
+  {
+    files: ['**/*.{ts,tsx,mts,cts}'], // [!code ++]
+    rules: { // [!code ++]
+      'baseline-js/use-baseline': ['error', { // [!code ++]
+        available: 'widely', // [!code ++]
+        includeWebApis: { preset: 'type-aware' }, // [!code ++]
+        includeJsBuiltins: { preset: 'type-aware' }, // [!code ++]
+        ignoreFeatures: ['getorinsert'], // [!code ++]
+      }], // [!code ++]
+    }, // [!code ++]
+  },
+];
 ```
+
+For JavaScript files, match `**/*.{js,cjs,mjs,jsx}` and use `preset: 'auto'` in both options.
 
 Record why your project allows the feature, such as a tested polyfill or fallback.
 The plugin does not verify that exception's runtime behavior.
@@ -122,10 +251,11 @@ The plugin does not verify that exception's runtime behavior.
 
 ```js title="Inside your rule options"
 ignoreFeatures: ["nullish-coalescing", "/^iterator-/"],
-ignoreNodeTypes: ["WithStatement", "/Expression$/"],
+ignoreNodeTypes: ["WithStatement"],
 ```
 
 Regex strings must start and end with `/`. Flags such as `/pattern/i` are not supported.
+In `ignoreFeatures`, a regex matches feature IDs. Write a compat key in full.
 The `only` and `ignore` lists inside include options accept exact feature IDs only.
 
 </details>
@@ -165,8 +295,8 @@ Linting does not download data or advance availability dates.
 ## Does it account for polyfills or Node.js versions?
 
 The plugin checks source code against browser Baseline data.
-It does not inspect polyfills, transpiler output, or runtime feature guards.
-If a test replaces `globalThis.URL` with a mock, the rule can still flag `URL.parse(input)` or `URL[key](input)` when `key` is the string `"parse"`.
+It does not inspect polyfills, transpiler output, or runtime feature guards such as `if ("share" in navigator)` or `try { new RegExp("(?i:a)") } catch {}`.
+If another file replaces `globalThis.URL` with a mock, the rule can still flag `URL.parse(input)` or `URL[key](input)` when `key` is the string `"parse"`.
 Setting ESLint globals does not change that policy.
 
 Use a narrow exception after you verify support for your targets.

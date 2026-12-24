@@ -9,6 +9,12 @@ import type { GeneratedDescriptor } from "../types";
 const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   {
     "featureId": "array",
+    "compatKey": "javascript.builtins.Array.Array",
+    "kind": "newIdent",
+    "name": "Array"
+  },
+  {
+    "featureId": "array",
     "compatKey": "javascript.builtins.Array.concat",
     "kind": "instanceMember",
     "iface": "Array",
@@ -26,7 +32,9 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.Array.length",
     "kind": "instanceMember",
     "iface": "Array",
-    "prop": "length"
+    "prop": "length",
+    "write": "sets",
+    "fixed": true
   },
   {
     "featureId": "array",
@@ -92,6 +100,90 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "at"
   },
   {
+    "featureId": "array-at",
+    "compatKey": "javascript.builtins.TypedArray.at",
+    "kind": "instanceMember",
+    "iface": "Int8Array",
+    "prop": "at"
+  },
+  {
+    "featureId": "array-at",
+    "compatKey": "javascript.builtins.TypedArray.at",
+    "kind": "instanceMember",
+    "iface": "Uint8Array",
+    "prop": "at"
+  },
+  {
+    "featureId": "array-at",
+    "compatKey": "javascript.builtins.TypedArray.at",
+    "kind": "instanceMember",
+    "iface": "Uint8ClampedArray",
+    "prop": "at"
+  },
+  {
+    "featureId": "array-at",
+    "compatKey": "javascript.builtins.TypedArray.at",
+    "kind": "instanceMember",
+    "iface": "Int16Array",
+    "prop": "at"
+  },
+  {
+    "featureId": "array-at",
+    "compatKey": "javascript.builtins.TypedArray.at",
+    "kind": "instanceMember",
+    "iface": "Uint16Array",
+    "prop": "at"
+  },
+  {
+    "featureId": "array-at",
+    "compatKey": "javascript.builtins.TypedArray.at",
+    "kind": "instanceMember",
+    "iface": "Int32Array",
+    "prop": "at"
+  },
+  {
+    "featureId": "array-at",
+    "compatKey": "javascript.builtins.TypedArray.at",
+    "kind": "instanceMember",
+    "iface": "Uint32Array",
+    "prop": "at"
+  },
+  {
+    "featureId": "array-at",
+    "compatKey": "javascript.builtins.TypedArray.at",
+    "kind": "instanceMember",
+    "iface": "BigInt64Array",
+    "prop": "at"
+  },
+  {
+    "featureId": "array-at",
+    "compatKey": "javascript.builtins.TypedArray.at",
+    "kind": "instanceMember",
+    "iface": "BigUint64Array",
+    "prop": "at"
+  },
+  {
+    "featureId": "array-at",
+    "compatKey": "javascript.builtins.TypedArray.at",
+    "kind": "instanceMember",
+    "iface": "Float16Array",
+    "prop": "at"
+  },
+  {
+    "featureId": "array-at",
+    "compatKey": "javascript.builtins.TypedArray.at",
+    "kind": "instanceMember",
+    "iface": "Float32Array",
+    "prop": "at"
+  },
+  {
+    "featureId": "array-at",
+    "compatKey": "javascript.builtins.TypedArray.at",
+    "kind": "instanceMember",
+    "iface": "Float64Array",
+    "prop": "at"
+  },
+  {
     "featureId": "array-by-copy",
     "compatKey": "javascript.builtins.Array.toReversed",
     "kind": "instanceMember",
@@ -120,6 +212,258 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "with"
   },
   {
+    "featureId": "array-by-copy",
+    "compatKey": "javascript.builtins.TypedArray.toReversed",
+    "kind": "instanceMember",
+    "iface": "Int8Array",
+    "prop": "toReversed"
+  },
+  {
+    "featureId": "array-by-copy",
+    "compatKey": "javascript.builtins.TypedArray.toReversed",
+    "kind": "instanceMember",
+    "iface": "Uint8Array",
+    "prop": "toReversed"
+  },
+  {
+    "featureId": "array-by-copy",
+    "compatKey": "javascript.builtins.TypedArray.toReversed",
+    "kind": "instanceMember",
+    "iface": "Uint8ClampedArray",
+    "prop": "toReversed"
+  },
+  {
+    "featureId": "array-by-copy",
+    "compatKey": "javascript.builtins.TypedArray.toReversed",
+    "kind": "instanceMember",
+    "iface": "Int16Array",
+    "prop": "toReversed"
+  },
+  {
+    "featureId": "array-by-copy",
+    "compatKey": "javascript.builtins.TypedArray.toReversed",
+    "kind": "instanceMember",
+    "iface": "Uint16Array",
+    "prop": "toReversed"
+  },
+  {
+    "featureId": "array-by-copy",
+    "compatKey": "javascript.builtins.TypedArray.toReversed",
+    "kind": "instanceMember",
+    "iface": "Int32Array",
+    "prop": "toReversed"
+  },
+  {
+    "featureId": "array-by-copy",
+    "compatKey": "javascript.builtins.TypedArray.toReversed",
+    "kind": "instanceMember",
+    "iface": "Uint32Array",
+    "prop": "toReversed"
+  },
+  {
+    "featureId": "array-by-copy",
+    "compatKey": "javascript.builtins.TypedArray.toReversed",
+    "kind": "instanceMember",
+    "iface": "BigInt64Array",
+    "prop": "toReversed"
+  },
+  {
+    "featureId": "array-by-copy",
+    "compatKey": "javascript.builtins.TypedArray.toReversed",
+    "kind": "instanceMember",
+    "iface": "BigUint64Array",
+    "prop": "toReversed"
+  },
+  {
+    "featureId": "array-by-copy",
+    "compatKey": "javascript.builtins.TypedArray.toReversed",
+    "kind": "instanceMember",
+    "iface": "Float16Array",
+    "prop": "toReversed"
+  },
+  {
+    "featureId": "array-by-copy",
+    "compatKey": "javascript.builtins.TypedArray.toReversed",
+    "kind": "instanceMember",
+    "iface": "Float32Array",
+    "prop": "toReversed"
+  },
+  {
+    "featureId": "array-by-copy",
+    "compatKey": "javascript.builtins.TypedArray.toReversed",
+    "kind": "instanceMember",
+    "iface": "Float64Array",
+    "prop": "toReversed"
+  },
+  {
+    "featureId": "array-by-copy",
+    "compatKey": "javascript.builtins.TypedArray.toSorted",
+    "kind": "instanceMember",
+    "iface": "Int8Array",
+    "prop": "toSorted"
+  },
+  {
+    "featureId": "array-by-copy",
+    "compatKey": "javascript.builtins.TypedArray.toSorted",
+    "kind": "instanceMember",
+    "iface": "Uint8Array",
+    "prop": "toSorted"
+  },
+  {
+    "featureId": "array-by-copy",
+    "compatKey": "javascript.builtins.TypedArray.toSorted",
+    "kind": "instanceMember",
+    "iface": "Uint8ClampedArray",
+    "prop": "toSorted"
+  },
+  {
+    "featureId": "array-by-copy",
+    "compatKey": "javascript.builtins.TypedArray.toSorted",
+    "kind": "instanceMember",
+    "iface": "Int16Array",
+    "prop": "toSorted"
+  },
+  {
+    "featureId": "array-by-copy",
+    "compatKey": "javascript.builtins.TypedArray.toSorted",
+    "kind": "instanceMember",
+    "iface": "Uint16Array",
+    "prop": "toSorted"
+  },
+  {
+    "featureId": "array-by-copy",
+    "compatKey": "javascript.builtins.TypedArray.toSorted",
+    "kind": "instanceMember",
+    "iface": "Int32Array",
+    "prop": "toSorted"
+  },
+  {
+    "featureId": "array-by-copy",
+    "compatKey": "javascript.builtins.TypedArray.toSorted",
+    "kind": "instanceMember",
+    "iface": "Uint32Array",
+    "prop": "toSorted"
+  },
+  {
+    "featureId": "array-by-copy",
+    "compatKey": "javascript.builtins.TypedArray.toSorted",
+    "kind": "instanceMember",
+    "iface": "BigInt64Array",
+    "prop": "toSorted"
+  },
+  {
+    "featureId": "array-by-copy",
+    "compatKey": "javascript.builtins.TypedArray.toSorted",
+    "kind": "instanceMember",
+    "iface": "BigUint64Array",
+    "prop": "toSorted"
+  },
+  {
+    "featureId": "array-by-copy",
+    "compatKey": "javascript.builtins.TypedArray.toSorted",
+    "kind": "instanceMember",
+    "iface": "Float16Array",
+    "prop": "toSorted"
+  },
+  {
+    "featureId": "array-by-copy",
+    "compatKey": "javascript.builtins.TypedArray.toSorted",
+    "kind": "instanceMember",
+    "iface": "Float32Array",
+    "prop": "toSorted"
+  },
+  {
+    "featureId": "array-by-copy",
+    "compatKey": "javascript.builtins.TypedArray.toSorted",
+    "kind": "instanceMember",
+    "iface": "Float64Array",
+    "prop": "toSorted"
+  },
+  {
+    "featureId": "array-by-copy",
+    "compatKey": "javascript.builtins.TypedArray.with",
+    "kind": "instanceMember",
+    "iface": "Int8Array",
+    "prop": "with"
+  },
+  {
+    "featureId": "array-by-copy",
+    "compatKey": "javascript.builtins.TypedArray.with",
+    "kind": "instanceMember",
+    "iface": "Uint8Array",
+    "prop": "with"
+  },
+  {
+    "featureId": "array-by-copy",
+    "compatKey": "javascript.builtins.TypedArray.with",
+    "kind": "instanceMember",
+    "iface": "Uint8ClampedArray",
+    "prop": "with"
+  },
+  {
+    "featureId": "array-by-copy",
+    "compatKey": "javascript.builtins.TypedArray.with",
+    "kind": "instanceMember",
+    "iface": "Int16Array",
+    "prop": "with"
+  },
+  {
+    "featureId": "array-by-copy",
+    "compatKey": "javascript.builtins.TypedArray.with",
+    "kind": "instanceMember",
+    "iface": "Uint16Array",
+    "prop": "with"
+  },
+  {
+    "featureId": "array-by-copy",
+    "compatKey": "javascript.builtins.TypedArray.with",
+    "kind": "instanceMember",
+    "iface": "Int32Array",
+    "prop": "with"
+  },
+  {
+    "featureId": "array-by-copy",
+    "compatKey": "javascript.builtins.TypedArray.with",
+    "kind": "instanceMember",
+    "iface": "Uint32Array",
+    "prop": "with"
+  },
+  {
+    "featureId": "array-by-copy",
+    "compatKey": "javascript.builtins.TypedArray.with",
+    "kind": "instanceMember",
+    "iface": "BigInt64Array",
+    "prop": "with"
+  },
+  {
+    "featureId": "array-by-copy",
+    "compatKey": "javascript.builtins.TypedArray.with",
+    "kind": "instanceMember",
+    "iface": "BigUint64Array",
+    "prop": "with"
+  },
+  {
+    "featureId": "array-by-copy",
+    "compatKey": "javascript.builtins.TypedArray.with",
+    "kind": "instanceMember",
+    "iface": "Float16Array",
+    "prop": "with"
+  },
+  {
+    "featureId": "array-by-copy",
+    "compatKey": "javascript.builtins.TypedArray.with",
+    "kind": "instanceMember",
+    "iface": "Float32Array",
+    "prop": "with"
+  },
+  {
+    "featureId": "array-by-copy",
+    "compatKey": "javascript.builtins.TypedArray.with",
+    "kind": "instanceMember",
+    "iface": "Float64Array",
+    "prop": "with"
+  },
+  {
     "featureId": "array-copywithin",
     "compatKey": "javascript.builtins.Array.copyWithin",
     "kind": "instanceMember",
@@ -127,10 +471,178 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "copyWithin"
   },
   {
+    "featureId": "array-copywithin",
+    "compatKey": "javascript.builtins.TypedArray.copyWithin",
+    "kind": "instanceMember",
+    "iface": "Int8Array",
+    "prop": "copyWithin"
+  },
+  {
+    "featureId": "array-copywithin",
+    "compatKey": "javascript.builtins.TypedArray.copyWithin",
+    "kind": "instanceMember",
+    "iface": "Uint8Array",
+    "prop": "copyWithin"
+  },
+  {
+    "featureId": "array-copywithin",
+    "compatKey": "javascript.builtins.TypedArray.copyWithin",
+    "kind": "instanceMember",
+    "iface": "Uint8ClampedArray",
+    "prop": "copyWithin"
+  },
+  {
+    "featureId": "array-copywithin",
+    "compatKey": "javascript.builtins.TypedArray.copyWithin",
+    "kind": "instanceMember",
+    "iface": "Int16Array",
+    "prop": "copyWithin"
+  },
+  {
+    "featureId": "array-copywithin",
+    "compatKey": "javascript.builtins.TypedArray.copyWithin",
+    "kind": "instanceMember",
+    "iface": "Uint16Array",
+    "prop": "copyWithin"
+  },
+  {
+    "featureId": "array-copywithin",
+    "compatKey": "javascript.builtins.TypedArray.copyWithin",
+    "kind": "instanceMember",
+    "iface": "Int32Array",
+    "prop": "copyWithin"
+  },
+  {
+    "featureId": "array-copywithin",
+    "compatKey": "javascript.builtins.TypedArray.copyWithin",
+    "kind": "instanceMember",
+    "iface": "Uint32Array",
+    "prop": "copyWithin"
+  },
+  {
+    "featureId": "array-copywithin",
+    "compatKey": "javascript.builtins.TypedArray.copyWithin",
+    "kind": "instanceMember",
+    "iface": "BigInt64Array",
+    "prop": "copyWithin"
+  },
+  {
+    "featureId": "array-copywithin",
+    "compatKey": "javascript.builtins.TypedArray.copyWithin",
+    "kind": "instanceMember",
+    "iface": "BigUint64Array",
+    "prop": "copyWithin"
+  },
+  {
+    "featureId": "array-copywithin",
+    "compatKey": "javascript.builtins.TypedArray.copyWithin",
+    "kind": "instanceMember",
+    "iface": "Float16Array",
+    "prop": "copyWithin"
+  },
+  {
+    "featureId": "array-copywithin",
+    "compatKey": "javascript.builtins.TypedArray.copyWithin",
+    "kind": "instanceMember",
+    "iface": "Float32Array",
+    "prop": "copyWithin"
+  },
+  {
+    "featureId": "array-copywithin",
+    "compatKey": "javascript.builtins.TypedArray.copyWithin",
+    "kind": "instanceMember",
+    "iface": "Float64Array",
+    "prop": "copyWithin"
+  },
+  {
     "featureId": "array-fill",
     "compatKey": "javascript.builtins.Array.fill",
     "kind": "instanceMember",
     "iface": "Array",
+    "prop": "fill"
+  },
+  {
+    "featureId": "array-fill",
+    "compatKey": "javascript.builtins.TypedArray.fill",
+    "kind": "instanceMember",
+    "iface": "Int8Array",
+    "prop": "fill"
+  },
+  {
+    "featureId": "array-fill",
+    "compatKey": "javascript.builtins.TypedArray.fill",
+    "kind": "instanceMember",
+    "iface": "Uint8Array",
+    "prop": "fill"
+  },
+  {
+    "featureId": "array-fill",
+    "compatKey": "javascript.builtins.TypedArray.fill",
+    "kind": "instanceMember",
+    "iface": "Uint8ClampedArray",
+    "prop": "fill"
+  },
+  {
+    "featureId": "array-fill",
+    "compatKey": "javascript.builtins.TypedArray.fill",
+    "kind": "instanceMember",
+    "iface": "Int16Array",
+    "prop": "fill"
+  },
+  {
+    "featureId": "array-fill",
+    "compatKey": "javascript.builtins.TypedArray.fill",
+    "kind": "instanceMember",
+    "iface": "Uint16Array",
+    "prop": "fill"
+  },
+  {
+    "featureId": "array-fill",
+    "compatKey": "javascript.builtins.TypedArray.fill",
+    "kind": "instanceMember",
+    "iface": "Int32Array",
+    "prop": "fill"
+  },
+  {
+    "featureId": "array-fill",
+    "compatKey": "javascript.builtins.TypedArray.fill",
+    "kind": "instanceMember",
+    "iface": "Uint32Array",
+    "prop": "fill"
+  },
+  {
+    "featureId": "array-fill",
+    "compatKey": "javascript.builtins.TypedArray.fill",
+    "kind": "instanceMember",
+    "iface": "BigInt64Array",
+    "prop": "fill"
+  },
+  {
+    "featureId": "array-fill",
+    "compatKey": "javascript.builtins.TypedArray.fill",
+    "kind": "instanceMember",
+    "iface": "BigUint64Array",
+    "prop": "fill"
+  },
+  {
+    "featureId": "array-fill",
+    "compatKey": "javascript.builtins.TypedArray.fill",
+    "kind": "instanceMember",
+    "iface": "Float16Array",
+    "prop": "fill"
+  },
+  {
+    "featureId": "array-fill",
+    "compatKey": "javascript.builtins.TypedArray.fill",
+    "kind": "instanceMember",
+    "iface": "Float32Array",
+    "prop": "fill"
+  },
+  {
+    "featureId": "array-fill",
+    "compatKey": "javascript.builtins.TypedArray.fill",
+    "kind": "instanceMember",
+    "iface": "Float64Array",
     "prop": "fill"
   },
   {
@@ -148,6 +660,174 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "findIndex"
   },
   {
+    "featureId": "array-find",
+    "compatKey": "javascript.builtins.TypedArray.find",
+    "kind": "instanceMember",
+    "iface": "Int8Array",
+    "prop": "find"
+  },
+  {
+    "featureId": "array-find",
+    "compatKey": "javascript.builtins.TypedArray.find",
+    "kind": "instanceMember",
+    "iface": "Uint8Array",
+    "prop": "find"
+  },
+  {
+    "featureId": "array-find",
+    "compatKey": "javascript.builtins.TypedArray.find",
+    "kind": "instanceMember",
+    "iface": "Uint8ClampedArray",
+    "prop": "find"
+  },
+  {
+    "featureId": "array-find",
+    "compatKey": "javascript.builtins.TypedArray.find",
+    "kind": "instanceMember",
+    "iface": "Int16Array",
+    "prop": "find"
+  },
+  {
+    "featureId": "array-find",
+    "compatKey": "javascript.builtins.TypedArray.find",
+    "kind": "instanceMember",
+    "iface": "Uint16Array",
+    "prop": "find"
+  },
+  {
+    "featureId": "array-find",
+    "compatKey": "javascript.builtins.TypedArray.find",
+    "kind": "instanceMember",
+    "iface": "Int32Array",
+    "prop": "find"
+  },
+  {
+    "featureId": "array-find",
+    "compatKey": "javascript.builtins.TypedArray.find",
+    "kind": "instanceMember",
+    "iface": "Uint32Array",
+    "prop": "find"
+  },
+  {
+    "featureId": "array-find",
+    "compatKey": "javascript.builtins.TypedArray.find",
+    "kind": "instanceMember",
+    "iface": "BigInt64Array",
+    "prop": "find"
+  },
+  {
+    "featureId": "array-find",
+    "compatKey": "javascript.builtins.TypedArray.find",
+    "kind": "instanceMember",
+    "iface": "BigUint64Array",
+    "prop": "find"
+  },
+  {
+    "featureId": "array-find",
+    "compatKey": "javascript.builtins.TypedArray.find",
+    "kind": "instanceMember",
+    "iface": "Float16Array",
+    "prop": "find"
+  },
+  {
+    "featureId": "array-find",
+    "compatKey": "javascript.builtins.TypedArray.find",
+    "kind": "instanceMember",
+    "iface": "Float32Array",
+    "prop": "find"
+  },
+  {
+    "featureId": "array-find",
+    "compatKey": "javascript.builtins.TypedArray.find",
+    "kind": "instanceMember",
+    "iface": "Float64Array",
+    "prop": "find"
+  },
+  {
+    "featureId": "array-find",
+    "compatKey": "javascript.builtins.TypedArray.findIndex",
+    "kind": "instanceMember",
+    "iface": "Int8Array",
+    "prop": "findIndex"
+  },
+  {
+    "featureId": "array-find",
+    "compatKey": "javascript.builtins.TypedArray.findIndex",
+    "kind": "instanceMember",
+    "iface": "Uint8Array",
+    "prop": "findIndex"
+  },
+  {
+    "featureId": "array-find",
+    "compatKey": "javascript.builtins.TypedArray.findIndex",
+    "kind": "instanceMember",
+    "iface": "Uint8ClampedArray",
+    "prop": "findIndex"
+  },
+  {
+    "featureId": "array-find",
+    "compatKey": "javascript.builtins.TypedArray.findIndex",
+    "kind": "instanceMember",
+    "iface": "Int16Array",
+    "prop": "findIndex"
+  },
+  {
+    "featureId": "array-find",
+    "compatKey": "javascript.builtins.TypedArray.findIndex",
+    "kind": "instanceMember",
+    "iface": "Uint16Array",
+    "prop": "findIndex"
+  },
+  {
+    "featureId": "array-find",
+    "compatKey": "javascript.builtins.TypedArray.findIndex",
+    "kind": "instanceMember",
+    "iface": "Int32Array",
+    "prop": "findIndex"
+  },
+  {
+    "featureId": "array-find",
+    "compatKey": "javascript.builtins.TypedArray.findIndex",
+    "kind": "instanceMember",
+    "iface": "Uint32Array",
+    "prop": "findIndex"
+  },
+  {
+    "featureId": "array-find",
+    "compatKey": "javascript.builtins.TypedArray.findIndex",
+    "kind": "instanceMember",
+    "iface": "BigInt64Array",
+    "prop": "findIndex"
+  },
+  {
+    "featureId": "array-find",
+    "compatKey": "javascript.builtins.TypedArray.findIndex",
+    "kind": "instanceMember",
+    "iface": "BigUint64Array",
+    "prop": "findIndex"
+  },
+  {
+    "featureId": "array-find",
+    "compatKey": "javascript.builtins.TypedArray.findIndex",
+    "kind": "instanceMember",
+    "iface": "Float16Array",
+    "prop": "findIndex"
+  },
+  {
+    "featureId": "array-find",
+    "compatKey": "javascript.builtins.TypedArray.findIndex",
+    "kind": "instanceMember",
+    "iface": "Float32Array",
+    "prop": "findIndex"
+  },
+  {
+    "featureId": "array-find",
+    "compatKey": "javascript.builtins.TypedArray.findIndex",
+    "kind": "instanceMember",
+    "iface": "Float64Array",
+    "prop": "findIndex"
+  },
+  {
     "featureId": "array-findlast",
     "compatKey": "javascript.builtins.Array.findLast",
     "kind": "instanceMember",
@@ -159,6 +839,174 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.Array.findLastIndex",
     "kind": "instanceMember",
     "iface": "Array",
+    "prop": "findLastIndex"
+  },
+  {
+    "featureId": "array-findlast",
+    "compatKey": "javascript.builtins.TypedArray.findLast",
+    "kind": "instanceMember",
+    "iface": "Int8Array",
+    "prop": "findLast"
+  },
+  {
+    "featureId": "array-findlast",
+    "compatKey": "javascript.builtins.TypedArray.findLast",
+    "kind": "instanceMember",
+    "iface": "Uint8Array",
+    "prop": "findLast"
+  },
+  {
+    "featureId": "array-findlast",
+    "compatKey": "javascript.builtins.TypedArray.findLast",
+    "kind": "instanceMember",
+    "iface": "Uint8ClampedArray",
+    "prop": "findLast"
+  },
+  {
+    "featureId": "array-findlast",
+    "compatKey": "javascript.builtins.TypedArray.findLast",
+    "kind": "instanceMember",
+    "iface": "Int16Array",
+    "prop": "findLast"
+  },
+  {
+    "featureId": "array-findlast",
+    "compatKey": "javascript.builtins.TypedArray.findLast",
+    "kind": "instanceMember",
+    "iface": "Uint16Array",
+    "prop": "findLast"
+  },
+  {
+    "featureId": "array-findlast",
+    "compatKey": "javascript.builtins.TypedArray.findLast",
+    "kind": "instanceMember",
+    "iface": "Int32Array",
+    "prop": "findLast"
+  },
+  {
+    "featureId": "array-findlast",
+    "compatKey": "javascript.builtins.TypedArray.findLast",
+    "kind": "instanceMember",
+    "iface": "Uint32Array",
+    "prop": "findLast"
+  },
+  {
+    "featureId": "array-findlast",
+    "compatKey": "javascript.builtins.TypedArray.findLast",
+    "kind": "instanceMember",
+    "iface": "BigInt64Array",
+    "prop": "findLast"
+  },
+  {
+    "featureId": "array-findlast",
+    "compatKey": "javascript.builtins.TypedArray.findLast",
+    "kind": "instanceMember",
+    "iface": "BigUint64Array",
+    "prop": "findLast"
+  },
+  {
+    "featureId": "array-findlast",
+    "compatKey": "javascript.builtins.TypedArray.findLast",
+    "kind": "instanceMember",
+    "iface": "Float16Array",
+    "prop": "findLast"
+  },
+  {
+    "featureId": "array-findlast",
+    "compatKey": "javascript.builtins.TypedArray.findLast",
+    "kind": "instanceMember",
+    "iface": "Float32Array",
+    "prop": "findLast"
+  },
+  {
+    "featureId": "array-findlast",
+    "compatKey": "javascript.builtins.TypedArray.findLast",
+    "kind": "instanceMember",
+    "iface": "Float64Array",
+    "prop": "findLast"
+  },
+  {
+    "featureId": "array-findlast",
+    "compatKey": "javascript.builtins.TypedArray.findLastIndex",
+    "kind": "instanceMember",
+    "iface": "Int8Array",
+    "prop": "findLastIndex"
+  },
+  {
+    "featureId": "array-findlast",
+    "compatKey": "javascript.builtins.TypedArray.findLastIndex",
+    "kind": "instanceMember",
+    "iface": "Uint8Array",
+    "prop": "findLastIndex"
+  },
+  {
+    "featureId": "array-findlast",
+    "compatKey": "javascript.builtins.TypedArray.findLastIndex",
+    "kind": "instanceMember",
+    "iface": "Uint8ClampedArray",
+    "prop": "findLastIndex"
+  },
+  {
+    "featureId": "array-findlast",
+    "compatKey": "javascript.builtins.TypedArray.findLastIndex",
+    "kind": "instanceMember",
+    "iface": "Int16Array",
+    "prop": "findLastIndex"
+  },
+  {
+    "featureId": "array-findlast",
+    "compatKey": "javascript.builtins.TypedArray.findLastIndex",
+    "kind": "instanceMember",
+    "iface": "Uint16Array",
+    "prop": "findLastIndex"
+  },
+  {
+    "featureId": "array-findlast",
+    "compatKey": "javascript.builtins.TypedArray.findLastIndex",
+    "kind": "instanceMember",
+    "iface": "Int32Array",
+    "prop": "findLastIndex"
+  },
+  {
+    "featureId": "array-findlast",
+    "compatKey": "javascript.builtins.TypedArray.findLastIndex",
+    "kind": "instanceMember",
+    "iface": "Uint32Array",
+    "prop": "findLastIndex"
+  },
+  {
+    "featureId": "array-findlast",
+    "compatKey": "javascript.builtins.TypedArray.findLastIndex",
+    "kind": "instanceMember",
+    "iface": "BigInt64Array",
+    "prop": "findLastIndex"
+  },
+  {
+    "featureId": "array-findlast",
+    "compatKey": "javascript.builtins.TypedArray.findLastIndex",
+    "kind": "instanceMember",
+    "iface": "BigUint64Array",
+    "prop": "findLastIndex"
+  },
+  {
+    "featureId": "array-findlast",
+    "compatKey": "javascript.builtins.TypedArray.findLastIndex",
+    "kind": "instanceMember",
+    "iface": "Float16Array",
+    "prop": "findLastIndex"
+  },
+  {
+    "featureId": "array-findlast",
+    "compatKey": "javascript.builtins.TypedArray.findLastIndex",
+    "kind": "instanceMember",
+    "iface": "Float32Array",
+    "prop": "findLastIndex"
+  },
+  {
+    "featureId": "array-findlast",
+    "compatKey": "javascript.builtins.TypedArray.findLastIndex",
+    "kind": "instanceMember",
+    "iface": "Float64Array",
     "prop": "findLastIndex"
   },
   {
@@ -180,6 +1028,69 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.Array.from",
     "kind": "callStatic",
     "base": "Array",
+    "prop": "from"
+  },
+  {
+    "featureId": "array-from",
+    "compatKey": "javascript.builtins.TypedArray.from",
+    "kind": "callStatic",
+    "base": "Int8Array",
+    "prop": "from"
+  },
+  {
+    "featureId": "array-from",
+    "compatKey": "javascript.builtins.TypedArray.from",
+    "kind": "callStatic",
+    "base": "Uint8Array",
+    "prop": "from"
+  },
+  {
+    "featureId": "array-from",
+    "compatKey": "javascript.builtins.TypedArray.from",
+    "kind": "callStatic",
+    "base": "Uint8ClampedArray",
+    "prop": "from"
+  },
+  {
+    "featureId": "array-from",
+    "compatKey": "javascript.builtins.TypedArray.from",
+    "kind": "callStatic",
+    "base": "Int16Array",
+    "prop": "from"
+  },
+  {
+    "featureId": "array-from",
+    "compatKey": "javascript.builtins.TypedArray.from",
+    "kind": "callStatic",
+    "base": "Uint16Array",
+    "prop": "from"
+  },
+  {
+    "featureId": "array-from",
+    "compatKey": "javascript.builtins.TypedArray.from",
+    "kind": "callStatic",
+    "base": "Int32Array",
+    "prop": "from"
+  },
+  {
+    "featureId": "array-from",
+    "compatKey": "javascript.builtins.TypedArray.from",
+    "kind": "callStatic",
+    "base": "Uint32Array",
+    "prop": "from"
+  },
+  {
+    "featureId": "array-from",
+    "compatKey": "javascript.builtins.TypedArray.from",
+    "kind": "callStatic",
+    "base": "Float32Array",
+    "prop": "from"
+  },
+  {
+    "featureId": "array-from",
+    "compatKey": "javascript.builtins.TypedArray.from",
+    "kind": "callStatic",
+    "base": "Float64Array",
     "prop": "from"
   },
   {
@@ -208,6 +1119,90 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.Array.includes",
     "kind": "instanceMember",
     "iface": "Array",
+    "prop": "includes"
+  },
+  {
+    "featureId": "array-includes",
+    "compatKey": "javascript.builtins.TypedArray.includes",
+    "kind": "instanceMember",
+    "iface": "Int8Array",
+    "prop": "includes"
+  },
+  {
+    "featureId": "array-includes",
+    "compatKey": "javascript.builtins.TypedArray.includes",
+    "kind": "instanceMember",
+    "iface": "Uint8Array",
+    "prop": "includes"
+  },
+  {
+    "featureId": "array-includes",
+    "compatKey": "javascript.builtins.TypedArray.includes",
+    "kind": "instanceMember",
+    "iface": "Uint8ClampedArray",
+    "prop": "includes"
+  },
+  {
+    "featureId": "array-includes",
+    "compatKey": "javascript.builtins.TypedArray.includes",
+    "kind": "instanceMember",
+    "iface": "Int16Array",
+    "prop": "includes"
+  },
+  {
+    "featureId": "array-includes",
+    "compatKey": "javascript.builtins.TypedArray.includes",
+    "kind": "instanceMember",
+    "iface": "Uint16Array",
+    "prop": "includes"
+  },
+  {
+    "featureId": "array-includes",
+    "compatKey": "javascript.builtins.TypedArray.includes",
+    "kind": "instanceMember",
+    "iface": "Int32Array",
+    "prop": "includes"
+  },
+  {
+    "featureId": "array-includes",
+    "compatKey": "javascript.builtins.TypedArray.includes",
+    "kind": "instanceMember",
+    "iface": "Uint32Array",
+    "prop": "includes"
+  },
+  {
+    "featureId": "array-includes",
+    "compatKey": "javascript.builtins.TypedArray.includes",
+    "kind": "instanceMember",
+    "iface": "BigInt64Array",
+    "prop": "includes"
+  },
+  {
+    "featureId": "array-includes",
+    "compatKey": "javascript.builtins.TypedArray.includes",
+    "kind": "instanceMember",
+    "iface": "BigUint64Array",
+    "prop": "includes"
+  },
+  {
+    "featureId": "array-includes",
+    "compatKey": "javascript.builtins.TypedArray.includes",
+    "kind": "instanceMember",
+    "iface": "Float16Array",
+    "prop": "includes"
+  },
+  {
+    "featureId": "array-includes",
+    "compatKey": "javascript.builtins.TypedArray.includes",
+    "kind": "instanceMember",
+    "iface": "Float32Array",
+    "prop": "includes"
+  },
+  {
+    "featureId": "array-includes",
+    "compatKey": "javascript.builtins.TypedArray.includes",
+    "kind": "instanceMember",
+    "iface": "Float64Array",
     "prop": "includes"
   },
   {
@@ -309,6 +1304,69 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "of"
   },
   {
+    "featureId": "array-of",
+    "compatKey": "javascript.builtins.TypedArray.of",
+    "kind": "callStatic",
+    "base": "Int8Array",
+    "prop": "of"
+  },
+  {
+    "featureId": "array-of",
+    "compatKey": "javascript.builtins.TypedArray.of",
+    "kind": "callStatic",
+    "base": "Uint8Array",
+    "prop": "of"
+  },
+  {
+    "featureId": "array-of",
+    "compatKey": "javascript.builtins.TypedArray.of",
+    "kind": "callStatic",
+    "base": "Uint8ClampedArray",
+    "prop": "of"
+  },
+  {
+    "featureId": "array-of",
+    "compatKey": "javascript.builtins.TypedArray.of",
+    "kind": "callStatic",
+    "base": "Int16Array",
+    "prop": "of"
+  },
+  {
+    "featureId": "array-of",
+    "compatKey": "javascript.builtins.TypedArray.of",
+    "kind": "callStatic",
+    "base": "Uint16Array",
+    "prop": "of"
+  },
+  {
+    "featureId": "array-of",
+    "compatKey": "javascript.builtins.TypedArray.of",
+    "kind": "callStatic",
+    "base": "Int32Array",
+    "prop": "of"
+  },
+  {
+    "featureId": "array-of",
+    "compatKey": "javascript.builtins.TypedArray.of",
+    "kind": "callStatic",
+    "base": "Uint32Array",
+    "prop": "of"
+  },
+  {
+    "featureId": "array-of",
+    "compatKey": "javascript.builtins.TypedArray.of",
+    "kind": "callStatic",
+    "base": "Float32Array",
+    "prop": "of"
+  },
+  {
+    "featureId": "array-of",
+    "compatKey": "javascript.builtins.TypedArray.of",
+    "kind": "callStatic",
+    "base": "Float64Array",
+    "prop": "of"
+  },
+  {
     "featureId": "array-splice",
     "compatKey": "javascript.builtins.Array.splice",
     "kind": "instanceMember",
@@ -341,7 +1399,9 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.Symbol.asyncIterator",
     "kind": "staticMember",
     "base": "Symbol",
-    "prop": "asyncIterator"
+    "prop": "asyncIterator",
+    "write": "keeps",
+    "fixed": true
   },
   {
     "featureId": "atomics-pause",
@@ -387,6 +1447,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "bigint64array",
+    "compatKey": "javascript.builtins.BigInt64Array.BigInt64Array",
+    "kind": "newIdent",
+    "name": "BigInt64Array"
+  },
+  {
+    "featureId": "bigint64array",
+    "compatKey": "javascript.builtins.BigUint64Array.BigUint64Array",
+    "kind": "newIdent",
+    "name": "BigUint64Array"
+  },
+  {
+    "featureId": "bigint64array",
     "compatKey": "javascript.builtins.DataView.getBigInt64",
     "kind": "instanceMember",
     "iface": "DataView",
@@ -412,6 +1484,12 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "DataView",
     "prop": "setBigUint64"
+  },
+  {
+    "featureId": "date",
+    "compatKey": "javascript.builtins.Date.Date",
+    "kind": "newIdent",
+    "name": "Date"
   },
   {
     "featureId": "date",
@@ -715,25 +1793,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "valueOf"
   },
   {
-    "featureId": "date-get-year-set-year",
-    "compatKey": "javascript.builtins.Date.getYear",
-    "kind": "instanceMember",
-    "iface": "Date",
-    "prop": "getYear"
-  },
-  {
-    "featureId": "date-get-year-set-year",
-    "compatKey": "javascript.builtins.Date.setYear",
-    "kind": "instanceMember",
-    "iface": "Date",
-    "prop": "setYear"
-  },
-  {
-    "featureId": "date-to-gmt-string",
-    "compatKey": "javascript.builtins.Date.toGMTString",
-    "kind": "instanceMember",
-    "iface": "Date",
-    "prop": "toGMTString"
+    "featureId": "error-cause",
+    "compatKey": "javascript.builtins.Error.Error.options_cause_parameter",
+    "kind": "newWithOptions",
+    "name": "Error",
+    "objectArg": {
+      "index": 1,
+      "keyValues": [
+        {
+          "key": "cause"
+        }
+      ]
+    }
   },
   {
     "featureId": "error-cause",
@@ -741,6 +1812,12 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "Error",
     "prop": "cause"
+  },
+  {
+    "featureId": "explicit-resource-management",
+    "compatKey": "javascript.builtins.AsyncDisposableStack.AsyncDisposableStack",
+    "kind": "newIdent",
+    "name": "AsyncDisposableStack"
   },
   {
     "featureId": "explicit-resource-management",
@@ -768,7 +1845,8 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.AsyncDisposableStack.disposed",
     "kind": "instanceMember",
     "iface": "AsyncDisposableStack",
-    "prop": "disposed"
+    "prop": "disposed",
+    "write": "keeps"
   },
   {
     "featureId": "explicit-resource-management",
@@ -783,6 +1861,12 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "AsyncDisposableStack",
     "prop": "use"
+  },
+  {
+    "featureId": "explicit-resource-management",
+    "compatKey": "javascript.builtins.DisposableStack.DisposableStack",
+    "kind": "newIdent",
+    "name": "DisposableStack"
   },
   {
     "featureId": "explicit-resource-management",
@@ -810,7 +1894,8 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.DisposableStack.disposed",
     "kind": "instanceMember",
     "iface": "DisposableStack",
-    "prop": "disposed"
+    "prop": "disposed",
+    "write": "keeps"
   },
   {
     "featureId": "explicit-resource-management",
@@ -828,6 +1913,12 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "explicit-resource-management",
+    "compatKey": "javascript.builtins.SuppressedError.SuppressedError",
+    "kind": "newIdent",
+    "name": "SuppressedError"
+  },
+  {
+    "featureId": "explicit-resource-management",
     "compatKey": "javascript.builtins.SuppressedError.error",
     "kind": "instanceMember",
     "iface": "SuppressedError",
@@ -842,17 +1933,21 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "explicit-resource-management",
+    "compatKey": "javascript.builtins.Symbol.asyncDispose",
     "kind": "staticMember",
     "base": "Symbol",
     "prop": "asyncDispose",
-    "compatKey": "javascript.builtins.Symbol.asyncDispose"
+    "write": "keeps",
+    "fixed": true
   },
   {
     "featureId": "explicit-resource-management",
+    "compatKey": "javascript.builtins.Symbol.dispose",
     "kind": "staticMember",
     "base": "Symbol",
     "prop": "dispose",
-    "compatKey": "javascript.builtins.Symbol.dispose"
+    "write": "keeps",
+    "fixed": true
   },
   {
     "featureId": "float16array",
@@ -870,10 +1965,22 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "float16array",
+    "compatKey": "javascript.builtins.Float16Array.Float16Array",
+    "kind": "newIdent",
+    "name": "Float16Array"
+  },
+  {
+    "featureId": "float16array",
     "compatKey": "javascript.builtins.Math.f16round",
     "kind": "callStatic",
     "base": "Math",
     "prop": "f16round"
+  },
+  {
+    "featureId": "functions",
+    "compatKey": "javascript.builtins.Function.Function",
+    "kind": "newIdent",
+    "name": "Function"
   },
   {
     "featureId": "functions",
@@ -901,14 +2008,16 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.Function.length",
     "kind": "instanceMember",
     "iface": "Function",
-    "prop": "length"
+    "prop": "length",
+    "write": "keeps"
   },
   {
     "featureId": "functions",
     "compatKey": "javascript.builtins.Function.name",
     "kind": "instanceMember",
     "iface": "Function",
-    "prop": "name"
+    "prop": "name",
+    "write": "keeps"
   },
   {
     "featureId": "functions",
@@ -922,14 +2031,16 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.Function.arguments",
     "kind": "instanceMember",
     "iface": "Function",
-    "prop": "arguments"
+    "prop": "arguments",
+    "write": "keeps"
   },
   {
     "featureId": "functions-caller-arguments",
     "compatKey": "javascript.builtins.Function.caller",
     "kind": "instanceMember",
     "iface": "Function",
-    "prop": "caller"
+    "prop": "caller",
+    "write": "keeps"
   },
   {
     "featureId": "generators",
@@ -1115,6 +2226,111 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "intl",
+    "compatKey": "javascript.builtins.Intl.Collator.Collator.options_caseFirst_parameter",
+    "kind": "newWithOptions",
+    "name": "Intl.Collator",
+    "objectArg": {
+      "index": 1,
+      "hasKeys": [
+        "caseFirst"
+      ]
+    }
+  },
+  {
+    "featureId": "intl",
+    "compatKey": "javascript.builtins.Intl.Collator.Collator.options_collation_parameter",
+    "kind": "newWithOptions",
+    "name": "Intl.Collator",
+    "objectArg": {
+      "index": 1,
+      "hasKeys": [
+        "collation"
+      ]
+    }
+  },
+  {
+    "featureId": "intl",
+    "compatKey": "javascript.builtins.Intl.Collator.Collator.options_ignorePunctuation_parameter",
+    "kind": "newWithOptions",
+    "name": "Intl.Collator",
+    "objectArg": {
+      "index": 1,
+      "hasKeys": [
+        "ignorePunctuation"
+      ]
+    }
+  },
+  {
+    "featureId": "intl",
+    "compatKey": "javascript.builtins.Intl.Collator.Collator.options_localeMatcher_parameter",
+    "kind": "newWithOptions",
+    "name": "Intl.Collator",
+    "objectArg": {
+      "index": 1,
+      "hasKeys": [
+        "localeMatcher"
+      ]
+    }
+  },
+  {
+    "featureId": "intl",
+    "compatKey": "javascript.builtins.Intl.Collator.Collator.options_numeric_parameter",
+    "kind": "newWithOptions",
+    "name": "Intl.Collator",
+    "objectArg": {
+      "index": 1,
+      "hasKeys": [
+        "numeric"
+      ]
+    }
+  },
+  {
+    "featureId": "intl",
+    "compatKey": "javascript.builtins.Intl.Collator.Collator.options_sensitivity_parameter",
+    "kind": "newWithOptions",
+    "name": "Intl.Collator",
+    "objectArg": {
+      "index": 1,
+      "hasKeys": [
+        "sensitivity"
+      ]
+    }
+  },
+  {
+    "featureId": "intl",
+    "compatKey": "javascript.builtins.Intl.Collator.Collator.options_usage_parameter",
+    "kind": "newWithOptions",
+    "name": "Intl.Collator",
+    "objectArg": {
+      "index": 1,
+      "hasKeys": [
+        "usage"
+      ]
+    }
+  },
+  {
+    "featureId": "intl",
+    "compatKey": "javascript.builtins.Intl.Collator.compare",
+    "kind": "instanceMember",
+    "iface": "Collator",
+    "prop": "compare"
+  },
+  {
+    "featureId": "intl",
+    "compatKey": "javascript.builtins.Intl.Collator.resolvedOptions",
+    "kind": "instanceMember",
+    "iface": "Collator",
+    "prop": "resolvedOptions"
+  },
+  {
+    "featureId": "intl",
+    "compatKey": "javascript.builtins.Intl.Collator.supportedLocalesOf",
+    "kind": "callStatic",
+    "base": "Intl.Collator",
+    "prop": "supportedLocalesOf"
+  },
+  {
+    "featureId": "intl",
     "compatKey": "javascript.builtins.Intl.DateTimeFormat.DateTimeFormat",
     "kind": "newMember",
     "base": "Intl",
@@ -1122,10 +2338,454 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "intl",
+    "compatKey": "javascript.builtins.Intl.DateTimeFormat.DateTimeFormat.options_parameter.options_calendar_parameter",
+    "kind": "newWithOptions",
+    "name": "Intl.DateTimeFormat",
+    "objectArg": {
+      "index": 1,
+      "hasKeys": [
+        "calendar"
+      ]
+    }
+  },
+  {
+    "featureId": "intl",
+    "compatKey": "javascript.builtins.Intl.DateTimeFormat.DateTimeFormat.options_parameter.options_dateStyle_parameter",
+    "kind": "newWithOptions",
+    "name": "Intl.DateTimeFormat",
+    "objectArg": {
+      "index": 1,
+      "hasKeys": [
+        "dateStyle"
+      ]
+    }
+  },
+  {
+    "featureId": "intl",
+    "compatKey": "javascript.builtins.Intl.DateTimeFormat.DateTimeFormat.options_parameter.options_dayPeriod_parameter",
+    "kind": "newWithOptions",
+    "name": "Intl.DateTimeFormat",
+    "objectArg": {
+      "index": 1,
+      "hasKeys": [
+        "dayPeriod"
+      ]
+    }
+  },
+  {
+    "featureId": "intl",
+    "compatKey": "javascript.builtins.Intl.DateTimeFormat.DateTimeFormat.options_parameter.options_fractionalSecondDigits_parameter",
+    "kind": "newWithOptions",
+    "name": "Intl.DateTimeFormat",
+    "objectArg": {
+      "index": 1,
+      "hasKeys": [
+        "fractionalSecondDigits"
+      ]
+    }
+  },
+  {
+    "featureId": "intl",
+    "compatKey": "javascript.builtins.Intl.DateTimeFormat.DateTimeFormat.options_parameter.options_hourCycle_parameter",
+    "kind": "newWithOptions",
+    "name": "Intl.DateTimeFormat",
+    "objectArg": {
+      "index": 1,
+      "hasKeys": [
+        "hourCycle"
+      ]
+    }
+  },
+  {
+    "featureId": "intl",
+    "compatKey": "javascript.builtins.Intl.DateTimeFormat.DateTimeFormat.options_parameter.options_numberingSystem_parameter",
+    "kind": "newWithOptions",
+    "name": "Intl.DateTimeFormat",
+    "objectArg": {
+      "index": 1,
+      "hasKeys": [
+        "numberingSystem"
+      ]
+    }
+  },
+  {
+    "featureId": "intl",
+    "compatKey": "javascript.builtins.Intl.DateTimeFormat.DateTimeFormat.options_parameter.options_timeStyle_parameter",
+    "kind": "newWithOptions",
+    "name": "Intl.DateTimeFormat",
+    "objectArg": {
+      "index": 1,
+      "hasKeys": [
+        "timeStyle"
+      ]
+    }
+  },
+  {
+    "featureId": "intl",
+    "compatKey": "javascript.builtins.Intl.DateTimeFormat.DateTimeFormat.options_parameter.options_timeZoneName_parameter",
+    "kind": "newWithOptions",
+    "name": "Intl.DateTimeFormat",
+    "objectArg": {
+      "index": 1,
+      "hasKeys": [
+        "timeZoneName"
+      ]
+    }
+  },
+  {
+    "featureId": "intl",
+    "compatKey": "javascript.builtins.Intl.DateTimeFormat.DateTimeFormat.options_parameter.options_timeZone_parameter",
+    "kind": "newWithOptions",
+    "name": "Intl.DateTimeFormat",
+    "objectArg": {
+      "index": 1,
+      "hasKeys": [
+        "timeZone"
+      ]
+    }
+  },
+  {
+    "featureId": "intl",
+    "compatKey": "javascript.builtins.Intl.DateTimeFormat.format",
+    "kind": "instanceMember",
+    "iface": "DateTimeFormat",
+    "prop": "format"
+  },
+  {
+    "featureId": "intl",
+    "compatKey": "javascript.builtins.Intl.DateTimeFormat.formatRange",
+    "kind": "instanceMember",
+    "iface": "DateTimeFormat",
+    "prop": "formatRange"
+  },
+  {
+    "featureId": "intl",
+    "compatKey": "javascript.builtins.Intl.DateTimeFormat.formatRangeToParts",
+    "kind": "instanceMember",
+    "iface": "DateTimeFormat",
+    "prop": "formatRangeToParts"
+  },
+  {
+    "featureId": "intl",
+    "compatKey": "javascript.builtins.Intl.DateTimeFormat.formatToParts",
+    "kind": "instanceMember",
+    "iface": "DateTimeFormat",
+    "prop": "formatToParts"
+  },
+  {
+    "featureId": "intl",
+    "compatKey": "javascript.builtins.Intl.DateTimeFormat.resolvedOptions",
+    "kind": "instanceMember",
+    "iface": "DateTimeFormat",
+    "prop": "resolvedOptions"
+  },
+  {
+    "featureId": "intl",
+    "compatKey": "javascript.builtins.Intl.DateTimeFormat.supportedLocalesOf",
+    "kind": "callStatic",
+    "base": "Intl.DateTimeFormat",
+    "prop": "supportedLocalesOf"
+  },
+  {
+    "featureId": "intl",
     "compatKey": "javascript.builtins.Intl.NumberFormat.NumberFormat",
     "kind": "newMember",
     "base": "Intl",
     "prop": "NumberFormat"
+  },
+  {
+    "featureId": "intl",
+    "compatKey": "javascript.builtins.Intl.NumberFormat.NumberFormat.options_parameter.options_compactDisplay_parameter",
+    "kind": "newWithOptions",
+    "name": "Intl.NumberFormat",
+    "objectArg": {
+      "index": 1,
+      "hasKeys": [
+        "compactDisplay"
+      ]
+    }
+  },
+  {
+    "featureId": "intl",
+    "compatKey": "javascript.builtins.Intl.NumberFormat.NumberFormat.options_parameter.options_currencyDisplay_parameter",
+    "kind": "newWithOptions",
+    "name": "Intl.NumberFormat",
+    "objectArg": {
+      "index": 1,
+      "hasKeys": [
+        "currencyDisplay"
+      ]
+    }
+  },
+  {
+    "featureId": "intl",
+    "compatKey": "javascript.builtins.Intl.NumberFormat.NumberFormat.options_parameter.options_currencySign_parameter",
+    "kind": "newWithOptions",
+    "name": "Intl.NumberFormat",
+    "objectArg": {
+      "index": 1,
+      "hasKeys": [
+        "currencySign"
+      ]
+    }
+  },
+  {
+    "featureId": "intl",
+    "compatKey": "javascript.builtins.Intl.NumberFormat.NumberFormat.options_parameter.options_currency_parameter",
+    "kind": "newWithOptions",
+    "name": "Intl.NumberFormat",
+    "objectArg": {
+      "index": 1,
+      "hasKeys": [
+        "currency"
+      ]
+    }
+  },
+  {
+    "featureId": "intl",
+    "compatKey": "javascript.builtins.Intl.NumberFormat.NumberFormat.options_parameter.options_localeMatcher_parameter",
+    "kind": "newWithOptions",
+    "name": "Intl.NumberFormat",
+    "objectArg": {
+      "index": 1,
+      "hasKeys": [
+        "localeMatcher"
+      ]
+    }
+  },
+  {
+    "featureId": "intl",
+    "compatKey": "javascript.builtins.Intl.NumberFormat.NumberFormat.options_parameter.options_maximumFractionDigits_parameter",
+    "kind": "newWithOptions",
+    "name": "Intl.NumberFormat",
+    "objectArg": {
+      "index": 1,
+      "hasKeys": [
+        "maximumFractionDigits"
+      ]
+    }
+  },
+  {
+    "featureId": "intl",
+    "compatKey": "javascript.builtins.Intl.NumberFormat.NumberFormat.options_parameter.options_maximumSignificantDigits_parameter",
+    "kind": "newWithOptions",
+    "name": "Intl.NumberFormat",
+    "objectArg": {
+      "index": 1,
+      "hasKeys": [
+        "maximumSignificantDigits"
+      ]
+    }
+  },
+  {
+    "featureId": "intl",
+    "compatKey": "javascript.builtins.Intl.NumberFormat.NumberFormat.options_parameter.options_minimumFractionDigits_parameter",
+    "kind": "newWithOptions",
+    "name": "Intl.NumberFormat",
+    "objectArg": {
+      "index": 1,
+      "hasKeys": [
+        "minimumFractionDigits"
+      ]
+    }
+  },
+  {
+    "featureId": "intl",
+    "compatKey": "javascript.builtins.Intl.NumberFormat.NumberFormat.options_parameter.options_minimumIntegerDigits_parameter",
+    "kind": "newWithOptions",
+    "name": "Intl.NumberFormat",
+    "objectArg": {
+      "index": 1,
+      "hasKeys": [
+        "minimumIntegerDigits"
+      ]
+    }
+  },
+  {
+    "featureId": "intl",
+    "compatKey": "javascript.builtins.Intl.NumberFormat.NumberFormat.options_parameter.options_minimumSignificantDigits_parameter",
+    "kind": "newWithOptions",
+    "name": "Intl.NumberFormat",
+    "objectArg": {
+      "index": 1,
+      "hasKeys": [
+        "minimumSignificantDigits"
+      ]
+    }
+  },
+  {
+    "featureId": "intl",
+    "compatKey": "javascript.builtins.Intl.NumberFormat.NumberFormat.options_parameter.options_notation_parameter",
+    "kind": "newWithOptions",
+    "name": "Intl.NumberFormat",
+    "objectArg": {
+      "index": 1,
+      "hasKeys": [
+        "notation"
+      ]
+    }
+  },
+  {
+    "featureId": "intl",
+    "compatKey": "javascript.builtins.Intl.NumberFormat.NumberFormat.options_parameter.options_numberingSystem_parameter",
+    "kind": "newWithOptions",
+    "name": "Intl.NumberFormat",
+    "objectArg": {
+      "index": 1,
+      "hasKeys": [
+        "numberingSystem"
+      ]
+    }
+  },
+  {
+    "featureId": "intl",
+    "compatKey": "javascript.builtins.Intl.NumberFormat.NumberFormat.options_parameter.options_roundingIncrement_parameter",
+    "kind": "newWithOptions",
+    "name": "Intl.NumberFormat",
+    "objectArg": {
+      "index": 1,
+      "hasKeys": [
+        "roundingIncrement"
+      ]
+    }
+  },
+  {
+    "featureId": "intl",
+    "compatKey": "javascript.builtins.Intl.NumberFormat.NumberFormat.options_parameter.options_roundingMode_parameter",
+    "kind": "newWithOptions",
+    "name": "Intl.NumberFormat",
+    "objectArg": {
+      "index": 1,
+      "hasKeys": [
+        "roundingMode"
+      ]
+    }
+  },
+  {
+    "featureId": "intl",
+    "compatKey": "javascript.builtins.Intl.NumberFormat.NumberFormat.options_parameter.options_roundingPriority_parameter",
+    "kind": "newWithOptions",
+    "name": "Intl.NumberFormat",
+    "objectArg": {
+      "index": 1,
+      "hasKeys": [
+        "roundingPriority"
+      ]
+    }
+  },
+  {
+    "featureId": "intl",
+    "compatKey": "javascript.builtins.Intl.NumberFormat.NumberFormat.options_parameter.options_signDisplay_parameter",
+    "kind": "newWithOptions",
+    "name": "Intl.NumberFormat",
+    "objectArg": {
+      "index": 1,
+      "hasKeys": [
+        "signDisplay"
+      ]
+    }
+  },
+  {
+    "featureId": "intl",
+    "compatKey": "javascript.builtins.Intl.NumberFormat.NumberFormat.options_parameter.options_style_parameter",
+    "kind": "newWithOptions",
+    "name": "Intl.NumberFormat",
+    "objectArg": {
+      "index": 1,
+      "hasKeys": [
+        "style"
+      ]
+    }
+  },
+  {
+    "featureId": "intl",
+    "compatKey": "javascript.builtins.Intl.NumberFormat.NumberFormat.options_parameter.options_trailingZeroDisplay_parameter",
+    "kind": "newWithOptions",
+    "name": "Intl.NumberFormat",
+    "objectArg": {
+      "index": 1,
+      "hasKeys": [
+        "trailingZeroDisplay"
+      ]
+    }
+  },
+  {
+    "featureId": "intl",
+    "compatKey": "javascript.builtins.Intl.NumberFormat.NumberFormat.options_parameter.options_unitDisplay_parameter",
+    "kind": "newWithOptions",
+    "name": "Intl.NumberFormat",
+    "objectArg": {
+      "index": 1,
+      "hasKeys": [
+        "unitDisplay"
+      ]
+    }
+  },
+  {
+    "featureId": "intl",
+    "compatKey": "javascript.builtins.Intl.NumberFormat.NumberFormat.options_parameter.options_unit_parameter",
+    "kind": "newWithOptions",
+    "name": "Intl.NumberFormat",
+    "objectArg": {
+      "index": 1,
+      "hasKeys": [
+        "unit"
+      ]
+    }
+  },
+  {
+    "featureId": "intl",
+    "compatKey": "javascript.builtins.Intl.NumberFormat.NumberFormat.options_parameter.options_useGrouping_parameter",
+    "kind": "newWithOptions",
+    "name": "Intl.NumberFormat",
+    "objectArg": {
+      "index": 1,
+      "hasKeys": [
+        "useGrouping"
+      ]
+    }
+  },
+  {
+    "featureId": "intl",
+    "compatKey": "javascript.builtins.Intl.NumberFormat.format",
+    "kind": "instanceMember",
+    "iface": "NumberFormat",
+    "prop": "format"
+  },
+  {
+    "featureId": "intl",
+    "compatKey": "javascript.builtins.Intl.NumberFormat.formatRange",
+    "kind": "instanceMember",
+    "iface": "NumberFormat",
+    "prop": "formatRange"
+  },
+  {
+    "featureId": "intl",
+    "compatKey": "javascript.builtins.Intl.NumberFormat.formatRangeToParts",
+    "kind": "instanceMember",
+    "iface": "NumberFormat",
+    "prop": "formatRangeToParts"
+  },
+  {
+    "featureId": "intl",
+    "compatKey": "javascript.builtins.Intl.NumberFormat.formatToParts",
+    "kind": "instanceMember",
+    "iface": "NumberFormat",
+    "prop": "formatToParts"
+  },
+  {
+    "featureId": "intl",
+    "compatKey": "javascript.builtins.Intl.NumberFormat.resolvedOptions",
+    "kind": "instanceMember",
+    "iface": "NumberFormat",
+    "prop": "resolvedOptions"
+  },
+  {
+    "featureId": "intl",
+    "compatKey": "javascript.builtins.Intl.NumberFormat.supportedLocalesOf",
+    "kind": "callStatic",
+    "base": "Intl.NumberFormat",
+    "prop": "supportedLocalesOf"
   },
   {
     "featureId": "intl",
@@ -1151,8 +2811,8 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   {
     "featureId": "intl",
     "compatKey": "javascript.builtins.Object.toLocaleString",
-    "kind": "callStatic",
-    "base": "Object",
+    "kind": "instanceMember",
+    "iface": "Object",
     "prop": "toLocaleString"
   },
   {
@@ -1177,11 +2837,116 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "toLocaleUpperCase"
   },
   {
+    "featureId": "intl",
+    "compatKey": "javascript.builtins.TypedArray.toLocaleString",
+    "kind": "instanceMember",
+    "iface": "Int8Array",
+    "prop": "toLocaleString"
+  },
+  {
+    "featureId": "intl",
+    "compatKey": "javascript.builtins.TypedArray.toLocaleString",
+    "kind": "instanceMember",
+    "iface": "Uint8Array",
+    "prop": "toLocaleString"
+  },
+  {
+    "featureId": "intl",
+    "compatKey": "javascript.builtins.TypedArray.toLocaleString",
+    "kind": "instanceMember",
+    "iface": "Uint8ClampedArray",
+    "prop": "toLocaleString"
+  },
+  {
+    "featureId": "intl",
+    "compatKey": "javascript.builtins.TypedArray.toLocaleString",
+    "kind": "instanceMember",
+    "iface": "Int16Array",
+    "prop": "toLocaleString"
+  },
+  {
+    "featureId": "intl",
+    "compatKey": "javascript.builtins.TypedArray.toLocaleString",
+    "kind": "instanceMember",
+    "iface": "Uint16Array",
+    "prop": "toLocaleString"
+  },
+  {
+    "featureId": "intl",
+    "compatKey": "javascript.builtins.TypedArray.toLocaleString",
+    "kind": "instanceMember",
+    "iface": "Int32Array",
+    "prop": "toLocaleString"
+  },
+  {
+    "featureId": "intl",
+    "compatKey": "javascript.builtins.TypedArray.toLocaleString",
+    "kind": "instanceMember",
+    "iface": "Uint32Array",
+    "prop": "toLocaleString"
+  },
+  {
+    "featureId": "intl",
+    "compatKey": "javascript.builtins.TypedArray.toLocaleString",
+    "kind": "instanceMember",
+    "iface": "BigInt64Array",
+    "prop": "toLocaleString"
+  },
+  {
+    "featureId": "intl",
+    "compatKey": "javascript.builtins.TypedArray.toLocaleString",
+    "kind": "instanceMember",
+    "iface": "BigUint64Array",
+    "prop": "toLocaleString"
+  },
+  {
+    "featureId": "intl",
+    "compatKey": "javascript.builtins.TypedArray.toLocaleString",
+    "kind": "instanceMember",
+    "iface": "Float16Array",
+    "prop": "toLocaleString"
+  },
+  {
+    "featureId": "intl",
+    "compatKey": "javascript.builtins.TypedArray.toLocaleString",
+    "kind": "instanceMember",
+    "iface": "Float32Array",
+    "prop": "toLocaleString"
+  },
+  {
+    "featureId": "intl",
+    "compatKey": "javascript.builtins.TypedArray.toLocaleString",
+    "kind": "instanceMember",
+    "iface": "Float64Array",
+    "prop": "toLocaleString"
+  },
+  {
     "featureId": "intl-display-names",
     "compatKey": "javascript.builtins.Intl.DisplayNames.DisplayNames",
     "kind": "newMember",
     "base": "Intl",
     "prop": "DisplayNames"
+  },
+  {
+    "featureId": "intl-display-names",
+    "compatKey": "javascript.builtins.Intl.DisplayNames.of",
+    "kind": "instanceMember",
+    "iface": "DisplayNames",
+    "prop": "of"
+  },
+  {
+    "featureId": "intl-display-names",
+    "compatKey": "javascript.builtins.Intl.DisplayNames.resolvedOptions",
+    "kind": "instanceMember",
+    "iface": "DisplayNames",
+    "prop": "resolvedOptions"
+  },
+  {
+    "featureId": "intl-display-names",
+    "compatKey": "javascript.builtins.Intl.DisplayNames.supportedLocalesOf",
+    "kind": "callStatic",
+    "base": "Intl.DisplayNames",
+    "prop": "supportedLocalesOf"
   },
   {
     "featureId": "intl-duration-format",
@@ -1191,11 +2956,67 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "DurationFormat"
   },
   {
+    "featureId": "intl-duration-format",
+    "compatKey": "javascript.builtins.Intl.DurationFormat.format",
+    "kind": "instanceMember",
+    "iface": "DurationFormat",
+    "prop": "format"
+  },
+  {
+    "featureId": "intl-duration-format",
+    "compatKey": "javascript.builtins.Intl.DurationFormat.formatToParts",
+    "kind": "instanceMember",
+    "iface": "DurationFormat",
+    "prop": "formatToParts"
+  },
+  {
+    "featureId": "intl-duration-format",
+    "compatKey": "javascript.builtins.Intl.DurationFormat.resolvedOptions",
+    "kind": "instanceMember",
+    "iface": "DurationFormat",
+    "prop": "resolvedOptions"
+  },
+  {
+    "featureId": "intl-duration-format",
+    "compatKey": "javascript.builtins.Intl.DurationFormat.supportedLocalesOf",
+    "kind": "callStatic",
+    "base": "Intl.DurationFormat",
+    "prop": "supportedLocalesOf"
+  },
+  {
     "featureId": "intl-list-format",
     "compatKey": "javascript.builtins.Intl.ListFormat.ListFormat",
     "kind": "newMember",
     "base": "Intl",
     "prop": "ListFormat"
+  },
+  {
+    "featureId": "intl-list-format",
+    "compatKey": "javascript.builtins.Intl.ListFormat.format",
+    "kind": "instanceMember",
+    "iface": "ListFormat",
+    "prop": "format"
+  },
+  {
+    "featureId": "intl-list-format",
+    "compatKey": "javascript.builtins.Intl.ListFormat.formatToParts",
+    "kind": "instanceMember",
+    "iface": "ListFormat",
+    "prop": "formatToParts"
+  },
+  {
+    "featureId": "intl-list-format",
+    "compatKey": "javascript.builtins.Intl.ListFormat.resolvedOptions",
+    "kind": "instanceMember",
+    "iface": "ListFormat",
+    "prop": "resolvedOptions"
+  },
+  {
+    "featureId": "intl-list-format",
+    "compatKey": "javascript.builtins.Intl.ListFormat.supportedLocalesOf",
+    "kind": "callStatic",
+    "base": "Intl.ListFormat",
+    "prop": "supportedLocalesOf"
   },
   {
     "featureId": "intl-locale",
@@ -1205,11 +3026,230 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "Locale"
   },
   {
+    "featureId": "intl-locale",
+    "compatKey": "javascript.builtins.Intl.Locale.baseName",
+    "kind": "instanceMember",
+    "iface": "Locale",
+    "prop": "baseName",
+    "write": "keeps"
+  },
+  {
+    "featureId": "intl-locale",
+    "compatKey": "javascript.builtins.Intl.Locale.calendar",
+    "kind": "instanceMember",
+    "iface": "Locale",
+    "prop": "calendar",
+    "write": "keeps"
+  },
+  {
+    "featureId": "intl-locale",
+    "compatKey": "javascript.builtins.Intl.Locale.caseFirst",
+    "kind": "instanceMember",
+    "iface": "Locale",
+    "prop": "caseFirst",
+    "write": "keeps"
+  },
+  {
+    "featureId": "intl-locale",
+    "compatKey": "javascript.builtins.Intl.Locale.collation",
+    "kind": "instanceMember",
+    "iface": "Locale",
+    "prop": "collation",
+    "write": "keeps"
+  },
+  {
+    "featureId": "intl-locale",
+    "compatKey": "javascript.builtins.Intl.Locale.hourCycle",
+    "kind": "instanceMember",
+    "iface": "Locale",
+    "prop": "hourCycle",
+    "write": "keeps"
+  },
+  {
+    "featureId": "intl-locale",
+    "compatKey": "javascript.builtins.Intl.Locale.language",
+    "kind": "instanceMember",
+    "iface": "Locale",
+    "prop": "language",
+    "write": "keeps"
+  },
+  {
+    "featureId": "intl-locale",
+    "compatKey": "javascript.builtins.Intl.Locale.maximize",
+    "kind": "instanceMember",
+    "iface": "Locale",
+    "prop": "maximize"
+  },
+  {
+    "featureId": "intl-locale",
+    "compatKey": "javascript.builtins.Intl.Locale.minimize",
+    "kind": "instanceMember",
+    "iface": "Locale",
+    "prop": "minimize"
+  },
+  {
+    "featureId": "intl-locale",
+    "compatKey": "javascript.builtins.Intl.Locale.numberingSystem",
+    "kind": "instanceMember",
+    "iface": "Locale",
+    "prop": "numberingSystem",
+    "write": "keeps"
+  },
+  {
+    "featureId": "intl-locale",
+    "compatKey": "javascript.builtins.Intl.Locale.numeric",
+    "kind": "instanceMember",
+    "iface": "Locale",
+    "prop": "numeric",
+    "write": "keeps"
+  },
+  {
+    "featureId": "intl-locale",
+    "compatKey": "javascript.builtins.Intl.Locale.region",
+    "kind": "instanceMember",
+    "iface": "Locale",
+    "prop": "region",
+    "write": "keeps"
+  },
+  {
+    "featureId": "intl-locale",
+    "compatKey": "javascript.builtins.Intl.Locale.script",
+    "kind": "instanceMember",
+    "iface": "Locale",
+    "prop": "script",
+    "write": "keeps"
+  },
+  {
+    "featureId": "intl-locale",
+    "compatKey": "javascript.builtins.Intl.Locale.toString",
+    "kind": "instanceMember",
+    "iface": "Locale",
+    "prop": "toString"
+  },
+  {
+    "featureId": "intl-locale-info",
+    "compatKey": "javascript.builtins.Intl.Locale.getCalendars",
+    "kind": "instanceMember",
+    "iface": "Locale",
+    "prop": "getCalendars"
+  },
+  {
+    "featureId": "intl-locale-info",
+    "compatKey": "javascript.builtins.Intl.Locale.getCollations",
+    "kind": "instanceMember",
+    "iface": "Locale",
+    "prop": "getCollations"
+  },
+  {
+    "featureId": "intl-locale-info",
+    "compatKey": "javascript.builtins.Intl.Locale.getHourCycles",
+    "kind": "instanceMember",
+    "iface": "Locale",
+    "prop": "getHourCycles"
+  },
+  {
+    "featureId": "intl-locale-info",
+    "compatKey": "javascript.builtins.Intl.Locale.getNumberingSystems",
+    "kind": "instanceMember",
+    "iface": "Locale",
+    "prop": "getNumberingSystems"
+  },
+  {
+    "featureId": "intl-locale-info",
+    "compatKey": "javascript.builtins.Intl.Locale.getTextInfo",
+    "kind": "instanceMember",
+    "iface": "Locale",
+    "prop": "getTextInfo"
+  },
+  {
+    "featureId": "intl-locale-info",
+    "compatKey": "javascript.builtins.Intl.Locale.getTimeZones",
+    "kind": "instanceMember",
+    "iface": "Locale",
+    "prop": "getTimeZones"
+  },
+  {
+    "featureId": "intl-locale-info",
+    "compatKey": "javascript.builtins.Intl.Locale.getWeekInfo",
+    "kind": "instanceMember",
+    "iface": "Locale",
+    "prop": "getWeekInfo"
+  },
+  {
     "featureId": "intl-plural-rules",
     "compatKey": "javascript.builtins.Intl.PluralRules.PluralRules",
     "kind": "newMember",
     "base": "Intl",
     "prop": "PluralRules"
+  },
+  {
+    "featureId": "intl-plural-rules",
+    "compatKey": "javascript.builtins.Intl.PluralRules.PluralRules.options_parameter.options_roundingIncrement_parameter",
+    "kind": "newWithOptions",
+    "name": "Intl.PluralRules",
+    "objectArg": {
+      "index": 1,
+      "hasKeys": [
+        "roundingIncrement"
+      ]
+    }
+  },
+  {
+    "featureId": "intl-plural-rules",
+    "compatKey": "javascript.builtins.Intl.PluralRules.PluralRules.options_parameter.options_roundingMode_parameter",
+    "kind": "newWithOptions",
+    "name": "Intl.PluralRules",
+    "objectArg": {
+      "index": 1,
+      "hasKeys": [
+        "roundingMode"
+      ]
+    }
+  },
+  {
+    "featureId": "intl-plural-rules",
+    "compatKey": "javascript.builtins.Intl.PluralRules.PluralRules.options_parameter.options_roundingPriority_parameter",
+    "kind": "newWithOptions",
+    "name": "Intl.PluralRules",
+    "objectArg": {
+      "index": 1,
+      "hasKeys": [
+        "roundingPriority"
+      ]
+    }
+  },
+  {
+    "featureId": "intl-plural-rules",
+    "compatKey": "javascript.builtins.Intl.PluralRules.PluralRules.options_parameter.options_trailingZeroDisplay_parameter",
+    "kind": "newWithOptions",
+    "name": "Intl.PluralRules",
+    "objectArg": {
+      "index": 1,
+      "hasKeys": [
+        "trailingZeroDisplay"
+      ]
+    }
+  },
+  {
+    "featureId": "intl-plural-rules",
+    "compatKey": "javascript.builtins.Intl.PluralRules.resolvedOptions",
+    "kind": "instanceMember",
+    "iface": "PluralRules",
+    "prop": "resolvedOptions"
+  },
+  {
+    "featureId": "intl-plural-rules",
+    "compatKey": "javascript.builtins.Intl.PluralRules.select",
+    "kind": "instanceMember",
+    "iface": "PluralRules",
+    "prop": "select"
+  },
+  {
+    "featureId": "intl-plural-rules",
+    "compatKey": "javascript.builtins.Intl.PluralRules.supportedLocalesOf",
+    "kind": "callStatic",
+    "base": "Intl.PluralRules",
+    "prop": "supportedLocalesOf"
   },
   {
     "featureId": "intl-relative-time-format",
@@ -1219,6 +3259,70 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "RelativeTimeFormat"
   },
   {
+    "featureId": "intl-relative-time-format",
+    "compatKey": "javascript.builtins.Intl.RelativeTimeFormat.RelativeTimeFormat.options_parameter.options_localeMatcher_parameter",
+    "kind": "newWithOptions",
+    "name": "Intl.RelativeTimeFormat",
+    "objectArg": {
+      "index": 1,
+      "hasKeys": [
+        "localeMatcher"
+      ]
+    }
+  },
+  {
+    "featureId": "intl-relative-time-format",
+    "compatKey": "javascript.builtins.Intl.RelativeTimeFormat.RelativeTimeFormat.options_parameter.options_numberingSystem_parameter",
+    "kind": "newWithOptions",
+    "name": "Intl.RelativeTimeFormat",
+    "objectArg": {
+      "index": 1,
+      "hasKeys": [
+        "numberingSystem"
+      ]
+    }
+  },
+  {
+    "featureId": "intl-relative-time-format",
+    "compatKey": "javascript.builtins.Intl.RelativeTimeFormat.RelativeTimeFormat.options_parameter.options_numeric_parameter",
+    "kind": "newWithOptions",
+    "name": "Intl.RelativeTimeFormat",
+    "objectArg": {
+      "index": 1,
+      "hasKeys": [
+        "numeric"
+      ]
+    }
+  },
+  {
+    "featureId": "intl-relative-time-format",
+    "compatKey": "javascript.builtins.Intl.RelativeTimeFormat.format",
+    "kind": "instanceMember",
+    "iface": "RelativeTimeFormat",
+    "prop": "format"
+  },
+  {
+    "featureId": "intl-relative-time-format",
+    "compatKey": "javascript.builtins.Intl.RelativeTimeFormat.formatToParts",
+    "kind": "instanceMember",
+    "iface": "RelativeTimeFormat",
+    "prop": "formatToParts"
+  },
+  {
+    "featureId": "intl-relative-time-format",
+    "compatKey": "javascript.builtins.Intl.RelativeTimeFormat.resolvedOptions",
+    "kind": "instanceMember",
+    "iface": "RelativeTimeFormat",
+    "prop": "resolvedOptions"
+  },
+  {
+    "featureId": "intl-relative-time-format",
+    "compatKey": "javascript.builtins.Intl.RelativeTimeFormat.supportedLocalesOf",
+    "kind": "callStatic",
+    "base": "Intl.RelativeTimeFormat",
+    "prop": "supportedLocalesOf"
+  },
+  {
     "featureId": "intl-segmenter",
     "compatKey": "javascript.builtins.Intl.Segmenter.Segmenter",
     "kind": "newMember",
@@ -1226,123 +3330,135 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "Segmenter"
   },
   {
+    "featureId": "intl-segmenter",
+    "compatKey": "javascript.builtins.Intl.Segmenter.resolvedOptions",
+    "kind": "instanceMember",
+    "iface": "Segmenter",
+    "prop": "resolvedOptions"
+  },
+  {
+    "featureId": "intl-segmenter",
+    "compatKey": "javascript.builtins.Intl.Segmenter.segment",
+    "kind": "instanceMember",
+    "iface": "Segmenter",
+    "prop": "segment"
+  },
+  {
+    "featureId": "intl-segmenter",
+    "compatKey": "javascript.builtins.Intl.Segmenter.supportedLocalesOf",
+    "kind": "callStatic",
+    "base": "Intl.Segmenter",
+    "prop": "supportedLocalesOf"
+  },
+  {
+    "featureId": "intl-segmenter",
+    "compatKey": "javascript.builtins.Intl.Segments.containing",
+    "kind": "instanceMember",
+    "iface": "Segments",
+    "prop": "containing"
+  },
+  {
     "featureId": "is-error",
+    "compatKey": "javascript.builtins.Error.isError",
     "kind": "callStatic",
     "base": "Error",
-    "prop": "isError",
-    "compatKey": "javascript.builtins.Error.isError"
-  },
-  {
-    "featureId": "iterator-includes",
-    "compatKey": "javascript.builtins.Iterator.includes",
-    "kind": "instanceMember",
-    "iface": "Iterator",
-    "prop": "includes"
-  },
-  {
-    "featureId": "iterator-join",
-    "compatKey": "javascript.builtins.Iterator.join",
-    "kind": "instanceMember",
-    "iface": "Iterator",
-    "prop": "join"
+    "prop": "isError"
   },
   {
     "featureId": "iterator-methods",
-    "kind": "instanceMember",
-    "iface": "Iterator",
-    "prop": "drop",
-    "compatKey": "javascript.builtins.Iterator.drop"
+    "compatKey": "javascript.builtins.Iterator.Iterator",
+    "kind": "newIdent",
+    "name": "Iterator"
   },
   {
     "featureId": "iterator-methods",
+    "compatKey": "javascript.builtins.Iterator.drop",
     "kind": "instanceMember",
     "iface": "Iterator",
-    "prop": "every",
-    "compatKey": "javascript.builtins.Iterator.every"
+    "prop": "drop"
   },
   {
     "featureId": "iterator-methods",
+    "compatKey": "javascript.builtins.Iterator.every",
     "kind": "instanceMember",
     "iface": "Iterator",
-    "prop": "filter",
-    "compatKey": "javascript.builtins.Iterator.filter"
+    "prop": "every"
   },
   {
     "featureId": "iterator-methods",
+    "compatKey": "javascript.builtins.Iterator.filter",
     "kind": "instanceMember",
     "iface": "Iterator",
-    "prop": "find",
-    "compatKey": "javascript.builtins.Iterator.find"
+    "prop": "filter"
   },
   {
     "featureId": "iterator-methods",
+    "compatKey": "javascript.builtins.Iterator.find",
     "kind": "instanceMember",
     "iface": "Iterator",
-    "prop": "flatMap",
-    "compatKey": "javascript.builtins.Iterator.flatMap"
+    "prop": "find"
   },
   {
     "featureId": "iterator-methods",
+    "compatKey": "javascript.builtins.Iterator.flatMap",
     "kind": "instanceMember",
     "iface": "Iterator",
-    "prop": "forEach",
-    "compatKey": "javascript.builtins.Iterator.forEach"
+    "prop": "flatMap"
   },
   {
     "featureId": "iterator-methods",
+    "compatKey": "javascript.builtins.Iterator.forEach",
+    "kind": "instanceMember",
+    "iface": "Iterator",
+    "prop": "forEach"
+  },
+  {
+    "featureId": "iterator-methods",
+    "compatKey": "javascript.builtins.Iterator.from",
     "kind": "callStatic",
     "base": "Iterator",
-    "prop": "from",
-    "compatKey": "javascript.builtins.Iterator.from"
+    "prop": "from"
   },
   {
     "featureId": "iterator-methods",
+    "compatKey": "javascript.builtins.Iterator.map",
     "kind": "instanceMember",
     "iface": "Iterator",
-    "prop": "map",
-    "compatKey": "javascript.builtins.Iterator.map"
+    "prop": "map"
   },
   {
     "featureId": "iterator-methods",
+    "compatKey": "javascript.builtins.Iterator.reduce",
     "kind": "instanceMember",
     "iface": "Iterator",
-    "prop": "reduce",
-    "compatKey": "javascript.builtins.Iterator.reduce"
+    "prop": "reduce"
   },
   {
     "featureId": "iterator-methods",
+    "compatKey": "javascript.builtins.Iterator.some",
     "kind": "instanceMember",
     "iface": "Iterator",
-    "prop": "some",
-    "compatKey": "javascript.builtins.Iterator.some"
+    "prop": "some"
   },
   {
     "featureId": "iterator-methods",
+    "compatKey": "javascript.builtins.Iterator.take",
     "kind": "instanceMember",
     "iface": "Iterator",
-    "prop": "take",
-    "compatKey": "javascript.builtins.Iterator.take"
+    "prop": "take"
   },
   {
     "featureId": "iterator-methods",
+    "compatKey": "javascript.builtins.Iterator.toArray",
     "kind": "instanceMember",
     "iface": "Iterator",
-    "prop": "toArray",
-    "compatKey": "javascript.builtins.Iterator.toArray"
+    "prop": "toArray"
   },
   {
-    "featureId": "iterator-zip-zipkeyed",
-    "compatKey": "javascript.builtins.Iterator.zip",
-    "kind": "callStatic",
-    "base": "Iterator",
-    "prop": "zip"
-  },
-  {
-    "featureId": "iterator-zip-zipkeyed",
-    "compatKey": "javascript.builtins.Iterator.zipKeyed",
-    "kind": "callStatic",
-    "base": "Iterator",
-    "prop": "zipKeyed"
+    "featureId": "javascript",
+    "compatKey": "javascript.builtins.Boolean.Boolean",
+    "kind": "newIdent",
+    "name": "Boolean"
   },
   {
     "featureId": "javascript",
@@ -1357,6 +3473,12 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "Boolean",
     "prop": "valueOf"
+  },
+  {
+    "featureId": "javascript",
+    "compatKey": "javascript.builtins.Error.Error",
+    "kind": "newIdent",
+    "name": "Error"
   },
   {
     "featureId": "javascript",
@@ -1380,6 +3502,42 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "toString"
   },
   {
+    "featureId": "javascript",
+    "compatKey": "javascript.builtins.EvalError.EvalError",
+    "kind": "newIdent",
+    "name": "EvalError"
+  },
+  {
+    "featureId": "javascript",
+    "compatKey": "javascript.builtins.RangeError.RangeError",
+    "kind": "newIdent",
+    "name": "RangeError"
+  },
+  {
+    "featureId": "javascript",
+    "compatKey": "javascript.builtins.ReferenceError.ReferenceError",
+    "kind": "newIdent",
+    "name": "ReferenceError"
+  },
+  {
+    "featureId": "javascript",
+    "compatKey": "javascript.builtins.SyntaxError.SyntaxError",
+    "kind": "newIdent",
+    "name": "SyntaxError"
+  },
+  {
+    "featureId": "javascript",
+    "compatKey": "javascript.builtins.TypeError.TypeError",
+    "kind": "newIdent",
+    "name": "TypeError"
+  },
+  {
+    "featureId": "javascript",
+    "compatKey": "javascript.builtins.URIError.URIError",
+    "kind": "newIdent",
+    "name": "URIError"
+  },
+  {
     "featureId": "json",
     "compatKey": "javascript.builtins.JSON.parse",
     "kind": "callStatic",
@@ -1394,18 +3552,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "stringify"
   },
   {
-    "featureId": "json-raw",
-    "compatKey": "javascript.builtins.JSON.isRawJSON",
-    "kind": "callStatic",
-    "base": "JSON",
-    "prop": "isRawJSON"
-  },
-  {
-    "featureId": "json-raw",
-    "compatKey": "javascript.builtins.JSON.rawJSON",
-    "kind": "callStatic",
-    "base": "JSON",
-    "prop": "rawJSON"
+    "featureId": "map",
+    "compatKey": "javascript.builtins.Map.Map",
+    "kind": "newIdent",
+    "name": "Map"
   },
   {
     "featureId": "map",
@@ -1468,7 +3618,8 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.Map.size",
     "kind": "instanceMember",
     "iface": "Map",
-    "prop": "size"
+    "prop": "size",
+    "write": "keeps"
   },
   {
     "featureId": "map",
@@ -1482,56 +3633,72 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.Math.E",
     "kind": "staticMember",
     "base": "Math",
-    "prop": "E"
+    "prop": "E",
+    "write": "keeps",
+    "fixed": true
   },
   {
     "featureId": "number",
     "compatKey": "javascript.builtins.Math.LN10",
     "kind": "staticMember",
     "base": "Math",
-    "prop": "LN10"
+    "prop": "LN10",
+    "write": "keeps",
+    "fixed": true
   },
   {
     "featureId": "number",
     "compatKey": "javascript.builtins.Math.LN2",
     "kind": "staticMember",
     "base": "Math",
-    "prop": "LN2"
+    "prop": "LN2",
+    "write": "keeps",
+    "fixed": true
   },
   {
     "featureId": "number",
     "compatKey": "javascript.builtins.Math.LOG10E",
     "kind": "staticMember",
     "base": "Math",
-    "prop": "LOG10E"
+    "prop": "LOG10E",
+    "write": "keeps",
+    "fixed": true
   },
   {
     "featureId": "number",
     "compatKey": "javascript.builtins.Math.LOG2E",
     "kind": "staticMember",
     "base": "Math",
-    "prop": "LOG2E"
+    "prop": "LOG2E",
+    "write": "keeps",
+    "fixed": true
   },
   {
     "featureId": "number",
     "compatKey": "javascript.builtins.Math.PI",
     "kind": "staticMember",
     "base": "Math",
-    "prop": "PI"
+    "prop": "PI",
+    "write": "keeps",
+    "fixed": true
   },
   {
     "featureId": "number",
     "compatKey": "javascript.builtins.Math.SQRT1_2",
     "kind": "staticMember",
     "base": "Math",
-    "prop": "SQRT1_2"
+    "prop": "SQRT1_2",
+    "write": "keeps",
+    "fixed": true
   },
   {
     "featureId": "number",
     "compatKey": "javascript.builtins.Math.SQRT2",
     "kind": "staticMember",
     "base": "Math",
-    "prop": "SQRT2"
+    "prop": "SQRT2",
+    "write": "keeps",
+    "fixed": true
   },
   {
     "featureId": "number",
@@ -1783,56 +3950,78 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.Number.EPSILON",
     "kind": "staticMember",
     "base": "Number",
-    "prop": "EPSILON"
+    "prop": "EPSILON",
+    "write": "keeps",
+    "fixed": true
   },
   {
     "featureId": "number",
     "compatKey": "javascript.builtins.Number.MAX_SAFE_INTEGER",
     "kind": "staticMember",
     "base": "Number",
-    "prop": "MAX_SAFE_INTEGER"
+    "prop": "MAX_SAFE_INTEGER",
+    "write": "keeps",
+    "fixed": true
   },
   {
     "featureId": "number",
     "compatKey": "javascript.builtins.Number.MAX_VALUE",
     "kind": "staticMember",
     "base": "Number",
-    "prop": "MAX_VALUE"
+    "prop": "MAX_VALUE",
+    "write": "keeps",
+    "fixed": true
   },
   {
     "featureId": "number",
     "compatKey": "javascript.builtins.Number.MIN_SAFE_INTEGER",
     "kind": "staticMember",
     "base": "Number",
-    "prop": "MIN_SAFE_INTEGER"
+    "prop": "MIN_SAFE_INTEGER",
+    "write": "keeps",
+    "fixed": true
   },
   {
     "featureId": "number",
     "compatKey": "javascript.builtins.Number.MIN_VALUE",
     "kind": "staticMember",
     "base": "Number",
-    "prop": "MIN_VALUE"
+    "prop": "MIN_VALUE",
+    "write": "keeps",
+    "fixed": true
   },
   {
     "featureId": "number",
     "compatKey": "javascript.builtins.Number.NEGATIVE_INFINITY",
     "kind": "staticMember",
     "base": "Number",
-    "prop": "NEGATIVE_INFINITY"
+    "prop": "NEGATIVE_INFINITY",
+    "write": "keeps",
+    "fixed": true
   },
   {
     "featureId": "number",
     "compatKey": "javascript.builtins.Number.NaN",
     "kind": "staticMember",
     "base": "Number",
-    "prop": "NaN"
+    "prop": "NaN",
+    "write": "keeps",
+    "fixed": true
+  },
+  {
+    "featureId": "number",
+    "compatKey": "javascript.builtins.Number.Number",
+    "kind": "newIdent",
+    "name": "Number"
   },
   {
     "featureId": "number",
     "compatKey": "javascript.builtins.Number.POSITIVE_INFINITY",
     "kind": "staticMember",
     "base": "Number",
-    "prop": "POSITIVE_INFINITY"
+    "prop": "POSITIVE_INFINITY",
+    "write": "keeps",
+    "fixed": true
   },
   {
     "featureId": "number",
@@ -1920,6 +4109,12 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "object-object",
+    "compatKey": "javascript.builtins.Object.Object",
+    "kind": "newIdent",
+    "name": "Object"
+  },
+  {
+    "featureId": "object-object",
     "compatKey": "javascript.builtins.Object.assign",
     "kind": "callStatic",
     "base": "Object",
@@ -1928,8 +4123,8 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   {
     "featureId": "object-object",
     "compatKey": "javascript.builtins.Object.constructor",
-    "kind": "staticMember",
-    "base": "Object",
+    "kind": "instanceMember",
+    "iface": "Object",
     "prop": "constructor"
   },
   {
@@ -2012,8 +4207,8 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   {
     "featureId": "object-object",
     "compatKey": "javascript.builtins.Object.hasOwnProperty",
-    "kind": "callStatic",
-    "base": "Object",
+    "kind": "instanceMember",
+    "iface": "Object",
     "prop": "hasOwnProperty"
   },
   {
@@ -2040,8 +4235,8 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   {
     "featureId": "object-object",
     "compatKey": "javascript.builtins.Object.isPrototypeOf",
-    "kind": "callStatic",
-    "base": "Object",
+    "kind": "instanceMember",
+    "iface": "Object",
     "prop": "isPrototypeOf"
   },
   {
@@ -2068,8 +4263,8 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   {
     "featureId": "object-object",
     "compatKey": "javascript.builtins.Object.propertyIsEnumerable",
-    "kind": "callStatic",
-    "base": "Object",
+    "kind": "instanceMember",
+    "iface": "Object",
     "prop": "propertyIsEnumerable"
   },
   {
@@ -2089,15 +4284,15 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   {
     "featureId": "object-object",
     "compatKey": "javascript.builtins.Object.toString",
-    "kind": "callStatic",
-    "base": "Object",
+    "kind": "instanceMember",
+    "iface": "Object",
     "prop": "toString"
   },
   {
     "featureId": "object-object",
     "compatKey": "javascript.builtins.Object.valueOf",
-    "kind": "callStatic",
-    "base": "Object",
+    "kind": "instanceMember",
+    "iface": "Object",
     "prop": "valueOf"
   },
   {
@@ -2106,6 +4301,12 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "callStatic",
     "base": "Object",
     "prop": "values"
+  },
+  {
+    "featureId": "promise",
+    "compatKey": "javascript.builtins.Promise.Promise",
+    "kind": "newIdent",
+    "name": "Promise"
   },
   {
     "featureId": "promise",
@@ -2158,6 +4359,12 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "promise-any",
+    "compatKey": "javascript.builtins.AggregateError.AggregateError",
+    "kind": "newIdent",
+    "name": "AggregateError"
+  },
+  {
+    "featureId": "promise-any",
     "compatKey": "javascript.builtins.AggregateError.errors",
     "kind": "instanceMember",
     "iface": "AggregateError",
@@ -2190,6 +4397,12 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "callStatic",
     "base": "Promise",
     "prop": "withResolvers"
+  },
+  {
+    "featureId": "proxy-reflect",
+    "compatKey": "javascript.builtins.Proxy.Proxy",
+    "kind": "newIdent",
+    "name": "Proxy"
   },
   {
     "featureId": "proxy-reflect",
@@ -2291,10 +4504,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "regexp",
+    "compatKey": "javascript.builtins.RegExp.RegExp",
+    "kind": "newIdent",
+    "name": "RegExp"
+  },
+  {
+    "featureId": "regexp",
     "compatKey": "javascript.builtins.RegExp.dotAll",
     "kind": "instanceMember",
     "iface": "RegExp",
-    "prop": "dotAll"
+    "prop": "dotAll",
+    "write": "keeps"
   },
   {
     "featureId": "regexp",
@@ -2308,56 +4528,65 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.RegExp.flags",
     "kind": "instanceMember",
     "iface": "RegExp",
-    "prop": "flags"
+    "prop": "flags",
+    "write": "keeps"
   },
   {
     "featureId": "regexp",
     "compatKey": "javascript.builtins.RegExp.global",
     "kind": "instanceMember",
     "iface": "RegExp",
-    "prop": "global"
+    "prop": "global",
+    "write": "keeps"
   },
   {
     "featureId": "regexp",
     "compatKey": "javascript.builtins.RegExp.hasIndices",
     "kind": "instanceMember",
     "iface": "RegExp",
-    "prop": "hasIndices"
+    "prop": "hasIndices",
+    "write": "keeps"
   },
   {
     "featureId": "regexp",
     "compatKey": "javascript.builtins.RegExp.ignoreCase",
     "kind": "instanceMember",
     "iface": "RegExp",
-    "prop": "ignoreCase"
+    "prop": "ignoreCase",
+    "write": "keeps"
   },
   {
     "featureId": "regexp",
     "compatKey": "javascript.builtins.RegExp.lastIndex",
     "kind": "instanceMember",
     "iface": "RegExp",
-    "prop": "lastIndex"
+    "prop": "lastIndex",
+    "write": "sets",
+    "fixed": true
   },
   {
     "featureId": "regexp",
     "compatKey": "javascript.builtins.RegExp.multiline",
     "kind": "instanceMember",
     "iface": "RegExp",
-    "prop": "multiline"
+    "prop": "multiline",
+    "write": "keeps"
   },
   {
     "featureId": "regexp",
     "compatKey": "javascript.builtins.RegExp.source",
     "kind": "instanceMember",
     "iface": "RegExp",
-    "prop": "source"
+    "prop": "source",
+    "write": "keeps"
   },
   {
     "featureId": "regexp",
     "compatKey": "javascript.builtins.RegExp.sticky",
     "kind": "instanceMember",
     "iface": "RegExp",
-    "prop": "sticky"
+    "prop": "sticky",
+    "write": "keeps"
   },
   {
     "featureId": "regexp",
@@ -2378,14 +4607,16 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.RegExp.unicode",
     "kind": "instanceMember",
     "iface": "RegExp",
-    "prop": "unicode"
+    "prop": "unicode",
+    "write": "keeps"
   },
   {
     "featureId": "regexp",
     "compatKey": "javascript.builtins.RegExp.unicodeSets",
     "kind": "instanceMember",
     "iface": "RegExp",
-    "prop": "unicodeSets"
+    "prop": "unicodeSets",
+    "write": "keeps"
   },
   {
     "featureId": "regexp-compile",
@@ -2406,49 +4637,168 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.RegExp.input",
     "kind": "staticMember",
     "base": "RegExp",
-    "prop": "input"
+    "prop": "input",
+    "write": "sets"
+  },
+  {
+    "featureId": "regexp-static-properties",
+    "compatKey": "javascript.builtins.RegExp.input",
+    "kind": "staticMember",
+    "base": "RegExp",
+    "prop": "$_",
+    "write": "sets"
   },
   {
     "featureId": "regexp-static-properties",
     "compatKey": "javascript.builtins.RegExp.lastMatch",
     "kind": "staticMember",
     "base": "RegExp",
-    "prop": "lastMatch"
+    "prop": "lastMatch",
+    "write": "keeps"
+  },
+  {
+    "featureId": "regexp-static-properties",
+    "compatKey": "javascript.builtins.RegExp.lastMatch",
+    "kind": "staticMember",
+    "base": "RegExp",
+    "prop": "$&",
+    "write": "keeps"
   },
   {
     "featureId": "regexp-static-properties",
     "compatKey": "javascript.builtins.RegExp.lastParen",
     "kind": "staticMember",
     "base": "RegExp",
-    "prop": "lastParen"
+    "prop": "lastParen",
+    "write": "keeps"
+  },
+  {
+    "featureId": "regexp-static-properties",
+    "compatKey": "javascript.builtins.RegExp.lastParen",
+    "kind": "staticMember",
+    "base": "RegExp",
+    "prop": "$+",
+    "write": "keeps"
   },
   {
     "featureId": "regexp-static-properties",
     "compatKey": "javascript.builtins.RegExp.leftContext",
     "kind": "staticMember",
     "base": "RegExp",
-    "prop": "leftContext"
+    "prop": "leftContext",
+    "write": "keeps"
+  },
+  {
+    "featureId": "regexp-static-properties",
+    "compatKey": "javascript.builtins.RegExp.leftContext",
+    "kind": "staticMember",
+    "base": "RegExp",
+    "prop": "$`",
+    "write": "keeps"
+  },
+  {
+    "featureId": "regexp-static-properties",
+    "compatKey": "javascript.builtins.RegExp.n",
+    "kind": "staticMember",
+    "base": "RegExp",
+    "prop": "$1",
+    "write": "keeps"
+  },
+  {
+    "featureId": "regexp-static-properties",
+    "compatKey": "javascript.builtins.RegExp.n",
+    "kind": "staticMember",
+    "base": "RegExp",
+    "prop": "$2",
+    "write": "keeps"
+  },
+  {
+    "featureId": "regexp-static-properties",
+    "compatKey": "javascript.builtins.RegExp.n",
+    "kind": "staticMember",
+    "base": "RegExp",
+    "prop": "$3",
+    "write": "keeps"
+  },
+  {
+    "featureId": "regexp-static-properties",
+    "compatKey": "javascript.builtins.RegExp.n",
+    "kind": "staticMember",
+    "base": "RegExp",
+    "prop": "$4",
+    "write": "keeps"
+  },
+  {
+    "featureId": "regexp-static-properties",
+    "compatKey": "javascript.builtins.RegExp.n",
+    "kind": "staticMember",
+    "base": "RegExp",
+    "prop": "$5",
+    "write": "keeps"
+  },
+  {
+    "featureId": "regexp-static-properties",
+    "compatKey": "javascript.builtins.RegExp.n",
+    "kind": "staticMember",
+    "base": "RegExp",
+    "prop": "$6",
+    "write": "keeps"
+  },
+  {
+    "featureId": "regexp-static-properties",
+    "compatKey": "javascript.builtins.RegExp.n",
+    "kind": "staticMember",
+    "base": "RegExp",
+    "prop": "$7",
+    "write": "keeps"
+  },
+  {
+    "featureId": "regexp-static-properties",
+    "compatKey": "javascript.builtins.RegExp.n",
+    "kind": "staticMember",
+    "base": "RegExp",
+    "prop": "$8",
+    "write": "keeps"
+  },
+  {
+    "featureId": "regexp-static-properties",
+    "compatKey": "javascript.builtins.RegExp.n",
+    "kind": "staticMember",
+    "base": "RegExp",
+    "prop": "$9",
+    "write": "keeps"
   },
   {
     "featureId": "regexp-static-properties",
     "compatKey": "javascript.builtins.RegExp.rightContext",
     "kind": "staticMember",
     "base": "RegExp",
-    "prop": "rightContext"
+    "prop": "rightContext",
+    "write": "keeps"
+  },
+  {
+    "featureId": "regexp-static-properties",
+    "compatKey": "javascript.builtins.RegExp.rightContext",
+    "kind": "staticMember",
+    "base": "RegExp",
+    "prop": "$'",
+    "write": "keeps"
   },
   {
     "featureId": "resizable-buffers",
     "compatKey": "javascript.builtins.ArrayBuffer.maxByteLength",
     "kind": "instanceMember",
     "iface": "ArrayBuffer",
-    "prop": "maxByteLength"
+    "prop": "maxByteLength",
+    "write": "keeps"
   },
   {
     "featureId": "resizable-buffers",
     "compatKey": "javascript.builtins.ArrayBuffer.resizable",
     "kind": "instanceMember",
     "iface": "ArrayBuffer",
-    "prop": "resizable"
+    "prop": "resizable",
+    "write": "keeps"
   },
   {
     "featureId": "resizable-buffers",
@@ -2469,14 +4819,22 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.SharedArrayBuffer.growable",
     "kind": "instanceMember",
     "iface": "SharedArrayBuffer",
-    "prop": "growable"
+    "prop": "growable",
+    "write": "keeps"
   },
   {
     "featureId": "resizable-buffers",
     "compatKey": "javascript.builtins.SharedArrayBuffer.maxByteLength",
     "kind": "instanceMember",
     "iface": "SharedArrayBuffer",
-    "prop": "maxByteLength"
+    "prop": "maxByteLength",
+    "write": "keeps"
+  },
+  {
+    "featureId": "set",
+    "compatKey": "javascript.builtins.Set.Set",
+    "kind": "newIdent",
+    "name": "Set"
   },
   {
     "featureId": "set",
@@ -2532,7 +4890,8 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.Set.size",
     "kind": "instanceMember",
     "iface": "Set",
-    "prop": "size"
+    "prop": "size",
+    "write": "keeps"
   },
   {
     "featureId": "set",
@@ -2676,10 +5035,17 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "shared-memory",
+    "compatKey": "javascript.builtins.SharedArrayBuffer.SharedArrayBuffer",
+    "kind": "newIdent",
+    "name": "SharedArrayBuffer"
+  },
+  {
+    "featureId": "shared-memory",
     "compatKey": "javascript.builtins.SharedArrayBuffer.byteLength",
     "kind": "instanceMember",
     "iface": "SharedArrayBuffer",
-    "prop": "byteLength"
+    "prop": "byteLength",
+    "write": "keeps"
   },
   {
     "featureId": "shared-memory",
@@ -2830,6 +5196,12 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "strings",
+    "compatKey": "javascript.builtins.String.String",
+    "kind": "newIdent",
+    "name": "String"
+  },
+  {
+    "featureId": "strings",
     "compatKey": "javascript.builtins.String.charAt",
     "kind": "instanceMember",
     "iface": "String",
@@ -2875,7 +5247,9 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.String.length",
     "kind": "instanceMember",
     "iface": "String",
-    "prop": "length"
+    "prop": "length",
+    "write": "keeps",
+    "fixed": true
   },
   {
     "featureId": "strings",
@@ -2959,7 +5333,8 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.Symbol.description",
     "kind": "instanceMember",
     "iface": "Symbol",
-    "prop": "description"
+    "prop": "description",
+    "write": "keeps"
   },
   {
     "featureId": "symbol",
@@ -2973,21 +5348,27 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.Symbol.hasInstance",
     "kind": "staticMember",
     "base": "Symbol",
-    "prop": "hasInstance"
+    "prop": "hasInstance",
+    "write": "keeps",
+    "fixed": true
   },
   {
     "featureId": "symbol",
     "compatKey": "javascript.builtins.Symbol.isConcatSpreadable",
     "kind": "staticMember",
     "base": "Symbol",
-    "prop": "isConcatSpreadable"
+    "prop": "isConcatSpreadable",
+    "write": "keeps",
+    "fixed": true
   },
   {
     "featureId": "symbol",
     "compatKey": "javascript.builtins.Symbol.iterator",
     "kind": "staticMember",
     "base": "Symbol",
-    "prop": "iterator"
+    "prop": "iterator",
+    "write": "keeps",
+    "fixed": true
   },
   {
     "featureId": "symbol",
@@ -3001,56 +5382,86 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.Symbol.match",
     "kind": "staticMember",
     "base": "Symbol",
-    "prop": "match"
+    "prop": "match",
+    "write": "keeps",
+    "fixed": true
   },
   {
     "featureId": "symbol",
     "compatKey": "javascript.builtins.Symbol.matchAll",
     "kind": "staticMember",
     "base": "Symbol",
-    "prop": "matchAll"
+    "prop": "matchAll",
+    "write": "keeps",
+    "fixed": true
   },
   {
     "featureId": "symbol",
     "compatKey": "javascript.builtins.Symbol.replace",
     "kind": "staticMember",
     "base": "Symbol",
-    "prop": "replace"
+    "prop": "replace",
+    "write": "keeps",
+    "fixed": true
   },
   {
     "featureId": "symbol",
     "compatKey": "javascript.builtins.Symbol.search",
     "kind": "staticMember",
     "base": "Symbol",
-    "prop": "search"
+    "prop": "search",
+    "write": "keeps",
+    "fixed": true
   },
   {
     "featureId": "symbol",
     "compatKey": "javascript.builtins.Symbol.species",
     "kind": "staticMember",
     "base": "Symbol",
-    "prop": "species"
+    "prop": "species",
+    "write": "keeps",
+    "fixed": true
   },
   {
     "featureId": "symbol",
     "compatKey": "javascript.builtins.Symbol.split",
     "kind": "staticMember",
     "base": "Symbol",
-    "prop": "split"
+    "prop": "split",
+    "write": "keeps",
+    "fixed": true
   },
   {
     "featureId": "symbol",
     "compatKey": "javascript.builtins.Symbol.toPrimitive",
     "kind": "staticMember",
     "base": "Symbol",
-    "prop": "toPrimitive"
+    "prop": "toPrimitive",
+    "write": "keeps",
+    "fixed": true
+  },
+  {
+    "featureId": "symbol",
+    "compatKey": "javascript.builtins.Symbol.toString",
+    "kind": "instanceMember",
+    "iface": "Symbol",
+    "prop": "toString"
   },
   {
     "featureId": "symbol",
     "compatKey": "javascript.builtins.Symbol.toStringTag",
     "kind": "staticMember",
     "base": "Symbol",
-    "prop": "toStringTag"
+    "prop": "toStringTag",
+    "write": "keeps",
+    "fixed": true
+  },
+  {
+    "featureId": "symbol",
+    "compatKey": "javascript.builtins.Symbol.valueOf",
+    "kind": "instanceMember",
+    "iface": "Symbol",
+    "prop": "valueOf"
   },
   {
     "featureId": "temporal",
@@ -3068,10 +5479,276 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.Duration.abs",
+    "kind": "instanceMember",
+    "iface": "Duration",
+    "prop": "abs"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.Duration.add",
+    "kind": "instanceMember",
+    "iface": "Duration",
+    "prop": "add"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.Duration.blank",
+    "kind": "instanceMember",
+    "iface": "Duration",
+    "prop": "blank",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.Duration.days",
+    "kind": "instanceMember",
+    "iface": "Duration",
+    "prop": "days",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.Duration.hours",
+    "kind": "instanceMember",
+    "iface": "Duration",
+    "prop": "hours",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.Duration.microseconds",
+    "kind": "instanceMember",
+    "iface": "Duration",
+    "prop": "microseconds",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.Duration.milliseconds",
+    "kind": "instanceMember",
+    "iface": "Duration",
+    "prop": "milliseconds",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.Duration.minutes",
+    "kind": "instanceMember",
+    "iface": "Duration",
+    "prop": "minutes",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.Duration.months",
+    "kind": "instanceMember",
+    "iface": "Duration",
+    "prop": "months",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.Duration.nanoseconds",
+    "kind": "instanceMember",
+    "iface": "Duration",
+    "prop": "nanoseconds",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.Duration.negated",
+    "kind": "instanceMember",
+    "iface": "Duration",
+    "prop": "negated"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.Duration.round",
+    "kind": "instanceMember",
+    "iface": "Duration",
+    "prop": "round"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.Duration.seconds",
+    "kind": "instanceMember",
+    "iface": "Duration",
+    "prop": "seconds",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.Duration.sign",
+    "kind": "instanceMember",
+    "iface": "Duration",
+    "prop": "sign",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.Duration.subtract",
+    "kind": "instanceMember",
+    "iface": "Duration",
+    "prop": "subtract"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.Duration.toJSON",
+    "kind": "instanceMember",
+    "iface": "Duration",
+    "prop": "toJSON"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.Duration.toLocaleString",
+    "kind": "instanceMember",
+    "iface": "Duration",
+    "prop": "toLocaleString"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.Duration.toString",
+    "kind": "instanceMember",
+    "iface": "Duration",
+    "prop": "toString"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.Duration.total",
+    "kind": "instanceMember",
+    "iface": "Duration",
+    "prop": "total"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.Duration.valueOf",
+    "kind": "instanceMember",
+    "iface": "Duration",
+    "prop": "valueOf"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.Duration.weeks",
+    "kind": "instanceMember",
+    "iface": "Duration",
+    "prop": "weeks",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.Duration.with",
+    "kind": "instanceMember",
+    "iface": "Duration",
+    "prop": "with"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.Duration.years",
+    "kind": "instanceMember",
+    "iface": "Duration",
+    "prop": "years",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.Instant.Instant",
     "kind": "newMember",
     "base": "Temporal",
     "prop": "Instant"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.Instant.add",
+    "kind": "instanceMember",
+    "iface": "Instant",
+    "prop": "add"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.Instant.epochMilliseconds",
+    "kind": "instanceMember",
+    "iface": "Instant",
+    "prop": "epochMilliseconds",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.Instant.epochNanoseconds",
+    "kind": "instanceMember",
+    "iface": "Instant",
+    "prop": "epochNanoseconds",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.Instant.equals",
+    "kind": "instanceMember",
+    "iface": "Instant",
+    "prop": "equals"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.Instant.round",
+    "kind": "instanceMember",
+    "iface": "Instant",
+    "prop": "round"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.Instant.since",
+    "kind": "instanceMember",
+    "iface": "Instant",
+    "prop": "since"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.Instant.subtract",
+    "kind": "instanceMember",
+    "iface": "Instant",
+    "prop": "subtract"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.Instant.toJSON",
+    "kind": "instanceMember",
+    "iface": "Instant",
+    "prop": "toJSON"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.Instant.toLocaleString",
+    "kind": "instanceMember",
+    "iface": "Instant",
+    "prop": "toLocaleString"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.Instant.toString",
+    "kind": "instanceMember",
+    "iface": "Instant",
+    "prop": "toString"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.Instant.toZonedDateTimeISO",
+    "kind": "instanceMember",
+    "iface": "Instant",
+    "prop": "toZonedDateTimeISO"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.Instant.until",
+    "kind": "instanceMember",
+    "iface": "Instant",
+    "prop": "until"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.Instant.valueOf",
+    "kind": "instanceMember",
+    "iface": "Instant",
+    "prop": "valueOf"
   },
   {
     "featureId": "temporal",
@@ -3089,10 +5766,531 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainDate.add",
+    "kind": "instanceMember",
+    "iface": "PlainDate",
+    "prop": "add"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainDate.calendarId",
+    "kind": "instanceMember",
+    "iface": "PlainDate",
+    "prop": "calendarId",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainDate.day",
+    "kind": "instanceMember",
+    "iface": "PlainDate",
+    "prop": "day",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainDate.dayOfWeek",
+    "kind": "instanceMember",
+    "iface": "PlainDate",
+    "prop": "dayOfWeek",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainDate.dayOfYear",
+    "kind": "instanceMember",
+    "iface": "PlainDate",
+    "prop": "dayOfYear",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainDate.daysInMonth",
+    "kind": "instanceMember",
+    "iface": "PlainDate",
+    "prop": "daysInMonth",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainDate.daysInWeek",
+    "kind": "instanceMember",
+    "iface": "PlainDate",
+    "prop": "daysInWeek",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainDate.daysInYear",
+    "kind": "instanceMember",
+    "iface": "PlainDate",
+    "prop": "daysInYear",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainDate.equals",
+    "kind": "instanceMember",
+    "iface": "PlainDate",
+    "prop": "equals"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainDate.era",
+    "kind": "instanceMember",
+    "iface": "PlainDate",
+    "prop": "era",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainDate.eraYear",
+    "kind": "instanceMember",
+    "iface": "PlainDate",
+    "prop": "eraYear",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainDate.inLeapYear",
+    "kind": "instanceMember",
+    "iface": "PlainDate",
+    "prop": "inLeapYear",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainDate.month",
+    "kind": "instanceMember",
+    "iface": "PlainDate",
+    "prop": "month",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainDate.monthCode",
+    "kind": "instanceMember",
+    "iface": "PlainDate",
+    "prop": "monthCode",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainDate.monthsInYear",
+    "kind": "instanceMember",
+    "iface": "PlainDate",
+    "prop": "monthsInYear",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainDate.since",
+    "kind": "instanceMember",
+    "iface": "PlainDate",
+    "prop": "since"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainDate.subtract",
+    "kind": "instanceMember",
+    "iface": "PlainDate",
+    "prop": "subtract"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainDate.toJSON",
+    "kind": "instanceMember",
+    "iface": "PlainDate",
+    "prop": "toJSON"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainDate.toLocaleString",
+    "kind": "instanceMember",
+    "iface": "PlainDate",
+    "prop": "toLocaleString"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainDate.toPlainDateTime",
+    "kind": "instanceMember",
+    "iface": "PlainDate",
+    "prop": "toPlainDateTime"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainDate.toPlainMonthDay",
+    "kind": "instanceMember",
+    "iface": "PlainDate",
+    "prop": "toPlainMonthDay"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainDate.toPlainYearMonth",
+    "kind": "instanceMember",
+    "iface": "PlainDate",
+    "prop": "toPlainYearMonth"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainDate.toString",
+    "kind": "instanceMember",
+    "iface": "PlainDate",
+    "prop": "toString"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainDate.toZonedDateTime",
+    "kind": "instanceMember",
+    "iface": "PlainDate",
+    "prop": "toZonedDateTime"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainDate.until",
+    "kind": "instanceMember",
+    "iface": "PlainDate",
+    "prop": "until"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainDate.valueOf",
+    "kind": "instanceMember",
+    "iface": "PlainDate",
+    "prop": "valueOf"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainDate.weekOfYear",
+    "kind": "instanceMember",
+    "iface": "PlainDate",
+    "prop": "weekOfYear",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainDate.with",
+    "kind": "instanceMember",
+    "iface": "PlainDate",
+    "prop": "with"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainDate.withCalendar",
+    "kind": "instanceMember",
+    "iface": "PlainDate",
+    "prop": "withCalendar"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainDate.year",
+    "kind": "instanceMember",
+    "iface": "PlainDate",
+    "prop": "year",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainDate.yearOfWeek",
+    "kind": "instanceMember",
+    "iface": "PlainDate",
+    "prop": "yearOfWeek",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.PlainDateTime.PlainDateTime",
     "kind": "newMember",
     "base": "Temporal",
     "prop": "PlainDateTime"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainDateTime.add",
+    "kind": "instanceMember",
+    "iface": "PlainDateTime",
+    "prop": "add"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainDateTime.calendarId",
+    "kind": "instanceMember",
+    "iface": "PlainDateTime",
+    "prop": "calendarId",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainDateTime.day",
+    "kind": "instanceMember",
+    "iface": "PlainDateTime",
+    "prop": "day",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainDateTime.dayOfWeek",
+    "kind": "instanceMember",
+    "iface": "PlainDateTime",
+    "prop": "dayOfWeek",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainDateTime.dayOfYear",
+    "kind": "instanceMember",
+    "iface": "PlainDateTime",
+    "prop": "dayOfYear",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainDateTime.daysInMonth",
+    "kind": "instanceMember",
+    "iface": "PlainDateTime",
+    "prop": "daysInMonth",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainDateTime.daysInWeek",
+    "kind": "instanceMember",
+    "iface": "PlainDateTime",
+    "prop": "daysInWeek",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainDateTime.daysInYear",
+    "kind": "instanceMember",
+    "iface": "PlainDateTime",
+    "prop": "daysInYear",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainDateTime.equals",
+    "kind": "instanceMember",
+    "iface": "PlainDateTime",
+    "prop": "equals"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainDateTime.era",
+    "kind": "instanceMember",
+    "iface": "PlainDateTime",
+    "prop": "era",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainDateTime.eraYear",
+    "kind": "instanceMember",
+    "iface": "PlainDateTime",
+    "prop": "eraYear",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainDateTime.hour",
+    "kind": "instanceMember",
+    "iface": "PlainDateTime",
+    "prop": "hour",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainDateTime.inLeapYear",
+    "kind": "instanceMember",
+    "iface": "PlainDateTime",
+    "prop": "inLeapYear",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainDateTime.microsecond",
+    "kind": "instanceMember",
+    "iface": "PlainDateTime",
+    "prop": "microsecond",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainDateTime.millisecond",
+    "kind": "instanceMember",
+    "iface": "PlainDateTime",
+    "prop": "millisecond",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainDateTime.minute",
+    "kind": "instanceMember",
+    "iface": "PlainDateTime",
+    "prop": "minute",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainDateTime.month",
+    "kind": "instanceMember",
+    "iface": "PlainDateTime",
+    "prop": "month",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainDateTime.monthCode",
+    "kind": "instanceMember",
+    "iface": "PlainDateTime",
+    "prop": "monthCode",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainDateTime.monthsInYear",
+    "kind": "instanceMember",
+    "iface": "PlainDateTime",
+    "prop": "monthsInYear",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainDateTime.nanosecond",
+    "kind": "instanceMember",
+    "iface": "PlainDateTime",
+    "prop": "nanosecond",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainDateTime.round",
+    "kind": "instanceMember",
+    "iface": "PlainDateTime",
+    "prop": "round"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainDateTime.second",
+    "kind": "instanceMember",
+    "iface": "PlainDateTime",
+    "prop": "second",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainDateTime.since",
+    "kind": "instanceMember",
+    "iface": "PlainDateTime",
+    "prop": "since"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainDateTime.subtract",
+    "kind": "instanceMember",
+    "iface": "PlainDateTime",
+    "prop": "subtract"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainDateTime.toJSON",
+    "kind": "instanceMember",
+    "iface": "PlainDateTime",
+    "prop": "toJSON"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainDateTime.toLocaleString",
+    "kind": "instanceMember",
+    "iface": "PlainDateTime",
+    "prop": "toLocaleString"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainDateTime.toPlainDate",
+    "kind": "instanceMember",
+    "iface": "PlainDateTime",
+    "prop": "toPlainDate"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainDateTime.toPlainTime",
+    "kind": "instanceMember",
+    "iface": "PlainDateTime",
+    "prop": "toPlainTime"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainDateTime.toString",
+    "kind": "instanceMember",
+    "iface": "PlainDateTime",
+    "prop": "toString"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainDateTime.toZonedDateTime",
+    "kind": "instanceMember",
+    "iface": "PlainDateTime",
+    "prop": "toZonedDateTime"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainDateTime.until",
+    "kind": "instanceMember",
+    "iface": "PlainDateTime",
+    "prop": "until"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainDateTime.valueOf",
+    "kind": "instanceMember",
+    "iface": "PlainDateTime",
+    "prop": "valueOf"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainDateTime.weekOfYear",
+    "kind": "instanceMember",
+    "iface": "PlainDateTime",
+    "prop": "weekOfYear",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainDateTime.with",
+    "kind": "instanceMember",
+    "iface": "PlainDateTime",
+    "prop": "with"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainDateTime.withCalendar",
+    "kind": "instanceMember",
+    "iface": "PlainDateTime",
+    "prop": "withCalendar"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainDateTime.withPlainTime",
+    "kind": "instanceMember",
+    "iface": "PlainDateTime",
+    "prop": "withPlainTime"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainDateTime.year",
+    "kind": "instanceMember",
+    "iface": "PlainDateTime",
+    "prop": "year",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainDateTime.yearOfWeek",
+    "kind": "instanceMember",
+    "iface": "PlainDateTime",
+    "prop": "yearOfWeek",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
@@ -3103,10 +6301,208 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainMonthDay.calendarId",
+    "kind": "instanceMember",
+    "iface": "PlainMonthDay",
+    "prop": "calendarId",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainMonthDay.day",
+    "kind": "instanceMember",
+    "iface": "PlainMonthDay",
+    "prop": "day",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainMonthDay.equals",
+    "kind": "instanceMember",
+    "iface": "PlainMonthDay",
+    "prop": "equals"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainMonthDay.monthCode",
+    "kind": "instanceMember",
+    "iface": "PlainMonthDay",
+    "prop": "monthCode",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainMonthDay.toJSON",
+    "kind": "instanceMember",
+    "iface": "PlainMonthDay",
+    "prop": "toJSON"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainMonthDay.toLocaleString",
+    "kind": "instanceMember",
+    "iface": "PlainMonthDay",
+    "prop": "toLocaleString"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainMonthDay.toPlainDate",
+    "kind": "instanceMember",
+    "iface": "PlainMonthDay",
+    "prop": "toPlainDate"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainMonthDay.toString",
+    "kind": "instanceMember",
+    "iface": "PlainMonthDay",
+    "prop": "toString"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainMonthDay.valueOf",
+    "kind": "instanceMember",
+    "iface": "PlainMonthDay",
+    "prop": "valueOf"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainMonthDay.with",
+    "kind": "instanceMember",
+    "iface": "PlainMonthDay",
+    "prop": "with"
+  },
+  {
+    "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.PlainTime.PlainTime",
     "kind": "newMember",
     "base": "Temporal",
     "prop": "PlainTime"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainTime.add",
+    "kind": "instanceMember",
+    "iface": "PlainTime",
+    "prop": "add"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainTime.equals",
+    "kind": "instanceMember",
+    "iface": "PlainTime",
+    "prop": "equals"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainTime.hour",
+    "kind": "instanceMember",
+    "iface": "PlainTime",
+    "prop": "hour",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainTime.microsecond",
+    "kind": "instanceMember",
+    "iface": "PlainTime",
+    "prop": "microsecond",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainTime.millisecond",
+    "kind": "instanceMember",
+    "iface": "PlainTime",
+    "prop": "millisecond",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainTime.minute",
+    "kind": "instanceMember",
+    "iface": "PlainTime",
+    "prop": "minute",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainTime.nanosecond",
+    "kind": "instanceMember",
+    "iface": "PlainTime",
+    "prop": "nanosecond",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainTime.round",
+    "kind": "instanceMember",
+    "iface": "PlainTime",
+    "prop": "round"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainTime.second",
+    "kind": "instanceMember",
+    "iface": "PlainTime",
+    "prop": "second",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainTime.since",
+    "kind": "instanceMember",
+    "iface": "PlainTime",
+    "prop": "since"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainTime.subtract",
+    "kind": "instanceMember",
+    "iface": "PlainTime",
+    "prop": "subtract"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainTime.toJSON",
+    "kind": "instanceMember",
+    "iface": "PlainTime",
+    "prop": "toJSON"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainTime.toLocaleString",
+    "kind": "instanceMember",
+    "iface": "PlainTime",
+    "prop": "toLocaleString"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainTime.toString",
+    "kind": "instanceMember",
+    "iface": "PlainTime",
+    "prop": "toString"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainTime.until",
+    "kind": "instanceMember",
+    "iface": "PlainTime",
+    "prop": "until"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainTime.valueOf",
+    "kind": "instanceMember",
+    "iface": "PlainTime",
+    "prop": "valueOf"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainTime.with",
+    "kind": "instanceMember",
+    "iface": "PlainTime",
+    "prop": "with"
   },
   {
     "featureId": "temporal",
@@ -3117,17 +6513,539 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainYearMonth.add",
+    "kind": "instanceMember",
+    "iface": "PlainYearMonth",
+    "prop": "add"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainYearMonth.calendarId",
+    "kind": "instanceMember",
+    "iface": "PlainYearMonth",
+    "prop": "calendarId",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainYearMonth.daysInMonth",
+    "kind": "instanceMember",
+    "iface": "PlainYearMonth",
+    "prop": "daysInMonth",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainYearMonth.daysInYear",
+    "kind": "instanceMember",
+    "iface": "PlainYearMonth",
+    "prop": "daysInYear",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainYearMonth.equals",
+    "kind": "instanceMember",
+    "iface": "PlainYearMonth",
+    "prop": "equals"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainYearMonth.era",
+    "kind": "instanceMember",
+    "iface": "PlainYearMonth",
+    "prop": "era",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainYearMonth.eraYear",
+    "kind": "instanceMember",
+    "iface": "PlainYearMonth",
+    "prop": "eraYear",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainYearMonth.inLeapYear",
+    "kind": "instanceMember",
+    "iface": "PlainYearMonth",
+    "prop": "inLeapYear",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainYearMonth.month",
+    "kind": "instanceMember",
+    "iface": "PlainYearMonth",
+    "prop": "month",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainYearMonth.monthCode",
+    "kind": "instanceMember",
+    "iface": "PlainYearMonth",
+    "prop": "monthCode",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainYearMonth.monthsInYear",
+    "kind": "instanceMember",
+    "iface": "PlainYearMonth",
+    "prop": "monthsInYear",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainYearMonth.since",
+    "kind": "instanceMember",
+    "iface": "PlainYearMonth",
+    "prop": "since"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainYearMonth.subtract",
+    "kind": "instanceMember",
+    "iface": "PlainYearMonth",
+    "prop": "subtract"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainYearMonth.toJSON",
+    "kind": "instanceMember",
+    "iface": "PlainYearMonth",
+    "prop": "toJSON"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainYearMonth.toLocaleString",
+    "kind": "instanceMember",
+    "iface": "PlainYearMonth",
+    "prop": "toLocaleString"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainYearMonth.toPlainDate",
+    "kind": "instanceMember",
+    "iface": "PlainYearMonth",
+    "prop": "toPlainDate"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainYearMonth.toString",
+    "kind": "instanceMember",
+    "iface": "PlainYearMonth",
+    "prop": "toString"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainYearMonth.until",
+    "kind": "instanceMember",
+    "iface": "PlainYearMonth",
+    "prop": "until"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainYearMonth.valueOf",
+    "kind": "instanceMember",
+    "iface": "PlainYearMonth",
+    "prop": "valueOf"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainYearMonth.with",
+    "kind": "instanceMember",
+    "iface": "PlainYearMonth",
+    "prop": "with"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.PlainYearMonth.year",
+    "kind": "instanceMember",
+    "iface": "PlainYearMonth",
+    "prop": "year",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.ZonedDateTime.ZonedDateTime",
     "kind": "newMember",
     "base": "Temporal",
     "prop": "ZonedDateTime"
   },
   {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.ZonedDateTime.add",
+    "kind": "instanceMember",
+    "iface": "ZonedDateTime",
+    "prop": "add"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.ZonedDateTime.calendarId",
+    "kind": "instanceMember",
+    "iface": "ZonedDateTime",
+    "prop": "calendarId",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.ZonedDateTime.day",
+    "kind": "instanceMember",
+    "iface": "ZonedDateTime",
+    "prop": "day",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.ZonedDateTime.dayOfWeek",
+    "kind": "instanceMember",
+    "iface": "ZonedDateTime",
+    "prop": "dayOfWeek",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.ZonedDateTime.dayOfYear",
+    "kind": "instanceMember",
+    "iface": "ZonedDateTime",
+    "prop": "dayOfYear",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.ZonedDateTime.daysInMonth",
+    "kind": "instanceMember",
+    "iface": "ZonedDateTime",
+    "prop": "daysInMonth",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.ZonedDateTime.daysInWeek",
+    "kind": "instanceMember",
+    "iface": "ZonedDateTime",
+    "prop": "daysInWeek",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.ZonedDateTime.daysInYear",
+    "kind": "instanceMember",
+    "iface": "ZonedDateTime",
+    "prop": "daysInYear",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.ZonedDateTime.epochMilliseconds",
+    "kind": "instanceMember",
+    "iface": "ZonedDateTime",
+    "prop": "epochMilliseconds",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.ZonedDateTime.epochNanoseconds",
+    "kind": "instanceMember",
+    "iface": "ZonedDateTime",
+    "prop": "epochNanoseconds",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.ZonedDateTime.equals",
+    "kind": "instanceMember",
+    "iface": "ZonedDateTime",
+    "prop": "equals"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.ZonedDateTime.era",
+    "kind": "instanceMember",
+    "iface": "ZonedDateTime",
+    "prop": "era",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.ZonedDateTime.eraYear",
+    "kind": "instanceMember",
+    "iface": "ZonedDateTime",
+    "prop": "eraYear",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.ZonedDateTime.getTimeZoneTransition",
+    "kind": "instanceMember",
+    "iface": "ZonedDateTime",
+    "prop": "getTimeZoneTransition"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.ZonedDateTime.hour",
+    "kind": "instanceMember",
+    "iface": "ZonedDateTime",
+    "prop": "hour",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.ZonedDateTime.hoursInDay",
+    "kind": "instanceMember",
+    "iface": "ZonedDateTime",
+    "prop": "hoursInDay",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.ZonedDateTime.inLeapYear",
+    "kind": "instanceMember",
+    "iface": "ZonedDateTime",
+    "prop": "inLeapYear",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.ZonedDateTime.microsecond",
+    "kind": "instanceMember",
+    "iface": "ZonedDateTime",
+    "prop": "microsecond",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.ZonedDateTime.millisecond",
+    "kind": "instanceMember",
+    "iface": "ZonedDateTime",
+    "prop": "millisecond",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.ZonedDateTime.minute",
+    "kind": "instanceMember",
+    "iface": "ZonedDateTime",
+    "prop": "minute",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.ZonedDateTime.month",
+    "kind": "instanceMember",
+    "iface": "ZonedDateTime",
+    "prop": "month",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.ZonedDateTime.monthCode",
+    "kind": "instanceMember",
+    "iface": "ZonedDateTime",
+    "prop": "monthCode",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.ZonedDateTime.monthsInYear",
+    "kind": "instanceMember",
+    "iface": "ZonedDateTime",
+    "prop": "monthsInYear",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.ZonedDateTime.nanosecond",
+    "kind": "instanceMember",
+    "iface": "ZonedDateTime",
+    "prop": "nanosecond",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.ZonedDateTime.offset",
+    "kind": "instanceMember",
+    "iface": "ZonedDateTime",
+    "prop": "offset",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.ZonedDateTime.offsetNanoseconds",
+    "kind": "instanceMember",
+    "iface": "ZonedDateTime",
+    "prop": "offsetNanoseconds",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.ZonedDateTime.round",
+    "kind": "instanceMember",
+    "iface": "ZonedDateTime",
+    "prop": "round"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.ZonedDateTime.second",
+    "kind": "instanceMember",
+    "iface": "ZonedDateTime",
+    "prop": "second",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.ZonedDateTime.since",
+    "kind": "instanceMember",
+    "iface": "ZonedDateTime",
+    "prop": "since"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.ZonedDateTime.startOfDay",
+    "kind": "instanceMember",
+    "iface": "ZonedDateTime",
+    "prop": "startOfDay"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.ZonedDateTime.subtract",
+    "kind": "instanceMember",
+    "iface": "ZonedDateTime",
+    "prop": "subtract"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.ZonedDateTime.timeZoneId",
+    "kind": "instanceMember",
+    "iface": "ZonedDateTime",
+    "prop": "timeZoneId",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.ZonedDateTime.toInstant",
+    "kind": "instanceMember",
+    "iface": "ZonedDateTime",
+    "prop": "toInstant"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.ZonedDateTime.toJSON",
+    "kind": "instanceMember",
+    "iface": "ZonedDateTime",
+    "prop": "toJSON"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.ZonedDateTime.toLocaleString",
+    "kind": "instanceMember",
+    "iface": "ZonedDateTime",
+    "prop": "toLocaleString"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.ZonedDateTime.toPlainDate",
+    "kind": "instanceMember",
+    "iface": "ZonedDateTime",
+    "prop": "toPlainDate"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.ZonedDateTime.toPlainDateTime",
+    "kind": "instanceMember",
+    "iface": "ZonedDateTime",
+    "prop": "toPlainDateTime"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.ZonedDateTime.toPlainTime",
+    "kind": "instanceMember",
+    "iface": "ZonedDateTime",
+    "prop": "toPlainTime"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.ZonedDateTime.toString",
+    "kind": "instanceMember",
+    "iface": "ZonedDateTime",
+    "prop": "toString"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.ZonedDateTime.until",
+    "kind": "instanceMember",
+    "iface": "ZonedDateTime",
+    "prop": "until"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.ZonedDateTime.valueOf",
+    "kind": "instanceMember",
+    "iface": "ZonedDateTime",
+    "prop": "valueOf"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.ZonedDateTime.weekOfYear",
+    "kind": "instanceMember",
+    "iface": "ZonedDateTime",
+    "prop": "weekOfYear",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.ZonedDateTime.with",
+    "kind": "instanceMember",
+    "iface": "ZonedDateTime",
+    "prop": "with"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.ZonedDateTime.withCalendar",
+    "kind": "instanceMember",
+    "iface": "ZonedDateTime",
+    "prop": "withCalendar"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.ZonedDateTime.withPlainTime",
+    "kind": "instanceMember",
+    "iface": "ZonedDateTime",
+    "prop": "withPlainTime"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.ZonedDateTime.withTimeZone",
+    "kind": "instanceMember",
+    "iface": "ZonedDateTime",
+    "prop": "withTimeZone"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.ZonedDateTime.year",
+    "kind": "instanceMember",
+    "iface": "ZonedDateTime",
+    "prop": "year",
+    "write": "keeps"
+  },
+  {
+    "featureId": "temporal",
+    "compatKey": "javascript.builtins.Temporal.ZonedDateTime.yearOfWeek",
+    "kind": "instanceMember",
+    "iface": "ZonedDateTime",
+    "prop": "yearOfWeek",
+    "write": "keeps"
+  },
+  {
     "featureId": "transferable-arraybuffer",
     "compatKey": "javascript.builtins.ArrayBuffer.detached",
     "kind": "instanceMember",
     "iface": "ArrayBuffer",
-    "prop": "detached"
+    "prop": "detached",
+    "write": "keeps"
   },
   {
     "featureId": "transferable-arraybuffer",
@@ -3144,11 +7062,1026 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "transferToFixedLength"
   },
   {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.every",
+    "kind": "instanceMember",
+    "iface": "Int8Array",
+    "prop": "every"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.every",
+    "kind": "instanceMember",
+    "iface": "Uint8Array",
+    "prop": "every"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.every",
+    "kind": "instanceMember",
+    "iface": "Uint8ClampedArray",
+    "prop": "every"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.every",
+    "kind": "instanceMember",
+    "iface": "Int16Array",
+    "prop": "every"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.every",
+    "kind": "instanceMember",
+    "iface": "Uint16Array",
+    "prop": "every"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.every",
+    "kind": "instanceMember",
+    "iface": "Int32Array",
+    "prop": "every"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.every",
+    "kind": "instanceMember",
+    "iface": "Uint32Array",
+    "prop": "every"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.every",
+    "kind": "instanceMember",
+    "iface": "BigInt64Array",
+    "prop": "every"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.every",
+    "kind": "instanceMember",
+    "iface": "BigUint64Array",
+    "prop": "every"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.every",
+    "kind": "instanceMember",
+    "iface": "Float16Array",
+    "prop": "every"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.every",
+    "kind": "instanceMember",
+    "iface": "Float32Array",
+    "prop": "every"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.every",
+    "kind": "instanceMember",
+    "iface": "Float64Array",
+    "prop": "every"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.filter",
+    "kind": "instanceMember",
+    "iface": "Int8Array",
+    "prop": "filter"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.filter",
+    "kind": "instanceMember",
+    "iface": "Uint8Array",
+    "prop": "filter"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.filter",
+    "kind": "instanceMember",
+    "iface": "Uint8ClampedArray",
+    "prop": "filter"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.filter",
+    "kind": "instanceMember",
+    "iface": "Int16Array",
+    "prop": "filter"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.filter",
+    "kind": "instanceMember",
+    "iface": "Uint16Array",
+    "prop": "filter"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.filter",
+    "kind": "instanceMember",
+    "iface": "Int32Array",
+    "prop": "filter"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.filter",
+    "kind": "instanceMember",
+    "iface": "Uint32Array",
+    "prop": "filter"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.filter",
+    "kind": "instanceMember",
+    "iface": "BigInt64Array",
+    "prop": "filter"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.filter",
+    "kind": "instanceMember",
+    "iface": "BigUint64Array",
+    "prop": "filter"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.filter",
+    "kind": "instanceMember",
+    "iface": "Float16Array",
+    "prop": "filter"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.filter",
+    "kind": "instanceMember",
+    "iface": "Float32Array",
+    "prop": "filter"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.filter",
+    "kind": "instanceMember",
+    "iface": "Float64Array",
+    "prop": "filter"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.forEach",
+    "kind": "instanceMember",
+    "iface": "Int8Array",
+    "prop": "forEach"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.forEach",
+    "kind": "instanceMember",
+    "iface": "Uint8Array",
+    "prop": "forEach"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.forEach",
+    "kind": "instanceMember",
+    "iface": "Uint8ClampedArray",
+    "prop": "forEach"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.forEach",
+    "kind": "instanceMember",
+    "iface": "Int16Array",
+    "prop": "forEach"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.forEach",
+    "kind": "instanceMember",
+    "iface": "Uint16Array",
+    "prop": "forEach"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.forEach",
+    "kind": "instanceMember",
+    "iface": "Int32Array",
+    "prop": "forEach"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.forEach",
+    "kind": "instanceMember",
+    "iface": "Uint32Array",
+    "prop": "forEach"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.forEach",
+    "kind": "instanceMember",
+    "iface": "BigInt64Array",
+    "prop": "forEach"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.forEach",
+    "kind": "instanceMember",
+    "iface": "BigUint64Array",
+    "prop": "forEach"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.forEach",
+    "kind": "instanceMember",
+    "iface": "Float16Array",
+    "prop": "forEach"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.forEach",
+    "kind": "instanceMember",
+    "iface": "Float32Array",
+    "prop": "forEach"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.forEach",
+    "kind": "instanceMember",
+    "iface": "Float64Array",
+    "prop": "forEach"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.indexOf",
+    "kind": "instanceMember",
+    "iface": "Int8Array",
+    "prop": "indexOf"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.indexOf",
+    "kind": "instanceMember",
+    "iface": "Uint8Array",
+    "prop": "indexOf"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.indexOf",
+    "kind": "instanceMember",
+    "iface": "Uint8ClampedArray",
+    "prop": "indexOf"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.indexOf",
+    "kind": "instanceMember",
+    "iface": "Int16Array",
+    "prop": "indexOf"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.indexOf",
+    "kind": "instanceMember",
+    "iface": "Uint16Array",
+    "prop": "indexOf"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.indexOf",
+    "kind": "instanceMember",
+    "iface": "Int32Array",
+    "prop": "indexOf"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.indexOf",
+    "kind": "instanceMember",
+    "iface": "Uint32Array",
+    "prop": "indexOf"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.indexOf",
+    "kind": "instanceMember",
+    "iface": "BigInt64Array",
+    "prop": "indexOf"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.indexOf",
+    "kind": "instanceMember",
+    "iface": "BigUint64Array",
+    "prop": "indexOf"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.indexOf",
+    "kind": "instanceMember",
+    "iface": "Float16Array",
+    "prop": "indexOf"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.indexOf",
+    "kind": "instanceMember",
+    "iface": "Float32Array",
+    "prop": "indexOf"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.indexOf",
+    "kind": "instanceMember",
+    "iface": "Float64Array",
+    "prop": "indexOf"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.lastIndexOf",
+    "kind": "instanceMember",
+    "iface": "Int8Array",
+    "prop": "lastIndexOf"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.lastIndexOf",
+    "kind": "instanceMember",
+    "iface": "Uint8Array",
+    "prop": "lastIndexOf"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.lastIndexOf",
+    "kind": "instanceMember",
+    "iface": "Uint8ClampedArray",
+    "prop": "lastIndexOf"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.lastIndexOf",
+    "kind": "instanceMember",
+    "iface": "Int16Array",
+    "prop": "lastIndexOf"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.lastIndexOf",
+    "kind": "instanceMember",
+    "iface": "Uint16Array",
+    "prop": "lastIndexOf"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.lastIndexOf",
+    "kind": "instanceMember",
+    "iface": "Int32Array",
+    "prop": "lastIndexOf"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.lastIndexOf",
+    "kind": "instanceMember",
+    "iface": "Uint32Array",
+    "prop": "lastIndexOf"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.lastIndexOf",
+    "kind": "instanceMember",
+    "iface": "BigInt64Array",
+    "prop": "lastIndexOf"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.lastIndexOf",
+    "kind": "instanceMember",
+    "iface": "BigUint64Array",
+    "prop": "lastIndexOf"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.lastIndexOf",
+    "kind": "instanceMember",
+    "iface": "Float16Array",
+    "prop": "lastIndexOf"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.lastIndexOf",
+    "kind": "instanceMember",
+    "iface": "Float32Array",
+    "prop": "lastIndexOf"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.lastIndexOf",
+    "kind": "instanceMember",
+    "iface": "Float64Array",
+    "prop": "lastIndexOf"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.map",
+    "kind": "instanceMember",
+    "iface": "Int8Array",
+    "prop": "map"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.map",
+    "kind": "instanceMember",
+    "iface": "Uint8Array",
+    "prop": "map"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.map",
+    "kind": "instanceMember",
+    "iface": "Uint8ClampedArray",
+    "prop": "map"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.map",
+    "kind": "instanceMember",
+    "iface": "Int16Array",
+    "prop": "map"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.map",
+    "kind": "instanceMember",
+    "iface": "Uint16Array",
+    "prop": "map"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.map",
+    "kind": "instanceMember",
+    "iface": "Int32Array",
+    "prop": "map"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.map",
+    "kind": "instanceMember",
+    "iface": "Uint32Array",
+    "prop": "map"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.map",
+    "kind": "instanceMember",
+    "iface": "BigInt64Array",
+    "prop": "map"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.map",
+    "kind": "instanceMember",
+    "iface": "BigUint64Array",
+    "prop": "map"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.map",
+    "kind": "instanceMember",
+    "iface": "Float16Array",
+    "prop": "map"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.map",
+    "kind": "instanceMember",
+    "iface": "Float32Array",
+    "prop": "map"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.map",
+    "kind": "instanceMember",
+    "iface": "Float64Array",
+    "prop": "map"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.reduce",
+    "kind": "instanceMember",
+    "iface": "Int8Array",
+    "prop": "reduce"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.reduce",
+    "kind": "instanceMember",
+    "iface": "Uint8Array",
+    "prop": "reduce"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.reduce",
+    "kind": "instanceMember",
+    "iface": "Uint8ClampedArray",
+    "prop": "reduce"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.reduce",
+    "kind": "instanceMember",
+    "iface": "Int16Array",
+    "prop": "reduce"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.reduce",
+    "kind": "instanceMember",
+    "iface": "Uint16Array",
+    "prop": "reduce"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.reduce",
+    "kind": "instanceMember",
+    "iface": "Int32Array",
+    "prop": "reduce"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.reduce",
+    "kind": "instanceMember",
+    "iface": "Uint32Array",
+    "prop": "reduce"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.reduce",
+    "kind": "instanceMember",
+    "iface": "BigInt64Array",
+    "prop": "reduce"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.reduce",
+    "kind": "instanceMember",
+    "iface": "BigUint64Array",
+    "prop": "reduce"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.reduce",
+    "kind": "instanceMember",
+    "iface": "Float16Array",
+    "prop": "reduce"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.reduce",
+    "kind": "instanceMember",
+    "iface": "Float32Array",
+    "prop": "reduce"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.reduce",
+    "kind": "instanceMember",
+    "iface": "Float64Array",
+    "prop": "reduce"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.reduceRight",
+    "kind": "instanceMember",
+    "iface": "Int8Array",
+    "prop": "reduceRight"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.reduceRight",
+    "kind": "instanceMember",
+    "iface": "Uint8Array",
+    "prop": "reduceRight"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.reduceRight",
+    "kind": "instanceMember",
+    "iface": "Uint8ClampedArray",
+    "prop": "reduceRight"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.reduceRight",
+    "kind": "instanceMember",
+    "iface": "Int16Array",
+    "prop": "reduceRight"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.reduceRight",
+    "kind": "instanceMember",
+    "iface": "Uint16Array",
+    "prop": "reduceRight"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.reduceRight",
+    "kind": "instanceMember",
+    "iface": "Int32Array",
+    "prop": "reduceRight"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.reduceRight",
+    "kind": "instanceMember",
+    "iface": "Uint32Array",
+    "prop": "reduceRight"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.reduceRight",
+    "kind": "instanceMember",
+    "iface": "BigInt64Array",
+    "prop": "reduceRight"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.reduceRight",
+    "kind": "instanceMember",
+    "iface": "BigUint64Array",
+    "prop": "reduceRight"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.reduceRight",
+    "kind": "instanceMember",
+    "iface": "Float16Array",
+    "prop": "reduceRight"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.reduceRight",
+    "kind": "instanceMember",
+    "iface": "Float32Array",
+    "prop": "reduceRight"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.reduceRight",
+    "kind": "instanceMember",
+    "iface": "Float64Array",
+    "prop": "reduceRight"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.some",
+    "kind": "instanceMember",
+    "iface": "Int8Array",
+    "prop": "some"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.some",
+    "kind": "instanceMember",
+    "iface": "Uint8Array",
+    "prop": "some"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.some",
+    "kind": "instanceMember",
+    "iface": "Uint8ClampedArray",
+    "prop": "some"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.some",
+    "kind": "instanceMember",
+    "iface": "Int16Array",
+    "prop": "some"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.some",
+    "kind": "instanceMember",
+    "iface": "Uint16Array",
+    "prop": "some"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.some",
+    "kind": "instanceMember",
+    "iface": "Int32Array",
+    "prop": "some"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.some",
+    "kind": "instanceMember",
+    "iface": "Uint32Array",
+    "prop": "some"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.some",
+    "kind": "instanceMember",
+    "iface": "BigInt64Array",
+    "prop": "some"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.some",
+    "kind": "instanceMember",
+    "iface": "BigUint64Array",
+    "prop": "some"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.some",
+    "kind": "instanceMember",
+    "iface": "Float16Array",
+    "prop": "some"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.some",
+    "kind": "instanceMember",
+    "iface": "Float32Array",
+    "prop": "some"
+  },
+  {
+    "featureId": "typed-array-iteration-methods",
+    "compatKey": "javascript.builtins.TypedArray.some",
+    "kind": "instanceMember",
+    "iface": "Float64Array",
+    "prop": "some"
+  },
+  {
+    "featureId": "typed-array-iterators",
+    "compatKey": "javascript.builtins.TypedArray.entries",
+    "kind": "instanceMember",
+    "iface": "Int8Array",
+    "prop": "entries"
+  },
+  {
+    "featureId": "typed-array-iterators",
+    "compatKey": "javascript.builtins.TypedArray.entries",
+    "kind": "instanceMember",
+    "iface": "Uint8Array",
+    "prop": "entries"
+  },
+  {
+    "featureId": "typed-array-iterators",
+    "compatKey": "javascript.builtins.TypedArray.entries",
+    "kind": "instanceMember",
+    "iface": "Uint8ClampedArray",
+    "prop": "entries"
+  },
+  {
+    "featureId": "typed-array-iterators",
+    "compatKey": "javascript.builtins.TypedArray.entries",
+    "kind": "instanceMember",
+    "iface": "Int16Array",
+    "prop": "entries"
+  },
+  {
+    "featureId": "typed-array-iterators",
+    "compatKey": "javascript.builtins.TypedArray.entries",
+    "kind": "instanceMember",
+    "iface": "Uint16Array",
+    "prop": "entries"
+  },
+  {
+    "featureId": "typed-array-iterators",
+    "compatKey": "javascript.builtins.TypedArray.entries",
+    "kind": "instanceMember",
+    "iface": "Int32Array",
+    "prop": "entries"
+  },
+  {
+    "featureId": "typed-array-iterators",
+    "compatKey": "javascript.builtins.TypedArray.entries",
+    "kind": "instanceMember",
+    "iface": "Uint32Array",
+    "prop": "entries"
+  },
+  {
+    "featureId": "typed-array-iterators",
+    "compatKey": "javascript.builtins.TypedArray.entries",
+    "kind": "instanceMember",
+    "iface": "BigInt64Array",
+    "prop": "entries"
+  },
+  {
+    "featureId": "typed-array-iterators",
+    "compatKey": "javascript.builtins.TypedArray.entries",
+    "kind": "instanceMember",
+    "iface": "BigUint64Array",
+    "prop": "entries"
+  },
+  {
+    "featureId": "typed-array-iterators",
+    "compatKey": "javascript.builtins.TypedArray.entries",
+    "kind": "instanceMember",
+    "iface": "Float16Array",
+    "prop": "entries"
+  },
+  {
+    "featureId": "typed-array-iterators",
+    "compatKey": "javascript.builtins.TypedArray.entries",
+    "kind": "instanceMember",
+    "iface": "Float32Array",
+    "prop": "entries"
+  },
+  {
+    "featureId": "typed-array-iterators",
+    "compatKey": "javascript.builtins.TypedArray.entries",
+    "kind": "instanceMember",
+    "iface": "Float64Array",
+    "prop": "entries"
+  },
+  {
+    "featureId": "typed-array-iterators",
+    "compatKey": "javascript.builtins.TypedArray.keys",
+    "kind": "instanceMember",
+    "iface": "Int8Array",
+    "prop": "keys"
+  },
+  {
+    "featureId": "typed-array-iterators",
+    "compatKey": "javascript.builtins.TypedArray.keys",
+    "kind": "instanceMember",
+    "iface": "Uint8Array",
+    "prop": "keys"
+  },
+  {
+    "featureId": "typed-array-iterators",
+    "compatKey": "javascript.builtins.TypedArray.keys",
+    "kind": "instanceMember",
+    "iface": "Uint8ClampedArray",
+    "prop": "keys"
+  },
+  {
+    "featureId": "typed-array-iterators",
+    "compatKey": "javascript.builtins.TypedArray.keys",
+    "kind": "instanceMember",
+    "iface": "Int16Array",
+    "prop": "keys"
+  },
+  {
+    "featureId": "typed-array-iterators",
+    "compatKey": "javascript.builtins.TypedArray.keys",
+    "kind": "instanceMember",
+    "iface": "Uint16Array",
+    "prop": "keys"
+  },
+  {
+    "featureId": "typed-array-iterators",
+    "compatKey": "javascript.builtins.TypedArray.keys",
+    "kind": "instanceMember",
+    "iface": "Int32Array",
+    "prop": "keys"
+  },
+  {
+    "featureId": "typed-array-iterators",
+    "compatKey": "javascript.builtins.TypedArray.keys",
+    "kind": "instanceMember",
+    "iface": "Uint32Array",
+    "prop": "keys"
+  },
+  {
+    "featureId": "typed-array-iterators",
+    "compatKey": "javascript.builtins.TypedArray.keys",
+    "kind": "instanceMember",
+    "iface": "BigInt64Array",
+    "prop": "keys"
+  },
+  {
+    "featureId": "typed-array-iterators",
+    "compatKey": "javascript.builtins.TypedArray.keys",
+    "kind": "instanceMember",
+    "iface": "BigUint64Array",
+    "prop": "keys"
+  },
+  {
+    "featureId": "typed-array-iterators",
+    "compatKey": "javascript.builtins.TypedArray.keys",
+    "kind": "instanceMember",
+    "iface": "Float16Array",
+    "prop": "keys"
+  },
+  {
+    "featureId": "typed-array-iterators",
+    "compatKey": "javascript.builtins.TypedArray.keys",
+    "kind": "instanceMember",
+    "iface": "Float32Array",
+    "prop": "keys"
+  },
+  {
+    "featureId": "typed-array-iterators",
+    "compatKey": "javascript.builtins.TypedArray.keys",
+    "kind": "instanceMember",
+    "iface": "Float64Array",
+    "prop": "keys"
+  },
+  {
+    "featureId": "typed-array-iterators",
+    "compatKey": "javascript.builtins.TypedArray.values",
+    "kind": "instanceMember",
+    "iface": "Int8Array",
+    "prop": "values"
+  },
+  {
+    "featureId": "typed-array-iterators",
+    "compatKey": "javascript.builtins.TypedArray.values",
+    "kind": "instanceMember",
+    "iface": "Uint8Array",
+    "prop": "values"
+  },
+  {
+    "featureId": "typed-array-iterators",
+    "compatKey": "javascript.builtins.TypedArray.values",
+    "kind": "instanceMember",
+    "iface": "Uint8ClampedArray",
+    "prop": "values"
+  },
+  {
+    "featureId": "typed-array-iterators",
+    "compatKey": "javascript.builtins.TypedArray.values",
+    "kind": "instanceMember",
+    "iface": "Int16Array",
+    "prop": "values"
+  },
+  {
+    "featureId": "typed-array-iterators",
+    "compatKey": "javascript.builtins.TypedArray.values",
+    "kind": "instanceMember",
+    "iface": "Uint16Array",
+    "prop": "values"
+  },
+  {
+    "featureId": "typed-array-iterators",
+    "compatKey": "javascript.builtins.TypedArray.values",
+    "kind": "instanceMember",
+    "iface": "Int32Array",
+    "prop": "values"
+  },
+  {
+    "featureId": "typed-array-iterators",
+    "compatKey": "javascript.builtins.TypedArray.values",
+    "kind": "instanceMember",
+    "iface": "Uint32Array",
+    "prop": "values"
+  },
+  {
+    "featureId": "typed-array-iterators",
+    "compatKey": "javascript.builtins.TypedArray.values",
+    "kind": "instanceMember",
+    "iface": "BigInt64Array",
+    "prop": "values"
+  },
+  {
+    "featureId": "typed-array-iterators",
+    "compatKey": "javascript.builtins.TypedArray.values",
+    "kind": "instanceMember",
+    "iface": "BigUint64Array",
+    "prop": "values"
+  },
+  {
+    "featureId": "typed-array-iterators",
+    "compatKey": "javascript.builtins.TypedArray.values",
+    "kind": "instanceMember",
+    "iface": "Float16Array",
+    "prop": "values"
+  },
+  {
+    "featureId": "typed-array-iterators",
+    "compatKey": "javascript.builtins.TypedArray.values",
+    "kind": "instanceMember",
+    "iface": "Float32Array",
+    "prop": "values"
+  },
+  {
+    "featureId": "typed-array-iterators",
+    "compatKey": "javascript.builtins.TypedArray.values",
+    "kind": "instanceMember",
+    "iface": "Float64Array",
+    "prop": "values"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.ArrayBuffer.ArrayBuffer",
+    "kind": "newIdent",
+    "name": "ArrayBuffer"
+  },
+  {
     "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.ArrayBuffer.byteLength",
     "kind": "instanceMember",
     "iface": "ArrayBuffer",
-    "prop": "byteLength"
+    "prop": "byteLength",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
@@ -3166,24 +8099,33 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.DataView.DataView",
+    "kind": "newIdent",
+    "name": "DataView"
+  },
+  {
+    "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.DataView.buffer",
     "kind": "instanceMember",
     "iface": "DataView",
-    "prop": "buffer"
+    "prop": "buffer",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.DataView.byteLength",
     "kind": "instanceMember",
     "iface": "DataView",
-    "prop": "byteLength"
+    "prop": "byteLength",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.DataView.byteOffset",
     "kind": "instanceMember",
     "iface": "DataView",
-    "prop": "byteOffset"
+    "prop": "byteOffset",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
@@ -3298,46 +8240,1333 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "setUint8"
   },
   {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.Float32Array.Float32Array",
+    "kind": "newIdent",
+    "name": "Float32Array"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.Float32Array.Float32Array.constructor_without_parameters",
+    "kind": "newIdent",
+    "name": "Float32Array",
+    "withoutArguments": true
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.Float64Array.Float64Array",
+    "kind": "newIdent",
+    "name": "Float64Array"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.Float64Array.Float64Array.constructor_without_parameters",
+    "kind": "newIdent",
+    "name": "Float64Array",
+    "withoutArguments": true
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.Int16Array.Int16Array",
+    "kind": "newIdent",
+    "name": "Int16Array"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.Int16Array.Int16Array.constructor_without_parameters",
+    "kind": "newIdent",
+    "name": "Int16Array",
+    "withoutArguments": true
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.Int32Array.Int32Array",
+    "kind": "newIdent",
+    "name": "Int32Array"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.Int32Array.Int32Array.constructor_without_parameters",
+    "kind": "newIdent",
+    "name": "Int32Array",
+    "withoutArguments": true
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.Int8Array.Int8Array",
+    "kind": "newIdent",
+    "name": "Int8Array"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.Int8Array.Int8Array.constructor_without_parameters",
+    "kind": "newIdent",
+    "name": "Int8Array",
+    "withoutArguments": true
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.BYTES_PER_ELEMENT",
+    "kind": "instanceMember",
+    "iface": "Int8Array",
+    "prop": "BYTES_PER_ELEMENT",
+    "write": "keeps"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.BYTES_PER_ELEMENT",
+    "kind": "instanceMember",
+    "iface": "Uint8Array",
+    "prop": "BYTES_PER_ELEMENT",
+    "write": "keeps"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.BYTES_PER_ELEMENT",
+    "kind": "instanceMember",
+    "iface": "Uint8ClampedArray",
+    "prop": "BYTES_PER_ELEMENT",
+    "write": "keeps"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.BYTES_PER_ELEMENT",
+    "kind": "instanceMember",
+    "iface": "Int16Array",
+    "prop": "BYTES_PER_ELEMENT",
+    "write": "keeps"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.BYTES_PER_ELEMENT",
+    "kind": "instanceMember",
+    "iface": "Uint16Array",
+    "prop": "BYTES_PER_ELEMENT",
+    "write": "keeps"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.BYTES_PER_ELEMENT",
+    "kind": "instanceMember",
+    "iface": "Int32Array",
+    "prop": "BYTES_PER_ELEMENT",
+    "write": "keeps"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.BYTES_PER_ELEMENT",
+    "kind": "instanceMember",
+    "iface": "Uint32Array",
+    "prop": "BYTES_PER_ELEMENT",
+    "write": "keeps"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.BYTES_PER_ELEMENT",
+    "kind": "instanceMember",
+    "iface": "BigInt64Array",
+    "prop": "BYTES_PER_ELEMENT",
+    "write": "keeps"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.BYTES_PER_ELEMENT",
+    "kind": "instanceMember",
+    "iface": "BigUint64Array",
+    "prop": "BYTES_PER_ELEMENT",
+    "write": "keeps"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.BYTES_PER_ELEMENT",
+    "kind": "instanceMember",
+    "iface": "Float16Array",
+    "prop": "BYTES_PER_ELEMENT",
+    "write": "keeps"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.BYTES_PER_ELEMENT",
+    "kind": "instanceMember",
+    "iface": "Float32Array",
+    "prop": "BYTES_PER_ELEMENT",
+    "write": "keeps"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.BYTES_PER_ELEMENT",
+    "kind": "instanceMember",
+    "iface": "Float64Array",
+    "prop": "BYTES_PER_ELEMENT",
+    "write": "keeps"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.buffer",
+    "kind": "instanceMember",
+    "iface": "Int8Array",
+    "prop": "buffer",
+    "write": "keeps"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.buffer",
+    "kind": "instanceMember",
+    "iface": "Uint8Array",
+    "prop": "buffer",
+    "write": "keeps"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.buffer",
+    "kind": "instanceMember",
+    "iface": "Uint8ClampedArray",
+    "prop": "buffer",
+    "write": "keeps"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.buffer",
+    "kind": "instanceMember",
+    "iface": "Int16Array",
+    "prop": "buffer",
+    "write": "keeps"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.buffer",
+    "kind": "instanceMember",
+    "iface": "Uint16Array",
+    "prop": "buffer",
+    "write": "keeps"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.buffer",
+    "kind": "instanceMember",
+    "iface": "Int32Array",
+    "prop": "buffer",
+    "write": "keeps"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.buffer",
+    "kind": "instanceMember",
+    "iface": "Uint32Array",
+    "prop": "buffer",
+    "write": "keeps"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.buffer",
+    "kind": "instanceMember",
+    "iface": "BigInt64Array",
+    "prop": "buffer",
+    "write": "keeps"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.buffer",
+    "kind": "instanceMember",
+    "iface": "BigUint64Array",
+    "prop": "buffer",
+    "write": "keeps"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.buffer",
+    "kind": "instanceMember",
+    "iface": "Float16Array",
+    "prop": "buffer",
+    "write": "keeps"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.buffer",
+    "kind": "instanceMember",
+    "iface": "Float32Array",
+    "prop": "buffer",
+    "write": "keeps"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.buffer",
+    "kind": "instanceMember",
+    "iface": "Float64Array",
+    "prop": "buffer",
+    "write": "keeps"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.byteLength",
+    "kind": "instanceMember",
+    "iface": "Int8Array",
+    "prop": "byteLength",
+    "write": "keeps"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.byteLength",
+    "kind": "instanceMember",
+    "iface": "Uint8Array",
+    "prop": "byteLength",
+    "write": "keeps"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.byteLength",
+    "kind": "instanceMember",
+    "iface": "Uint8ClampedArray",
+    "prop": "byteLength",
+    "write": "keeps"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.byteLength",
+    "kind": "instanceMember",
+    "iface": "Int16Array",
+    "prop": "byteLength",
+    "write": "keeps"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.byteLength",
+    "kind": "instanceMember",
+    "iface": "Uint16Array",
+    "prop": "byteLength",
+    "write": "keeps"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.byteLength",
+    "kind": "instanceMember",
+    "iface": "Int32Array",
+    "prop": "byteLength",
+    "write": "keeps"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.byteLength",
+    "kind": "instanceMember",
+    "iface": "Uint32Array",
+    "prop": "byteLength",
+    "write": "keeps"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.byteLength",
+    "kind": "instanceMember",
+    "iface": "BigInt64Array",
+    "prop": "byteLength",
+    "write": "keeps"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.byteLength",
+    "kind": "instanceMember",
+    "iface": "BigUint64Array",
+    "prop": "byteLength",
+    "write": "keeps"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.byteLength",
+    "kind": "instanceMember",
+    "iface": "Float16Array",
+    "prop": "byteLength",
+    "write": "keeps"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.byteLength",
+    "kind": "instanceMember",
+    "iface": "Float32Array",
+    "prop": "byteLength",
+    "write": "keeps"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.byteLength",
+    "kind": "instanceMember",
+    "iface": "Float64Array",
+    "prop": "byteLength",
+    "write": "keeps"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.byteOffset",
+    "kind": "instanceMember",
+    "iface": "Int8Array",
+    "prop": "byteOffset",
+    "write": "keeps"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.byteOffset",
+    "kind": "instanceMember",
+    "iface": "Uint8Array",
+    "prop": "byteOffset",
+    "write": "keeps"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.byteOffset",
+    "kind": "instanceMember",
+    "iface": "Uint8ClampedArray",
+    "prop": "byteOffset",
+    "write": "keeps"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.byteOffset",
+    "kind": "instanceMember",
+    "iface": "Int16Array",
+    "prop": "byteOffset",
+    "write": "keeps"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.byteOffset",
+    "kind": "instanceMember",
+    "iface": "Uint16Array",
+    "prop": "byteOffset",
+    "write": "keeps"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.byteOffset",
+    "kind": "instanceMember",
+    "iface": "Int32Array",
+    "prop": "byteOffset",
+    "write": "keeps"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.byteOffset",
+    "kind": "instanceMember",
+    "iface": "Uint32Array",
+    "prop": "byteOffset",
+    "write": "keeps"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.byteOffset",
+    "kind": "instanceMember",
+    "iface": "BigInt64Array",
+    "prop": "byteOffset",
+    "write": "keeps"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.byteOffset",
+    "kind": "instanceMember",
+    "iface": "BigUint64Array",
+    "prop": "byteOffset",
+    "write": "keeps"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.byteOffset",
+    "kind": "instanceMember",
+    "iface": "Float16Array",
+    "prop": "byteOffset",
+    "write": "keeps"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.byteOffset",
+    "kind": "instanceMember",
+    "iface": "Float32Array",
+    "prop": "byteOffset",
+    "write": "keeps"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.byteOffset",
+    "kind": "instanceMember",
+    "iface": "Float64Array",
+    "prop": "byteOffset",
+    "write": "keeps"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.join",
+    "kind": "instanceMember",
+    "iface": "Int8Array",
+    "prop": "join"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.join",
+    "kind": "instanceMember",
+    "iface": "Uint8Array",
+    "prop": "join"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.join",
+    "kind": "instanceMember",
+    "iface": "Uint8ClampedArray",
+    "prop": "join"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.join",
+    "kind": "instanceMember",
+    "iface": "Int16Array",
+    "prop": "join"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.join",
+    "kind": "instanceMember",
+    "iface": "Uint16Array",
+    "prop": "join"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.join",
+    "kind": "instanceMember",
+    "iface": "Int32Array",
+    "prop": "join"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.join",
+    "kind": "instanceMember",
+    "iface": "Uint32Array",
+    "prop": "join"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.join",
+    "kind": "instanceMember",
+    "iface": "BigInt64Array",
+    "prop": "join"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.join",
+    "kind": "instanceMember",
+    "iface": "BigUint64Array",
+    "prop": "join"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.join",
+    "kind": "instanceMember",
+    "iface": "Float16Array",
+    "prop": "join"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.join",
+    "kind": "instanceMember",
+    "iface": "Float32Array",
+    "prop": "join"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.join",
+    "kind": "instanceMember",
+    "iface": "Float64Array",
+    "prop": "join"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.length",
+    "kind": "instanceMember",
+    "iface": "Int8Array",
+    "prop": "length",
+    "write": "keeps"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.length",
+    "kind": "instanceMember",
+    "iface": "Uint8Array",
+    "prop": "length",
+    "write": "keeps"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.length",
+    "kind": "instanceMember",
+    "iface": "Uint8ClampedArray",
+    "prop": "length",
+    "write": "keeps"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.length",
+    "kind": "instanceMember",
+    "iface": "Int16Array",
+    "prop": "length",
+    "write": "keeps"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.length",
+    "kind": "instanceMember",
+    "iface": "Uint16Array",
+    "prop": "length",
+    "write": "keeps"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.length",
+    "kind": "instanceMember",
+    "iface": "Int32Array",
+    "prop": "length",
+    "write": "keeps"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.length",
+    "kind": "instanceMember",
+    "iface": "Uint32Array",
+    "prop": "length",
+    "write": "keeps"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.length",
+    "kind": "instanceMember",
+    "iface": "BigInt64Array",
+    "prop": "length",
+    "write": "keeps"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.length",
+    "kind": "instanceMember",
+    "iface": "BigUint64Array",
+    "prop": "length",
+    "write": "keeps"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.length",
+    "kind": "instanceMember",
+    "iface": "Float16Array",
+    "prop": "length",
+    "write": "keeps"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.length",
+    "kind": "instanceMember",
+    "iface": "Float32Array",
+    "prop": "length",
+    "write": "keeps"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.length",
+    "kind": "instanceMember",
+    "iface": "Float64Array",
+    "prop": "length",
+    "write": "keeps"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.name",
+    "kind": "staticMember",
+    "base": "Int8Array",
+    "prop": "name",
+    "write": "keeps"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.name",
+    "kind": "staticMember",
+    "base": "Uint8Array",
+    "prop": "name",
+    "write": "keeps"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.name",
+    "kind": "staticMember",
+    "base": "Uint8ClampedArray",
+    "prop": "name",
+    "write": "keeps"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.name",
+    "kind": "staticMember",
+    "base": "Int16Array",
+    "prop": "name",
+    "write": "keeps"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.name",
+    "kind": "staticMember",
+    "base": "Uint16Array",
+    "prop": "name",
+    "write": "keeps"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.name",
+    "kind": "staticMember",
+    "base": "Int32Array",
+    "prop": "name",
+    "write": "keeps"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.name",
+    "kind": "staticMember",
+    "base": "Uint32Array",
+    "prop": "name",
+    "write": "keeps"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.name",
+    "kind": "staticMember",
+    "base": "BigInt64Array",
+    "prop": "name",
+    "write": "keeps"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.name",
+    "kind": "staticMember",
+    "base": "BigUint64Array",
+    "prop": "name",
+    "write": "keeps"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.name",
+    "kind": "staticMember",
+    "base": "Float16Array",
+    "prop": "name",
+    "write": "keeps"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.name",
+    "kind": "staticMember",
+    "base": "Float32Array",
+    "prop": "name",
+    "write": "keeps"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.name",
+    "kind": "staticMember",
+    "base": "Float64Array",
+    "prop": "name",
+    "write": "keeps"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.reverse",
+    "kind": "instanceMember",
+    "iface": "Int8Array",
+    "prop": "reverse"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.reverse",
+    "kind": "instanceMember",
+    "iface": "Uint8Array",
+    "prop": "reverse"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.reverse",
+    "kind": "instanceMember",
+    "iface": "Uint8ClampedArray",
+    "prop": "reverse"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.reverse",
+    "kind": "instanceMember",
+    "iface": "Int16Array",
+    "prop": "reverse"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.reverse",
+    "kind": "instanceMember",
+    "iface": "Uint16Array",
+    "prop": "reverse"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.reverse",
+    "kind": "instanceMember",
+    "iface": "Int32Array",
+    "prop": "reverse"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.reverse",
+    "kind": "instanceMember",
+    "iface": "Uint32Array",
+    "prop": "reverse"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.reverse",
+    "kind": "instanceMember",
+    "iface": "BigInt64Array",
+    "prop": "reverse"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.reverse",
+    "kind": "instanceMember",
+    "iface": "BigUint64Array",
+    "prop": "reverse"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.reverse",
+    "kind": "instanceMember",
+    "iface": "Float16Array",
+    "prop": "reverse"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.reverse",
+    "kind": "instanceMember",
+    "iface": "Float32Array",
+    "prop": "reverse"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.reverse",
+    "kind": "instanceMember",
+    "iface": "Float64Array",
+    "prop": "reverse"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.set",
+    "kind": "instanceMember",
+    "iface": "Int8Array",
+    "prop": "set"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.set",
+    "kind": "instanceMember",
+    "iface": "Uint8Array",
+    "prop": "set"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.set",
+    "kind": "instanceMember",
+    "iface": "Uint8ClampedArray",
+    "prop": "set"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.set",
+    "kind": "instanceMember",
+    "iface": "Int16Array",
+    "prop": "set"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.set",
+    "kind": "instanceMember",
+    "iface": "Uint16Array",
+    "prop": "set"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.set",
+    "kind": "instanceMember",
+    "iface": "Int32Array",
+    "prop": "set"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.set",
+    "kind": "instanceMember",
+    "iface": "Uint32Array",
+    "prop": "set"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.set",
+    "kind": "instanceMember",
+    "iface": "BigInt64Array",
+    "prop": "set"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.set",
+    "kind": "instanceMember",
+    "iface": "BigUint64Array",
+    "prop": "set"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.set",
+    "kind": "instanceMember",
+    "iface": "Float16Array",
+    "prop": "set"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.set",
+    "kind": "instanceMember",
+    "iface": "Float32Array",
+    "prop": "set"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.set",
+    "kind": "instanceMember",
+    "iface": "Float64Array",
+    "prop": "set"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.slice",
+    "kind": "instanceMember",
+    "iface": "Int8Array",
+    "prop": "slice"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.slice",
+    "kind": "instanceMember",
+    "iface": "Uint8Array",
+    "prop": "slice"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.slice",
+    "kind": "instanceMember",
+    "iface": "Uint8ClampedArray",
+    "prop": "slice"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.slice",
+    "kind": "instanceMember",
+    "iface": "Int16Array",
+    "prop": "slice"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.slice",
+    "kind": "instanceMember",
+    "iface": "Uint16Array",
+    "prop": "slice"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.slice",
+    "kind": "instanceMember",
+    "iface": "Int32Array",
+    "prop": "slice"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.slice",
+    "kind": "instanceMember",
+    "iface": "Uint32Array",
+    "prop": "slice"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.slice",
+    "kind": "instanceMember",
+    "iface": "BigInt64Array",
+    "prop": "slice"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.slice",
+    "kind": "instanceMember",
+    "iface": "BigUint64Array",
+    "prop": "slice"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.slice",
+    "kind": "instanceMember",
+    "iface": "Float16Array",
+    "prop": "slice"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.slice",
+    "kind": "instanceMember",
+    "iface": "Float32Array",
+    "prop": "slice"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.slice",
+    "kind": "instanceMember",
+    "iface": "Float64Array",
+    "prop": "slice"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.sort",
+    "kind": "instanceMember",
+    "iface": "Int8Array",
+    "prop": "sort"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.sort",
+    "kind": "instanceMember",
+    "iface": "Uint8Array",
+    "prop": "sort"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.sort",
+    "kind": "instanceMember",
+    "iface": "Uint8ClampedArray",
+    "prop": "sort"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.sort",
+    "kind": "instanceMember",
+    "iface": "Int16Array",
+    "prop": "sort"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.sort",
+    "kind": "instanceMember",
+    "iface": "Uint16Array",
+    "prop": "sort"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.sort",
+    "kind": "instanceMember",
+    "iface": "Int32Array",
+    "prop": "sort"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.sort",
+    "kind": "instanceMember",
+    "iface": "Uint32Array",
+    "prop": "sort"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.sort",
+    "kind": "instanceMember",
+    "iface": "BigInt64Array",
+    "prop": "sort"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.sort",
+    "kind": "instanceMember",
+    "iface": "BigUint64Array",
+    "prop": "sort"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.sort",
+    "kind": "instanceMember",
+    "iface": "Float16Array",
+    "prop": "sort"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.sort",
+    "kind": "instanceMember",
+    "iface": "Float32Array",
+    "prop": "sort"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.sort",
+    "kind": "instanceMember",
+    "iface": "Float64Array",
+    "prop": "sort"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.subarray",
+    "kind": "instanceMember",
+    "iface": "Int8Array",
+    "prop": "subarray"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.subarray",
+    "kind": "instanceMember",
+    "iface": "Uint8Array",
+    "prop": "subarray"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.subarray",
+    "kind": "instanceMember",
+    "iface": "Uint8ClampedArray",
+    "prop": "subarray"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.subarray",
+    "kind": "instanceMember",
+    "iface": "Int16Array",
+    "prop": "subarray"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.subarray",
+    "kind": "instanceMember",
+    "iface": "Uint16Array",
+    "prop": "subarray"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.subarray",
+    "kind": "instanceMember",
+    "iface": "Int32Array",
+    "prop": "subarray"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.subarray",
+    "kind": "instanceMember",
+    "iface": "Uint32Array",
+    "prop": "subarray"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.subarray",
+    "kind": "instanceMember",
+    "iface": "BigInt64Array",
+    "prop": "subarray"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.subarray",
+    "kind": "instanceMember",
+    "iface": "BigUint64Array",
+    "prop": "subarray"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.subarray",
+    "kind": "instanceMember",
+    "iface": "Float16Array",
+    "prop": "subarray"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.subarray",
+    "kind": "instanceMember",
+    "iface": "Float32Array",
+    "prop": "subarray"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.subarray",
+    "kind": "instanceMember",
+    "iface": "Float64Array",
+    "prop": "subarray"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.toString",
+    "kind": "instanceMember",
+    "iface": "Int8Array",
+    "prop": "toString"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.toString",
+    "kind": "instanceMember",
+    "iface": "Uint8Array",
+    "prop": "toString"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.toString",
+    "kind": "instanceMember",
+    "iface": "Uint8ClampedArray",
+    "prop": "toString"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.toString",
+    "kind": "instanceMember",
+    "iface": "Int16Array",
+    "prop": "toString"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.toString",
+    "kind": "instanceMember",
+    "iface": "Uint16Array",
+    "prop": "toString"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.toString",
+    "kind": "instanceMember",
+    "iface": "Int32Array",
+    "prop": "toString"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.toString",
+    "kind": "instanceMember",
+    "iface": "Uint32Array",
+    "prop": "toString"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.toString",
+    "kind": "instanceMember",
+    "iface": "BigInt64Array",
+    "prop": "toString"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.toString",
+    "kind": "instanceMember",
+    "iface": "BigUint64Array",
+    "prop": "toString"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.toString",
+    "kind": "instanceMember",
+    "iface": "Float16Array",
+    "prop": "toString"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.toString",
+    "kind": "instanceMember",
+    "iface": "Float32Array",
+    "prop": "toString"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.TypedArray.toString",
+    "kind": "instanceMember",
+    "iface": "Float64Array",
+    "prop": "toString"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.Uint16Array.Uint16Array",
+    "kind": "newIdent",
+    "name": "Uint16Array"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.Uint16Array.Uint16Array.constructor_without_parameters",
+    "kind": "newIdent",
+    "name": "Uint16Array",
+    "withoutArguments": true
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.Uint32Array.Uint32Array",
+    "kind": "newIdent",
+    "name": "Uint32Array"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.Uint32Array.Uint32Array.constructor_without_parameters",
+    "kind": "newIdent",
+    "name": "Uint32Array",
+    "withoutArguments": true
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.Uint8Array.Uint8Array",
+    "kind": "newIdent",
+    "name": "Uint8Array"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.Uint8Array.Uint8Array.constructor_without_parameters",
+    "kind": "newIdent",
+    "name": "Uint8Array",
+    "withoutArguments": true
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.Uint8ClampedArray.Uint8ClampedArray",
+    "kind": "newIdent",
+    "name": "Uint8ClampedArray"
+  },
+  {
+    "featureId": "typed-arrays",
+    "compatKey": "javascript.builtins.Uint8ClampedArray.Uint8ClampedArray.constructor_without_parameters",
+    "kind": "newIdent",
+    "name": "Uint8ClampedArray",
+    "withoutArguments": true
+  },
+  {
     "featureId": "uint8array-base64-hex",
+    "compatKey": "javascript.builtins.Uint8Array.fromBase64",
     "kind": "callStatic",
     "base": "Uint8Array",
-    "prop": "fromBase64",
-    "compatKey": "javascript.builtins.Uint8Array.fromBase64"
+    "prop": "fromBase64"
   },
   {
     "featureId": "uint8array-base64-hex",
+    "compatKey": "javascript.builtins.Uint8Array.fromHex",
     "kind": "callStatic",
     "base": "Uint8Array",
-    "prop": "fromHex",
-    "compatKey": "javascript.builtins.Uint8Array.fromHex"
+    "prop": "fromHex"
   },
   {
     "featureId": "uint8array-base64-hex",
+    "compatKey": "javascript.builtins.Uint8Array.setFromBase64",
     "kind": "instanceMember",
     "iface": "Uint8Array",
-    "prop": "setFromBase64",
-    "compatKey": "javascript.builtins.Uint8Array.setFromBase64"
+    "prop": "setFromBase64"
   },
   {
     "featureId": "uint8array-base64-hex",
+    "compatKey": "javascript.builtins.Uint8Array.setFromHex",
     "kind": "instanceMember",
     "iface": "Uint8Array",
-    "prop": "setFromHex",
-    "compatKey": "javascript.builtins.Uint8Array.setFromHex"
+    "prop": "setFromHex"
   },
   {
     "featureId": "uint8array-base64-hex",
+    "compatKey": "javascript.builtins.Uint8Array.toBase64",
     "kind": "instanceMember",
     "iface": "Uint8Array",
-    "prop": "toBase64",
-    "compatKey": "javascript.builtins.Uint8Array.toBase64"
+    "prop": "toBase64"
   },
   {
     "featureId": "uint8array-base64-hex",
+    "compatKey": "javascript.builtins.Uint8Array.toHex",
     "kind": "instanceMember",
     "iface": "Uint8Array",
-    "prop": "toHex",
-    "compatKey": "javascript.builtins.Uint8Array.toHex"
+    "prop": "toHex"
+  },
+  {
+    "featureId": "weak-references",
+    "compatKey": "javascript.builtins.FinalizationRegistry.FinalizationRegistry",
+    "kind": "newIdent",
+    "name": "FinalizationRegistry"
   },
   {
     "featureId": "weak-references",
@@ -3355,10 +9584,22 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "weak-references",
+    "compatKey": "javascript.builtins.WeakRef.WeakRef",
+    "kind": "newIdent",
+    "name": "WeakRef"
+  },
+  {
+    "featureId": "weak-references",
     "compatKey": "javascript.builtins.WeakRef.deref",
     "kind": "instanceMember",
     "iface": "WeakRef",
     "prop": "deref"
+  },
+  {
+    "featureId": "weakmap",
+    "compatKey": "javascript.builtins.WeakMap.WeakMap",
+    "kind": "newIdent",
+    "name": "WeakMap"
   },
   {
     "featureId": "weakmap",
@@ -3390,6 +9631,12 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "weakset",
+    "compatKey": "javascript.builtins.WeakSet.WeakSet",
+    "kind": "newIdent",
+    "name": "WeakSet"
+  },
+  {
+    "featureId": "weakset",
     "compatKey": "javascript.builtins.WeakSet.add",
     "kind": "instanceMember",
     "iface": "WeakSet",
@@ -3414,52 +9661,225 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.Symbol.unscopables",
     "kind": "staticMember",
     "base": "Symbol",
-    "prop": "unscopables"
+    "prop": "unscopables",
+    "write": "keeps",
+    "fixed": true
+  },
+  {
+    "featureId": "date-get-year-set-year",
+    "compatKey": "javascript.builtins.Date.getYear",
+    "kind": "instanceMember",
+    "iface": "Date",
+    "prop": "getYear"
+  },
+  {
+    "featureId": "date-get-year-set-year",
+    "compatKey": "javascript.builtins.Date.setYear",
+    "kind": "instanceMember",
+    "iface": "Date",
+    "prop": "setYear"
+  },
+  {
+    "featureId": "date-to-gmt-string",
+    "compatKey": "javascript.builtins.Date.toGMTString",
+    "kind": "instanceMember",
+    "iface": "Date",
+    "prop": "toGMTString"
+  },
+  {
+    "featureId": "iterator-includes",
+    "compatKey": "javascript.builtins.Iterator.includes",
+    "kind": "instanceMember",
+    "iface": "Iterator",
+    "prop": "includes"
+  },
+  {
+    "featureId": "iterator-join",
+    "compatKey": "javascript.builtins.Iterator.join",
+    "kind": "instanceMember",
+    "iface": "Iterator",
+    "prop": "join"
+  },
+  {
+    "featureId": "intl-plural-rules",
+    "compatKey": "javascript.builtins.Intl.PluralRules.selectRange",
+    "kind": "instanceMember",
+    "iface": "PluralRules",
+    "prop": "selectRange"
+  },
+  {
+    "featureId": "iterator-concat",
+    "compatKey": "javascript.builtins.Iterator.concat",
+    "kind": "callStatic",
+    "base": "Iterator",
+    "prop": "concat"
+  },
+  {
+    "featureId": "iterator-zip-zipkeyed",
+    "compatKey": "javascript.builtins.Iterator.zip",
+    "kind": "callStatic",
+    "base": "Iterator",
+    "prop": "zip"
+  },
+  {
+    "featureId": "iterator-zip-zipkeyed",
+    "compatKey": "javascript.builtins.Iterator.zipKeyed",
+    "kind": "callStatic",
+    "base": "Iterator",
+    "prop": "zipKeyed"
+  },
+  {
+    "featureId": "json-raw",
+    "compatKey": "javascript.builtins.JSON.isRawJSON",
+    "kind": "callStatic",
+    "base": "JSON",
+    "prop": "isRawJSON"
+  },
+  {
+    "featureId": "json-raw",
+    "compatKey": "javascript.builtins.JSON.rawJSON",
+    "kind": "callStatic",
+    "base": "JSON",
+    "prop": "rawJSON"
+  },
+  {
+    "featureId": "float16array",
+    "compatKey": "javascript.builtins.Float16Array",
+    "kind": "callStatic",
+    "base": "Float16Array",
+    "prop": "from"
+  },
+  {
+    "featureId": "float16array",
+    "compatKey": "javascript.builtins.Float16Array",
+    "kind": "callStatic",
+    "base": "Float16Array",
+    "prop": "of"
   },
   {
     "featureId": "error-cause",
-    "kind": "newWithOptions",
-    "name": "Error",
-    "objectArg": {
-      "index": 1,
-      "hasKeys": [
-        "cause"
-      ]
-    },
-    "compatKey": "javascript.builtins.Error.Error.options_cause_parameter"
-  },
-  {
-    "featureId": "error-cause",
+    "compatKey": "javascript.builtins.Error.Error.options_cause_parameter",
     "kind": "newWithOptions",
     "name": "AggregateError",
     "objectArg": {
       "index": 2,
-      "hasKeys": [
-        "cause"
+      "keyValues": [
+        {
+          "key": "cause"
+        }
       ]
-    },
-    "compatKey": "javascript.builtins.Error.Error.options_cause_parameter"
+    }
   },
   {
-    "featureId": "explicit-resource-management",
-    "kind": "newIdent",
-    "name": "DisposableStack",
-    "compatKey": "javascript.builtins.DisposableStack.DisposableStack"
+    "featureId": "intl",
+    "compatKey": "javascript.builtins.Intl.DateTimeFormat.DateTimeFormat.options_parameter.options_timeZoneName_parameter.extended_values",
+    "kind": "newWithOptions",
+    "name": "Intl.DateTimeFormat",
+    "objectArg": {
+      "index": 1,
+      "keyValues": [
+        {
+          "key": "timeZoneName",
+          "values": [
+            "shortOffset",
+            "longOffset",
+            "shortGeneric",
+            "longGeneric"
+          ]
+        }
+      ]
+    }
   },
   {
-    "featureId": "explicit-resource-management",
-    "kind": "newIdent",
-    "name": "AsyncDisposableStack",
-    "compatKey": "javascript.builtins.AsyncDisposableStack.AsyncDisposableStack"
+    "featureId": "intl",
+    "compatKey": "javascript.builtins.Intl.NumberFormat.NumberFormat.options_parameter.options_signDisplay_parameter.negative",
+    "kind": "newWithOptions",
+    "name": "Intl.NumberFormat",
+    "objectArg": {
+      "index": 1,
+      "keyValues": [
+        {
+          "key": "signDisplay",
+          "values": [
+            "negative"
+          ]
+        }
+      ]
+    }
   },
   {
-    "featureId": "explicit-resource-management",
-    "kind": "newIdent",
-    "name": "SuppressedError",
-    "compatKey": "javascript.builtins.SuppressedError.SuppressedError"
+    "featureId": "intl",
+    "compatKey": "javascript.builtins.Intl.NumberFormat.NumberFormat.options_parameter.options_useGrouping_parameter.string_values",
+    "kind": "newWithOptions",
+    "name": "Intl.NumberFormat",
+    "objectArg": {
+      "index": 1,
+      "keyValues": [
+        {
+          "key": "useGrouping",
+          "values": [
+            "always",
+            "auto",
+            "min2"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "featureId": "intl",
+    "compatKey": "javascript.builtins.Date.toLocaleString.iana_time_zone_names",
+    "kind": "callMemberWithArgs",
+    "iface": "Date",
+    "prop": "toLocaleString",
+    "objectArg": {
+      "index": 1,
+      "hasKeys": [
+        "timeZone"
+      ]
+    }
+  },
+  {
+    "featureId": "intl",
+    "compatKey": "javascript.builtins.Date.toLocaleDateString.iana_time_zone_names",
+    "kind": "callMemberWithArgs",
+    "iface": "Date",
+    "prop": "toLocaleDateString",
+    "objectArg": {
+      "index": 1,
+      "hasKeys": [
+        "timeZone"
+      ]
+    }
+  },
+  {
+    "featureId": "intl",
+    "compatKey": "javascript.builtins.Date.toLocaleTimeString.iana_time_zone_names",
+    "kind": "callMemberWithArgs",
+    "iface": "Date",
+    "prop": "toLocaleTimeString",
+    "objectArg": {
+      "index": 1,
+      "hasKeys": [
+        "timeZone"
+      ]
+    }
+  },
+  {
+    "featureId": "proxy-reflect",
+    "compatKey": "javascript.builtins.Proxy.handler.getPrototypeOf",
+    "kind": "newWithOptions",
+    "name": "Proxy",
+    "objectArg": {
+      "index": 1,
+      "hasKeys": [
+        "getPrototypeOf"
+      ]
+    }
   },
   {
     "featureId": "resizable-buffers",
+    "compatKey": "javascript.builtins.ArrayBuffer.ArrayBuffer.maxByteLength_option",
     "kind": "newWithOptions",
     "name": "ArrayBuffer",
     "objectArg": {
@@ -3467,11 +9887,11 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
       "knownDefinedKeys": [
         "maxByteLength"
       ]
-    },
-    "compatKey": "javascript.builtins.ArrayBuffer.ArrayBuffer.maxByteLength_option"
+    }
   },
   {
     "featureId": "resizable-buffers",
+    "compatKey": "javascript.builtins.SharedArrayBuffer.SharedArrayBuffer.maxByteLength_option",
     "kind": "newWithOptions",
     "name": "SharedArrayBuffer",
     "objectArg": {
@@ -3480,1006 +9900,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
         "maxByteLength"
       ]
     },
-    "typedOnly": true,
-    "compatKey": "javascript.builtins.SharedArrayBuffer.SharedArrayBuffer.maxByteLength_option"
-  },
-  {
-    "featureId": "weak-references",
-    "kind": "newIdent",
-    "name": "WeakRef",
-    "compatKey": "javascript.builtins.WeakRef.WeakRef"
-  },
-  {
-    "featureId": "weak-references",
-    "kind": "newIdent",
-    "name": "FinalizationRegistry",
-    "compatKey": "javascript.builtins.FinalizationRegistry.FinalizationRegistry"
-  },
-  {
-    "featureId": "float16array",
-    "kind": "newIdent",
-    "name": "Float16Array",
-    "compatKey": "javascript.builtins.Float16Array.Float16Array"
-  },
-  {
-    "featureId": "intl-locale-info",
-    "kind": "instanceMember",
-    "iface": "Locale",
-    "prop": "getCalendars",
-    "compatKey": "javascript.builtins.Intl.Locale.getCalendars"
-  },
-  {
-    "featureId": "intl-locale-info",
-    "kind": "instanceMember",
-    "iface": "Locale",
-    "prop": "getCollations",
-    "compatKey": "javascript.builtins.Intl.Locale.getCollations"
-  },
-  {
-    "featureId": "intl-locale-info",
-    "kind": "instanceMember",
-    "iface": "Locale",
-    "prop": "getHourCycles",
-    "compatKey": "javascript.builtins.Intl.Locale.getHourCycles"
-  },
-  {
-    "featureId": "intl-locale-info",
-    "kind": "instanceMember",
-    "iface": "Locale",
-    "prop": "getNumberingSystems",
-    "compatKey": "javascript.builtins.Intl.Locale.getNumberingSystems"
-  },
-  {
-    "featureId": "intl-locale-info",
-    "kind": "instanceMember",
-    "iface": "Locale",
-    "prop": "getTextInfo",
-    "compatKey": "javascript.builtins.Intl.Locale.getTextInfo"
-  },
-  {
-    "featureId": "intl-locale-info",
-    "kind": "instanceMember",
-    "iface": "Locale",
-    "prop": "getTimeZones",
-    "compatKey": "javascript.builtins.Intl.Locale.getTimeZones"
-  },
-  {
-    "featureId": "intl-locale-info",
-    "kind": "instanceMember",
-    "iface": "Locale",
-    "prop": "getWeekInfo",
-    "compatKey": "javascript.builtins.Intl.Locale.getWeekInfo"
-  },
-  {
-    "featureId": "iterator-concat",
-    "kind": "callStatic",
-    "base": "Iterator",
-    "prop": "concat",
-    "compatKey": "javascript.builtins.Iterator.concat"
-  },
-  {
-    "featureId": "typed-array-iterators",
-    "kind": "instanceMember",
-    "iface": "Int8Array",
-    "prop": "entries",
-    "compatKey": "javascript.builtins.TypedArray.entries"
-  },
-  {
-    "featureId": "typed-array-iterators",
-    "kind": "instanceMember",
-    "iface": "Int8Array",
-    "prop": "keys",
-    "compatKey": "javascript.builtins.TypedArray.keys"
-  },
-  {
-    "featureId": "typed-array-iterators",
-    "kind": "instanceMember",
-    "iface": "Int8Array",
-    "prop": "values",
-    "compatKey": "javascript.builtins.TypedArray.values"
-  },
-  {
-    "featureId": "typed-array-iterators",
-    "kind": "instanceMember",
-    "iface": "Uint8Array",
-    "prop": "entries",
-    "compatKey": "javascript.builtins.TypedArray.entries"
-  },
-  {
-    "featureId": "typed-array-iterators",
-    "kind": "instanceMember",
-    "iface": "Uint8Array",
-    "prop": "keys",
-    "compatKey": "javascript.builtins.TypedArray.keys"
-  },
-  {
-    "featureId": "typed-array-iterators",
-    "kind": "instanceMember",
-    "iface": "Uint8Array",
-    "prop": "values",
-    "compatKey": "javascript.builtins.TypedArray.values"
-  },
-  {
-    "featureId": "typed-array-iterators",
-    "kind": "instanceMember",
-    "iface": "Uint8ClampedArray",
-    "prop": "entries",
-    "compatKey": "javascript.builtins.TypedArray.entries"
-  },
-  {
-    "featureId": "typed-array-iterators",
-    "kind": "instanceMember",
-    "iface": "Uint8ClampedArray",
-    "prop": "keys",
-    "compatKey": "javascript.builtins.TypedArray.keys"
-  },
-  {
-    "featureId": "typed-array-iterators",
-    "kind": "instanceMember",
-    "iface": "Uint8ClampedArray",
-    "prop": "values",
-    "compatKey": "javascript.builtins.TypedArray.values"
-  },
-  {
-    "featureId": "typed-array-iterators",
-    "kind": "instanceMember",
-    "iface": "Int16Array",
-    "prop": "entries",
-    "compatKey": "javascript.builtins.TypedArray.entries"
-  },
-  {
-    "featureId": "typed-array-iterators",
-    "kind": "instanceMember",
-    "iface": "Int16Array",
-    "prop": "keys",
-    "compatKey": "javascript.builtins.TypedArray.keys"
-  },
-  {
-    "featureId": "typed-array-iterators",
-    "kind": "instanceMember",
-    "iface": "Int16Array",
-    "prop": "values",
-    "compatKey": "javascript.builtins.TypedArray.values"
-  },
-  {
-    "featureId": "typed-array-iterators",
-    "kind": "instanceMember",
-    "iface": "Uint16Array",
-    "prop": "entries",
-    "compatKey": "javascript.builtins.TypedArray.entries"
-  },
-  {
-    "featureId": "typed-array-iterators",
-    "kind": "instanceMember",
-    "iface": "Uint16Array",
-    "prop": "keys",
-    "compatKey": "javascript.builtins.TypedArray.keys"
-  },
-  {
-    "featureId": "typed-array-iterators",
-    "kind": "instanceMember",
-    "iface": "Uint16Array",
-    "prop": "values",
-    "compatKey": "javascript.builtins.TypedArray.values"
-  },
-  {
-    "featureId": "typed-array-iterators",
-    "kind": "instanceMember",
-    "iface": "Int32Array",
-    "prop": "entries",
-    "compatKey": "javascript.builtins.TypedArray.entries"
-  },
-  {
-    "featureId": "typed-array-iterators",
-    "kind": "instanceMember",
-    "iface": "Int32Array",
-    "prop": "keys",
-    "compatKey": "javascript.builtins.TypedArray.keys"
-  },
-  {
-    "featureId": "typed-array-iterators",
-    "kind": "instanceMember",
-    "iface": "Int32Array",
-    "prop": "values",
-    "compatKey": "javascript.builtins.TypedArray.values"
-  },
-  {
-    "featureId": "typed-array-iterators",
-    "kind": "instanceMember",
-    "iface": "Uint32Array",
-    "prop": "entries",
-    "compatKey": "javascript.builtins.TypedArray.entries"
-  },
-  {
-    "featureId": "typed-array-iterators",
-    "kind": "instanceMember",
-    "iface": "Uint32Array",
-    "prop": "keys",
-    "compatKey": "javascript.builtins.TypedArray.keys"
-  },
-  {
-    "featureId": "typed-array-iterators",
-    "kind": "instanceMember",
-    "iface": "Uint32Array",
-    "prop": "values",
-    "compatKey": "javascript.builtins.TypedArray.values"
-  },
-  {
-    "featureId": "typed-array-iterators",
-    "kind": "instanceMember",
-    "iface": "Float32Array",
-    "prop": "entries",
-    "compatKey": "javascript.builtins.TypedArray.entries"
-  },
-  {
-    "featureId": "typed-array-iterators",
-    "kind": "instanceMember",
-    "iface": "Float32Array",
-    "prop": "keys",
-    "compatKey": "javascript.builtins.TypedArray.keys"
-  },
-  {
-    "featureId": "typed-array-iterators",
-    "kind": "instanceMember",
-    "iface": "Float32Array",
-    "prop": "values",
-    "compatKey": "javascript.builtins.TypedArray.values"
-  },
-  {
-    "featureId": "typed-array-iterators",
-    "kind": "instanceMember",
-    "iface": "Float64Array",
-    "prop": "entries",
-    "compatKey": "javascript.builtins.TypedArray.entries"
-  },
-  {
-    "featureId": "typed-array-iterators",
-    "kind": "instanceMember",
-    "iface": "Float64Array",
-    "prop": "keys",
-    "compatKey": "javascript.builtins.TypedArray.keys"
-  },
-  {
-    "featureId": "typed-array-iterators",
-    "kind": "instanceMember",
-    "iface": "Float64Array",
-    "prop": "values",
-    "compatKey": "javascript.builtins.TypedArray.values"
-  },
-  {
-    "featureId": "typed-array-iterators",
-    "kind": "instanceMember",
-    "iface": "BigInt64Array",
-    "prop": "entries",
-    "compatKey": "javascript.builtins.TypedArray.entries"
-  },
-  {
-    "featureId": "typed-array-iterators",
-    "kind": "instanceMember",
-    "iface": "BigInt64Array",
-    "prop": "keys",
-    "compatKey": "javascript.builtins.TypedArray.keys"
-  },
-  {
-    "featureId": "typed-array-iterators",
-    "kind": "instanceMember",
-    "iface": "BigInt64Array",
-    "prop": "values",
-    "compatKey": "javascript.builtins.TypedArray.values"
-  },
-  {
-    "featureId": "typed-array-iterators",
-    "kind": "instanceMember",
-    "iface": "BigUint64Array",
-    "prop": "entries",
-    "compatKey": "javascript.builtins.TypedArray.entries"
-  },
-  {
-    "featureId": "typed-array-iterators",
-    "kind": "instanceMember",
-    "iface": "BigUint64Array",
-    "prop": "keys",
-    "compatKey": "javascript.builtins.TypedArray.keys"
-  },
-  {
-    "featureId": "typed-array-iterators",
-    "kind": "instanceMember",
-    "iface": "BigUint64Array",
-    "prop": "values",
-    "compatKey": "javascript.builtins.TypedArray.values"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Int8Array",
-    "prop": "every",
-    "compatKey": "javascript.builtins.TypedArray.every"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Int8Array",
-    "prop": "some",
-    "compatKey": "javascript.builtins.TypedArray.some"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Int8Array",
-    "prop": "forEach",
-    "compatKey": "javascript.builtins.TypedArray.forEach"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Int8Array",
-    "prop": "map",
-    "compatKey": "javascript.builtins.TypedArray.map"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Int8Array",
-    "prop": "filter",
-    "compatKey": "javascript.builtins.TypedArray.filter"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Int8Array",
-    "prop": "reduce",
-    "compatKey": "javascript.builtins.TypedArray.reduce"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Int8Array",
-    "prop": "reduceRight",
-    "compatKey": "javascript.builtins.TypedArray.reduceRight"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Int8Array",
-    "prop": "indexOf",
-    "compatKey": "javascript.builtins.TypedArray.indexOf"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Int8Array",
-    "prop": "lastIndexOf",
-    "compatKey": "javascript.builtins.TypedArray.lastIndexOf"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Uint8Array",
-    "prop": "every",
-    "compatKey": "javascript.builtins.TypedArray.every"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Uint8Array",
-    "prop": "some",
-    "compatKey": "javascript.builtins.TypedArray.some"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Uint8Array",
-    "prop": "forEach",
-    "compatKey": "javascript.builtins.TypedArray.forEach"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Uint8Array",
-    "prop": "map",
-    "compatKey": "javascript.builtins.TypedArray.map"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Uint8Array",
-    "prop": "filter",
-    "compatKey": "javascript.builtins.TypedArray.filter"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Uint8Array",
-    "prop": "reduce",
-    "compatKey": "javascript.builtins.TypedArray.reduce"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Uint8Array",
-    "prop": "reduceRight",
-    "compatKey": "javascript.builtins.TypedArray.reduceRight"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Uint8Array",
-    "prop": "indexOf",
-    "compatKey": "javascript.builtins.TypedArray.indexOf"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Uint8Array",
-    "prop": "lastIndexOf",
-    "compatKey": "javascript.builtins.TypedArray.lastIndexOf"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Uint8ClampedArray",
-    "prop": "every",
-    "compatKey": "javascript.builtins.TypedArray.every"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Uint8ClampedArray",
-    "prop": "some",
-    "compatKey": "javascript.builtins.TypedArray.some"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Uint8ClampedArray",
-    "prop": "forEach",
-    "compatKey": "javascript.builtins.TypedArray.forEach"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Uint8ClampedArray",
-    "prop": "map",
-    "compatKey": "javascript.builtins.TypedArray.map"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Uint8ClampedArray",
-    "prop": "filter",
-    "compatKey": "javascript.builtins.TypedArray.filter"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Uint8ClampedArray",
-    "prop": "reduce",
-    "compatKey": "javascript.builtins.TypedArray.reduce"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Uint8ClampedArray",
-    "prop": "reduceRight",
-    "compatKey": "javascript.builtins.TypedArray.reduceRight"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Uint8ClampedArray",
-    "prop": "indexOf",
-    "compatKey": "javascript.builtins.TypedArray.indexOf"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Uint8ClampedArray",
-    "prop": "lastIndexOf",
-    "compatKey": "javascript.builtins.TypedArray.lastIndexOf"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Int16Array",
-    "prop": "every",
-    "compatKey": "javascript.builtins.TypedArray.every"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Int16Array",
-    "prop": "some",
-    "compatKey": "javascript.builtins.TypedArray.some"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Int16Array",
-    "prop": "forEach",
-    "compatKey": "javascript.builtins.TypedArray.forEach"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Int16Array",
-    "prop": "map",
-    "compatKey": "javascript.builtins.TypedArray.map"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Int16Array",
-    "prop": "filter",
-    "compatKey": "javascript.builtins.TypedArray.filter"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Int16Array",
-    "prop": "reduce",
-    "compatKey": "javascript.builtins.TypedArray.reduce"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Int16Array",
-    "prop": "reduceRight",
-    "compatKey": "javascript.builtins.TypedArray.reduceRight"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Int16Array",
-    "prop": "indexOf",
-    "compatKey": "javascript.builtins.TypedArray.indexOf"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Int16Array",
-    "prop": "lastIndexOf",
-    "compatKey": "javascript.builtins.TypedArray.lastIndexOf"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Uint16Array",
-    "prop": "every",
-    "compatKey": "javascript.builtins.TypedArray.every"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Uint16Array",
-    "prop": "some",
-    "compatKey": "javascript.builtins.TypedArray.some"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Uint16Array",
-    "prop": "forEach",
-    "compatKey": "javascript.builtins.TypedArray.forEach"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Uint16Array",
-    "prop": "map",
-    "compatKey": "javascript.builtins.TypedArray.map"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Uint16Array",
-    "prop": "filter",
-    "compatKey": "javascript.builtins.TypedArray.filter"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Uint16Array",
-    "prop": "reduce",
-    "compatKey": "javascript.builtins.TypedArray.reduce"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Uint16Array",
-    "prop": "reduceRight",
-    "compatKey": "javascript.builtins.TypedArray.reduceRight"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Uint16Array",
-    "prop": "indexOf",
-    "compatKey": "javascript.builtins.TypedArray.indexOf"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Uint16Array",
-    "prop": "lastIndexOf",
-    "compatKey": "javascript.builtins.TypedArray.lastIndexOf"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Int32Array",
-    "prop": "every",
-    "compatKey": "javascript.builtins.TypedArray.every"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Int32Array",
-    "prop": "some",
-    "compatKey": "javascript.builtins.TypedArray.some"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Int32Array",
-    "prop": "forEach",
-    "compatKey": "javascript.builtins.TypedArray.forEach"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Int32Array",
-    "prop": "map",
-    "compatKey": "javascript.builtins.TypedArray.map"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Int32Array",
-    "prop": "filter",
-    "compatKey": "javascript.builtins.TypedArray.filter"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Int32Array",
-    "prop": "reduce",
-    "compatKey": "javascript.builtins.TypedArray.reduce"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Int32Array",
-    "prop": "reduceRight",
-    "compatKey": "javascript.builtins.TypedArray.reduceRight"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Int32Array",
-    "prop": "indexOf",
-    "compatKey": "javascript.builtins.TypedArray.indexOf"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Int32Array",
-    "prop": "lastIndexOf",
-    "compatKey": "javascript.builtins.TypedArray.lastIndexOf"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Uint32Array",
-    "prop": "every",
-    "compatKey": "javascript.builtins.TypedArray.every"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Uint32Array",
-    "prop": "some",
-    "compatKey": "javascript.builtins.TypedArray.some"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Uint32Array",
-    "prop": "forEach",
-    "compatKey": "javascript.builtins.TypedArray.forEach"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Uint32Array",
-    "prop": "map",
-    "compatKey": "javascript.builtins.TypedArray.map"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Uint32Array",
-    "prop": "filter",
-    "compatKey": "javascript.builtins.TypedArray.filter"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Uint32Array",
-    "prop": "reduce",
-    "compatKey": "javascript.builtins.TypedArray.reduce"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Uint32Array",
-    "prop": "reduceRight",
-    "compatKey": "javascript.builtins.TypedArray.reduceRight"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Uint32Array",
-    "prop": "indexOf",
-    "compatKey": "javascript.builtins.TypedArray.indexOf"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Uint32Array",
-    "prop": "lastIndexOf",
-    "compatKey": "javascript.builtins.TypedArray.lastIndexOf"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Float32Array",
-    "prop": "every",
-    "compatKey": "javascript.builtins.TypedArray.every"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Float32Array",
-    "prop": "some",
-    "compatKey": "javascript.builtins.TypedArray.some"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Float32Array",
-    "prop": "forEach",
-    "compatKey": "javascript.builtins.TypedArray.forEach"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Float32Array",
-    "prop": "map",
-    "compatKey": "javascript.builtins.TypedArray.map"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Float32Array",
-    "prop": "filter",
-    "compatKey": "javascript.builtins.TypedArray.filter"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Float32Array",
-    "prop": "reduce",
-    "compatKey": "javascript.builtins.TypedArray.reduce"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Float32Array",
-    "prop": "reduceRight",
-    "compatKey": "javascript.builtins.TypedArray.reduceRight"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Float32Array",
-    "prop": "indexOf",
-    "compatKey": "javascript.builtins.TypedArray.indexOf"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Float32Array",
-    "prop": "lastIndexOf",
-    "compatKey": "javascript.builtins.TypedArray.lastIndexOf"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Float64Array",
-    "prop": "every",
-    "compatKey": "javascript.builtins.TypedArray.every"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Float64Array",
-    "prop": "some",
-    "compatKey": "javascript.builtins.TypedArray.some"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Float64Array",
-    "prop": "forEach",
-    "compatKey": "javascript.builtins.TypedArray.forEach"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Float64Array",
-    "prop": "map",
-    "compatKey": "javascript.builtins.TypedArray.map"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Float64Array",
-    "prop": "filter",
-    "compatKey": "javascript.builtins.TypedArray.filter"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Float64Array",
-    "prop": "reduce",
-    "compatKey": "javascript.builtins.TypedArray.reduce"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Float64Array",
-    "prop": "reduceRight",
-    "compatKey": "javascript.builtins.TypedArray.reduceRight"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Float64Array",
-    "prop": "indexOf",
-    "compatKey": "javascript.builtins.TypedArray.indexOf"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "Float64Array",
-    "prop": "lastIndexOf",
-    "compatKey": "javascript.builtins.TypedArray.lastIndexOf"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "BigInt64Array",
-    "prop": "every",
-    "compatKey": "javascript.builtins.TypedArray.every"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "BigInt64Array",
-    "prop": "some",
-    "compatKey": "javascript.builtins.TypedArray.some"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "BigInt64Array",
-    "prop": "forEach",
-    "compatKey": "javascript.builtins.TypedArray.forEach"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "BigInt64Array",
-    "prop": "map",
-    "compatKey": "javascript.builtins.TypedArray.map"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "BigInt64Array",
-    "prop": "filter",
-    "compatKey": "javascript.builtins.TypedArray.filter"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "BigInt64Array",
-    "prop": "reduce",
-    "compatKey": "javascript.builtins.TypedArray.reduce"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "BigInt64Array",
-    "prop": "reduceRight",
-    "compatKey": "javascript.builtins.TypedArray.reduceRight"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "BigInt64Array",
-    "prop": "indexOf",
-    "compatKey": "javascript.builtins.TypedArray.indexOf"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "BigInt64Array",
-    "prop": "lastIndexOf",
-    "compatKey": "javascript.builtins.TypedArray.lastIndexOf"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "BigUint64Array",
-    "prop": "every",
-    "compatKey": "javascript.builtins.TypedArray.every"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "BigUint64Array",
-    "prop": "some",
-    "compatKey": "javascript.builtins.TypedArray.some"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "BigUint64Array",
-    "prop": "forEach",
-    "compatKey": "javascript.builtins.TypedArray.forEach"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "BigUint64Array",
-    "prop": "map",
-    "compatKey": "javascript.builtins.TypedArray.map"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "BigUint64Array",
-    "prop": "filter",
-    "compatKey": "javascript.builtins.TypedArray.filter"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "BigUint64Array",
-    "prop": "reduce",
-    "compatKey": "javascript.builtins.TypedArray.reduce"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "BigUint64Array",
-    "prop": "reduceRight",
-    "compatKey": "javascript.builtins.TypedArray.reduceRight"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "BigUint64Array",
-    "prop": "indexOf",
-    "compatKey": "javascript.builtins.TypedArray.indexOf"
-  },
-  {
-    "featureId": "typed-array-iteration-methods",
-    "kind": "instanceMember",
-    "iface": "BigUint64Array",
-    "prop": "lastIndexOf",
-    "compatKey": "javascript.builtins.TypedArray.lastIndexOf"
+    "typedOnly": true
   }
 ];
 export default descriptors;

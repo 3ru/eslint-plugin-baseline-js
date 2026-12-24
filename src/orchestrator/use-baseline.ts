@@ -1,107 +1,55 @@
-import type { Rule } from "eslint";
+import type { AST, Rule, SourceCode } from "eslint";
 import type { Node } from "estree";
-import { getIncludedDescriptors, type IncludeOption } from "../baseline/loader";
-import mapping from "../baseline/mapping/syntax";
-import { parseDelegateRuleKey } from "../baseline/plugins";
-import { isBeyondBaseline } from "../baseline/resolve";
-import type { Descriptor } from "../baseline/types";
-import { type CommonRuleOptions, getBaselineValue } from "../config";
-import {
-  buildListeners,
-  type DescriptorIndex,
-  indexDescriptors,
-} from "../rules/feature-usage/builder";
-import noAtomicsPause from "../rules/no-atomics-pause";
-import noBigint64array from "../rules/no-bigint64array";
-import noFunctionCallerArguments from "../rules/no-function-caller-arguments";
-import noMathSumPrecise from "../rules/no-math-sum-precise";
-import noTemporal from "../rules/no-temporal";
-import { stripChain } from "../util/ast";
+import type { Delegate } from "../baseline/mapping/types";
+import { RULE_SCHEMA } from "../config";
+import { buildListeners } from "../rules/feature-usage/builder";
+import { receiverOf } from "../rules/feature-usage/detectors/safe-core";
+import { isOnlyTested, unwrap } from "../util/ast";
+import { createErasedCheck, isDeclarationFile } from "../util/erased-code";
 import { getTypedParserServices } from "../util/typed-parser-services";
-import {
-  listResolverPlugins,
-  registerSelfRules,
-  resolveDelegateRule,
-} from "../utils/delegate-resolver";
-import { mergeRuleListeners } from "../utils/listeners";
+import { combineListeners } from "../utils/listeners";
 import { baselineMessage, delegateSubject, descriptorSubject } from "./messages";
+import { planFor } from "./plan";
 
-type ListenerMap = Rule.RuleListener;
-
-interface DescriptorPlan {
-  readonly descriptors: DescriptorIndex;
-  readonly beyondBaseline: ReadonlySet<Descriptor>;
+/** The global or the member that a delegate reports, also as the callee of a reported call. */
+function delegateReference(reported: Node): Node {
+  const node = unwrap(reported);
+  const isCall = node.type === "CallExpression" || node.type === "NewExpression";
+  return isCall ? unwrap(node.callee) : node;
 }
 
-interface CachedDescriptorPlans {
-  readonly signature: string;
-  readonly variants: Map<boolean, DescriptorPlan>;
+/** The token that a rule reports by its location alone. */
+function tokenAt(
+  loc: AST.SourceLocation | AST.SourceLocation["start"],
+  sourceCode: SourceCode,
+): AST.Token | null {
+  const start = "start" in loc ? loc.start : loc;
+  return sourceCode.getTokenByRangeStart(sourceCode.getIndexFromLoc(start));
 }
 
-const EMPTY_OPTIONS: CommonRuleOptions = {};
-const descriptorPlans = new WeakMap<CommonRuleOptions, CachedDescriptorPlans>();
-
-function unwrapReportedChain(node: object): object {
-  while (
-    "type" in node &&
-    node.type === "ChainExpression" &&
-    "expression" in node &&
-    typeof node.expression === "object" &&
-    node.expression !== null
-  ) {
-    node = node.expression;
-  }
-  return node;
+function delegateHost(ctx: Rule.RuleContext) {
+  // SAFETY: ESLint 9 and 10 expose different subsets of these fields.
+  const { settings, parserOptions, parserServices, languageOptions } = ctx as unknown as {
+    readonly settings?: unknown;
+    readonly parserOptions?: object;
+    readonly parserServices?: unknown;
+    readonly languageOptions?: { readonly parserOptions?: object };
+  };
+  // An ES-X rule reports only syntax that the configured ECMAScript version lacks.
+  const ecmaVersion = 3;
+  return {
+    filename: ctx.filename,
+    sourceCode: ctx.sourceCode,
+    settings,
+    parserServices: parserServices ?? ctx.sourceCode.parserServices,
+    parserOptions: { ...parserOptions, ecmaVersion },
+    languageOptions: {
+      ...languageOptions,
+      ecmaVersion,
+      parserOptions: { ...languageOptions?.parserOptions, ecmaVersion },
+    },
+  };
 }
-
-function delegateReference(node: object): object {
-  const reference = unwrapReportedChain(node);
-  if (
-    "type" in reference &&
-    (reference.type === "CallExpression" || reference.type === "NewExpression") &&
-    "callee" in reference &&
-    typeof reference.callee === "object" &&
-    reference.callee !== null
-  ) {
-    return unwrapReportedChain(reference.callee);
-  }
-  return reference;
-}
-
-function buildDelegateContext(
-  ctx: Rule.RuleContext,
-  overrides: Record<string, unknown>,
-): Record<string, unknown> {
-  const src = ctx as unknown as Record<string, unknown>;
-  const delegateCtx: Record<string, unknown> = {};
-
-  // Forward properties that delegates actually consume
-  if (src.sourceCode != null) delegateCtx.sourceCode = src.sourceCode;
-  if (src.settings != null) delegateCtx.settings = src.settings;
-
-  // parserServices may live on ctx directly or on sourceCode (ESLint 10)
-  type CtxWithPS = { parserServices?: unknown; sourceCode?: { parserServices?: unknown } };
-  const cx = ctx as unknown as CtxWithPS;
-  const ps = cx.parserServices ?? cx.sourceCode?.parserServices;
-  if (ps != null) delegateCtx.parserServices = ps;
-
-  // Apply caller overrides (options, report, parserOptions, etc.)
-  for (const [k, v] of Object.entries(overrides)) {
-    delegateCtx[k] = v;
-  }
-
-  return delegateCtx;
-}
-
-// Register project-local rules once so they can be resolved via the 'self' plugin.
-const SELF_RULES: Record<string, Rule.RuleModule> = {
-  "no-atomics-pause": noAtomicsPause,
-  "no-bigint64array": noBigint64array,
-  "no-function-caller-arguments": noFunctionCallerArguments,
-  "no-math-sum-precise": noMathSumPrecise,
-  "no-temporal": noTemporal,
-};
-registerSelfRules(SELF_RULES);
 
 const rule: Rule.RuleModule = {
   meta: {
@@ -110,116 +58,22 @@ const rule: Rule.RuleModule = {
       description: "Enforce JS Baseline by delegating to underlying syntax rules (es-x)",
       url: "https://baselinejs.vercel.app/docs/config#rule-options",
     },
-    schema: [
-      {
-        type: "object",
-        properties: {
-          baseline: {
-            anyOf: [{ enum: ["widely", "newly"] }, { type: "number" }],
-            default: "widely",
-          },
-          available: {
-            anyOf: [{ enum: ["widely", "newly"] }, { type: "number" }],
-            default: "widely",
-          },
-          ignoreFeatures: { type: "array", items: { type: "string" } },
-          ignoreNodeTypes: { type: "array", items: { type: "string" } },
-          includeWebApis: {
-            anyOf: [
-              { type: "boolean" },
-              {
-                type: "object",
-                properties: {
-                  preset: { enum: ["auto", "safe", "type-aware", "heuristic"] },
-                  useTypes: { enum: ["off", "auto", "require"] },
-                  heuristics: { enum: ["off", "conservative", "aggressive"] },
-                  only: { type: "array", items: { type: "string" } },
-                  ignore: { type: "array", items: { type: "string" } },
-                },
-                additionalProperties: false,
-              },
-            ],
-          },
-          includeJsBuiltins: {
-            anyOf: [
-              { type: "boolean" },
-              {
-                type: "object",
-                properties: {
-                  preset: { enum: ["auto", "safe", "type-aware", "heuristic"] },
-                  useTypes: { enum: ["off", "auto", "require"] },
-                  heuristics: { enum: ["off", "conservative", "aggressive"] },
-                  only: { type: "array", items: { type: "string" } },
-                  ignore: { type: "array", items: { type: "string" } },
-                },
-                additionalProperties: false,
-              },
-            ],
-          },
-        },
-        additionalProperties: false,
-      },
-    ],
+    schema: [RULE_SCHEMA],
   },
   create(ctx) {
-    const _DEBUG = process.env.BASELINE_DEBUG === "1";
     const sourceCode = ctx.sourceCode;
     const ast = sourceCode.ast as { type?: string } | undefined;
     // Avoid running when the parser did not produce a JS Program (eg, non-ESTree processors)
     if (ast?.type && ast.type !== "Program") return {};
-    const opt = (ctx.options[0] ?? EMPTY_OPTIONS) as CommonRuleOptions;
-    const baseline = getBaselineValue(opt);
-    const ignoreFeaturePatterns = (opt.ignoreFeatures ?? []) as string[];
-    const ignoreNodeTypePatterns = (opt.ignoreNodeTypes ?? []) as string[];
-    const includeWebApis = opt.includeWebApis ?? false;
-    const includeJsBuiltins = opt.includeJsBuiltins ?? false;
-
-    function makeMatcher(
-      patterns: string[],
-      option: "ignoreFeatures" | "ignoreNodeTypes",
-    ): ((s: string) => boolean) | null {
-      if (!patterns.length) return null;
-      const compiled = patterns.map((p) => {
-        if (p.startsWith("/") && p.endsWith("/") && p.length >= 2) {
-          const expr = p.slice(1, -1);
-          try {
-            return new RegExp(expr);
-          } catch (error) {
-            if (error instanceof SyntaxError) {
-              error.message = `Invalid ${option} pattern ${JSON.stringify(p)}. ${error.message}`;
-            }
-            throw error;
-          }
-        }
-        return p;
-      });
-      return (s: string) => compiled.some((m) => (m instanceof RegExp ? m.test(s) : m === s));
-    }
-
-    const matchIgnoreFeature = makeMatcher(ignoreFeaturePatterns, "ignoreFeatures");
-    const matchIgnoreNodeType = makeMatcher(ignoreNodeTypePatterns, "ignoreNodeTypes");
-
-    const entries: Array<{ featureId: string; delegateRule: string }> = [];
-    const map = mapping as Record<
-      string,
-      {
-        kind: "syntax" | "api" | "meta";
-        delegates: ReadonlyArray<{ plugin: string; rule: string; options?: unknown }>;
-      }
-    >;
-    for (const [featureId, entry] of Object.entries(map)) {
-      if (entry.kind !== "syntax") continue;
-      if (matchIgnoreFeature?.(featureId)) continue;
-      if (!isBeyondBaseline(featureId, baseline)) continue;
-      for (const d of entry.delegates) {
-        if (d.plugin === "es-x") entries.push({ featureId, delegateRule: d.rule });
-        else entries.push({ featureId, delegateRule: `${d.plugin}/${d.rule}` });
-      }
-    }
-
-    const listeners: ListenerMap = {};
-    const mappedFeatureIds = new Set(entries.map((e) => e.featureId));
-    const pendingDelegates: Array<{ featureId: string; report: Rule.ReportDescriptor }> = [];
+    if (isDeclarationFile(ctx.filename)) return {};
+    const plan = planFor(ctx.options[0] ?? {}, getTypedParserServices(ctx) !== undefined);
+    const { target, delegates, mappedFeatureIds, reported } = plan;
+    const pendingDelegates: Array<{
+      featureId: string;
+      delegate: Delegate;
+      report: Rule.ReportDescriptor;
+    }> = [];
+    const isErased = createErasedCheck(ctx);
     const claimedFeatures = new WeakMap<object, Set<string>>();
     const reportedFeatures = new WeakMap<Node, Set<string>>();
 
@@ -239,158 +93,77 @@ const rule: Rule.RuleModule = {
     }
 
     function claimReference(reference: Node, featureId: string) {
-      const node = stripChain(reference);
-      if (node.type !== "Identifier" && node.type !== "MemberExpression") return;
+      const node = unwrap(reference);
+      if (node.type === "MemberExpression") addFeature(claimedFeatures, node.property, featureId);
+      else if (node.type === "Property") addFeature(claimedFeatures, node.key, featureId);
+      else if (node.type !== "Identifier") return;
       addFeature(claimedFeatures, node, featureId);
-      if (node.type === "MemberExpression") {
-        addFeature(claimedFeatures, node.property, featureId);
-        claimReference(node.object, featureId);
-      }
+      const receiver = receiverOf(node);
+      if (receiver) claimReference(receiver, featureId);
     }
 
-    if (_DEBUG) {
-      // eslint-disable-next-line no-console
-      console.log(
-        `[baseline-js] resolvers=${listResolverPlugins().join(",")} entries=${entries.length}`,
-      );
-    }
-
-    for (const { featureId, delegateRule } of entries) {
-      const { plugin, name } = parseDelegateRuleKey(delegateRule);
-      let delegateOptions: unknown[] = [];
-
-      // Find mapping entry to pull options (if any)
-      const mappingEntry = map[featureId] as
-        | { delegates: ReadonlyArray<{ plugin: string; options?: unknown }> }
-        | undefined;
-      if (mappingEntry) {
-        const d = mappingEntry.delegates.find((x) => x.plugin === plugin);
-        if (d?.options) {
-          // context.options is the array as provided after level
-          delegateOptions = Array.isArray(d.options) ? d.options : [d.options];
-        }
-      }
-
-      const impl = resolveDelegateRule(plugin, name);
-      if (!impl?.create) continue;
-
-      // Force es-x delegates to consider syntax as "unsupported" by lowering ecmaVersion.
-      const origParserOptions =
-        (ctx as unknown as { parserOptions?: Record<string, unknown> }).parserOptions ?? {};
-      const origLangOpts =
-        (ctx as unknown as { languageOptions?: Record<string, unknown> }).languageOptions ?? {};
-      const delegateCtx = buildDelegateContext(ctx, {
-        parserOptions: { ...origParserOptions, ecmaVersion: 3 },
-        languageOptions: {
-          ...origLangOpts,
-          ecmaVersion: 3,
-          parserOptions: {
-            ...((origLangOpts.parserOptions as Record<string, unknown> | undefined) ?? {}),
-            ecmaVersion: 3,
-          },
-        },
-        options: delegateOptions,
-        report(arg: Rule.ReportDescriptor) {
-          if ("node" in arg && matchIgnoreNodeType?.(arg.node.type)) return;
-          pendingDelegates.push({ featureId, report: arg });
-        },
-      });
-
-      const l = impl.create(delegateCtx as unknown as Rule.RuleContext);
-      mergeRuleListeners(listeners, l);
-    }
-    // Resolve typed mode
-    function resolveUseTypes(option: IncludeOption): "off" | "auto" | "require" {
-      if (option === false || option === true) return "off";
-      if (option.useTypes) return option.useTypes;
-      if (option.preset === "type-aware") return "require";
-      return option.preset === "auto" ? "auto" : "off";
-    }
-    const typedAvailable = getTypedParserServices(ctx) !== undefined;
-    const useTypesWeb = resolveUseTypes(includeWebApis);
-    const useTypesJs = resolveUseTypes(includeJsBuiltins);
-    const typedWebEnabled = useTypesWeb !== "off" && typedAvailable;
-    const typedJsEnabled = useTypesJs !== "off" && typedAvailable;
-    const typedEnabled = typedWebEnabled || typedJsEnabled;
-
-    const signature = JSON.stringify([String(baseline), opt]);
-    const cachedPlans = descriptorPlans.get(opt);
-    let plan =
-      cachedPlans?.signature === signature ? cachedPlans.variants.get(typedAvailable) : undefined;
-    if (!plan) {
-      function getEnabledDescriptors(
-        options: Parameters<typeof getIncludedDescriptors>[0],
-        useTypes: boolean,
-      ) {
-        return getIncludedDescriptors(options).filter(
-          (descriptor) =>
-            useTypes || (descriptor.kind !== "instanceMember" && !descriptor.typedOnly),
-        );
-      }
-
-      let descriptors = [
-        ...getEnabledDescriptors({ webApis: includeWebApis }, typedWebEnabled),
-        ...getEnabledDescriptors({ jsBuiltins: includeJsBuiltins }, typedJsEnabled),
-      ];
-      if (matchIgnoreFeature) {
-        descriptors = descriptors.filter((d) => !matchIgnoreFeature(d.featureId));
-      }
-      const beyondBaseline = new Set(
-        descriptors.filter((d) => isBeyondBaseline(d.featureId, baseline, d.compatKey)),
-      );
-      descriptors = descriptors.filter(
-        (d) => beyondBaseline.has(d) || mappedFeatureIds.has(d.featureId),
-      );
-      plan = { descriptors: indexDescriptors(descriptors), beyondBaseline };
-      if (cachedPlans?.signature === signature) {
-        cachedPlans.variants.set(typedAvailable, plan);
-      } else {
-        descriptorPlans.set(opt, { signature, variants: new Map([[typedAvailable, plan]]) });
-      }
-    }
-    const { descriptors, beyondBaseline } = plan;
-
-    if (descriptors.direct.length > 0 || descriptors.instances.size > 0) {
-      const generic = buildListeners(ctx, {
-        descriptors,
-        typed: typedEnabled,
-        onMatch({ node, reference, descriptor }) {
-          if (mappedFeatureIds.has(descriptor.featureId)) {
-            claimReference(reference, descriptor.featureId);
-          }
-          if (!beyondBaseline.has(descriptor)) return;
-          if (matchIgnoreNodeType?.(node.type)) return;
-          if (!addFeature(reportedFeatures, node, descriptor.featureId)) return;
-
-          ctx.report({
-            node,
-            message: baselineMessage(
-              descriptor.featureId,
-              baseline,
-              descriptorSubject(descriptor),
-              descriptor.compatKey,
-            ),
-          });
-        },
-      });
-      mergeRuleListeners(listeners, generic);
-    }
-
-    mergeRuleListeners(listeners, {
-      "Program:exit"() {
-        for (const { featureId, report } of pendingDelegates.splice(0)) {
+    const host = delegateHost(ctx);
+    const delegateListeners = delegates.map(({ featureId, delegate, rule: delegateRule }) => {
+      const delegateContext = {
+        ...host,
+        options: delegate.options ?? [],
+        report(report: Rule.ReportDescriptor) {
+          const place = "node" in report ? report.node : tokenAt(report.loc, sourceCode);
+          if (place && plan.ignoresNodeType(place.type)) return;
           if ("node" in report) {
-            if (claimedFeatures.get(delegateReference(report.node))?.has(featureId)) continue;
+            const node = report.node as Node;
+            if (isErased(node) || isOnlyTested(node)) return;
           }
-          const subject = report.data?.name ? delegateSubject(String(report.data.name)) : undefined;
-          const message = baselineMessage(featureId, baseline, subject);
-          if ("node" in report) ctx.report({ node: report.node, message });
-          else ctx.report({ loc: report.loc, message });
+          pendingDelegates.push({ featureId, delegate, report });
+        },
+      };
+      return delegateRule.create(delegateContext as unknown as Rule.RuleContext);
+    });
+
+    const descriptorListeners = buildListeners(ctx, {
+      descriptors: plan.descriptors,
+      typed: plan.typed,
+      onMatch({ node, reference, descriptor, isAlias, isOneOfSeveral }) {
+        if (mappedFeatureIds.has(descriptor.featureId)) {
+          // The delegate already reports the global where the alias reads it.
+          if (isAlias) return;
+          claimReference(reference, descriptor.featureId);
         }
+        if (!reported.has(descriptor)) return;
+        if (plan.ignoresNodeType(node.type) || isErased(node)) return;
+        if (!addFeature(reportedFeatures, node, descriptor.featureId)) return;
+
+        ctx.report({
+          node,
+          message: baselineMessage(
+            descriptor.featureId,
+            target,
+            descriptorSubject(descriptor, isOneOfSeveral),
+            descriptor.compatKey,
+          ),
+        });
       },
     });
 
-    return listeners;
+    function reportDelegates() {
+      for (const { featureId, delegate, report } of pendingDelegates.splice(0)) {
+        if ("node" in report) {
+          const reference = delegateReference(report.node as Node);
+          if (claimedFeatures.get(reference)?.has(featureId)) continue;
+        }
+        const name = delegate.subject ?? report.data?.name;
+        const subject = name ? delegateSubject(String(name)) : undefined;
+        const message = baselineMessage(featureId, target, subject, delegate.compatKey);
+        if ("node" in report) ctx.report({ node: report.node, message });
+        else ctx.report({ loc: report.loc, message });
+      }
+    }
+
+    return combineListeners([
+      ...delegateListeners,
+      descriptorListeners,
+      { "Program:exit": reportDelegates },
+    ]);
   },
 };
 

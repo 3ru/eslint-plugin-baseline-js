@@ -1,6 +1,6 @@
 import { createRequire } from "node:module";
-import type { Rule } from "eslint";
-import { baselineConfigs, recommendedConfig, recommendedTsConfig } from "./configs/baseline";
+import type { ESLint, Rule } from "eslint";
+import { configs } from "./configs/baseline";
 
 export { BASELINE } from "./config";
 
@@ -16,6 +16,12 @@ const pkg = createRequire(import.meta.url)("../package.json") as {
   version: string;
 };
 
+const meta: { name: string; version: string; namespace?: string } = {
+  name: pkg.name,
+  version: pkg.version,
+  namespace: "baseline-js",
+};
+
 const rules: Record<string, Rule.RuleModule> = {
   "use-baseline": useBaseline,
   "no-atomics-pause": noAtomicsPause,
@@ -25,15 +31,4 @@ const rules: Record<string, Rule.RuleModule> = {
   "no-temporal": noTemporal,
 };
 
-export default {
-  meta: {
-    name: pkg.name,
-    version: pkg.version,
-  },
-  rules,
-  configs: {
-    baseline: baselineConfigs,
-    recommended: recommendedConfig,
-    "recommended-ts": recommendedTsConfig,
-  },
-} as const;
+export default { meta, rules, configs } satisfies ESLint.Plugin;

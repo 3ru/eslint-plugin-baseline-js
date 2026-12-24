@@ -1,98 +1,64 @@
-import type { Rule } from "eslint";
-import type { Node } from "estree";
-import type {
-  CallGlobalDescriptor,
-  CallStaticDescriptor,
-  MemberDescriptor,
-  NewIdentDescriptor,
-  NewMemberDescriptor,
-  StaticMemberDescriptor,
-} from "../../../baseline/types";
-import { getMemberPropertyNode, isGlobalBaseNotShadowed, stripChain } from "../../../util/ast";
+import type { Rule, SourceCode } from "eslint";
+import type { Node, Property } from "estree";
+import type { Descriptor } from "../../../baseline/types";
+import {
+  type GlobalPath,
+  getGlobalPath,
+  getMemberPropertyNode,
+  getPatternPath,
+  unwrap,
+} from "../../../util/ast";
 
-export type MatchReporter = (node: Node, reference: Node) => void;
-
-export function addNewIdentDetector(
-  context: Rule.RuleContext,
-  descriptor: NewIdentDescriptor,
-  onMatch: MatchReporter,
-): Rule.RuleListener {
-  const { name } = descriptor;
-  return {
-    NewExpression(node) {
-      const callee = stripChain(node.callee);
-      if (isGlobalBaseNotShadowed(context, callee, name, node)) {
-        onMatch(getMemberPropertyNode(callee) ?? callee, callee);
-      }
-    },
-  };
+export interface Match {
+  readonly node: Node;
+  readonly reference: Node;
+  /** The path to the global, if the names in the code make the match. */
+  readonly path?: GlobalPath;
 }
 
-export function addNewMemberDetector(
-  context: Rule.RuleContext,
-  descriptor: NewMemberDescriptor,
-  onMatch: MatchReporter,
-): Rule.RuleListener {
-  const { base } = descriptor;
-  return {
-    NewExpression(node) {
-      const callee = stripChain(node.callee);
-      if (
-        callee.type === "MemberExpression" &&
-        isGlobalBaseNotShadowed(context, callee.object, base, node)
-      ) {
-        onMatch(callee.property, callee);
-      }
-    },
-  };
+export interface DescriptorMatch extends Match {
+  readonly descriptor: Descriptor;
+  readonly isOneOfSeveral?: boolean;
 }
 
-export function addCallStaticDetector(
-  context: Rule.RuleContext,
-  descriptor: CallStaticDescriptor,
-  onMatch: MatchReporter,
-): Rule.RuleListener {
-  const { base } = descriptor;
-  return {
-    CallExpression(node) {
-      const callee = stripChain(node.callee);
-      if (
-        callee.type === "MemberExpression" &&
-        isGlobalBaseNotShadowed(context, callee.object, base, node)
-      ) {
-        onMatch(callee.property, callee);
-      }
-    },
-  };
+/** The dotted name of a member. The base `window` stands for the global object. */
+export function nameOf({ base, prop }: { readonly base: string; readonly prop: string }): string {
+  return base === "window" ? prop : `${base}.${prop}`;
 }
 
-export function addCallGlobalDetector(
-  context: Rule.RuleContext,
-  descriptor: CallGlobalDescriptor,
-  onMatch: MatchReporter,
-): Rule.RuleListener {
-  const { name } = descriptor;
-  return {
-    CallExpression(node) {
-      const callee = stripChain(node.callee);
-      if (isGlobalBaseNotShadowed(context, callee, name, node)) {
-        onMatch(getMemberPropertyNode(callee) ?? callee, callee);
-      }
-    },
-  };
+/** Matches an expression that reads a global such as `structuredClone` or `Intl.Segmenter`. */
+export function matchGlobalReference(
+  sourceCode: SourceCode,
+  node: Node,
+  name: string,
+): Match | undefined {
+  const reference = unwrap(node);
+  const path = getGlobalPath(reference, sourceCode);
+  if (path?.names.join(".") !== name) return;
+  return { node: getMemberPropertyNode(reference) ?? reference, reference, path };
 }
 
-export function addMemberDetector(
-  context: Rule.RuleContext,
-  descriptor: MemberDescriptor | StaticMemberDescriptor,
-  onMatch: MatchReporter,
-): Rule.RuleListener {
-  const { base } = descriptor;
-  return {
-    MemberExpression(node) {
-      if (isGlobalBaseNotShadowed(context, node.object, base, node)) {
-        onMatch(node.property, node);
-      }
-    },
-  };
+/** Matches a property of an object pattern that reads such a global. */
+export function matchPatternProperty(
+  sourceCode: SourceCode,
+  node: Property & Rule.NodeParentExtension,
+  name: string,
+): Match | undefined {
+  const source = getPatternSource(node.parent);
+  const path = source && getPatternPath(node, source, sourceCode);
+  if (path?.names.join(".") === name) return { node: node.key, reference: node, path };
+}
+
+/** The expression that a pattern takes apart, if a declaration or an assignment gives it. */
+export function getPatternSource(pattern: Rule.Node): Node | undefined {
+  const parent: Node | null = pattern.parent;
+  if (parent?.type === "VariableDeclarator") return parent.init ?? undefined;
+  return parent?.type === "AssignmentExpression" ? parent.right : undefined;
+}
+
+/** The expression whose member an expression or a property of a pattern reads. */
+export function receiverOf(reference: Node): Node | undefined {
+  if (reference.type === "MemberExpression") return reference.object;
+  if (reference.type !== "Property") return;
+  return getPatternSource((reference as Property & Rule.NodeParentExtension).parent);
 }

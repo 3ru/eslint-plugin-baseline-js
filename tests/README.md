@@ -37,7 +37,7 @@ Run `pnpm test tests/typed-detection.spec.ts --reporter=default` to see new matc
 - `silent` rejects any diagnostic on a lookalike.
 - `observe` runs the rule and lists matches for review. A missing report here does not fail CI.
 
-Each row represents one use. A use can report more than one feature. The observed cases include computed names, aliases, destructuring, event handlers, options, and types that may describe a custom implementation. Use them to investigate those specific patterns. Overall recall requires a representative sample of real API uses.
+Each row represents one use. A use can report more than one feature. The observed cases include computed names, aliases, destructuring, options, and types that may describe a custom implementation. Use them to investigate those specific patterns. Overall recall requires a representative sample of real API uses.
 
 A match on an ambiguous input such as `any` can be a false positive. Check the reported range and add a lookalike that must stay silent. Once both parser backends agree, change the confirmed example to `report` and specify its token.
 

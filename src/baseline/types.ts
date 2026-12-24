@@ -38,19 +38,19 @@ export type DescriptorKind =
   | "member"
   | "instanceMember"
   | "callMemberWithArgs"
-  | "newWithOptions";
+  | "newWithOptions"
+  | "event";
 
 export interface BaseDescriptor {
   featureId: string; // web-features ID (e.g. 'abortsignal-any')
   kind: DescriptorKind;
   compatKey?: string;
-  // When true, only enable this descriptor when typed mode is active
-  typedOnly?: boolean;
 }
 
 export interface NewIdentDescriptor extends BaseDescriptor {
   kind: "newIdent";
   name: string; // e.g. 'PaymentRequest'
+  withoutArguments?: true; // e.g. `new Uint8Array()`
 }
 
 export interface NewMemberDescriptor extends BaseDescriptor {
@@ -59,9 +59,9 @@ export interface NewMemberDescriptor extends BaseDescriptor {
   prop: string; // e.g. 'Segmenter'
 }
 
-export interface CallStaticDescriptor extends BaseDescriptor {
+export interface CallStaticDescriptor extends BaseDescriptor, PropertyTraits {
   kind: "callStatic";
-  base: string; // e.g. 'AbortSignal'
+  base: string; // e.g. 'AbortSignal', or 'Intl.Segmenter' in a namespace
   prop: string; // e.g. 'any'
 }
 
@@ -70,13 +70,33 @@ export interface CallGlobalDescriptor extends BaseDescriptor {
   name: string; // e.g. 'structuredClone', 'queueMicrotask'
 }
 
-export interface StaticMemberDescriptor extends BaseDescriptor {
+/**
+ * What an assignment does to a member. The platform takes the value, a browser that has the
+ * read-only member refuses it, or it gives the object a member of its own.
+ */
+export type WriteEffect = "sets" | "keeps" | "replaces";
+
+/** What the specification lets a program do to a member. */
+export interface PropertyTraits {
+  /** The effects that leave the platform's member in place. Without one the program replaces it. */
+  write?: Exclude<WriteEffect, "replaces">;
+  /** No program can delete or redefine the member on the object that has it. */
+  fixed?: true;
+}
+
+export interface StaticMemberDescriptor extends BaseDescriptor, PropertyTraits {
   kind: "staticMember";
   base: string; // e.g. 'Number'
   prop: string; // e.g. 'EPSILON'
 }
 
-export interface MemberDescriptor extends BaseDescriptor {
+/** What Web IDL says about a member of an interface. */
+interface MemberTraits extends PropertyTraits {
+  /** Objects have the member themselves instead of inheriting it. */
+  ownProperty?: true;
+}
+
+export interface MemberDescriptor extends BaseDescriptor, MemberTraits {
   kind: "member";
   base: string; // e.g. 'navigator'
   prop: string; // e.g. 'userActivation'
@@ -91,20 +111,31 @@ export type Descriptor =
   | MemberDescriptor
   | InstanceMemberDescriptor
   | CallMemberWithArgsDescriptor
-  | NewWithOptionsDescriptor;
+  | NewWithOptionsDescriptor
+  | EventDescriptor;
 
-export interface InstanceMemberDescriptor extends BaseDescriptor {
-  kind: "instanceMember";
-  iface: string; // receiver interface/type name, e.g. 'Element', 'Response'
-  prop: string; // property/method name, e.g. 'animate', 'arrayBuffer'
-  requiresLibraryDeclaration?: true;
-  ownProperty?: true;
+/** A use that counts only on an instance of one interface. */
+export interface ReceiverDescriptor extends BaseDescriptor {
+  iface: string; // interface of the receiver, e.g. 'Element', 'Response'
+  /**
+   * The globals that hold such an instance, without the global object in front, e.g. 'document.body'.
+   * Every other receiver needs types. 'self' stands for the running scope, which can be a window or
+   * any kind of worker. It is listed only when no other kind of scope has the same member or hears
+   * the same event.
+   */
+  globals?: [string, ...string[]];
 }
 
-export interface CallMemberWithArgsDescriptor extends BaseDescriptor {
+export interface InstanceMemberDescriptor extends ReceiverDescriptor, MemberTraits {
+  kind: "instanceMember";
+  prop: string; // property/method name, e.g. 'animate', 'arrayBuffer'
+}
+
+/** A member that objects of an interface have. A global object has the members of its interface. */
+export type TypedDescriptor = InstanceMemberDescriptor | MemberDescriptor;
+
+export interface CallMemberWithArgsDescriptor extends ReceiverDescriptor {
   kind: "callMemberWithArgs";
-  iface: string;
-  typedOnly: true;
   prop: string; // method name on the receiver, e.g. 'getContext', 'includes'
   stringArg?: { index: number; values: string[] };
   objectArg?: ObjectArg;
@@ -113,15 +144,23 @@ export interface CallMemberWithArgsDescriptor extends BaseDescriptor {
 
 export interface NewWithOptionsDescriptor extends BaseDescriptor {
   kind: "newWithOptions";
-  name: string; // e.g. 'Worker', 'SharedWorker', 'TransformStream'
+  name: string; // e.g. 'Worker', or 'Intl.NumberFormat' in a namespace
   objectArg: ObjectArg;
+  typedOnly?: true; // report only when types are on
+}
+
+/** A listener for one event. The `on<type>` attribute is an instance member. */
+export interface EventDescriptor extends ReceiverDescriptor {
+  kind: "event";
+  type: string; // e.g. 'scrollend'
 }
 
 export interface ObjectArg {
   index: number;
-  hasKeys?: string[];
+  hasKeys?: string[]; // with any value but `undefined`
   knownDefinedKeys?: string[];
-  keyValues?: Array<{ key: string; values?: string[] }>;
+  nameKeys?: string[]; // keys whose value is a literal, non-empty string
+  keyValues?: Array<{ key: string; values?: string[] }>; // without `values`, any value
 }
 
 /** A classifier pattern before its upstream owner and key are attached. */

@@ -1,86 +1,67 @@
-import type { BaselineOption } from "../config";
+import { BASELINE, type BaselineOption } from "../config";
 
-export function baselineConfigs(
-  opts: {
-    available?: BaselineOption; // preferred
-    baseline?: BaselineOption; // alias (back-compat)
-    env?: "browser" | "worker" | "node";
-    level?: "error" | "warn";
-  } = {},
-) {
-  const available: BaselineOption = opts.available ?? opts.baseline ?? "widely";
-  const level = opts.level ?? "error";
-  // Prefer available: to align with CSS/HTML ecosystems; baseline stays as user option but we emit available internally.
-  const rules: Record<string, unknown> = {
-    "baseline-js/use-baseline": [level, { available }],
-  };
-  return [
-    {
-      files: ["**/*.{js,cjs,mjs,jsx,ts,tsx}"],
-      rules,
+export type PresetOptions = {
+  /** The Baseline target. Defaults to `"widely"`. */
+  available?: BaselineOption;
+  /** Alias for `available`, which takes precedence. */
+  baseline?: BaselineOption;
+  /** The severity of every report. Defaults to `"error"`. */
+  level?: "error" | "warn";
+  /** @deprecated Has no effect. */
+  env?: "browser" | "worker" | "node";
+};
+
+export type PresetConfig<Files extends string[] = string[]> = {
+  files: Files;
+  rules: Record<string, any>;
+};
+
+/**
+ * Call a preset to use it as a value. `extends` also takes its name, for the defaults.
+ *
+ * Only a legacy config can have `root`, so `ESLint.Plugin` accepts a preset, and TypeScript rejects
+ * one that is used as a flat config without a call.
+ */
+export type Preset<Config> = ((options?: PresetOptions) => Config) & { root?: never };
+
+export type Presets = {
+  /** Mapped rules for JavaScript and TypeScript. */
+  baseline: Preset<PresetConfig[]>;
+  /** Mapped rules, Web APIs and built-ins for JavaScript. */
+  recommended: Preset<PresetConfig<["**/*.{js,cjs,mjs,jsx}"]>>;
+  /** The same checks for TypeScript, plus those that need the parser's type information. */
+  "recommended-ts": Preset<PresetConfig<["**/*.{ts,tsx}"]>>;
+};
+
+function definePreset<Pattern extends string>(pattern: Pattern, detection?: "auto" | "type-aware") {
+  return ({ available, baseline, level }: PresetOptions = {}): PresetConfig<[Pattern]> => ({
+    files: [pattern],
+    rules: {
+      "baseline-js/use-baseline": [
+        level ?? "error",
+        {
+          available: available ?? baseline ?? BASELINE.WIDELY,
+          ...(detection && {
+            includeWebApis: { preset: detection },
+            includeJsBuiltins: { preset: detection },
+          }),
+        },
+      ],
     },
-  ];
+  });
 }
 
-/**
- * Recommended config: enable Baseline with Web APIs and JS builtins detection on auto preset.
- * - baseline: defaults to 'widely'
- * - includeWebApis/includeJsBuiltins: { preset: 'auto' }
- */
-export function recommendedConfig(
-  opts: {
-    available?: BaselineOption;
-    baseline?: BaselineOption;
-    env?: "browser" | "worker" | "node";
-    level?: "error" | "warn";
-  } = {},
-) {
-  const available: BaselineOption = opts.available ?? opts.baseline ?? "widely";
-  const level = opts.level ?? "error";
-  const rules: Record<string, unknown> = {
-    "baseline-js/use-baseline": [
-      level,
-      {
-        available,
-        includeWebApis: { preset: "auto" },
-        includeJsBuiltins: { preset: "auto" },
-      },
-    ],
-  };
-  // Return single object for easy in-object composition
-  return {
-    files: ["**/*.{js,cjs,mjs,jsx}"],
-    rules,
-  } as const;
-}
+const baseline = definePreset("**/*.{js,cjs,mjs,jsx,ts,tsx}");
+const recommended = definePreset("**/*.{js,cjs,mjs,jsx}", "auto");
+const recommendedTs = definePreset("**/*.{ts,tsx}", "type-aware");
 
-/**
- * Recommended config for TypeScript-aware projects:
- * - Uses 'type-aware' preset to require type information for instance-member checks.
- * - Falls back gracefully when types are unavailable (instance checks are skipped by the rule).
- */
-export function recommendedTsConfig(
-  opts: {
-    available?: BaselineOption;
-    baseline?: BaselineOption;
-    env?: "browser" | "worker" | "node";
-    level?: "error" | "warn";
-  } = {},
-) {
-  const available: BaselineOption = opts.available ?? opts.baseline ?? "widely";
-  const level = opts.level ?? "error";
-  const rules: Record<string, unknown> = {
-    "baseline-js/use-baseline": [
-      level,
-      {
-        available,
-        includeWebApis: { preset: "type-aware" },
-        includeJsBuiltins: { preset: "type-aware" },
-      },
-    ],
-  };
-  return {
-    files: ["**/*.{ts,tsx}"],
-    rules,
-  } as const;
+export const configs: Presets = {
+  baseline: Object.assign((options?: PresetOptions) => [baseline(options)], baseline()),
+  recommended: Object.assign(recommended, recommended()),
+  "recommended-ts": Object.assign(recommendedTs, recommendedTs()),
+};
+
+// ESLint shows the `name` of a config in `extends`. For a preset, that is the function's name.
+for (const [name, preset] of Object.entries(configs)) {
+  Object.defineProperty(preset, "name", { value: `baseline-js/${name}` });
 }

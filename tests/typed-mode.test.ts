@@ -33,7 +33,7 @@ describe("typed mode (TypeScript-aware) integration", () => {
       { line: 3, message: expect.stringContaining("Feature ID: array-findlast.") },
       { line: 4, message: expect.stringContaining("Feature ID: atomics-wait-async.") },
     ]);
-  }, 15000);
+  });
 
   it("emits a year-based Baseline message for a numeric target", async () => {
     const fixture = await createTypedFixture(
@@ -56,7 +56,7 @@ describe("typed mode (TypeScript-aware) integration", () => {
     expect(messages.map(({ message }) => message)).toEqual([
       yearPolicyMessage("array-by-copy", policy, "The 'toReversed' member of Array instances"),
     ]);
-  }, 15000);
+  });
 
   it("checks a JSDoc intersection in JavaScript and skips a property the app assigns", async () => {
     const fixture = await createTypedFixture(

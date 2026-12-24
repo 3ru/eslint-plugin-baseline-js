@@ -1,134 +1,357 @@
 import type { Rule } from "eslint";
-import type { Node } from "estree";
-import type { Descriptor, InstanceMemberDescriptor } from "../../baseline/types";
-import { getStaticMemberName, stripChain } from "../../util/ast";
-import { getTypedParserServices } from "../../util/typed-parser-services";
-import { addCallMemberWithArgsDetector, addNewWithOptionsDetector } from "./detectors/safe-args";
+import type {
+  CallExpression,
+  Class,
+  Expression,
+  MemberExpression,
+  NewExpression,
+  Node,
+  Property,
+} from "estree";
+import type {
+  CallGlobalDescriptor,
+  CallMemberWithArgsDescriptor,
+  CallStaticDescriptor,
+  Descriptor,
+  EventDescriptor,
+  InstanceMemberDescriptor,
+  MemberDescriptor,
+  NewIdentDescriptor,
+  NewMemberDescriptor,
+  NewWithOptionsDescriptor,
+  StaticMemberDescriptor,
+  TypedDescriptor,
+} from "../../baseline/types";
 import {
-  addCallGlobalDetector,
-  addCallStaticDetector,
-  addMemberDetector,
-  addNewIdentDetector,
-  addNewMemberDetector,
+  getGlobalPath,
+  getStaticMemberName,
+  getStaticPropertyName,
+  isGlobalBaseNotShadowed,
+  isMemberUse,
+  isSpelledOut,
+  unwrap,
+} from "../../util/ast";
+import { getTypedParserServices } from "../../util/typed-parser-services";
+import { isOwnHandler, matchEventListener } from "./detectors/events";
+import { createOwnEvents } from "./detectors/own-events";
+import { createOwnMembers } from "./detectors/own-members";
+import { createOwnNames } from "./detectors/own-names";
+import { matchConstructorOptions, matchMethodCall } from "./detectors/safe-args";
+import {
+  type DescriptorMatch,
+  getPatternSource,
+  type Match,
+  matchGlobalReference,
+  matchPatternProperty,
+  nameOf,
 } from "./detectors/safe-core";
-import { createTypedMemberResolver } from "./typed-members";
+import { canNameMember } from "./member-keys";
+import { createPlatformReceivers } from "./platform-receivers";
+import { type Child, wrapped } from "./source-index";
+import { createMemberResolver, type MemberSite, siteOf } from "./typed-members";
 
-type DirectDescriptor = Exclude<Descriptor, InstanceMemberDescriptor>;
+type CallDescriptor = CallGlobalDescriptor | CallStaticDescriptor | CallMemberWithArgsDescriptor;
+type ConstructionDescriptor = NewIdentDescriptor | NewMemberDescriptor | NewWithOptionsDescriptor;
+type GlobalMemberDescriptor =
+  | MemberDescriptor
+  | StaticMemberDescriptor
+  | CallStaticDescriptor
+  | InstanceMemberDescriptor;
+
+/**
+ * The objects of ECMAScript that are the only ones of their kind. No descriptor names an instance.
+ * https://tc39.es/ecma262/#sec-other-properties-of-the-global-object
+ * https://tc39.es/ecma402/#intl-object
+ */
+const NAMESPACES: ReadonlySet<string> = new Set(["Atomics", "Intl", "JSON", "Math", "Reflect"]);
 
 export interface DescriptorIndex {
-  readonly direct: readonly DirectDescriptor[];
-  readonly instances: ReadonlySet<InstanceMemberDescriptor>;
-  readonly properties: ReadonlySet<string>;
+  readonly calls: ReadonlyMap<string, readonly CallDescriptor[]>;
+  readonly constructions: ReadonlyMap<string, readonly ConstructionDescriptor[]>;
+  readonly members: ReadonlyMap<string, readonly GlobalMemberDescriptor[]>;
+  readonly events: ReadonlyMap<string, readonly EventDescriptor[]>;
+  /** The members to look up by the type of their receiver, and their names. */
+  readonly typed: ReadonlySet<TypedDescriptor>;
+  readonly typedNames: ReadonlySet<string>;
+  /** The names of all members whose receiver decides, with those that need an argument too. */
+  readonly receiverNames: ReadonlySet<string>;
 }
 
-export function indexDescriptors(descriptors: readonly Descriptor[]): DescriptorIndex {
-  const direct: DirectDescriptor[] = [];
-  const instances = new Set<InstanceMemberDescriptor>();
-  const properties = new Set<string>();
+function add<T>(buckets: Map<string, T[]>, name: string, descriptor: T) {
+  const bucket = buckets.get(name);
+  if (bucket) bucket.push(descriptor);
+  else buckets.set(name, [descriptor]);
+}
+
+export function indexDescriptors(
+  descriptors: readonly Descriptor[],
+  usesTypes: (descriptor: Descriptor) => boolean,
+): DescriptorIndex {
+  const calls = new Map<string, CallDescriptor[]>();
+  const constructions = new Map<string, ConstructionDescriptor[]>();
+  const members = new Map<string, GlobalMemberDescriptor[]>();
+  const events = new Map<string, EventDescriptor[]>();
+  const typed = new Set<TypedDescriptor>();
+  const typedNames = new Set<string>();
+  const receiverNames = new Set<string>();
+
+  function addTyped(descriptor: TypedDescriptor) {
+    receiverNames.add(descriptor.prop);
+    if (!usesTypes(descriptor)) return;
+    typed.add(descriptor);
+    typedNames.add(descriptor.prop);
+  }
+
   for (const descriptor of descriptors) {
-    if (descriptor.kind === "instanceMember") {
-      instances.add(descriptor);
-      properties.add(descriptor.prop);
-    } else {
-      direct.push(descriptor);
+    switch (descriptor.kind) {
+      case "callGlobal":
+        add(calls, descriptor.name, descriptor);
+        break;
+      case "callMemberWithArgs":
+        add(calls, descriptor.prop, descriptor);
+        receiverNames.add(descriptor.viaCall?.prop ?? descriptor.prop);
+        break;
+      case "newIdent":
+      case "newWithOptions":
+        add(constructions, descriptor.name.slice(descriptor.name.lastIndexOf(".") + 1), descriptor);
+        break;
+      case "newMember":
+        add(constructions, descriptor.prop, descriptor);
+        break;
+      case "callStatic":
+        add(members, descriptor.prop, descriptor);
+        add(calls, descriptor.prop, descriptor);
+        break;
+      case "staticMember":
+        add(members, descriptor.prop, descriptor);
+        break;
+      case "member":
+        add(members, descriptor.prop, descriptor);
+        addTyped(descriptor);
+        break;
+      case "event":
+        add(events, descriptor.type, descriptor);
+        receiverNames.add("addEventListener");
+        break;
+      case "instanceMember":
+        addTyped(descriptor);
+        if (descriptor.globals) add(members, descriptor.prop, descriptor);
+        break;
+      default:
+        throw new Error(`Unsupported descriptor: ${JSON.stringify(descriptor satisfies never)}`);
     }
   }
-  return { direct, instances, properties };
+  return { calls, constructions, members, events, typed, typedNames, receiverNames };
 }
 
 export interface BuildOptions {
   descriptors: DescriptorIndex;
-  onMatch: (match: { node: Node; reference: Node; descriptor: Descriptor }) => void;
-  typed?: boolean;
+  onMatch: (match: {
+    readonly node: Node;
+    readonly reference: Node;
+    readonly descriptor: Descriptor;
+    /** Whether the key can also name other members than the one of the descriptor. */
+    readonly isOneOfSeveral?: boolean;
+    /** Whether the use reaches the global through a `const`. */
+    readonly isAlias: boolean;
+  }) => void;
+  typed?: { readonly webApis: boolean };
 }
 
 export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Rule.RuleListener {
-  const calls = new Map<string, NonNullable<Rule.RuleListener["CallExpression"]>[]>();
-  const constructions = new Map<string, NonNullable<Rule.RuleListener["NewExpression"]>[]>();
-  const members = new Map<string, NonNullable<Rule.RuleListener["MemberExpression"]>[]>();
-
-  function addHandler<T>(handlers: Map<string, T[]>, name: string, handler: T | undefined) {
-    if (!handler) return;
-    const bucket = handlers.get(name);
-    if (bucket) bucket.push(handler);
-    else handlers.set(name, [handler]);
-  }
-
-  function calleeName(callee: Node): string | null {
-    const node = stripChain(callee);
-    return node.type === "Identifier" ? node.name : getStaticMemberName(node, context.sourceCode);
-  }
-
+  const { sourceCode } = context;
+  const { calls, constructions, members, events, typed, typedNames } = opt.descriptors;
   const services = opt.typed ? getTypedParserServices(context) : undefined;
-  const typedMembers = services ? createTypedMemberResolver(services, context) : undefined;
-  const { direct, instances, properties } = opt.descriptors;
+  const resolver = createMemberResolver(sourceCode, services, opt.descriptors);
+  const webServices = opt.typed?.webApis ? services : undefined;
+  const receivers = createPlatformReceivers(sourceCode, resolver, webServices);
+  const names = createOwnNames(resolver.index);
+  const ownEvents = createOwnEvents(resolver.index, names, resolver);
+  const ownMembers = createOwnMembers(resolver.index, names, resolver);
 
-  for (const d of direct) {
-    function onMatch(node: Node, reference: Node) {
-      opt.onMatch({ node, reference, descriptor: d });
-    }
+  /** The last name of the member or the global that a callee stands for, also through a `const`. */
+  function calleeName(callee: Node): string | null {
+    const node = unwrap(callee);
+    if (node.type !== "Identifier") return getStaticMemberName(node, sourceCode);
+    return getGlobalPath(node, sourceCode)?.names.slice(-1)[0] ?? null;
+  }
 
-    switch (d.kind) {
-      case "newIdent":
-        addHandler(constructions, d.name, addNewIdentDetector(context, d, onMatch).NewExpression);
-        break;
-      case "newMember":
-        addHandler(constructions, d.prop, addNewMemberDetector(context, d, onMatch).NewExpression);
-        break;
-      case "callStatic":
-        addHandler(calls, d.prop, addCallStaticDetector(context, d, onMatch).CallExpression);
-        break;
+  function matchCall(node: CallExpression, descriptor: CallDescriptor) {
+    switch (descriptor.kind) {
       case "callGlobal":
-        addHandler(calls, d.name, addCallGlobalDetector(context, d, onMatch).CallExpression);
-        break;
-      case "member":
-      case "staticMember":
-        addHandler(members, d.prop, addMemberDetector(context, d, onMatch).MemberExpression);
-        break;
-      case "callMemberWithArgs":
-        if (typedMembers) {
-          addHandler(
-            calls,
-            d.prop,
-            addCallMemberWithArgsDetector(context, typedMembers, d, onMatch).CallExpression,
-          );
-        }
-        break;
-      case "newWithOptions":
-        addHandler(
-          constructions,
-          d.name,
-          addNewWithOptionsDetector(context, d, onMatch).NewExpression,
-        );
-        break;
-      default:
-        throw new Error(`Unsupported descriptor: ${JSON.stringify(d satisfies never)}`);
+        return matchGlobalReference(sourceCode, node.callee, descriptor.name);
+      case "callStatic":
+        // `URL.parse()` reads the member. `parse()` needs it through a `const`.
+        if (unwrap(node.callee).type !== "Identifier") return;
+        return matchGlobalReference(sourceCode, node.callee, nameOf(descriptor));
+      case "callMemberWithArgs": {
+        const isUntyped = descriptor.globals && !webServices;
+        const typedMembers = isUntyped ? undefined : resolver;
+        const match = matchMethodCall(sourceCode, receivers, typedMembers, node, descriptor);
+        return match && isUntyped && ownMembers.canSupply(descriptor.prop) ? undefined : match;
+      }
     }
   }
 
-  return {
-    CallExpression(node) {
-      const name = calleeName(node.callee);
-      if (name === null) return;
-      for (const handler of calls.get(name) ?? []) handler(node);
-    },
-    NewExpression(node) {
-      const name = calleeName(node.callee);
-      if (name === null) return;
-      for (const handler of constructions.get(name) ?? []) handler(node);
-    },
-    MemberExpression(node) {
-      const name = getStaticMemberName(node, context.sourceCode);
-      if (name !== null) {
-        for (const handler of members.get(name) ?? []) handler(node);
-      }
-      if (name === null ? node.computed && properties.size > 0 : properties.has(name)) {
-        for (const descriptor of typedMembers?.selectInstanceDescriptors(node) ?? []) {
-          if (instances.has(descriptor)) {
-            opt.onMatch({ node: node.property, reference: node, descriptor });
-          }
+  function matchConstruction(node: NewExpression, descriptor: ConstructionDescriptor) {
+    switch (descriptor.kind) {
+      case "newIdent":
+        if (descriptor.withoutArguments && node.arguments.length > 0) return;
+        return matchGlobalReference(sourceCode, node.callee, descriptor.name);
+      case "newMember":
+        return matchGlobalReference(sourceCode, node.callee, nameOf(descriptor));
+      case "newWithOptions":
+        return matchConstructorOptions(sourceCode, node, descriptor, resolver.spreadLength);
+    }
+  }
+
+  /** One status covers all of `Temporal`, so its own rule reports a path that starts there. */
+  function startsAtTemporal(path: Node): boolean {
+    return getGlobalPath(path, sourceCode)?.names[0] === "Temporal";
+  }
+
+  /** `super()` runs the constructor of the superclass. */
+  function matchSuperclass(superClass: Node, descriptor: ConstructionDescriptor) {
+    if (descriptor.kind === "newIdent" && !descriptor.withoutArguments)
+      return matchGlobalReference(sourceCode, superClass, descriptor.name);
+    if (descriptor.kind === "newMember" && !startsAtTemporal(superClass))
+      return matchGlobalReference(sourceCode, superClass, nameOf(descriptor));
+  }
+
+  function matchMember(node: MemberExpression, descriptor: GlobalMemberDescriptor) {
+    if (!isMemberUse(node, () => descriptor.write === "sets")) return;
+    if (descriptor.kind !== "instanceMember")
+      return matchGlobalReference(sourceCode, node, nameOf(descriptor));
+    if (receivers.isListedGlobal(node, descriptor)) return { node: node.property, reference: node };
+  }
+
+  function matchPattern(
+    node: Property & Rule.NodeParentExtension,
+    descriptor: GlobalMemberDescriptor,
+  ) {
+    if (descriptor.kind !== "instanceMember")
+      return matchPatternProperty(sourceCode, node, nameOf(descriptor));
+    if (receivers.isListedGlobal(node, descriptor)) return { node: node.key, reference: node };
+  }
+
+  function isCalled(node: Node): boolean {
+    const callee = wrapped(node as Child);
+    return callee.parent.type === "CallExpression" && callee.parent.callee === callee;
+  }
+
+  /** Whether a call through the `const` that keeps a static method has the report of the read. */
+  function isCalledLater({ reference, descriptor }: DescriptorMatch): boolean {
+    if (descriptor.kind !== "callStatic" || isCalled(reference)) return false;
+    const holders = [declaratorOf(reference as Child)];
+    for (const holder of holders)
+      for (const { references } of holder ? sourceCode.getDeclaredVariables(holder) : [])
+        for (const { identifier, init } of references) {
+          const use = identifier as Child;
+          if (init || !matchGlobalReference(sourceCode, use, nameOf(descriptor))) continue;
+          if (isCalled(use)) return true;
+          holders.push(declaratorOf(use));
         }
+    return false;
+  }
+
+  /** The declaration that keeps a value under a name. */
+  function declaratorOf(read: Child): Node | undefined {
+    const { parent } = read.type === "Property" ? read.parent : wrapped(read);
+    return parent.type === "VariableDeclarator" ? parent : undefined;
+  }
+
+  function report({ path, ...match }: DescriptorMatch) {
+    if (path && resolver.isReplaced(path.reads)) return;
+    // The rule for `Temporal` reports where the code reads it, if nothing can replace it.
+    if (path?.names[0] === "Temporal" && !isSpelledOut(path)) return;
+    if (isCalledLater(match)) return;
+    if (isOwnHandler(match, ownEvents, ownMembers)) return;
+    opt.onMatch({ ...match, isAlias: !!path?.isAlias });
+  }
+
+  function reportMatches<N extends Node, D extends Descriptor>(
+    node: N,
+    candidates: readonly D[] | undefined,
+    match: (node: N, descriptor: D) => Match | undefined,
+  ) {
+    if (!candidates) return;
+    for (const descriptor of candidates) {
+      const found = match(node, descriptor);
+      if (found) report({ ...found, descriptor });
+    }
+  }
+
+  function isNamespace(receiver: Node): boolean {
+    const node = unwrap(receiver);
+    if (node.type !== "Identifier" || !NAMESPACES.has(node.name)) return false;
+    return isGlobalBaseNotShadowed(context, node, node.name);
+  }
+
+  /** Whether the types can lead to a listed member. A key without a name may be a symbol. */
+  function mayBeTyped(name: string | null, key: Node, computed: boolean): boolean {
+    if (name !== null) return typedNames.has(name);
+    return typed.size > 0 && computed && canNameMember(key as Expression, sourceCode);
+  }
+
+  function reportTypedMembers(site: MemberSite) {
+    const { node, key, receiver } = site;
+    if (isNamespace(receiver)) return;
+    const { descriptors, isOneOfSeveral } = resolver.selectMembers(site);
+    for (const descriptor of descriptors) {
+      if (!receivers.trustsType(node, descriptor)) continue;
+      if (descriptor.featureId === "temporal" && startsAtTemporal(node)) continue;
+      report({ node: key, reference: node, descriptor, isOneOfSeveral });
+    }
+  }
+
+  const listeners: Rule.RuleListener = {};
+  if (calls.size > 0 || events.size > 0) {
+    listeners.CallExpression = (node) => {
+      const name = calleeName(node.callee);
+      if (name === null) return;
+      if (name === "addEventListener") {
+        const found = matchEventListener(
+          sourceCode,
+          receivers,
+          ownEvents,
+          ownMembers,
+          node,
+          events,
+        );
+        for (const match of found) report(match);
       }
-    },
-  };
+      reportMatches(node, calls.get(name), matchCall);
+    };
+  }
+  if (constructions.size > 0) {
+    listeners.NewExpression = (node) => {
+      const name = calleeName(node.callee);
+      if (name !== null) reportMatches(node, constructions.get(name), matchConstruction);
+    };
+    const checkSuperclass = ({ superClass }: Class) => {
+      if (!superClass) return;
+      const name = calleeName(superClass);
+      if (name !== null) reportMatches(superClass, constructions.get(name), matchSuperclass);
+    };
+    listeners.ClassDeclaration = checkSuperclass;
+    listeners.ClassExpression = checkSuperclass;
+  }
+  if (members.size > 0 || typed.size > 0) {
+    listeners.MemberExpression = (node) => {
+      const { property, computed } = node;
+      const name = getStaticPropertyName(property, computed, sourceCode);
+      if (name !== null) reportMatches(node, members.get(name), matchMember);
+      if (mayBeTyped(name, property, computed)) reportTypedMembers(siteOf(node));
+    };
+    listeners.Property = (node: Property & Rule.NodeParentExtension) => {
+      const { key, computed, parent } = node;
+      if (parent.type !== "ObjectPattern") return;
+      const name = getStaticPropertyName(key, computed, sourceCode);
+      if (name !== null) reportMatches(node, members.get(name), matchPattern);
+      if (!mayBeTyped(name, key, computed)) return;
+      const receiver = getPatternSource(parent) ?? parent;
+      reportTypedMembers({ node, key, computed, receiver });
+    };
+  }
+  return listeners;
 }

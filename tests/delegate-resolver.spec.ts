@@ -1,23 +1,19 @@
-import type { Rule } from "eslint";
-import { describe, expect, it } from "vitest";
-import { registerResolver, resolveDelegateRule } from "../src/utils/delegate-resolver";
+import { expect, it } from "vitest";
+import mapping from "../src/baseline/mapping/syntax";
+import type { NamedRule } from "../src/baseline/mapping/types";
+import { resolveDelegateRule } from "../src/utils/delegate-resolver";
 
-const dummy: Rule.RuleModule = {
-  meta: { type: "problem", docs: { description: "x" } },
-  create: () => ({}),
-};
+it("finds each rule that the syntax mapping names", () => {
+  const named = Object.values(mapping).flatMap((delegates) =>
+    delegates.flatMap((delegate) => (delegate.find ? [] : delegate)),
+  );
+  expect(new Set(named.map(({ plugin }) => plugin))).toEqual(new Set(["core", "es-x", "self"]));
+  for (const delegate of named) {
+    expect(resolveDelegateRule(delegate).create, delegate.rule).toBeTypeOf("function");
+  }
+});
 
-describe("delegate-resolver", () => {
-  it("resolves core rules via builtin resolver", () => {
-    const core = resolveDelegateRule("core", "no-with");
-    expect(core && typeof core.create === "function").toBe(true);
-  });
-
-  it("supports custom resolver registration", () => {
-    registerResolver("demo", (name) => (name === "ok" ? dummy : undefined));
-    const found = resolveDelegateRule("demo", "ok");
-    const missing = resolveDelegateRule("demo", "ng");
-    expect(found && typeof found.create === "function").toBe(true);
-    expect(missing).toBeUndefined();
-  });
+it.each(["core", "es-x", "self"])("stops at a %s rule that does not exist", (plugin) => {
+  const delegate = { plugin, rule: "no-such-rule" } as unknown as NamedRule;
+  expect(() => resolveDelegateRule(delegate)).toThrow(`${plugin} rule 'no-such-rule'`);
 });

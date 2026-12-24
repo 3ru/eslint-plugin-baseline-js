@@ -36,12 +36,6 @@ export type DescriptorKind = Descriptor["kind"];
 
 export type FeatureMap = z.infer<typeof FeatureMapSchema>;
 
-export interface SyntaxMappingIds {
-  all: string[];
-  syntax: string[];
-  meta: string[];
-}
-
 /** Descriptors by the name the rule's listeners dispatch on; instance members need types. */
 export interface ListenerBuckets {
   calls: Map<string, BenchDescriptor[]>;
@@ -115,7 +109,7 @@ export type CountShares = Record<string, number>;
 export type Profile = z.infer<typeof ProfileSchema>;
 
 /** Descriptor kinds that have an untyped one-line sample. */
-export type UntypedKind = Exclude<DescriptorKind, "instanceMember">;
+export type UntypedKind = Exclude<DescriptorKind, "instanceMember" | "event">;
 
 /** bench/synth-snippets.json as written: one tuple per snippet. */
 export type SnippetsFile = z.input<typeof SnippetsFileSchema>;

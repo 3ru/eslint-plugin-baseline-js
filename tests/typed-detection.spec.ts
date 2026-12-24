@@ -52,6 +52,7 @@ it.each(cases)("$title", async ({ name, example }) => {
       available: 2020,
       includeWebApis: { preset: "type-aware" },
       includeJsBuiltins: { preset: "type-aware" },
+      ignoreFeatures: ["class-syntax"],
     },
   );
   expect(messages.filter((message) => message.fatal || !message.ruleId)).toEqual([]);

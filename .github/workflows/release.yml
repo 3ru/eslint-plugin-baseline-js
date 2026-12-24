@@ -7,8 +7,13 @@ permissions:
   contents: read
 
 jobs:
+  ci:
+    name: CI
+    uses: ./.github/workflows/ci.yml
+
   release:
     name: Release
+    needs: ci
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -17,7 +22,7 @@ jobs:
       id-token: write  # OIDC for npm provenance
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -31,7 +36,6 @@ jobs:
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 26.13.0
-          cache: 'pnpm'
 
       - name: Install dependencies
         run: pnpm i --frozen-lockfile
@@ -51,14 +55,11 @@ jobs:
       - name: Verify generated data is committed
         run: pnpm check:generated-data
 
-      - name: Build
-        run: pnpm build
-
-      - name: Run tests
-        run: pnpm test
-
       - name: Generate coverage report (docs/coverage.md)
         run: pnpm gen:coverage
+
+      - name: Build and test the files to publish
+        run: pnpm test
 
       - name: Release with semantic-release (Trusted Publishing)
         env:

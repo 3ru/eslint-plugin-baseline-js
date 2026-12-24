@@ -2,13 +2,14 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { parseAll } from "@webref/idl";
 import { features as wfFeatures } from "web-features";
+import mapping from "../../src/baseline/mapping/syntax.ts";
+import { createEventClassifier, parseEventKey } from "./classify-events.mjs";
 import { classifyJsBuiltinCompatFeature } from "./classify-js-builtins.mjs";
-import { classifyWebApiCompatFeature } from "./classify-web-apis.mjs";
+import { createWebApiClassifier } from "./classify-web-apis.mjs";
 import { buildCompatStatusOverrides, canonicalizeDescriptors } from "./descriptor-status.mjs";
 import { manualApi, manualJsbi } from "./manual-descriptors.mjs";
-import { buildWebIdlInstanceMembers } from "./web-idl-members.mjs";
+import { loadWebIdl, readDefinitions } from "./web-idl-members.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
@@ -17,7 +18,7 @@ const apiDescs = [];
 /** @type {import('../../src/baseline/types').GeneratedDescriptor[]} */
 const jsbiDescs = [];
 
-const webIdl = await parseAll();
+const webIdl = await loadWebIdl();
 const htmlConstructors = new Set();
 for (const definition of Object.values(webIdl).flat()) {
   if (definition.type !== "interface") continue;
@@ -31,6 +32,13 @@ for (const definition of Object.values(webIdl).flat()) {
   }
 }
 
+const definitions = readDefinitions(webIdl);
+const classifyWebApi = createWebApiClassifier(definitions);
+const classifyEvent = createEventClassifier(
+  definitions,
+  Object.values(wfFeatures).flatMap((f) => (f.kind === "feature" ? (f.compat_features ?? []) : [])),
+);
+
 for (const [id, f] of Object.entries(wfFeatures)) {
   if (f.kind !== "feature") continue;
   const cfs = Array.isArray(f.compat_features) ? f.compat_features : [];
@@ -38,35 +46,16 @@ for (const [id, f] of Object.entries(wfFeatures)) {
 
   // Web API (api.*)
   for (const key of cfs) {
-    for (const pattern of classifyWebApiCompatFeature(key)) {
+    const patterns = parseEventKey(key) ? classifyEvent(key) : classifyWebApi(key);
+    for (const pattern of patterns) {
       if (pattern.kind === "newIdent" && htmlConstructors.has(pattern.name)) continue;
       apiDescs.push({ featureId: id, compatKey: key, ...pattern });
     }
   }
 
-  // JavaScript builtins (javascript.builtins.*)
-  if (cfs.some((k) => k.startsWith("javascript.builtins"))) {
-    for (const k of cfs) {
-      if (!k.startsWith("javascript.builtins")) continue;
-      const parts = k.split(".");
-      if (parts.length === 5 && parts[3] === parts[4]) {
-        jsbiDescs.push({
-          featureId: id,
-          compatKey: k,
-          kind: "newMember",
-          base: parts[2],
-          prop: parts[3],
-        });
-        continue;
-      }
-      if (parts.length === 4) {
-        const base = parts[2];
-        const prop = parts[3];
-        const classified = classifyJsBuiltinCompatFeature(base, prop);
-        if (classified) {
-          jsbiDescs.push({ featureId: id, compatKey: k, ...classified });
-        }
-      }
+  for (const key of cfs) {
+    for (const pattern of classifyJsBuiltinCompatFeature(key)) {
+      jsbiDescs.push({ featureId: id, compatKey: key, ...pattern });
     }
   }
 }
@@ -88,7 +77,6 @@ for (const [id, f] of Object.entries(wfFeatures)) {
     compatKey: `api.${token}`,
     kind: "callMemberWithArgs",
     iface: "WebGLRenderingContextBase",
-    typedOnly: true,
     prop: "getExtension",
     stringArg: { index: 0, values: [token] },
   });
@@ -97,7 +85,6 @@ for (const [id, f] of Object.entries(wfFeatures)) {
     compatKey: `api.${token}`,
     kind: "callMemberWithArgs",
     iface: "WebGLRenderingContextBase",
-    typedOnly: true,
     prop: "includes",
     stringArg: { index: 0, values: [token] },
     viaCall: { prop: "getSupportedExtensions" },
@@ -119,21 +106,19 @@ function writeTs(outPath, name, arr) {
   writeFileSync(outPath, body, "utf-8");
 }
 
-const webIdlInstanceMembers = buildWebIdlInstanceMembers(webIdl);
-/** @type {import("../../src/baseline/types").GeneratedDescriptor[]} */
-const dedupedApiDescs = canonicalizeDescriptors(apiDescs).map((descriptor) => {
-  if (descriptor.kind !== "instanceMember") return descriptor;
-  const placement = webIdlInstanceMembers.get(descriptor.iface)?.get(descriptor.prop);
-  if (!placement) return { requiresLibraryDeclaration: true, ...descriptor };
-  if (placement === "own") return { ownProperty: true, ...descriptor };
-  return descriptor;
-});
+const dedupedApiDescs = canonicalizeDescriptors(apiDescs);
 const dedupedJsbiDescs = canonicalizeDescriptors(jsbiDescs);
-const overrides = buildCompatStatusOverrides([...dedupedApiDescs, ...dedupedJsbiDescs], wfFeatures);
+const delegatedKeys = Object.entries(mapping).flatMap(([featureId, delegates]) =>
+  delegates.flatMap(({ compatKey }) => (compatKey ? [{ featureId, compatKey }] : [])),
+);
+const overrides = buildCompatStatusOverrides(
+  [...dedupedApiDescs, ...dedupedJsbiDescs, ...delegatedKeys],
+  wfFeatures,
+);
 writeFileSync(
   resolve(__dirname, "..", "..", "src", "baseline", "data", "statuses.compat.ts"),
   `/**
- * AUTOGENERATED — Exact descriptor keys whose bucket or dates differ from the feature headline.
+ * AUTOGENERATED — Exact detected keys whose bucket or dates differ from the feature headline.
  * Entries are atomic statuses; an empty object is an explicitly unknown status.
  */
 import type { CompatStatusOverrides } from "../types";

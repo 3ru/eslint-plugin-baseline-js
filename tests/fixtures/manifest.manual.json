@@ -1,5 +1,6 @@
 {
   "api": [
+    "customized-built-in-elements",
     "canvas-2d-alpha",
     "canvas-2d-desynchronized",
     "canvas-2d-willreadfrequently",
@@ -12,17 +13,18 @@
     "ext-srgb"
   ],
   "jsbi": [
-    "error-cause",
-    "explicit-resource-management",
-    "is-error",
-    "resizable-buffers",
-    "uint8array-base64-hex",
-    "weak-references",
-    "float16array",
-    "intl-locale-info",
-    "iterator-methods",
+    "date-get-year-set-year",
+    "date-to-gmt-string",
+    "iterator-includes",
+    "iterator-join",
+    "intl-plural-rules",
     "iterator-concat",
-    "typed-array-iterators",
-    "typed-array-iteration-methods"
+    "iterator-zip-zipkeyed",
+    "json-raw",
+    "float16array",
+    "error-cause",
+    "intl",
+    "proxy-reflect",
+    "resizable-buffers"
   ]
 }

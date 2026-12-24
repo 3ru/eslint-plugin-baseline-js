@@ -1,33 +1,25 @@
 import type { Rule } from "eslint";
 
-type ListenerMap = Rule.RuleListener;
-type AnyListenerFn = (...args: unknown[]) => void;
-type ListenerRecord = Record<string, unknown>;
+type Listener = (...args: unknown[]) => void;
 
-/**
- * Merge one or more source listener maps into an existing map.
- * This preserves execution order (existing listeners run before new ones)
- * while keeping the original object reference intact.
- */
-export function mergeRuleListeners(
-  target: ListenerMap,
-  ...sources: Array<ListenerMap | null | undefined>
-): ListenerMap {
-  const dest = target as unknown as ListenerRecord;
+export function combineListeners(sources: readonly Rule.RuleListener[]): Rule.RuleListener {
+  const byEvent = new Map<string, Listener[]>();
   for (const source of sources) {
-    if (!source) continue;
-    for (const [event, handler] of Object.entries(source)) {
-      const prev = target[event as keyof ListenerMap] as unknown as AnyListenerFn | undefined;
-      if (!prev) {
-        dest[event] = handler;
-        continue;
-      }
-      const next = handler as unknown as AnyListenerFn;
-      dest[event] = function merged(this: unknown, ...args: unknown[]) {
-        prev.apply(this as object, args);
-        next.apply(this as object, args);
-      };
+    // SAFETY: a rule listener maps each event to a function; the event decides its parameters.
+    for (const [event, listener] of Object.entries(source as Record<string, Listener>)) {
+      const listeners = byEvent.get(event);
+      if (listeners) listeners.push(listener);
+      else byEvent.set(event, [listener]);
     }
   }
-  return target;
+  return Object.fromEntries(
+    Array.from(byEvent, ([event, listeners]) => [
+      event,
+      listeners.length === 1
+        ? listeners[0]
+        : (...args: unknown[]) => {
+            for (const listener of listeners) listener(...args);
+          },
+    ]),
+  );
 }

@@ -13,7 +13,12 @@ import {
   reportingPolicyFor,
   reportingPolicyForCompat,
 } from "./utils/policy";
-import { createTypedFixture, lintTypedFixture, typedLanguageOptions } from "./utils/typed-fixture";
+import {
+  createTypedFixture,
+  lintTypedFixture,
+  lintTypedSource,
+  typedLanguageOptions,
+} from "./utils/typed-fixture";
 
 const setCode = [
   "const left = new Set([1, 2]);",
@@ -131,7 +136,7 @@ describe("diagnostic subjects", () => {
         ["new BigUint64Array(8);", "BigUint64Array", 5, 19],
         ["BigUint64Array(8);", "BigUint64Array", 1, 15],
         ["BigUint64Array.BYTES_PER_ELEMENT;", "BigUint64Array", 1, 15],
-        ["new globalThis.BigUint64Array(8);", "BigUint64Array", 5, 30],
+        ["new globalThis.BigUint64Array(8);", "BigUint64Array", safe ? 16 : 5, 30],
         ["globalThis.BigUint64Array(8);", "BigUint64Array", 1, 26],
         ["globalThis.BigUint64Array.BYTES_PER_ELEMENT;", "BigUint64Array", 1, 26],
       ] as const;
@@ -234,6 +239,7 @@ describe("diagnostic subjects", () => {
       available: reportingPolicyFor(id),
       includeJsBuiltins: false,
       includeWebApis: { preset: "type-aware", only: [id] },
+      ignoreFeatures: ["object-object"],
     };
     const fixture = await createTypedFixture(
       `declare const canvas: HTMLCanvasElement; declare const gl: WebGLRenderingContext;\n${code}`,
@@ -250,6 +256,90 @@ describe("diagnostic subjects", () => {
     expect(messages).toHaveLength(1);
     expect(messages[0].message.startsWith(`${subject} `)).toBe(true);
     expect(messages[0].message.endsWith(`Feature ID: ${id}.`)).toBe(true);
+  });
+
+  it.each([
+    {
+      place: "a union receiver",
+      feature: "dom",
+      compatKeys: ["api.CharacterData.before", "api.Element.before"],
+      source: 'declare const node: Element | CharacterData;\nnode.before("a");',
+      other: "declare const text: CharacterData;\ntext.before();",
+      subject: "The 'before' member of CharacterData instances",
+    },
+    {
+      place: "a key with several names",
+      feature: "canvas",
+      compatKeys: ["api.HTMLCanvasElement.toBlob", "api.HTMLCanvasElement.toDataURL"],
+      source:
+        'declare const canvas: HTMLCanvasElement, key: "toBlob" | "toDataURL";\ncanvas[key](() => {});',
+      other: 'declare const canvas: HTMLCanvasElement, key: "toDataURL";\ncanvas[key]();',
+      subject: "A member of HTMLCanvasElement instances",
+    },
+  ])(
+    "gives one answer for $place whichever file is linted first",
+    async ({ feature, compatKeys, source, other, subject }) => {
+      const policy = Math.min(...compatKeys.map((key) => reportingPolicyForCompat(feature, key)));
+
+      async function lintInOrder(...names: string[]) {
+        const fixture = await createTypedFixture(`import "./other";\n${source}`, {
+          files: { "other.ts": other },
+        });
+        try {
+          const options: CommonRuleOptions = {
+            available: policy,
+            includeWebApis: { preset: "type-aware", only: [feature] },
+            ignoreFeatures: ["functions"],
+          };
+          const eslint = new ESLint({
+            cwd: fixture.root,
+            overrideConfigFile: true,
+            overrideConfig: {
+              files: ["**/*.ts"],
+              languageOptions: typedLanguageOptions(fixture.root),
+              plugins: { "baseline-js": plugin },
+              rules: { "baseline-js/use-baseline": ["error", options] },
+            },
+          });
+          const messages: string[] = [];
+          for (const name of names) {
+            const [result] = await eslint.lintFiles([name]);
+            if (name === "sample.ts") messages.push(...result.messages.map((it) => it.message));
+          }
+          return messages;
+        } finally {
+          await rm(fixture.root, { recursive: true, force: true });
+        }
+      }
+
+      const expected = [compatYearPolicyMessage(feature, compatKeys[0], policy, subject)];
+      await expect(lintInOrder("sample.ts", "other.ts")).resolves.toEqual(expected);
+      await expect(lintInOrder("other.ts", "sample.ts")).resolves.toEqual(expected);
+    },
+  );
+
+  it("names a member only if the key can name no other one", async () => {
+    const messages = await lintTypedSource(
+      `
+        declare const timing: PerformanceTiming;
+        export const all = (key: keyof PerformanceTiming) => timing[key];
+        export const one = (key: "connectEnd") => timing[key];
+        export const place = (key: "scrollX" | "scrollY") => window[key];
+      `,
+      {
+        available: 0,
+        includeWebApis: { preset: "type-aware", only: ["performancetiming", "scroll-elements"] },
+      },
+    );
+    const subjects = messages.map(({ line, message }) => [
+      line,
+      message.split(" does not meet")[0],
+    ]);
+    expect(subjects.filter(([, subject]) => /member|window/.test(String(subject)))).toEqual([
+      [3, "A member of PerformanceTiming instances"],
+      [4, "The 'connectEnd' member of PerformanceTiming instances"],
+      [5, "A member of 'window'"],
+    ]);
   });
 
   it.each([

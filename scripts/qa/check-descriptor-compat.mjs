@@ -1,34 +1,123 @@
 #!/usr/bin/env node
-import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { isDeepStrictEqual } from "node:util";
 import { features as wfFeatures } from "web-features";
-import { classifyWindowMember, LEGACY_FACTORY_COMPAT_KEYS } from "../data/classify-web-apis.mjs";
+import { LEGACY_FACTORY_COMPAT_KEYS } from "../data/classify-web-apis.mjs";
+import { manualApi, manualJsbi } from "../data/manual-descriptors.mjs";
+import {
+  buildWebIdlInstanceMembers,
+  lineageOf,
+  loadWebIdl,
+  readDefinitions,
+} from "../data/web-idl-members.mjs";
+import { REGEXP_PROPERTIES, TYPED_ARRAYS } from "./key-uses.mjs";
+import { readLibraryEvents } from "./library-events.mjs";
+import { readDescriptors } from "./read-descriptors.mjs";
 
 /** @typedef {import("../../src/baseline/types").GeneratedDescriptor} GeneratedDescriptor */
 /** @typedef {typeof import("web-features").features} SourceFeatures */
 
-const TYPED_ARRAY_IFACES = new Set([
-  "Int8Array",
-  "Uint8Array",
-  "Uint8ClampedArray",
-  "Int16Array",
-  "Uint16Array",
-  "Int32Array",
-  "Uint32Array",
-  "Float32Array",
-  "Float64Array",
-  "BigInt64Array",
-  "BigUint64Array",
+// The one key for these options is named after the behavior, not after a method or an option.
+const CUSTOMIZED_BUILT_IN_KEY = "api.CustomElementRegistry.builtin_element_support";
+const CUSTOMIZED_BUILT_IN_CALLS = new Set([
+  "CustomElementRegistry.define",
+  "Document.createElement",
+  "Document.createElementNS",
 ]);
 
-/** @param {string} pathFromRoot @returns {GeneratedDescriptor[]} */
-function parseGeneratedDescriptorFile(pathFromRoot) {
-  const abs = resolve(process.cwd(), pathFromRoot);
-  const src = readFileSync(abs, "utf8");
-  const m = src.match(/=\s*(\[[\s\S]*\]);\s*export default /m);
-  if (!m) throw new Error(`Failed to parse descriptor array: ${pathFromRoot}`);
-  return JSON.parse(m[1]);
+const definitions = readDefinitions(await loadWebIdl());
+const instanceMembers = buildWebIdlInstanceMembers(definitions);
+const libraryEvents = readLibraryEvents();
+const everyKey = new Set(
+  Object.values(wfFeatures).flatMap((f) => (f.kind === "feature" ? (f.compat_features ?? []) : [])),
+);
+
+/**
+ * An event of an element also reaches its document and its window.
+ * https://dom.spec.whatwg.org/#concept-event-dispatch
+ *
+ * @type {ReadonlyMap<string, readonly string[]>}
+ */
+const PASSED_BY = new Map([
+  ["Document", ["Element"]],
+  ["Window", ["Document", "Element"]],
+]);
+
+/**
+ * The key for an event that TypeScript's library declares: the one of the nearest interface. The
+ * descriptors come from Web IDL. A document or a window counts for the events that pass by if it has
+ * an `on` attribute for them.
+ *
+ * @param {string} iface @param {string} type
+ */
+function libraryEventKey(iface, type) {
+  const { types, handled } = libraryEvents.get(iface) ?? {};
+  if (!types?.has(type)) return;
+  return [iface, ...((handled?.has(type) && PASSED_BY.get(iface)) || [])]
+    .flatMap((name) => libraryEvents.get(name)?.lineage ?? [])
+    .map((name) => `api.${name}.${type}_event`)
+    .find((key) => everyKey.has(key));
+}
+
+/** @param {string} iface @param {string} type @param {string} compatKey */
+function matchesEvent(iface, type, compatKey) {
+  const key = libraryEventKey(iface, type);
+  if (key) return key === compatKey;
+  return [...lineageOf(definitions, iface), ...(PASSED_BY.get(iface) ?? [])].some(
+    (name) => compatKey === `api.${name}.${type}_event`,
+  );
+}
+
+/**
+ * The listeners and handlers that TypeScript's library declares and no descriptor covers, although
+ * the data has a key for the event.
+ *
+ * @param {ReadonlyArray<GeneratedDescriptor>} descs
+ */
+export function findUncoveredEvents(descs) {
+  const described = new Set(
+    descs.flatMap((desc) => {
+      if (desc.kind === "event") return `${desc.iface} ${desc.type} ${desc.compatKey}`;
+      return desc.kind === "instanceMember" ? `${desc.iface} ${desc.prop} ${desc.compatKey}` : [];
+    }),
+  );
+  return [...libraryEvents].flatMap(([iface, { types, handled, lineage }]) =>
+    [...types].flatMap((type) => {
+      const key = libraryEventKey(iface, type);
+      const uses = key ? [type, ...(handled.has(type) ? [`on${type}`] : [])] : [];
+      return uses
+        .filter((use) => !lineage.some((name) => described.has(`${name} ${use} ${key}`)))
+        .map((use) => `${iface} ${use}`);
+    }),
+  );
+}
+
+/** @param {string} iface @param {string} prop */
+function definesMember(iface, prop) {
+  return !!instanceMembers.get(iface)?.has(prop);
+}
+
+/** Whether manual-descriptors.mjs has the pattern with its key. @param {GeneratedDescriptor} desc */
+function isReviewed(desc) {
+  return [...manualApi, ...manualJsbi].some((row) => isDeepStrictEqual(row, desc));
+}
+
+/**
+ * Whether a key such as `api.Meter.Meter.options_scale_parameter` names the constructor and the
+ * option of a pattern, whatever the value of the option is.
+ *
+ * @param {import("../../src/baseline/types").NewWithOptionsDescriptor & { compatKey: string }} desc
+ * @param {string} prefix
+ */
+function namesOption({ name, compatKey, objectArg }, prefix) {
+  const { hasKeys = [], keyValues = [] } = objectArg;
+  const options = [...hasKeys, ...keyValues.flatMap(({ key, values }) => (values ? [] : key))];
+  return (
+    compatKey.startsWith(`${prefix}${name}.`) &&
+    options.length === 1 &&
+    compatKey.endsWith(`.options_${options[0]}_parameter`)
+  );
 }
 
 /** @param {GeneratedDescriptor} desc @param {Set<string>} keys @param {SourceFeatures[string]} feature */
@@ -44,25 +133,31 @@ function matchesApiDescriptor(desc, keys, feature) {
         [...LEGACY_FACTORY_COMPAT_KEYS].some(([key, name]) => name === desc.name && keys.has(key))
       );
     case "newWithOptions":
-      return true;
+      return namesOption(desc, "api.") || isReviewed(desc);
     case "callStatic":
     case "staticMember":
       return (
         keys.has(`api.${desc.base}.${desc.prop}_static`) ||
         keys.has(`api.${desc.base}.${desc.prop}`)
       );
+    case "event":
+      return matchesEvent(desc.iface, desc.type, desc.compatKey);
     case "member":
-      if (desc.base === "window") {
-        return keys.has(`api.Window.${desc.prop}`);
-      }
-      if (desc.base === "navigator") {
-        return keys.has(`api.Navigator.${desc.prop}`);
-      }
-      return keys.has(`api.${desc.base}.${desc.prop}`);
+      return desc.base === "window"
+        ? definesMember("Window", desc.prop) &&
+            (keys.has(`api.Window.${desc.prop}`) || keys.has(`api.${desc.prop}`))
+        : definesMember("Navigator", desc.prop) && keys.has(`api.Navigator.${desc.prop}`);
     case "instanceMember":
-      return keys.has(`api.${desc.iface}.${desc.prop}`);
+      return (
+        definesMember(desc.iface, desc.prop) &&
+        (keys.has(`api.${desc.iface}.${desc.prop}`) ||
+          (desc.prop.startsWith("on") &&
+            matchesEvent(desc.iface, desc.prop.slice(2), desc.compatKey)))
+      );
     case "callMemberWithArgs":
-      if (!desc.iface || desc.typedOnly !== true) return false;
+      if (keys.has(CUSTOMIZED_BUILT_IN_KEY)) {
+        return CUSTOMIZED_BUILT_IN_CALLS.has(`${desc.iface}.${desc.prop}`);
+      }
       if ("group" in feature && feature.group?.includes("webgl-extensions")) {
         return (
           desc.iface === "WebGLRenderingContextBase" &&
@@ -77,8 +172,23 @@ function matchesApiDescriptor(desc, keys, feature) {
         key.startsWith(`api.${desc.iface}.${desc.viaCall?.prop ?? desc.prop}.`),
       );
     default:
-      return true;
+      return false;
   }
+}
+
+/** Inherited static methods whose own key is older than the constructor they are called on. */
+const DATED_BY_CONSTRUCTOR = new Set(["Float16Array.from", "Float16Array.of"]);
+
+/** @param {string} owner @param {string} prop */
+function builtinMemberKeys(owner, prop) {
+  const [name = prop] =
+    owner === "RegExp"
+      ? ([...REGEXP_PROPERTIES].find(([, properties]) => properties.includes(prop)) ?? [])
+      : [];
+  const owners = TYPED_ARRAYS.includes(owner) ? [owner, "TypedArray"] : [owner];
+  const keys = owners.map((base) => `javascript.builtins.${base}.${name}`);
+  if (DATED_BY_CONSTRUCTOR.has(`${owner}.${prop}`)) keys.push(`javascript.builtins.${owner}`);
+  return keys;
 }
 
 /** @param {GeneratedDescriptor} desc @param {Set<string>} keys */
@@ -95,37 +205,35 @@ function matchesJsbiDescriptor(desc, keys) {
     case "callStatic":
     case "staticMember":
     case "member":
-      return hasKey(`javascript.builtins.${desc.base}.${desc.prop}`);
+      return builtinMemberKeys(desc.base, desc.prop).some(hasKey);
     case "newIdent":
+      if (desc.withoutArguments) {
+        const { name } = desc;
+        return hasKey(`javascript.builtins.${name}.${name}.constructor_without_parameters`);
+      }
       return (
         hasKey(`javascript.builtins.${desc.name}.${desc.name}`) ||
         hasKey(`javascript.builtins.${desc.name}`)
       );
     case "newWithOptions":
-      return true;
+      return namesOption(desc, "javascript.builtins.") || isReviewed(desc);
     case "instanceMember": {
-      if (hasKey(`javascript.builtins.${desc.iface}.${desc.prop}`)) return true;
-      if (
-        TYPED_ARRAY_IFACES.has(desc.iface) &&
-        hasKey(`javascript.builtins.TypedArray.${desc.prop}`)
-      ) {
-        return true;
-      }
+      if (builtinMemberKeys(desc.iface, desc.prop).some(hasKey)) return true;
       for (const key of keys) {
         if (key.endsWith(`.${desc.iface}.${desc.prop}`)) return true;
       }
       return false;
     }
     case "callMemberWithArgs":
-      return true;
+      return isReviewed(desc);
     default:
-      return true;
+      return false;
   }
 }
 
 /**
  * Validate ownership and the selected compatibility key, not another member in the same feature.
- * Composite option patterns are explicit, reviewed mappings in manual-descriptors.mjs.
+ * A pattern whose key does not name it must be a row of manual-descriptors.mjs.
  * @param {ReadonlyArray<GeneratedDescriptor>} descs
  * @param {SourceFeatures} features
  * @param {"api." | "javascript.builtins."} keyPrefix
@@ -184,23 +292,8 @@ export function checkDescriptors(descs, features, keyPrefix) {
 }
 
 function main() {
-  // A future web-features update must review every new Window member's kind.
-  for (const feature of Object.values(wfFeatures)) {
-    if (feature.kind !== "feature") continue;
-    for (const key of feature.compat_features ?? []) {
-      const parts = key.split(".");
-      if (parts.length === 3 && parts[0] === "api" && parts[1] === "Window") {
-        if (!classifyWindowMember(parts[2])) {
-          throw new Error(
-            `Unreviewed Window compat key: ${key}; classify it in classify-web-apis.mjs`,
-          );
-        }
-      }
-    }
-  }
-
-  const api = parseGeneratedDescriptorFile("src/baseline/data/descriptors.api.ts");
-  const jsbi = parseGeneratedDescriptorFile("src/baseline/data/descriptors.jsbi.ts");
+  const api = readDescriptors("api");
+  const jsbi = readDescriptors("jsbi");
   const all = [
     ...checkDescriptors(api, wfFeatures, "api."),
     ...checkDescriptors(jsbi, wfFeatures, "javascript.builtins."),
@@ -211,6 +304,12 @@ function main() {
       console.error(`- ${p.featureId} (${p.reason}) :: ${JSON.stringify(p.descriptor)}`);
     }
     if (all.length > 50) console.error(`...and ${all.length - 50} more.`);
+    process.exitCode = 1;
+    return;
+  }
+  const uncovered = findUncoveredEvents(api);
+  if (uncovered.length > 0) {
+    console.error(`[check:descriptor-compat] No descriptor for: ${uncovered.join(", ")}`);
     process.exitCode = 1;
     return;
   }

@@ -125,9 +125,9 @@ describe.each([
       const declaredStart = rows.length;
       const declaredMembers = new Map<string, typeof instanceDescriptors>();
       for (const descriptor of instanceDescriptors) {
-        const { iface, prop, requiresLibraryDeclaration } = descriptor;
+        const { iface, prop } = descriptor;
         const owner = interfaces.get(iface);
-        if (!owner || requiresLibraryDeclaration || hasProperty(owner.type, prop)) continue;
+        if (!owner || hasProperty(owner.type, prop)) continue;
 
         featureIds.add(descriptor.featureId);
         const key = `${iface}.${prop}`;
@@ -164,7 +164,7 @@ describe.each([
         }
         return `declare const value${index}: ${typeName}; value${index}${property};`;
       });
-      await fs.writeFile(fixture.samplePath, `${source.join("\n")}\nexport {};\n`);
+      await fs.writeFile(fixture.samplePath, `${source.join("\n")}\n`);
       const program = ts.createProgram([fixture.samplePath], fixture.compilerOptions);
       expect(
         ts
@@ -222,5 +222,5 @@ describe.each([
     } finally {
       await fs.rm(fixture.root, { recursive: true, force: true });
     }
-  }, 30000);
+  });
 });

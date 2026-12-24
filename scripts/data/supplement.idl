@@ -1,0 +1,437 @@
+// The members that browser-compat-data lists and @webref/idl does not define. Generation stops at a
+// key that neither defines. Look the member up in its source and add it here. Only the name and the
+// kind of a member matter, so every type is `any` and no arguments are listed.
+
+// https://wicg.github.io/shared-storage/
+partial interface Window {
+  readonly attribute any sharedStorage;
+};
+interface SharedStorage {
+  readonly attribute any worklet;
+  any append();
+  any batchUpdate();
+  any clear();
+  any createWorklet();
+  any delete();
+  any get();
+  any run();
+  any selectURL();
+  any set();
+};
+interface SharedStorageWorklet : Worklet {
+  any run();
+  any selectURL();
+};
+[Global=SharedStorageWorklet]
+interface SharedStorageWorkletGlobalScope : WorkletGlobalScope {
+  readonly attribute any sharedStorage;
+  any interestGroups();
+  any register();
+};
+interface SharedStorageModifierMethod {};
+interface SharedStorageSetMethod : SharedStorageModifierMethod {};
+interface SharedStorageAppendMethod : SharedStorageModifierMethod {};
+interface SharedStorageDeleteMethod : SharedStorageModifierMethod {};
+interface SharedStorageClearMethod : SharedStorageModifierMethod {};
+interface mixin HTMLSharedStorageWritableElementUtils {
+  attribute any sharedStorageWritable;
+};
+HTMLIFrameElement includes HTMLSharedStorageWritableElementUtils;
+HTMLImageElement includes HTMLSharedStorageWritableElementUtils;
+
+// https://wicg.github.io/turtledove/
+partial interface Navigator {
+  readonly attribute any deprecatedRunAdAuctionEnforcesKAnonymity;
+  readonly attribute any protectedAudience;
+  any canLoadAdAuctionFencedFrame();
+  any clearOriginJoinedAdInterestGroups();
+  any createAuctionNonce();
+  any getInterestGroupAdAuctionData();
+  any joinAdInterestGroup();
+  any leaveAdInterestGroup();
+  any runAdAuction();
+  any updateAdInterestGroups();
+};
+interface ProtectedAudience {
+  any queryFeatureSupport();
+};
+partial interface HTMLIFrameElement {
+  attribute any adAuctionHeaders;
+};
+
+// https://wicg.github.io/attribution-reporting-api/
+interface mixin HTMLAttributionSrcElementUtils {
+  attribute any attributionSrc;
+};
+HTMLAnchorElement includes HTMLAttributionSrcElementUtils;
+HTMLAreaElement includes HTMLAttributionSrcElementUtils;
+HTMLImageElement includes HTMLAttributionSrcElementUtils;
+HTMLScriptElement includes HTMLAttributionSrcElementUtils;
+partial interface XMLHttpRequest {
+  any setAttributionReporting();
+};
+
+// https://patcg-individual-drafts.github.io/topics/
+partial interface Document {
+  any browsingTopics();
+};
+partial interface HTMLIFrameElement {
+  attribute any browsingTopics;
+};
+
+// https://privacycg.github.io/requestStorageAccessFor/
+partial interface Document {
+  any requestStorageAccessFor();
+};
+
+// https://github.com/WICG/html-in-canvas
+partial interface HTMLCanvasElement {
+  attribute any content;
+  any captureElementImage();
+  any clearElementGeometry();
+  any getElementImageDefaultSize();
+  any getElementTransform();
+  any requestPaint();
+  any updateElementGeometry();
+};
+partial interface OffscreenCanvas {
+  any clearElementGeometry();
+  any getElementImageDefaultSize();
+  any updateElementGeometry();
+};
+interface mixin CanvasDrawElementImage {
+  any drawElementImage();
+};
+CanvasRenderingContext2D includes CanvasDrawElementImage;
+OffscreenCanvasRenderingContext2D includes CanvasDrawElementImage;
+partial interface mixin WebGLRenderingContextBase {
+  any texElementSubImage2D();
+};
+partial interface GPUQueue {
+  any drawElementImageToTexture();
+};
+interface ElementImage {
+  any close();
+};
+interface CanvasPaintEvent : Event {
+  readonly attribute any changedElements;
+};
+interface ElementGeometryUpdateEvent : Event {
+  readonly attribute any elements;
+};
+
+// https://open-ui.org/components/scoped-focusgroup.explainer/
+interface mixin FocusGroupUtils {
+  [PutForwards=value] readonly attribute any focusGroup;
+  attribute any focusGroupStart;
+};
+HTMLElement includes FocusGroupUtils;
+SVGElement includes FocusGroupUtils;
+
+// https://open-ui.org/components/interest-invokers.explainer/
+interface mixin InterestInvokerElement {
+  attribute any interestForElement;
+};
+HTMLAnchorElement includes InterestInvokerElement;
+HTMLAreaElement includes InterestInvokerElement;
+HTMLButtonElement includes InterestInvokerElement;
+SVGAElement includes InterestInvokerElement;
+interface InterestEvent : Event {
+  readonly attribute any source;
+};
+
+// https://github.com/WICG/webcomponents/blob/gh-pages/proposals/reference-target-explainer.md
+partial interface HTMLTemplateElement {
+  attribute any shadowRootReferenceTarget;
+};
+partial interface ShadowRoot {
+  attribute any referenceTarget;
+};
+
+// https://chromium.googlesource.com/chromium/src/+/main/third_party/blink/renderer/modules/app_banner/before_install_prompt_event.idl
+partial interface BeforeInstallPromptEvent {
+  readonly attribute any platforms;
+  readonly attribute any userChoice;
+};
+
+// https://github.com/WICG/controls-list/blob/gh-pages/explainer.md
+partial interface HTMLMediaElement {
+  [PutForwards=value] readonly attribute any controlsList;
+};
+
+// https://chromium.googlesource.com/chromium/src/+/main/third_party/blink/renderer/modules/websockets/websocket_error.idl
+interface WebSocketError : DOMException {
+  readonly attribute any closeCode;
+  readonly attribute any reason;
+};
+
+// https://wicg.github.io/layout-instability/#sec-layout-shift-attribution
+partial interface LayoutShiftAttribution {
+  any toJSON();
+};
+
+// https://drafts.css-houdini.org/css-paint-api-1/#paintrenderingcontext2d
+PaintRenderingContext2D includes CanvasFilters;
+
+// https://drafts.csswg.org/css-font-loading-3/#fontface-interface
+partial interface FontFace {
+  attribute any stretch;
+};
+
+// https://chromium.googlesource.com/chromium/src/+/main/third_party/blink/renderer/core/svg/svg_image_element.idl
+partial interface SVGImageElement {
+  attribute any decoding;
+  any decode();
+};
+
+// https://github.com/mozilla-firefox/firefox/blob/main/dom/webidl/SVGScriptElement.webidl
+partial interface SVGScriptElement {
+  attribute any async;
+  attribute any defer;
+};
+
+// https://drafts.fxtf.org/filter-effects-1/#InterfaceSVGFilterElement
+SVGFilterElement includes SVGURIReference;
+
+// https://www.w3.org/TR/2019/WD-feature-policy-1-20190416/#the-policy-object
+interface FeaturePolicy {
+  any allowedFeatures();
+  any allowsFeature();
+  any features();
+  any getAllowlistForFeature();
+};
+partial interface Document {
+  readonly attribute any featurePolicy;
+};
+partial interface HTMLIFrameElement {
+  readonly attribute any featurePolicy;
+};
+
+// https://wicg.github.io/intervention-reporting/
+interface InterventionReportBody : ReportBody {
+  readonly attribute any columnNumber;
+  readonly attribute any id;
+  readonly attribute any lineNumber;
+  readonly attribute any message;
+  readonly attribute any sourceFile;
+  any toJSON();
+};
+
+// https://chromium.googlesource.com/chromium/src/+/main/third_party/blink/renderer/modules/peerconnection/rtc_rtp_sender.idl
+partial interface RTCRtpReceiver {
+  any createEncodedStreams();
+};
+partial interface RTCRtpSender {
+  any createEncodedStreams();
+};
+
+// https://www.w3.org/TR/2019/WD-uievents-20190530/#interface-mutationevent
+interface MutationEvent : Event {
+  readonly attribute any attrChange;
+  readonly attribute any attrName;
+  readonly attribute any newValue;
+  readonly attribute any prevValue;
+  readonly attribute any relatedNode;
+  any initMutationEvent();
+};
+
+// https://www.w3.org/TR/2014/REC-html5-20141028/embedded-content-0.html#mediacontroller
+interface MediaController : EventTarget {
+  readonly attribute any buffered;
+  attribute any currentTime;
+  attribute any defaultPlaybackRate;
+  readonly attribute any duration;
+  attribute any muted;
+  readonly attribute any paused;
+  attribute any playbackRate;
+  readonly attribute any playbackState;
+  readonly attribute any played;
+  readonly attribute any seekable;
+  attribute any volume;
+  any pause();
+  any play();
+  any unpause();
+};
+partial interface HTMLMediaElement {
+  attribute any controller;
+};
+
+// https://www.w3.org/TR/DOM-Level-2-Style/css.html
+interface CSSValue {
+  attribute any cssText;
+  readonly attribute any cssValueType;
+};
+interface CSSPrimitiveValue : CSSValue {
+  readonly attribute any primitiveType;
+  any getCounterValue();
+  any getFloatValue();
+  any getRGBColorValue();
+  any getRectValue();
+  any getStringValue();
+  any setFloatValue();
+  any setStringValue();
+};
+interface CSSValueList : CSSValue {
+  readonly attribute any length;
+  any item();
+};
+interface Counter {
+  readonly attribute any identifier;
+  readonly attribute any listStyle;
+  readonly attribute any separator;
+};
+interface Rect {
+  readonly attribute any bottom;
+  readonly attribute any left;
+  readonly attribute any right;
+  readonly attribute any top;
+};
+
+// https://www.w3.org/TR/SVG11/single-page.html
+interface SVGPoint {
+  attribute any x;
+  attribute any y;
+  any matrixTransform();
+};
+interface SVGRect {
+  attribute any height;
+  attribute any width;
+  attribute any x;
+  attribute any y;
+};
+partial interface SVGSVGElement {
+  readonly attribute any currentView;
+  readonly attribute any useCurrentView;
+};
+partial interface SVGPathElement {
+  any createSVGPathSegArcAbs();
+  any createSVGPathSegArcRel();
+  any createSVGPathSegClosePath();
+  any createSVGPathSegCurvetoCubicAbs();
+  any createSVGPathSegCurvetoCubicRel();
+  any createSVGPathSegCurvetoCubicSmoothAbs();
+  any createSVGPathSegCurvetoCubicSmoothRel();
+  any createSVGPathSegCurvetoQuadraticAbs();
+  any createSVGPathSegCurvetoQuadraticRel();
+  any createSVGPathSegCurvetoQuadraticSmoothAbs();
+  any createSVGPathSegCurvetoQuadraticSmoothRel();
+  any createSVGPathSegLinetoAbs();
+  any createSVGPathSegLinetoHorizontalAbs();
+  any createSVGPathSegLinetoHorizontalRel();
+  any createSVGPathSegLinetoRel();
+  any createSVGPathSegLinetoVerticalAbs();
+  any createSVGPathSegLinetoVerticalRel();
+  any createSVGPathSegMovetoAbs();
+  any createSVGPathSegMovetoRel();
+  any getPathSegAtLength();
+};
+
+// https://developer.mozilla.org/docs/Web/API/GamepadPose
+interface GamepadPose {
+  readonly attribute any angularAcceleration;
+  readonly attribute any angularVelocity;
+  readonly attribute any hasOrientation;
+  readonly attribute any hasPosition;
+  readonly attribute any linearAcceleration;
+  readonly attribute any linearVelocity;
+  readonly attribute any orientation;
+  readonly attribute any position;
+};
+
+// https://developer.mozilla.org/docs/Web/API/Gamepad
+partial interface Gamepad {
+  readonly attribute any hand;
+  readonly attribute any pose;
+};
+
+// https://immersive-web.github.io/webvr/spec/1.1/
+partial interface Gamepad {
+  readonly attribute any displayId;
+};
+partial interface Navigator {
+  readonly attribute any activeVRDisplays;
+  any getVRDisplays();
+};
+interface VRDisplay : EventTarget {
+  readonly attribute any capabilities;
+  attribute any depthFar;
+  attribute any depthNear;
+  readonly attribute any displayId;
+  readonly attribute any displayName;
+  readonly attribute any isConnected;
+  readonly attribute any isPresenting;
+  readonly attribute any stageParameters;
+  any cancelAnimationFrame();
+  any exitPresent();
+  any getEyeParameters();
+  any getFrameData();
+  any getLayers();
+  any getPose();
+  any requestAnimationFrame();
+  any requestPresent();
+  any resetPose();
+  any submitFrame();
+};
+interface VRDisplayCapabilities {
+  readonly attribute any canPresent;
+  readonly attribute any hasExternalDisplay;
+  readonly attribute any hasOrientation;
+  readonly attribute any hasPosition;
+  readonly attribute any maxLayers;
+};
+interface VRDisplayEvent : Event {
+  readonly attribute any display;
+  readonly attribute any reason;
+};
+interface VREyeParameters {
+  readonly attribute any fieldOfView;
+  readonly attribute any offset;
+  readonly attribute any renderHeight;
+  readonly attribute any renderWidth;
+};
+interface VRFieldOfView {
+  readonly attribute any downDegrees;
+  readonly attribute any leftDegrees;
+  readonly attribute any rightDegrees;
+  readonly attribute any upDegrees;
+};
+interface VRFrameData {
+  readonly attribute any leftProjectionMatrix;
+  readonly attribute any leftViewMatrix;
+  readonly attribute any pose;
+  readonly attribute any rightProjectionMatrix;
+  readonly attribute any rightViewMatrix;
+  readonly attribute any timestamp;
+};
+interface VRPose {
+  readonly attribute any angularAcceleration;
+  readonly attribute any angularVelocity;
+  readonly attribute any linearAcceleration;
+  readonly attribute any linearVelocity;
+  readonly attribute any orientation;
+  readonly attribute any position;
+};
+interface VRStageParameters {
+  readonly attribute any sittingToStandingTransform;
+  readonly attribute any sizeX;
+  readonly attribute any sizeZ;
+};
+
+// https://developer.mozilla.org/docs/Web/API/PositionSensorVRDevice
+interface PositionSensorVRDevice {
+  any getImmediateState();
+  any getState();
+  any resetSensor();
+};
+// https://developer.mozilla.org/docs/Web/API/VRDisplay
+partial interface VRDisplay {
+  any getImmediatePose();
+};
+// https://developer.mozilla.org/docs/Web/API/VREyeParameters
+partial interface VREyeParameters {
+  readonly attribute any maximumFieldOfView;
+  readonly attribute any minimumFieldOfView;
+};
+
+// https://github.com/chromium/chromium/blob/main/third_party/blink/renderer/core/html/html_document.idl
+interface HTMLDocument : Document {};

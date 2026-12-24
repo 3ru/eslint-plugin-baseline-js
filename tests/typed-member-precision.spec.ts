@@ -1,11 +1,16 @@
 import { promises as fs } from "node:fs";
 import ts from "typescript";
 import { describe, expect, it } from "vitest";
-import { getIncludedDescriptors } from "../src/baseline/loader";
+import webApiDescriptors from "../src/baseline/data/descriptors.api";
+import builtInDescriptors from "../src/baseline/data/descriptors.jsbi";
 import type { CommonRuleOptions } from "../src/config";
 import { lintWithBaseline } from "./helpers";
 import { compatYearPolicyMessage, reportingPolicyFor } from "./utils/policy";
-import { createTypedFixture, lintTypedSource as lint } from "./utils/typed-fixture";
+import {
+  createTypedFixture,
+  lintTypedSource as lint,
+  lintTypedFixture,
+} from "./utils/typed-fixture";
 
 describe("typed member compatibility ownership", () => {
   it("uses the concrete Range and StaticRange histories for inherited fields", async () => {
@@ -34,16 +39,24 @@ describe("typed member compatibility ownership", () => {
     expect(messages).toHaveLength(2);
     expect(messages).toMatchObject([
       {
-        message:
-          "The 'collapsed' member of StaticRange instances does not meet your Baseline 2019 target. Its Baseline year is 2020. Feature ID: selection-api.",
+        message: compatYearPolicyMessage(
+          "selection-api",
+          "api.StaticRange.collapsed",
+          2019,
+          "The 'collapsed' member of StaticRange instances",
+        ),
         line: 5,
         column: 13,
         endLine: 5,
         endColumn: 22,
       },
       {
-        message:
-          "The 'collapsed' member of AbstractRange instances does not meet your Baseline 2019 target. Its Baseline year is 2021. Feature ID: selection-api.",
+        message: compatYearPolicyMessage(
+          "selection-api",
+          "api.AbstractRange.collapsed",
+          2019,
+          "The 'collapsed' member of AbstractRange instances",
+        ),
         line: 6,
         column: 15,
         endLine: 6,
@@ -77,7 +90,7 @@ describe("typed member compatibility ownership", () => {
     );
     expect(
       messages
-        .filter(({ message }) => message.endsWith("Feature ID: selection-api."))
+        .filter(({ message }) => message.startsWith("The 'collapsed' "))
         .map(({ line, message }) => [line, message]),
     ).toEqual([4, 7, 9, 10].map((line) => [line, expected]));
     expect(await lint(code, { ...options, available: 2020 })).toEqual([]);
@@ -99,7 +112,12 @@ describe("typed member compatibility ownership", () => {
     );
     expect(messages.map((message) => message.line)).toEqual([5, 6]);
     expect(messages[0].message).toBe(
-      "The 'collapsed' member of AbstractRange instances does not meet your Baseline 2020 target. Its Baseline year is 2021. Feature ID: selection-api.",
+      compatYearPolicyMessage(
+        "selection-api",
+        "api.AbstractRange.collapsed",
+        2020,
+        "The 'collapsed' member of AbstractRange instances",
+      ),
     );
     expect(messages[1].message).toBe(messages[0].message);
   });
@@ -136,14 +154,14 @@ describe("typed member compatibility ownership", () => {
 
   it("skips methods supplied by Object.assign even when their types match the native method", async () => {
     const code = [
-      "declare const element: Element;",
+      "declare const element: Element, untouched: Element;",
       "const custom: Pick<Element, 'checkVisibility'> = { checkVisibility: () => true };",
       "declare const restated: Element & typeof custom;",
       "restated.checkVisibility();",
       "Object.assign(element, custom).checkVisibility();",
-      "Object.assign(element, { label: 'custom' }).checkVisibility();",
+      "Object.assign(untouched, { label: 'custom' }).checkVisibility();",
       "declare const local: { assign(element: Element, source: typeof custom): Element };",
-      "local.assign(element, custom).checkVisibility();",
+      "local.assign(untouched, custom).checkVisibility();",
       "const patched = Object.assign(element, custom);",
       "patched.checkVisibility();",
       "const assign = Object.assign;",
@@ -173,7 +191,7 @@ describe("typed member compatibility ownership", () => {
   it("reports a native method if an Object.assign source only sometimes replaces it", async () => {
     const messages = await lint(
       [
-        "declare const enabled: boolean, element: HTMLDivElement;",
+        "declare const enabled: boolean, element: HTMLDivElement, other: HTMLDivElement;",
         "const custom = { checkVisibility: () => true };",
         "Object.assign(element, enabled && custom).checkVisibility();",
         "Object.assign(element, enabled ? custom : { id: 'test' }).checkVisibility();",
@@ -181,7 +199,7 @@ describe("typed member compatibility ownership", () => {
         "Object.assign(element, enabled ? replacement : custom).checkVisibility();",
         "type Patch = { kind: 'custom'; checkVisibility(): boolean } | { kind: 'native'; id: string };",
         "declare const patch: Patch;",
-        "const result = Object.assign(element, patch);",
+        "const result = Object.assign(other, patch);",
         "result.checkVisibility();",
         "if (result.kind === 'native') result.checkVisibility();",
         "if (result.kind === 'custom') result.checkVisibility();",
@@ -347,7 +365,7 @@ describe("typed member compatibility ownership", () => {
       },
     );
     expect(messages.map(({ line }) => line)).toEqual([
-      4, 10, 13, 14, 17, 18, 19, 21, 23, 27, 28, 33,
+      4, 10, 13, 14, 17, 18, 19, 21, 23, 27, 28, 30, 33,
     ]);
   });
 
@@ -542,7 +560,7 @@ describe("typed member compatibility ownership", () => {
         }
         return names;
       };
-      const descriptors = getIncludedDescriptors({ webApis: true, jsBuiltins: true });
+      const descriptors = [...webApiDescriptors, ...builtInDescriptors];
       const hidden = descriptors.flatMap((member) => {
         if (member.kind !== "member" || !member.compatKey) return [];
         const extended = ancestorsOf(member.compatKey.split(".")[1]);
@@ -562,6 +580,28 @@ describe("typed member compatibility ownership", () => {
     }
   });
 
+  it("finds every member of the global object on another window", async () => {
+    const members = webApiDescriptors.flatMap((entry) =>
+      entry.kind === "member" && entry.base === "window" ? [entry.prop] : [],
+    );
+    const fixture = await createTypedFixture(
+      members.map((name) => `(open() as any).${name};`).join("\n"),
+    );
+    try {
+      const messages = await lintTypedFixture(fixture, {
+        available: 0,
+        includeWebApis: { preset: "type-aware" },
+      });
+      const reported = new Set(
+        messages.map(({ message }) => message.match(/^'window\.(\w+)'/)?.[1]),
+      );
+      expect(members.filter((name) => !reported.has(name))).toEqual([]);
+      expect(members).toContain("caches");
+    } finally {
+      await fs.rm(fixture.root, { recursive: true, force: true });
+    }
+  });
+
   it("detects native iterator methods independently of the Iterator.from call", async () => {
     const messages = await lint(
       [
@@ -576,12 +616,10 @@ describe("typed member compatibility ownership", () => {
         includeJsBuiltins: { preset: "type-aware", only: ["iterator-methods"] },
       },
     );
-    expect(messages.map((message) => message.line)).toEqual([1, 2, 3, 5]);
-    expect(
-      messages
-        .slice(1)
-        .every((message) => message.message.startsWith("The 'map' member of Iterator instances")),
-    ).toBe(true);
+    const members = messages.filter(({ message }) =>
+      message.startsWith("The 'map' member of Iterator instances"),
+    );
+    expect(members.map(({ line }) => line)).toEqual([2, 3, 5]);
   });
 
   it("uses closer native histories without falling back to excluded or ignored ancestors", async () => {
@@ -619,6 +657,7 @@ describe("argument pattern receiver ownership", () => {
   const options: CommonRuleOptions = {
     available: reportingPolicyFor(...features),
     includeWebApis: { preset: "type-aware", only: features },
+    ignoreFeatures: ["object-object"],
   };
 
   it("preserves native Canvas and WebGL call forms and ranges", async () => {

@@ -7,7 +7,7 @@ async function run(code: string) {
     overrideConfigFile: true,
     overrideConfig: {
       languageOptions: { ecmaVersion: 2022, sourceType: "module" },
-      plugins: { "baseline-js": plugin as unknown as ESLint.Plugin },
+      plugins: { "baseline-js": plugin },
       rules: { "baseline-js/no-math-sum-precise": "error" },
     },
   });

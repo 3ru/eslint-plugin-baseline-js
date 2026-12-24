@@ -2,10 +2,6 @@ name: Mapping Drift
 
 on:
   workflow_dispatch: {}
-  pull_request:
-    paths:
-      - 'src/baseline/**'
-      - 'scripts/**'
 
 jobs:
   check:
@@ -30,20 +26,21 @@ jobs:
       - name: Install
         run: pnpm i --frozen-lockfile
 
-      - name: Build features (ensure fresh)
-        run: pnpm gen:features
+      - name: Build data (ensure fresh)
+        run: pnpm gen:data
 
-      - name: Check mapping vs features
-        run: node scripts/qa/check-mapping.mjs --out drift-report.json
+      - name: Check mapping vs compat keys
+        run: pnpm check:mapping --out drift-report.json
 
       - name: Upload report artifact
+        if: ${{ !cancelled() && hashFiles('drift-report.json') != '' }}
         uses: actions/upload-artifact@v7
         with:
           name: mapping-drift-report
           path: drift-report.json
 
       - name: Create issues for missing features
-        if: github.event_name != 'pull_request'
+        if: ${{ !cancelled() && hashFiles('drift-report.json') != '' }}
         uses: actions/github-script@v9
         with:
           github-token: ${{ secrets.ISSUE_CREATOR_TOKEN }}
@@ -63,7 +60,7 @@ jobs:
               const exists = issues.find(i => i.title === title);
               if (exists) continue;
 
-              const body = `Missing mapping for web-features ID:\n\n- id: \`${m.id}\`\n- name: \`${m.name}\`\n\nAdd a delegate entry to \`src/baseline/mapping/syntax.ts\` that links this feature to an ESLint rule.\n\nAcceptance criteria\n- mapping updated\n- tests added (or updated)`;
+              const body = `Missing mapping for web-features ID:\n\n- id: \`${m.id}\`\n- name: \`${m.name}\`\n- keys: ${m.keys.map((key) => `\`${key}\``).join(', ')}\n\nDetect each key in \`src/baseline/mapping/syntax.ts\` or \`scripts/data/manual-descriptors.mjs\`, or give its reason in \`scripts/qa/javascript-keys.mjs\`.\n\nAcceptance criteria\n- mapping updated\n- tests added (or updated)`;
 
               await github.rest.issues.create({ owner, repo, title, body, labels });
             }

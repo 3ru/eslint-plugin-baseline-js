@@ -3,13 +3,11 @@
   "files": {
     "includes": [
       "**",
+      "!**/.*/**",
+      ".github/**",
       "!dist",
       "!coverage",
       "!node_modules",
-      "!.claude",
-      "!.codex",
-      "!docs/website/.next",
-      "!docs/website/.source",
       "!conformance/results",
       "!src/baseline/features.ts",
       "!src/baseline/data/features.api.ts",
@@ -21,8 +19,7 @@
       "!bench/profile.json",
       "!bench/synth-snippets.json",
       "!bench/corpus.local.json",
-      "!bench/results/**",
-      "!.bench-cache/**"
+      "!bench/results/**"
     ],
     "ignoreUnknown": true
   },

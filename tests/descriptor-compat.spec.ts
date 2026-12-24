@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { features as webFeatures } from "web-features";
-import { checkDescriptors } from "../scripts/qa/check-descriptor-compat.mjs";
+import { checkDescriptors, findUncoveredEvents } from "../scripts/qa/check-descriptor-compat.mjs";
 import apiDescriptors from "../src/baseline/data/descriptors.api";
+import builtinDescriptors from "../src/baseline/data/descriptors.jsbi";
 
 const urlParse = {
   featureId: "url",
@@ -11,7 +12,7 @@ const urlParse = {
 };
 
 describe("descriptor compatibility validation", () => {
-  it("requires the declared owner and type services for argument member patterns", () => {
+  it("requires the declared owner for argument member patterns", () => {
     const patterns = apiDescriptors.filter(
       (descriptor) => descriptor.kind === "callMemberWithArgs",
     );
@@ -21,8 +22,6 @@ describe("descriptor compatibility validation", () => {
       for (const mutation of [
         { ...pattern, iface: "CustomReceiver" },
         { ...pattern, iface: undefined },
-        { ...pattern, typedOnly: false },
-        { ...pattern, typedOnly: undefined },
       ]) {
         expect(
           checkDescriptors([mutation], webFeatures, "api."),
@@ -30,6 +29,43 @@ describe("descriptor compatibility validation", () => {
         ).toHaveLength(1);
       }
     }
+  });
+
+  it("requires the key of the nearest interface for listeners and handlers", () => {
+    const patterns = apiDescriptors.filter(
+      (descriptor) => descriptor.kind === "event" || /_event$/.test(descriptor.compatKey),
+    );
+    expect(new Set(patterns.map(({ kind }) => kind))).toEqual(new Set(["event", "instanceMember"]));
+    const accepted = patterns
+      .map((pattern) => ({ ...pattern, iface: "Range" }))
+      .filter((mutation) => checkDescriptors([mutation], webFeatures, "api.").length === 0);
+    expect(accepted).toEqual([]);
+
+    const scrollend = {
+      featureId: "scrollend",
+      kind: "event",
+      type: "scrollend",
+      compatKey: "api.Element.scrollend_event",
+    };
+    const rejected = ["Element", "SVGElement", "Document", "Window"].filter(
+      (iface) => checkDescriptors([{ ...scrollend, iface }], webFeatures, "api.").length > 0,
+    );
+    expect(rejected).toEqual(["Document", "Window"]);
+  });
+
+  it("names the events that no listener covers", () => {
+    expect(findUncoveredEvents(apiDescriptors)).toEqual([]);
+    const isPassedToWindow = (descriptor: (typeof apiDescriptors)[number]) =>
+      descriptor.kind === "event" && descriptor.iface === "Window" && descriptor.type === "wheel";
+    const rest = apiDescriptors.filter((descriptor) => !isPassedToWindow(descriptor));
+    expect(rest).toHaveLength(apiDescriptors.length - 1);
+    expect(findUncoveredEvents(rest)).toEqual(["Window wheel"]);
+    const wheel = apiDescriptors.filter(isPassedToWindow);
+    const moved = wheel.map((descriptor) => ({
+      ...descriptor,
+      compatKey: "api.Window.wheel_event",
+    }));
+    expect(findUncoveredEvents([...rest, ...moved])).toEqual(["Window wheel"]);
   });
 
   it("rejects an owned key that describes the wrong API", () => {
@@ -40,6 +76,68 @@ describe("descriptor compatibility validation", () => {
     expect(
       checkDescriptors([{ ...urlParse, compatKey: "api.URL.parse_static" }], webFeatures, "api."),
     ).toEqual([]);
+  });
+
+  it.each([
+    ["ReadableStream", "transferable", "transferable-streams"],
+    ["Clipboard", "type_image-png", "async-clipboard"],
+  ])("rejects a member %s.%s that only labels a behavior", (iface, prop, featureId) => {
+    const descriptor = {
+      ...{ featureId, kind: "instanceMember", iface, prop },
+      compatKey: `api.${iface}.${prop}`,
+    };
+    expect(checkDescriptors([descriptor], webFeatures, "api.")).toEqual([
+      { featureId, descriptor, reason: "no-compat-key-match" },
+    ]);
+  });
+
+  it.each([
+    ["Map", "bogus", "map", "javascript.builtins.Map", false],
+    ["Float16Array", "frm", "float16array", "javascript.builtins.Float16Array", false],
+    ["Float16Array", "from", "float16array", "javascript.builtins.Float16Array", true],
+    ["Uint8Array", "from", "array-from", "javascript.builtins.TypedArray.from", true],
+    ["Map", "from", "array-from", "javascript.builtins.TypedArray.from", false],
+  ])("checks the key of %s.%s in %s", (base, prop, featureId, compatKey, valid) => {
+    const descriptor = { featureId, kind: "callStatic", base, prop, compatKey };
+    expect(checkDescriptors([descriptor], webFeatures, "javascript.builtins.")).toHaveLength(
+      valid ? 0 : 1,
+    );
+  });
+
+  it("tells a constructor from its call without arguments", () => {
+    const constructor = {
+      featureId: "typed-arrays",
+      kind: "newIdent",
+      name: "Uint8Array",
+      compatKey: "javascript.builtins.Uint8Array.Uint8Array",
+    };
+    const withoutArguments = {
+      ...constructor,
+      withoutArguments: true,
+      compatKey: `${constructor.compatKey}.constructor_without_parameters`,
+    };
+    const problems = (descriptor: object) =>
+      checkDescriptors([descriptor], webFeatures, "javascript.builtins.");
+    expect(problems(constructor)).toEqual([]);
+    expect(problems(withoutArguments)).toEqual([]);
+    expect(problems({ ...withoutArguments, compatKey: constructor.compatKey })).toHaveLength(1);
+  });
+
+  it("requires the key that names the constructor and the option", () => {
+    const options = builtinDescriptors.filter(({ kind }) => kind === "newWithOptions");
+    const problems = (descriptors: object[]) =>
+      checkDescriptors(descriptors, webFeatures, "javascript.builtins.");
+    expect(problems(options)).toEqual([]);
+    const swapped = options.flatMap((descriptor) =>
+      options
+        .filter(
+          ({ featureId, compatKey }) =>
+            featureId === descriptor.featureId && compatKey !== descriptor.compatKey,
+        )
+        .map(({ compatKey }) => ({ ...descriptor, compatKey })),
+    );
+    expect(swapped.length).toBeGreaterThan(options.length);
+    expect(problems(swapped)).toHaveLength(swapped.length);
   });
 
   it("accepts an explicitly keyed constructor option", () => {

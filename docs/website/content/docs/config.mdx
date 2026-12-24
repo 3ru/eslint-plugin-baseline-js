@@ -15,6 +15,8 @@ They also accept `baseline` as an alias for `available`.
 | `configs.recommended()` | Config object | `js`, `cjs`, `mjs`, `jsx` | `auto` for Web APIs and built-ins |
 | `configs['recommended-ts']()` | Config object | `ts`, `tsx` | `type-aware` for Web APIs and built-ins |
 
+No preset selects `mts` or `cts` files. To check them, set `files` in the object that holds the preset and the parser, as in the `recommended-ts` tab below.
+
 <Callout type="info" title="Choose a starting point">
 Use `recommended` for JavaScript. Choose `recommended-ts` for TypeScript with type information.
 Use `baseline` when you only want the mapped rules.
@@ -47,6 +49,7 @@ export default [
   { plugins: { 'baseline-js': baselineJs } },
   {
     ...baselineJs.configs['recommended-ts']({ available: 'widely' }),
+    files: ['**/*.{ts,tsx,mts,cts}'],
     languageOptions: {
       parser: tsParser, // [!code ++]
       parserOptions: {
@@ -77,6 +80,26 @@ export default [
 </Tab>
 </Tabs>
 
+With ESLint's `defineConfig`, you can name a preset in `extends`. It then uses the default options:
+
+```js title="eslint.config.mjs"
+import { defineConfig } from 'eslint/config';
+import baselineJs from 'eslint-plugin-baseline-js';
+
+export default defineConfig({
+  plugins: { 'baseline-js': baselineJs },
+  extends: ['baseline-js/recommended'], // [!code focus]
+});
+```
+
+The name before the slash is the one that you registered in `plugins`. If you choose another name, extend the preset by name, because every other form refers to `baseline-js`.
+
+To set options, call the preset inside `extends`, for example `baselineJs.configs.recommended({ level: 'warn' })`.
+A `files` key beside `extends` can only narrow a preset. To add `mts` and `cts` files, spread the preset as in the `recommended-ts` tab.
+
+A preset is a function. Write its name as a string in `extends`, or call it wherever you pass it by value.
+TypeScript rejects `defineConfig(baselineJs.configs.recommended)`, which lacks the call. In a config without type checks, ESLint stops with an error on it.
+
 <Callout type="warn" title="A preset does not configure your parser">
 TypeScript needs a TypeScript parser and a project. JSX also needs parser support.
 See [Examples](/docs/examples) for complete project setups.
@@ -92,14 +115,14 @@ Use these options with `baseline-js/use-baseline`.
 | `baseline` | Same as `available` | — | Compatibility alias. `available` takes precedence. |
 | `includeWebApis` | Boolean or an options object | `false` | Enable additional Web API detection. |
 | `includeJsBuiltins` | Boolean or an options object | `false` | Enable additional JavaScript built-in detection. |
-| `ignoreFeatures` | `string[]` | `[]` | Skip feature IDs across all detectors. Supports `/regex/` strings. |
-| `ignoreNodeTypes` | `string[]` | `[]` | Skip reports on matching ESTree node types. Supports `/regex/` strings. |
+| `ignoreFeatures` | `string[]` | `[]` | Skip features by ID or `/regex/`. An entry can also be [the compat key that a report names](#ignore-one-api-or-syntax). |
+| `ignoreNodeTypes` | `string[]` | `[]` | Skip reports that point at a node of a matching type. Supports `/regex/` strings. |
 
 `available: 'widely'` reports features that are not widely available.
 `available: 'newly'` reports features with Limited availability.
 A year reports features that entered Baseline after that year, plus features with Limited availability.
 
-Additional Web API and built-in checks use the matched API member's Baseline status when available. Members grouped under one feature can have different dates or availability: `URL.parse()`, for example, is newer than the URL interface. Feature-level coverage tables describe the group; `only`, `ignore`, and `ignoreFeatures` continue to use feature IDs.
+Additional Web API and built-in checks use the matched API member's Baseline status when available. Members grouped under one feature can have different dates or availability: `URL.parse()`, for example, is newer than the URL interface. Feature-level coverage tables describe the group. The `only` and `ignore` lists take feature IDs, and `ignoreFeatures` also takes the compat key of one member.
 
 These checks use the data bundled with the installed plugin. See [Concepts](/docs/concepts) for the policy and coverage limits.
 
@@ -140,21 +163,24 @@ type Include = boolean | {
 | `false` or omitted | Disable this additional detector. |
 | `true`, `{}`, or `{ preset: 'safe' }` | Enable patterns that do not need type information. |
 | `{ preset: 'auto' }` | Also use type information when the parser provides it. |
-| `{ preset: 'type-aware' }` | Enable checks that need types when the parser provides them. |
+| `{ preset: 'type-aware' }` | Run the same checks as `auto`. |
 
-Without type information, `auto` and `type-aware` skip instance-member and other type-dependent checks. They still run the remaining checks and do not throw an error.
+Without type information, `auto` and `type-aware` skip instance-member and other type-dependent checks. They still run the remaining checks and do not throw an error. Set `useTypes` to `require` if ESLint must fail instead.
 
 The safe checks include global constructors, static members, and selected constructor options. Instance method arguments, such as Canvas context options and WebGL extension names, require type information and `auto` or `type-aware` mode. These checks verify that the method belongs to a standard library interface.
 
 The rule can find an option after a spread of a fixed array literal, as in `new Worker(...["worker.js"], { type: "module" })`. It skips the option if an earlier spread has an unknown length.
 
-For method calls, the rule checks inline options. In strict mode it also follows a local `const` initialized directly with an object literal and used only at that call in the same function or module. The variable must have fixed, noncomputed keys and literal values. The rule skips exported variables and variables in scopes that can use `eval` to change the object.
+For method calls, the rule checks inline options. In strict mode it also follows a local `const` initialized directly with an object literal and used only at that call in the same function or module. The option must have a fixed, noncomputed key. The rule skips exported variables and variables in scopes that can use `eval` to change the object.
 
-The rule recognizes fixed property names in brackets, including template literals without substitutions. For example, `const key = "parse"; URL[key](input)` gets the same check as `URL.parse(input)`. The rule follows a local `const` initialized before the access with a string literal or a template literal without substitutions. The declaration and access must be in the same function or at the top level of the same file. It skips mutable keys and keys captured from another function.
+The rule recognizes fixed property names in brackets, including template literals without substitutions. For example, `const key = "parse"; URL[key](input)` gets the same check as `URL.parse(input)`. The rule follows a local `const` initialized before the access with a string literal or a template literal without substitutions. The declaration and access must be in the same function or at the top level of the same file. It skips mutable keys. A key captured from another function needs type information, and its type must be one or more fixed strings. If the type allows several strings, the rule reports the access only if each of them names a member of the same feature that exceeds your target.
 
 Typed instance checks identify the native interface in TypeScript's standard library, including any replacement library the compiler loads.
-If the library lacks a member, your project or a dependency can declare it on the native interface or an interface that extends it.
-The rule also recognizes intersections with a named or inline type. In JavaScript, these checks can use JSDoc types if the parser provides type information.
+The library must declare the interface, but not the member. The rule reports `visits.getOrInsert()` on a `Map` even if your library is too old to declare that method.
+It skips the members of a value whose interface the library does not declare. TypeScript has no type for the result of a method that the library lacks. With such a library, the rule skips `union()` in `groups.getOrInsert("a", new Set()).union(other)`.
+
+Your project or a dependency can also declare a missing member, on the native interface or on an interface that extends it.
+The rule recognizes intersections with a named or inline type too. In JavaScript, these checks can use JSDoc types if the parser provides type information.
 
 ```ts
 interface ExtraTiming {
@@ -167,10 +193,9 @@ function readReasons(entry: PerformanceNavigationTiming & ExtraTiming) {
 ```
 
 Here the rule checks `notRestoredReasons` against the web-features data for `PerformanceNavigationTiming`. The check still works if TypeScript later adds the member to its standard library.
-For Web API members missing from the library, the rule requires a matching name in the plugin's Web IDL data.
 
 A local interface with the same name as a native one does not qualify. The rule skips class overrides and recognizes common overrides such as `Object.assign(element, { checkVisibility: () => true })`.
-It can still report a custom implementation if you give it a native API type or replace a method in a separate statement.
+It can still report a custom implementation if you give it a native API type or replace a method in another file.
 For example, a custom element can replace `getHTML` when it connects to the document. If its props use `Pick<HTMLElement, "getHTML">`, TypeScript can point to the same declaration before and after the change.
 
 Object spread and `Object.assign` copy only an object's own enumerable properties. A type annotation can still list a method that the copy never received.
@@ -183,7 +208,11 @@ Object.assign({}, element).getHTML?.();
 
 The rule checks the first call. The second one has no method to call because `getHTML` lives on the prototype. If a copy includes an enumerable method, the order of the sources matters. A later method can replace an earlier one.
 
-The rule follows simple local copies. When an object escapes to another function, a method changes through an alias, or the chain gets too long, the rule may fall back to type information. That can produce a false alarm or miss a use.
+An assignment to a method, such as `element.getHTML = render`, replaces the method and is not a use of it. An assignment to an attribute, such as `element.popover = "auto"`, is a use.
+
+A browser protects a read-only attribute such as `navigator.gpu`. In strict code, which includes every module, `navigator.gpu = shim` throws if the browser has the attribute. The code after it runs only in a browser without the attribute, so the rule does not report a later read. In a sloppy script the browser ignores the assignment, and after a `catch` the attribute is still there, so the rule reports a later read.
+
+The rule follows copies and assignments through the variables, functions, and callbacks of the linted file. When it cannot follow the code, for example into another module, it uses the declared type. That can produce a false alarm or miss a use.
 
 Declarations for native iterator helpers must use `IteratorObject` or a type that extends it. `Iterator` and `IterableIterator` also describe custom iterators and do not establish native helper usage.
 
@@ -204,7 +233,24 @@ type Include = boolean | {
 };
 ```
 
-`useTypes` overrides the preset's type setting. `safe` defaults to `off`, `auto` to `auto`, and `type-aware` to `require`.
+`useTypes` overrides the preset's type setting. `safe` defaults to `off`. `auto` and `type-aware` default to `auto`.
+
+| `useTypes` | Checks that need type information |
+| --- | --- |
+| `off` | Skip them. |
+| `auto` | Run them when the parser provides type information. Skip them otherwise. |
+| `require` | Run them. ESLint stops with an error at the first file without type information. |
+
+Use `require` to catch a missing or broken TypeScript setup in CI. Set it in a config object that covers only files in your TypeScript project.
+
+```js title="Require type information"
+rules: {
+  'baseline-js/use-baseline': ['error', {
+    available: 'widely',
+    includeJsBuiltins: { preset: 'type-aware', useTypes: 'require' }, // [!code focus]
+  }],
+}
+```
 
 Type information requires a parser service with a TypeScript program. Selecting a preset alone does not create one.
 
@@ -226,7 +272,7 @@ rules: {
     available: 'widely',
     includeJsBuiltins: {
       preset: 'auto',
-      only: ['iterator-join', 'set-methods'], // [!code focus]
+      only: ['iterator-methods', 'set-methods'], // [!code focus]
     },
   }],
 }
@@ -241,11 +287,38 @@ Use `ignoreFeatures` to suppress a feature across all detectors.
 rules: {
   'baseline-js/use-baseline': ['error', {
     available: 2018,
-    ignoreFeatures: ['nullish-coalescing', '/^optional-/'], // [!code ++]
-    ignoreNodeTypes: ['WithStatement', '/Expression$/'], // [!code ++]
+    ignoreFeatures: ['nullish-coalescing', '/^intl-/'], // [!code ++]
+    ignoreNodeTypes: ['WithStatement'], // [!code ++]
   }],
 }
 ```
+
+`ignoreNodeTypes` matches the type of the node that a report points at. Most types come from ESTree, such as `MemberExpression`. A report on an operator such as `??` or on a trailing comma points at a `Punctuator` token.
+Prefer `ignoreFeatures`, because one node type can carry reports on many features. For example, `/Expression$/` also hides `new Date().getYear()`.
+
+### Ignore one API or syntax
+
+A feature can group many APIs and syntax forms. Optional chaining, for example, belongs to the large feature `object-object`.
+A compat key names a single one, as MDN's [browser-compat-data](https://github.com/mdn/browser-compat-data) does. If a report quotes the status of one key instead of the status of the feature, it names the key:
+
+```text title="ESLint report" noCopy
+'Optional chaining' does not meet your Baseline 2018 target. Its Baseline year is 2020. Compat key: javascript.operators.optional_chaining. Feature ID: object-object.
+```
+
+Copy the key into `ignoreFeatures`, without the period after it. The other checks of the feature stay on:
+
+```js title="Ignore optional chaining"
+rules: {
+  'baseline-js/use-baseline': ['error', {
+    available: 2018,
+    ignoreFeatures: ['javascript.operators.optional_chaining'], // [!code focus]
+  }],
+}
+```
+
+The checks that `includeWebApis` and `includeJsBuiltins` add report one API at a time, and the key of that API works even if the report does not name it. For example, `javascript.builtins.Set.union` allows `union()` and keeps the other methods of `set-methods`. A constructor has a key of its own, such as `api.Request.Request`.
+Some mapped rules cover a whole feature. The rule for `escape-unescape`, for example, has no key for `escape()` alone, so ignore the feature ID.
+Write a key in full. A `/regex/` entry matches feature IDs, not keys.
 
 ## Legacy config (.eslintrc)
 
@@ -256,7 +329,7 @@ Use Flat Config with this package. Its ESM default export does not load correctl
 Move the setup to `eslint.config.mjs` using a preset above.
 </Callout>
 
-[ESLint 10 also removes legacy config support](https://eslint.org/docs/latest/use/migrate-to-10.0.0#old-config-format-no-longer-supported).
+[ESLint 10 also removes legacy config support](https://eslint.org/docs/latest/use/migrate-to-10.0.0#-old-config-format-no-longer-supported).
 See [Examples](/docs/examples) for supported Flat Config setups.
 
 ## Use with oxlint
@@ -281,16 +354,16 @@ Load the package as an [oxlint JavaScript plugin](https://oxc.rs/docs/guide/usag
 
 <Callout type="warn" title="Type information is required for some checks">
 The plugin's instance-member checks need TypeScript parser services. The oxlint integration does not provide them.
-This skips checks such as `Set.prototype.difference()` and `Iterator.prototype.join()`. Use ESLint with a configured TypeScript parser for these checks.
+This skips checks such as `Set.prototype.difference()` and `Iterator.prototype.map()`. Use ESLint with a configured TypeScript parser for these checks.
 </Callout>
 
 See [oxlint](/docs/oxlint) for setup details and the [FAQ](/docs/meta/faq) for detection limits.
 
 ## Messages
 
-The highlighted line shows the reported usage. Messages name the API or feature, your configured Baseline target, and the reason it does not meet that target. Each message ends with a `Feature ID` for use in `ignoreFeatures`.
+The highlighted line shows the reported usage. Messages name the API or feature, your configured Baseline target, and the reason it does not meet that target. Each message ends with a `Feature ID` for use in `ignoreFeatures`. A `Compat key` before it names the [one API or syntax](#ignore-one-api-or-syntax) that the status belongs to.
 
-Static APIs use canonical paths such as `'Object.groupBy'`. Additional instance-member checks use descriptions such as `The 'union' member of Set instances`. These members can be methods or properties.
+Static APIs use canonical paths such as `'Object.groupBy'`. Additional instance-member checks use descriptions such as `The 'union' member of Set instances`. These members can be methods or properties. If the key can name several members, as in `element[key]` with the type `"showPopover" | "hidePopover"`, the description is `A member of HTMLElement instances`.
 
 In call patterns, `...` marks unspecified values and `|` separates alternatives.
 
@@ -364,11 +437,13 @@ These rules are also exported directly. When enabled directly, they report match
 
 | Rule | Checks |
 | --- | --- |
-| `baseline-js/no-atomics-pause` | `Atomics.pause` calls and member access. |
-| `baseline-js/no-bigint64array` | `BigInt64Array` and `BigUint64Array` construction, calls, and member access. |
+| `baseline-js/no-atomics-pause` | Each read of `Atomics.pause`, called or not. |
+| `baseline-js/no-bigint64array` | Each read of `BigInt64Array` and `BigUint64Array`. |
 | `baseline-js/no-function-caller-arguments` | Non-computed `.caller` and `.arguments` access on known function objects. |
-| `baseline-js/no-math-sum-precise` | `Math.sumPrecise` calls and member access. |
-| `baseline-js/no-temporal` | Direct `Temporal` member access and construction. |
+| `baseline-js/no-math-sum-precise` | Each read of `Math.sumPrecise`, called or not. |
+| `baseline-js/no-temporal` | Each read of `Temporal`. |
 
-The global-based rules check for shadowed globals and support `window` and `globalThis` prefixes. They do not follow aliases.
+The four rules for globals check for shadowed globals and support `window` and `globalThis` prefixes. A `typeof` check of the global or the member itself has no report.
+They follow a `const` to a member, as in `const M = Math; M.sumPrecise(values)`. An alias of the global itself, as in `const { PlainDate } = Temporal`, has one report, where the code reads `Temporal`.
+If the file can replace the global, for example with a polyfill, only `Temporal.Now`, `new Temporal.PlainDate()` and the like keep a report, and only while the browser's version can still be there. An alias, a key such as `Temporal[name]` and a cast have none.
 `no-function-caller-arguments` recognizes function expressions, function declarations and function initializers without reassignment, and unshadowed `Function.prototype`. It skips unknown receivers, parameters, imports, aliases, and reassigned bindings.

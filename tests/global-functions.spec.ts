@@ -89,4 +89,22 @@ describe("global function detection (callGlobal)", () => {
       ],
     });
   });
+
+  it("names the global behind an alias that has the name of another global", () => {
+    const policy = reportingPolicyFor("structured-clone", "queuemicrotask");
+    const options = [{ available: policy, includeWebApis: safe }];
+    tester.run("baseline-js/use-baseline (alias)", rule, {
+      valid: [
+        { code: "const queueMicrotask = (value) => value; queueMicrotask({ a: 1 });", options },
+        { code: "function run(queueMicrotask) { queueMicrotask({ a: 1 }); }", options },
+      ],
+      invalid: [
+        {
+          code: "const queueMicrotask = structuredClone; queueMicrotask({ a: 1 });",
+          options,
+          errors: [{ message: yearPolicyMessage("structured-clone", policy, "'structuredClone'") }],
+        },
+      ],
+    });
+  });
 });

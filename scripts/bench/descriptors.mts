@@ -1,6 +1,7 @@
-/** The plugin's generated data, read as text so src stays out of the bench type check. */
+/** The plugin's data, read as text or by path so src stays out of the bench type check. */
 import { readdirSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
+import { pathToFileURL } from "node:url";
 import { z } from "zod";
 import type { GeneratedDescriptor } from "../../src/baseline/types.ts";
 import { compareText, type Parser, parseJson, ROOT, sha256, sha256File } from "./lib.mts";
@@ -10,7 +11,6 @@ import type {
   FeatureMap,
   ListenerBuckets,
   OracleRuleOptions,
-  SyntaxMappingIds,
   TimingRuleOptions,
 } from "./types.mts";
 
@@ -18,11 +18,15 @@ export type { BenchDescriptor } from "./types.mts";
 
 const DATA_DIR = join(ROOT, "src", "baseline", "data");
 const SYNTAX_MAPPING = join(ROOT, "src", "baseline", "mapping", "syntax.ts");
+const { default: syntaxMapping }: { default: Readonly<Record<string, unknown>> } = await import(
+  pathToFileURL(SYNTAX_MAPPING).href
+);
 
 const ObjectArgSchema = z.strictObject({
   index: z.number(),
   hasKeys: z.array(z.string()).exactOptional(),
   knownDefinedKeys: z.array(z.string()).exactOptional(),
+  nameKeys: z.array(z.string()).exactOptional(),
   keyValues: z
     .array(z.strictObject({ key: z.string(), values: z.array(z.string()).exactOptional() }))
     .exactOptional(),
@@ -32,12 +36,27 @@ const ObjectArgSchema = z.strictObject({
 const common = {
   featureId: z.string(),
   compatKey: z.string(),
-  typedOnly: z.boolean().exactOptional(),
+};
+
+const receiver = {
+  ...common,
+  iface: z.string(),
+  globals: z.tuple([z.string()], z.string()).exactOptional(),
+};
+
+const property = {
+  write: z.literal(["sets", "keeps"]).exactOptional(),
+  fixed: z.literal(true).exactOptional(),
 };
 
 // Strict, with no catch-all kind: the rule throws on data it does not know, so must the bench.
 const DescriptorSchema = z.discriminatedUnion("kind", [
-  z.strictObject({ ...common, kind: z.literal("newIdent"), name: z.string() }),
+  z.strictObject({
+    ...common,
+    kind: z.literal("newIdent"),
+    name: z.string(),
+    withoutArguments: z.literal(true).exactOptional(),
+  }),
   z.strictObject({ ...common, kind: z.literal("newMember"), base: z.string(), prop: z.string() }),
   z.strictObject({ ...common, kind: z.literal("callStatic"), base: z.string(), prop: z.string() }),
   z.strictObject({ ...common, kind: z.literal("callGlobal"), name: z.string() }),
@@ -46,21 +65,25 @@ const DescriptorSchema = z.discriminatedUnion("kind", [
     kind: z.literal("staticMember"),
     base: z.string(),
     prop: z.string(),
+    ...property,
   }),
-  z.strictObject({ ...common, kind: z.literal("member"), base: z.string(), prop: z.string() }),
   z.strictObject({
     ...common,
-    kind: z.literal("instanceMember"),
-    iface: z.string(),
+    kind: z.literal("member"),
+    base: z.string(),
     prop: z.string(),
-    requiresLibraryDeclaration: z.literal(true).exactOptional(),
-    ownProperty: z.literal(true).exactOptional(),
+    ...property,
   }),
   z.strictObject({
-    ...common,
+    ...receiver,
+    kind: z.literal("instanceMember"),
+    prop: z.string(),
+    ownProperty: z.literal(true).exactOptional(),
+    ...property,
+  }),
+  z.strictObject({
+    ...receiver,
     kind: z.literal("callMemberWithArgs"),
-    iface: z.string(),
-    typedOnly: z.literal(true),
     prop: z.string(),
     stringArg: z.strictObject({ index: z.number(), values: z.array(z.string()) }).exactOptional(),
     objectArg: ObjectArgSchema.exactOptional(),
@@ -71,7 +94,9 @@ const DescriptorSchema = z.discriminatedUnion("kind", [
     kind: z.literal("newWithOptions"),
     name: z.string(),
     objectArg: ObjectArgSchema,
+    typedOnly: z.literal(true).exactOptional(),
   }),
+  z.strictObject({ ...receiver, kind: z.literal("event"), type: z.string() }),
 ]) satisfies z.ZodType<GeneratedDescriptor>;
 
 const DescriptorsSchema = z.array(DescriptorSchema);
@@ -125,35 +150,16 @@ export function loadFeatures(): FeatureMap {
   };
 }
 
-export function syntaxMappingIds(): SyntaxMappingIds {
-  const ids: SyntaxMappingIds = { all: [], syntax: [], meta: [] };
-
-  // Each two-space-indented line opens an entry, so one the pattern cannot read fails loudly.
-  const entries = readFileSync(SYNTAX_MAPPING, "utf8")
-    .split(/^(?= {2}[^\s/}])/m)
-    .slice(1);
-
-  for (const entry of entries) {
-    const match =
-      /^ {2}(?:"([a-z0-9-]+)"|([a-z][a-z0-9]*)): \{[\s\S]*?\bkind: "(syntax|meta)"/.exec(entry);
-
-    const id = match?.[1] ?? match?.[2];
-    const kind = match?.[3];
-
-    if (id === undefined || (kind !== "syntax" && kind !== "meta")) {
-      throw new Error(`syntax.ts: unexpected mapping entry ${entry.split("\n", 1).join("")}`);
-    }
-
-    ids.all.push(id);
-    ids[kind].push(id);
-  }
-
-  if (ids.all.length === 0) throw new Error("syntax.ts: no mapping entries found");
-
-  return ids;
+/** The features that a syntax delegate can report. */
+export function syntaxMappingIds(): string[] {
+  return Object.keys(syntaxMapping);
 }
 
-/** Keyed exactly as src/rules/feature-usage/builder.ts keys its listeners. */
+/**
+ * The names that a call, a construction or a member can match, which decide the class of a name.
+ * An event counts as a call of `addEventListener`. A member of a global counts once, although the
+ * rule can also find it by type.
+ */
 export function listenerBuckets(list: readonly BenchDescriptor[]): ListenerBuckets {
   const buckets: ListenerBuckets = {
     calls: new Map(),
@@ -173,7 +179,7 @@ export function listenerBuckets(list: readonly BenchDescriptor[]): ListenerBucke
     switch (d.kind) {
       case "newIdent":
       case "newWithOptions":
-        add(buckets.constructions, d.name, d);
+        add(buckets.constructions, d.name.slice(d.name.lastIndexOf(".") + 1), d);
         break;
       case "newMember":
         add(buckets.constructions, d.prop, d);
@@ -191,6 +197,10 @@ export function listenerBuckets(list: readonly BenchDescriptor[]): ListenerBucke
         break;
       case "instanceMember":
         add(buckets.typedMembers, d.prop, d);
+        if (d.globals) add(buckets.members, d.prop, d);
+        break;
+      case "event":
+        add(buckets.calls, "addEventListener", d);
         break;
       default:
         throw new Error(`unsupported descriptor ${JSON.stringify(d satisfies never)}`);
@@ -205,17 +215,26 @@ export function globalBaseNames(list: readonly BenchDescriptor[]): Set<string> {
   const names = new Set(["window", "globalThis", "self"]);
 
   for (const d of list) {
-    if ("base" in d) names.add(d.base);
+    if ("base" in d) names.add(globalRoot(d.base));
+
+    if ("globals" in d) {
+      for (const path of d.globals ?? []) names.add(globalRoot(path));
+    }
 
     if (d.kind === "callGlobal" || d.kind === "newIdent" || d.kind === "newWithOptions") {
-      names.add(d.name);
+      names.add(globalRoot(d.name));
     }
   }
 
   return names;
 }
 
-/** What adopters run: the options of `recommendedConfig()` in src/configs/baseline.ts. */
+/** `Intl` for `Intl.NumberFormat`. */
+export function globalRoot(path: string): string {
+  return path.split(".", 1).join("");
+}
+
+/** What adopters run: the rule options of the `recommended` preset in src/configs/baseline.ts. */
 export function timingRuleOptions(): TimingRuleOptions {
   return {
     available: "widely",
@@ -227,7 +246,7 @@ export function timingRuleOptions(): TimingRuleOptions {
 /** Every descriptor reports (nothing was Baseline in 1900) and every syntax.ts key is ignored. */
 export function oracleRuleOptions(): OracleRuleOptions {
   // One regex: the timed create() tests each pattern against each descriptor. Keys are [a-z0-9-].
-  const pattern = `/^(?:${syntaxMappingIds().all.join("|")})$/`;
+  const pattern = `/^(?:${syntaxMappingIds().join("|")})$/`;
 
   return { ...timingRuleOptions(), available: 1900, ignoreFeatures: [pattern] };
 }

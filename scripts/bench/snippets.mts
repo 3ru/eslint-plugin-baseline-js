@@ -10,6 +10,7 @@ import { countNodes, parseSource } from "./ast.mts";
 import { option, parseCli } from "./cli.mts";
 import {
   dataFingerprint,
+  globalRoot,
   loadDescriptors,
   loadFeatures,
   oracleRuleOptions,
@@ -78,7 +79,7 @@ type Pass = "js" | "ts" | "type-aware";
 /** Descriptors the expected-report pass can see: a dated Baseline status and no syntax delegate. */
 function eligible(descriptors: readonly BenchDescriptor[]): BenchDescriptor[] {
   const features = loadFeatures();
-  const mapped = new Set(syntaxMappingIds().all);
+  const mapped = new Set(syntaxMappingIds());
   let undated = 0;
 
   const kept = descriptors.filter((d) => {
@@ -106,16 +107,13 @@ function eligible(descriptors: readonly BenchDescriptor[]): BenchDescriptor[] {
 
 function renderObject(
   objectArg: NonNullable<Extract<BenchDescriptor, { kind: "newWithOptions" }>["objectArg"]>,
-): string | null {
+): string {
   const properties = [...(objectArg.hasKeys ?? []), ...(objectArg.knownDefinedKeys ?? [])].map(
     (key) => `${JSON.stringify(key)}: 0`,
   );
 
   for (const { key, values } of objectArg.keyValues ?? []) {
-    const value = values?.[0];
-
-    if (value === undefined) return null;
-    properties.push(`${JSON.stringify(key)}: ${JSON.stringify(value)}`);
+    properties.push(`${JSON.stringify(key)}: ${JSON.stringify(values?.[0] ?? 0)}`);
   }
 
   return `{ ${properties.join(", ")} }`;
@@ -134,26 +132,31 @@ function untypedCandidate(d: BenchDescriptor): Candidate | null {
     case "callGlobal":
       return of(d.kind, `${d.name}(0);`, [d.name]);
     case "newIdent":
-      return of(d.kind, `new ${d.name}(0);`, [d.name]);
+      return of(d.kind, `new ${d.name}(${d.withoutArguments ? "" : "0"});`, [d.name]);
     case "member":
     case "staticMember":
       // generator.mts parses this form (MEMBER_SNIPPET).
       return of(d.kind, `void ${d.base}.${d.prop};`, [d.base]);
     case "callStatic":
-      return of(d.kind, `${d.base}.${d.prop}(0);`, [d.base]);
+      return of(d.kind, `${d.base}.${d.prop}(0);`, [globalRoot(d.base)]);
     case "newMember":
       return of(d.kind, `new ${d.base}.${d.prop}(0);`, [d.base]);
     case "newWithOptions": {
+      if (d.typedOnly) return null;
       const parts = Array.from({ length: d.objectArg.index + 1 }, () => "0");
-      const object = renderObject(d.objectArg);
+      parts[d.objectArg.index] = renderObject(d.objectArg);
 
-      if (object === null) return null;
-      parts[d.objectArg.index] = object;
-
-      return of(d.kind, `new ${d.name}(${parts.join(", ")});`, [d.name]);
+      return of(d.kind, `new ${d.name}(${parts.join(", ")});`, [globalRoot(d.name)]);
     }
 
-    case "instanceMember":
+    case "instanceMember": {
+      const path = d.globals?.find((global) => !global.includes("."));
+
+      return path ? of("member", `void ${path}.${d.prop};`, [path]) : null;
+    }
+
+    // A listener call would report `addEventListener` too, and a snippet reports exactly once.
+    case "event":
     case "callMemberWithArgs":
       return null;
     default:
@@ -175,7 +178,6 @@ function untypedCandidates(descriptors: readonly BenchDescriptor[]): Candidate[]
   const byCode = new Map<string, Candidate>();
 
   for (const d of descriptors) {
-    if (d.typedOnly) continue;
     const candidate = untypedCandidate(d);
 
     if (candidate === null || byCode.has(candidate.code)) continue;

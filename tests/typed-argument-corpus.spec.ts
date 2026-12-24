@@ -24,6 +24,7 @@ function callFor(
     const entries = [
       ...(descriptor.objectArg.hasKeys ?? []).map((key) => [key, true]),
       ...(descriptor.objectArg.knownDefinedKeys ?? []).map((key) => [key, 16]),
+      ...(descriptor.objectArg.nameKeys ?? []).map((key) => [key, "x-y"]),
       ...(descriptor.objectArg.keyValues ?? []).map(({ key, values }) => [
         key,
         values?.[0] ?? true,
@@ -48,7 +49,7 @@ function callFor(
   const callee = member(base, descriptor.prop, !!descriptor.viaCall);
   return `${callee}${form === "optional" || form === "parenthesized" ? "?." : ""}(${Array.from(
     { length: args.length },
-    (_, index) => args[index] ?? "null",
+    (_, index) => args[index] ?? "null!",
   ).join(", ")});`;
 }
 
@@ -58,7 +59,7 @@ describe("typed argument descriptor corpus", () => {
     async (native) => {
       expect(descriptors.length).toBeGreaterThan(0);
       const lines = [
-        "var custom = { getContext(_mode: string, _options: object) {}, getExtension(_name: string) {}, getSupportedExtensions(): string[] { return []; } };",
+        "var custom = { getContext(_mode: string, _options: object) {}, getExtension(_name: string) {}, getSupportedExtensions(): string[] { return []; }, define(..._args: unknown[]) {}, createElement(..._args: unknown[]) {}, createElementNS(..._args: unknown[]) {} };",
       ];
       const expected: Array<{ line: number; featureId: string }> = [];
       for (const [index, descriptor] of descriptors.entries()) {
@@ -73,6 +74,7 @@ describe("typed argument descriptor corpus", () => {
       const messages = await lintTypedSource(lines.join("\n"), {
         available: reportingPolicyFor(...features),
         includeWebApis: { preset: "type-aware", only: features },
+        ignoreFeatures: ["functions", "object-object"],
       });
       expect(
         messages.map((message) => ({
@@ -115,6 +117,7 @@ it("[canvas-2d-color-management] checks a local options object used only at the 
     messages.map(({ line, message }) => [line, message.match(/Feature ID: ([\w-]+)\./)?.[1]]),
   ).toEqual([
     [4, feature],
+    [14, feature],
     [19, feature],
   ]);
 });

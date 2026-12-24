@@ -75,7 +75,7 @@ yarn add -D eslint eslint-plugin-baseline-js typescript@^6 @typescript-eslint/pa
 bun add -D eslint eslint-plugin-baseline-js typescript@^6 @typescript-eslint/parser
 ```
 
-The TypeScript preset targets `ts` and `tsx` files. Configure the parser in the same config object.
+The TypeScript preset targets `ts` and `tsx` files. The `files` line adds `mts` and `cts`. Configure the parser in the same config object.
 
 ```js title="eslint.config.mjs"
 import tsParser from '@typescript-eslint/parser'; // [!code ++]
@@ -85,6 +85,7 @@ export default [
   { plugins: { 'baseline-js': baselineJs } },
   {
     ...baselineJs.configs['recommended-ts']({ available: 'widely' }),
+    files: ['**/*.{ts,tsx,mts,cts}'],
     languageOptions: {
       parser: tsParser, // [!code ++]
       parserOptions: {
@@ -99,8 +100,8 @@ export default [
 <details>
 <summary>Set up a tsconfig.json for these checks</summary>
 
-Your `tsconfig.json` must include the files you lint.
-TypeScript needs declarations for the APIs you use. Your project or a dependency can [add missing members](/docs/config#feature-detection) to a standard interface.
+Your `tsconfig.json` must include the files you lint. A folder name such as `src` covers all four TypeScript extensions.
+The `lib` setting loads the interfaces that identify a native value. The rule also reports [members that this library is too old to declare](/docs/config#feature-detection), although TypeScript itself prints an error for them.
 
 For example, a browser project using Iterator helpers can include `DOM` and `ESNext` declarations:
 
@@ -113,30 +114,30 @@ For example, a browser project using Iterator helpers can include `DOM` and `ESN
     "strict": true,
     "noEmit": true
   },
-  "include": ["src/**/*.ts", "src/**/*.tsx"]
+  "include": ["src"]
 }
 ```
 
 TypeScript declarations do not add browser support or polyfills.
-Without type information, the plugin skips instance-member checks such as `Set.prototype.difference()` and `Iterator.prototype.join()`.
+Without type information, the plugin skips instance-member checks such as `Set.prototype.difference()` and `Iterator.prototype.map()`.
 
 </details>
 
 Try an instance method that needs type information:
 
 ```ts title="src/example.ts"
-const left = new Set([1, 2]);
-left.difference(new Set([2])); // [!code error]
+const visits = new Map<string, number>();
+visits.getOrInsert('/home', 0); // [!code error]
 ```
 
 With `available: 'widely'`, the bundled data produces this report:
 
 ```text title="ESLint report" noCopy
-The 'difference' member of Set instances does not meet your Baseline Widely available target. It is Baseline Newly available. Feature ID: set-methods.
+The 'getOrInsert' member of Map instances does not meet your Baseline Widely available target. It is Baseline Newly available. Feature ID: getorinsert.
 ```
 
 <Callout type="warn" title="No report on an instance method?">
-Check the parser project and the receiver's type. A missing declaration or a value typed as `any` can hide a check.
+Check the parser project and the receiver's type. A value typed as `any` hides a check, and so does an interface that your `lib` setting does not load.
 See the [FAQ](/docs/meta/faq#why-is-an-api-not-reported) for the full checklist.
 </Callout>
 
@@ -154,6 +155,7 @@ export default [
   baselineJs.configs.recommended({ available: 'widely' }), // [!code ++]
   {
     ...baselineJs.configs['recommended-ts']({ available: 'widely' }),
+    files: ['**/*.{ts,tsx,mts,cts}'],
     languageOptions: {
       parser: tsParser, // [!code ++]
       parserOptions: {
@@ -169,7 +171,7 @@ export default [
 
 This setup reports detected features that entered Baseline after 2020. It also reports features with Limited availability.
 
-`ignoreFeatures` applies to every detector. The `only` filter limits additional built-in checks to exact feature IDs.
+`ignoreFeatures` applies to every detector. The `only` filter limits additional Web API checks to exact feature IDs.
 
 ```js title="eslint.config.mjs"
 import baselineJs from 'eslint-plugin-baseline-js';
@@ -181,12 +183,12 @@ export default [
     rules: {
       'baseline-js/use-baseline': ['error', {
         available: 2020, // [!code focus]
-        ignoreFeatures: ['nullish-coalescing', '/^optional-/'], // [!code focus]
-        includeWebApis: { preset: 'safe' },
-        includeJsBuiltins: {
+        ignoreFeatures: ['promise-withresolvers', '/^intl-/'], // [!code focus]
+        includeWebApis: {
           preset: 'safe',
-          only: ['array-group'], // [!code focus]
+          only: ['structured-clone'], // [!code focus]
         },
+        includeJsBuiltins: { preset: 'safe' },
       }],
     },
   },
@@ -362,7 +364,7 @@ These reports can change when a plugin updates its feature data.
 
 Use the Flat Config examples above with ESLint 9 or 10.
 ESLint 9's legacy `.eslintrc` plugin loader does not load this package's rule exports correctly.
-[ESLint 10 removes legacy config support](https://eslint.org/docs/latest/use/migrate-to-10.0.0#old-config-format-no-longer-supported).
+[ESLint 10 removes legacy config support](https://eslint.org/docs/latest/use/migrate-to-10.0.0#-old-config-format-no-longer-supported).
 
 ## oxlint
 

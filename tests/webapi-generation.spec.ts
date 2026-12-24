@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-import descriptors from "../src/baseline/data/descriptors.api";
 import { lintWithBaseline, reportingPolicyFor } from "./helpers";
 import { reportingPolicyForCompat } from "./utils/policy";
 
@@ -101,14 +100,26 @@ describe("Web API generation: audited global operations", () => {
     });
   }
 
-  it("keeps Window attributes and event compatibility labels out of callGlobal", () => {
-    for (const name of ["cookieStore", "navigation", "devicePixelRatio", "beforeunload_event"]) {
-      expect(
-        descriptors.some(
-          (descriptor) => descriptor.kind === "callGlobal" && descriptor.name === name,
-        ),
-      ).toBe(false);
-    }
+  it.each([
+    ["cookie-store", "cookieStore();"],
+    ["navigation", "navigation();"],
+    ["indexeddb", "indexedDB();"],
+    ["install", "HTMLInstallElement();"],
+    ["beforeunload", "window.beforeunload_event;"],
+    ["messageerror", "self.messageerror_event = null;"],
+  ])("[%s] ignores a name that is not a function or a property: %s", async (featureId, code) => {
+    expect(await lint(code, featureId)).toEqual([]);
+  });
+
+  it.each([
+    ["is-secure-context", "api.isSecureContext", "window.isSecureContext;"],
+    ["indexeddb", "api.indexedDB", "self.indexedDB.open('store');"],
+    ["trusted-types", "api.trustedTypes", "globalThis['trustedTypes']?.createPolicy('p', {});"],
+  ])("[%s] reports a global that windows and workers share: %s", async (featureId, key, code) => {
+    const messages = await lint(code, featureId, "safe", key);
+    expect(messages).toHaveLength(1);
+    expect(messages[0]).toContain(`Feature ID: ${featureId}.`);
+    expect(await lint(`function f(window, self, globalThis) { ${code} }`, featureId)).toEqual([]);
   });
 });
 

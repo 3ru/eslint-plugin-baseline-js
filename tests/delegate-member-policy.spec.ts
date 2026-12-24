@@ -74,7 +74,7 @@ describe("delegate ownership with controlled member statuses", () => {
     await expect(
       lintWithBaseline("Proxy.revocable({}, {});", available, {}, include),
     ).resolves.toEqual([
-      `'Proxy.revocable' does not meet your Baseline ${available} target. Its Baseline year is 2030. Feature ID: proxy-reflect.`,
+      `'Proxy.revocable' does not meet your Baseline ${available} target. Its Baseline year is 2030. Compat key: fixture.recent. Feature ID: proxy-reflect.`,
     ]);
   });
 
@@ -82,7 +82,7 @@ describe("delegate ownership with controlled member statuses", () => {
     await expect(
       lintWithBaseline("Reflect.has({}, 'key');", "widely", {}, include),
     ).resolves.toEqual([
-      "'Reflect.has' does not meet your Baseline Widely available target. Its Baseline status is unknown. Feature ID: proxy-reflect.",
+      "'Reflect.has' does not meet your Baseline Widely available target. Its Baseline status is unknown. Compat key: fixture.unknown. Feature ID: proxy-reflect.",
     ]);
     await expect(
       lintWithBaseline("Reflect.has({}, 'key');", "newly", {}, include),
@@ -91,7 +91,7 @@ describe("delegate ownership with controlled member statuses", () => {
 
   it("reports a known year when the exact status flag is unknown", async () => {
     await expect(lintWithBaseline("Reflect.ownKeys({});", 2029, {}, include)).resolves.toEqual([
-      "'Reflect.ownKeys' does not meet your Baseline 2029 target. Its Baseline year is 2030. Feature ID: proxy-reflect.",
+      "'Reflect.ownKeys' does not meet your Baseline 2029 target. Its Baseline year is 2030. Compat key: fixture.datedUnknown. Feature ID: proxy-reflect.",
     ]);
     await expect(lintWithBaseline("Reflect.ownKeys({});", 2030, {}, include)).resolves.toEqual([]);
   });
@@ -100,7 +100,7 @@ describe("delegate ownership with controlled member statuses", () => {
     await expect(
       lintWithBaseline("Reflect.deleteProperty({}, 'key');", 2029, {}, include),
     ).resolves.toEqual([
-      "'Reflect.deleteProperty' does not meet your Baseline 2029 target. Its Baseline year is ≤2030. Feature ID: proxy-reflect.",
+      "'Reflect.deleteProperty' does not meet your Baseline 2029 target. Its Baseline year is ≤2030. Compat key: fixture.upperBound. Feature ID: proxy-reflect.",
     ]);
     await expect(
       lintWithBaseline("Reflect.deleteProperty({}, 'key');", 2030, {}, include),

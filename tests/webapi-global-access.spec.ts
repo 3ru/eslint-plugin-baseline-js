@@ -15,6 +15,7 @@ async function messages(
     {
       includeWebApis: { preset: "safe", only: [featureId] },
       includeJsBuiltins: false,
+      ignoreFeatures: ["object-object"],
     },
   );
 }
@@ -191,9 +192,167 @@ describe("Web API global access forms", () => {
     expect(await messages(code, featureId)).toEqual([]);
   });
 
+  it.each([
+    ["window.navigation = shim;", "navigation"],
+    ["window.navigation = shim; window.navigation;", "navigation"],
+    ["({ a: window.navigation } = shims); window.navigation;", "navigation"],
+    ["(window.navigation) = shim; window.navigation;", "navigation"],
+    ["(structuredClone) = clone; structuredClone({});", "structured-clone"],
+    ["[structuredClone] = [clone]; structuredClone({});", "structured-clone"],
+    ["for (window.navigation of shims) window.navigation;", "navigation"],
+    ["for (window.navigation in shims) window.navigation;", "navigation"],
+    [
+      "({ structuredClone } = { structuredClone: clone }); structuredClone({});",
+      "structured-clone",
+    ],
+    ["({ structuredClone = clone } = {}); structuredClone({});", "structured-clone"],
+    ["globalThis.structuredClone = clone; structuredClone({});", "structured-clone"],
+    [
+      "Object.assign(globalThis, { structuredClone: (x) => x }); structuredClone({});",
+      "structured-clone",
+    ],
+    ["AbortSignal.any = any; AbortSignal.any([]);", "abortsignal-any"],
+  ])("ignores a global that the file replaces: %s", async (code, featureId) => {
+    expect(await messages(code, featureId)).toEqual([]);
+  });
+
+  it.each([
+    ["window.navigation; window.navigation = shim;", "navigation"],
+    ["app.navigation = null; window.navigation;", "navigation"],
+    ["[app.navigation] = [null]; window.navigation;", "navigation"],
+    ["if (app.navigation) { (window.navigation); }", "navigation"],
+    ["({ app = structuredClone } = {}); structuredClone({});", "structured-clone"],
+    ["/* global structuredClone */ structuredClone({});", "structured-clone"],
+    [
+      "if (typeof structuredClone !== 'function') globalThis.structuredClone = clone; structuredClone({});",
+      "structured-clone",
+    ],
+    ["globalThis.structuredClone ??= clone; structuredClone({});", "structured-clone"],
+    [
+      "globalThis.structuredClone = globalThis.structuredClone || clone; structuredClone({});",
+      "structured-clone",
+    ],
+  ])("reports a global that can still be the browser's: %s", async (code, featureId) => {
+    expect(await messages(code, featureId)).toHaveLength(1);
+  });
+
+  it("follows a path of any length to a global", async () => {
+    const length = 8000;
+    const patterns = Array.from({ length }, (_, i) => `const { window: w${i + 1} } = w${i};`);
+    const program = (start: string) =>
+      `const w0 = ${start}; ${patterns.join("")} w${length}.structuredClone({});`;
+    expect(await messages(program("window"), "structured-clone")).toHaveLength(1);
+    expect(await messages(program("shims"), "structured-clone")).toEqual([]);
+  });
+
+  /** The `with` statement has a report of its own. */
+  async function reportsIn(code: string, featureId: string) {
+    const all = await messages(code, featureId, "script");
+    return all.filter((message) => message.endsWith(`Feature ID: ${featureId}.`));
+  }
+
+  it.each([
+    "with ({}) structuredClone({});",
+    "with ({ clone: 1, 'copy': 2, 3: 4, [`text`]: 5 }) structuredClone({});",
+    "with ([1]) structuredClone({});",
+    "with (Math) structuredClone({});",
+    "with (new Date()) structuredClone({});",
+    "with (window.self) structuredClone({});",
+    "with (settings) structuredClone({});",
+    "const box = { clone: 1 }; with (box) structuredClone({});",
+    "with ({ structuredClone }) structuredClone({});",
+    "with ({ structuredClone: clone }) with (window) structuredClone({});",
+    "with ({ structuredClone: clone }) {} with (settings) structuredClone({});",
+    "const mock = { structuredClone: clone }; with (document) structuredClone({});",
+    "const mock = {}; mock.structuredClone = clone; with (document) structuredClone({});",
+    "Math.structuredClone = clone; with (document) structuredClone({});",
+    "class Mock { structuredClone() {} } const box = {}; with (box) structuredClone({});",
+    "with (document) structuredClone({}); window.structuredClone = clone;",
+    "with ({ structuredClone: 1 }) structuredClone = clone; structuredClone({});",
+    "with (settings) structuredClone = clone; structuredClone({});",
+    "Object.prototype.structuredClone = clone; with ({}) structuredClone = clone; structuredClone({});",
+  ])("reports a global that no object of a with statement hides: %s", async (code) => {
+    expect(await reportsIn(code, "structured-clone")).toHaveLength(1);
+  });
+
+  it.each([
+    "with ({ structuredClone: clone }) structuredClone({});",
+    "with ({ 'structuredClone': clone }) structuredClone({});",
+    "with ({ get [`structuredClone`]() { return clone; } }) structuredClone({});",
+    "const key = 'structuredClone'; with ({ [key]: clone }) structuredClone({});",
+    "const mock = { structuredClone: clone }; with (mock) structuredClone({});",
+    "const mock = { structuredClone: clone }; with ({ ...mock }) structuredClone({});",
+    "const mock = { structuredClone: clone }; with ({ __proto__: mock }) structuredClone({});",
+    "const mock = { structuredClone: clone }; with (Object.create(mock)) structuredClone({});",
+    "const mock = {}; mock.structuredClone = clone; with (mock) structuredClone({});",
+    "const mock = {}, key = 'structuredClone'; mock[key] = clone; with (mock) structuredClone({});",
+    "class Mock { structuredClone() {} } with (new Mock()) structuredClone({});",
+    "function run(box) { with (box) structuredClone({}); } run({ structuredClone: clone });",
+    "document.structuredClone = clone; with (document) structuredClone({});",
+    "Object.assign(document, { structuredClone: clone }); with (document) structuredClone({});",
+    "with (new Proxy({}, { has: () => true })) structuredClone({});",
+    "const window = { structuredClone: clone }; with (window) structuredClone({});",
+    "with ({ window: { structuredClone: clone } }) with (window) structuredClone({});",
+    "with ({}) structuredClone = clone; structuredClone({});",
+    "window.structuredClone = clone; with (window) structuredClone({});",
+    "Object.prototype.structuredClone = clone; with ({}) structuredClone({});",
+  ])("ignores a name that the object of a with statement gives: %s", async (code) => {
+    expect(await reportsIn(code, "structured-clone")).toEqual([]);
+  });
+
+  it("asks the object of a with statement for the names of delegated checks too", async () => {
+    const use = "Temporal.Now.instant();";
+    expect(await reportsIn(`with (Math) ${use}`, "temporal")).toHaveLength(1);
+    expect(
+      await reportsIn(`const own = { Temporal: fake }; with (own) ${use}`, "temporal"),
+    ).toEqual([]);
+  });
+
+  it.each([
+    "var a = b; var b = a; with (a) structuredClone({});",
+    "with (box) { var box = other; var other = box; structuredClone({}); }",
+    "with (structuredClone) structuredClone({});",
+    `${"with ({}) ".repeat(300)} structuredClone({});`,
+    `with (box) { ${Array.from({ length: 3000 }, (_, i) => `n${i + 1}.n${i} = 1;`).join("")} structuredClone({}); n0.x; }`,
+  ])("finishes on with statements that depend on each other: %.60s", async (code) => {
+    expect(await reportsIn(code, "structured-clone")).toHaveLength(1);
+  });
+
+  it("reports the read that saves a method, and the call after the file puts it back", async () => {
+    const save = "const native = AbortSignal.any; AbortSignal.any = any;";
+    expect(await messages(`${save} AbortSignal.any([]);`, "abortsignal-any")).toHaveLength(1);
+    const restore = "AbortSignal.any = native; AbortSignal.any([]);";
+    expect(await messages(`${save} ${restore}`, "abortsignal-any")).toHaveLength(2);
+  });
+
+  it("reports an assignment that runs a setter, and a later read", async () => {
+    expect(await messages("window.onscrollend = () => {};", "scrollend")).toHaveLength(1);
+    expect(
+      await messages("window.onscrollend = null; window.onscrollend;", "scrollend"),
+    ).toHaveLength(2);
+  });
+
   it("honors script-scope declarations of a qualified global root", async () => {
     expect(
       await messages("var self = {}; self.structuredClone({});", "structured-clone", "script"),
     ).toEqual([]);
+  });
+
+  it.each([
+    "delete navigator.gpu;",
+    "delete window.navigator['gpu'];",
+    "typeof navigator.gpu;",
+    "typeof navigator?.gpu === 'object';",
+  ])("stays silent for a member that nothing reads: %s", async (code) => {
+    expect(await messages(code, "webgpu")).toEqual([]);
+  });
+
+  it.each([
+    "delete navigator.gpu.custom;",
+    "typeof navigator.gpu.requestAdapter;",
+    "delete cache[navigator.gpu];",
+    "void navigator.gpu;",
+  ])("reports a member that a delete or a check reads on the way: %s", async (code) => {
+    expect(await messages(code, "webgpu")).toHaveLength(1);
   });
 });

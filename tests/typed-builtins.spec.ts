@@ -245,7 +245,7 @@ describe("typed builtins detection (Intl.Locale, Iterator, Uint8Array instance)"
     // the sample must parse without a TS parser, otherwise this check is vacuous
     expect(resultsUntyped.flatMap((r) => r.messages).some((m) => m.fatal)).toBe(false);
     expect(msgsUntyped.length).toBe(0);
-  }, 20000);
+  });
 
   it("reports Map/WeakMap getOrInsert only when typed declarations are available", async () => {
     const tmp = await fs.mkdtemp(join(os.tmpdir(), "baseline-js-typed-getorinsert-"));
@@ -371,5 +371,5 @@ describe("typed builtins detection (Intl.Locale, Iterator, Uint8Array instance)"
     // the sample must parse without a TS parser, otherwise this check is vacuous
     expect(resultsUntyped.flatMap((r) => r.messages).some((m) => m.fatal)).toBe(false);
     expect(msgsUntyped.length).toBe(0);
-  }, 20000);
+  });
 });

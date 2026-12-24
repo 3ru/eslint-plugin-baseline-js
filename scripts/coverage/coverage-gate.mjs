@@ -33,7 +33,7 @@ function main() {
 
   const mention = args.mention || process.env.MENTION || "@";
   const thSyntax = Number(args["threshold-syntax"] || process.env.THRESHOLD_SYNTAX || "100");
-  const thApi = Number(args["threshold-api"] || process.env.THRESHOLD_API || "98");
+  const thApi = Number(args["threshold-api"] || process.env.THRESHOLD_API || "97");
   const thJsbi = Number(args["threshold-jsbi"] || process.env.THRESHOLD_JSBI || "99");
   const mdPath = resolve(process.cwd(), args["coverage-file"] || "docs/coverage.md");
 

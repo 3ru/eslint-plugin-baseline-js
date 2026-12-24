@@ -3,7 +3,7 @@ import apiRaw from "./data/features.api";
 import raw from "./data/features.javascript";
 import jsbiRaw from "./data/features.jsbi";
 import compatStatuses from "./data/statuses.compat";
-import type { MinFeatureRecord, WebFeaturesBaseline } from "./types";
+import type { CompatStatus, MinFeatureRecord, WebFeaturesBaseline } from "./types";
 
 export type { MinFeatureRecord } from "./types";
 
@@ -44,8 +44,13 @@ export function getFeatureRecord(id: string): MinFeatureRecord | null {
   return features[id] ?? null;
 }
 
+/** The status of a compatibility key, if it differs from the status of the key's feature. */
+export function getKeyStatus(id: string, compatKey?: string): CompatStatus | undefined {
+  return compatKey ? compatStatuses[id]?.[compatKey] : undefined;
+}
+
 export function getFeatureStatus(id: string, compatKey?: string): MinFeatureRecord["status"] {
-  return (compatKey ? compatStatuses[id]?.[compatKey] : undefined) ?? getFeatureRecord(id)?.status;
+  return getKeyStatus(id, compatKey) ?? getFeatureRecord(id)?.status;
 }
 
 export function getFeatureBucket(id: string, compatKey?: string): BaselineBucket {

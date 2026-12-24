@@ -56,7 +56,7 @@ The parser uses its library declarations to identify API types.
     "strict": true,
     "noEmit": true
   },
-  "include": ["src/**/*.ts", "src/**/*.tsx"]
+  "include": ["src"]
 }
 ```
 
@@ -90,9 +90,10 @@ export default [
       parserOptions: { ecmaFeatures: { jsx: true } },
     },
   },
-  // TypeScript: .ts and .tsx, with type information
+  // TypeScript: .ts, .tsx, .mts, and .cts, with type information
   {
     ...baselineJs.configs["recommended-ts"]({ available }), // [!code ++]
+    files: ["**/*.{ts,tsx,mts,cts}"], // [!code ++]
     plugins: { "baseline-js": baselineJs },
     languageOptions: {
       globals: globals.browser,

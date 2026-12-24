@@ -1,4 +1,4 @@
-import { baselineYearLabel, getFeatureRecord, getFeatureStatus } from "../baseline/resolve";
+import { baselineYearLabel, getFeatureRecord, getKeyStatus } from "../baseline/resolve";
 import type {
   CallMemberWithArgsDescriptor,
   Descriptor,
@@ -14,7 +14,8 @@ export function baselineMessage(
 ) {
   const feature = getFeatureRecord(featureId);
   const label = subject ?? `'${feature?.name ?? featureId}'`;
-  const status = getFeatureStatus(featureId, compatKey);
+  const keyStatus = getKeyStatus(featureId, compatKey);
+  const status = keyStatus ?? feature?.status;
   const target =
     baseline === "widely"
       ? "Widely available"
@@ -35,29 +36,38 @@ export function baselineMessage(
     reason = "Its Baseline status is unknown.";
   }
 
-  return `${label} does not meet your Baseline ${target} target. ${reason} Feature ID: ${featureId}.`;
+  const key = keyStatus ? `Compat key: ${compatKey}. ` : "";
+  return `${label} does not meet your Baseline ${target} target. ${reason} ${key}Feature ID: ${featureId}.`;
 }
 
 export function delegateSubject(name: string): string {
   return `'${name}'`;
 }
 
-export function descriptorSubject(descriptor: Descriptor): string {
+/** What a report is about. A key that can name several members gets no name. */
+export function descriptorSubject(descriptor: Descriptor, isOneOfSeveral = false): string {
   switch (descriptor.kind) {
     case "newIdent":
+      return descriptor.withoutArguments ? `new ${descriptor.name}()` : `'${descriptor.name}'`;
     case "callGlobal":
       return `'${descriptor.name}'`;
     case "newMember":
     case "callStatic":
-    case "member":
     case "staticMember":
       return `'${descriptor.base}.${descriptor.prop}'`;
+    case "member":
+      return isOneOfSeveral
+        ? `A member of '${descriptor.base}'`
+        : `'${descriptor.base}.${descriptor.prop}'`;
     case "instanceMember": {
+      if (isOneOfSeveral) return `A member of ${descriptor.iface} instances`;
       const member = descriptor.prop.startsWith("@@")
         ? `[Symbol.${descriptor.prop.slice(2)}]`
         : descriptor.prop;
       return `The '${member}' member of ${descriptor.iface} instances`;
     }
+    case "event":
+      return `The '${descriptor.type}' event on ${descriptor.iface}`;
     case "callMemberWithArgs":
     case "newWithOptions":
       return callSubject(descriptor);
@@ -77,7 +87,11 @@ function callSubject(descriptor: CallMemberWithArgsDescriptor | NewWithOptionsDe
   if (objectArg) {
     const properties = new Map<string, string>();
 
-    for (const key of [...(objectArg.hasKeys ?? []), ...(objectArg.knownDefinedKeys ?? [])]) {
+    for (const key of [
+      ...(objectArg.hasKeys ?? []),
+      ...(objectArg.knownDefinedKeys ?? []),
+      ...(objectArg.nameKeys ?? []),
+    ]) {
       properties.set(key, "...");
     }
 
