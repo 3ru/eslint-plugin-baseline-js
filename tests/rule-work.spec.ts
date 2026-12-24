@@ -261,6 +261,15 @@ const programs: Record<string, (size: number) => string> = {
     `declare const panels: Record<string, Element>, key: string;
     ${repeat(size, () => `panels[key] = document.body;`)}
     document.body.addEventListener("scrollend", () => {});`,
+  "listeners on new elements and aliases of a global beside such keys": (size) =>
+    `declare const key: string, sizes: Record<string, number>, run: (value: unknown) => void;
+    ${repeat(
+      size,
+      (index) =>
+        `sizes[key + "${index}"] = ${index};
+        document.createElement("div").addEventListener("scrollend", () => {});
+        const now${index} = Temporal; run(now${index});`,
+    )}`,
   "strings made of each other": (size) =>
     `const name0 = "scrollend";
     ${repeat(size, (index) => `const name${index + 1} = name${index} + "scrollend";`)}

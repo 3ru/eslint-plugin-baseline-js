@@ -18,8 +18,8 @@ import { getPatternSource } from "./safe-core";
 export interface OwnMembers {
   /** Whether the file can give an object its own method or handler of a name. */
   canSupply(name: string): boolean;
-  /** Whether a statement can change a global such as `Temporal`, or a member of one. */
-  canReplace(path: readonly string[]): boolean;
+  /** Whether a statement can change a global, or a member of one such as `Math.sumPrecise`. */
+  canReplace(path: string): boolean;
   /** Whether the file makes an object itself, or can change the lookup that gives it. */
   isOwnObject(expression: Node): boolean;
 }
@@ -256,29 +256,23 @@ export function createOwnMembers(
     );
   }
 
-  function canReplace([name, member]: readonly string[]): boolean {
-    return (
-      isDeclared(name) ||
-      index.changesOf(name).some((site) => site.type === "Identifier" && isTarget(site)) ||
-      isChanged(name, (target) => canBeGlobal(target, undefined)) ||
-      (!!member && isChanged(member, (target) => canBeGlobal(target, name)))
-    );
-  }
+  /** Whether a statement can change what a lookup such as `document.body` or `createElement` gives. */
+  const isLookupChanged = memoize((lookup: string) => {
+    const [name, holder] = lookup.split(".").reverse();
+    return isChanged(name, (target) => {
+      if (!canTake(target, name)) return false;
+      const isPrototype = pathOf(target).slice(-1)[0] === "prototype";
+      return isPrototype || !holder || canBeGlobal(target, holder);
+    });
+  });
 
-  /** Whether a statement can change a method that is called, or a member such as `document.body`. */
+  /** Whether the method that is called, or the member of a global, can be the program's. */
   function isOwnLookup(object: Node): boolean {
     const lookup = object.type === "CallExpression" ? unwrap(object.callee) : object;
-    const [holder, ...names] = pathOf(lookup).slice(-2);
-    if (lookup.type !== "MemberExpression" || (lookup === object && !names.length)) return false;
-    const name = index.keyOf(lookup);
-    return (
-      name !== null &&
-      isChanged(name, (target) => {
-        if (!canTake(target, name)) return false;
-        const isPrototype = pathOf(target).slice(-1)[0] === "prototype";
-        return isPrototype || !names.length || canBeGlobal(target, holder);
-      })
-    );
+    if (lookup.type !== "MemberExpression") return false;
+    const path = pathOf(lookup).slice(-2).join(".");
+    const name = path || (lookup === object ? null : index.keyOf(lookup));
+    return name !== null && isLookupChanged(name);
   }
 
   return {
@@ -297,7 +291,15 @@ export function createOwnMembers(
         )
       );
     }),
-    canReplace,
+    canReplace: memoize((path) => {
+      const [name, member] = path.split(".");
+      return (
+        isDeclared(name) ||
+        index.changesOf(name).some((site) => site.type === "Identifier" && isTarget(site)) ||
+        isChanged(name, (target) => canBeGlobal(target, undefined)) ||
+        (!!member && isChanged(member, (target) => canBeGlobal(target, name)))
+      );
+    }),
     isOwnObject(expression) {
       const object = getValueSource(expression, sourceCode);
       return isMade(object) || isOwnLookup(object);

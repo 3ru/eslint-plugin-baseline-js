@@ -81,7 +81,7 @@ export function createGlobalRule({
         const name = path.names.join(".");
         if (!globals.includes(name) || isErased(read)) return;
         if (resolver().isReplaced(path.reads)) return;
-        if (!isUsedInPlace(read, path) && ownMembers().canReplace(path.names)) return;
+        if (!isUsedInPlace(read, path) && ownMembers().canReplace(name)) return;
         const member = name.includes(".") ? getMemberPropertyNode(read) : null;
         context.report({ node: member ?? read, messageId: "forbidden", data: { name } });
       }
