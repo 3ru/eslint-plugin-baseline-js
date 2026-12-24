@@ -198,7 +198,8 @@ const WRITTEN_USES = {
   "statements.import.import_assertions.type_json": 'import "./data.json" assert { type: "json" };',
   "statements.import.import_attributes": 'import "./data.bin" with { type: "bytes" };',
   "statements.import.import_attributes.type_css": 'import "./style.css" with { type: "css" };',
-  "statements.import.import_attributes.type_json": 'import "./data.json" with { type: "json" };',
+  "statements.import.import_attributes.type_json":
+    'import("./data.json", { with: { type: "json" } });',
   "statements.import.import_attributes.type_text": 'import "./text.txt" with { type: "text" };',
   "statements.let": "let a = 1;",
   "statements.try_catch.optional_catch_binding": "try {} catch {}",

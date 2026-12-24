@@ -21,7 +21,7 @@ const rule: Rule.RuleModule = {
       context.report({ node, messageId: "forbidden", data: { name } });
     }
 
-    function resolveBigIntArrayBase(node: Node, parentNode: Node): string | null {
+    function resolveBigIntArrayBase(node: Node): string | null {
       if (isGlobalBaseNotShadowed(context, node, "BigInt64Array")) {
         return "BigInt64Array";
       }
@@ -33,19 +33,19 @@ const rule: Rule.RuleModule = {
 
     return {
       NewExpression(node) {
-        const name = resolveBigIntArrayBase(node.callee, node);
+        const name = resolveBigIntArrayBase(node.callee);
         if (name) {
           report(node.callee, name);
         }
       },
       CallExpression(node) {
-        const name = resolveBigIntArrayBase(node.callee, node);
+        const name = resolveBigIntArrayBase(node.callee);
         if (name) {
           report(node.callee, name);
         }
       },
       MemberExpression(node) {
-        const name = resolveBigIntArrayBase(node.object, node);
+        const name = resolveBigIntArrayBase(node.object);
         if (name) {
           report(node.object, name);
         }

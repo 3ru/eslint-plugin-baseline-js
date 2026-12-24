@@ -1,4 +1,5 @@
-import { getIncludedDescriptors } from "../../baseline/loader";
+import webApiDescriptors from "../../baseline/data/descriptors.api";
+import builtInDescriptors from "../../baseline/data/descriptors.jsbi";
 import type { TypedDescriptor } from "../../baseline/types";
 import { entryOf } from "./memoize";
 
@@ -22,7 +23,7 @@ function createTables(): MemberTables {
   const members = new Map<string, Map<string, TypedDescriptor[]>>();
   const namesByOwner = new Map<string, Set<string>>();
   const languageObjects = new Set(["Function", "JSON", "Object", "Reflect"]);
-  for (const descriptor of getIncludedDescriptors({ webApis: true, jsBuiltins: true })) {
+  for (const descriptor of [...webApiDescriptors, ...builtInDescriptors]) {
     const [area, , name] = descriptor.compatKey?.split(".") ?? [];
     if (area === "javascript" && name) languageObjects.add(name);
     if (descriptor.kind !== "instanceMember" && descriptor.kind !== "member") continue;

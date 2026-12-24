@@ -4,6 +4,7 @@ import { Linter } from "eslint";
 import { beforeAll, describe, expect, it } from "vitest";
 import plugin from "../dist/index.mjs";
 import mapping from "../src/baseline/mapping/syntax";
+import type { CommonRuleOptions } from "../src/config";
 import {
   compatYearPolicyMessage,
   LIMITED_ONLY_YEAR,
@@ -338,14 +339,15 @@ const typescript = typescriptParser as unknown as Linter.Parser;
 
 function lint(
   code: string,
-  available: number,
+  target: number | CommonRuleOptions,
   parser?: Linter.Parser,
   sourceType: "module" | "script" = "module",
 ): Linter.LintMessage[] {
+  const options = typeof target === "number" ? { available: target } : target;
   const messages = new Linter().verify(code, {
     languageOptions: { sourceType, ...(parser && { parser }) },
     plugins: { "baseline-js": { rules: plugin.rules } },
-    rules: { "baseline-js/use-baseline": ["error", { available }] },
+    rules: { "baseline-js/use-baseline": ["error", options] },
   } as Linter.Config);
   expect(messages.filter(({ fatal }) => fatal)).toEqual([]);
   return messages;
@@ -393,6 +395,15 @@ describe("syntax keys", () => {
         }
       },
     );
+  });
+
+  it.each(examples)("ignores $compatKey alone", ({ featureId, compatKey, subject, use }) => {
+    const available = reportingPolicyForCompat(featureId, compatKey);
+    const { code } = readUse(use);
+    const reports = lint(code, available);
+    const others = reports.filter(({ message }) => !message.startsWith(`'${subject}' `));
+    expect(others).toHaveLength(reports.length - 1);
+    expect(lint(code, { available, ignoreFeatures: [compatKey] })).toEqual(others);
   });
 
   it.each([

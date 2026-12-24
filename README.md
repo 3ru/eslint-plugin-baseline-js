@@ -29,7 +29,7 @@ One ESLint rule compares your code with a [Baseline](https://web-platform-dx.git
 | --- | --- |
 | 6 | Supported. |
 | 7 | Install TypeScript 6 beside it for ESLint. See the [TypeScript 7 setup](https://baselinejs.vercel.app/docs/meta/faq#can-i-use-typescript-7). The parser's `tsgo` backend, which reads types from TypeScript 7, is experimental. |
-| 5.9 and older | Not supported and not blocked. The rule finds less, because it cannot check an API that your TypeScript version does not declare. For example, TypeScript 5.9 does not declare `Map.prototype.getOrInsert()`. |
+| 5.9 and older | Not supported and not blocked. The rule still reports a newer member of a type that your TypeScript version declares, such as `Map.prototype.getOrInsert()`. It skips the members of a type that is not declared. For example, TypeScript 5.9 does not declare `URLPattern`. |
 
 ## Quick Start
 
@@ -163,7 +163,7 @@ export default [
 ];
 ```
 
-To allow a single feature, configure the rule directly. Copy the ID from the end of the report into `ignoreFeatures`. For TypeScript files, see [the FAQ](https://baselinejs.vercel.app/docs/meta/faq#how-do-i-handle-a-false-positive-or-an-exception).
+To allow a single feature, configure the rule directly. Copy the feature ID from the end of the report into `ignoreFeatures`. If the report also names a compat key, copy the key instead, without its period, to allow only that API or syntax. For TypeScript files, see [the FAQ](https://baselinejs.vercel.app/docs/meta/faq#how-do-i-handle-a-false-positive-or-an-exception).
 
 ```js
 import baselineJs from "eslint-plugin-baseline-js";
@@ -234,7 +234,7 @@ and shows which ones are currently mapped by this plugin.
 | `baseline`             | Same as `available`       | unset      | Alias of `available`. If you set both, the rule uses `available`. |
 | `includeWebApis`       | Boolean or object         | `false`    | Also check Web APIs. See [feature detection](https://baselinejs.vercel.app/docs/config#feature-detection). |
 | `includeJsBuiltins`    | Boolean or object         | `false`    | Also check JavaScript built-ins. Takes the same values as `includeWebApis`. |
-| `ignoreFeatures`       | `string[]`                | —          | Skip specific web‑features by ID (supports regex `/.../`) across syntax delegates and Web API/JS builtin detection. |
+| `ignoreFeatures`       | `string[]`                | —          | Skip features by ID or by a `/regex/` that matches IDs. An entry can also be the compat key that a report names. |
 | `ignoreNodeTypes`      | `string[]`                | —          | Skip every report that points at a node of this type (supports regex `/.../`). |
 
 ## Use with [oxlint](https://oxc.rs/)

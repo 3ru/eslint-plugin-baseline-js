@@ -107,6 +107,15 @@ export function compatReportedUnder(featureId: string, compatKey: string, policy
   return year != null && Number(year.replace(/^≤/, "")) > policy;
 }
 
+/** The end of a report. It names the key when the status of the key is not the feature's. */
+function sourceLabel(featureId: string, compatKey: string): string {
+  const [own, shared] = [compatStatusOf(featureId, compatKey), recordOf(featureId).status];
+  const differs = (["baseline", "baseline_low_date", "baseline_high_date"] as const).some(
+    (field) => own?.[field] !== shared?.[field],
+  );
+  return `${differs ? `Compat key: ${compatKey}. ` : ""}Feature ID: ${featureId}.`;
+}
+
 /**
  * The message use-baseline reports for a member under the year policy
  * `policy`, with the member's own Baseline status taken from the canonical package.
@@ -117,10 +126,11 @@ export function compatYearPolicyMessage(
   policy: number,
   subject: string,
 ): string {
+  const source = sourceLabel(featureId, compatKey);
   if (compatStatusOf(featureId, compatKey)?.baseline === false) {
-    return `${subject} does not meet your Baseline ${policy} target. It has Limited availability. Feature ID: ${featureId}.`;
+    return `${subject} does not meet your Baseline ${policy} target. It has Limited availability. ${source}`;
   }
   const year = compatYearLabel(featureId, compatKey);
   if (year == null) throw new Error(`${compatKey} has no Baseline date`);
-  return `${subject} does not meet your Baseline ${policy} target. Its Baseline year is ${year}. Feature ID: ${featureId}.`;
+  return `${subject} does not meet your Baseline ${policy} target. Its Baseline year is ${year}. ${source}`;
 }

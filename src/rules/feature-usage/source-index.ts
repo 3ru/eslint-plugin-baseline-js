@@ -101,7 +101,8 @@ export function createSourceIndex(sourceCode: SourceCode): SourceIndex {
 
   /** Whether the token can stand where a write, a definition or a string names something. */
   function mayChange(position: number): boolean {
-    if (tokens[position].type === "String" || tokens[position].type === "Template") return true;
+    const type: string = tokens[position].type;
+    if (type === "String" || type === "Template") return true;
     const after = tokens[position + 1]?.value;
     return !(isAfterDot(position) ? afterMember : afterVariable).has(after);
   }

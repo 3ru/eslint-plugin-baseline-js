@@ -16,6 +16,12 @@ const pkg = createRequire(import.meta.url)("../package.json") as {
   version: string;
 };
 
+const meta: { name: string; version: string; namespace?: string } = {
+  name: pkg.name,
+  version: pkg.version,
+  namespace: "baseline-js",
+};
+
 const rules: Record<string, Rule.RuleModule> = {
   "use-baseline": useBaseline,
   "no-atomics-pause": noAtomicsPause,
@@ -25,12 +31,4 @@ const rules: Record<string, Rule.RuleModule> = {
   "no-temporal": noTemporal,
 };
 
-export default {
-  meta: {
-    name: pkg.name,
-    version: pkg.version,
-    namespace: "baseline-js",
-  },
-  rules,
-  configs,
-} satisfies ESLint.Plugin;
+export default { meta, rules, configs } satisfies ESLint.Plugin;

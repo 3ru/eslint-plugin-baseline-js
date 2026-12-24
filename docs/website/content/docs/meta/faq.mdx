@@ -111,7 +111,7 @@ For JSX, set the [JSX parser option](/docs/examples#javascript). For TypeScript,
 
 1. **Check the file scope.** `recommended` covers JavaScript. `recommended-ts` covers `.ts` and `.tsx`. For `.mts` and `.cts`, set `files` as in [Quick Start](/docs#add-typescript).
 2. **Enable the detector.** The `baseline` preset leaves Web API and JS builtin descriptor checks disabled.
-3. **Connect type information.** Instance-member descriptors need a configured TypeScript parser and declarations for the member.
+3. **Connect type information.** Checks of instance members need a configured TypeScript parser and a value whose type is a native interface.
 4. **Check the policy and coverage.** Reports need a matching detector and a feature that exceeds your Baseline threshold.
 
 <details>
@@ -150,9 +150,8 @@ A file that uses `self` or `globalThis` can run in a worker. There, the rule che
 
 Option values and behavioral subfeatures need their own descriptors.
 
-For instance checks, the object's type must identify a native interface and include the member.
+For instance checks, the object's type must identify a native interface that TypeScript's library declares. The library can [lack the member itself](/docs/config#feature-detection). A value typed as `any` or a class override can prevent a report.
 If you replace TypeScript's DOM library with an `@typescript/lib-dom` alias, set `"libReplacement": true` in `tsconfig.json`. TypeScript 6 ignores the replacement without it. DOM types from `"types": ["web"]` need no setting.
-Your project or a dependency can [supply a missing declaration](/docs/config#feature-detection). A value typed as `any` or a class override can prevent a report.
 
 </details>
 
@@ -172,6 +171,7 @@ Compiler options such as `verbatimModuleSyntax`, `emitDecoratorMetadata`, and `j
 No. Your build decides the module format that a browser gets, so the statements themselves have no report.
 
 The rule checks the newer syntax: `import()`, `import.meta`, `import defer`, import attributes, `export * as name from`, and string names in import and export lists.
+An `import` or `export` statement `with { type: "json" }` has no report, because TypeScript requires the attribute under `module: "nodenext"` and your build decides whether a browser ever sees it.
 
 ## Can I use oxlint?
 
@@ -186,13 +186,14 @@ The [linter compatibility report](/docs/compatibility) shows observed results fo
 
 Typed instance checks use the native interface in your TypeScript program. If you annotate a custom implementation with a native API type, the rule can report that API. See the [typed detection rules](/docs/config#feature-detection) for details.
 
-Use `ignoreFeatures` for a specific web-features ID.
+Use `ignoreFeatures` for a feature, or for [one API or syntax](/docs/config#ignore-one-api-or-syntax) that a feature groups.
 Use `ignoreNodeTypes` only to suppress every report that points at one [type of node](/docs/config#feature-filters).
 
 <details>
 <summary>Add a feature exception</summary>
 
 Copy the value after `Feature ID:` from the report, without the final period. For example, `Feature ID: getorinsert.` identifies `getorinsert`.
+If the report also has a `Compat key:`, copy that value instead, also without its period, to allow only that API or syntax.
 
 The presets do not take `ignoreFeatures`. Add a block after the preset and repeat the detection options.
 ESLint replaces a rule's options instead of merging them. A block that sets only `ignoreFeatures` turns off the Web API and built-in checks without an error.
@@ -246,6 +247,7 @@ ignoreNodeTypes: ["WithStatement"],
 ```
 
 Regex strings must start and end with `/`. Flags such as `/pattern/i` are not supported.
+In `ignoreFeatures`, a regex matches feature IDs. Write a compat key in full.
 The `only` and `ignore` lists inside include options accept exact feature IDs only.
 
 </details>

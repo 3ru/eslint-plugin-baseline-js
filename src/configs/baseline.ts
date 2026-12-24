@@ -16,13 +16,17 @@ export type PresetConfig<Files extends string[] = string[]> = {
   rules: Record<string, any>;
 };
 
-/** Call a preset to build its config. `extends` also finds it by name and uses the defaults. */
-export type Preset<Config extends PresetConfig, Result = Config> = Partial<Config> &
-  ((options?: PresetOptions) => Result);
+/**
+ * Call a preset to use it as a value. `extends` also takes its name, for the defaults.
+ *
+ * Only a legacy config can have `root`, so `ESLint.Plugin` accepts a preset, and TypeScript rejects
+ * one that is used as a flat config without a call.
+ */
+export type Preset<Config> = ((options?: PresetOptions) => Config) & { root?: never };
 
 export type Presets = {
   /** Mapped rules for JavaScript and TypeScript. */
-  baseline: Preset<PresetConfig, PresetConfig[]>;
+  baseline: Preset<PresetConfig[]>;
   /** Mapped rules, Web APIs and built-ins for JavaScript. */
   recommended: Preset<PresetConfig<["**/*.{js,cjs,mjs,jsx}"]>>;
   /** The same checks for TypeScript, plus those that need the parser's type information. */

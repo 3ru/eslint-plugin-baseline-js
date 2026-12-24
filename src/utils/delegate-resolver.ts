@@ -1,54 +1,41 @@
 import type { Rule } from "eslint";
 import { builtinRules } from "eslint/use-at-your-own-risk";
 import esx from "eslint-plugin-es-x";
-import { getEsxRule, resolveEsxRulesFrom } from "./rule-resolver";
+import type { NamedRule } from "../baseline/mapping/types";
+import importAttributes from "../rules/import-attributes";
+import noAtomicsPause from "../rules/no-atomics-pause";
+import noBigint64array from "../rules/no-bigint64array";
+import noFunctionCallerArguments from "../rules/no-function-caller-arguments";
+import noMathSumPrecise from "../rules/no-math-sum-precise";
+import noTemporal from "../rules/no-temporal";
+import regexpFlag from "../rules/regexp-flag";
 
-type RuleMap = Record<string, Rule.RuleModule>;
-
-let selfRules: RuleMap | null = null;
-
-export function registerSelfRules(rules: RuleMap) {
-  selfRules = rules;
-}
-
-function resolveEsx(name: string): Rule.RuleModule | undefined {
-  const rules = resolveEsxRulesFrom(esx);
-  return rules?.[name] || getEsxRule(name);
-}
-
-// Built-in resolvers
-const registry: Record<string, (ruleName: string) => Rule.RuleModule | undefined> = {
-  // eslint-plugin-es-x delegate
-  "es-x": resolveEsx,
-  // Project-internal rules
-  self: (name) => (selfRules ? selfRules[name] : undefined),
-  // ESLint core via builtinRules map
-  core: (name) =>
-    (builtinRules as unknown as Map<string, Rule.RuleModule>).get(name) as
-      | Rule.RuleModule
-      | undefined,
+const ownRules = {
+  "import-attributes": importAttributes,
+  "no-atomics-pause": noAtomicsPause,
+  "no-bigint64array": noBigint64array,
+  "no-function-caller-arguments": noFunctionCallerArguments,
+  "no-math-sum-precise": noMathSumPrecise,
+  "no-temporal": noTemporal,
+  "regexp-flag": regexpFlag,
 };
 
-export function resolveDelegateRule(plugin: string, name: string): Rule.RuleModule | undefined {
-  const resolver = registry[plugin];
-  if (!resolver) return undefined;
-  return resolver(name);
+export type OwnRuleName = keyof typeof ownRules;
+
+function findRule(delegate: NamedRule): Rule.RuleModule | undefined {
+  switch (delegate.plugin) {
+    case "core":
+      return builtinRules.get(delegate.rule);
+    case "es-x":
+      return esx.rules[delegate.rule];
+    case "self":
+      return ownRules[delegate.rule];
+  }
 }
 
-/**
- * Extension API — allow future resolvers to be registered dynamically by alias.
- * This keeps the orchestrator generic and supports third-party plugins.
- */
-export function registerResolver(
-  alias: string,
-  fn: (ruleName: string) => Rule.RuleModule | undefined,
-): void {
-  registry[alias] = fn;
-}
-
-/**
- * Debug helper: list available resolver aliases. Used when BASELINE_DEBUG=1.
- */
-export function listResolverPlugins(): string[] {
-  return Object.keys(registry).sort();
+/** The installed versions of ESLint and eslint-plugin-es-x decide which of their rules exist. */
+export function resolveDelegateRule(delegate: NamedRule): Rule.RuleModule {
+  const rule = findRule(delegate);
+  if (!rule) throw new Error(`The ${delegate.plugin} rule '${delegate.rule}' does not exist.`);
+  return rule;
 }

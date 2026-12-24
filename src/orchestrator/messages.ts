@@ -1,4 +1,4 @@
-import { baselineYearLabel, getFeatureRecord, getFeatureStatus } from "../baseline/resolve";
+import { baselineYearLabel, getFeatureRecord, getKeyStatus } from "../baseline/resolve";
 import type {
   CallMemberWithArgsDescriptor,
   Descriptor,
@@ -14,7 +14,8 @@ export function baselineMessage(
 ) {
   const feature = getFeatureRecord(featureId);
   const label = subject ?? `'${feature?.name ?? featureId}'`;
-  const status = getFeatureStatus(featureId, compatKey);
+  const keyStatus = getKeyStatus(featureId, compatKey);
+  const status = keyStatus ?? feature?.status;
   const target =
     baseline === "widely"
       ? "Widely available"
@@ -35,7 +36,8 @@ export function baselineMessage(
     reason = "Its Baseline status is unknown.";
   }
 
-  return `${label} does not meet your Baseline ${target} target. ${reason} Feature ID: ${featureId}.`;
+  const key = keyStatus ? `Compat key: ${compatKey}. ` : "";
+  return `${label} does not meet your Baseline ${target} target. ${reason} ${key}Feature ID: ${featureId}.`;
 }
 
 export function delegateSubject(name: string): string {

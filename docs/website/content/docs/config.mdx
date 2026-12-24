@@ -97,7 +97,8 @@ The name before the slash is the one that you registered in `plugins`. If you ch
 To set options, call the preset inside `extends`, for example `baselineJs.configs.recommended({ level: 'warn' })`.
 A `files` key beside `extends` can only narrow a preset. To add `mts` and `cts` files, spread the preset as in the `recommended-ts` tab.
 
-Always call a preset when you pass it by value. Without the call, ESLint stops with an error on `defineConfig(baselineJs.configs.recommended)`.
+A preset is a function. Write its name as a string in `extends`, or call it wherever you pass it by value.
+TypeScript rejects `defineConfig(baselineJs.configs.recommended)`, which lacks the call. In a config without type checks, ESLint stops with an error on it.
 
 <Callout type="warn" title="A preset does not configure your parser">
 TypeScript needs a TypeScript parser and a project. JSX also needs parser support.
@@ -114,14 +115,14 @@ Use these options with `baseline-js/use-baseline`.
 | `baseline` | Same as `available` | — | Compatibility alias. `available` takes precedence. |
 | `includeWebApis` | Boolean or an options object | `false` | Enable additional Web API detection. |
 | `includeJsBuiltins` | Boolean or an options object | `false` | Enable additional JavaScript built-in detection. |
-| `ignoreFeatures` | `string[]` | `[]` | Skip feature IDs across all detectors. Supports `/regex/` strings. |
+| `ignoreFeatures` | `string[]` | `[]` | Skip features by ID or `/regex/`. An entry can also be [the compat key that a report names](#ignore-one-api-or-syntax). |
 | `ignoreNodeTypes` | `string[]` | `[]` | Skip reports that point at a node of a matching type. Supports `/regex/` strings. |
 
 `available: 'widely'` reports features that are not widely available.
 `available: 'newly'` reports features with Limited availability.
 A year reports features that entered Baseline after that year, plus features with Limited availability.
 
-Additional Web API and built-in checks use the matched API member's Baseline status when available. Members grouped under one feature can have different dates or availability: `URL.parse()`, for example, is newer than the URL interface. Feature-level coverage tables describe the group; `only`, `ignore`, and `ignoreFeatures` continue to use feature IDs.
+Additional Web API and built-in checks use the matched API member's Baseline status when available. Members grouped under one feature can have different dates or availability: `URL.parse()`, for example, is newer than the URL interface. Feature-level coverage tables describe the group. The `only` and `ignore` lists take feature IDs, and `ignoreFeatures` also takes the compat key of one member.
 
 These checks use the data bundled with the installed plugin. See [Concepts](/docs/concepts) for the policy and coverage limits.
 
@@ -175,8 +176,11 @@ For method calls, the rule checks inline options. In strict mode it also follows
 The rule recognizes fixed property names in brackets, including template literals without substitutions. For example, `const key = "parse"; URL[key](input)` gets the same check as `URL.parse(input)`. The rule follows a local `const` initialized before the access with a string literal or a template literal without substitutions. The declaration and access must be in the same function or at the top level of the same file. It skips mutable keys. A key captured from another function needs type information, and its type must be one or more fixed strings.
 
 Typed instance checks identify the native interface in TypeScript's standard library, including any replacement library the compiler loads.
-If the library lacks a member, your project or a dependency can declare it on the native interface or an interface that extends it.
-The rule also recognizes intersections with a named or inline type. In JavaScript, these checks can use JSDoc types if the parser provides type information.
+The library must declare the interface, but not the member. The rule reports `visits.getOrInsert()` on a `Map` even if your library is too old to declare that method.
+It skips the members of a value whose interface the library does not declare. TypeScript has no type for the result of a method that the library lacks. With such a library, the rule skips `union()` in `groups.getOrInsert("a", new Set()).union(other)`.
+
+Your project or a dependency can also declare a missing member, on the native interface or on an interface that extends it.
+The rule recognizes intersections with a named or inline type too. In JavaScript, these checks can use JSDoc types if the parser provides type information.
 
 ```ts
 interface ExtraTiming {
@@ -283,7 +287,7 @@ Use `ignoreFeatures` to suppress a feature across all detectors.
 rules: {
   'baseline-js/use-baseline': ['error', {
     available: 2018,
-    ignoreFeatures: ['nullish-coalescing', '/^optional-/'], // [!code ++]
+    ignoreFeatures: ['nullish-coalescing', '/^intl-/'], // [!code ++]
     ignoreNodeTypes: ['WithStatement'], // [!code ++]
   }],
 }
@@ -291,6 +295,30 @@ rules: {
 
 `ignoreNodeTypes` matches the type of the node that a report points at. Most types come from ESTree, such as `MemberExpression`. A report on an operator such as `??` points at a `Punctuator` token.
 Prefer `ignoreFeatures`, because one node type can carry reports on many features. For example, `/Expression$/` also hides `new Date().getYear()`.
+
+### Ignore one API or syntax
+
+A feature can group many APIs and syntax forms. Optional chaining, for example, belongs to the large feature `object-object`.
+A compat key names a single one, as MDN's [browser-compat-data](https://github.com/mdn/browser-compat-data) does. If a report quotes the status of one key instead of the status of the feature, it names the key:
+
+```text title="ESLint report" noCopy
+'Optional chaining' does not meet your Baseline 2018 target. Its Baseline year is 2020. Compat key: javascript.operators.optional_chaining. Feature ID: object-object.
+```
+
+Copy the key into `ignoreFeatures`, without the period after it. The other checks of the feature stay on:
+
+```js title="Ignore optional chaining"
+rules: {
+  'baseline-js/use-baseline': ['error', {
+    available: 2018,
+    ignoreFeatures: ['javascript.operators.optional_chaining'], // [!code focus]
+  }],
+}
+```
+
+The checks that `includeWebApis` and `includeJsBuiltins` add report one API at a time, and the key of that API works even if the report does not name it. For example, `javascript.builtins.Set.union` allows `union()` and keeps the other methods of `set-methods`. A constructor has a key of its own, such as `api.Request.Request`.
+Some mapped rules cover a whole feature. The rule for `escape-unescape`, for example, has no key for `escape()` alone, so ignore the feature ID.
+Write a key in full. A `/regex/` entry matches feature IDs, not keys.
 
 ## Legacy config (.eslintrc)
 
@@ -333,7 +361,7 @@ See [oxlint](/docs/oxlint) for setup details and the [FAQ](/docs/meta/faq) for d
 
 ## Messages
 
-The highlighted line shows the reported usage. Messages name the API or feature, your configured Baseline target, and the reason it does not meet that target. Each message ends with a `Feature ID` for use in `ignoreFeatures`.
+The highlighted line shows the reported usage. Messages name the API or feature, your configured Baseline target, and the reason it does not meet that target. Each message ends with a `Feature ID` for use in `ignoreFeatures`. A `Compat key` before it names the [one API or syntax](#ignore-one-api-or-syntax) that the status belongs to.
 
 Static APIs use canonical paths such as `'Object.groupBy'`. Additional instance-member checks use descriptions such as `The 'union' member of Set instances`. These members can be methods or properties.
 

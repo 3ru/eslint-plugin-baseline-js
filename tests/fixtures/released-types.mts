@@ -1,7 +1,7 @@
 import type { Rule } from "eslint";
 import baselineJs from "eslint-plugin-baseline-js";
 
-// Everything here compiled against the types of version 0.7.8.
+// Everything here compiled against the types of version 0.7.8, also the one exception.
 
 type Preset = typeof baselineJs.configs.recommended;
 type Config = ReturnType<Preset>;
@@ -19,6 +19,16 @@ export const wrapped: Preset = (options) => ({ ...baselineJs.configs.recommended
 export function withRules(rules: Record<string, unknown>): Config {
   return { ...preset, rules: { ...preset.rules, ...rules } };
 }
+
+export const substitute: typeof baselineJs = {
+  meta: { name: "substitute", version: "1.0.0" },
+  rules: {},
+  configs: baselineJs.configs,
+};
+
+const files = ["**/*.{js,cjs,mjs,jsx}"] as const;
+// @ts-expect-error A preset has the mutable `files` that ESLint's config type asks for.
+export const rebuilt: Config = { files, rules: {} };
 
 export const [mapped] = baselineJs.configs.baseline();
 mapped?.files.push("**/*.vue");

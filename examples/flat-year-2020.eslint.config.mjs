@@ -14,8 +14,8 @@ export default [
           available: 2020,
           includeWebApis: { preset: "auto" },
           includeJsBuiltins: { preset: "auto" },
-          // Features that this project polyfills. Each entry is the Feature ID from a report,
-          // or a pattern between slashes that matches several IDs.
+          // Features that this project polyfills. Each entry is the Feature ID or the Compat key
+          // from a report, or a pattern between slashes that matches several IDs.
           ignoreFeatures: ["promise-withresolvers", "/^intl-/"],
         },
       ],

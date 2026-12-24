@@ -55,14 +55,11 @@ jobs:
       - name: Verify generated data is committed
         run: pnpm check:generated-data
 
-      - name: Build
-        run: pnpm build
-
-      - name: Run tests
-        run: pnpm test
-
       - name: Generate coverage report (docs/coverage.md)
         run: pnpm gen:coverage
+
+      - name: Build and test the files to publish
+        run: pnpm test
 
       - name: Release with semantic-release (Trusted Publishing)
         env:

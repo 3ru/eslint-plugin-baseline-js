@@ -1,13 +1,13 @@
 import type { Rule, SourceCode } from "eslint";
 import type { CallExpression, Identifier, Node } from "estree";
-import { getIncludedDescriptors } from "../../../baseline/loader";
+import webApiDescriptors from "../../../baseline/data/descriptors.api";
 import type { EventDescriptor } from "../../../baseline/types";
 import { getCalleeName, getCallStringArg, getGlobalReferences, unwrap } from "../../../util/ast";
 import { globalNameOf, type PlatformReceivers } from "../platform-receivers";
 import type { DescriptorMatch } from "./safe-core";
 
 const interfacesByType = new Map<string, Set<string>>();
-for (const descriptor of getIncludedDescriptors({ webApis: true })) {
+for (const descriptor of webApiDescriptors) {
   if (descriptor.kind !== "event") continue;
   const interfaces = interfacesByType.get(descriptor.type);
   if (interfaces) interfaces.add(descriptor.iface);

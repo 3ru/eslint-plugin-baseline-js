@@ -35,7 +35,7 @@ async function lint(options: CommonRuleOptions, languageOptions: Linter.Language
     overrideConfigFile: true,
     overrideConfig: {
       languageOptions,
-      plugins: { "baseline-js": plugin as unknown as ESLint.Plugin },
+      plugins: { "baseline-js": plugin },
       rules: { "baseline-js/use-baseline": rule },
     },
   });

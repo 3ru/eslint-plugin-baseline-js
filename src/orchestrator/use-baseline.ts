@@ -1,24 +1,14 @@
 import type { Rule } from "eslint";
 import type { Node } from "estree";
 import type { Delegate } from "../baseline/mapping/types";
-import { type CommonRuleOptions, RULE_SCHEMA } from "../config";
+import { RULE_SCHEMA } from "../config";
 import { buildListeners } from "../rules/feature-usage/builder";
-import importAttributes from "../rules/import-attributes";
-import noAtomicsPause from "../rules/no-atomics-pause";
-import noBigint64array from "../rules/no-bigint64array";
-import noFunctionCallerArguments from "../rules/no-function-caller-arguments";
-import noMathSumPrecise from "../rules/no-math-sum-precise";
-import noTemporal from "../rules/no-temporal";
-import regexpFlag from "../rules/regexp-flag";
 import { isOnlyTested, unwrap } from "../util/ast";
 import { createErasedCheck, isDeclarationFile } from "../util/erased-code";
 import { getTypedParserServices } from "../util/typed-parser-services";
-import { listResolverPlugins, registerSelfRules } from "../utils/delegate-resolver";
 import { combineListeners } from "../utils/listeners";
 import { baselineMessage, delegateSubject, descriptorSubject } from "./messages";
 import { planFor } from "./plan";
-
-const EMPTY_OPTIONS: CommonRuleOptions = {};
 
 function unwrapReportedChain(node: object): object {
   while (
@@ -70,18 +60,6 @@ function delegateHost(ctx: Rule.RuleContext) {
   };
 }
 
-// Register project-local rules once so they can be resolved via the 'self' plugin.
-const SELF_RULES: Record<string, Rule.RuleModule> = {
-  "import-attributes": importAttributes,
-  "no-atomics-pause": noAtomicsPause,
-  "no-bigint64array": noBigint64array,
-  "no-function-caller-arguments": noFunctionCallerArguments,
-  "no-math-sum-precise": noMathSumPrecise,
-  "no-temporal": noTemporal,
-  "regexp-flag": regexpFlag,
-};
-registerSelfRules(SELF_RULES);
-
 const rule: Rule.RuleModule = {
   meta: {
     type: "problem",
@@ -97,11 +75,8 @@ const rule: Rule.RuleModule = {
     // Avoid running when the parser did not produce a JS Program (eg, non-ESTree processors)
     if (ast?.type && ast.type !== "Program") return {};
     if (isDeclarationFile(ctx.filename)) return {};
-    const plan = planFor(
-      ctx.options[0] ?? EMPTY_OPTIONS,
-      getTypedParserServices(ctx) !== undefined,
-    );
-    const { target, delegates, mappedFeatureIds, beyondBaseline } = plan;
+    const plan = planFor(ctx.options[0] ?? {}, getTypedParserServices(ctx) !== undefined);
+    const { target, delegates, mappedFeatureIds, reported } = plan;
     const pendingDelegates: Array<{
       featureId: string;
       delegate: Delegate;
@@ -136,13 +111,6 @@ const rule: Rule.RuleModule = {
       }
     }
 
-    if (process.env.BASELINE_DEBUG === "1") {
-      // eslint-disable-next-line no-console
-      console.log(
-        `[baseline-js] resolvers=${listResolverPlugins().join(",")} entries=${delegates.length}`,
-      );
-    }
-
     const host = delegateHost(ctx);
     const delegateListeners = delegates.map(({ featureId, delegate, rule: delegateRule }) => {
       const delegateContext = {
@@ -167,7 +135,7 @@ const rule: Rule.RuleModule = {
           if (isAlias) return;
           claimReference(reference, descriptor.featureId);
         }
-        if (!beyondBaseline.has(descriptor)) return;
+        if (!reported.has(descriptor)) return;
         if (plan.ignoresNodeType(node.type) || isErased(node)) return;
         if (!addFeature(reportedFeatures, node, descriptor.featureId)) return;
 

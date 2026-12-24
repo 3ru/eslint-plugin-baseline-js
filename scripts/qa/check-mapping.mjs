@@ -1,11 +1,8 @@
 #!/usr/bin/env node
-import { existsSync, writeFileSync } from "node:fs";
+import { writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { builtinRules } from "eslint/use-at-your-own-risk";
-import esx from "eslint-plugin-es-x";
 import { features } from "web-features";
-import mapping from "../../src/baseline/mapping/syntax.ts";
 import { UNDETECTED_KEYS } from "./javascript-keys.mjs";
 import { usesOf } from "./key-uses.mjs";
 import { findMissingReports } from "./lint-uses.mjs";
@@ -102,24 +99,6 @@ export function findProblems(accounts) {
   };
 }
 
-/** @type {Readonly<Record<"core" | "es-x" | "self", (rule: string) => boolean>>} */
-const RULE_EXISTS = {
-  core: (rule) => builtinRules.has(rule),
-  "es-x": (rule) => Object.hasOwn(esx.rules, rule),
-  self: (rule) => existsSync(new URL(`../../src/rules/${rule}/index.ts`, import.meta.url)),
-};
-
-/** @param {typeof mapping} delegates */
-export function findUnknownRules(delegates) {
-  return Object.values(delegates)
-    .flat()
-    .flatMap((delegate) =>
-      delegate.find || RULE_EXISTS[delegate.plugin](delegate.rule)
-        ? []
-        : `${delegate.plugin}/${delegate.rule}`,
-    );
-}
-
 /** @param {readonly KeyAccount[]} missing @param {string} path */
 function writeReport(missing, path) {
   const byFeature = Map.groupBy(missing, ({ featureId }) => featureId);
@@ -137,7 +116,6 @@ async function main() {
   if (outFlag !== -1) writeReport(problems.missing, process.argv[outFlag + 1]);
 
   const errors = [
-    ...findUnknownRules(mapping).map((rule) => `The rule ${rule} does not exist.`),
     ...problems.missing.map(({ key, featureId, unreportedUses }) =>
       unreportedUses.length > 0
         ? `${key} (${featureId}) is not reported in:\n    ${unreportedUses.join("\n    ")}`

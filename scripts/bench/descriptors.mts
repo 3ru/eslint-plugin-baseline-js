@@ -1,6 +1,7 @@
-/** The plugin's generated data, read as text so src stays out of the bench type check. */
+/** The plugin's data, read as text or by path so src stays out of the bench type check. */
 import { readdirSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
+import { pathToFileURL } from "node:url";
 import { z } from "zod";
 import type { GeneratedDescriptor } from "../../src/baseline/types.ts";
 import { compareText, type Parser, parseJson, ROOT, sha256, sha256File } from "./lib.mts";
@@ -17,6 +18,9 @@ export type { BenchDescriptor } from "./types.mts";
 
 const DATA_DIR = join(ROOT, "src", "baseline", "data");
 const SYNTAX_MAPPING = join(ROOT, "src", "baseline", "mapping", "syntax.ts");
+const { default: syntaxMapping }: { default: Readonly<Record<string, unknown>> } = await import(
+  pathToFileURL(SYNTAX_MAPPING).href
+);
 
 const ObjectArgSchema = z.strictObject({
   index: z.number(),
@@ -146,26 +150,16 @@ export function loadFeatures(): FeatureMap {
   };
 }
 
+/** The features that a syntax delegate can report. */
 export function syntaxMappingIds(): string[] {
-  // Each two-space-indented line opens an entry, so one the pattern cannot read fails loudly.
-  const [, table = ""] = readFileSync(SYNTAX_MAPPING, "utf8").split("const mapping");
-  const entries = table.split(/^(?= {2}[^\s\]])/m).slice(1);
-
-  if (entries.length === 0) throw new Error("syntax.ts: no mapping entries found");
-
-  return entries.map((entry) => {
-    const match = /^ {2}(?:"([a-z0-9-]+)"|([a-z][a-z0-9]*)): \[/.exec(entry);
-    const id = match?.[1] ?? match?.[2];
-
-    if (id === undefined) {
-      throw new Error(`syntax.ts: unexpected mapping entry ${entry.split("\n", 1).join("")}`);
-    }
-
-    return id;
-  });
+  return Object.keys(syntaxMapping);
 }
 
-/** Keyed exactly as src/rules/feature-usage/builder.ts keys its listeners. */
+/**
+ * The names that a call, a construction or a member can match, which decide the class of a name.
+ * An event counts as a call of `addEventListener`. A member of a global counts once, although the
+ * rule can also find it by type.
+ */
 export function listenerBuckets(list: readonly BenchDescriptor[]): ListenerBuckets {
   const buckets: ListenerBuckets = {
     calls: new Map(),

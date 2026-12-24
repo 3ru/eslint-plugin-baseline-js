@@ -1,5 +1,7 @@
 import { promises as fs } from "node:fs";
 import { Session } from "node:inspector/promises";
+import os from "node:os";
+import { join } from "node:path";
 import { setFlagsFromString } from "node:v8";
 import type { ParserOptions } from "@typescript-eslint/parser";
 import { ESLint } from "eslint";
@@ -250,6 +252,41 @@ beforeAll(async () => {
 });
 
 afterAll(() => session.disconnect());
+
+describe("work per run", () => {
+  async function blocksFor(fileCount: number, available: number) {
+    const root = await fs.mkdtemp(join(os.tmpdir(), "baseline-js-run-"));
+    try {
+      await Promise.all(
+        Array.from({ length: fileCount }, (_, index) =>
+          fs.writeFile(join(root, `file${index}.js`), "export const id = 1;"),
+        ),
+      );
+      const detector = { preset: "auto" };
+      const options = { available, includeWebApis: detector, includeJsBuiltins: detector };
+      const eslint = new ESLint({
+        cwd: root,
+        overrideConfigFile: true,
+        overrideConfig: {
+          plugins: { "baseline-js": { rules: plugin.rules } },
+          rules: { "baseline-js/use-baseline": ["error", options] },
+        },
+      });
+      await takeExecutedBlocks();
+      expect(await eslint.lintFiles(["."])).toHaveLength(fileCount);
+      return await takeExecutedBlocks();
+    } finally {
+      await fs.rm(root, { recursive: true, force: true });
+    }
+  }
+
+  it("reads the options and the data once for all files", async () => {
+    // Each run has a target of its own, so neither can use what the other prepared.
+    const ten = await blocksFor(10, 1901);
+    const twenty = await blocksFor(20, 1902);
+    expect(twenty - ten).toBeLessThan(ten / 4);
+  });
+});
 
 describe("work per file", () => {
   const sizes = [100, 200, 400];

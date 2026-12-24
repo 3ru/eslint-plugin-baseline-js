@@ -98,8 +98,12 @@ function importMetaResolve(meta: WithParent<MetaProperty>): Node | false {
 
 const MODULE_TYPES = ["json", "css", "text"] as const;
 
-function moduleType(type: (typeof MODULE_TYPES)[number]): Delegate {
-  return { plugin: "self", rule: "import-attributes", options: [{ keyword: "with", type }] };
+function moduleType(type: (typeof MODULE_TYPES)[number], dynamicOnly = false): Delegate {
+  return {
+    plugin: "self",
+    rule: "import-attributes",
+    options: [{ keyword: "with", type, dynamicOnly }],
+  };
 }
 
 function regexpFlag(flag: string): Delegate {
@@ -307,7 +311,9 @@ const mapping: SyntaxMapping = {
     }),
   ],
   "json-modules": [
-    moduleType("json"),
+    // TypeScript requires the attribute on a statement, whatever loads the module in the end.
+    // https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-7.html#validated-json-imports-in---module-nodenext
+    moduleType("json", true),
     key(
       "javascript.grammar.trailing_commas.trailing_commas_in_dynamic_import",
       "Trailing commas in dynamic import",

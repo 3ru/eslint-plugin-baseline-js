@@ -1,7 +1,8 @@
 import type { Rule } from "eslint";
-import { getIncludedDescriptors, needsTypes } from "../baseline/loader";
+import webApiDescriptors from "../baseline/data/descriptors.api";
+import builtInDescriptors from "../baseline/data/descriptors.jsbi";
 import mapping from "../baseline/mapping/syntax";
-import type { Delegate } from "../baseline/mapping/types";
+import type { Delegate, StatusSource } from "../baseline/mapping/types";
 import { isBeyondBaseline } from "../baseline/resolve";
 import type { Descriptor } from "../baseline/types";
 import {
@@ -29,17 +30,18 @@ export interface RulePlan {
   readonly delegates: readonly PlannedDelegate[];
   readonly mappedFeatureIds: ReadonlySet<string>;
   readonly descriptors: DescriptorIndex;
-  readonly beyondBaseline: ReadonlySet<Descriptor>;
+  readonly reported: ReadonlySet<Descriptor>;
   readonly typed: BuildOptions["typed"];
   readonly ignoresNodeType: (nodeType: string) => boolean;
 }
 
-interface CachedPlans {
-  readonly signature: string;
-  readonly variants: Map<boolean, RulePlan>;
-}
+const plans = new Map<string, RulePlan>();
 
-const cachedPlans = new WeakMap<CommonRuleOptions, CachedPlans>();
+/** Whether the rule can match the descriptor only with type information. */
+function needsTypes(descriptor: Descriptor): boolean {
+  if ("iface" in descriptor) return !descriptor.globals;
+  return descriptor.kind === "newWithOptions" && !!descriptor.typedOnly;
+}
 
 function usesTypes(
   option: "includeWebApis" | "includeJsBuiltins",
@@ -56,64 +58,56 @@ function usesTypes(
 }
 
 function compilePlan(options: CommonRuleOptions, typesAvailable: boolean): RulePlan {
-  const { target, webApis, jsBuiltins, ignoresFeature, ignoresNodeType } =
-    parseRuleOptions(options);
+  const { target, webApis, jsBuiltins, ignores, ignoresNodeType } = parseRuleOptions(options);
+  const reports = ({ featureId, compatKey }: StatusSource) =>
+    !ignores(featureId, compatKey) && isBeyondBaseline(featureId, target, compatKey);
 
   const delegates: PlannedDelegate[] = [];
   const mappedFeatureIds = new Set<string>();
   for (const [featureId, entries] of Object.entries(mapping)) {
-    if (ignoresFeature(featureId)) continue;
     for (const delegate of entries) {
       const { compatKey, coveredBy } = delegate;
-      if (!isBeyondBaseline(featureId, target, compatKey)) continue;
-      if (coveredBy && isBeyondBaseline(coveredBy.featureId, target, coveredBy.compatKey)) continue;
+      if (!reports({ featureId, compatKey }) || (coveredBy && reports(coveredBy))) continue;
       if (!compatKey) mappedFeatureIds.add(featureId);
-      const rule = delegate.find
-        ? createFinderRule(delegate.find)
-        : resolveDelegateRule(delegate.plugin, delegate.rule);
-      if (rule) delegates.push({ featureId, delegate, rule });
+      const rule = delegate.find ? createFinderRule(delegate.find) : resolveDelegateRule(delegate);
+      delegates.push({ featureId, delegate, rule });
     }
   }
 
   const typedWeb = usesTypes("includeWebApis", webApis, typesAvailable);
   const typedJs = usesTypes("includeJsBuiltins", jsBuiltins, typesAvailable);
-  function enabled(included: readonly Descriptor[], typed: boolean) {
-    return included.filter(
-      (descriptor) => (typed || !needsTypes(descriptor)) && !ignoresFeature(descriptor.featureId),
+  function enabled(all: readonly Descriptor[], detector: Detector | false, typed: boolean) {
+    if (!detector) return [];
+    return all.filter(
+      (descriptor) => detector.includes(descriptor.featureId) && (typed || !needsTypes(descriptor)),
     );
   }
-  const web = enabled(getIncludedDescriptors({ webApis }), typedWeb);
-  const builtIns = enabled(getIncludedDescriptors({ jsBuiltins }), typedJs);
+  const web = enabled(webApiDescriptors, webApis, typedWeb);
+  const builtIns = enabled(builtInDescriptors, jsBuiltins, typedJs);
   const typed = new Set([...(typedWeb ? web : []), ...(typedJs ? builtIns : [])]);
   const candidates = [...web, ...builtIns];
-  const beyondBaseline = new Set(
-    candidates.filter((d) => isBeyondBaseline(d.featureId, target, d.compatKey)),
-  );
+  const reported = new Set(candidates.filter(reports));
   return {
     target,
     delegates,
     mappedFeatureIds,
     descriptors: indexDescriptors(
-      candidates.filter((d) => beyondBaseline.has(d) || mappedFeatureIds.has(d.featureId)),
+      candidates.filter((d) => reported.has(d) || mappedFeatureIds.has(d.featureId)),
       (d) => typed.has(d),
     ),
-    beyondBaseline,
+    reported,
     typed: typedWeb || typedJs ? { webApis: typedWeb } : undefined,
     ignoresNodeType,
   };
 }
 
+/** Files with equal options share a plan. */
 export function planFor(options: CommonRuleOptions, typesAvailable: boolean): RulePlan {
-  const signature = JSON.stringify(options);
-  let plans = cachedPlans.get(options);
-  if (plans?.signature !== signature) {
-    plans = { signature, variants: new Map() };
-    cachedPlans.set(options, plans);
-  }
-  let plan = plans.variants.get(typesAvailable);
+  const key = JSON.stringify([options, typesAvailable]);
+  let plan = plans.get(key);
   if (!plan) {
     plan = compilePlan(options, typesAvailable);
-    plans.variants.set(typesAvailable, plan);
+    plans.set(key, plan);
   }
   return plan;
 }

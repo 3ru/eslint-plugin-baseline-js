@@ -184,10 +184,10 @@ describe("names in types", () => {
 
 /** Reports on import attributes and string names show which module statements reach the output. */
 function moduleReports(messages: readonly Linter.LintMessage[]) {
-  return subjects(messages.filter(({ message }) => /ID: (js|json)-modules\.$/.test(message)));
+  return subjects(messages.filter(({ message }) => /ID: (js|css)-modules\.$/.test(message)));
 }
 
-const SHAPE = '"./shape.json" with { type: "json" }';
+const SHAPE = '"./shape.css" with { type: "css" }';
 
 describe("module statements", () => {
   it.each([

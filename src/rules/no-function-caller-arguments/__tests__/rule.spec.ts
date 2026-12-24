@@ -7,7 +7,7 @@ async function run(code: string, sourceType: "module" | "script" = "module") {
     overrideConfigFile: true,
     overrideConfig: {
       languageOptions: { ecmaVersion: 2022, sourceType },
-      plugins: { "baseline-js": plugin as unknown as ESLint.Plugin },
+      plugins: { "baseline-js": plugin },
       rules: { "baseline-js/no-function-caller-arguments": "error" },
     },
   });

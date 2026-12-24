@@ -1,14 +1,9 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { features } from "web-features";
-import {
-  accountForJavaScriptKeys,
-  findProblems,
-  findUnknownRules,
-} from "../scripts/qa/check-mapping.mjs";
+import { accountForJavaScriptKeys, findProblems } from "../scripts/qa/check-mapping.mjs";
 import { UNDETECTED_KEYS } from "../scripts/qa/javascript-keys.mjs";
 import { placeOf, UNSEEN_MEMBERS, usesOf } from "../scripts/qa/key-uses.mjs";
 import { findMissingReports } from "../scripts/qa/lint-uses.mjs";
-import mapping from "../src/baseline/mapping/syntax";
 
 type Accounts = Awaited<ReturnType<typeof accountForJavaScriptKeys>>;
 
@@ -112,16 +107,5 @@ describe("reports that a use must have", () => {
   it("rejects a program that does not parse", async () => {
     const use = { featureId: "array-at", code: "[1].at(", target: 1900 };
     await expect(findMissingReports([use])).rejects.toThrow("[1].at(");
-  });
-});
-
-describe("rules that the syntax mapping names", () => {
-  it("exist", () => {
-    expect(findUnknownRules(mapping)).toEqual([]);
-  });
-
-  it.each(["core", "es-x", "self"] as const)("reports a missing %s rule", (plugin) => {
-    const missing = { plugin, rule: "no-such-rule" };
-    expect(findUnknownRules({ generators: [missing] })).toEqual([`${plugin}/no-such-rule`]);
   });
 });

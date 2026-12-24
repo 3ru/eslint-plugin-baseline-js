@@ -101,7 +101,7 @@ export default [
 <summary>Set up a tsconfig.json for these checks</summary>
 
 Your `tsconfig.json` must include the files you lint. A folder name such as `src` covers all four TypeScript extensions.
-TypeScript needs declarations for the APIs you use. Your project or a dependency can [add missing members](/docs/config#feature-detection) to a standard interface.
+The `lib` setting loads the interfaces that identify a native value. The rule also reports [members that this library is too old to declare](/docs/config#feature-detection), although TypeScript itself prints an error for them.
 
 For example, a browser project using Iterator helpers can include `DOM` and `ESNext` declarations:
 
@@ -137,7 +137,7 @@ The 'getOrInsert' member of Map instances does not meet your Baseline Widely ava
 ```
 
 <Callout type="warn" title="No report on an instance method?">
-Check the parser project and the receiver's type. A missing declaration or a value typed as `any` can hide a check.
+Check the parser project and the receiver's type. A value typed as `any` hides a check, and so does an interface that your `lib` setting does not load.
 See the [FAQ](/docs/meta/faq#why-is-an-api-not-reported) for the full checklist.
 </Callout>
 

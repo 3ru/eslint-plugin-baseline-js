@@ -423,6 +423,44 @@ other.at(0);`,
   }
 });
 
+it.each([
+  { lib: ["ES2015", "DOM"], lines: [2] },
+  { lib: ["ES2015"], lines: [] },
+])("needs a library that declares the interface: $lib", async ({ lib, lines }) => {
+  const code = "declare const pattern: URLPattern;\npattern.hasRegExpGroups;";
+  const fixture = await createTypedFixture(code, { lib });
+  try {
+    const messages = await lintTypedFixture(fixture, {
+      available: reportingPolicyFor("urlpattern"),
+      includeWebApis: { preset: "type-aware", only: ["urlpattern"] },
+    });
+    expect(messages.map(({ line }) => line)).toEqual(lines);
+  } finally {
+    await fs.rm(fixture.root, { recursive: true, force: true });
+  }
+});
+
+it.each([
+  { lib: ["ESNext"], reported: ["getOrInsert", "union"] },
+  { lib: ["ES2023"], reported: ["getOrInsert"] },
+])("needs a type for the result of a method: $lib", async ({ lib, reported }) => {
+  const code = `declare const groups: Map<string, Set<number>>, other: Set<number>;
+groups.getOrInsert("a", new Set()).union(other);`;
+  const fixture = await createTypedFixture(code, { lib });
+  const features = ["getorinsert", "set-methods"];
+  try {
+    const messages = await lintTypedFixture(fixture, {
+      available: reportingPolicyFor(...features),
+      includeJsBuiltins: { preset: "type-aware", only: features },
+    });
+    expect(messages.map(({ message }) => /^The '(\w+)' member/.exec(message)?.[1])).toEqual(
+      reported,
+    );
+  } finally {
+    await fs.rm(fixture.root, { recursive: true, force: true });
+  }
+});
+
 it("reads the DOM types that a project loads from @types/web", async () => {
   const fixture = await createTypedFixture(
     `/// <reference types="web" />

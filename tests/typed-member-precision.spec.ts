@@ -1,7 +1,8 @@
 import { promises as fs } from "node:fs";
 import ts from "typescript";
 import { describe, expect, it } from "vitest";
-import { getIncludedDescriptors } from "../src/baseline/loader";
+import webApiDescriptors from "../src/baseline/data/descriptors.api";
+import builtInDescriptors from "../src/baseline/data/descriptors.jsbi";
 import type { CommonRuleOptions } from "../src/config";
 import { lintWithBaseline } from "./helpers";
 import { compatYearPolicyMessage, reportingPolicyFor } from "./utils/policy";
@@ -34,16 +35,24 @@ describe("typed member compatibility ownership", () => {
     expect(messages).toHaveLength(2);
     expect(messages).toMatchObject([
       {
-        message:
-          "The 'collapsed' member of StaticRange instances does not meet your Baseline 2019 target. Its Baseline year is 2020. Feature ID: selection-api.",
+        message: compatYearPolicyMessage(
+          "selection-api",
+          "api.StaticRange.collapsed",
+          2019,
+          "The 'collapsed' member of StaticRange instances",
+        ),
         line: 5,
         column: 13,
         endLine: 5,
         endColumn: 22,
       },
       {
-        message:
-          "The 'collapsed' member of AbstractRange instances does not meet your Baseline 2019 target. Its Baseline year is 2021. Feature ID: selection-api.",
+        message: compatYearPolicyMessage(
+          "selection-api",
+          "api.AbstractRange.collapsed",
+          2019,
+          "The 'collapsed' member of AbstractRange instances",
+        ),
         line: 6,
         column: 15,
         endLine: 6,
@@ -99,7 +108,12 @@ describe("typed member compatibility ownership", () => {
     );
     expect(messages.map((message) => message.line)).toEqual([5, 6]);
     expect(messages[0].message).toBe(
-      "The 'collapsed' member of AbstractRange instances does not meet your Baseline 2020 target. Its Baseline year is 2021. Feature ID: selection-api.",
+      compatYearPolicyMessage(
+        "selection-api",
+        "api.AbstractRange.collapsed",
+        2020,
+        "The 'collapsed' member of AbstractRange instances",
+      ),
     );
     expect(messages[1].message).toBe(messages[0].message);
   });
@@ -542,7 +556,7 @@ describe("typed member compatibility ownership", () => {
         }
         return names;
       };
-      const descriptors = getIncludedDescriptors({ webApis: true, jsBuiltins: true });
+      const descriptors = [...webApiDescriptors, ...builtInDescriptors];
       const hidden = descriptors.flatMap((member) => {
         if (member.kind !== "member" || !member.compatKey) return [];
         const extended = ancestorsOf(member.compatKey.split(".")[1]);

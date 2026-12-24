@@ -226,7 +226,7 @@ describe("events on global objects without type information", () => {
       overrideConfigFile: true,
       overrideConfig: {
         languageOptions: { ecmaVersion: 2022, sourceType: "module" },
-        plugins: { "baseline-js": plugin as unknown as ESLint.Plugin },
+        plugins: { "baseline-js": plugin },
         rules: {
           "baseline-js/use-baseline": [
             "error",

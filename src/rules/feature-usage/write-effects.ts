@@ -1,5 +1,6 @@
 import type ts from "typescript";
-import { getIncludedDescriptors } from "../../baseline/loader";
+import webApiDescriptors from "../../baseline/data/descriptors.api";
+import builtInDescriptors from "../../baseline/data/descriptors.jsbi";
 import type { StaticMemberDescriptor, TypedDescriptor, WriteEffect } from "../../baseline/types";
 import { entryOf, once } from "./memoize";
 import type { PlatformTypes } from "./platform-types";
@@ -46,7 +47,7 @@ function propertiesNamed(prop: string): readonly PlatformProperty[] {
 
 const properties = once(() => {
   const found = new Map<string, PlatformProperty[]>();
-  for (const descriptor of getIncludedDescriptors({ webApis: true, jsBuiltins: true })) {
+  for (const descriptor of [...webApiDescriptors, ...builtInDescriptors]) {
     const { kind } = descriptor;
     if (kind === "member" || kind === "instanceMember" || kind === "staticMember")
       entryOf(found, descriptor.prop, () => []).push(descriptor);

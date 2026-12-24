@@ -86,8 +86,7 @@ const PRESET_TYPE_USE = {
 
 export interface Detector {
   readonly useTypes: TypeUse;
-  readonly only: readonly string[];
-  readonly ignore: readonly string[];
+  readonly includes: (featureId: string) => boolean;
 }
 
 /** The options as the rule reads them, with one target and every default applied. */
@@ -95,7 +94,7 @@ export interface RuleOptions {
   readonly target: BaselineOption;
   readonly webApis: Detector | false;
   readonly jsBuiltins: Detector | false;
-  readonly ignoresFeature: (featureId: string) => boolean;
+  readonly ignores: (featureId: string, compatKey?: string) => boolean;
   readonly ignoresNodeType: (nodeType: string) => boolean;
 }
 
@@ -107,7 +106,11 @@ function parseDetector(input: DetectorInput = false): Detector | false {
     only = [],
     ignore = [],
   }: DetectorSettings = input === true ? {} : input;
-  return { useTypes, only, ignore };
+  return {
+    useTypes,
+    includes: (featureId) =>
+      (only.length === 0 || only.includes(featureId)) && !ignore.includes(featureId),
+  };
 }
 
 function parsePatterns(
@@ -129,12 +132,19 @@ function parsePatterns(
     compiled.some((pattern) => (pattern instanceof RegExp ? pattern.test(name) : pattern === name));
 }
 
+/** An entry names a feature, matches feature IDs as a pattern, or names one compatibility key. */
+function parseIgnoreFeatures(entries: readonly string[] = []): RuleOptions["ignores"] {
+  const ignoresFeature = parsePatterns("ignoreFeatures", entries);
+  return (featureId, compatKey) =>
+    ignoresFeature(featureId) || (compatKey !== undefined && entries.includes(compatKey));
+}
+
 export function parseRuleOptions(input: CommonRuleOptions): RuleOptions {
   return {
     target: input.available ?? input.baseline ?? BASELINE.WIDELY,
     webApis: parseDetector(input.includeWebApis),
     jsBuiltins: parseDetector(input.includeJsBuiltins),
-    ignoresFeature: parsePatterns("ignoreFeatures", input.ignoreFeatures),
+    ignores: parseIgnoreFeatures(input.ignoreFeatures),
     ignoresNodeType: parsePatterns("ignoreNodeTypes", input.ignoreNodeTypes),
   };
 }

@@ -16,6 +16,8 @@ interface Options {
   type?: string;
   /** Leaves out the module types that have a feature of their own. */
   exceptTypes?: readonly string[];
+  /** Limits the reports to `import()`. */
+  dynamicOnly?: boolean;
 }
 
 const rule: Rule.RuleModule = {
@@ -30,6 +32,7 @@ const rule: Rule.RuleModule = {
           keyword: { enum: ["with", "assert"] },
           type: { type: "string" },
           exceptTypes: { type: "array", items: { type: "string" } },
+          dynamicOnly: { type: "boolean" },
         },
         required: ["keyword"],
         additionalProperties: false,
@@ -37,7 +40,7 @@ const rule: Rule.RuleModule = {
     ],
   },
   create(context) {
-    const { keyword, type, exceptTypes = [] } = context.options[0] as Options;
+    const { keyword, type, exceptTypes = [], dynamicOnly } = context.options[0] as Options;
 
     function checkAttribute(attribute: ImportAttribute | Property, name: string | null) {
       const { value } = attribute;
@@ -58,9 +61,11 @@ const rule: Rule.RuleModule = {
     }
 
     return {
-      ImportDeclaration: checkDeclaration,
-      ExportNamedDeclaration: checkDeclaration,
-      ExportAllDeclaration: checkDeclaration,
+      ...(!dynamicOnly && {
+        ImportDeclaration: checkDeclaration,
+        ExportNamedDeclaration: checkDeclaration,
+        ExportAllDeclaration: checkDeclaration,
+      }),
       ImportExpression({ options }) {
         if (options?.type !== "ObjectExpression") return;
         const attributes = finalObjectProperty(options, keyword)?.value;

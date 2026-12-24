@@ -1,13 +1,12 @@
 import type { AST, Rule, SourceCode } from "eslint";
 import type { Node } from "estree";
+import type { OwnRuleName } from "../../utils/delegate-resolver";
 
 /** A rule of ESLint, eslint-plugin-es-x or this plugin that reports the construct. */
-interface NamedRule {
-  plugin: "es-x" | "core" | "self";
-  rule: string;
-  options?: readonly unknown[];
-  find?: undefined;
-}
+export type NamedRule = (
+  | { plugin: "core" | "es-x"; rule: string }
+  | { plugin: "self"; rule: OwnRuleName }
+) & { options?: readonly unknown[]; find?: undefined };
 
 /** Finds one construct in the nodes of a type, and returns the node or token to report. */
 type Find<T extends Node["type"]> = (

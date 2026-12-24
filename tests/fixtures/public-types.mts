@@ -25,8 +25,25 @@ export default defineConfig(
   baselineJs.configs.baseline(),
   baselineJs.configs.recommended(),
   baselineJs.configs["recommended-ts"](),
-  { plugins, extends: ["baseline-js/recommended", baselineJs.configs["recommended-ts"]] },
+  {
+    plugins,
+    extends: [
+      "baseline-js/recommended",
+      baselineJs.configs["recommended-ts"]({ level: "warn" }),
+      baselineJs.configs.baseline(),
+    ],
+  },
 );
+
+// Used by value, a preset needs a call. ESLint stops when it finds a function among the configs.
+// @ts-expect-error
+defineConfig(baselineJs.configs.recommended);
+// @ts-expect-error
+defineConfig([baselineJs.configs.baseline]);
+// @ts-expect-error
+export const uncalled: Linter.Config[] = [baselineJs.configs["recommended-ts"]];
+// @ts-expect-error
+defineConfig({ plugins, extends: [baselineJs.configs.recommended] });
 
 // @ts-expect-error A target is "widely", "newly", or a year.
 baselineJs.configs.baseline({ available: "limited" });

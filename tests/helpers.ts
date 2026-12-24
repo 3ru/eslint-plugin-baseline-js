@@ -21,7 +21,7 @@ export async function lintWithBaseline(
         ecmaVersion: 2022,
         sourceType: opts.sourceType ?? "script",
       },
-      plugins: { "baseline-js": plugin as unknown as ESLint.Plugin },
+      plugins: { "baseline-js": plugin },
       rules: { "baseline-js/use-baseline": ["error", { available, ...ruleOptions }] },
     },
   });

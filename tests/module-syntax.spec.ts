@@ -46,14 +46,14 @@ describe("import and export statements", () => {
   });
 
   it("reports the newer syntax inside them", () => {
-    const code = 'export * as shapes from "./shapes.json" with { type: "json" };';
+    const code = 'export * as shapes from "./shapes.css" with { type: "css" };';
     for (const parser of [espree, typescript]) {
       const reports = (...source: [featureId: string, compatKey: string]) =>
         reportedText(...source, code, parser);
       expect(reports("js-modules", "javascript.statements.import")).toEqual([code]);
       expect(
-        reports("json-modules", "javascript.statements.import.import_attributes.type_json"),
-      ).toEqual(['type: "json"']);
+        reports("css-modules", "javascript.statements.import.import_attributes.type_css"),
+      ).toEqual(['type: "css"']);
     }
   });
 });
@@ -63,7 +63,6 @@ describe("attributes on module requests", () => {
   const assertion = "javascript.statements.import.import_assertions";
 
   it.each([
-    ["json-modules", `${attribute}.type_json`, "json"],
     ["css-modules", `${attribute}.type_css`, "css"],
     ["text-modules", `${attribute}.type_text`, "text"],
   ])("tells %s from other module types", (featureId, compatKey, type) => {
@@ -87,16 +86,37 @@ describe("attributes on module requests", () => {
   });
 
   it("reports each attribute of a static and a dynamic request", () => {
-    const attributes = '{ type: "json", integrity: "x" }';
+    const attributes = '{ type: "css", integrity: "x" }';
     for (const parser of [espree, typescript]) {
       for (const code of [
         `import "./data" with ${attributes};`,
         `import("./data", { with: ${attributes} });`,
       ]) {
-        expect(reportedText("json-modules", `${attribute}.type_json`, code, parser)).toEqual([
-          'type: "json"',
+        expect(reportedText("css-modules", `${attribute}.type_css`, code, parser)).toEqual([
+          'type: "css"',
         ]);
         expect(reportedText("js-modules", attribute, code, parser)).toEqual(['integrity: "x"']);
+      }
+    }
+  });
+
+  it("reports the JSON type of a dynamic request only", () => {
+    for (const parser of [espree, typescript]) {
+      const json = (code: string) =>
+        reportedText("json-modules", `${attribute}.type_json`, code, parser);
+      const others = (code: string) => reportedText("js-modules", attribute, code, parser);
+
+      expect(json('import("./data", { with: { type: "json" } });')).toEqual(['type: "json"']);
+      expect(json('import("./data", { with: { type: "other" } });')).toEqual([]);
+      for (const statement of [
+        'void data; import data from "./data"',
+        'import "./data"',
+        'export { default } from "./data"',
+        'export * from "./data"',
+      ]) {
+        const code = `${statement} with { type: "json", integrity: "x" };`;
+        expect(json(code)).toEqual([]);
+        expect(others(code)).toEqual(['integrity: "x"']);
       }
     }
   });
@@ -106,7 +126,8 @@ describe("attributes on module requests", () => {
     expect(reportedText("import-assertions", assertion, code, typescript)).toEqual([
       'type: "json"',
     ]);
-    expect(reportedText("json-modules", `${attribute}.type_json`, code, typescript)).toEqual([]);
+    const dynamic = 'import("./data.json", { assert: { type: "json" } });';
+    expect(reportedText("json-modules", `${attribute}.type_json`, dynamic, typescript)).toEqual([]);
     expect(
       reportedText("import-assertions", assertion, code.replace("assert", "with"), typescript),
     ).toEqual([]);

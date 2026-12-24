@@ -34,8 +34,9 @@ afterEach(async () => {
 async function project(files: Record<string, string>, include = Object.keys(files)) {
   const root = await fs.mkdtemp(join(os.tmpdir(), "baseline-js-presets-"));
   roots.push(root);
-  const compilerOptions = { target: "ESNext", module: "ESNext", moduleResolution: "Bundler" };
-  const tsconfig = JSON.stringify({ compilerOptions: { ...compilerOptions, types: [] }, include });
+  const module = { module: "ESNext", moduleResolution: "Bundler" };
+  const compilerOptions = { ...module, target: "ESNext", allowJs: true, types: [] };
+  const tsconfig = JSON.stringify({ compilerOptions, include });
   for (const [name, contents] of Object.entries({ ...files, "tsconfig.json": tsconfig })) {
     await fs.writeFile(join(root, name), contents);
   }
@@ -91,6 +92,24 @@ describe.each([
   });
 });
 
+describe("recommended in JavaScript files", () => {
+  it.each([
+    { ...difference, code: "const seen = new Set([1]);\nseen.difference(new Set([2]));" },
+    {
+      featureId: "check-visibility",
+      code: 'const title = document.createElement("h1");\ntitle.checkVisibility();',
+      line: 2,
+      column: 7,
+    },
+  ])("reports $featureId where the parser provides types", async (usage) => {
+    const root = await project({ "script.js": usage.code });
+    const preset = plugin.configs.recommended({ available: reportingPolicyFor(usage.featureId) });
+    const typed = { ...preset, languageOptions: typedLanguageOptions(root) };
+    expect(await lint(root, [register, typed])).toEqual({ "script.js": report(usage) });
+    expect(await lint(root, [register, preset])).toEqual({ "script.js": [] });
+  });
+});
+
 describe("plugin configs", () => {
   const usages = [
     ["baseline", "script.js", bigint],
@@ -131,15 +150,22 @@ describe("plugin configs", () => {
     );
   });
 
-  it.each(usages)("extends applies the defaults of %s and shows its name", async (name, file) => {
-    const extend = (extension: string | Linter.Config) =>
-      defineConfig({ ...register, extends: [extension] });
-    const byName = extend(`baseline-js/${name}`);
-    const rules = await rulesOf(file, [register, ...[plugin.configs[name]()].flat()]);
+  it.each(usages)("extends takes %s by name or as a call", async (name, file) => {
+    const preset = plugin.configs[name]();
+    const byName = defineConfig({ ...register, extends: [`baseline-js/${name}`] });
+    const byCall = defineConfig({ ...register, extends: [preset] });
+    const rules = await rulesOf(file, [register, ...[preset].flat()]);
 
     expect(rules).toHaveProperty(["baseline-js/use-baseline"]);
     expect(await rulesOf(file, byName)).toEqual(rules);
-    expect(extend(plugin.configs[name])).toEqual(byName);
+    expect(await rulesOf(file, byCall)).toEqual(rules);
+    expect(byName.map((config) => config.name)).toContainEqual(
+      expect.stringContaining(`baseline-js/${name}`),
+    );
+  });
+
+  it.each(usages)("%s stops ESLint if it is passed without a call", (name) => {
+    expect(() => defineConfig(plugin.configs[name] as Linter.Config)).toThrow();
   });
 
   it.each(usages)("extends finds %s under another plugin name", async (name, file) => {
