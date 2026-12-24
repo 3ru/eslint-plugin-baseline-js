@@ -4,10 +4,11 @@ import type ts from "typescript";
 import type { TypedDescriptor } from "../../baseline/types";
 import {
   getInferredInitializer,
+  getReadName,
   getStaticMemberName,
   getStaticPropertyName,
+  innerExpression,
   isMemberUse,
-  unwrap,
 } from "../../util/ast";
 import type { TypedParserServices } from "../../util/typed-parser-services";
 import type { DescriptorIndex } from "./builder";
@@ -93,15 +94,6 @@ export function createMemberResolver(
     return types.isAny(original) ? [] : types.branches(original);
   }
 
-  /** The name that a member, a property of a pattern or a global read has. */
-  function nameOf(node: Node): string | null {
-    if (node.type === "Identifier") return node.name;
-    if (node.type === "MemberExpression") return getStaticMemberName(node, sourceCode);
-    return node.type === "Property"
-      ? getStaticPropertyName(node.key, node.computed, sourceCode)
-      : null;
-  }
-
   function membersOf(branches: readonly ts.Type[], key: MemberKey): readonly TypedDescriptor[] {
     return branches.flatMap((branch) => types.membersOf(branch, key)).filter(isReportable);
   }
@@ -115,16 +107,41 @@ export function createMemberResolver(
     return branches.some((branch) => effectOnType(types, branch, key) === "sets");
   }
 
+  /**
+   * Whether a cast tells that a value of several types has one without the platform's member: it
+   * names such a type, or it fits none of the types that have the member.
+   */
+  function isSelection(cast: readonly ts.Type[], behind: readonly ts.Type[], key: MemberKey) {
+    const platform = behind.filter((type) => types.membersOf(type, key).length > 0);
+    const others = behind.filter((type) => !platform.includes(type));
+    if (!platform.length || !others.length) return false;
+    if (!cast.some((type) => types.hasMember(type, key))) return false;
+    return (
+      cast.some((type) => others.some((other) => types.extendsProgramType(type, other))) ||
+      !platform.some((type) => cast.some((target) => types.isAssignable(type, target)))
+    );
+  }
+
+  /**
+   * The types that say which member a place reads. A cast does not change the value, so the
+   * expression behind it answers, unless the cast names the platform's member or code that supplies
+   * its own, or selects another type.
+   */
+  function branchesFor(receiver: Node, key: MemberKey): readonly ts.Type[] {
+    const branches = receiverBranches(receiver);
+    const inner = innerExpression(receiver);
+    if (!inner) return branches;
+    const isDecided = branches.some(
+      (type) => types.membersOf(type, key).length > 0 || types.isImplemented(type, key),
+    );
+    if (isDecided) return branches;
+    const behind = branchesFor(inner, key);
+    return isSelection(branches, behind, key) ? branches : behind;
+  }
+
   function selectForKey({ node, receiver }: MemberSite, key: MemberKey) {
-    let branches = receiverBranches(receiver);
-    let described = membersOf(branches, key);
-    const isCast = unwrap(receiver) !== receiver;
-    if (isCast && !described.length && !branches.some((type) => types.isImplemented(type, key))) {
-      // A cast does not change the value. Only a cast to a type with code of its own says more
-      // about the value than the expression behind it.
-      branches = receiverBranches(unwrap(receiver));
-      described = membersOf(branches, key);
-    }
+    const branches = branchesFor(receiver, key);
+    const described = membersOf(branches, key);
     if (!isMemberUse(node, () => runsSetter(branches, key))) return [];
     // Values matter only if the receiver's type leads to a member that the target can report. An
     // intersection can hide the member of one part behind that of another.
@@ -185,7 +202,7 @@ export function createMemberResolver(
     isReplaced: (reads) =>
       inquiry.isReplaced(
         reads.flatMap((site) => {
-          const name = nameOf(site);
+          const name = getReadName(site, sourceCode);
           return name === null ? [] : [{ site, object: objectOf(site), name, types: [] }];
         }),
       ),

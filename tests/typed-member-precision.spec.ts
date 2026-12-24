@@ -6,7 +6,11 @@ import builtInDescriptors from "../src/baseline/data/descriptors.jsbi";
 import type { CommonRuleOptions } from "../src/config";
 import { lintWithBaseline } from "./helpers";
 import { compatYearPolicyMessage, reportingPolicyFor } from "./utils/policy";
-import { createTypedFixture, lintTypedSource as lint } from "./utils/typed-fixture";
+import {
+  createTypedFixture,
+  lintTypedSource as lint,
+  lintTypedFixture,
+} from "./utils/typed-fixture";
 
 describe("typed member compatibility ownership", () => {
   it("uses the concrete Range and StaticRange histories for inherited fields", async () => {
@@ -571,6 +575,28 @@ describe("typed member compatibility ownership", () => {
       });
       expect(ancestors.get("Window")).toContain("EventTarget");
       expect(hidden).toEqual([]);
+    } finally {
+      await fs.rm(fixture.root, { recursive: true, force: true });
+    }
+  });
+
+  it("finds every member of the global object on another window", async () => {
+    const members = webApiDescriptors.flatMap((entry) =>
+      entry.kind === "member" && entry.base === "window" ? [entry.prop] : [],
+    );
+    const fixture = await createTypedFixture(
+      members.map((name) => `(open() as any).${name};`).join("\n"),
+    );
+    try {
+      const messages = await lintTypedFixture(fixture, {
+        available: 0,
+        includeWebApis: { preset: "type-aware" },
+      });
+      const reported = new Set(
+        messages.map(({ message }) => message.match(/^'window\.(\w+)'/)?.[1]),
+      );
+      expect(members.filter((name) => !reported.has(name))).toEqual([]);
+      expect(members).toContain("caches");
     } finally {
       await fs.rm(fixture.root, { recursive: true, force: true });
     }

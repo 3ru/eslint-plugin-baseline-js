@@ -280,6 +280,11 @@ export function unwrap(node: Node): Node {
   return inner;
 }
 
+/** The expression inside the outermost layer of such syntax. */
+export function innerExpression(node: Node): Node | undefined {
+  return wrappers.has(node.type) && "expression" in node ? (node.expression as Node) : undefined;
+}
+
 /** What the code around an expression does with the place that the expression names. */
 export type Access = "read" | "write" | "update" | "delete" | "typeof";
 
@@ -468,6 +473,13 @@ export function getStaticPropertyName(
   if (!computed) return property.name;
   const local = localConst(property, sourceCode);
   return local && staticKeyValue(local.init);
+}
+
+/** The name that an identifier, a member or a property of a pattern reads. */
+export function getReadName(node: Node, sourceCode: SourceCode): string | null {
+  return node.type === "Property"
+    ? getStaticPropertyName(node.key, node.computed, sourceCode)
+    : getCalleeName(node, sourceCode);
 }
 
 export interface GlobalPath {
@@ -699,17 +711,24 @@ function isUndefined(node: Node): boolean {
   );
 }
 
+/** The values that an object literal gives to a key, also with other literals that it spreads. */
 function valuesOfKey(object: ObjectExpression, key: string): Node[] {
-  return object.properties.flatMap((property) =>
-    property.type === "Property" && staticPropertyName(property.key, property.computed) === key
-      ? property.value
-      : [],
-  );
+  return object.properties.flatMap((property) => {
+    if (property.type === "SpreadElement") {
+      const source = unwrap(property.argument);
+      return source.type === "ObjectExpression" ? valuesOfKey(source, key) : [];
+    }
+    return staticPropertyName(property.key, property.computed) === key ? property.value : [];
+  });
 }
 
-/** An option that is written as `undefined` counts as absent, as built-ins treat it. */
+/**
+ * Whether an object sets an option. The last value of a key counts, and built-ins treat `undefined`
+ * as absent. An unknown object that is spread later can only take the option away by setting it so.
+ */
 export function objectHasKey(object: ObjectExpression, key: string): boolean {
-  return valuesOfKey(object, key).some((value) => !isUndefined(value));
+  const value = valuesOfKey(object, key).pop();
+  return value !== undefined && !isUndefined(value);
 }
 
 export function objectHasKeyWithValues(

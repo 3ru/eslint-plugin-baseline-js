@@ -293,7 +293,7 @@ rules: {
 }
 ```
 
-`ignoreNodeTypes` matches the type of the node that a report points at. Most types come from ESTree, such as `MemberExpression`. A report on an operator such as `??` points at a `Punctuator` token.
+`ignoreNodeTypes` matches the type of the node that a report points at. Most types come from ESTree, such as `MemberExpression`. A report on an operator such as `??` or on a trailing comma points at a `Punctuator` token.
 Prefer `ignoreFeatures`, because one node type can carry reports on many features. For example, `/Expression$/` also hides `new Date().getYear()`.
 
 ### Ignore one API or syntax
@@ -437,11 +437,12 @@ These rules are also exported directly. When enabled directly, they report match
 
 | Rule | Checks |
 | --- | --- |
-| `baseline-js/no-atomics-pause` | `Atomics.pause` calls and member access. |
-| `baseline-js/no-bigint64array` | `BigInt64Array` and `BigUint64Array` construction, calls, and member access. |
+| `baseline-js/no-atomics-pause` | Each read of `Atomics.pause`, called or not. |
+| `baseline-js/no-bigint64array` | Each read of `BigInt64Array` and `BigUint64Array`. |
 | `baseline-js/no-function-caller-arguments` | Non-computed `.caller` and `.arguments` access on known function objects. |
-| `baseline-js/no-math-sum-precise` | `Math.sumPrecise` calls and member access. |
-| `baseline-js/no-temporal` | Direct `Temporal` member access and construction. |
+| `baseline-js/no-math-sum-precise` | Each read of `Math.sumPrecise`, called or not. |
+| `baseline-js/no-temporal` | Each read of `Temporal`. |
 
-The global-based rules check for shadowed globals and support `window` and `globalThis` prefixes. They do not follow aliases.
+The four rules for globals check for shadowed globals and support `window` and `globalThis` prefixes. A `typeof` check of the global or the member itself has no report.
+They follow a `const` to a member, as in `const M = Math; M.sumPrecise(values)`. An alias of the global itself, as in `const { PlainDate } = Temporal`, has one report, where the code reads `Temporal`.
 `no-function-caller-arguments` recognizes function expressions, function declarations and function initializers without reassignment, and unshadowed `Function.prototype`. It skips unknown receivers, parameters, imports, aliases, and reassigned bindings.

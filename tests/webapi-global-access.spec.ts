@@ -232,10 +232,6 @@ describe("Web API global access forms", () => {
       "globalThis.structuredClone = globalThis.structuredClone || clone; structuredClone({});",
       "structured-clone",
     ],
-    [
-      "const native = AbortSignal.any; AbortSignal.any = any; AbortSignal.any = native; AbortSignal.any([]);",
-      "abortsignal-any",
-    ],
   ])("reports a global that can still be the browser's: %s", async (code, featureId) => {
     expect(await messages(code, featureId)).toHaveLength(1);
   });
@@ -320,6 +316,13 @@ describe("Web API global access forms", () => {
     `with (box) { ${Array.from({ length: 3000 }, (_, i) => `n${i + 1}.n${i} = 1;`).join("")} structuredClone({}); n0.x; }`,
   ])("finishes on with statements that depend on each other: %.60s", async (code) => {
     expect(await reportsIn(code, "structured-clone")).toHaveLength(1);
+  });
+
+  it("reports the read that saves a method, and the call after the file puts it back", async () => {
+    const save = "const native = AbortSignal.any; AbortSignal.any = any;";
+    expect(await messages(`${save} AbortSignal.any([]);`, "abortsignal-any")).toHaveLength(1);
+    const restore = "AbortSignal.any = native; AbortSignal.any([]);";
+    expect(await messages(`${save} ${restore}`, "abortsignal-any")).toHaveLength(2);
   });
 
   it("reports an assignment that runs a setter, and a later read", async () => {

@@ -726,6 +726,38 @@ globalThis.onhashchange = null;`,
     }
   });
 
+  it.each(["auto", "off"] as const)(
+    "follows an alias of the window's method with useTypes %s",
+    async (useTypes) => {
+      const only = ["postmessage", "hashchange"];
+      const fixture = await createTypedFixture(
+        `const { addEventListener } = window;
+addEventListener("hashchange", () => {});
+const { addEventListener: on } = window;
+on("message", () => {});
+const listen = self.addEventListener;
+listen("hashchange", () => {});
+listen("message", () => {});
+const { addEventListener: onBus } = window.bus;
+onBus("hashchange", () => {});`,
+        { sample: "sample.js" },
+      );
+      try {
+        const messages = await lintTypedFixture(fixture, {
+          available: NO_BASELINE,
+          includeWebApis: { preset: "auto", only, useTypes },
+        });
+        expect(linesReporting(only, messages)).toEqual([
+          [2, "hashchange"],
+          [4, "postmessage"],
+          [6, "hashchange"],
+        ]);
+      } finally {
+        await fs.rm(fixture.root, { recursive: true, force: true });
+      }
+    },
+  );
+
   it("reports a browser API that no declaration describes", async () => {
     const only = ["webusb"];
     const fixture = await createTypedFixture(

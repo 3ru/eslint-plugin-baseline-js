@@ -23,6 +23,7 @@ import type {
   TypedDescriptor,
 } from "../../baseline/types";
 import {
+  accessOf,
   getGlobalPath,
   getStaticMemberName,
   getStaticPropertyName,
@@ -31,7 +32,6 @@ import {
   unwrap,
 } from "../../util/ast";
 import { getTypedParserServices } from "../../util/typed-parser-services";
-import { startsAtTemporal } from "../no-temporal";
 import { isOwnHandler, matchEventListener } from "./detectors/events";
 import { createOwnEvents } from "./detectors/own-events";
 import { createOwnMembers } from "./detectors/own-members";
@@ -47,11 +47,16 @@ import {
 } from "./detectors/safe-core";
 import { canNameMember } from "./member-keys";
 import { createPlatformReceivers } from "./platform-receivers";
+import { type Child, wrapped } from "./source-index";
 import { createMemberResolver, type MemberSite, siteOf } from "./typed-members";
 
 type CallDescriptor = CallGlobalDescriptor | CallStaticDescriptor | CallMemberWithArgsDescriptor;
 type ConstructionDescriptor = NewIdentDescriptor | NewMemberDescriptor | NewWithOptionsDescriptor;
-type GlobalMemberDescriptor = MemberDescriptor | StaticMemberDescriptor | InstanceMemberDescriptor;
+type GlobalMemberDescriptor =
+  | MemberDescriptor
+  | StaticMemberDescriptor
+  | CallStaticDescriptor
+  | InstanceMemberDescriptor;
 
 /**
  * The objects of ECMAScript that are the only ones of their kind. No descriptor names an instance.
@@ -102,9 +107,6 @@ export function indexDescriptors(
       case "callGlobal":
         add(calls, descriptor.name, descriptor);
         break;
-      case "callStatic":
-        add(calls, descriptor.prop, descriptor);
-        break;
       case "callMemberWithArgs":
         add(calls, descriptor.prop, descriptor);
         receiverNames.add(descriptor.viaCall?.prop ?? descriptor.prop);
@@ -115,6 +117,10 @@ export function indexDescriptors(
         break;
       case "newMember":
         add(constructions, descriptor.prop, descriptor);
+        break;
+      case "callStatic":
+        add(members, descriptor.prop, descriptor);
+        add(calls, descriptor.prop, descriptor);
         break;
       case "staticMember":
         add(members, descriptor.prop, descriptor);
@@ -175,6 +181,8 @@ export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Ru
       case "callGlobal":
         return matchGlobalReference(sourceCode, node.callee, descriptor.name);
       case "callStatic":
+        // `URL.parse()` reads the member. `parse()` needs it through a `const`.
+        if (unwrap(node.callee).type !== "Identifier") return;
         return matchGlobalReference(sourceCode, node.callee, nameOf(descriptor));
       case "callMemberWithArgs": {
         const isUntyped = descriptor.globals && !webServices;
@@ -197,16 +205,21 @@ export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Ru
     }
   }
 
+  /** One status covers all of `Temporal`, so its own rule reports a path that starts there. */
+  function startsAtTemporal(path: Node): boolean {
+    return getGlobalPath(path, sourceCode)?.names[0] === "Temporal";
+  }
+
   /** `super()` runs the constructor of the superclass. */
   function matchSuperclass(superClass: Node, descriptor: ConstructionDescriptor) {
     if (descriptor.kind === "newIdent" && !descriptor.withoutArguments)
       return matchGlobalReference(sourceCode, superClass, descriptor.name);
-    if (descriptor.kind === "newMember" && !startsAtTemporal(context, superClass))
+    if (descriptor.kind === "newMember" && !startsAtTemporal(superClass))
       return matchGlobalReference(sourceCode, superClass, nameOf(descriptor));
   }
 
   function matchMember(node: MemberExpression, descriptor: GlobalMemberDescriptor) {
-    if (!isMemberUse(node, () => descriptor.write === "sets")) return;
+    if (!isMemberUse(node, () => "write" in descriptor && descriptor.write === "sets")) return;
     if (descriptor.kind !== "instanceMember")
       return matchGlobalReference(sourceCode, node, nameOf(descriptor));
     if (receivers.isListedGlobal(node, descriptor)) return { node: node.property, reference: node };
@@ -221,8 +234,35 @@ export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Ru
     if (receivers.isListedGlobal(node, descriptor)) return { node: node.key, reference: node };
   }
 
+  function isCalled(node: Node): boolean {
+    const callee = wrapped(node as Child);
+    return callee.parent.type === "CallExpression" && callee.parent.callee === callee;
+  }
+
+  /**
+   * Whether a read of a static method has no report of its own: the calls of the `const` that keeps
+   * the method have it, or the file deletes the method, so that the read can find nothing.
+   */
+  function isIdleRead({ reference, descriptor }: DescriptorMatch): boolean {
+    if (descriptor.kind !== "callStatic" || isCalled(reference)) return false;
+    const isMethod = (node: Node) =>
+      matchGlobalReference(sourceCode, node, nameOf(descriptor)) !== undefined;
+    const read = reference as Child;
+    const { parent } = read.type === "Property" ? read.parent : wrapped(read);
+    const kept =
+      parent.type === "VariableDeclarator" ? sourceCode.getDeclaredVariables(parent) : [];
+    const uses = kept.flatMap(({ references }) => references.map((it) => it.identifier as Node));
+    return (
+      uses.some((use) => isCalled(use) && isMethod(use)) ||
+      resolver.index
+        .changesOf(descriptor.prop)
+        .some((site) => accessOf(site) === "delete" && isMethod(site))
+    );
+  }
+
   function report({ path, ...match }: DescriptorMatch) {
     if (path && resolver.isReplaced(path.reads)) return;
+    if (isIdleRead(match)) return;
     if (isOwnHandler(match.descriptor, ownEvents, canSupply)) return;
     opt.onMatch({ ...match, isAlias: !!path?.isAlias });
   }
@@ -257,7 +297,7 @@ export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Ru
     const { descriptors, isOneOfSeveral } = resolver.selectMembers(site);
     for (const descriptor of descriptors) {
       if (!receivers.trustsType(node, descriptor)) continue;
-      if (descriptor.featureId === "temporal" && startsAtTemporal(context, node)) continue;
+      if (descriptor.featureId === "temporal" && startsAtTemporal(node)) continue;
       report({ node: key, reference: node, descriptor, isOneOfSeveral });
     }
   }

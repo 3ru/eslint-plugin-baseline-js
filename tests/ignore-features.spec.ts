@@ -84,6 +84,20 @@ describe("ignoreFeatures across checks of one use", () => {
   });
 });
 
+it.each(["run(1,);", "void function (value,) {};"])(
+  "ignoreNodeTypes takes a trailing comma for a token: %s",
+  async (code) => {
+    const compatKey = "javascript.grammar.trailing_commas.trailing_commas_in_functions";
+    const available = reportingPolicyForCompat("functions", compatKey);
+    const commasWith = async (...ignoreNodeTypes: string[]) => {
+      const messages = await lintWithBaseline(code, available, {}, { ignoreNodeTypes });
+      return messages.filter((message) => message.startsWith("'Trailing commas"));
+    };
+    await expect(commasWith("CallExpression", "/Function/")).resolves.toHaveLength(1);
+    await expect(commasWith("Punctuator")).resolves.toEqual([]);
+  },
+);
+
 describe("compat keys in ignoreFeatures", () => {
   const optionalChaining = "javascript.operators.optional_chaining";
   const cases = [

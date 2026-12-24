@@ -406,6 +406,11 @@ describe("syntax keys", () => {
     expect(lint(code, { available, ignoreFeatures: [compatKey] })).toEqual(others);
   });
 
+  it.each(examples)("lets a filter for every node type hide $compatKey", ({ use }) => {
+    const options = { available: BEFORE_BASELINE, ignoreNodeTypes: ["/./"] };
+    expect(lint(readUse(use).code, options)).toEqual([]);
+  });
+
   it.each([
     ["Private class fields", "declare class Ambient { #field: string; }"],
     ["Public class fields", "(class { typed!: string; optional?: string; declare ambient: 1; });"],

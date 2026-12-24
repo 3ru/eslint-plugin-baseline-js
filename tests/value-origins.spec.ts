@@ -6,7 +6,7 @@ import {
 } from "./utils/native-calls";
 
 describe("a platform value that the program puts back", () => {
-  const replaced = `const saved = Object.groupBy;
+  const replaced = `const saved = Object.groupBy; // native
 Object.groupBy = () => ({});
 `;
   const call = 'Object.groupBy([1], () => "a");';
@@ -24,13 +24,20 @@ Object.groupBy = () => ({});
     expectNativeCallsInScript("array-group", `${replaced}${restore}\n${call} // native`);
   });
 
-  it.each([
-    "",
-    "Object.groupBy = (...args) => saved(...args); // native",
-    "Object.groupBy = Object.keys;",
-    "Object.keys = saved;",
-  ])("stays replaced after %j", (statement) => {
-    expectNativeCallsInScript("array-group", `${replaced}${statement}\n${call}`);
+  it.each(["", "Object.groupBy = Object.keys;", "Object.keys = saved;"])(
+    "stays replaced after %j",
+    (statement) => {
+      expectNativeCallsInScript("array-group", `${replaced}${statement}\n${call}`);
+    },
+  );
+
+  it("stays replaced by a function that calls it", () => {
+    expectNativeCallsInScript(
+      "array-group",
+      `const saved = Object.groupBy;
+Object.groupBy = (...args) => saved(...args); // native
+${call}`,
+    );
   });
 
   it("belongs to the platform on every object that has it", async () => {

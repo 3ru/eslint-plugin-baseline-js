@@ -36,6 +36,12 @@ export interface PlatformTypes {
   namesOf(branch: ts.Type, key: MemberKey): readonly TypedDescriptor[];
   /** The names of the members that a value of a type can have. A type parameter does not tell. */
   namesIn(type: ts.Type | undefined): readonly string[] | undefined;
+  /** Whether the type describes the member, whoever supplies it. */
+  hasMember(type: ts.Type, key: MemberKey): boolean;
+  /** Whether a value of one type fits another. */
+  isAssignable(source: ts.Type, target: ts.Type): boolean;
+  /** Whether a type is, or extends, a type that the program declares. */
+  extendsProgramType(type: ts.Type, base: ts.Type): boolean;
   /** Whether code of the program or of a dependency supplies the member that the type describes. */
   isImplemented(type: ts.Type, key: MemberKey): boolean;
   /** Whether a branch has the member of one interface exactly as the standard library declares it. */
@@ -97,6 +103,9 @@ export const noTypes: PlatformTypes = {
   membersOf: () => [],
   namesOf: () => [],
   namesIn: () => undefined,
+  hasMember: () => false,
+  isAssignable: () => false,
+  extendsProgramType: () => false,
   isImplemented: () => false,
   provesOwner: () => false,
   isAttribute: () => false,
@@ -338,6 +347,11 @@ export function createPlatformTypes(services: TypedParserServices, ast: Node): P
         ]),
       ]);
     },
+    hasMember: (type, key) =>
+      memberDeclarations(type, key) !== undefined || type.getStringIndexType() !== undefined,
+    isAssignable: (source, target) => checker.isTypeAssignableTo(source, target),
+    extendsProgramType: (type, base) =>
+      programParts(type).some((part) => part === base || part.symbol === base.getSymbol()),
     isImplemented: (type, key) =>
       (memberDeclarations(type, key) ?? []).some((declaration) => {
         if (isLibraryDeclaration(declaration)) return false;

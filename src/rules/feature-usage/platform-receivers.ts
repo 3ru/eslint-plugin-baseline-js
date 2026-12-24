@@ -1,23 +1,21 @@
-import type { Rule, SourceCode } from "eslint";
-import type { Node, Property } from "estree";
+import type { SourceCode } from "eslint";
+import type { Identifier, Node } from "estree";
 import type ts from "typescript";
 import type { ReceiverDescriptor, TypedDescriptor } from "../../baseline/types";
 import {
   GLOBAL_OBJECT_NAMES,
   type GlobalPath,
-  getCalleeName,
   getGlobalPath,
-  getStaticMemberName,
+  getReadName,
   getValueSource,
-  unwrap,
 } from "../../util/ast";
 import { isLibraryDeclaration, type TypedParserServices } from "../../util/typed-parser-services";
-import { getPatternSource } from "./detectors/safe-core";
+import { receiverOf } from "./detectors/safe-core";
 import type { MemberResolver } from "./typed-members";
 
 /**
  * The receiver of `el.onscroll` is `el`, also when a pattern reads it. The receiver of a bare name is
- * the running scope.
+ * the running scope, if the name or its `const` reads a function of the scope.
  */
 export interface PlatformReceivers {
   /**
@@ -38,17 +36,11 @@ export interface PlatformReceivers {
   interfacesOf(reference: Node): readonly (readonly string[])[];
 }
 
-function receiverOf(reference: Node): Node | undefined {
-  if (reference.type === "MemberExpression") return reference.object;
-  if (reference.type !== "Property") return;
-  return getPatternSource((reference as Property & Rule.NodeParentExtension).parent);
-}
-
 /** The name that descriptors list a global by. The `self` of a window is that window. */
 function listedName({ names, reads }: GlobalPath, sourceCode: SourceCode): string {
   const name = names.join(".");
-  if (!GLOBAL_OBJECT_NAMES.has(name)) return name;
-  return reads.some((read) => getCalleeName(read, sourceCode) === "window") ? "window" : "self";
+  if (name && !GLOBAL_OBJECT_NAMES.has(name)) return name;
+  return reads.some((read) => getReadName(read, sourceCode) === "window") ? "window" : "self";
 }
 
 /** The places that read the global at the start of a path, after the global object in front of it. */
@@ -69,9 +61,11 @@ export function createPlatformReceivers(
       const isBare = reference.type === "Identifier";
       const receiver = isBare ? reference : receiverOf(reference);
       const path = receiver && getGlobalPath(receiver, sourceCode);
-      if (!path || !globals.includes(isBare ? "self" : listedName(path, sourceCode))) return false;
+      if (!path || (isBare && path.names.length > 1)) return false;
+      const holder = isBare ? { ...path, names: [] } : path;
+      if (!globals.includes(listedName(holder, sourceCode))) return false;
       if (members.isReplaced([...readsOfGlobal(path), reference])) return false;
-      return !isPlatformGlobal || isPlatformGlobal(receiver);
+      return !isPlatformGlobal || isPlatformGlobal(path);
     },
     trustsType(reference, descriptor) {
       const receiver = receiverOf(reference);
@@ -111,20 +105,19 @@ function createGlobalCheck(
     return type && checker.getPropertyOfType(type, name);
   }
 
-  return function isPlatformGlobal(node: Node): boolean {
-    const expression = unwrap(node);
-    if (expression.type === "MemberExpression") {
-      const name = getStaticMemberName(expression, sourceCode);
-      return (
-        name !== null &&
-        !isProgramSymbol(propertyOf(expression.object, name)) &&
-        isPlatformGlobal(expression.object)
-      );
-    }
+  function isPlatformName(name: Identifier): boolean {
     // `globalThis` has no declaration of its own.
-    if (expression.type === "Identifier" && expression.name === "globalThis")
-      return isLibrarySymbol(propertyOf(expression, "self"));
-    const tsNode = esTreeNodeToTSNodeMap.get(expression);
+    if (name.name === "globalThis") return isLibrarySymbol(propertyOf(name, "self"));
+    const tsNode = esTreeNodeToTSNodeMap.get(name);
     return !!tsNode && isLibrarySymbol(checker.getSymbolAtLocation(tsNode));
+  }
+
+  return function isPlatformGlobal({ reads }: GlobalPath): boolean {
+    return reads.every((read) => {
+      if (read.type === "Identifier") return isPlatformName(read);
+      const object = receiverOf(read);
+      const name = getReadName(read, sourceCode);
+      return !!object && name !== null && !isProgramSymbol(propertyOf(object, name));
+    });
   };
 }

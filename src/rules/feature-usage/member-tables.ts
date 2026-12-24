@@ -35,10 +35,11 @@ function createTables(): MemberTables {
   return { members, namesByOwner, languageObjects };
 }
 
-/** The interface that a compatibility key such as `api.Navigator.gpu` names. */
+/** The interface that a key such as `api.Navigator.gpu` names. `api.caches` is in every scope. */
 export function ownerOf(descriptor: TypedDescriptor): string {
   if (descriptor.kind === "instanceMember") return descriptor.iface;
-  return descriptor.compatKey?.split(".")[1] ?? "";
+  const [, owner, member] = descriptor.compatKey?.split(".") ?? [];
+  return member ? owner : "WindowOrWorkerGlobalScope";
 }
 
 /** The members with a name, by the interface that has them. */

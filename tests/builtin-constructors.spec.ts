@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { lintWithBaseline } from "./helpers";
+import { markReports, withoutMarks } from "./utils/marks";
 import {
   compatYearPolicyMessage,
   reportingPolicyFor,
@@ -73,10 +74,16 @@ const cases = [
       'new Intl.NumberFormat("en", { notation: "compact" });',
       'new globalThis.Intl["NumberFormat"]("en", { notation: "compact" });',
       'new Intl.NumberFormat("en", { notation: read() });',
+      'new Intl.NumberFormat("en", { notation: undefined, notation: "compact" });',
+      'new Intl.NumberFormat("en", { ...{ notation: "compact" } });',
+      'new Intl.NumberFormat("en", { notation: "compact", ...style });',
     ],
     lookalikes: [
       'new Intl.NumberFormat("en", { notation: undefined });',
       'new Intl.NumberFormat("en", { notation: void 0 });',
+      'new Intl.NumberFormat("en", { notation: "compact", notation: undefined });',
+      'new Intl.NumberFormat("en", { notation: "compact", ...{ notation: undefined } });',
+      'new Intl.NumberFormat("en", { ...{ notation: "compact" }, ["notation"]: undefined });',
       'new Intl.NumberFormat("en", { style: "percent" });',
       'new NumberFormat("en", { notation: "compact" });',
       'function local(Intl) { new Intl.NumberFormat("en", { notation: "compact" }); }',
@@ -233,13 +240,10 @@ describe("Temporal", () => {
       available: reportingPolicyFor("temporal"),
       includeJsBuiltins: { preset, only: ["temporal"] },
     });
-    return messages
-      .filter(({ message }) => message.endsWith("Feature ID: temporal."))
-      .sort((a, b) => b.column - a.column)
-      .reduce((text, { column, endColumn = column }) => {
-        const [start, end] = [column - 1, endColumn - 1];
-        return `${text.slice(0, start)}«${text.slice(start, end)}»${text.slice(end)}`;
-      }, code);
+    return markReports(
+      code,
+      messages.filter(({ message }) => message.endsWith("Feature ID: temporal.")),
+    );
   }
 
   it.each([
@@ -255,14 +259,14 @@ describe("Temporal", () => {
     "const Temporal = { Now: { instant: () => 0 } }; Temporal.Now.instant();",
     "class Duration { days = 1 } class Span extends Duration {} new Span().days;",
   ])("has one report for each use: %s", async (expected) => {
-    const code = expected.replace(/[«»]/g, "");
+    const code = withoutMarks(expected);
     expect(await mark(code, "safe")).toBe(expected);
     expect(await mark(code, "type-aware")).toBe(expected);
   });
 
   it("reports members of its values in code that does not name it", async () => {
     const expected = "new Date().«toTemporalInstant»().«epochMilliseconds»;";
-    const code = expected.replace(/[«»]/g, "");
+    const code = withoutMarks(expected);
     expect(await mark(code, "type-aware")).toBe(expected);
     expect(await mark(code, "safe")).toBe(code);
   });
@@ -277,7 +281,7 @@ describe("typed array members", () => {
     ["array-from", "Uint8Array.«from»([1]);"],
     ["array-of", "Float32Array.«of»(1);"],
   ])("reports an inherited static method once, as %s: %s", async (featureId, use) => {
-    const code = use.replace(/[«»]/g, "");
+    const code = withoutMarks(use);
     const messages = await lintTypedSource(code, {
       available: reportingPolicyFor("array-from", "array-of", "bigint64array", "float16array"),
       includeJsBuiltins: { preset: "safe" },

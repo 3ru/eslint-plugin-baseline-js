@@ -55,3 +55,10 @@ export function getPatternSource(pattern: Rule.Node): Node | undefined {
   if (parent?.type === "VariableDeclarator") return parent.init ?? undefined;
   return parent?.type === "AssignmentExpression" ? parent.right : undefined;
 }
+
+/** The expression whose member an expression or a property of a pattern reads. */
+export function receiverOf(reference: Node): Node | undefined {
+  if (reference.type === "MemberExpression") return reference.object;
+  if (reference.type !== "Property") return;
+  return getPatternSource((reference as Property & Rule.NodeParentExtension).parent);
+}

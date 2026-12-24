@@ -136,7 +136,9 @@ For TypeScript, use `recommended-ts` and configure the parser as shown in [Quick
 <summary>The settings look right, but the report is still missing</summary>
 
 Check the [coverage report](/docs/meta/coverage) for a matching rule or descriptor.
-The rule can resolve [fixed string keys](/docs/config#feature-detection) in brackets. It follows `const` aliases, as in `const { parse } = URL`, and skips keys computed at runtime. Bare Window attribute reads and bare Window function references are also outside the current detectors. For example, `window.cookieStore` has a descriptor, while `cookieStore` alone does not.
+The rule can resolve [fixed string keys](/docs/config#feature-detection) in brackets. It skips keys computed at runtime.
+A static method is reported where the code calls it, also through a `const`, as in `const { parse } = URL; parse(input)`. If the code only passes it on or keeps it, as in `inputs.map(URL.parse)`, the report is at that place.
+Bare Window attribute reads and bare Window function references are also outside the current detectors. For example, `window.cookieStore` has a descriptor, while `cookieStore` alone does not.
 
 An event name in `addEventListener(...)` must be a fixed string, or a `const` with one that the same function declares before the call. The receiver must be a browser object. That is a global such as `window`, `document`, or `document.body`, or a value whose type is a browser interface. The rule checks handler properties such as `onbeforeunload` like other members.
 

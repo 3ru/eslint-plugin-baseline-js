@@ -156,6 +156,74 @@ it("lets a cast to a class decide, and looks behind every other cast", async () 
 
 it.each([
   [
+    "to one of its types",
+    "string-at",
+    `interface Cursor { at(index: number): number }
+    declare const source: string | Cursor;
+    (source as Cursor).at(0);
+    (<Cursor>source).at(0);
+    (source as unknown as Cursor).at(0);
+    ((source as Cursor) as any).at(0);
+    const { at } = source as Cursor;
+    source.at(0);`,
+    [8],
+  ],
+  [
+    "to a description of one of its types",
+    "string-at",
+    `interface Cursor<Item> { at(index: number): Item }
+    interface Reader extends Cursor<number> { size: number }
+    declare const source: string | Cursor<number>;
+    (source as Reader).at(0);
+    (source as Cursor<any>).at(0);
+    (source as { at(index: number): number }).at(0);
+    (source as unknown as Record<string, () => void>).at();`,
+    [],
+  ],
+  [
+    "to a type with an optional member",
+    "abortable-fetch",
+    `interface Options { signal?: AbortSignal }
+    declare const init: Options | Request;
+    (init as Options).signal;
+    (init as Request).signal;`,
+    [4],
+  ],
+  [
+    "to a description that all of its types fit",
+    "gethtml",
+    `interface Panel { getHTML(): string; size: number }
+    declare const host: Element | Panel, target: Element | EventTarget;
+    (host as { getHTML(): string }).getHTML();
+    (target as EventTarget & { getHTML?(): string }).getHTML?.();
+    const { getHTML } = host as { getHTML(): string };
+    (host as Panel).getHTML();
+    (host as { getHTML(): string; size: number }).getHTML();`,
+    [3, 4, 5],
+  ],
+  [
+    "to a type that says nothing about the member",
+    "string-at",
+    `interface Cursor { at(index: number): number }
+    declare const source: string | Cursor;
+    (source as any).at(0);
+    (source as unknown as { length: number } as any).at(0);`,
+    [3, 4],
+  ],
+  [
+    "if all of its types have the platform's member",
+    "string-at",
+    `interface Cursor { at(index: number): string | undefined }
+    declare const size: "small" | "large";
+    (size as unknown as Cursor).at(0);`,
+    [3],
+  ],
+])("reads a cast of a union %s", async (_name, feature, source, lines) => {
+  expect(await reportedLines(feature, source)).toEqual(lines);
+});
+
+it.each([
+  [
     "read-only views of platform collections",
     "set-methods",
     `declare const names: ReadonlySet<string>;
@@ -370,6 +438,15 @@ it.each([
     const replaced: CanvasRenderingContext2DSettings = { colorSpace: "display-p3", ...given };
     canvas.getContext("2d", replaced);`,
     [3, 5],
+  ],
+  [
+    "a global of another window",
+    "service-workers",
+    `declare const frame: HTMLIFrameElement, app: { caches: Map<string, string> };
+    frame.contentWindow!.caches;
+    const { caches } = window.open("/app")!;
+    app.caches;`,
+    [2, 3],
   ],
   [
     "a global that the file replaces",

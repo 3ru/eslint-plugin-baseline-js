@@ -107,7 +107,7 @@ document.createElement("x-tip").getHTML();`);
 });
 
 describe("a value that nothing identifies", () => {
-  const lines = (last: string) => `const native = Object.groupBy;
+  const lines = (last: string) => `const native = Object.groupBy; // native
 Object.groupBy = () => ({});
 ${last}
 Object.groupBy([], (value) => value);`;
@@ -141,7 +141,7 @@ describe("a global that the program replaces", () => {
   it.each([
     "window.URL = class extends window.URL {};",
     "const Native = URL; window.URL = class extends Native { static create() {} };",
-    "window.URL = { canParse: URL.canParse };",
+    "window.URL = { canParse: URL.canParse }; // native",
     "window.URL = new Proxy(window.URL, {});",
   ])("keeps the native members that it takes over: %s", (replace) => {
     expectNativeCallsInScript("url-canparse", `${replace}\nURL.canParse("x"); // native`);

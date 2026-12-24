@@ -1,5 +1,9 @@
 import { promises as fs } from "node:fs";
+import { ESLint } from "eslint";
 import { describe, expect, it } from "vitest";
+import plugin from "../src";
+import { markReports, withoutMarks } from "./utils/marks";
+import { reportingPolicyFor } from "./utils/policy";
 import { makeRuleTester, useBaselineRule } from "./utils/ruleRunner";
 import { createTypedFixture, lintTypedFixture } from "./utils/typed-fixture";
 
@@ -16,7 +20,7 @@ describe("static member keys", () => {
     ];
     tester.run("baseline-js/use-baseline", useBaselineRule, {
       valid: [
-        "const key = 'parse'; URL[key];",
+        "const key = 'parse'; typeof URL[key];",
         "URL[key]('/'); const key = 'parse';",
         "const key = URL[key]('/')?.href ?? 'parse';",
         "read(); const key = 'parse'; function read() { URL[key]('/'); }",
@@ -36,6 +40,11 @@ describe("static member keys", () => {
           code: "const key = 'Float16Array'; new self[key](4);",
           options,
           errors: [{ message: /Feature ID: float16array\./ }],
+        },
+        {
+          code: "const key = 'parse'; run(URL[key]);",
+          options,
+          errors: [{ message: /Feature ID: url\./ }],
         },
         {
           code: "const key = 'URL'; window[key].parse('/');",
@@ -104,5 +113,50 @@ describe("static member keys", () => {
     } finally {
       await fs.rm(fixture.root, { recursive: true, force: true });
     }
+  });
+});
+
+describe("static methods", () => {
+  it.each([
+    ["array-group", "const group = Object.«groupBy»; run(group);"],
+    ["array-group", "const group = Object.groupBy; «group»(list, key); «group»(rows, key);"],
+    ["array-group", "const { groupBy } = Object; run(() => «groupBy»(list, key));"],
+    ["array-group", "let group = Object.«groupBy»; group(list, key);"],
+    ["array-group", "Object.«groupBy»(list, key); Object.«groupBy».call(Object, list, key);"],
+    ["array-group", "const O = Object; run(O.«groupBy»);"],
+    ["promise-withresolvers", "const { «withResolvers»: defer = later } = Promise; run(defer);"],
+    ["promise-withresolvers", "if (Promise.«withResolvers») Promise.«withResolvers»();"],
+    ["promise-withresolvers", "Promise.«withResolvers» ??= later;"],
+    ["regexp-escape", "words.map(RegExp.«escape»);"],
+    ["url-canparse", "let check; ({ «canParse»: check } = URL); links.filter(URL.«canParse»);"],
+    ["array-group", "typeof Object.groupBy === 'function'; delete Object.groupBy;"],
+    ["array-group", "delete Object.groupBy; run(Object.groupBy); Object.«groupBy»(list, key);"],
+    ["array-group", "delete Object.groupBy; const { groupBy } = Object;"],
+    ["array-group", "delete groups.groupBy; run(Object.«groupBy»);"],
+    ["array-group", "Object.groupBy = group; Object.groupBy(list, key); run(Object.groupBy);"],
+    ["array-group", "const { groupBy } = lodash; list.map(groupBy); run(lodash.groupBy);"],
+    ["promise-withresolvers", "function run(Promise) { return Promise.withResolvers; }"],
+    ["regexp-escape", "const RegExp = { escape: String }; words.map(RegExp.escape);"],
+  ])("[%s] have one report for each use: %s", async (featureId, expected) => {
+    const code = withoutMarks(expected);
+    const eslint = new ESLint({
+      overrideConfigFile: true,
+      overrideConfig: {
+        plugins: { "baseline-js": plugin },
+        rules: {
+          "baseline-js/use-baseline": [
+            "error",
+            {
+              available: reportingPolicyFor(featureId),
+              includeWebApis: { preset: "auto", only: [featureId] },
+              includeJsBuiltins: { preset: "auto", only: [featureId] },
+            },
+          ],
+        },
+      },
+    });
+    const [{ messages }] = await eslint.lintText(code);
+    const reports = messages.filter(({ message }) => message.endsWith(`ID: ${featureId}.`));
+    expect(markReports(code, reports)).toBe(expected);
   });
 });

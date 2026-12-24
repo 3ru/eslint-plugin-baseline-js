@@ -1,8 +1,9 @@
-import type { Rule } from "eslint";
+import type { AST, Rule, SourceCode } from "eslint";
 import type { Node } from "estree";
 import type { Delegate } from "../baseline/mapping/types";
 import { RULE_SCHEMA } from "../config";
 import { buildListeners } from "../rules/feature-usage/builder";
+import { receiverOf } from "../rules/feature-usage/detectors/safe-core";
 import { isOnlyTested, unwrap } from "../util/ast";
 import { createErasedCheck, isDeclarationFile } from "../util/erased-code";
 import { getTypedParserServices } from "../util/typed-parser-services";
@@ -10,31 +11,20 @@ import { combineListeners } from "../utils/listeners";
 import { baselineMessage, delegateSubject, descriptorSubject } from "./messages";
 import { planFor } from "./plan";
 
-function unwrapReportedChain(node: object): object {
-  while (
-    "type" in node &&
-    node.type === "ChainExpression" &&
-    "expression" in node &&
-    typeof node.expression === "object" &&
-    node.expression !== null
-  ) {
-    node = node.expression;
-  }
-  return node;
+/** The global or the member that a delegate reports, also as the callee of a reported call. */
+function delegateReference(reported: Node): Node {
+  const node = unwrap(reported);
+  const isCall = node.type === "CallExpression" || node.type === "NewExpression";
+  return isCall ? unwrap(node.callee) : node;
 }
 
-function delegateReference(node: object): object {
-  const reference = unwrapReportedChain(node);
-  if (
-    "type" in reference &&
-    (reference.type === "CallExpression" || reference.type === "NewExpression") &&
-    "callee" in reference &&
-    typeof reference.callee === "object" &&
-    reference.callee !== null
-  ) {
-    return unwrapReportedChain(reference.callee);
-  }
-  return reference;
+/** The token that a rule reports by its location alone. */
+function tokenAt(
+  loc: AST.SourceLocation | AST.SourceLocation["start"],
+  sourceCode: SourceCode,
+): AST.Token | null {
+  const start = "start" in loc ? loc.start : loc;
+  return sourceCode.getTokenByRangeStart(sourceCode.getIndexFromLoc(start));
 }
 
 function delegateHost(ctx: Rule.RuleContext) {
@@ -48,6 +38,7 @@ function delegateHost(ctx: Rule.RuleContext) {
   // An ES-X rule reports only syntax that the configured ECMAScript version lacks.
   const ecmaVersion = 3;
   return {
+    filename: ctx.filename,
     sourceCode: ctx.sourceCode,
     settings,
     parserServices: parserServices ?? ctx.sourceCode.parserServices,
@@ -103,12 +94,12 @@ const rule: Rule.RuleModule = {
 
     function claimReference(reference: Node, featureId: string) {
       const node = unwrap(reference);
-      if (node.type !== "Identifier" && node.type !== "MemberExpression") return;
+      if (node.type === "MemberExpression") addFeature(claimedFeatures, node.property, featureId);
+      else if (node.type === "Property") addFeature(claimedFeatures, node.key, featureId);
+      else if (node.type !== "Identifier") return;
       addFeature(claimedFeatures, node, featureId);
-      if (node.type === "MemberExpression") {
-        addFeature(claimedFeatures, node.property, featureId);
-        claimReference(node.object, featureId);
-      }
+      const receiver = receiverOf(node);
+      if (receiver) claimReference(receiver, featureId);
     }
 
     const host = delegateHost(ctx);
@@ -117,9 +108,12 @@ const rule: Rule.RuleModule = {
         ...host,
         options: delegate.options ?? [],
         report(report: Rule.ReportDescriptor) {
-          if ("node" in report && plan.ignoresNodeType(report.node.type)) return;
-          if ("node" in report && isErased(report.node as Node)) return;
-          if ("node" in report && isOnlyTested(report.node as Node)) return;
+          const place = "node" in report ? report.node : tokenAt(report.loc, sourceCode);
+          if (place && plan.ignoresNodeType(place.type)) return;
+          if ("node" in report) {
+            const node = report.node as Node;
+            if (isErased(node) || isOnlyTested(node)) return;
+          }
           pendingDelegates.push({ featureId, delegate, report });
         },
       };
@@ -154,7 +148,8 @@ const rule: Rule.RuleModule = {
     function reportDelegates() {
       for (const { featureId, delegate, report } of pendingDelegates.splice(0)) {
         if ("node" in report) {
-          if (claimedFeatures.get(delegateReference(report.node))?.has(featureId)) continue;
+          const reference = delegateReference(report.node as Node);
+          if (claimedFeatures.get(reference)?.has(featureId)) continue;
         }
         const name = delegate.subject ?? report.data?.name;
         const subject = name ? delegateSubject(String(name)) : undefined;

@@ -4,6 +4,7 @@ import { Linter } from "eslint";
 import { describe, expect, it } from "vitest";
 import plugin from "../dist/index.mjs";
 import type { CommonRuleOptions } from "../src/config";
+import { markReports, withoutMarks } from "./utils/marks";
 import { createTypedFixture, lintTypedFixture } from "./utils/typed-fixture";
 
 /** Every status is beyond this year, so a run shows everything that the rule finds. */
@@ -136,15 +137,11 @@ describe("names in types", () => {
   /** The code of each report on a platform name, as «code» in the source. */
   function mark(code: string, messages: readonly Linter.LintMessage[]) {
     expect(messages.filter(({ fatal }) => fatal)).toEqual([]);
-    return messages
-      .filter(({ message }) =>
-        /ID: (bigint|globalthis|symbol|template-literals|weak-references)\.$/.test(message),
-      )
-      .sort((a, b) => b.column - a.column)
-      .reduce((text, { column, endColumn = column }) => {
-        const [start, end] = [column - 1, endColumn - 1];
-        return `${text.slice(0, start)}«${text.slice(start, end)}»${text.slice(end)}`;
-      }, code);
+    const names = /ID: (bigint|globalthis|symbol|template-literals|weak-references)\.$/;
+    return markReports(
+      code,
+      messages.filter(({ message }) => names.test(message)),
+    );
   }
 
   it.each([
@@ -167,6 +164,8 @@ describe("names in types", () => {
     "class Box extends Base<WeakRef<object>> {}",
     "abstract class Box { abstract ref: WeakRef<object>; abstract [Symbol.iterator](): void; }",
     "class Box { [Symbol.iterator](a: string): void; [Symbol.iterator](a: 1): void; [name]() {} }",
+    "import Ref = WeakRef; let ref: Ref<object>;",
+    "import Ref = WeakRef; import Copy = Ref; type Refs = Copy<object>[];",
   ])("are not uses: %s", async (code) => {
     expect(mark(code, lint(code, "sample.ts"))).toBe(code);
     expect(mark(code, await lintWithTypes(code, "sample.ts"))).toBe(code);
@@ -188,8 +187,11 @@ describe("names in types", () => {
     "class Box { constructor(private Ref: typeof WeakRef = «WeakRef») {} }",
     "class Box { [Symbol.iterator](a: 1): void; [Symbol.«iterator»](a: unknown) {} }",
     "abstract class Box { @property({ type: «WeakRef» }) abstract ref: WeakRef<object>; }",
+    "import Ref = «WeakRef»; new Ref(value);",
+    "import Ref = «WeakRef»; export { Ref };",
+    "export import Ref = «WeakRef»;",
   ])("are told from values: %s", async (expected) => {
-    const code = expected.replace(/[«»]/g, "");
+    const code = withoutMarks(expected);
     expect(mark(code, lint(code, "sample.ts"))).toBe(expected);
     expect(mark(code, await lintWithTypes(code, "sample.ts"))).toBe(expected);
   });

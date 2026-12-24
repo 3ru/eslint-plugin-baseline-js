@@ -144,6 +144,12 @@ export function createErasedCheck({ filename, sourceCode }: Rule.RuleContext) {
     );
   }
 
+  /** TypeScript keeps `import A = B.C` only if an expression uses the name, or for an export. */
+  function isUnusedAlias(node: TypeScriptNode): boolean {
+    if (node.type !== "TSImportEqualsDeclaration") return false;
+    return node.parent?.type !== "ExportNamedDeclaration" && !isUsed(node as Node);
+  }
+
   /** Whether the code around a node erases it, so that reports in one place ask once. */
   const surroundings = new Map<TypeScriptNode, boolean>();
 
@@ -153,7 +159,7 @@ export function createErasedCheck({ filename, sourceCode }: Rule.RuleContext) {
     let child: TypeScriptNode | undefined;
     let current: TypeScriptNode | null | undefined = node;
     while (current && erased === undefined) {
-      if (erases(current, child)) erased = true;
+      if (erases(current, child) || isUnusedAlias(current)) erased = true;
       // A declaration means the same with and without `export`.
       else if (isModuleStatement(current) && !(child && child === current.declaration))
         erased = isErasedStatement(current);
