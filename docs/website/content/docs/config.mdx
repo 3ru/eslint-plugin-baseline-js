@@ -206,6 +206,8 @@ The rule checks the first call. The second one has no method to call because `ge
 
 An assignment to a method, such as `element.getHTML = render`, replaces the method and is not a use of it. An assignment to an attribute, such as `element.popover = "auto"`, is a use.
 
+A browser protects a read-only attribute such as `navigator.gpu`. In strict code, which includes every module, `navigator.gpu = shim` throws if the browser has the attribute. The code after it runs only in a browser without the attribute, so the rule does not report a later read. In a sloppy script the browser ignores the assignment, and after a `catch` the attribute is still there, so the rule reports a later read.
+
 The rule follows copies and assignments through the variables, functions, and callbacks of the linted file. When it cannot follow the code, for example into another module, it uses the declared type. That can produce a false alarm or miss a use.
 
 Declarations for native iterator helpers must use `IteratorObject` or a type that extends it. `Iterator` and `IterableIterator` also describe custom iterators and do not establish native helper usage.

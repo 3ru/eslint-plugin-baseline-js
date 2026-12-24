@@ -34,9 +34,9 @@ The check also fails when a key with a reason is reported, and when the mapping 
   - Web APIs / JS builtins: most coverage comes from generated descriptors. Only extend detection patterns if the issue demonstrates a gap or a false positive/negative.
 - Always add or update tests that reflect the mapping or detection change.
 
-For typed instance checks, the generator matches Web API descriptors against the instance members defined by the pinned `@webref/idl` package. This includes the methods and well-known symbols that Web IDL creates for collections, indexed getters and stringifiers. The generator follows interface inheritance, mixins and partial definitions. A descriptor without a matching Web IDL member still works when the program's standard library declares the property. This keeps compatibility keys such as `api.ReadableStream.transferable` from identifying an application-defined property as a browser API.
+For typed instance checks, the generator matches Web API descriptors against the instance members defined by the pinned `@webref/idl` package. This includes the methods and well-known symbols that Web IDL creates for collections, indexed getters and stringifiers. The generator follows interface inheritance, mixins and partial definitions.
 
-Classify new direct `api.Window.*` members in `scripts/data/classify-web-apis.mjs` against their Web IDL. Generation fails for unclassified members.
+Web IDL also decides whether a key names an operation or an attribute, and whether the interface object has it. A key such as `api.ReadableStream.transferable` or `api.Permissions.permission_camera` labels a behavior and names no member, so it gets no descriptor. Generation fails for any other member that no definition lists. If `@webref/idl` lacks one, add its definition to `scripts/data/supplement.idl` with a link to the source.
 
 ## Tests and checks
 - Run the full suite with TypeScript 6 using `pnpm test`. CI also runs it with the parser's experimental tsgo backend. To do the same, install the native compiler outside the repository, so that `tsc` and the lockfile do not change:

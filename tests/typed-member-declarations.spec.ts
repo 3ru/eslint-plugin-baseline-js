@@ -484,46 +484,6 @@ it("abstains when two unrelated standard-library interfaces own the member", asy
   }
 });
 
-it("reports a compatibility label that the standard library declares", async () => {
-  const fixture = await createTypedFixture(
-    "declare const stream: ReadableStream<string>;\nstream.transferable;",
-    {
-      lib: ["ES2022", "DOM"],
-      libReplacement: true,
-      files: domLibrary("interface ReadableStream<R> { readonly transferable: boolean; }"),
-    },
-  );
-  try {
-    const program = ts.createProgram([fixture.samplePath], fixture.compilerOptions);
-    expect(
-      ts
-        .getPreEmitDiagnostics(program)
-        .map((d) => ts.flattenDiagnosticMessageText(d.messageText, "\n")),
-    ).toEqual([]);
-    const feature = "transferable-streams";
-    const key = "api.ReadableStream.transferable";
-    const available = reportingPolicyForCompat(feature, key);
-    const messages = await lintTypedFixture(fixture, {
-      available,
-      includeWebApis: { preset: "type-aware", only: [feature] },
-      includeJsBuiltins: false,
-    });
-    expect(messages.map(({ line, message }) => [line, message])).toEqual([
-      [
-        2,
-        compatYearPolicyMessage(
-          feature,
-          key,
-          available,
-          "The 'transferable' member of ReadableStream instances",
-        ),
-      ],
-    ]);
-  } finally {
-    await fs.rm(fixture.root, { recursive: true, force: true });
-  }
-});
-
 it.each([
   {
     shape: "a hyphenated member that Web IDL lists",

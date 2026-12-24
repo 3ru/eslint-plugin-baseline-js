@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { features as webFeatures } from "web-features";
-import { checkDescriptors } from "../scripts/qa/check-descriptor-compat.mjs";
+import { checkDescriptors, findUncoveredEvents } from "../scripts/qa/check-descriptor-compat.mjs";
 import apiDescriptors from "../src/baseline/data/descriptors.api";
+import builtinDescriptors from "../src/baseline/data/descriptors.jsbi";
 
 const urlParse = {
   featureId: "url",
@@ -52,6 +53,21 @@ describe("descriptor compatibility validation", () => {
     expect(rejected).toEqual(["Document", "Window"]);
   });
 
+  it("names the events that no listener covers", () => {
+    expect(findUncoveredEvents(apiDescriptors)).toEqual([]);
+    const isPassedToWindow = (descriptor: (typeof apiDescriptors)[number]) =>
+      descriptor.kind === "event" && descriptor.iface === "Window" && descriptor.type === "wheel";
+    const rest = apiDescriptors.filter((descriptor) => !isPassedToWindow(descriptor));
+    expect(rest).toHaveLength(apiDescriptors.length - 1);
+    expect(findUncoveredEvents(rest)).toEqual(["Window wheel"]);
+    const wheel = apiDescriptors.filter(isPassedToWindow);
+    const moved = wheel.map((descriptor) => ({
+      ...descriptor,
+      compatKey: "api.Window.wheel_event",
+    }));
+    expect(findUncoveredEvents([...rest, ...moved])).toEqual(["Window wheel"]);
+  });
+
   it("rejects an owned key that describes the wrong API", () => {
     const descriptor = { ...urlParse, compatKey: "api.URL" };
     expect(checkDescriptors([descriptor], webFeatures, "api.")).toEqual([
@@ -60,6 +76,19 @@ describe("descriptor compatibility validation", () => {
     expect(
       checkDescriptors([{ ...urlParse, compatKey: "api.URL.parse_static" }], webFeatures, "api."),
     ).toEqual([]);
+  });
+
+  it.each([
+    ["ReadableStream", "transferable", "transferable-streams"],
+    ["Clipboard", "type_image-png", "async-clipboard"],
+  ])("rejects a member %s.%s that only labels a behavior", (iface, prop, featureId) => {
+    const descriptor = {
+      ...{ featureId, kind: "instanceMember", iface, prop },
+      compatKey: `api.${iface}.${prop}`,
+    };
+    expect(checkDescriptors([descriptor], webFeatures, "api.")).toEqual([
+      { featureId, descriptor, reason: "no-compat-key-match" },
+    ]);
   });
 
   it.each([
@@ -92,6 +121,23 @@ describe("descriptor compatibility validation", () => {
     expect(problems(constructor)).toEqual([]);
     expect(problems(withoutArguments)).toEqual([]);
     expect(problems({ ...withoutArguments, compatKey: constructor.compatKey })).toHaveLength(1);
+  });
+
+  it("requires the key that names the constructor and the option", () => {
+    const options = builtinDescriptors.filter(({ kind }) => kind === "newWithOptions");
+    const problems = (descriptors: object[]) =>
+      checkDescriptors(descriptors, webFeatures, "javascript.builtins.");
+    expect(problems(options)).toEqual([]);
+    const swapped = options.flatMap((descriptor) =>
+      options
+        .filter(
+          ({ featureId, compatKey }) =>
+            featureId === descriptor.featureId && compatKey !== descriptor.compatKey,
+        )
+        .map(({ compatKey }) => ({ ...descriptor, compatKey })),
+    );
+    expect(swapped.length).toBeGreaterThan(options.length);
+    expect(problems(swapped)).toHaveLength(swapped.length);
   });
 
   it("accepts an explicitly keyed constructor option", () => {

@@ -70,24 +70,30 @@ export interface CallGlobalDescriptor extends BaseDescriptor {
   name: string; // e.g. 'structuredClone', 'queueMicrotask'
 }
 
-export interface StaticMemberDescriptor extends BaseDescriptor {
+/**
+ * What an assignment does to a member. The platform takes the value, a browser that has the
+ * read-only member refuses it, or it gives the object a member of its own.
+ */
+export type WriteEffect = "sets" | "keeps" | "replaces";
+
+/** What the specification lets a program do to a member. */
+export interface PropertyTraits {
+  /** The effects that leave the platform's member in place. Without one the program replaces it. */
+  write?: Exclude<WriteEffect, "replaces">;
+  /** No program can delete or redefine the member on the object that has it. */
+  fixed?: true;
+}
+
+export interface StaticMemberDescriptor extends BaseDescriptor, PropertyTraits {
   kind: "staticMember";
   base: string; // e.g. 'Number'
   prop: string; // e.g. 'EPSILON'
-  setter?: true; // an assignment runs a setter, e.g. of 'RegExp.input'
 }
 
-/** What Web IDL and the data say about a member of an interface. */
-interface MemberTraits {
-  /** The key may only label a behavior, so the program's own declaration is no evidence. */
-  requiresLibraryDeclaration?: true;
+/** What Web IDL says about a member of an interface. */
+interface MemberTraits extends PropertyTraits {
   /** Objects have the member themselves instead of inheriting it. */
   ownProperty?: true;
-  /**
-   * An assignment runs a setter. Without one it replaces the member. Web IDL does not list the
-   * `unspecified` members. No field on a JavaScript built-in says anything about a setter.
-   */
-  setter?: true | "unspecified";
 }
 
 export interface MemberDescriptor extends BaseDescriptor, MemberTraits {

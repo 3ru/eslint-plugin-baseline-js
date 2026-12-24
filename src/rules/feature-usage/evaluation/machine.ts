@@ -66,6 +66,8 @@ export class Machine {
     readonly region: Region,
     /** The names of members that a copy has to account for. */
     readonly tracked: ReadonlySet<string>,
+    /** The names of the members that a browser of the target may lack. */
+    optional: ReadonlySet<string>,
   ) {
     this.sourceCode = index.sourceCode;
     this.state = new State(this.spend);
@@ -88,6 +90,7 @@ export class Machine {
     this.realm = createRealm(
       types,
       tracked,
+      optional,
       {
         adopt: (...object) => this.heap.adopt(...object),
       },

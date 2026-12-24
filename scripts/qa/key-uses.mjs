@@ -246,20 +246,96 @@ const INSTANCE_TYPES = new Map([
   ["Symbol", "symbol"],
 ]);
 
+/**
+ * The members that the engine does not show: those that only an instance has, and those that are
+ * newer than the oldest Node.js that runs this check.
+ *
+ * @type {Readonly<Record<"static" | "instance", Readonly<Record<string, readonly string[]>>>>}
+ */
+export const UNSEEN_MEMBERS = {
+  static: {
+    Atomics: ["pause"],
+    Error: ["isError"],
+    Intl: ["DurationFormat"],
+    "Intl.DurationFormat": ["supportedLocalesOf"],
+    Iterator: ["concat", "zip", "zipKeyed"],
+    Math: ["f16round", "sumPrecise"],
+    Promise: ["try"],
+    RegExp: ["escape"],
+    Uint8Array: ["fromBase64", "fromHex"],
+  },
+  instance: {
+    AggregateError: ["errors"],
+    AsyncDisposableStack: ["adopt", "defer", "disposeAsync", "disposed", "move", "use"],
+    AsyncGenerator: ["next", "return", "throw"],
+    DataView: ["getFloat16", "setFloat16"],
+    Date: ["toTemporalInstant"],
+    DisposableStack: ["adopt", "defer", "dispose", "disposed", "move", "use"],
+    Error: ["cause"],
+    Generator: ["next", "return", "throw"],
+    "Intl.DurationFormat": ["format", "formatToParts", "resolvedOptions"],
+    "Intl.Locale": [
+      ...["getCalendars", "getCollations", "getHourCycles", "getNumberingSystems"],
+      ...["getTextInfo", "getTimeZones", "getWeekInfo"],
+    ],
+    "Intl.Segments": ["containing"],
+    Iterator: ["includes", "join"],
+    Map: ["getOrInsert", "getOrInsertComputed"],
+    RegExp: ["lastIndex"],
+    SuppressedError: ["error", "suppressed"],
+    Uint8Array: ["setFromBase64", "setFromHex", "toBase64", "toHex"],
+    WeakMap: ["getOrInsert", "getOrInsertComputed"],
+  },
+};
+
+/** @param {string} path @returns {any} */
+function globalAt(path) {
+  return path.split(".").reduce((holder, name) => holder?.[name], /** @type {any} */ (globalThis));
+}
+
+/**
+ * Whether instances have a member or the constructor does. The descriptors come from TypeScript's
+ * library, so the engine answers here. Every function has a `name` and a `length`, so a member that
+ * both have is the one of the instances.
+ *
+ * @param {string} owner @param {string} property
+ * @returns {"static" | "instance" | undefined} None for a key that names no known member.
+ */
+export function placeOf(owner, property) {
+  // `TEMPORAL_STATICS` has the static members of its classes.
+  if (/^Temporal\b/.test(owner)) return owner === "Temporal" ? "static" : "instance";
+  const holder = globalAt(owner);
+  if (holder?.prototype && property in holder.prototype) return "instance";
+  if (holder && property in holder) return "static";
+  if (UNSEEN_MEMBERS.instance[owner]?.includes(property)) return "instance";
+  if (UNSEEN_MEMBERS.static[owner]?.includes(property)) return "static";
+}
+
 /** @param {string} owner @param {string} property @returns {KeyUse} */
-function memberUse(owner, property) {
-  const access = /^[\w$]+$/.test(property) ? `.${property}` : `[${JSON.stringify(property)}]`;
-  const member = `${owner}${access}`;
+function instanceUse(owner, property) {
   const type = INSTANCE_TYPES.get(owner) ?? `InstanceType<typeof ${owner}>`;
   return {
-    // The key does not say whether the member is static, so this tries both.
-    code: `declare const value: ${type}; value${access}; ${member}; ${member}(); new ${member}();`,
-    subjects: [
-      `'${owner}.${property}'`,
-      `'${owner}.prototype.${property}'`,
-      `The '${property}' member of `,
-    ],
+    code: `declare const value: ${type}; value.${property};`,
+    subjects: [`'${owner}.prototype.${property}'`, `The '${property}' member of `],
   };
+}
+
+/** @param {string} owner @param {string} property @returns {KeyUse} */
+function staticUse(owner, property) {
+  const access = /^[\w$]+$/.test(property) ? `.${property}` : `[${JSON.stringify(property)}]`;
+  const member = `${owner}${access}`;
+  const isClass = /^[A-Z][a-z]/.test(property);
+  const isValue = !["function", "undefined"].includes(typeof globalAt(owner)?.[property]);
+  return {
+    code: isValue ? `${member};` : isClass ? `new ${member}();` : `${member}();`,
+    subjects: [`'${owner}.${property}'`],
+  };
+}
+
+/** @param {string} owner @param {string} property @returns {readonly KeyUse[]} */
+function memberUses(owner, property, place = placeOf(owner, property)) {
+  if (!place) return [];
+  return [place === "static" ? staticUse(owner, property) : instanceUse(owner, property)];
 }
 
 /**
@@ -294,13 +370,14 @@ export function usesOf(compatKey) {
   const [, owner, property] = /^((?:(?:Intl|Temporal)\.)?\w+)\.(\w+)$/.exec(path) ?? [];
   if (!owner) return path.includes(".") ? [] : [{ code: `${path}; new ${path}();` }];
   if (owner === "TypedArray") {
-    return [...TYPED_ARRAY_FEATURES].map(([name, featureId]) =>
+    const place = placeOf("Uint8Array", property);
+    return [...TYPED_ARRAY_FEATURES].flatMap(([name, featureId]) =>
       // The feature of a newer constructor reports a call of the static methods that it inherits.
       featureId !== "typed-arrays" && ["from", "of"].includes(property)
         ? reportedAs(featureId, `${name}.${property}();`)
-        : memberUse(name, property),
+        : memberUses(name, property, place),
     );
   }
   const properties = (owner === "RegExp" && REGEXP_PROPERTIES.get(property)) || [property];
-  return properties.map((name) => memberUse(owner, name));
+  return properties.flatMap((name) => memberUses(owner, name));
 }

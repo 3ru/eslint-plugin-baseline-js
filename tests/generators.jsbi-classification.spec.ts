@@ -84,6 +84,8 @@ describe("descriptors.jsbi generation (auto builtin classification)", () => {
         kind: "staticMember",
         base: "Number",
         prop: "EPSILON",
+        write: "keeps",
+        fixed: true,
       },
     ]);
     expect(classifyJsBuiltinCompatFeature("javascript.builtins.Promise.then")).toEqual([
@@ -133,6 +135,35 @@ describe("descriptors.jsbi generation (auto builtin classification)", () => {
       "Float64Array",
       "of",
     ]);
+  });
+
+  it("tells what an assignment does", () => {
+    const write = (key: string) =>
+      classifyJsBuiltinCompatFeature(`javascript.builtins.${key}`).map((pattern) =>
+        "write" in pattern ? pattern.write : "replaces",
+      );
+    const settable = ["Array.length", "RegExp.lastIndex", "RegExp.input"];
+    expect(new Set(settable.flatMap(write))).toEqual(new Set(["sets"]));
+    const fixed = ["Map.size", "ArrayBuffer.resizable", "Intl.Locale.language", "RegExp.lastMatch"];
+    expect(new Set(fixed.flatMap(write))).toEqual(new Set(["keeps"]));
+    const data = ["Error.cause", "Error.message", "AggregateError.errors", "SuppressedError.error"];
+    expect(new Set([...data, "Array.at"].flatMap(write))).toEqual(new Set(["replaces"]));
+  });
+
+  it("tells what no program can delete or redefine", () => {
+    const isFixed = (key: string) =>
+      classifyJsBuiltinCompatFeature(`javascript.builtins.${key}`).every(
+        (pattern) => "fixed" in pattern,
+      );
+    expect(["Symbol.dispose", "Math.PI", "Array.length"].filter(isFixed)).toHaveLength(3);
+    const open = [
+      "RegExp.lastMatch",
+      "TypedArray.name",
+      "Function.name",
+      "Map.size",
+      "Temporal.Now",
+    ];
+    expect(open.filter(isFixed)).toEqual([]);
   });
 
   it("separates instances from the members of a single object", () => {

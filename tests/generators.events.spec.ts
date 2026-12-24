@@ -3,38 +3,37 @@ import { parse } from "webidl2";
 import { createEventClassifier } from "../scripts/data/classify-events.mjs";
 import { readDefinitions } from "../scripts/data/web-idl-members.mjs";
 
-const definitions = readDefinitions({
-  platform: parse(`
-    interface EventTarget {};
-    interface Node : EventTarget {};
-    interface mixin GlobalEventHandlers {
-      attribute EventHandler onspin;
-      attribute EventHandler onfold;
-      attribute EventHandler onhalt;
-    };
-    interface Element : Node { attribute EventHandler ontilt; };
-    interface HTMLElement : Element {};
-    interface HTMLKnobElement : HTMLElement {};
-    interface SVGElement : Element {};
-    interface Document : Node { readonly attribute Dial dial; readonly attribute Element focused; };
-    HTMLElement includes GlobalEventHandlers;
-    SVGElement includes GlobalEventHandlers;
-    Document includes GlobalEventHandlers;
-    interface Dial : EventTarget { attribute EventHandler onspin; };
-    interface Desk { readonly attribute Dial lamp; readonly attribute Desk drawer; };
-    [Global=Window] interface Window : EventTarget {
-      readonly attribute Document document;
-      readonly attribute Desk desk;
-      readonly attribute Dial radio;
-      attribute EventHandler onnote;
-    };
-    Window includes GlobalEventHandlers;
-    [Global=Worker] interface WorkerScope : EventTarget {
-      attribute EventHandler onnote;
-      attribute EventHandler onsync;
-    };
-  `),
-});
+const platform = parse(`
+  interface EventTarget {};
+  interface Node : EventTarget {};
+  interface mixin GlobalEventHandlers {
+    attribute EventHandler onspin;
+    attribute EventHandler onfold;
+    attribute EventHandler onhalt;
+  };
+  interface Element : Node { attribute EventHandler ontilt; };
+  interface HTMLElement : Element {};
+  interface HTMLKnobElement : HTMLElement {};
+  interface SVGElement : Element {};
+  interface Document : Node { readonly attribute Dial dial; readonly attribute Element focused; };
+  HTMLElement includes GlobalEventHandlers;
+  SVGElement includes GlobalEventHandlers;
+  Document includes GlobalEventHandlers;
+  interface Dial : EventTarget { attribute EventHandler onspin; };
+  interface Desk { readonly attribute Dial lamp; readonly attribute Desk drawer; };
+  [Global=Window] interface Window : EventTarget {
+    readonly attribute Document document;
+    readonly attribute Desk desk;
+    readonly attribute Dial radio;
+    attribute EventHandler onnote;
+  };
+  Window includes GlobalEventHandlers;
+  [Global=Worker] interface WorkerScope : EventTarget {
+    attribute EventHandler onnote;
+    attribute EventHandler onsync;
+  };
+`);
+const definitions = readDefinitions({ platform });
 
 function classify(key: string, ...others: string[]) {
   return createEventClassifier(definitions, [key, ...others])(key).map((pattern) => {
@@ -73,6 +72,14 @@ describe("event compat keys", () => {
       "HTMLElement.onspin (document.body, document.documentElement)",
       "SVGElement.onspin ()",
     ]);
+  });
+
+  it("gives the same descriptors for any order of the definitions", () => {
+    const reversed = readDefinitions({ platform: [...platform].reverse() });
+    for (const key of ["api.Element.spin_event", "api.Element.fold_event", "api.Window.note_event"])
+      expect(createEventClassifier(reversed, [key])(key)).toEqual(
+        createEventClassifier(definitions, [key])(key),
+      );
   });
 
   it("does not move an event to a document or window that declares no handler for it", () => {

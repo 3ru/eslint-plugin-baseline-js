@@ -1,9 +1,15 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
+import { features } from "web-features";
 import { parse } from "webidl2";
-import { classifyWebApiCompatFeature } from "../scripts/data/classify-web-apis.mjs";
-import { buildWebIdlInstanceMembers, readDefinitions } from "../scripts/data/web-idl-members.mjs";
+import { createWebApiClassifier } from "../scripts/data/classify-web-apis.mjs";
+import {
+  buildWebIdlInstanceMembers,
+  lineageOf,
+  loadWebIdl,
+  readDefinitions,
+} from "../scripts/data/web-idl-members.mjs";
 
 function readDescriptorsApi(): string {
   const p = resolve(process.cwd(), "src/baseline/data/descriptors.api.ts");
@@ -80,7 +86,7 @@ it("keeps Web IDL collection bindings distinct", () => {
   }
 });
 
-it("preserves own properties and setters across partial interfaces, mixins and inheritance", () => {
+it("knows own properties and the effect of a write across partial interfaces, mixins and inheritance", () => {
   const members = buildWebIdlInstanceMembers(
     readDefinitions({
       dom: parse(`
@@ -88,9 +94,13 @@ it("preserves own properties and setters across partial interfaces, mixins and i
         partial interface Entry { [LegacyUnforgeable] readonly attribute long id; };
         partial interface Entry { attribute long limit; undefined stop(); };
         partial interface Entry { [Replaceable] readonly attribute long rank; };
+        partial interface Entry { const long KIND = 1; readonly maplike<DOMString, long>; };
         partial interface Entry { [PutForwards=value] readonly attribute Tokens tokens; };
+        partial interface Entry { [LegacyLenientSetter] readonly attribute boolean full; };
         interface Detail : Entry {};
         interface mixin Links { [LegacyUnforgeable] stringifier attribute USVString href; };
+        interface mixin Moves { [LegacyUnforgeable] undefined reload(); };
+        Detail includes Moves;
         Detail includes Links;
         [Global=Root] interface Root : Entry { readonly attribute long size; };
         interface mixin Metadata { readonly attribute long version; };
@@ -100,28 +110,128 @@ it("preserves own properties and setters across partial interfaces, mixins and i
   );
   const own = (iface: string) =>
     [...(members.get(iface) ?? [])].flatMap(([name, member]) => (member.own ? name : []));
-  expect(own("Detail").sort()).toEqual(["href", "id", "toString"]);
+  expect(own("Detail").sort()).toEqual(["href", "id", "reload", "toString"]);
   expect(own("Root").sort()).toEqual(["id", "size", "version"]);
   expect(members.get("Root")?.get("started")).toMatchObject({ own: false });
-  const settable = [...(members.get("Detail") ?? [])].filter(([, member]) => member.setter);
-  expect(settable.map(([name]) => name).sort()).toEqual(["href", "limit", "tokens"]);
+  const written = (effect: string) =>
+    [...(members.get("Detail") ?? [])].flatMap(([name, { write }]) =>
+      write === effect ? name : [],
+    );
+  expect(written("sets").sort()).toEqual(["full", "href", "limit", "tokens"]);
+  const kept = ["KIND", "id", "reload", "size", "started", "toString"];
+  expect(written("keeps").sort()).toEqual(kept);
+  expect(written("replaces")).toEqual(expect.arrayContaining(["rank", "stop", "get"]));
+  const fixed = [...(members.get("Detail") ?? [])].flatMap(([name, it]) => (it.fixed ? name : []));
+  expect(fixed.sort()).toEqual(["KIND", "href", "id", "reload", "toString"]);
   expect(members.get("Detail")?.get("unknown")).toBeUndefined();
 });
 
-it("classifies a root compat key by its Web IDL member", () => {
-  const definitions = readDefinitions({
-    scope: parse(`
-      interface mixin WindowOrWorkerGlobalScope {
-        readonly attribute Store store;
-        undefined run();
-      };
-      interface Store {};
-      dictionary StoreOptions {};
-    `),
+describe("compat keys of Web APIs", () => {
+  const classify = createWebApiClassifier(
+    readDefinitions({
+      platform: parse(`
+        interface mixin WindowOrWorkerGlobalScope {
+          readonly attribute Store store;
+          [Replaceable] readonly attribute Store shelf;
+          undefined run();
+        };
+        interface Store {};
+        dictionary StoreOptions {};
+        interface Screen { undefined dim(); };
+        interface Window : Screen { undefined flash(); attribute long depth; };
+        interface Meter {
+          static readonly attribute long level;
+          static undefined reset();
+          undefined reset();
+          attribute long max_depth;
+        };
+        namespace Units { readonly attribute long base; };
+        partial namespace Units { undefined convert(); };
+      `),
+    }),
+  );
+
+  it("tells an interface from a global that windows and workers share", () => {
+    expect(classify("api.run")).toEqual([{ kind: "callGlobal", name: "run" }]);
+    expect(classify("api.shelf")).toEqual([{ kind: "member", base: "window", prop: "shelf" }]);
+    expect(classify("api.Store")).toEqual([]);
+    expect(classify("api.Units")).toEqual([]);
   });
-  const classify = (key: string) => classifyWebApiCompatFeature(key, definitions);
-  expect(classify("api.run")).toEqual([{ kind: "callGlobal", name: "run" }]);
-  expect(classify("api.store")).toEqual([{ kind: "member", base: "window", prop: "store" }]);
-  expect(classify("api.Store")).toEqual([]);
-  expect(classify("api.StoreOptions")).toEqual([]);
+
+  it("stops without the mixin that has the shared globals", () => {
+    const renamed = readDefinitions({
+      platform: parse("interface mixin GlobalScope { undefined run(); }; interface Store {};"),
+    });
+    expect(() => createWebApiClassifier(renamed)).toThrow("WindowOrWorkerGlobalScope");
+  });
+
+  it("reads a static attribute and calls a static operation", () => {
+    const uses = ["Meter.level", "Meter.reset", "Units.base", "Units.convert"].flatMap((name) =>
+      classify(`api.${name}_static`),
+    );
+    expect(uses).toEqual([
+      { kind: "staticMember", base: "Meter", prop: "level", write: "keeps" },
+      { kind: "callStatic", base: "Meter", prop: "reset" },
+      { kind: "staticMember", base: "Units", prop: "base", write: "keeps" },
+      { kind: "callStatic", base: "Units", prop: "convert" },
+    ]);
+  });
+
+  it("calls an operation of the window without the window", () => {
+    const uses = ["flash", "dim", "depth"].map((name) => classify(`api.Window.${name}`));
+    expect(uses).toEqual([
+      [
+        { kind: "member", base: "window", prop: "flash" },
+        { kind: "callGlobal", name: "flash" },
+      ],
+      [
+        { kind: "member", base: "window", prop: "dim" },
+        { kind: "callGlobal", name: "dim" },
+      ],
+      [{ kind: "member", base: "window", prop: "depth", write: "sets" }],
+    ]);
+  });
+
+  it("gives no descriptor to a label of a behavior", () => {
+    const labels = ["worker_support", "permission_camera", "first-paint", "transferable"];
+    expect(labels.flatMap((name) => classify(`api.Meter.${name}`))).toEqual([]);
+    expect(classify("api.Meter.max_depth")).toEqual([
+      { kind: "instanceMember", iface: "Meter", prop: "max_depth", write: "sets" },
+    ]);
+  });
+
+  it.each([
+    "api.Gauge.Gauge",
+    "api.Meter.gauge",
+    "api.Meter.gauge_static",
+    "api.Meter.max_depth_static",
+    "api.Window.gauge",
+    "api.gauge",
+    "api.Gauge",
+    "api.StoreOptions",
+  ])("stops at %s, which no definition lists", (key) => {
+    expect(() => classify(key)).toThrow(key);
+  });
+});
+
+it("supplements Web IDL only with members that the data lists", async () => {
+  const { supplement, ...specs } = await loadWebIdl();
+  const published = buildWebIdlInstanceMembers(readDefinitions(specs));
+  const definitions = readDefinitions({ ...specs, supplement });
+  const keys = new Set(
+    Object.values(features).flatMap((feature) =>
+      "compat_features" in feature ? (feature.compat_features ?? []) : [],
+    ),
+  );
+  const isNeeded = (owner: string, member: string) =>
+    [...published.keys(), owner].some(
+      (iface) =>
+        lineageOf(definitions, iface).includes(owner) &&
+        keys.has(`api.${iface}.${member}`) &&
+        !published.get(iface)?.has(member),
+    );
+  const unneeded = [...readDefinitions({ supplement })].flatMap(([owner, { members }]) =>
+    [...members.keys()].filter((member) => !isNeeded(owner, member)).map((it) => `${owner}.${it}`),
+  );
+  expect(unneeded).toEqual([]);
 });

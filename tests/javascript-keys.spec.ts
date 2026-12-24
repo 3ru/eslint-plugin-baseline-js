@@ -6,6 +6,7 @@ import {
   findUnknownRules,
 } from "../scripts/qa/check-mapping.mjs";
 import { UNDETECTED_KEYS } from "../scripts/qa/javascript-keys.mjs";
+import { placeOf, UNSEEN_MEMBERS, usesOf } from "../scripts/qa/key-uses.mjs";
 import { findMissingReports } from "../scripts/qa/lint-uses.mjs";
 import mapping from "../src/baseline/mapping/syntax";
 
@@ -60,6 +61,37 @@ describe("accounting for JavaScript compatibility keys", () => {
       account.key === species ? { ...account, date: recent.baseline_low_date } : account,
     );
     expect(findProblems(changed).false).toEqual([species]);
+  });
+});
+
+describe("uses of a built-in member", () => {
+  it.each([
+    ["Array.at", "value.at;"],
+    ["Array.of", "Array.of();"],
+    ["Error.cause", "value.cause;"],
+    ["Function.name", "value.name;"],
+    ["Intl.Locale", "new Intl.Locale();"],
+    ["Iterator.zip", "Iterator.zip();"],
+    ["Set.isDisjointFrom", "value.isDisjointFrom;"],
+    ["Symbol.dispose", "Symbol.dispose;"],
+    ["TypedArray.at", "value.at;"],
+  ])("read %s where the specification puts it", (path, use) => {
+    const uses = usesOf(`javascript.builtins.${path}`);
+    expect(uses.length).toBeGreaterThan(0);
+    for (const { code } of uses) expect(code.replace(/^declare const value: .*?; /, "")).toBe(use);
+  });
+
+  it("agree with the running engine about the members that it has", () => {
+    for (const [place, owners] of Object.entries(UNSEEN_MEMBERS))
+      for (const [owner, properties] of Object.entries(owners))
+        for (const property of properties)
+          expect(`${place} ${owner}.${property}`).toBe(
+            `${placeOf(owner, property)} ${owner}.${property}`,
+          );
+  });
+
+  it("do not exist for a key that names no known member", () => {
+    expect(usesOf("javascript.builtins.Map.futureMethod")).toEqual([]);
   });
 });
 

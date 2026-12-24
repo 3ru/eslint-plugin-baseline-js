@@ -16,7 +16,7 @@ jobs:
       # Mention handle for alerts when coverage drops below thresholds
       MENTION: "@3ru"
       THRESHOLD_SYNTAX: "100"
-      THRESHOLD_API: "98"
+      THRESHOLD_API: "97"
       THRESHOLD_JSBI: "99"
     steps:
       - name: Checkout

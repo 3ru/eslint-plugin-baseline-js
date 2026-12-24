@@ -217,9 +217,11 @@ export class Expressions {
   }
 
   private evaluateUnary({ operator, argument }: UnaryExpression): Value {
-    const { members, model, protocols } = this.machine;
+    const { bindings, index, members, model, protocols } = this.machine;
     if (operator === "delete") {
       const member = unwrap(argument);
+      if (member.type === "Identifier" && !index.variableOf(member))
+        model.each(bindings.holdersOf(member), (thing) => model.remove(thing, member.name, member));
       if (member.type !== "MemberExpression" || member.object.type === "Super") return [unseen];
       this.evaluateChain(argument, () => {
         const object = present(this.passLink(member, this.evaluate(member.object)));

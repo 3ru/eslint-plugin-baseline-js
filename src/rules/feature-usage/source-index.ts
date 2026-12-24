@@ -235,6 +235,7 @@ export function createSourceIndex(sourceCode: SourceCode): SourceIndex {
       if (mayChange(position))
         for (const site of sitesAt(position, name))
           if (!/^(?:MemberExpression|Identifier)$/.test(site.type) || isTarget(site)) yield site;
+          else if (site.type === "Identifier" && accessOf(site) === "delete") yield site;
     for (const member of operands()) if (keyOf(member) === name) yield member;
   }
 

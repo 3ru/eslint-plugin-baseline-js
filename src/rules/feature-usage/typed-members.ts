@@ -95,12 +95,9 @@ export function createMemberResolver(
     return typed.has(descriptor);
   }
 
-  /** Whether an assignment runs no setter of the platform on any of the types. */
-  function isReplacement(branches: readonly ts.Type[], key: MemberKey): boolean {
-    return branches.every((branch) => {
-      const effect = effectOnType(types, branch, key);
-      return effect === undefined || effect === "replaces";
-    });
+  /** Whether an assignment runs a setter of the platform on one of the types. */
+  function runsSetter(branches: readonly ts.Type[], key: MemberKey): boolean {
+    return branches.some((branch) => effectOnType(types, branch, key) === "sets");
   }
 
   function selectForKey({ node, receiver }: MemberSite, key: MemberKey) {
@@ -113,7 +110,7 @@ export function createMemberResolver(
       branches = receiverBranches(unwrap(receiver));
       described = membersOf(branches, key);
     }
-    if (!isMemberUse(node, () => !isReplacement(branches, key))) return [];
+    if (!isMemberUse(node, () => runsSetter(branches, key))) return [];
     // Values matter only if the receiver's type leads to a member that the target can report. An
     // intersection can hide the member of one part behind that of another.
     const isRelated =

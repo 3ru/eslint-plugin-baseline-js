@@ -40,8 +40,8 @@ export interface PlatformTypes {
   isImplemented(type: ts.Type, key: MemberKey): boolean;
   /** Whether a branch has the member of one interface exactly as the standard library declares it. */
   provesOwner(branch: ts.Type, key: MemberKey, iface: string): boolean;
-  /** Whether the library declares a method, or an attribute with or without a setter. */
-  kindOf(type: ts.Type, prop: string): "method" | "writable" | "readonly" | undefined;
+  /** Whether the library declares the member as a property instead of a method. */
+  isAttribute(type: ts.Type, prop: string): boolean;
   /** What `Object.assign` copies from a value of the type. */
   placementOf(type: ts.Type, prop: string): Placement;
   /** The type of the instances that a constructor type makes. */
@@ -93,7 +93,7 @@ export const noTypes: PlatformTypes = {
   namesIn: () => undefined,
   isImplemented: () => false,
   provesOwner: () => false,
-  kindOf: () => undefined,
+  isAttribute: () => false,
   placementOf: () => undefined,
   instanceOf: () => undefined,
   isCallable: () => false,
@@ -268,10 +268,7 @@ export function createPlatformTypes(services: TypedParserServices, ast: Node): P
     byOwner: DescriptorsByOwner,
   ): readonly TypedDescriptor[] {
     const native = nativeMember(branch, key, (name) => byOwner.has(name));
-    if (!native) return [];
-    return (byOwner.get(interfaceName(native.owner)) ?? []).filter(
-      (descriptor) => native.libraryDeclared || !descriptor.requiresLibraryDeclaration,
-    );
+    return (native && byOwner.get(interfaceName(native.owner))) ?? [];
   }
 
   const stringMembers = memoizeByName((branch, prop) => {
@@ -369,7 +366,7 @@ export function createPlatformTypes(services: TypedParserServices, ast: Node): P
         memberDeclarations(type, key)?.some(isLibraryDeclaration),
       );
     },
-    kindOf: types.kindOf,
+    isAttribute: types.isAttribute,
     placementOf: types.placementOf,
     instanceOf(constructor) {
       const prototype = constructor && propertyOf(constructor, "prototype");

@@ -1,34 +1,61 @@
 import type ts from "typescript";
 import { getIncludedDescriptors } from "../../baseline/loader";
+import type { StaticMemberDescriptor, TypedDescriptor, WriteEffect } from "../../baseline/types";
+import { entryOf, once } from "./memoize";
 import type { PlatformTypes } from "./platform-types";
 import type { MemberKey } from "./program-types";
 
-/** An assignment runs the platform's setter, or it replaces the member. `either` if nothing tells. */
-export type WriteEffect = "sets" | "replaces" | "either";
+/** A member of the platform, with what the specification lets a program do to it. */
+export type PlatformProperty = TypedDescriptor | StaticMemberDescriptor;
 
-/** The effect on a member of the type, by Web IDL for a Web API and by TypeScript's library for the rest. */
+/** The effect on the member that a type has. None if the data lists no such member. */
 export function effectOnType(
   types: PlatformTypes,
   branch: ts.Type,
   key: MemberKey,
 ): WriteEffect | undefined {
   const [member] = types.membersOf(branch, key);
-  if (member?.setter === true) return "sets";
-  if (member && !member.setter && member.compatKey?.startsWith("api.")) return "replaces";
-  const kind = types.kindOf(branch, key.prop);
-  if (kind) return kind === "writable" ? "sets" : "replaces";
-  // A built-in that is newer than the library is a method.
-  if (member) return member.setter ? "either" : "replaces";
+  return member && (member.write ?? "replaces");
 }
 
-let settableNames: ReadonlySet<string> | undefined;
-
-/** The effect on a member of a platform object that no type describes. */
+/** The effect on a member of an object that nothing identifies. It may be of any interface. */
 export function effectOnName(prop: string): WriteEffect {
-  settableNames ??= new Set(
-    getIncludedDescriptors({ webApis: true, jsBuiltins: true }).flatMap((descriptor) =>
-      "setter" in descriptor && descriptor.setter === true ? descriptor.prop : [],
-    ),
-  );
-  return settableNames.has(prop) ? "sets" : "replaces";
+  const found = propertiesNamed(prop).map(({ write }) => write);
+  return (["sets", "keeps"] as const).find((effect) => found.includes(effect)) ?? "replaces";
+}
+
+/** The member of the object that a path such as `navigator`, `document.body` or `Symbol` names. */
+export function propertyAt(path: string, prop: string): PlatformProperty | undefined {
+  return propertiesNamed(prop).find((property) => pathsOf(property).includes(path));
+}
+
+/** The path of the object from which a program can delete the member. None if the member stays. */
+export function deletableFrom(property: PlatformProperty): string | undefined {
+  if (property.fixed) return;
+  if (property.kind === "staticMember") return property.base;
+  // Every other object with own members, such as `location`, keeps them.
+  if (property.ownProperty || (property.kind === "member" && property.base === "window"))
+    return "window";
+  const [owner] = property.compatKey?.split(".").slice(-2) ?? [];
+  return `${owner}.prototype`;
+}
+
+function propertiesNamed(prop: string): readonly PlatformProperty[] {
+  return properties().get(prop) ?? [];
+}
+
+const properties = once(() => {
+  const found = new Map<string, PlatformProperty[]>();
+  for (const descriptor of getIncludedDescriptors({ webApis: true, jsBuiltins: true })) {
+    const { kind } = descriptor;
+    if (kind === "member" || kind === "instanceMember" || kind === "staticMember")
+      entryOf(found, descriptor.prop, () => []).push(descriptor);
+  }
+  return found;
+});
+
+/** The paths of the global objects that have the member. */
+function pathsOf(property: PlatformProperty): readonly string[] {
+  if (property.kind !== "instanceMember") return [property.base];
+  return (property.globals ?? []).map((path) => (path === "self" ? "window" : path));
 }

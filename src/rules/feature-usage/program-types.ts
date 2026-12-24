@@ -236,13 +236,12 @@ function createProgramTypes(program: ts.Program) {
     return chain;
   });
 
-  const kindOf = memoizeByName((type, prop): "method" | "writable" | "readonly" | undefined => {
+  const isAttribute = memoizeByName((type, prop): boolean => {
     for (const ancestor of libraryAncestry(type).values()) {
       const member = propertyOf(ancestor, prop);
-      if (!member) continue;
-      if (member.flags & method) return "method";
-      return member.getDeclarations()?.every(isReadonly) ? "readonly" : "writable";
+      if (member) return (member.flags & method) === 0;
     }
+    return false;
   });
 
   const isNullable = memoize((type: ts.Type) => checker.getNonNullableType(type) !== type);
@@ -271,7 +270,7 @@ function createProgramTypes(program: ts.Program) {
     extendsLibraryType,
     describesAnotherLibraryType,
     prototypeChain,
-    kindOf,
+    isAttribute,
     isNullable,
     placementOf,
   };
@@ -297,11 +296,6 @@ export function genericTarget(type: ts.Type): ts.Type | undefined {
 
 function isNamed(node: ts.Node): boolean {
   return (node as ts.NamedDeclaration).name != null;
-}
-
-// `readonly` is the only modifier that an interface member can have.
-function isReadonly(node: ts.Node): boolean {
-  return !!(node as ts.PropertySignature).modifiers?.length;
 }
 
 function holdsValue(node: ts.Node): boolean {

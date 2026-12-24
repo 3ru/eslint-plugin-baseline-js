@@ -2,15 +2,14 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { parseAll } from "@webref/idl";
 import { features as wfFeatures } from "web-features";
 import mapping from "../../src/baseline/mapping/syntax.ts";
 import { createEventClassifier, parseEventKey } from "./classify-events.mjs";
 import { classifyJsBuiltinCompatFeature } from "./classify-js-builtins.mjs";
-import { classifyWebApiCompatFeature } from "./classify-web-apis.mjs";
+import { createWebApiClassifier } from "./classify-web-apis.mjs";
 import { buildCompatStatusOverrides, canonicalizeDescriptors } from "./descriptor-status.mjs";
 import { manualApi, manualJsbi } from "./manual-descriptors.mjs";
-import { buildWebIdlInstanceMembers, readDefinitions } from "./web-idl-members.mjs";
+import { loadWebIdl, readDefinitions } from "./web-idl-members.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
@@ -19,7 +18,7 @@ const apiDescs = [];
 /** @type {import('../../src/baseline/types').GeneratedDescriptor[]} */
 const jsbiDescs = [];
 
-const webIdl = await parseAll();
+const webIdl = await loadWebIdl();
 const htmlConstructors = new Set();
 for (const definition of Object.values(webIdl).flat()) {
   if (definition.type !== "interface") continue;
@@ -34,6 +33,7 @@ for (const definition of Object.values(webIdl).flat()) {
 }
 
 const definitions = readDefinitions(webIdl);
+const classifyWebApi = createWebApiClassifier(definitions);
 const classifyEvent = createEventClassifier(
   definitions,
   Object.values(wfFeatures).flatMap((f) => (f.kind === "feature" ? (f.compat_features ?? []) : [])),
@@ -46,9 +46,7 @@ for (const [id, f] of Object.entries(wfFeatures)) {
 
   // Web API (api.*)
   for (const key of cfs) {
-    const patterns = parseEventKey(key)
-      ? classifyEvent(key)
-      : classifyWebApiCompatFeature(key, definitions);
+    const patterns = parseEventKey(key) ? classifyEvent(key) : classifyWebApi(key);
     for (const pattern of patterns) {
       if (pattern.kind === "newIdent" && htmlConstructors.has(pattern.name)) continue;
       apiDescs.push({ featureId: id, compatKey: key, ...pattern });
@@ -108,42 +106,7 @@ function writeTs(outPath, name, arr) {
   writeFileSync(outPath, body, "utf-8");
 }
 
-/**
- * Whether a key that Web IDL does not list labels a behavior, such as `worker_support`, instead of
- * naming a member. Labels have separators. `transferable` is the one that is a plain word.
- * https://github.com/mdn/browser-compat-data/blob/main/docs/data-guidelines/api.md
- *
- * @param {string} prop
- */
-function isBehaviorLabel(prop) {
-  return /[_-]/.test(prop) || prop === "transferable";
-}
-
-const webIdlInstanceMembers = buildWebIdlInstanceMembers(definitions);
-/** The interfaces of the global objects that `member` descriptors read. */
-const GLOBAL_INTERFACES = new Map([
-  ["navigator", "Navigator"],
-  ["window", "Window"],
-]);
-
-/** @param {import("../../src/baseline/types").GeneratedDescriptor} descriptor */
-function interfaceOf(descriptor) {
-  if (descriptor.kind === "instanceMember") return descriptor.iface;
-  return descriptor.kind === "member" ? GLOBAL_INTERFACES.get(descriptor.base) : undefined;
-}
-
-/** @type {import("../../src/baseline/types").GeneratedDescriptor[]} */
-const dedupedApiDescs = canonicalizeDescriptors(apiDescs).map((descriptor) => {
-  if (descriptor.kind !== "instanceMember" && descriptor.kind !== "member") return descriptor;
-  const member = webIdlInstanceMembers.get(interfaceOf(descriptor) ?? "")?.get(descriptor.prop);
-  const isLabel = !member && isBehaviorLabel(descriptor.prop);
-  return {
-    ...(isLabel && { requiresLibraryDeclaration: true }),
-    ...(member?.own && descriptor.kind === "instanceMember" && { ownProperty: true }),
-    ...(member ? member.setter && { setter: true } : { setter: "unspecified" }),
-    ...descriptor,
-  };
-});
+const dedupedApiDescs = canonicalizeDescriptors(apiDescs);
 const dedupedJsbiDescs = canonicalizeDescriptors(jsbiDescs);
 const delegatedKeys = Object.entries(mapping).flatMap(([featureId, delegates]) =>
   delegates.flatMap(({ compatKey }) => (compatKey ? [{ featureId, compatKey }] : [])),

@@ -1,5 +1,6 @@
 import type { Node } from "estree";
 import type ts from "typescript";
+import type { WriteEffect } from "../../../baseline/types";
 import { maxAlternatives, maxElements } from "./limits";
 import { Cell, isSameSet, type State, union, unseen } from "./state";
 
@@ -24,11 +25,12 @@ export type Descriptor = Partial<Attributes & Record<"value" | "get" | "set", Va
 /**
  * An own property, or what is known instead.
  * - `skipped`: visible code named the member and left no own property. A source inherits it, a
- *   platform setter took the value, or the code deleted it.
+ *   platform setter took the value, the member is read-only, or the code deleted its own property.
+ * - `deleted`: visible code deleted the member that the platform gave to the object itself.
  * - `hidden`: code that is not visible may have written the member. A visible write replaces it.
  * - `unseen`: any code may have changed the member, even into an accessor that takes later writes.
  */
-export type Slot = Property | "absent" | "skipped" | "hidden" | typeof unseen;
+export type Slot = Property | "absent" | "skipped" | "deleted" | "hidden" | typeof unseen;
 
 /** Where the platform has a value. Without a type, the place that reads the value tells whose it is. */
 export interface PlatformMember {
@@ -62,6 +64,8 @@ export interface Origin {
   readonly key?: string;
   /** The name that the specification gives to a built-in object, such as `Reflect.get`. */
   readonly builtin?: string;
+  /** The names that lead from the global object to what an attribute gives, such as `document.body`. */
+  readonly path?: string;
   /** The member that the platform has the value under. No store, copy or `bind` changes it. */
   readonly member?: PlatformMember;
   /** Whether the value is a method of the platform. */
@@ -191,6 +195,8 @@ export type Found =
 export interface Realm {
   /** Keys that a copy accounts for even when the source does not show them. */
   readonly tracked: ReadonlySet<string>;
+  /** The names of the members that a browser of the target may lack. */
+  readonly optional: ReadonlySet<string>;
   /** The next objects on the prototype chain that a read of the key can reach. */
   prototypesOf(object: AbstractObject, key?: string): Value;
   /** The prototypes that classes in the file made, if one has the key and the object is an instance. */
@@ -202,13 +208,11 @@ export interface Realm {
   /** Whether visible code changed the key on a prototype that the platform provides. */
   isPatched(key: string): boolean;
   describe(object: AbstractObject, describedBy: AbstractObject, key: string, at: Node): Value;
-  /** Whether a write to the member runs a platform setter or replaces the member. */
-  effectOfWrite(
-    describedBy: AbstractObject,
-    key: string,
-    value: Value,
-    at: Node,
-  ): "sets" | "replaces" | "either";
+  effectOfWrite(describedBy: AbstractObject, key: string, at: Node): MemberWrite;
+  /** Whether the object has a member of the platform that no program can redefine. */
+  protects(object: AbstractObject, key: string): boolean;
+  /** Whether the object itself has a member of the platform that a program can delete. */
+  canDelete(object: AbstractObject, key: string): boolean;
   /** Whether the declared type gives the member as an attribute and not as a method. */
   isAttribute(describedBy: AbstractObject, key: string): boolean;
   /** What a copy takes from a member that only the declared type of its source describes. */
@@ -224,6 +228,13 @@ export interface Identities {
   /** Notes that a value went where no visible code can follow it. */
   lose(value: Value): void;
   isLost(thing: Thing): boolean;
+}
+
+/** What an assignment does to a member that no visible code wrote. */
+export interface MemberWrite {
+  readonly effect: WriteEffect;
+  /** Whether the object may lack the member, so that the assignment gives it one of its own. */
+  readonly mayLack: boolean;
 }
 
 export interface Supplied {
@@ -315,6 +326,7 @@ export function createObjectModel(state: State, realm: Realm, identities: Identi
             typeof end === "object" && "describedBy" in end ? { ...end, isKept: true } : end,
           );
         }
+        if (slot === "deleted") return ["skipped"];
         if (slot === "hidden") return [{ describedBy: object }];
         if (slot === unseen) return [{ describedBy: object, isChanged: true }];
         return [{ holder: object, property: slot }];
@@ -405,28 +417,43 @@ export function createObjectModel(state: State, realm: Realm, identities: Identi
   }
 
   /** Returns whether the write may run a platform setter. Otherwise it runs nothing of the platform. */
-  function set(target: Thing, key: string, value: Value, at: Node): boolean {
+  function set(
+    target: Thing,
+    key: string,
+    value: Value,
+    at: Node,
+    onFailure: "throw" | "ignore" = "ignore",
+  ): boolean {
     let runsPlatform = !(target instanceof AbstractObject);
     if (trapOf(target)?.("set", [[key], value, [target]], at)) return false;
     const setIn = (object: AbstractObject) => {
-      const isSetter = setOn(object, key, value, at);
+      const isSetter = setOn(object, key, value, at, onFailure);
       if (object === target) runsPlatform = isSetter;
     };
     change(target, setIn, hasOwn(key));
     return runsPlatform;
   }
 
-  function setOn(target: AbstractObject, key: string, value: Value, at: Node): boolean {
+  function setOn(
+    target: AbstractObject,
+    key: string,
+    value: Value,
+    at: Node,
+    onFailure: "throw" | "ignore",
+  ): boolean {
     if (isElementKey(key) && setElement(target, key, value)) return false;
     let runsPlatform = false;
     each(find(target, key), (found) => {
       if (typeof found === "string") write(target, key, value, plain);
       else if ("describedBy" in found) {
-        const effect = realm.effectOfWrite(found.describedBy, key, value, at);
+        const { effect, mayLack } = realm.effectOfWrite(found.describedBy, key, at);
+        const make = () => write(target, key, value, plain);
         if (found.isChanged) state.write(target.slot(key), [unseen]);
-        else if (effect === "sets") skip(target, key);
-        else write(target, key, value, plain);
-        runsPlatform ||= !found.isChanged && effect !== "replaces";
+        // What a setter takes, a later read can give back, such as the handler of an event.
+        else if (effect === "sets") write(target, key, value, plain, ["skipped"]);
+        else if (effect === "keeps") changeProtected(target, key, mayLack, onFailure, make);
+        else make();
+        runsPlatform ||= !found.isChanged && effect === "sets";
       } else if ("get" in found.property) {
         if (found.property.set !== undefined)
           call(found.property.set, [target], argumentsOf(value), at);
@@ -436,15 +463,44 @@ export function createObjectModel(state: State, realm: Realm, identities: Identi
     return runsPlatform;
   }
 
-  function write(target: AbstractObject, key: string, value: Value, attributes: Attributes): void {
-    const { enumerable, writable, configurable } = attributes;
+  /**
+   * Changes a member that a browser protects if it has the member. A failure that throws ends the run,
+   * so what follows runs only in a browser that lacks the member.
+   */
+  function changeProtected(
+    target: AbstractObject,
+    key: string,
+    mayLack: boolean,
+    onFailure: "throw" | "ignore",
+    change: () => void,
+  ): void {
+    if (onFailure === "throw")
+      state.branch([
+        () => state.raise(),
+        () => {
+          change();
+          return true;
+        },
+      ]);
+    else
+      each(mayLack ? [true, false] : [true], (isRefused) => {
+        if (isRefused) skip(target, key);
+        else change();
+      });
+  }
+
+  function write(
+    target: AbstractObject,
+    key: string,
+    value: Value,
+    { enumerable, writable, configurable }: Attributes,
+    others: readonly Slot[] = [],
+  ): void {
     // Putting a member of the platform back where it was takes it nowhere.
     const isAtHome = (it: Thing) => it instanceof AbstractObject && it.origin.member?.prop === key;
     if (identities.isLost(target)) identities.lose(value.filter((it) => !isAtHome(it)));
-    state.write(
-      target.slot(key),
-      value.map((item) => intern({ value: item, enumerable, writable, configurable })),
-    );
+    const made = value.map((item) => intern({ value: item, enumerable, writable, configurable }));
+    state.write(target.slot(key), [...others, ...made]);
   }
 
   /**
@@ -467,6 +523,20 @@ export function createObjectModel(state: State, realm: Realm, identities: Identi
     onFailure: "throw" | "ignore",
   ): void {
     if (descriptor?.set) realm.noteSetter(target, key);
+    const make = () => redefine(target, key, descriptor, onFailure);
+    const { holds } = target.slot(key);
+    const isPlatform = holds.some((held) => typeof held === "string" && held !== "deleted");
+    if (isPlatform && realm.protects(target, key))
+      changeProtected(target, key, realm.optional.has(key), onFailure, make);
+    else make();
+  }
+
+  function redefine(
+    target: AbstractObject,
+    key: string,
+    descriptor: Descriptor | undefined,
+    onFailure: "throw" | "ignore",
+  ): void {
     const slot = target.slot(key);
     const redefined = slot.holds.map((current): readonly Slot[] => {
       if (!descriptor) return [unseen];
@@ -526,7 +596,11 @@ export function createObjectModel(state: State, realm: Realm, identities: Identi
     const removeFrom = (object: AbstractObject) => {
       if (isElementKey(key) && setElement(object, key, [undefined])) return;
       const slot = object.slot(key);
-      state.write(slot, slot.holds.map(afterDelete));
+      const isGone = realm.canDelete(object, key);
+      state.write(
+        slot,
+        slot.holds.map((held) => afterDelete(held, isGone)),
+      );
     };
     change(target, removeFrom, hasOwn(key));
   }
@@ -643,7 +717,7 @@ export function createObjectModel(state: State, realm: Realm, identities: Identi
   /** Copies own enumerable properties, through setters for `Object.assign` or directly for a spread. */
   function copy(target: AbstractObject, source: Value, through: "set" | "define", at: Node): void {
     function put(key: string, value: Value): void {
-      if (through === "set") set(target, key, value, at);
+      if (through === "set") set(target, key, value, at, "throw");
       else write(target, key, value, plain);
     }
     each(source, (from) => {
@@ -718,8 +792,11 @@ function hasOwn(key: string): (object: AbstractObject) => boolean {
     properties.has(key) || (isElementKey(key) && !elements.holds.includes(unseen));
 }
 
-function afterDelete(held: Slot): Slot {
-  return typeof held === "object" && !held.configurable ? held : "skipped";
+/** `isGone` says that the object had the member of the platform itself and let the program delete it. */
+function afterDelete(held: Slot, isGone = false): Slot {
+  if (typeof held === "object" && !held.configurable) return held;
+  // Code that is not visible may have made the member one that stays.
+  return !isGone || held === "hidden" || held === unseen ? "skipped" : "deleted";
 }
 
 function isElementKey(key: string): boolean {

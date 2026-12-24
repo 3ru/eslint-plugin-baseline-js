@@ -1,4 +1,5 @@
 import ts from "typescript";
+import { createLibraryProgram } from "./library-program.mjs";
 
 /** @typedef {import("../../src/baseline/types").DescriptorPattern} DescriptorPattern */
 
@@ -46,23 +47,36 @@ export const REGEXP_ALIASES = new Map([
   ["$9", "n"],
 ]);
 
-// The other static properties of `RegExp` are read-only.
+// The built-ins that stay the engine's when something is assigned to them. They have a setter, or the
+// engine acts on the new value: it cuts an array, and starts the next match of a pattern there.
 // https://github.com/tc39/proposal-regexp-legacy-features#additional-properties-of-the-regexp-constructor
-const REGEXP_SETTERS = new Set(["input", "$_"]);
+// https://tc39.es/ecma262/#sec-array-exotic-objects-defineownproperty-p-desc
+// https://tc39.es/ecma262/#sec-regexpbuiltinexec
+const SETTABLE = new Set(["RegExp.input", "RegExp.$_", "RegExp.lastIndex", "Array.length"]);
 
-/** @returns {{ checker: ts.TypeChecker, location: ts.SourceFile }} */
-function createLibraryProgram() {
-  const fileName = "__baseline_js_builtin_classifier__.ts";
-  const location = ts.createSourceFile(fileName, "export {};", ts.ScriptTarget.ESNext, true);
-  const options = { target: ts.ScriptTarget.ESNext, lib: ["lib.esnext.full.d.ts"], noEmit: true };
-  const host = ts.createCompilerHost(options, true);
-  const program = ts.createProgram([fileName], options, {
-    ...host,
-    getSourceFile: (name, ...rest) =>
-      name === fileName ? location : host.getSourceFile(name, ...rest),
-  });
-  return { checker: program.getTypeChecker(), location };
-}
+// The data properties that an assignment changes or adds, as on any other object.
+// https://tc39.es/ecma262/#sec-error.prototype.message
+// https://tc39.es/ecma262/#sec-installerrorcause
+// https://tc39.es/ecma262/#sec-aggregate-error
+// https://tc39.es/ecma262/#sec-object.prototype.constructor
+// https://tc39.es/proposal-explicit-resource-management/#sec-suppressederror
+// https://tc39.es/proposal-temporal/#sec-value-properties-of-the-temporal-object
+const REPLACEABLE = new Set([
+  "Error.message",
+  "Error.name",
+  "Error.cause",
+  "AggregateError.errors",
+  "Object.constructor",
+  "SuppressedError.error",
+  "SuppressedError.suppressed",
+  "Temporal.Now",
+]);
+
+// The properties of instances that no program can delete or redefine.
+// https://tc39.es/ecma262/#sec-properties-of-array-instances-length
+// https://tc39.es/ecma262/#sec-lastindex
+// https://tc39.es/ecma262/#sec-properties-of-string-instances-length
+const FIXED = new Set(["Array.length", "RegExp.lastIndex", "String.length"]);
 
 const { checker, location } = createLibraryProgram();
 const globals = new Map(
@@ -91,6 +105,22 @@ function useOf(symbol) {
   return type.getCallSignatures().length > 0 ? "call" : "read";
 }
 
+/**
+ * What an assignment to a built-in does. It replaces a function. Everything that no list names is an
+ * accessor without a setter or a fixed value, so the engine refuses the assignment.
+ *
+ * @param {string} owner @param {string} prop @param {ts.Symbol} member
+ * @returns {import("../../src/baseline/types").PropertyTraits}
+ */
+function propertyTraits(owner, prop, member) {
+  const path = `${owner}.${prop}`;
+  const isReplaced = useOf(member) !== "read" || REPLACEABLE.has(path);
+  return {
+    ...(!isReplaced && { write: SETTABLE.has(path) ? "sets" : "keeps" }),
+    ...(FIXED.has(path) && { fixed: true }),
+  };
+}
+
 /** @param {string} owner @param {string} prop @returns {DescriptorPattern[]} */
 function classifyMember(owner, prop) {
   const symbol = librarySymbol(owner);
@@ -100,15 +130,25 @@ function classifyMember(owner, prop) {
   const value = checker.getTypeOfSymbolAtLocation(symbol, location);
   const instance = checker.getDeclaredTypeOfSymbol(instanceSymbol);
   // `Math` is one object, so its value has the interface type and there are no instances.
-  if (instance !== value && instance.getProperty(prop))
-    return [{ kind: "instanceMember", iface: symbol.name, prop }];
+  const instanceMember = instance === value ? undefined : instance.getProperty(prop);
+  if (instanceMember) {
+    const traits = propertyTraits(owner, prop, instanceMember);
+    return [{ kind: "instanceMember", iface: symbol.name, prop, ...traits }];
+  }
   // `no-temporal` reports a static member at the namespace. All of Temporal has one status.
   if (owner.startsWith("Temporal.")) return [];
   const member = value.getProperty(prop);
   if (!member) return [];
   const use = useOf(member);
   if (use === "construct") return [{ kind: "newMember", base: owner, prop }];
-  return [{ kind: use === "call" ? "callStatic" : "staticMember", base: owner, prop }];
+  if (use === "call") return [{ kind: "callStatic", base: owner, prop }];
+  const traits = propertyTraits(owner, prop, member);
+  // The rest are constants. The static members of `RegExp` are accessors, and the name of a function
+  // can be redefined: https://tc39.es/ecma262/#sec-function-instances-name
+  const isConstant = traits.write === "keeps" && owner !== "RegExp" && prop !== "name";
+  return [
+    { kind: "staticMember", base: owner, prop, ...traits, ...(isConstant && { fixed: true }) },
+  ];
 }
 
 /** @param {string} owner @returns {DescriptorPattern[]} */
@@ -174,11 +214,5 @@ export function classifyJsBuiltinCompatFeature(compatKey) {
   }
   if (owner !== "RegExp") return classifyMember(owner, prop);
   const aliases = [...REGEXP_ALIASES].filter(([, name]) => name === prop).map(([alias]) => alias);
-  return [prop, ...aliases].flatMap((name) =>
-    classifyMember(owner, name).map((pattern) =>
-      pattern.kind === "staticMember" && REGEXP_SETTERS.has(name)
-        ? { ...pattern, setter: true }
-        : pattern,
-    ),
-  );
+  return [prop, ...aliases].flatMap((name) => classifyMember(owner, name));
 }

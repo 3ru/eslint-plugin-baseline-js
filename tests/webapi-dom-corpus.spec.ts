@@ -125,9 +125,9 @@ describe.each([
       const declaredStart = rows.length;
       const declaredMembers = new Map<string, typeof instanceDescriptors>();
       for (const descriptor of instanceDescriptors) {
-        const { iface, prop, requiresLibraryDeclaration } = descriptor;
+        const { iface, prop } = descriptor;
         const owner = interfaces.get(iface);
-        if (!owner || requiresLibraryDeclaration || hasProperty(owner.type, prop)) continue;
+        if (!owner || hasProperty(owner.type, prop)) continue;
 
         featureIds.add(descriptor.featureId);
         const key = `${iface}.${prop}`;

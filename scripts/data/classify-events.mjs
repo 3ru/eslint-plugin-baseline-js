@@ -1,4 +1,4 @@
-import { buildWebIdlInstanceMembers, lineageOf } from "./web-idl-members.mjs";
+import { buildWebIdlInstanceMembers, instanceTraits, lineageOf } from "./web-idl-members.mjs";
 
 /** @typedef {import("../../src/baseline/types").DescriptorPattern} DescriptorPattern */
 /** @typedef {import("./web-idl-members.mjs").Definition} Definition */
@@ -91,8 +91,8 @@ export function createEventClassifier(definitions, compatKeys) {
   const scopes = [...definitions].flatMap(([name, { global }]) => (global ? [name] : []));
 
   /** @param {string} iface @param {string} type */
-  function hasHandler(iface, type) {
-    return !!instanceMembers.get(iface)?.has(`on${type}`);
+  function handlerOf(iface, type) {
+    return instanceMembers.get(iface)?.get(`on${type}`);
   }
 
   /** @param {string} name @param {string} iface */
@@ -104,10 +104,13 @@ export function createEventClassifier(definitions, compatKeys) {
     const event = parseEventKey(key);
     if (!event) return [];
     const { iface, type } = event;
-    const interfaces = [...instanceMembers.keys()].filter((name) => findKey(name, type) === key);
+    // The definitions follow the order of the files in `@webref/idl`, which a release can change.
+    const interfaces = [...instanceMembers.keys()]
+      .filter((name) => findKey(name, type) === key)
+      .sort();
     const receivers = new Set([iface, ...interfaces.map((name) => receiverFor(name, iface))]);
 
-    const listening = scopes.filter((scope) => findKey(scope, type) || hasHandler(scope, type));
+    const listening = scopes.filter((scope) => findKey(scope, type) || handlerOf(scope, type));
     const expressions = new Map(globals);
     if (listening.length === 1) expressions.set("self", listening[0]);
 
@@ -124,7 +127,7 @@ export function createEventClassifier(definitions, compatKeys) {
 
     return [...receivers].flatMap((receiver) => {
       const heardBy = interfaces.filter((name) => receiverFor(name, iface) === receiver);
-      const declaring = heardBy.filter((name) => hasHandler(name, type));
+      const declaring = heardBy.filter((name) => handlerOf(name, type));
       const owners = declaring.filter(
         (name) =>
           !declaring.some(
@@ -132,12 +135,20 @@ export function createEventClassifier(definitions, compatKeys) {
           ),
       );
       /** @type {DescriptorPattern[]} */
-      const handlers = owners.map((owner) => ({
-        kind: "instanceMember",
-        iface: owner,
-        prop: `on${type}`,
-        ...globalsOf(declaring.filter((name) => lineageOf(definitions, name).includes(owner))),
-      }));
+      const handlers = owners.flatMap((owner) => {
+        const handler = handlerOf(owner, type);
+        if (!handler) return [];
+        const holders = declaring.filter((name) => lineageOf(definitions, name).includes(owner));
+        return [
+          {
+            kind: "instanceMember",
+            iface: owner,
+            prop: `on${type}`,
+            ...instanceTraits(handler),
+            ...globalsOf(holders),
+          },
+        ];
+      });
       if (AMBIGUOUS_LISTENERS.has(key)) return handlers;
       return [{ kind: "event", iface: receiver, type, ...globalsOf(heardBy) }, ...handlers];
     });

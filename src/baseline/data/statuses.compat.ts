@@ -535,9 +535,6 @@ const statuses: CompatStatusOverrides = {
       "baseline": "high",
       "baseline_low_date": "2020-03-24",
       "baseline_high_date": "2022-09-24"
-    },
-    "api.Permissions.permission_clipboard-write": {
-      "baseline": false
     }
   },
   "audio": {
@@ -587,13 +584,6 @@ const statuses: CompatStatusOverrides = {
       "baseline": "high",
       "baseline_low_date": "2015-07-29",
       "baseline_high_date": "2018-01-29"
-    }
-  },
-  "beforeunload": {
-    "api.BeforeUnloadEvent.user_interaction": {
-      "baseline": "high",
-      "baseline_low_date": "2020-01-15",
-      "baseline_high_date": "2022-07-15"
     }
   },
   "button": {
@@ -696,11 +686,6 @@ const statuses: CompatStatusOverrides = {
     },
     "api.ImageData.colorSpace": {
       "baseline": false
-    },
-    "api.ImageData.worker_support": {
-      "baseline": "high",
-      "baseline_low_date": "2016-08-02",
-      "baseline_high_date": "2019-02-02"
     },
     "api.Path2D.Path2D": {
       "baseline": "high",
@@ -1241,35 +1226,6 @@ const statuses: CompatStatusOverrides = {
       "baseline": "high",
       "baseline_low_date": "2021-09-20",
       "baseline_high_date": "2024-03-20"
-    },
-    "api.createImageBitmap.options_colorSpaceConversion_parameter": {
-      "baseline": "high",
-      "baseline_low_date": "2022-03-08",
-      "baseline_high_date": "2024-09-08"
-    },
-    "api.createImageBitmap.options_imageOrientation_parameter": {
-      "baseline": "high",
-      "baseline_low_date": "2021-10-05",
-      "baseline_high_date": "2024-04-05"
-    },
-    "api.createImageBitmap.options_premultiplyAlpha_parameter": {
-      "baseline": "high",
-      "baseline_low_date": "2023-09-18",
-      "baseline_high_date": "2026-03-18"
-    },
-    "api.createImageBitmap.options_resizeHeight_parameter": {
-      "baseline": "high",
-      "baseline_low_date": "2022-03-08",
-      "baseline_high_date": "2024-09-08"
-    },
-    "api.createImageBitmap.options_resizeQuality_parameter": {
-      "baseline": "low",
-      "baseline_low_date": "2026-03-24"
-    },
-    "api.createImageBitmap.options_resizeWidth_parameter": {
-      "baseline": "high",
-      "baseline_low_date": "2022-03-08",
-      "baseline_high_date": "2024-09-08"
     }
   },
   "credential-management": {
@@ -1390,9 +1346,6 @@ const statuses: CompatStatusOverrides = {
       "baseline": "high",
       "baseline_low_date": "2018-10-23",
       "baseline_high_date": "2021-04-23"
-    },
-    "api.SecurityPolicyViolationEvent.worker_support": {
-      "baseline": false
     },
     "api.WorkerGlobalScope.securitypolicyviolation_event": {
       "baseline": "high",
@@ -1748,9 +1701,6 @@ const statuses: CompatStatusOverrides = {
       "baseline_low_date": "2019-03-25",
       "baseline_high_date": "2021-09-25"
     },
-    "api.Worker.worker_support": {
-      "baseline": false
-    },
     "api.WorkerGlobalScope.navigator": {
       "baseline": "high",
       "baseline_low_date": "2018-04-30",
@@ -1878,11 +1828,6 @@ const statuses: CompatStatusOverrides = {
       "baseline_low_date": "2017-10-17",
       "baseline_high_date": "2020-04-17"
     },
-    "api.DOMTokenList.remove_duplicates": {
-      "baseline": "high",
-      "baseline_low_date": "2018-04-30",
-      "baseline_high_date": "2020-10-30"
-    },
     "api.DOMTokenList.replace": {
       "baseline": "high",
       "baseline_low_date": "2018-04-30",
@@ -1892,11 +1837,6 @@ const statuses: CompatStatusOverrides = {
       "baseline": "high",
       "baseline_low_date": "2018-04-30",
       "baseline_high_date": "2020-10-30"
-    },
-    "api.DOMTokenList.trim_whitespace": {
-      "baseline": "high",
-      "baseline_low_date": "2017-01-24",
-      "baseline_high_date": "2019-07-24"
     },
     "api.DOMTokenList.value": {
       "baseline": "high",
@@ -2224,11 +2164,6 @@ const statuses: CompatStatusOverrides = {
       "baseline_low_date": "2020-07-28",
       "baseline_high_date": "2023-01-28"
     },
-    "api.DOMMatrix.worker_support": {
-      "baseline": "high",
-      "baseline_low_date": "2020-07-28",
-      "baseline_high_date": "2023-01-28"
-    },
     "api.DOMMatrixReadOnly.fromFloat32Array_static": {
       "baseline": "high",
       "baseline_low_date": "2020-07-28",
@@ -2244,22 +2179,7 @@ const statuses: CompatStatusOverrides = {
       "baseline_low_date": "2020-07-28",
       "baseline_high_date": "2023-01-28"
     },
-    "api.DOMMatrixReadOnly.worker_support": {
-      "baseline": "high",
-      "baseline_low_date": "2020-07-28",
-      "baseline_high_date": "2023-01-28"
-    },
-    "api.DOMPoint.worker_support": {
-      "baseline": "high",
-      "baseline_low_date": "2020-07-28",
-      "baseline_high_date": "2023-01-28"
-    },
     "api.DOMPointReadOnly.matrixTransform": {
-      "baseline": "high",
-      "baseline_low_date": "2020-07-28",
-      "baseline_high_date": "2023-01-28"
-    },
-    "api.DOMPointReadOnly.worker_support": {
       "baseline": "high",
       "baseline_low_date": "2020-07-28",
       "baseline_high_date": "2023-01-28"
@@ -2274,27 +2194,12 @@ const statuses: CompatStatusOverrides = {
       "baseline_low_date": "2020-07-28",
       "baseline_high_date": "2023-01-28"
     },
-    "api.DOMQuad.worker_support": {
-      "baseline": "high",
-      "baseline_low_date": "2020-07-28",
-      "baseline_high_date": "2023-01-28"
-    },
     "api.DOMRect.fromRect_static": {
       "baseline": "high",
       "baseline_low_date": "2020-07-28",
       "baseline_high_date": "2023-01-28"
     },
-    "api.DOMRect.worker_support": {
-      "baseline": "high",
-      "baseline_low_date": "2020-07-28",
-      "baseline_high_date": "2023-01-28"
-    },
     "api.DOMRectReadOnly.fromRect_static": {
-      "baseline": "high",
-      "baseline_low_date": "2020-07-28",
-      "baseline_high_date": "2023-01-28"
-    },
-    "api.DOMRectReadOnly.worker_support": {
       "baseline": "high",
       "baseline_low_date": "2020-07-28",
       "baseline_high_date": "2023-01-28"
@@ -2446,11 +2351,6 @@ const statuses: CompatStatusOverrides = {
     }
   },
   "events": {
-    "api.CustomEvent.worker_support": {
-      "baseline": "high",
-      "baseline_low_date": "2018-09-17",
-      "baseline_high_date": "2021-03-17"
-    },
     "api.Event.isTrusted": {
       "baseline": "high",
       "baseline_low_date": "2016-09-20",
@@ -2477,16 +2377,6 @@ const statuses: CompatStatusOverrides = {
       "baseline": "high",
       "baseline_low_date": "2023-09-18",
       "baseline_high_date": "2026-03-18"
-    },
-    "api.Headers.iterate_combined_duplicates": {
-      "baseline": "high",
-      "baseline_low_date": "2017-11-28",
-      "baseline_high_date": "2020-05-28"
-    },
-    "api.Headers.iterate_lexicographically": {
-      "baseline": "high",
-      "baseline_low_date": "2018-10-02",
-      "baseline_high_date": "2021-04-02"
     },
     "api.Headers.keys": {
       "baseline": "high",
@@ -2550,14 +2440,6 @@ const statuses: CompatStatusOverrides = {
       "baseline": "high",
       "baseline_low_date": "2017-10-17",
       "baseline_high_date": "2020-04-17"
-    },
-    "api.fetch.authorization_removed_cross_origin": {
-      "baseline": false
-    },
-    "api.fetch.blob_data_support": {
-      "baseline": "high",
-      "baseline_low_date": "2020-01-15",
-      "baseline_high_date": "2022-07-15"
     }
   },
   "fieldset": {
@@ -2707,11 +2589,6 @@ const statuses: CompatStatusOverrides = {
       "baseline_low_date": "2015-07-29",
       "baseline_high_date": "2018-01-29"
     },
-    "api.FileReader.worker_support": {
-      "baseline": "high",
-      "baseline_low_date": "2016-04-26",
-      "baseline_high_date": "2018-10-26"
-    },
     "api.FileReaderSync.FileReaderSync": {
       "baseline": "high",
       "baseline_low_date": "2015-07-29",
@@ -2728,11 +2605,6 @@ const statuses: CompatStatusOverrides = {
       "baseline_high_date": "2018-01-29"
     },
     "api.FileReaderSync.readAsText": {
-      "baseline": "high",
-      "baseline_low_date": "2015-07-29",
-      "baseline_high_date": "2018-01-29"
-    },
-    "api.FileReaderSync.worker_support": {
       "baseline": "high",
       "baseline_low_date": "2015-07-29",
       "baseline_high_date": "2018-01-29"
@@ -2801,11 +2673,6 @@ const statuses: CompatStatusOverrides = {
     "api.FontFace.variationSettings": {
       "baseline": false
     },
-    "api.FontFace.worker_support": {
-      "baseline": "high",
-      "baseline_low_date": "2022-09-20",
-      "baseline_high_date": "2025-03-20"
-    },
     "api.FontFaceSet.check": {
       "baseline": "high",
       "baseline_low_date": "2023-12-07",
@@ -2830,18 +2697,10 @@ const statuses: CompatStatusOverrides = {
     "api.FontFaceSet.values": {
       "baseline": false
     },
-    "api.FontFaceSet.worker_support": {
-      "baseline": "high",
-      "baseline_low_date": "2022-09-20",
-      "baseline_high_date": "2025-03-20"
-    },
     "api.FontFaceSetLoadEvent.FontFaceSetLoadEvent": {
       "baseline": false
     },
     "api.FontFaceSetLoadEvent.fontfaces": {
-      "baseline": false
-    },
-    "api.FontFaceSetLoadEvent.worker_support": {
       "baseline": false
     },
     "api.WorkerGlobalScope.fonts": {
@@ -2960,11 +2819,6 @@ const statuses: CompatStatusOverrides = {
     }
   },
   "geolocation": {
-    "api.Geolocation.secure_context_required": {
-      "baseline": "high",
-      "baseline_low_date": "2020-01-15",
-      "baseline_high_date": "2022-07-15"
-    },
     "api.GeolocationCoordinates.accuracy": {
       "baseline": "high",
       "baseline_low_date": "2020-07-28",
@@ -2995,11 +2849,6 @@ const statuses: CompatStatusOverrides = {
       "baseline_low_date": "2020-07-28",
       "baseline_high_date": "2023-01-28"
     },
-    "api.GeolocationCoordinates.secure_context_required": {
-      "baseline": "high",
-      "baseline_low_date": "2020-07-28",
-      "baseline_high_date": "2023-01-28"
-    },
     "api.GeolocationCoordinates.speed": {
       "baseline": "high",
       "baseline_low_date": "2020-07-28",
@@ -3010,11 +2859,6 @@ const statuses: CompatStatusOverrides = {
       "baseline_low_date": "2024-09-16"
     },
     "api.GeolocationPosition.coords": {
-      "baseline": "high",
-      "baseline_low_date": "2020-07-28",
-      "baseline_high_date": "2023-01-28"
-    },
-    "api.GeolocationPosition.secure_context_required": {
       "baseline": "high",
       "baseline_low_date": "2020-07-28",
       "baseline_high_date": "2023-01-28"
@@ -3037,16 +2881,6 @@ const statuses: CompatStatusOverrides = {
       "baseline": "high",
       "baseline_low_date": "2020-07-28",
       "baseline_high_date": "2023-01-28"
-    },
-    "api.GeolocationPositionError.secure_context_required": {
-      "baseline": "high",
-      "baseline_low_date": "2020-07-28",
-      "baseline_high_date": "2023-01-28"
-    },
-    "api.Permissions.permission_geolocation": {
-      "baseline": "high",
-      "baseline_low_date": "2022-09-12",
-      "baseline_high_date": "2025-03-12"
     }
   },
   "hidden-until-found": {
@@ -3280,20 +3114,10 @@ const statuses: CompatStatusOverrides = {
       "baseline_low_date": "2015-07-29",
       "baseline_high_date": "2018-01-29"
     },
-    "api.IDBCursor.worker_support": {
-      "baseline": "high",
-      "baseline_low_date": "2016-09-20",
-      "baseline_high_date": "2019-03-20"
-    },
     "api.IDBCursorWithValue.value": {
       "baseline": "high",
       "baseline_low_date": "2015-07-29",
       "baseline_high_date": "2018-01-29"
-    },
-    "api.IDBCursorWithValue.worker_support": {
-      "baseline": "high",
-      "baseline_low_date": "2016-09-20",
-      "baseline_high_date": "2019-03-20"
     },
     "api.IDBDatabase.close": {
       "baseline": "high",
@@ -3340,11 +3164,6 @@ const statuses: CompatStatusOverrides = {
       "baseline_low_date": "2015-07-29",
       "baseline_high_date": "2018-01-29"
     },
-    "api.IDBDatabase.worker_support": {
-      "baseline": "high",
-      "baseline_low_date": "2016-09-20",
-      "baseline_high_date": "2019-03-20"
-    },
     "api.IDBFactory.cmp": {
       "baseline": "high",
       "baseline_low_date": "2015-07-29",
@@ -3359,11 +3178,6 @@ const statuses: CompatStatusOverrides = {
       "baseline": "high",
       "baseline_low_date": "2015-07-29",
       "baseline_high_date": "2018-01-29"
-    },
-    "api.IDBFactory.worker_support": {
-      "baseline": "high",
-      "baseline_low_date": "2016-09-20",
-      "baseline_high_date": "2019-03-20"
     },
     "api.IDBIndex.count": {
       "baseline": "high",
@@ -3425,11 +3239,6 @@ const statuses: CompatStatusOverrides = {
       "baseline_low_date": "2015-07-29",
       "baseline_high_date": "2018-01-29"
     },
-    "api.IDBIndex.worker_support": {
-      "baseline": "high",
-      "baseline_low_date": "2016-09-20",
-      "baseline_high_date": "2019-03-20"
-    },
     "api.IDBKeyRange.bound_static": {
       "baseline": "high",
       "baseline_low_date": "2015-07-29",
@@ -3474,11 +3283,6 @@ const statuses: CompatStatusOverrides = {
       "baseline": "high",
       "baseline_low_date": "2015-07-29",
       "baseline_high_date": "2018-01-29"
-    },
-    "api.IDBKeyRange.worker_support": {
-      "baseline": "high",
-      "baseline_low_date": "2016-09-20",
-      "baseline_high_date": "2019-03-20"
     },
     "api.IDBObjectStore.add": {
       "baseline": "high",
@@ -3575,11 +3379,6 @@ const statuses: CompatStatusOverrides = {
       "baseline_low_date": "2015-07-29",
       "baseline_high_date": "2018-01-29"
     },
-    "api.IDBObjectStore.worker_support": {
-      "baseline": "high",
-      "baseline_low_date": "2016-09-20",
-      "baseline_high_date": "2019-03-20"
-    },
     "api.IDBOpenDBRequest.blocked_event": {
       "baseline": "high",
       "baseline_low_date": "2015-07-29",
@@ -3589,11 +3388,6 @@ const statuses: CompatStatusOverrides = {
       "baseline": "high",
       "baseline_low_date": "2015-07-29",
       "baseline_high_date": "2018-01-29"
-    },
-    "api.IDBOpenDBRequest.worker_support": {
-      "baseline": "high",
-      "baseline_low_date": "2016-09-20",
-      "baseline_high_date": "2019-03-20"
     },
     "api.IDBRequest.error": {
       "baseline": "high",
@@ -3629,11 +3423,6 @@ const statuses: CompatStatusOverrides = {
       "baseline": "high",
       "baseline_low_date": "2015-07-29",
       "baseline_high_date": "2018-01-29"
-    },
-    "api.IDBRequest.worker_support": {
-      "baseline": "high",
-      "baseline_low_date": "2016-09-20",
-      "baseline_high_date": "2019-03-20"
     },
     "api.IDBTransaction.abort": {
       "baseline": "high",
@@ -3685,11 +3474,6 @@ const statuses: CompatStatusOverrides = {
       "baseline_low_date": "2020-01-15",
       "baseline_high_date": "2022-07-15"
     },
-    "api.IDBTransaction.worker_support": {
-      "baseline": "high",
-      "baseline_low_date": "2016-09-20",
-      "baseline_high_date": "2019-03-20"
-    },
     "api.IDBVersionChangeEvent.IDBVersionChangeEvent": {
       "baseline": "high",
       "baseline_low_date": "2020-01-15",
@@ -3705,20 +3489,10 @@ const statuses: CompatStatusOverrides = {
       "baseline_low_date": "2015-07-29",
       "baseline_high_date": "2018-01-29"
     },
-    "api.IDBVersionChangeEvent.worker_support": {
-      "baseline": "high",
-      "baseline_low_date": "2016-09-20",
-      "baseline_high_date": "2019-03-20"
-    },
     "api.indexedDB": {
       "baseline": "high",
       "baseline_low_date": "2015-07-29",
       "baseline_high_date": "2018-01-29"
-    },
-    "api.indexedDB.worker_support": {
-      "baseline": "high",
-      "baseline_low_date": "2016-09-20",
-      "baseline_high_date": "2019-03-20"
     }
   },
   "input": {
@@ -3810,47 +3584,6 @@ const statuses: CompatStatusOverrides = {
     },
     "api.IntersectionObserverEntry.isVisible": {
       "baseline": false
-    }
-  },
-  "js-modules": {
-    "api.Worklet.ecmascript_modules": {
-      "baseline": "high",
-      "baseline_low_date": "2023-06-06",
-      "baseline_high_date": "2025-12-06"
-    },
-    "javascript.operators.import": {
-      "baseline": "high",
-      "baseline_low_date": "2020-01-15",
-      "baseline_high_date": "2022-07-15"
-    },
-    "javascript.operators.import_meta": {
-      "baseline": "high",
-      "baseline_low_date": "2020-01-15",
-      "baseline_high_date": "2022-07-15"
-    },
-    "javascript.operators.import_meta.resolve": {
-      "baseline": "high",
-      "baseline_low_date": "2023-03-27",
-      "baseline_high_date": "2025-09-27"
-    },
-    "javascript.statements.export.namespace": {
-      "baseline": "high",
-      "baseline_low_date": "2021-04-26",
-      "baseline_high_date": "2023-10-26"
-    },
-    "javascript.statements.import.arbitrary_module_namespace_identifier_names": {
-      "baseline": "high",
-      "baseline_low_date": "2021-04-26",
-      "baseline_high_date": "2023-10-26"
-    },
-    "javascript.statements.export.arbitrary_module_namespace_identifier_names": {
-      "baseline": "high",
-      "baseline_low_date": "2021-04-26",
-      "baseline_high_date": "2023-10-26"
-    },
-    "javascript.statements.import.import_attributes": {
-      "baseline": "low",
-      "baseline_low_date": "2025-04-29"
     }
   },
   "keyboard-events": {
@@ -3967,11 +3700,6 @@ const statuses: CompatStatusOverrides = {
     }
   },
   "matchmedia": {
-    "api.MediaQueryList.EventTarget_inheritance": {
-      "baseline": "high",
-      "baseline_low_date": "2020-09-16",
-      "baseline_high_date": "2023-03-16"
-    },
     "api.MediaQueryList.change_event": {
       "baseline": "high",
       "baseline_low_date": "2020-09-16",
@@ -4065,14 +3793,6 @@ const statuses: CompatStatusOverrides = {
     },
     "api.OverconstrainedError.constraint": {
       "baseline": false
-    },
-    "api.Permissions.permission_camera": {
-      "baseline": "low",
-      "baseline_low_date": "2024-10-29"
-    },
-    "api.Permissions.permission_microphone": {
-      "baseline": "low",
-      "baseline_low_date": "2024-10-29"
     }
   },
   "media-playback-quality": {
@@ -4254,11 +3974,6 @@ const statuses: CompatStatusOverrides = {
   },
   "notifications": {
     "api.NotificationEvent.NotificationEvent": {
-      "baseline": "high",
-      "baseline_low_date": "2023-03-27",
-      "baseline_high_date": "2025-09-27"
-    },
-    "api.Permissions.permission_notifications": {
       "baseline": "high",
       "baseline_low_date": "2023-03-27",
       "baseline_high_date": "2025-09-27"
@@ -4487,11 +4202,6 @@ const statuses: CompatStatusOverrides = {
       "baseline_high_date": "2023-10-26"
     }
   },
-  "paint-timing": {
-    "api.PerformancePaintTiming.first-paint": {
-      "baseline": false
-    }
-  },
   "pdf-viewer": {
     "api.Navigator.mimeTypes": {
       "baseline": "high",
@@ -4570,11 +4280,6 @@ const statuses: CompatStatusOverrides = {
       "baseline_low_date": "2017-10-17",
       "baseline_high_date": "2020-04-17"
     },
-    "api.PerformanceEntry.worker_support": {
-      "baseline": "high",
-      "baseline_low_date": "2018-05-09",
-      "baseline_high_date": "2020-11-09"
-    },
     "api.PerformanceMark.PerformanceMark": {
       "baseline": "high",
       "baseline_low_date": "2022-05-31",
@@ -4615,11 +4320,6 @@ const statuses: CompatStatusOverrides = {
       "baseline_low_date": "2021-09-20",
       "baseline_high_date": "2024-03-20"
     },
-    "api.PerformanceObserver.worker_support": {
-      "baseline": "high",
-      "baseline_low_date": "2020-01-15",
-      "baseline_high_date": "2022-07-15"
-    },
     "api.PerformanceObserverEntryList.getEntries": {
       "baseline": "high",
       "baseline_low_date": "2020-01-15",
@@ -4634,11 +4334,6 @@ const statuses: CompatStatusOverrides = {
       "baseline": "high",
       "baseline_low_date": "2020-01-15",
       "baseline_high_date": "2022-07-15"
-    },
-    "api.performance.worker_support": {
-      "baseline": "high",
-      "baseline_low_date": "2017-09-19",
-      "baseline_high_date": "2020-03-19"
     }
   },
   "permissions": {
@@ -4765,11 +4460,6 @@ const statuses: CompatStatusOverrides = {
     }
   },
   "push": {
-    "api.Permissions.permission_push": {
-      "baseline": "high",
-      "baseline_low_date": "2023-09-18",
-      "baseline_high_date": "2026-03-18"
-    },
     "api.PushManager.supportedContentEncodings_static": {
       "baseline": "low",
       "baseline_low_date": "2025-01-07"
@@ -4824,11 +4514,6 @@ const statuses: CompatStatusOverrides = {
       "baseline": "high",
       "baseline_low_date": "2020-09-16",
       "baseline_high_date": "2023-03-16"
-    }
-  },
-  "reporting": {
-    "api.ReportingObserver.worker_support": {
-      "baseline": false
     }
   },
   "resize-observer": {
@@ -4898,9 +4583,6 @@ const statuses: CompatStatusOverrides = {
       "baseline": "high",
       "baseline_low_date": "2018-01-23",
       "baseline_high_date": "2020-07-23"
-    },
-    "api.PerformanceResourceTiming.worker_support": {
-      "baseline": false
     }
   },
   "scope": {
@@ -4911,13 +4593,6 @@ const statuses: CompatStatusOverrides = {
     "api.CSSScopeRule.start": {
       "baseline": "low",
       "baseline_low_date": "2025-12-09"
-    }
-  },
-  "screen-wake-lock": {
-    "api.Permissions.permission_screen-wake-lock": {
-      "baseline": "high",
-      "baseline_low_date": "2024-05-14",
-      "baseline_high_date": "2026-11-14"
     }
   },
   "script": {
@@ -5377,12 +5052,6 @@ const statuses: CompatStatusOverrides = {
       "baseline_high_date": "2018-01-29"
     }
   },
-  "server-sent-events": {
-    "api.EventSource.worker_support": {
-      "baseline": "low",
-      "baseline_low_date": "2024-11-26"
-    }
-  },
   "service-workers": {
     "api.Cache.add": {
       "baseline": "high",
@@ -5419,11 +5088,6 @@ const statuses: CompatStatusOverrides = {
       "baseline_low_date": "2018-04-12",
       "baseline_high_date": "2020-10-12"
     },
-    "api.Cache.worker_support": {
-      "baseline": "high",
-      "baseline_low_date": "2018-04-12",
-      "baseline_high_date": "2020-10-12"
-    },
     "api.CacheStorage.delete": {
       "baseline": "high",
       "baseline_low_date": "2018-04-12",
@@ -5445,16 +5109,6 @@ const statuses: CompatStatusOverrides = {
       "baseline_high_date": "2020-10-12"
     },
     "api.CacheStorage.open": {
-      "baseline": "high",
-      "baseline_low_date": "2018-04-12",
-      "baseline_high_date": "2020-10-12"
-    },
-    "api.CacheStorage.secure_context_required": {
-      "baseline": "high",
-      "baseline_low_date": "2020-01-15",
-      "baseline_high_date": "2022-07-15"
-    },
-    "api.CacheStorage.worker_support": {
       "baseline": "high",
       "baseline_low_date": "2018-04-12",
       "baseline_high_date": "2020-10-12"
@@ -5499,9 +5153,6 @@ const statuses: CompatStatusOverrides = {
       "baseline_low_date": "2020-01-15",
       "baseline_high_date": "2022-07-15"
     },
-    "api.ServiceWorkerContainer.worker_support": {
-      "baseline": false
-    },
     "api.ServiceWorkerGlobalScope.serviceWorker": {
       "baseline": false
     },
@@ -5527,16 +5178,6 @@ const statuses: CompatStatusOverrides = {
       "baseline": false
     },
     "api.caches": {
-      "baseline": "high",
-      "baseline_low_date": "2018-04-12",
-      "baseline_high_date": "2020-10-12"
-    },
-    "api.caches.secure_context_required": {
-      "baseline": "high",
-      "baseline_low_date": "2022-07-26",
-      "baseline_high_date": "2025-01-26"
-    },
-    "api.caches.worker_support": {
       "baseline": "high",
       "baseline_low_date": "2018-04-12",
       "baseline_high_date": "2020-10-12"
@@ -5851,20 +5492,11 @@ const statuses: CompatStatusOverrides = {
       "baseline_high_date": "2026-11-14"
     }
   },
-  "storage-access": {
-    "api.Permissions.permission_storage-access": {
-      "baseline": "low",
-      "baseline_low_date": "2025-12-12"
-    }
-  },
   "storage-manager": {
     "api.Navigator.storage": {
       "baseline": "high",
       "baseline_low_date": "2021-12-13",
       "baseline_high_date": "2024-06-13"
-    },
-    "api.Permissions.permission_persistent-storage": {
-      "baseline": false
     },
     "api.StorageManager.persist": {
       "baseline": "high",
@@ -7464,12 +7096,6 @@ const statuses: CompatStatusOverrides = {
       "baseline_high_date": "2020-10-30"
     }
   },
-  "transferable-streams": {
-    "api.ReadableStream.transferable": {
-      "baseline": "low",
-      "baseline_low_date": "2026-09-14"
-    }
-  },
   "transitions": {
     "api.CSSTransition.transitionProperty": {
       "baseline": "high",
@@ -7888,11 +7514,6 @@ const statuses: CompatStatusOverrides = {
       "baseline_high_date": "2023-01-27"
     },
     "api.Animation.remove_event": {
-      "baseline": "high",
-      "baseline_low_date": "2020-07-28",
-      "baseline_high_date": "2023-01-28"
-    },
-    "api.Animation.remove_filling_animation": {
       "baseline": "high",
       "baseline_low_date": "2020-07-28",
       "baseline_high_date": "2023-01-28"
@@ -8489,11 +8110,6 @@ const statuses: CompatStatusOverrides = {
       "baseline_low_date": "2020-01-15",
       "baseline_high_date": "2022-07-15"
     },
-    "api.SubtleCrypto.secure_context_required": {
-      "baseline": "high",
-      "baseline_low_date": "2021-09-20",
-      "baseline_high_date": "2024-03-20"
-    },
     "api.SubtleCrypto.sign": {
       "baseline": "high",
       "baseline_low_date": "2020-01-15",
@@ -8509,11 +8125,6 @@ const statuses: CompatStatusOverrides = {
       "baseline_low_date": "2020-01-15",
       "baseline_high_date": "2022-07-15"
     },
-    "api.SubtleCrypto.worker_support": {
-      "baseline": "high",
-      "baseline_low_date": "2020-01-15",
-      "baseline_high_date": "2022-07-15"
-    },
     "api.SubtleCrypto.wrapKey": {
       "baseline": "high",
       "baseline_low_date": "2020-01-15",
@@ -8523,11 +8134,6 @@ const statuses: CompatStatusOverrides = {
       "baseline": "high",
       "baseline_low_date": "2015-07-29",
       "baseline_high_date": "2018-01-29"
-    },
-    "api.crypto.worker_support": {
-      "baseline": "high",
-      "baseline_low_date": "2020-01-15",
-      "baseline_high_date": "2022-07-15"
     }
   },
   "webauthn": {
@@ -8662,12 +8268,6 @@ const statuses: CompatStatusOverrides = {
       "baseline_low_date": "2016-09-20",
       "baseline_high_date": "2019-03-20"
     },
-    "api.WebGLActiveInfo.worker_support": {
-      "baseline": false
-    },
-    "api.WebGLBuffer.worker_support": {
-      "baseline": false
-    },
     "api.WebGLContextEvent.WebGLContextEvent": {
       "baseline": "high",
       "baseline_low_date": "2016-09-20",
@@ -8677,18 +8277,6 @@ const statuses: CompatStatusOverrides = {
       "baseline": "high",
       "baseline_low_date": "2016-09-20",
       "baseline_high_date": "2019-03-20"
-    },
-    "api.WebGLContextEvent.worker_support": {
-      "baseline": false
-    },
-    "api.WebGLFramebuffer.worker_support": {
-      "baseline": false
-    },
-    "api.WebGLProgram.worker_support": {
-      "baseline": false
-    },
-    "api.WebGLRenderbuffer.worker_support": {
-      "baseline": false
     },
     "api.WebGLRenderingContext.drawingBufferFormat": {
       "baseline": false
@@ -8700,21 +8288,6 @@ const statuses: CompatStatusOverrides = {
       "baseline": false
     },
     "api.WebGLRenderingContext.texSubImage2D": {
-      "baseline": false
-    },
-    "api.WebGLRenderingContext.worker_support": {
-      "baseline": false
-    },
-    "api.WebGLShader.worker_support": {
-      "baseline": false
-    },
-    "api.WebGLShaderPrecisionFormat.worker_support": {
-      "baseline": false
-    },
-    "api.WebGLTexture.worker_support": {
-      "baseline": false
-    },
-    "api.WebGLUniformLocation.worker_support": {
       "baseline": false
     }
   },
@@ -8777,13 +8350,6 @@ const statuses: CompatStatusOverrides = {
       "baseline_high_date": "2022-09-24"
     },
     "api.RTCDataChannel.closing_event": {
-      "baseline": "low",
-      "baseline_low_date": "2025-10-14"
-    },
-    "api.RTCDataChannel.sctp_sdp_21": {
-      "baseline": false
-    },
-    "api.RTCDataChannel.transferable": {
       "baseline": "low",
       "baseline_low_date": "2025-10-14"
     },
@@ -9270,60 +8836,6 @@ const statuses: CompatStatusOverrides = {
       "baseline": "high",
       "baseline_low_date": "2019-03-25",
       "baseline_high_date": "2021-09-25"
-    },
-    "api.RTCStatsReport.type_certificate": {
-      "baseline": "low",
-      "baseline_low_date": "2026-08-18"
-    },
-    "api.RTCStatsReport.type_codec": {
-      "baseline": "high",
-      "baseline_low_date": "2022-03-08",
-      "baseline_high_date": "2024-09-08"
-    },
-    "api.RTCStatsReport.type_data-channel": {
-      "baseline": false
-    },
-    "api.RTCStatsReport.type_local-candidate": {
-      "baseline": "high",
-      "baseline_low_date": "2020-02-07",
-      "baseline_high_date": "2022-08-07"
-    },
-    "api.RTCStatsReport.type_media-playout": {
-      "baseline": false
-    },
-    "api.RTCStatsReport.type_media-source": {
-      "baseline": "high",
-      "baseline_low_date": "2023-05-09",
-      "baseline_high_date": "2025-11-09"
-    },
-    "api.RTCStatsReport.type_outbound-rtp": {
-      "baseline": "high",
-      "baseline_low_date": "2020-02-07",
-      "baseline_high_date": "2022-08-07"
-    },
-    "api.RTCStatsReport.type_peer-connection": {
-      "baseline": "high",
-      "baseline_low_date": "2023-05-09",
-      "baseline_high_date": "2025-11-09"
-    },
-    "api.RTCStatsReport.type_remote-candidate": {
-      "baseline": "high",
-      "baseline_low_date": "2020-02-07",
-      "baseline_high_date": "2022-08-07"
-    },
-    "api.RTCStatsReport.type_remote-inbound-rtp": {
-      "baseline": "high",
-      "baseline_low_date": "2020-02-07",
-      "baseline_high_date": "2022-08-07"
-    },
-    "api.RTCStatsReport.type_remote-outbound-rtp": {
-      "baseline": "high",
-      "baseline_low_date": "2021-05-27",
-      "baseline_high_date": "2023-11-27"
-    },
-    "api.RTCStatsReport.type_transport": {
-      "baseline": "low",
-      "baseline_low_date": "2026-07-21"
     }
   },
   "websockets": {
@@ -9359,10 +8871,6 @@ const statuses: CompatStatusOverrides = {
     "api.WebTransport.reliability": {
       "baseline": "low",
       "baseline_low_date": "2026-11-05"
-    },
-    "api.WebTransportDatagramDuplexStream.byob_readers": {
-      "baseline": "low",
-      "baseline_low_date": "2026-11-10"
     },
     "api.WebTransportReceiveStream.getStats": {
       "baseline": false
@@ -9482,21 +8990,10 @@ const statuses: CompatStatusOverrides = {
       "baseline_low_date": "2018-10-02",
       "baseline_high_date": "2021-04-02"
     },
-    "api.FormData.worker_support": {
-      "baseline": "high",
-      "baseline_low_date": "2020-03-24",
-      "baseline_high_date": "2022-09-24"
-    },
     "api.ProgressEvent.ProgressEvent": {
       "baseline": "high",
       "baseline_low_date": "2016-08-02",
       "baseline_high_date": "2019-02-02"
-    },
-    "api.ProgressEvent.worker_support": {
-      "baseline": false
-    },
-    "api.XMLHttpRequest.authorization_removed_cross_origin": {
-      "baseline": false
     },
     "api.XMLHttpRequest.responseType": {
       "baseline": "high",
@@ -10226,6 +9723,42 @@ const statuses: CompatStatusOverrides = {
       "baseline": "high",
       "baseline_low_date": "2020-01-15",
       "baseline_high_date": "2022-07-15"
+    }
+  },
+  "js-modules": {
+    "javascript.operators.import": {
+      "baseline": "high",
+      "baseline_low_date": "2020-01-15",
+      "baseline_high_date": "2022-07-15"
+    },
+    "javascript.operators.import_meta": {
+      "baseline": "high",
+      "baseline_low_date": "2020-01-15",
+      "baseline_high_date": "2022-07-15"
+    },
+    "javascript.operators.import_meta.resolve": {
+      "baseline": "high",
+      "baseline_low_date": "2023-03-27",
+      "baseline_high_date": "2025-09-27"
+    },
+    "javascript.statements.export.namespace": {
+      "baseline": "high",
+      "baseline_low_date": "2021-04-26",
+      "baseline_high_date": "2023-10-26"
+    },
+    "javascript.statements.import.arbitrary_module_namespace_identifier_names": {
+      "baseline": "high",
+      "baseline_low_date": "2021-04-26",
+      "baseline_high_date": "2023-10-26"
+    },
+    "javascript.statements.export.arbitrary_module_namespace_identifier_names": {
+      "baseline": "high",
+      "baseline_low_date": "2021-04-26",
+      "baseline_high_date": "2023-10-26"
+    },
+    "javascript.statements.import.import_attributes": {
+      "baseline": "low",
+      "baseline_low_date": "2025-04-29"
     }
   },
   "json": {

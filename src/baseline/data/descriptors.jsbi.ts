@@ -32,7 +32,9 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.Array.length",
     "kind": "instanceMember",
     "iface": "Array",
-    "prop": "length"
+    "prop": "length",
+    "write": "sets",
+    "fixed": true
   },
   {
     "featureId": "array",
@@ -1397,7 +1399,9 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.Symbol.asyncIterator",
     "kind": "staticMember",
     "base": "Symbol",
-    "prop": "asyncIterator"
+    "prop": "asyncIterator",
+    "write": "keeps",
+    "fixed": true
   },
   {
     "featureId": "atomics-pause",
@@ -1841,7 +1845,8 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.AsyncDisposableStack.disposed",
     "kind": "instanceMember",
     "iface": "AsyncDisposableStack",
-    "prop": "disposed"
+    "prop": "disposed",
+    "write": "keeps"
   },
   {
     "featureId": "explicit-resource-management",
@@ -1889,7 +1894,8 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.DisposableStack.disposed",
     "kind": "instanceMember",
     "iface": "DisposableStack",
-    "prop": "disposed"
+    "prop": "disposed",
+    "write": "keeps"
   },
   {
     "featureId": "explicit-resource-management",
@@ -1930,14 +1936,18 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.Symbol.asyncDispose",
     "kind": "staticMember",
     "base": "Symbol",
-    "prop": "asyncDispose"
+    "prop": "asyncDispose",
+    "write": "keeps",
+    "fixed": true
   },
   {
     "featureId": "explicit-resource-management",
     "compatKey": "javascript.builtins.Symbol.dispose",
     "kind": "staticMember",
     "base": "Symbol",
-    "prop": "dispose"
+    "prop": "dispose",
+    "write": "keeps",
+    "fixed": true
   },
   {
     "featureId": "float16array",
@@ -1998,14 +2008,16 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.Function.length",
     "kind": "instanceMember",
     "iface": "Function",
-    "prop": "length"
+    "prop": "length",
+    "write": "keeps"
   },
   {
     "featureId": "functions",
     "compatKey": "javascript.builtins.Function.name",
     "kind": "instanceMember",
     "iface": "Function",
-    "prop": "name"
+    "prop": "name",
+    "write": "keeps"
   },
   {
     "featureId": "functions",
@@ -2019,14 +2031,16 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.Function.arguments",
     "kind": "instanceMember",
     "iface": "Function",
-    "prop": "arguments"
+    "prop": "arguments",
+    "write": "keeps"
   },
   {
     "featureId": "functions-caller-arguments",
     "compatKey": "javascript.builtins.Function.caller",
     "kind": "instanceMember",
     "iface": "Function",
-    "prop": "caller"
+    "prop": "caller",
+    "write": "keeps"
   },
   {
     "featureId": "generators",
@@ -3016,42 +3030,48 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.Intl.Locale.baseName",
     "kind": "instanceMember",
     "iface": "Locale",
-    "prop": "baseName"
+    "prop": "baseName",
+    "write": "keeps"
   },
   {
     "featureId": "intl-locale",
     "compatKey": "javascript.builtins.Intl.Locale.calendar",
     "kind": "instanceMember",
     "iface": "Locale",
-    "prop": "calendar"
+    "prop": "calendar",
+    "write": "keeps"
   },
   {
     "featureId": "intl-locale",
     "compatKey": "javascript.builtins.Intl.Locale.caseFirst",
     "kind": "instanceMember",
     "iface": "Locale",
-    "prop": "caseFirst"
+    "prop": "caseFirst",
+    "write": "keeps"
   },
   {
     "featureId": "intl-locale",
     "compatKey": "javascript.builtins.Intl.Locale.collation",
     "kind": "instanceMember",
     "iface": "Locale",
-    "prop": "collation"
+    "prop": "collation",
+    "write": "keeps"
   },
   {
     "featureId": "intl-locale",
     "compatKey": "javascript.builtins.Intl.Locale.hourCycle",
     "kind": "instanceMember",
     "iface": "Locale",
-    "prop": "hourCycle"
+    "prop": "hourCycle",
+    "write": "keeps"
   },
   {
     "featureId": "intl-locale",
     "compatKey": "javascript.builtins.Intl.Locale.language",
     "kind": "instanceMember",
     "iface": "Locale",
-    "prop": "language"
+    "prop": "language",
+    "write": "keeps"
   },
   {
     "featureId": "intl-locale",
@@ -3072,28 +3092,32 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.Intl.Locale.numberingSystem",
     "kind": "instanceMember",
     "iface": "Locale",
-    "prop": "numberingSystem"
+    "prop": "numberingSystem",
+    "write": "keeps"
   },
   {
     "featureId": "intl-locale",
     "compatKey": "javascript.builtins.Intl.Locale.numeric",
     "kind": "instanceMember",
     "iface": "Locale",
-    "prop": "numeric"
+    "prop": "numeric",
+    "write": "keeps"
   },
   {
     "featureId": "intl-locale",
     "compatKey": "javascript.builtins.Intl.Locale.region",
     "kind": "instanceMember",
     "iface": "Locale",
-    "prop": "region"
+    "prop": "region",
+    "write": "keeps"
   },
   {
     "featureId": "intl-locale",
     "compatKey": "javascript.builtins.Intl.Locale.script",
     "kind": "instanceMember",
     "iface": "Locale",
-    "prop": "script"
+    "prop": "script",
+    "write": "keeps"
   },
   {
     "featureId": "intl-locale",
@@ -3594,7 +3618,8 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.Map.size",
     "kind": "instanceMember",
     "iface": "Map",
-    "prop": "size"
+    "prop": "size",
+    "write": "keeps"
   },
   {
     "featureId": "map",
@@ -3608,56 +3633,72 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.Math.E",
     "kind": "staticMember",
     "base": "Math",
-    "prop": "E"
+    "prop": "E",
+    "write": "keeps",
+    "fixed": true
   },
   {
     "featureId": "number",
     "compatKey": "javascript.builtins.Math.LN10",
     "kind": "staticMember",
     "base": "Math",
-    "prop": "LN10"
+    "prop": "LN10",
+    "write": "keeps",
+    "fixed": true
   },
   {
     "featureId": "number",
     "compatKey": "javascript.builtins.Math.LN2",
     "kind": "staticMember",
     "base": "Math",
-    "prop": "LN2"
+    "prop": "LN2",
+    "write": "keeps",
+    "fixed": true
   },
   {
     "featureId": "number",
     "compatKey": "javascript.builtins.Math.LOG10E",
     "kind": "staticMember",
     "base": "Math",
-    "prop": "LOG10E"
+    "prop": "LOG10E",
+    "write": "keeps",
+    "fixed": true
   },
   {
     "featureId": "number",
     "compatKey": "javascript.builtins.Math.LOG2E",
     "kind": "staticMember",
     "base": "Math",
-    "prop": "LOG2E"
+    "prop": "LOG2E",
+    "write": "keeps",
+    "fixed": true
   },
   {
     "featureId": "number",
     "compatKey": "javascript.builtins.Math.PI",
     "kind": "staticMember",
     "base": "Math",
-    "prop": "PI"
+    "prop": "PI",
+    "write": "keeps",
+    "fixed": true
   },
   {
     "featureId": "number",
     "compatKey": "javascript.builtins.Math.SQRT1_2",
     "kind": "staticMember",
     "base": "Math",
-    "prop": "SQRT1_2"
+    "prop": "SQRT1_2",
+    "write": "keeps",
+    "fixed": true
   },
   {
     "featureId": "number",
     "compatKey": "javascript.builtins.Math.SQRT2",
     "kind": "staticMember",
     "base": "Math",
-    "prop": "SQRT2"
+    "prop": "SQRT2",
+    "write": "keeps",
+    "fixed": true
   },
   {
     "featureId": "number",
@@ -3909,49 +3950,63 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.Number.EPSILON",
     "kind": "staticMember",
     "base": "Number",
-    "prop": "EPSILON"
+    "prop": "EPSILON",
+    "write": "keeps",
+    "fixed": true
   },
   {
     "featureId": "number",
     "compatKey": "javascript.builtins.Number.MAX_SAFE_INTEGER",
     "kind": "staticMember",
     "base": "Number",
-    "prop": "MAX_SAFE_INTEGER"
+    "prop": "MAX_SAFE_INTEGER",
+    "write": "keeps",
+    "fixed": true
   },
   {
     "featureId": "number",
     "compatKey": "javascript.builtins.Number.MAX_VALUE",
     "kind": "staticMember",
     "base": "Number",
-    "prop": "MAX_VALUE"
+    "prop": "MAX_VALUE",
+    "write": "keeps",
+    "fixed": true
   },
   {
     "featureId": "number",
     "compatKey": "javascript.builtins.Number.MIN_SAFE_INTEGER",
     "kind": "staticMember",
     "base": "Number",
-    "prop": "MIN_SAFE_INTEGER"
+    "prop": "MIN_SAFE_INTEGER",
+    "write": "keeps",
+    "fixed": true
   },
   {
     "featureId": "number",
     "compatKey": "javascript.builtins.Number.MIN_VALUE",
     "kind": "staticMember",
     "base": "Number",
-    "prop": "MIN_VALUE"
+    "prop": "MIN_VALUE",
+    "write": "keeps",
+    "fixed": true
   },
   {
     "featureId": "number",
     "compatKey": "javascript.builtins.Number.NEGATIVE_INFINITY",
     "kind": "staticMember",
     "base": "Number",
-    "prop": "NEGATIVE_INFINITY"
+    "prop": "NEGATIVE_INFINITY",
+    "write": "keeps",
+    "fixed": true
   },
   {
     "featureId": "number",
     "compatKey": "javascript.builtins.Number.NaN",
     "kind": "staticMember",
     "base": "Number",
-    "prop": "NaN"
+    "prop": "NaN",
+    "write": "keeps",
+    "fixed": true
   },
   {
     "featureId": "number",
@@ -3964,7 +4019,9 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.Number.POSITIVE_INFINITY",
     "kind": "staticMember",
     "base": "Number",
-    "prop": "POSITIVE_INFINITY"
+    "prop": "POSITIVE_INFINITY",
+    "write": "keeps",
+    "fixed": true
   },
   {
     "featureId": "number",
@@ -4456,7 +4513,8 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.RegExp.dotAll",
     "kind": "instanceMember",
     "iface": "RegExp",
-    "prop": "dotAll"
+    "prop": "dotAll",
+    "write": "keeps"
   },
   {
     "featureId": "regexp",
@@ -4470,56 +4528,65 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.RegExp.flags",
     "kind": "instanceMember",
     "iface": "RegExp",
-    "prop": "flags"
+    "prop": "flags",
+    "write": "keeps"
   },
   {
     "featureId": "regexp",
     "compatKey": "javascript.builtins.RegExp.global",
     "kind": "instanceMember",
     "iface": "RegExp",
-    "prop": "global"
+    "prop": "global",
+    "write": "keeps"
   },
   {
     "featureId": "regexp",
     "compatKey": "javascript.builtins.RegExp.hasIndices",
     "kind": "instanceMember",
     "iface": "RegExp",
-    "prop": "hasIndices"
+    "prop": "hasIndices",
+    "write": "keeps"
   },
   {
     "featureId": "regexp",
     "compatKey": "javascript.builtins.RegExp.ignoreCase",
     "kind": "instanceMember",
     "iface": "RegExp",
-    "prop": "ignoreCase"
+    "prop": "ignoreCase",
+    "write": "keeps"
   },
   {
     "featureId": "regexp",
     "compatKey": "javascript.builtins.RegExp.lastIndex",
     "kind": "instanceMember",
     "iface": "RegExp",
-    "prop": "lastIndex"
+    "prop": "lastIndex",
+    "write": "sets",
+    "fixed": true
   },
   {
     "featureId": "regexp",
     "compatKey": "javascript.builtins.RegExp.multiline",
     "kind": "instanceMember",
     "iface": "RegExp",
-    "prop": "multiline"
+    "prop": "multiline",
+    "write": "keeps"
   },
   {
     "featureId": "regexp",
     "compatKey": "javascript.builtins.RegExp.source",
     "kind": "instanceMember",
     "iface": "RegExp",
-    "prop": "source"
+    "prop": "source",
+    "write": "keeps"
   },
   {
     "featureId": "regexp",
     "compatKey": "javascript.builtins.RegExp.sticky",
     "kind": "instanceMember",
     "iface": "RegExp",
-    "prop": "sticky"
+    "prop": "sticky",
+    "write": "keeps"
   },
   {
     "featureId": "regexp",
@@ -4540,14 +4607,16 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.RegExp.unicode",
     "kind": "instanceMember",
     "iface": "RegExp",
-    "prop": "unicode"
+    "prop": "unicode",
+    "write": "keeps"
   },
   {
     "featureId": "regexp",
     "compatKey": "javascript.builtins.RegExp.unicodeSets",
     "kind": "instanceMember",
     "iface": "RegExp",
-    "prop": "unicodeSets"
+    "prop": "unicodeSets",
+    "write": "keeps"
   },
   {
     "featureId": "regexp-compile",
@@ -4569,7 +4638,7 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "staticMember",
     "base": "RegExp",
     "prop": "input",
-    "setter": true
+    "write": "sets"
   },
   {
     "featureId": "regexp-static-properties",
@@ -4577,140 +4646,159 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "staticMember",
     "base": "RegExp",
     "prop": "$_",
-    "setter": true
+    "write": "sets"
   },
   {
     "featureId": "regexp-static-properties",
     "compatKey": "javascript.builtins.RegExp.lastMatch",
     "kind": "staticMember",
     "base": "RegExp",
-    "prop": "lastMatch"
+    "prop": "lastMatch",
+    "write": "keeps"
   },
   {
     "featureId": "regexp-static-properties",
     "compatKey": "javascript.builtins.RegExp.lastMatch",
     "kind": "staticMember",
     "base": "RegExp",
-    "prop": "$&"
+    "prop": "$&",
+    "write": "keeps"
   },
   {
     "featureId": "regexp-static-properties",
     "compatKey": "javascript.builtins.RegExp.lastParen",
     "kind": "staticMember",
     "base": "RegExp",
-    "prop": "lastParen"
+    "prop": "lastParen",
+    "write": "keeps"
   },
   {
     "featureId": "regexp-static-properties",
     "compatKey": "javascript.builtins.RegExp.lastParen",
     "kind": "staticMember",
     "base": "RegExp",
-    "prop": "$+"
+    "prop": "$+",
+    "write": "keeps"
   },
   {
     "featureId": "regexp-static-properties",
     "compatKey": "javascript.builtins.RegExp.leftContext",
     "kind": "staticMember",
     "base": "RegExp",
-    "prop": "leftContext"
+    "prop": "leftContext",
+    "write": "keeps"
   },
   {
     "featureId": "regexp-static-properties",
     "compatKey": "javascript.builtins.RegExp.leftContext",
     "kind": "staticMember",
     "base": "RegExp",
-    "prop": "$`"
+    "prop": "$`",
+    "write": "keeps"
   },
   {
     "featureId": "regexp-static-properties",
     "compatKey": "javascript.builtins.RegExp.n",
     "kind": "staticMember",
     "base": "RegExp",
-    "prop": "$1"
+    "prop": "$1",
+    "write": "keeps"
   },
   {
     "featureId": "regexp-static-properties",
     "compatKey": "javascript.builtins.RegExp.n",
     "kind": "staticMember",
     "base": "RegExp",
-    "prop": "$2"
+    "prop": "$2",
+    "write": "keeps"
   },
   {
     "featureId": "regexp-static-properties",
     "compatKey": "javascript.builtins.RegExp.n",
     "kind": "staticMember",
     "base": "RegExp",
-    "prop": "$3"
+    "prop": "$3",
+    "write": "keeps"
   },
   {
     "featureId": "regexp-static-properties",
     "compatKey": "javascript.builtins.RegExp.n",
     "kind": "staticMember",
     "base": "RegExp",
-    "prop": "$4"
+    "prop": "$4",
+    "write": "keeps"
   },
   {
     "featureId": "regexp-static-properties",
     "compatKey": "javascript.builtins.RegExp.n",
     "kind": "staticMember",
     "base": "RegExp",
-    "prop": "$5"
+    "prop": "$5",
+    "write": "keeps"
   },
   {
     "featureId": "regexp-static-properties",
     "compatKey": "javascript.builtins.RegExp.n",
     "kind": "staticMember",
     "base": "RegExp",
-    "prop": "$6"
+    "prop": "$6",
+    "write": "keeps"
   },
   {
     "featureId": "regexp-static-properties",
     "compatKey": "javascript.builtins.RegExp.n",
     "kind": "staticMember",
     "base": "RegExp",
-    "prop": "$7"
+    "prop": "$7",
+    "write": "keeps"
   },
   {
     "featureId": "regexp-static-properties",
     "compatKey": "javascript.builtins.RegExp.n",
     "kind": "staticMember",
     "base": "RegExp",
-    "prop": "$8"
+    "prop": "$8",
+    "write": "keeps"
   },
   {
     "featureId": "regexp-static-properties",
     "compatKey": "javascript.builtins.RegExp.n",
     "kind": "staticMember",
     "base": "RegExp",
-    "prop": "$9"
+    "prop": "$9",
+    "write": "keeps"
   },
   {
     "featureId": "regexp-static-properties",
     "compatKey": "javascript.builtins.RegExp.rightContext",
     "kind": "staticMember",
     "base": "RegExp",
-    "prop": "rightContext"
+    "prop": "rightContext",
+    "write": "keeps"
   },
   {
     "featureId": "regexp-static-properties",
     "compatKey": "javascript.builtins.RegExp.rightContext",
     "kind": "staticMember",
     "base": "RegExp",
-    "prop": "$'"
+    "prop": "$'",
+    "write": "keeps"
   },
   {
     "featureId": "resizable-buffers",
     "compatKey": "javascript.builtins.ArrayBuffer.maxByteLength",
     "kind": "instanceMember",
     "iface": "ArrayBuffer",
-    "prop": "maxByteLength"
+    "prop": "maxByteLength",
+    "write": "keeps"
   },
   {
     "featureId": "resizable-buffers",
     "compatKey": "javascript.builtins.ArrayBuffer.resizable",
     "kind": "instanceMember",
     "iface": "ArrayBuffer",
-    "prop": "resizable"
+    "prop": "resizable",
+    "write": "keeps"
   },
   {
     "featureId": "resizable-buffers",
@@ -4731,14 +4819,16 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.SharedArrayBuffer.growable",
     "kind": "instanceMember",
     "iface": "SharedArrayBuffer",
-    "prop": "growable"
+    "prop": "growable",
+    "write": "keeps"
   },
   {
     "featureId": "resizable-buffers",
     "compatKey": "javascript.builtins.SharedArrayBuffer.maxByteLength",
     "kind": "instanceMember",
     "iface": "SharedArrayBuffer",
-    "prop": "maxByteLength"
+    "prop": "maxByteLength",
+    "write": "keeps"
   },
   {
     "featureId": "set",
@@ -4800,7 +4890,8 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.Set.size",
     "kind": "instanceMember",
     "iface": "Set",
-    "prop": "size"
+    "prop": "size",
+    "write": "keeps"
   },
   {
     "featureId": "set",
@@ -4953,7 +5044,8 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.SharedArrayBuffer.byteLength",
     "kind": "instanceMember",
     "iface": "SharedArrayBuffer",
-    "prop": "byteLength"
+    "prop": "byteLength",
+    "write": "keeps"
   },
   {
     "featureId": "shared-memory",
@@ -5155,7 +5247,9 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.String.length",
     "kind": "instanceMember",
     "iface": "String",
-    "prop": "length"
+    "prop": "length",
+    "write": "keeps",
+    "fixed": true
   },
   {
     "featureId": "strings",
@@ -5239,7 +5333,8 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.Symbol.description",
     "kind": "instanceMember",
     "iface": "Symbol",
-    "prop": "description"
+    "prop": "description",
+    "write": "keeps"
   },
   {
     "featureId": "symbol",
@@ -5253,21 +5348,27 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.Symbol.hasInstance",
     "kind": "staticMember",
     "base": "Symbol",
-    "prop": "hasInstance"
+    "prop": "hasInstance",
+    "write": "keeps",
+    "fixed": true
   },
   {
     "featureId": "symbol",
     "compatKey": "javascript.builtins.Symbol.isConcatSpreadable",
     "kind": "staticMember",
     "base": "Symbol",
-    "prop": "isConcatSpreadable"
+    "prop": "isConcatSpreadable",
+    "write": "keeps",
+    "fixed": true
   },
   {
     "featureId": "symbol",
     "compatKey": "javascript.builtins.Symbol.iterator",
     "kind": "staticMember",
     "base": "Symbol",
-    "prop": "iterator"
+    "prop": "iterator",
+    "write": "keeps",
+    "fixed": true
   },
   {
     "featureId": "symbol",
@@ -5281,49 +5382,63 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.Symbol.match",
     "kind": "staticMember",
     "base": "Symbol",
-    "prop": "match"
+    "prop": "match",
+    "write": "keeps",
+    "fixed": true
   },
   {
     "featureId": "symbol",
     "compatKey": "javascript.builtins.Symbol.matchAll",
     "kind": "staticMember",
     "base": "Symbol",
-    "prop": "matchAll"
+    "prop": "matchAll",
+    "write": "keeps",
+    "fixed": true
   },
   {
     "featureId": "symbol",
     "compatKey": "javascript.builtins.Symbol.replace",
     "kind": "staticMember",
     "base": "Symbol",
-    "prop": "replace"
+    "prop": "replace",
+    "write": "keeps",
+    "fixed": true
   },
   {
     "featureId": "symbol",
     "compatKey": "javascript.builtins.Symbol.search",
     "kind": "staticMember",
     "base": "Symbol",
-    "prop": "search"
+    "prop": "search",
+    "write": "keeps",
+    "fixed": true
   },
   {
     "featureId": "symbol",
     "compatKey": "javascript.builtins.Symbol.species",
     "kind": "staticMember",
     "base": "Symbol",
-    "prop": "species"
+    "prop": "species",
+    "write": "keeps",
+    "fixed": true
   },
   {
     "featureId": "symbol",
     "compatKey": "javascript.builtins.Symbol.split",
     "kind": "staticMember",
     "base": "Symbol",
-    "prop": "split"
+    "prop": "split",
+    "write": "keeps",
+    "fixed": true
   },
   {
     "featureId": "symbol",
     "compatKey": "javascript.builtins.Symbol.toPrimitive",
     "kind": "staticMember",
     "base": "Symbol",
-    "prop": "toPrimitive"
+    "prop": "toPrimitive",
+    "write": "keeps",
+    "fixed": true
   },
   {
     "featureId": "symbol",
@@ -5337,7 +5452,9 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.Symbol.toStringTag",
     "kind": "staticMember",
     "base": "Symbol",
-    "prop": "toStringTag"
+    "prop": "toStringTag",
+    "write": "keeps",
+    "fixed": true
   },
   {
     "featureId": "symbol",
@@ -5379,56 +5496,64 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.Temporal.Duration.blank",
     "kind": "instanceMember",
     "iface": "Duration",
-    "prop": "blank"
+    "prop": "blank",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.Duration.days",
     "kind": "instanceMember",
     "iface": "Duration",
-    "prop": "days"
+    "prop": "days",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.Duration.hours",
     "kind": "instanceMember",
     "iface": "Duration",
-    "prop": "hours"
+    "prop": "hours",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.Duration.microseconds",
     "kind": "instanceMember",
     "iface": "Duration",
-    "prop": "microseconds"
+    "prop": "microseconds",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.Duration.milliseconds",
     "kind": "instanceMember",
     "iface": "Duration",
-    "prop": "milliseconds"
+    "prop": "milliseconds",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.Duration.minutes",
     "kind": "instanceMember",
     "iface": "Duration",
-    "prop": "minutes"
+    "prop": "minutes",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.Duration.months",
     "kind": "instanceMember",
     "iface": "Duration",
-    "prop": "months"
+    "prop": "months",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.Duration.nanoseconds",
     "kind": "instanceMember",
     "iface": "Duration",
-    "prop": "nanoseconds"
+    "prop": "nanoseconds",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
@@ -5449,14 +5574,16 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.Temporal.Duration.seconds",
     "kind": "instanceMember",
     "iface": "Duration",
-    "prop": "seconds"
+    "prop": "seconds",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.Duration.sign",
     "kind": "instanceMember",
     "iface": "Duration",
-    "prop": "sign"
+    "prop": "sign",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
@@ -5505,7 +5632,8 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.Temporal.Duration.weeks",
     "kind": "instanceMember",
     "iface": "Duration",
-    "prop": "weeks"
+    "prop": "weeks",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
@@ -5519,7 +5647,8 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.Temporal.Duration.years",
     "kind": "instanceMember",
     "iface": "Duration",
-    "prop": "years"
+    "prop": "years",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
@@ -5540,14 +5669,16 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.Temporal.Instant.epochMilliseconds",
     "kind": "instanceMember",
     "iface": "Instant",
-    "prop": "epochMilliseconds"
+    "prop": "epochMilliseconds",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.Instant.epochNanoseconds",
     "kind": "instanceMember",
     "iface": "Instant",
-    "prop": "epochNanoseconds"
+    "prop": "epochNanoseconds",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
@@ -5645,49 +5776,56 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.Temporal.PlainDate.calendarId",
     "kind": "instanceMember",
     "iface": "PlainDate",
-    "prop": "calendarId"
+    "prop": "calendarId",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.PlainDate.day",
     "kind": "instanceMember",
     "iface": "PlainDate",
-    "prop": "day"
+    "prop": "day",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.PlainDate.dayOfWeek",
     "kind": "instanceMember",
     "iface": "PlainDate",
-    "prop": "dayOfWeek"
+    "prop": "dayOfWeek",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.PlainDate.dayOfYear",
     "kind": "instanceMember",
     "iface": "PlainDate",
-    "prop": "dayOfYear"
+    "prop": "dayOfYear",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.PlainDate.daysInMonth",
     "kind": "instanceMember",
     "iface": "PlainDate",
-    "prop": "daysInMonth"
+    "prop": "daysInMonth",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.PlainDate.daysInWeek",
     "kind": "instanceMember",
     "iface": "PlainDate",
-    "prop": "daysInWeek"
+    "prop": "daysInWeek",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.PlainDate.daysInYear",
     "kind": "instanceMember",
     "iface": "PlainDate",
-    "prop": "daysInYear"
+    "prop": "daysInYear",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
@@ -5701,42 +5839,48 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.Temporal.PlainDate.era",
     "kind": "instanceMember",
     "iface": "PlainDate",
-    "prop": "era"
+    "prop": "era",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.PlainDate.eraYear",
     "kind": "instanceMember",
     "iface": "PlainDate",
-    "prop": "eraYear"
+    "prop": "eraYear",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.PlainDate.inLeapYear",
     "kind": "instanceMember",
     "iface": "PlainDate",
-    "prop": "inLeapYear"
+    "prop": "inLeapYear",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.PlainDate.month",
     "kind": "instanceMember",
     "iface": "PlainDate",
-    "prop": "month"
+    "prop": "month",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.PlainDate.monthCode",
     "kind": "instanceMember",
     "iface": "PlainDate",
-    "prop": "monthCode"
+    "prop": "monthCode",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.PlainDate.monthsInYear",
     "kind": "instanceMember",
     "iface": "PlainDate",
-    "prop": "monthsInYear"
+    "prop": "monthsInYear",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
@@ -5820,7 +5964,8 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.Temporal.PlainDate.weekOfYear",
     "kind": "instanceMember",
     "iface": "PlainDate",
-    "prop": "weekOfYear"
+    "prop": "weekOfYear",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
@@ -5841,14 +5986,16 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.Temporal.PlainDate.year",
     "kind": "instanceMember",
     "iface": "PlainDate",
-    "prop": "year"
+    "prop": "year",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.PlainDate.yearOfWeek",
     "kind": "instanceMember",
     "iface": "PlainDate",
-    "prop": "yearOfWeek"
+    "prop": "yearOfWeek",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
@@ -5869,49 +6016,56 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.Temporal.PlainDateTime.calendarId",
     "kind": "instanceMember",
     "iface": "PlainDateTime",
-    "prop": "calendarId"
+    "prop": "calendarId",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.PlainDateTime.day",
     "kind": "instanceMember",
     "iface": "PlainDateTime",
-    "prop": "day"
+    "prop": "day",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.PlainDateTime.dayOfWeek",
     "kind": "instanceMember",
     "iface": "PlainDateTime",
-    "prop": "dayOfWeek"
+    "prop": "dayOfWeek",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.PlainDateTime.dayOfYear",
     "kind": "instanceMember",
     "iface": "PlainDateTime",
-    "prop": "dayOfYear"
+    "prop": "dayOfYear",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.PlainDateTime.daysInMonth",
     "kind": "instanceMember",
     "iface": "PlainDateTime",
-    "prop": "daysInMonth"
+    "prop": "daysInMonth",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.PlainDateTime.daysInWeek",
     "kind": "instanceMember",
     "iface": "PlainDateTime",
-    "prop": "daysInWeek"
+    "prop": "daysInWeek",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.PlainDateTime.daysInYear",
     "kind": "instanceMember",
     "iface": "PlainDateTime",
-    "prop": "daysInYear"
+    "prop": "daysInYear",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
@@ -5925,77 +6079,88 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.Temporal.PlainDateTime.era",
     "kind": "instanceMember",
     "iface": "PlainDateTime",
-    "prop": "era"
+    "prop": "era",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.PlainDateTime.eraYear",
     "kind": "instanceMember",
     "iface": "PlainDateTime",
-    "prop": "eraYear"
+    "prop": "eraYear",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.PlainDateTime.hour",
     "kind": "instanceMember",
     "iface": "PlainDateTime",
-    "prop": "hour"
+    "prop": "hour",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.PlainDateTime.inLeapYear",
     "kind": "instanceMember",
     "iface": "PlainDateTime",
-    "prop": "inLeapYear"
+    "prop": "inLeapYear",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.PlainDateTime.microsecond",
     "kind": "instanceMember",
     "iface": "PlainDateTime",
-    "prop": "microsecond"
+    "prop": "microsecond",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.PlainDateTime.millisecond",
     "kind": "instanceMember",
     "iface": "PlainDateTime",
-    "prop": "millisecond"
+    "prop": "millisecond",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.PlainDateTime.minute",
     "kind": "instanceMember",
     "iface": "PlainDateTime",
-    "prop": "minute"
+    "prop": "minute",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.PlainDateTime.month",
     "kind": "instanceMember",
     "iface": "PlainDateTime",
-    "prop": "month"
+    "prop": "month",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.PlainDateTime.monthCode",
     "kind": "instanceMember",
     "iface": "PlainDateTime",
-    "prop": "monthCode"
+    "prop": "monthCode",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.PlainDateTime.monthsInYear",
     "kind": "instanceMember",
     "iface": "PlainDateTime",
-    "prop": "monthsInYear"
+    "prop": "monthsInYear",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.PlainDateTime.nanosecond",
     "kind": "instanceMember",
     "iface": "PlainDateTime",
-    "prop": "nanosecond"
+    "prop": "nanosecond",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
@@ -6009,7 +6174,8 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.Temporal.PlainDateTime.second",
     "kind": "instanceMember",
     "iface": "PlainDateTime",
-    "prop": "second"
+    "prop": "second",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
@@ -6086,7 +6252,8 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.Temporal.PlainDateTime.weekOfYear",
     "kind": "instanceMember",
     "iface": "PlainDateTime",
-    "prop": "weekOfYear"
+    "prop": "weekOfYear",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
@@ -6114,14 +6281,16 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.Temporal.PlainDateTime.year",
     "kind": "instanceMember",
     "iface": "PlainDateTime",
-    "prop": "year"
+    "prop": "year",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.PlainDateTime.yearOfWeek",
     "kind": "instanceMember",
     "iface": "PlainDateTime",
-    "prop": "yearOfWeek"
+    "prop": "yearOfWeek",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
@@ -6135,14 +6304,16 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.Temporal.PlainMonthDay.calendarId",
     "kind": "instanceMember",
     "iface": "PlainMonthDay",
-    "prop": "calendarId"
+    "prop": "calendarId",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.PlainMonthDay.day",
     "kind": "instanceMember",
     "iface": "PlainMonthDay",
-    "prop": "day"
+    "prop": "day",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
@@ -6156,7 +6327,8 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.Temporal.PlainMonthDay.monthCode",
     "kind": "instanceMember",
     "iface": "PlainMonthDay",
-    "prop": "monthCode"
+    "prop": "monthCode",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
@@ -6226,35 +6398,40 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.Temporal.PlainTime.hour",
     "kind": "instanceMember",
     "iface": "PlainTime",
-    "prop": "hour"
+    "prop": "hour",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.PlainTime.microsecond",
     "kind": "instanceMember",
     "iface": "PlainTime",
-    "prop": "microsecond"
+    "prop": "microsecond",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.PlainTime.millisecond",
     "kind": "instanceMember",
     "iface": "PlainTime",
-    "prop": "millisecond"
+    "prop": "millisecond",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.PlainTime.minute",
     "kind": "instanceMember",
     "iface": "PlainTime",
-    "prop": "minute"
+    "prop": "minute",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.PlainTime.nanosecond",
     "kind": "instanceMember",
     "iface": "PlainTime",
-    "prop": "nanosecond"
+    "prop": "nanosecond",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
@@ -6268,7 +6445,8 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.Temporal.PlainTime.second",
     "kind": "instanceMember",
     "iface": "PlainTime",
-    "prop": "second"
+    "prop": "second",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
@@ -6345,21 +6523,24 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.Temporal.PlainYearMonth.calendarId",
     "kind": "instanceMember",
     "iface": "PlainYearMonth",
-    "prop": "calendarId"
+    "prop": "calendarId",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.PlainYearMonth.daysInMonth",
     "kind": "instanceMember",
     "iface": "PlainYearMonth",
-    "prop": "daysInMonth"
+    "prop": "daysInMonth",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.PlainYearMonth.daysInYear",
     "kind": "instanceMember",
     "iface": "PlainYearMonth",
-    "prop": "daysInYear"
+    "prop": "daysInYear",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
@@ -6373,42 +6554,48 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.Temporal.PlainYearMonth.era",
     "kind": "instanceMember",
     "iface": "PlainYearMonth",
-    "prop": "era"
+    "prop": "era",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.PlainYearMonth.eraYear",
     "kind": "instanceMember",
     "iface": "PlainYearMonth",
-    "prop": "eraYear"
+    "prop": "eraYear",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.PlainYearMonth.inLeapYear",
     "kind": "instanceMember",
     "iface": "PlainYearMonth",
-    "prop": "inLeapYear"
+    "prop": "inLeapYear",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.PlainYearMonth.month",
     "kind": "instanceMember",
     "iface": "PlainYearMonth",
-    "prop": "month"
+    "prop": "month",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.PlainYearMonth.monthCode",
     "kind": "instanceMember",
     "iface": "PlainYearMonth",
-    "prop": "monthCode"
+    "prop": "monthCode",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.PlainYearMonth.monthsInYear",
     "kind": "instanceMember",
     "iface": "PlainYearMonth",
-    "prop": "monthsInYear"
+    "prop": "monthsInYear",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
@@ -6478,7 +6665,8 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.Temporal.PlainYearMonth.year",
     "kind": "instanceMember",
     "iface": "PlainYearMonth",
-    "prop": "year"
+    "prop": "year",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
@@ -6499,63 +6687,72 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.Temporal.ZonedDateTime.calendarId",
     "kind": "instanceMember",
     "iface": "ZonedDateTime",
-    "prop": "calendarId"
+    "prop": "calendarId",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.ZonedDateTime.day",
     "kind": "instanceMember",
     "iface": "ZonedDateTime",
-    "prop": "day"
+    "prop": "day",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.ZonedDateTime.dayOfWeek",
     "kind": "instanceMember",
     "iface": "ZonedDateTime",
-    "prop": "dayOfWeek"
+    "prop": "dayOfWeek",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.ZonedDateTime.dayOfYear",
     "kind": "instanceMember",
     "iface": "ZonedDateTime",
-    "prop": "dayOfYear"
+    "prop": "dayOfYear",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.ZonedDateTime.daysInMonth",
     "kind": "instanceMember",
     "iface": "ZonedDateTime",
-    "prop": "daysInMonth"
+    "prop": "daysInMonth",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.ZonedDateTime.daysInWeek",
     "kind": "instanceMember",
     "iface": "ZonedDateTime",
-    "prop": "daysInWeek"
+    "prop": "daysInWeek",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.ZonedDateTime.daysInYear",
     "kind": "instanceMember",
     "iface": "ZonedDateTime",
-    "prop": "daysInYear"
+    "prop": "daysInYear",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.ZonedDateTime.epochMilliseconds",
     "kind": "instanceMember",
     "iface": "ZonedDateTime",
-    "prop": "epochMilliseconds"
+    "prop": "epochMilliseconds",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.ZonedDateTime.epochNanoseconds",
     "kind": "instanceMember",
     "iface": "ZonedDateTime",
-    "prop": "epochNanoseconds"
+    "prop": "epochNanoseconds",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
@@ -6569,14 +6766,16 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.Temporal.ZonedDateTime.era",
     "kind": "instanceMember",
     "iface": "ZonedDateTime",
-    "prop": "era"
+    "prop": "era",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.ZonedDateTime.eraYear",
     "kind": "instanceMember",
     "iface": "ZonedDateTime",
-    "prop": "eraYear"
+    "prop": "eraYear",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
@@ -6590,84 +6789,96 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.Temporal.ZonedDateTime.hour",
     "kind": "instanceMember",
     "iface": "ZonedDateTime",
-    "prop": "hour"
+    "prop": "hour",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.ZonedDateTime.hoursInDay",
     "kind": "instanceMember",
     "iface": "ZonedDateTime",
-    "prop": "hoursInDay"
+    "prop": "hoursInDay",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.ZonedDateTime.inLeapYear",
     "kind": "instanceMember",
     "iface": "ZonedDateTime",
-    "prop": "inLeapYear"
+    "prop": "inLeapYear",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.ZonedDateTime.microsecond",
     "kind": "instanceMember",
     "iface": "ZonedDateTime",
-    "prop": "microsecond"
+    "prop": "microsecond",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.ZonedDateTime.millisecond",
     "kind": "instanceMember",
     "iface": "ZonedDateTime",
-    "prop": "millisecond"
+    "prop": "millisecond",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.ZonedDateTime.minute",
     "kind": "instanceMember",
     "iface": "ZonedDateTime",
-    "prop": "minute"
+    "prop": "minute",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.ZonedDateTime.month",
     "kind": "instanceMember",
     "iface": "ZonedDateTime",
-    "prop": "month"
+    "prop": "month",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.ZonedDateTime.monthCode",
     "kind": "instanceMember",
     "iface": "ZonedDateTime",
-    "prop": "monthCode"
+    "prop": "monthCode",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.ZonedDateTime.monthsInYear",
     "kind": "instanceMember",
     "iface": "ZonedDateTime",
-    "prop": "monthsInYear"
+    "prop": "monthsInYear",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.ZonedDateTime.nanosecond",
     "kind": "instanceMember",
     "iface": "ZonedDateTime",
-    "prop": "nanosecond"
+    "prop": "nanosecond",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.ZonedDateTime.offset",
     "kind": "instanceMember",
     "iface": "ZonedDateTime",
-    "prop": "offset"
+    "prop": "offset",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.ZonedDateTime.offsetNanoseconds",
     "kind": "instanceMember",
     "iface": "ZonedDateTime",
-    "prop": "offsetNanoseconds"
+    "prop": "offsetNanoseconds",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
@@ -6681,7 +6892,8 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.Temporal.ZonedDateTime.second",
     "kind": "instanceMember",
     "iface": "ZonedDateTime",
-    "prop": "second"
+    "prop": "second",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
@@ -6709,7 +6921,8 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.Temporal.ZonedDateTime.timeZoneId",
     "kind": "instanceMember",
     "iface": "ZonedDateTime",
-    "prop": "timeZoneId"
+    "prop": "timeZoneId",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
@@ -6779,7 +6992,8 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.Temporal.ZonedDateTime.weekOfYear",
     "kind": "instanceMember",
     "iface": "ZonedDateTime",
-    "prop": "weekOfYear"
+    "prop": "weekOfYear",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
@@ -6814,21 +7028,24 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.Temporal.ZonedDateTime.year",
     "kind": "instanceMember",
     "iface": "ZonedDateTime",
-    "prop": "year"
+    "prop": "year",
+    "write": "keeps"
   },
   {
     "featureId": "temporal",
     "compatKey": "javascript.builtins.Temporal.ZonedDateTime.yearOfWeek",
     "kind": "instanceMember",
     "iface": "ZonedDateTime",
-    "prop": "yearOfWeek"
+    "prop": "yearOfWeek",
+    "write": "keeps"
   },
   {
     "featureId": "transferable-arraybuffer",
     "compatKey": "javascript.builtins.ArrayBuffer.detached",
     "kind": "instanceMember",
     "iface": "ArrayBuffer",
-    "prop": "detached"
+    "prop": "detached",
+    "write": "keeps"
   },
   {
     "featureId": "transferable-arraybuffer",
@@ -7863,7 +8080,8 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.ArrayBuffer.byteLength",
     "kind": "instanceMember",
     "iface": "ArrayBuffer",
-    "prop": "byteLength"
+    "prop": "byteLength",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
@@ -7890,21 +8108,24 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.DataView.buffer",
     "kind": "instanceMember",
     "iface": "DataView",
-    "prop": "buffer"
+    "prop": "buffer",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.DataView.byteLength",
     "kind": "instanceMember",
     "iface": "DataView",
-    "prop": "byteLength"
+    "prop": "byteLength",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.DataView.byteOffset",
     "kind": "instanceMember",
     "iface": "DataView",
-    "prop": "byteOffset"
+    "prop": "byteOffset",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
@@ -8088,336 +8309,384 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.TypedArray.BYTES_PER_ELEMENT",
     "kind": "instanceMember",
     "iface": "Int8Array",
-    "prop": "BYTES_PER_ELEMENT"
+    "prop": "BYTES_PER_ELEMENT",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.TypedArray.BYTES_PER_ELEMENT",
     "kind": "instanceMember",
     "iface": "Uint8Array",
-    "prop": "BYTES_PER_ELEMENT"
+    "prop": "BYTES_PER_ELEMENT",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.TypedArray.BYTES_PER_ELEMENT",
     "kind": "instanceMember",
     "iface": "Uint8ClampedArray",
-    "prop": "BYTES_PER_ELEMENT"
+    "prop": "BYTES_PER_ELEMENT",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.TypedArray.BYTES_PER_ELEMENT",
     "kind": "instanceMember",
     "iface": "Int16Array",
-    "prop": "BYTES_PER_ELEMENT"
+    "prop": "BYTES_PER_ELEMENT",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.TypedArray.BYTES_PER_ELEMENT",
     "kind": "instanceMember",
     "iface": "Uint16Array",
-    "prop": "BYTES_PER_ELEMENT"
+    "prop": "BYTES_PER_ELEMENT",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.TypedArray.BYTES_PER_ELEMENT",
     "kind": "instanceMember",
     "iface": "Int32Array",
-    "prop": "BYTES_PER_ELEMENT"
+    "prop": "BYTES_PER_ELEMENT",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.TypedArray.BYTES_PER_ELEMENT",
     "kind": "instanceMember",
     "iface": "Uint32Array",
-    "prop": "BYTES_PER_ELEMENT"
+    "prop": "BYTES_PER_ELEMENT",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.TypedArray.BYTES_PER_ELEMENT",
     "kind": "instanceMember",
     "iface": "BigInt64Array",
-    "prop": "BYTES_PER_ELEMENT"
+    "prop": "BYTES_PER_ELEMENT",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.TypedArray.BYTES_PER_ELEMENT",
     "kind": "instanceMember",
     "iface": "BigUint64Array",
-    "prop": "BYTES_PER_ELEMENT"
+    "prop": "BYTES_PER_ELEMENT",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.TypedArray.BYTES_PER_ELEMENT",
     "kind": "instanceMember",
     "iface": "Float16Array",
-    "prop": "BYTES_PER_ELEMENT"
+    "prop": "BYTES_PER_ELEMENT",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.TypedArray.BYTES_PER_ELEMENT",
     "kind": "instanceMember",
     "iface": "Float32Array",
-    "prop": "BYTES_PER_ELEMENT"
+    "prop": "BYTES_PER_ELEMENT",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.TypedArray.BYTES_PER_ELEMENT",
     "kind": "instanceMember",
     "iface": "Float64Array",
-    "prop": "BYTES_PER_ELEMENT"
+    "prop": "BYTES_PER_ELEMENT",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.TypedArray.buffer",
     "kind": "instanceMember",
     "iface": "Int8Array",
-    "prop": "buffer"
+    "prop": "buffer",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.TypedArray.buffer",
     "kind": "instanceMember",
     "iface": "Uint8Array",
-    "prop": "buffer"
+    "prop": "buffer",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.TypedArray.buffer",
     "kind": "instanceMember",
     "iface": "Uint8ClampedArray",
-    "prop": "buffer"
+    "prop": "buffer",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.TypedArray.buffer",
     "kind": "instanceMember",
     "iface": "Int16Array",
-    "prop": "buffer"
+    "prop": "buffer",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.TypedArray.buffer",
     "kind": "instanceMember",
     "iface": "Uint16Array",
-    "prop": "buffer"
+    "prop": "buffer",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.TypedArray.buffer",
     "kind": "instanceMember",
     "iface": "Int32Array",
-    "prop": "buffer"
+    "prop": "buffer",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.TypedArray.buffer",
     "kind": "instanceMember",
     "iface": "Uint32Array",
-    "prop": "buffer"
+    "prop": "buffer",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.TypedArray.buffer",
     "kind": "instanceMember",
     "iface": "BigInt64Array",
-    "prop": "buffer"
+    "prop": "buffer",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.TypedArray.buffer",
     "kind": "instanceMember",
     "iface": "BigUint64Array",
-    "prop": "buffer"
+    "prop": "buffer",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.TypedArray.buffer",
     "kind": "instanceMember",
     "iface": "Float16Array",
-    "prop": "buffer"
+    "prop": "buffer",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.TypedArray.buffer",
     "kind": "instanceMember",
     "iface": "Float32Array",
-    "prop": "buffer"
+    "prop": "buffer",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.TypedArray.buffer",
     "kind": "instanceMember",
     "iface": "Float64Array",
-    "prop": "buffer"
+    "prop": "buffer",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.TypedArray.byteLength",
     "kind": "instanceMember",
     "iface": "Int8Array",
-    "prop": "byteLength"
+    "prop": "byteLength",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.TypedArray.byteLength",
     "kind": "instanceMember",
     "iface": "Uint8Array",
-    "prop": "byteLength"
+    "prop": "byteLength",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.TypedArray.byteLength",
     "kind": "instanceMember",
     "iface": "Uint8ClampedArray",
-    "prop": "byteLength"
+    "prop": "byteLength",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.TypedArray.byteLength",
     "kind": "instanceMember",
     "iface": "Int16Array",
-    "prop": "byteLength"
+    "prop": "byteLength",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.TypedArray.byteLength",
     "kind": "instanceMember",
     "iface": "Uint16Array",
-    "prop": "byteLength"
+    "prop": "byteLength",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.TypedArray.byteLength",
     "kind": "instanceMember",
     "iface": "Int32Array",
-    "prop": "byteLength"
+    "prop": "byteLength",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.TypedArray.byteLength",
     "kind": "instanceMember",
     "iface": "Uint32Array",
-    "prop": "byteLength"
+    "prop": "byteLength",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.TypedArray.byteLength",
     "kind": "instanceMember",
     "iface": "BigInt64Array",
-    "prop": "byteLength"
+    "prop": "byteLength",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.TypedArray.byteLength",
     "kind": "instanceMember",
     "iface": "BigUint64Array",
-    "prop": "byteLength"
+    "prop": "byteLength",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.TypedArray.byteLength",
     "kind": "instanceMember",
     "iface": "Float16Array",
-    "prop": "byteLength"
+    "prop": "byteLength",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.TypedArray.byteLength",
     "kind": "instanceMember",
     "iface": "Float32Array",
-    "prop": "byteLength"
+    "prop": "byteLength",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.TypedArray.byteLength",
     "kind": "instanceMember",
     "iface": "Float64Array",
-    "prop": "byteLength"
+    "prop": "byteLength",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.TypedArray.byteOffset",
     "kind": "instanceMember",
     "iface": "Int8Array",
-    "prop": "byteOffset"
+    "prop": "byteOffset",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.TypedArray.byteOffset",
     "kind": "instanceMember",
     "iface": "Uint8Array",
-    "prop": "byteOffset"
+    "prop": "byteOffset",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.TypedArray.byteOffset",
     "kind": "instanceMember",
     "iface": "Uint8ClampedArray",
-    "prop": "byteOffset"
+    "prop": "byteOffset",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.TypedArray.byteOffset",
     "kind": "instanceMember",
     "iface": "Int16Array",
-    "prop": "byteOffset"
+    "prop": "byteOffset",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.TypedArray.byteOffset",
     "kind": "instanceMember",
     "iface": "Uint16Array",
-    "prop": "byteOffset"
+    "prop": "byteOffset",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.TypedArray.byteOffset",
     "kind": "instanceMember",
     "iface": "Int32Array",
-    "prop": "byteOffset"
+    "prop": "byteOffset",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.TypedArray.byteOffset",
     "kind": "instanceMember",
     "iface": "Uint32Array",
-    "prop": "byteOffset"
+    "prop": "byteOffset",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.TypedArray.byteOffset",
     "kind": "instanceMember",
     "iface": "BigInt64Array",
-    "prop": "byteOffset"
+    "prop": "byteOffset",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.TypedArray.byteOffset",
     "kind": "instanceMember",
     "iface": "BigUint64Array",
-    "prop": "byteOffset"
+    "prop": "byteOffset",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.TypedArray.byteOffset",
     "kind": "instanceMember",
     "iface": "Float16Array",
-    "prop": "byteOffset"
+    "prop": "byteOffset",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.TypedArray.byteOffset",
     "kind": "instanceMember",
     "iface": "Float32Array",
-    "prop": "byteOffset"
+    "prop": "byteOffset",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.TypedArray.byteOffset",
     "kind": "instanceMember",
     "iface": "Float64Array",
-    "prop": "byteOffset"
+    "prop": "byteOffset",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
@@ -8508,168 +8777,192 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.TypedArray.length",
     "kind": "instanceMember",
     "iface": "Int8Array",
-    "prop": "length"
+    "prop": "length",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.TypedArray.length",
     "kind": "instanceMember",
     "iface": "Uint8Array",
-    "prop": "length"
+    "prop": "length",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.TypedArray.length",
     "kind": "instanceMember",
     "iface": "Uint8ClampedArray",
-    "prop": "length"
+    "prop": "length",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.TypedArray.length",
     "kind": "instanceMember",
     "iface": "Int16Array",
-    "prop": "length"
+    "prop": "length",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.TypedArray.length",
     "kind": "instanceMember",
     "iface": "Uint16Array",
-    "prop": "length"
+    "prop": "length",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.TypedArray.length",
     "kind": "instanceMember",
     "iface": "Int32Array",
-    "prop": "length"
+    "prop": "length",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.TypedArray.length",
     "kind": "instanceMember",
     "iface": "Uint32Array",
-    "prop": "length"
+    "prop": "length",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.TypedArray.length",
     "kind": "instanceMember",
     "iface": "BigInt64Array",
-    "prop": "length"
+    "prop": "length",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.TypedArray.length",
     "kind": "instanceMember",
     "iface": "BigUint64Array",
-    "prop": "length"
+    "prop": "length",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.TypedArray.length",
     "kind": "instanceMember",
     "iface": "Float16Array",
-    "prop": "length"
+    "prop": "length",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.TypedArray.length",
     "kind": "instanceMember",
     "iface": "Float32Array",
-    "prop": "length"
+    "prop": "length",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.TypedArray.length",
     "kind": "instanceMember",
     "iface": "Float64Array",
-    "prop": "length"
+    "prop": "length",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.TypedArray.name",
     "kind": "staticMember",
     "base": "Int8Array",
-    "prop": "name"
+    "prop": "name",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.TypedArray.name",
     "kind": "staticMember",
     "base": "Uint8Array",
-    "prop": "name"
+    "prop": "name",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.TypedArray.name",
     "kind": "staticMember",
     "base": "Uint8ClampedArray",
-    "prop": "name"
+    "prop": "name",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.TypedArray.name",
     "kind": "staticMember",
     "base": "Int16Array",
-    "prop": "name"
+    "prop": "name",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.TypedArray.name",
     "kind": "staticMember",
     "base": "Uint16Array",
-    "prop": "name"
+    "prop": "name",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.TypedArray.name",
     "kind": "staticMember",
     "base": "Int32Array",
-    "prop": "name"
+    "prop": "name",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.TypedArray.name",
     "kind": "staticMember",
     "base": "Uint32Array",
-    "prop": "name"
+    "prop": "name",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.TypedArray.name",
     "kind": "staticMember",
     "base": "BigInt64Array",
-    "prop": "name"
+    "prop": "name",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.TypedArray.name",
     "kind": "staticMember",
     "base": "BigUint64Array",
-    "prop": "name"
+    "prop": "name",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.TypedArray.name",
     "kind": "staticMember",
     "base": "Float16Array",
-    "prop": "name"
+    "prop": "name",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.TypedArray.name",
     "kind": "staticMember",
     "base": "Float32Array",
-    "prop": "name"
+    "prop": "name",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
     "compatKey": "javascript.builtins.TypedArray.name",
     "kind": "staticMember",
     "base": "Float64Array",
-    "prop": "name"
+    "prop": "name",
+    "write": "keeps"
   },
   {
     "featureId": "typed-arrays",
@@ -9368,7 +9661,9 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "javascript.builtins.Symbol.unscopables",
     "kind": "staticMember",
     "base": "Symbol",
-    "prop": "unscopables"
+    "prop": "unscopables",
+    "write": "keeps",
+    "fixed": true
   },
   {
     "featureId": "date-get-year-set-year",

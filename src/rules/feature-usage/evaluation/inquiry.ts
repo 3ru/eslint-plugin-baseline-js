@@ -1,7 +1,7 @@
 import type { Scope, SourceCode } from "eslint";
 import type { Node, SpreadElement } from "estree";
 import type ts from "typescript";
-import { unwrap } from "../../../util/ast";
+import { GLOBAL_OBJECT_NAMES, unwrap } from "../../../util/ast";
 import { memoize, once } from "../memoize";
 import type { PlatformTypes } from "../platform-types";
 import { type Child, createSourceIndex, isTarget, wrapped } from "../source-index";
@@ -167,7 +167,16 @@ export function createInquiry(
     () => new Map(index.classes().map((node) => [types.declarationOf(node), node])),
   );
 
-  function groupsOf({ object, name, types: declared }: Question): Group[] {
+  /** The expression that has the member. None for the global object, whatever its name. */
+  function receiverOf({ object }: Question): Node | undefined {
+    const node = object && unwrap(object);
+    const isGlobalName = node?.type === "Identifier" && GLOBAL_OBJECT_NAMES.has(node.name);
+    return isGlobalName && !index.variableOf(node) ? undefined : object;
+  }
+
+  function groupsOf(question: Question): Group[] {
+    const { name, types: declared } = question;
+    const object = receiverOf(question);
     if (object) {
       const group = aliases.groupAt(object);
       for (const type of declared)
@@ -209,7 +218,8 @@ export function createInquiry(
 
   /** The groups whose statements decide the answer. None if the declared types do. */
   function decidingGroups(question: Question): readonly Group[] {
-    const { hasSetter, name, object } = question;
+    const { hasSetter, name } = question;
+    const object = receiverOf(question);
     // An assignment that runs a setter matters only for an object that the file makes.
     if (object && hasSetter && isOnlyAssigned(name) && isForeign(object)) return [];
     const groups = groupsOf(question);
@@ -218,7 +228,7 @@ export function createInquiry(
     const isDirect =
       isChanged(group, name, hasSetter) ||
       isMade(group, question) ||
-      (!object && index.changesOf(name).some(isAssigned));
+      (!object && index.changesOf(name).some(({ type }) => type === "Identifier"));
     if (!object || !hasPrototypes()) return isDirect ? groups : [];
     // A read of the member on any object can find what the prototype has.
     const prototypes = aliases.prototypes();
@@ -263,7 +273,7 @@ export function createInquiry(
       const region = builder.build(groups, strangers);
       if (!region) break;
       const tracked = new Set([...[...region.names].filter((it) => members.has(it)), ...names]);
-      const evaluation = evaluate(index, types, region, tracked);
+      const evaluation = evaluate(index, types, region, tracked, members);
       // The run can ask about an object that turns out to be one of the region's.
       if (!groups.every((group) => region.covers(group))) continue;
       for (const group of builder.groups.keys())
@@ -349,9 +359,4 @@ export function createInquiry(
         return evaluationFor([group]).spreadLength(spread);
       }, undefined),
   };
-}
-
-/** Whether a statement assigns to the name of a global. */
-function isAssigned(site: Child): boolean {
-  return site.type === "Identifier" && isTarget(site);
 }

@@ -90,9 +90,11 @@ export class Members {
   }
 
   assign(target: Value, key: string, value: Value, site: Node): void {
-    const { calls, identity, listeners, model, protocols, realm, tracked } = this.machine;
+    const { calls, identity, listeners, model, protocols, realm, sourceCode, tracked } =
+      this.machine;
+    const onFailure = sourceCode.getScope(site).isStrict ? "throw" : "ignore";
     model.each(present(target), (thing) => {
-      const runsPlatform = model.set(thing, key, value, site);
+      const runsPlatform = model.set(thing, key, value, site, onFailure);
       // A setter of the platform can convert the value, or keep it as the handler of an event.
       if (thing instanceof AbstractObject && thing.origin.type && !isListed(thing)) {
         calls.mayRun(protocols.runsOf(value, site));

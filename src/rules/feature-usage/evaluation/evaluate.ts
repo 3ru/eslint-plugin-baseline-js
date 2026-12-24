@@ -30,8 +30,10 @@ export function evaluate(
   region: Region,
   /** The names of members that a copy has to account for. */
   tracked: ReadonlySet<string>,
+  /** The names of the members that a browser of the target may lack. */
+  optional: ReadonlySet<string>,
 ): Evaluation {
-  const machine = new Machine(index, types, region, tracked);
+  const machine = new Machine(index, types, region, tracked, optional);
   try {
     // Other files run once the module has run, and so before a function that they call.
     const isLate = region.root.type !== "Program";

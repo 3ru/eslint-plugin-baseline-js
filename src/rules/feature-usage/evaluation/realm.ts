@@ -1,10 +1,17 @@
 import type { Node } from "estree";
 import type ts from "typescript";
+import type { WriteEffect } from "../../../baseline/types";
 import { GLOBAL_OBJECT_NAMES } from "../../../util/ast";
 import { isLanguageObject, ownerOf } from "../member-tables";
 import type { PlatformTypes } from "../platform-types";
 import { interfaceName } from "../program-types";
-import { effectOnName, effectOnType, type WriteEffect } from "../write-effects";
+import {
+  deletableFrom,
+  effectOnName,
+  effectOnType,
+  type PlatformProperty,
+  propertyAt,
+} from "../write-effects";
 import { builtinMethods, builtins as operations } from "./builtins";
 import type { Heap } from "./heap";
 import type { Identity } from "./identity";
@@ -24,14 +31,11 @@ function isTypedArray(name: string): boolean {
   return name !== "Array" && name.endsWith("Array") && isLanguageObject(name);
 }
 
-function isAttribute(kind: ReturnType<PlatformTypes["kindOf"]>): boolean {
-  return kind === "writable" || kind === "readonly";
-}
-
 /** The built-in objects, and everything about an object that only its declared type says. */
 export function createRealm(
   types: PlatformTypes,
   tracked: ReadonlySet<string>,
+  optional: ReadonlySet<string>,
   { adopt }: Pick<Heap, "adopt">,
   identity: Pick<Identity, "pick" | "platformRuns">,
   /** The prototype that the class of a type made, if the class is in the file. */
@@ -169,7 +173,7 @@ export function createRealm(
   function methodOf(branches: readonly ts.Type[], prop: string): AbstractObject | undefined {
     for (const type of branches) {
       const [descriptor] = types.membersOf(type, { prop });
-      if (!descriptor || isAttribute(types.kindOf(type, prop))) continue;
+      if (!descriptor || types.isAttribute(type, prop)) continue;
       const name = `${ownerOf(descriptor)}.${prop}`;
       const known = methods.get(name);
       if (known) return known;
@@ -188,11 +192,23 @@ export function createRealm(
     return knownBy === "type" && !!origin.member && types.isNullable(types.typeAt(at));
   }
 
+  /** The names that lead to a built-in object from the global object, which itself is `window`. */
+  function pathOf(object: AbstractObject): string | undefined {
+    return object === globalObject ? "window" : (object.origin.builtin ?? object.origin.path);
+  }
+
+  /** The members of the platform under a name, for each type of the object, or else at its path. */
+  function propertiesOf(object: AbstractObject, prop: string): readonly PlatformProperty[] {
+    const path = pathOf(object);
+    const property = path && propertyAt(path, prop);
+    if (property) return [property];
+    return branchesOf(object).flatMap((type) => types.membersOf(type, { prop }).slice(0, 1));
+  }
+
+  /** The most that a write can leave of the platform's member on any of the types. */
   function effectOn(type: ts.Type | undefined, prop: string): WriteEffect | undefined {
-    for (const branch of types.branches(type)) {
-      const effect = effectOnType(types, branch, { prop });
-      if (effect) return effect;
-    }
+    const found = types.branches(type).map((branch) => effectOnType(types, branch, { prop }));
+    return (["sets", "keeps", "replaces"] as const).find((effect) => found.includes(effect));
   }
 
   function describeMember(
@@ -212,8 +228,12 @@ export function createRealm(
     }
     const isPlatform = !!origin.builtin || chainsOf(describedBy).length > 0;
     const member = isPlatform ? { prop: key } : undefined;
-    if (key === "prototype" && origin.builtin)
-      return nextPrototype(types.instanceOf(origin.type?.()), origin.builtin);
+    if (key === "prototype") {
+      const path = pathOf(describedBy) ?? "";
+      // `Temporal.PlainDate` is a class of the platform. `parent.Element` is one of another window.
+      if (origin.builtin || isLanguageObject(path.split(".")[0]))
+        return nextPrototype(types.instanceOf(origin.type?.()), path);
+    }
     if (key === "constructor") {
       const [prototype] = prototypesOf(object);
       if (prototype instanceof AbstractObject && prototype.origin.builtin)
@@ -231,7 +251,9 @@ export function createRealm(
       : receiversAt(at).map((type) => types.prototypeChain(type));
     const names = [origin.builtin ?? "", ...chains.flat().map(interfaceName)];
     const isLanguage = names.some((name) => isLanguageObject(name));
-    const made = { type, member, suppliedBy: origin.type?.(), isLanguage };
+    const holder = pathOf(describedBy);
+    const path = holder && `${holder}.${key}`;
+    const made = { type, member, path, suppliedBy: origin.type?.(), isLanguage };
     const isUnknown = object.knownBy === "nothing" && !member;
     return adopt(new AbstractObject(made, isUnknown ? "nothing" : "type"), at);
   }
@@ -287,6 +309,7 @@ export function createRealm(
 
   const realm: Realm = {
     tracked,
+    optional,
     prototypesOf,
     noteSetter(object, key) {
       const { type, builtin: name, invoke } = object.origin;
@@ -309,25 +332,32 @@ export function createRealm(
       object.described.set(key, { member, platformRuns: identity.platformRuns });
       return [member];
     },
-    effectOfWrite(describedBy, key, value, at) {
-      if (!tracked.has(key)) return "replaces";
-      // The place of the write names the object too. The rule has asked for its type already.
-      const place = types.typeAt(at.type === "MemberExpression" ? at.object : at);
-      const effect = effectOn(place, key) ?? effectOn(typeOf(describedBy), key);
-      if (!effect) {
-        const isTyped = [place, typeOf(describedBy)].some((type) => type && !types.isAny(type));
-        // `typeof globalThis` names no interface.
-        return isTyped && describedBy !== globalObject ? "replaces" : effectOnName(key);
-      }
-      if (effect !== "either") return effect;
-      // Only an attribute gets a primitive value.
-      const isPrimitive = value.every(
-        (item) => item !== unseen && !(item instanceof AbstractObject),
-      );
-      return isPrimitive ? "either" : "replaces";
+    effectOfWrite(describedBy, key, at) {
+      // The place of an assignment names the object too.
+      const place = at.type === "MemberExpression" ? types.typeAt(at.object) : undefined;
+      const declared = typeOf(describedBy);
+      const path = pathOf(describedBy);
+      const effect =
+        effectOn(place, key) ??
+        effectOn(declared, key) ??
+        (path ? propertyAt(path, key)?.write : undefined);
+      if (effect) return { effect, mayLack: optional.has(key) };
+      const isTyped = [place, declared].some((type) => type && !types.isAny(type));
+      const isMade = describedBy.knownBy === "place";
+      const isKnown = path || isTyped || isMade;
+      return { effect: isKnown ? "replaces" : effectOnName(key), mayLack: true };
+    },
+    protects(object, key) {
+      return propertiesOf(object, key).some(({ fixed }) => fixed);
+    },
+    canDelete(object, key) {
+      // Of the objects that no path names, only a window has a member that a program can delete.
+      const path = pathOf(object) ?? "window";
+      const properties = propertiesOf(object, key);
+      return properties.length > 0 && properties.every((it) => deletableFrom(it) === path);
     },
     isAttribute: (object, key) =>
-      branchesOf(object).some((branch) => isAttribute(types.kindOf(branch, key))),
+      branchesOf(object).some((branch) => types.isAttribute(branch, key)),
     supply(source, key) {
       const known = supplies.get(source) ?? new Map<string, ReturnType<typeof supply>>();
       supplies.set(source, known);
@@ -344,6 +374,8 @@ export function createRealm(
     /** Whether the platform gives the object a `toJSON` method. */
     hasData: (object: AbstractObject) =>
       !object.origin.isSnapshot &&
-      branchesOf(object).some((branch) => types.kindOf(branch, "toJSON") === "method"),
+      branchesOf(object).some(
+        (branch) => types.placementOf(branch, "toJSON") && !types.isAttribute(branch, "toJSON"),
+      ),
   };
 }

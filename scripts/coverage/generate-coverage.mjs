@@ -111,7 +111,7 @@ for (const id of apiIds.sort()) {
   if (pat.heuristic > 0) patterns.push("heuristic");
   const memo = covConfig.api?.byId?.[id]?.memo || "";
   const exclude = !!covConfig.api?.byId?.[id]?.exclude;
-  const mapped = patterns.length > 0;
+  const mapped = patterns.length > 0 || Object.hasOwn(mapping, id);
   if (exclude) {
     excludedApi++;
   } else {
