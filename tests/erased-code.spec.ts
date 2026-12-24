@@ -99,6 +99,19 @@ describe("ambient code", () => {
   });
 });
 
+describe("initializers of an enum", () => {
+  it.each([
+    ["const enum Size { Large = 2 ** 10 }", []],
+    ["declare enum Size { Large = 2 ** 10 }", []],
+    ["enum Size { Large = 2 ** 10 }", ["1 'Exponentiation operator'"]],
+  ])("are reported if they run: %s", async (code, expected) => {
+    const powers = (messages: readonly Linter.LintMessage[]) =>
+      subjects(messages.filter(({ message }) => message.endsWith("ID: exponentiation.")));
+    expect(powers(lint(code, "sample.ts"))).toEqual(expected);
+    expect(powers(await lintWithTypes(code, "sample.ts"))).toEqual(expected);
+  });
+});
+
 describe("decorators of a declared field", () => {
   // TypeScript removes the field and keeps the call to its legacy decorator.
   const code = [
@@ -238,12 +251,21 @@ describe("module statements", () => {
     expect(moduleReports(await lintWithTypes(code, "sample.ts"))).toHaveLength(count);
   });
 
-  it("keeps an unused import in a JavaScript file", () => {
-    const code = `import shape from ${SHAPE};`;
-    expect(moduleReports(lint(code, "sample.ts"))).toEqual([]);
-    for (const filename of ["sample.js", "sample.mjs", "sample.jsx"]) {
-      expect(moduleReports(lint(code, filename)), filename).toHaveLength(1);
-    }
+  it.each([`import shape from ${SHAPE};`, `import {} from ${SHAPE};`, `export {} from ${SHAPE};`])(
+    "keeps %s in a JavaScript file",
+    (code) => {
+      expect(moduleReports(lint(code, "sample.ts"))).toEqual([]);
+      for (const filename of ["sample.js", "sample.mjs", "sample.jsx"]) {
+        expect(moduleReports(lint(code, filename)), filename).toHaveLength(1);
+      }
+    },
+  );
+
+  it("does not report the type imports and declared fields of a JavaScript file with types", () => {
+    const field = "'Public class fields'";
+    expect(moduleReports(lint(`import type shape from ${SHAPE};`, "sample.js"))).toEqual([]);
+    expect(subjects(lint("class Card { declare title; }", "sample.js")).join()).not.toMatch(field);
+    expect(subjects(lint("class Card { title; }", "sample.js")).join()).toMatch(field);
   });
 
   it("does not report the JSX factory import, which the jsx option can remove", () => {

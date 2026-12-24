@@ -2,10 +2,12 @@ import type { Scope, SourceCode } from "eslint";
 import type { Class, Identifier, Node } from "estree";
 import {
   accessOf,
+  bindingOf,
   getGlobalPath,
   getStaticPropertyName,
   isTypeSyntax,
   unwrap,
+  usesGlobal,
 } from "../../util/ast";
 import { maxUses } from "./evaluation/limits";
 import { enclosingFunction, type FunctionNode, isClass, isFunction } from "./evaluation/syntax";
@@ -56,30 +58,33 @@ export interface SourceIndex {
   keyOf(node: Node): string | null;
 }
 
-/** Tokens after a name that show that it is only read. */
-const afterRead = [
-  ...[".", "?.", "[", "&&", "||", "??", "==", "!=", "===", "!==", "<", ">", "<=", ">="],
-  ...["+", "-", "*", "/", "%", "&", "|", "in", "instanceof"],
-];
-const afterVariable: ReadonlySet<string> = new Set([...afterRead, ")", "]"]);
-const afterMember: ReadonlySet<string> = new Set([...afterRead, "(", ";", "?", ":"]);
+/** Tokens after a name that show that it is only read, also when the name can be a key. */
+const afterName: ReadonlySet<string> = new Set([
+  ...[".", "?.", "&&", "||", "??", "==", "!=", "===", "!==", ">", "<=", ">="],
+  ...["+", "-", "/", "%", "&", "|", "instanceof"],
+]);
+/** The same after a member, which is no key. */
+const afterMember: ReadonlySet<string> = new Set([
+  ...afterName,
+  ...["[", "<", "*", "(", ";", "?", ":"],
+]);
+/** The same after brackets that close behind a name or a member. */
+const afterBrackets: ReadonlySet<string> = new Set([...afterMember, "{", "=>"]);
+const closing: ReadonlySet<string> = new Set([")", "]"]);
 const declaring: ReadonlySet<string> = new Set(["const", "let", "var"]);
 
 export function createSourceIndex(sourceCode: SourceCode): SourceIndex {
   const { ast, visitorKeys } = sourceCode;
   const { tokens } = ast;
-  let texts: TextIndex | undefined;
-  let globals: ReadonlySet<string> | undefined;
+  const texts = once(() => createTextIndex(tokens));
 
   // Tokens
 
   /** Where a word stands as a token, or alone in a string or in a template. */
   const positionsOf = memoize((text: string): readonly number[] => {
-    texts ??= createTextIndex(tokens);
-    const found: number[] = [];
-    for (const token of [text, `"${text}"`, `'${text}'`, `\`${text}\``])
-      for (let at = texts.last.get(token); at !== undefined; at = texts.previous[at])
-        found.push(at);
+    const found = [text, `"${text}"`, `'${text}'`, `\`${text}\``].flatMap(
+      (token) => texts().get(token) ?? [],
+    );
     return found.sort((a, b) => a - b);
   });
 
@@ -99,32 +104,38 @@ export function createSourceIndex(sourceCode: SourceCode): SourceIndex {
     return low;
   }
 
+  function textAt(position: number): string {
+    return tokens[position]?.value ?? "";
+  }
+
+  function isText(position: number): boolean {
+    const type: string = tokens[position].type;
+    return type === "String" || type === "Template";
+  }
+
   /** Whether the token can stand where a write, a definition or a string names something. */
   function mayChange(position: number): boolean {
-    const type: string = tokens[position].type;
-    if (type === "String" || type === "Template") return true;
-    const after = tokens[position + 1]?.value;
-    return !(isAfterDot(position) ? afterMember : afterVariable).has(after);
+    if (isText(position)) return true;
+    let next = position + 1;
+    while (closing.has(textAt(next))) next++;
+    if (next > position + 1) return !afterBrackets.has(textAt(next));
+    return !(isAfterDot(position) ? afterMember : afterName).has(textAt(next));
   }
 
   function isAfterDot(position: number): boolean {
-    const before = tokens[position - 1]?.value;
+    const before = textAt(position - 1);
     return before === "." || before === "?.";
   }
 
   /** Whether the token can only be a variable that the file defines, not a member of its name. */
   function isVariable(position: number, name: string): boolean {
-    if (isAfterDot(position)) return false;
-    const isKnown = declaring.has(tokens[position - 1]?.value) || !mayChange(position);
-    return isKnown && !isGlobal(name);
-  }
-
-  function isGlobal(name: string): boolean {
-    // The file does not declare this name, although a scope has it.
-    if (name === "arguments") return true;
-    const { through = [], set } = sourceCode.scopeManager.globalScope ?? {};
-    globals ??= new Set(through.map(({ identifier }) => (identifier as Identifier).name));
-    return globals.has(name) || set?.get(name)?.defs.length === 0;
+    if (isAfterDot(position) || isText(position)) return false;
+    const isKnown =
+      declaring.has(textAt(position - 1)) ||
+      closing.has(textAt(position + 1)) ||
+      !mayChange(position);
+    // No declaration in the file names `arguments`, although a scope has it.
+    return isKnown && name !== "arguments" && !usesGlobal(sourceCode, name);
   }
 
   // Nodes
@@ -202,12 +213,10 @@ export function createSourceIndex(sourceCode: SourceCode): SourceIndex {
     return owner === "Symbol" && name && !others.length ? `@@${name}` : null;
   });
 
-  const variableOf = memoize((node: Identifier): Scope.Variable | undefined => {
-    for (let scope: Scope.Scope | null = sourceCode.getScope(node); scope; scope = scope.upper) {
-      const variable = scope.set.get(node.name);
-      if (variable) return variable.defs.length ? variable : undefined;
-    }
-  });
+  function variableOf(node: Identifier): Scope.Variable | undefined {
+    const { variable } = bindingOf(node, sourceCode);
+    return variable?.defs.length ? variable : undefined;
+  }
 
   // Names
 
@@ -221,19 +230,27 @@ export function createSourceIndex(sourceCode: SourceCode): SourceIndex {
       ("key" in parent && parent.key === node);
     if (isKey) {
       if (keyOf(parent) !== name) return [];
-      const value = parent.type === "Property" && parent.shorthand && (parent.value as Child);
-      const isGlobal = value && value.type === "Identifier" && !variableOf(value);
-      return isGlobal ? [parent, value] : [parent];
+      if (parent.type !== "Property" || !parent.shorthand) return [parent];
+      const { value } = parent;
+      const named = (value.type === "AssignmentPattern" ? value.left : value) as Child;
+      return isGlobal(named) ? [parent, named] : [parent];
     }
     if (isSymbol(name)) return [];
     if (node.type === "Literal" || node.type === "TemplateElement") return [node];
-    const isGlobal = node.type === "Identifier" && !/^JSX|Specifier$/.test(parent.type);
-    return isGlobal && !variableOf(node) ? [node] : [];
+    return isGlobal(node) && !/^JSX|Specifier$/.test(parent.type) ? [node] : [];
+  }
+
+  /** Whether the node names a global. An assignment inside `with` must surely miss the object. */
+  function isGlobal(node: Node): boolean {
+    if (node.type !== "Identifier") return false;
+    const { variable, holder } = bindingOf(node, sourceCode);
+    if (variable?.defs.length) return false;
+    return holder === "scopes" || (holder === "unknown" && !isTarget(node as Child));
   }
 
   function* changesAt(name: string): Iterable<Child> {
     for (const position of positionsOf(textOf(name)))
-      if (mayChange(position))
+      if (isSymbol(name) || mayChange(position))
         for (const site of sitesAt(position, name))
           if (!/^(?:MemberExpression|Identifier)$/.test(site.type) || isTarget(site)) yield site;
           else if (site.type === "Identifier" && accessOf(site) === "delete") yield site;
@@ -241,19 +258,19 @@ export function createSourceIndex(sourceCode: SourceCode): SourceIndex {
   }
 
   /** The members that `delete`, `++` or `--` changes from before. */
-  let operandList: readonly Child[] | undefined;
-  function operands(): readonly Child[] {
-    operandList ??= ["delete", "++", "--"].flatMap((operator) =>
-      nodesOf(positionsOf(operator).filter(isBeforeMember)).flatMap((node) => {
-        const operand = "argument" in node && unwrap(node.argument as Node);
-        return operand && operand.type === "MemberExpression" ? [operand as Child] : [];
-      }),
-    );
-    return operandList;
-  }
+  const operands = once((): readonly Child[] => {
+    const deletes = positionsOf("delete").filter((position) => !isAfterDot(position));
+    const updates = ["++", "--"].flatMap(positionsOf).filter(isBeforeMember);
+    return nodesOf([...deletes, ...updates]).flatMap((node) => {
+      const operand = "prefix" in node && node.prefix && unwrap(node.argument);
+      return operand && operand.type === "MemberExpression" ? [operand as Child] : [];
+    });
+  });
 
+  /** Whether more than one name follows an operator. */
   function isBeforeMember(position: number): boolean {
-    return tokens[position + 1]?.value === "(" || afterVariable.has(tokens[position + 2]?.value);
+    const [first, second] = [textAt(position + 1), textAt(position + 2)];
+    return /^[(<]$/.test(first) || /^(?:[.[!(]|\?\.)$/.test(second);
   }
 
   function findCopies(): (Node | null)[] {
@@ -331,25 +348,21 @@ function isSymbol(name: string): boolean {
   return name.startsWith("@@");
 }
 
-/** The tokens of each text as a chain, which costs no list for a text that nothing asks for. */
-interface TextIndex {
-  readonly last: ReadonlyMap<string, number>;
-  /** The position of the nearest earlier token with the text that the token at a position has. */
-  readonly previous: readonly (number | undefined)[];
-}
-
-function createTextIndex(tokens: SourceCode["ast"]["tokens"]): TextIndex {
-  const last = new Map<string, number>();
-  const previous = tokens.map(({ value }, position) => {
-    const before = last.get(value);
-    last.set(value, position);
-    return before;
+function createTextIndex(tokens: SourceCode["ast"]["tokens"]): ReadonlyMap<string, number[]> {
+  const positions = new Map<string, number[]>();
+  function addText(text: string): number[] {
+    const found: number[] = [];
+    positions.set(text, found);
+    return found;
+  }
+  tokens.forEach(({ value }, position) => {
+    (positions.get(value) ?? addText(value)).push(position);
   });
-  return { last, previous };
+  return positions;
 }
 
-export function contains({ range = [0, 0] }: Node, offset: number): boolean {
-  return range[0] <= offset && offset < range[1];
+export function contains({ range }: Node, offset: number): boolean {
+  return !!range && range[0] <= offset && offset < range[1];
 }
 
 /** The item of a list in source order that has an offset. */

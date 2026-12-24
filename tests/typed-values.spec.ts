@@ -68,6 +68,31 @@ describe("equal programs", () => {
   });
 });
 
+describe("the only place that names a member", () => {
+  it.each([
+    'element.getHTML = () => "local";',
+    '(element.getHTML as unknown) = () => "local";',
+    '(element.getHTML satisfies unknown) = () => "local";',
+    'element.getHTML! = () => "local";',
+    '((element.getHTML) as unknown) = () => "local";',
+    '[element.getHTML] = [() => "local"];',
+    '({ made: element.getHTML } = { made: () => "local" });',
+    'Object.assign(element, { getHTML<T>(value?: T) { return "local"; } });',
+  ])("replaces it: %s", async (install) => {
+    expect(await diagnostics(`${element}\n${install}\nelement.getHTML();`)).toEqual([]);
+  });
+
+  it.each([
+    "const read = element.getHTML as unknown;",
+    "const read = (element.getHTML);",
+    "const read = [element.getHTML];",
+    "if (Boolean(element.getHTML)) { void 0; }",
+  ])("only reads it: %s", async (read) => {
+    const reported = await diagnostics(`${element}\n${read}\nelement.getHTML();`);
+    expect(reported.map(([line]) => line)).toEqual([2, 3]);
+  });
+});
+
 describe("classes in the file", () => {
   const widget = `class Widget extends HTMLElement {}
 interface Widget { getHTML(): string }

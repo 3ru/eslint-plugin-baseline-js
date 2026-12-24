@@ -1,6 +1,6 @@
 import type { Scope } from "eslint";
 import type { AssignmentPattern, Identifier, Node } from "estree";
-import { isWithScopeActive, unwrap } from "../../../util/ast";
+import { bindingOf, unwrap } from "../../../util/ast";
 import { entryOf } from "../memoize";
 import type { Child } from "../source-index";
 import { isIn } from "./effects";
@@ -181,9 +181,9 @@ export class Bindings {
   /** What has a name that is no variable: the global object, or an object of a `with` statement. */
   holdersOf(node: Identifier): Value {
     const { realm, sourceCode } = this.machine;
-    for (let scope: Scope.Scope | null = sourceCode.getScope(node); scope; scope = scope.upper)
-      if (isWithScopeActive(sourceCode, scope, node)) return [realm.globalObject, unseen];
-    return [realm.globalObject];
+    const { holder } = bindingOf(node, sourceCode);
+    if (holder === "object") return [unseen];
+    return holder === "unknown" ? [realm.globalObject, unseen] : [realm.globalObject];
   }
 
   /** Writes every variable that a declaration declares. */

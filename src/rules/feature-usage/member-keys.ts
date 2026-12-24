@@ -1,5 +1,6 @@
 import type { Rule, Scope, SourceCode } from "eslint";
 import type { Expression, Node, Pattern } from "estree";
+import { bindingOf } from "../../util/ast";
 
 const OPEN_KEYWORDS: ReadonlySet<string> = new Set([
   "TSBigIntKeyword",
@@ -48,9 +49,6 @@ function holdsOpenType({ defs }: Scope.Variable): boolean {
  */
 export function canNameMember(key: Expression, sourceCode: SourceCode): boolean {
   if (key.type !== "Identifier") return !hasOpenType(key);
-  for (let scope: Scope.Scope | null = sourceCode.getScope(key); scope; scope = scope.upper) {
-    const variable = scope.set.get(key.name);
-    if (variable) return !holdsOpenType(variable);
-  }
-  return true;
+  const { variable } = bindingOf(key, sourceCode);
+  return !variable || !holdsOpenType(variable);
 }

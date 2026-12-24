@@ -1,5 +1,5 @@
 import type { Rule } from "eslint";
-import { isGlobalBaseNotShadowed } from "../../util/ast";
+import { isGlobalBaseNotShadowed, mayReadGlobal } from "../../util/ast";
 
 // TODO(spec-tracking)
 // - Track proposal status; adjust behavior when standardized/renamed.
@@ -16,6 +16,7 @@ const rule: Rule.RuleModule = {
     schema: [],
   },
   create(context) {
+    if (!mayReadGlobal(context.sourceCode, "Atomics")) return {};
     return {
       MemberExpression(node) {
         const { property } = node;

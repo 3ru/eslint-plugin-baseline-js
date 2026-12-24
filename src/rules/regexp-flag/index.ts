@@ -1,6 +1,6 @@
 import type { Rule } from "eslint";
-import type { CallExpression, NewExpression } from "estree";
-import { getConstantStringArg, isGlobalBaseNotShadowed } from "../../util/ast";
+import type { CallExpression, NewExpression, Node } from "estree";
+import { getConstantStringArg, isGlobalBaseNotShadowed, mayReadGlobal } from "../../util/ast";
 
 const rule: Rule.RuleModule = {
   meta: {
@@ -23,13 +23,15 @@ const rule: Rule.RuleModule = {
     }
 
     return {
-      Literal(node) {
+      "Literal[regex]"(node: Node) {
         if ("regex" in node && node.regex.flags.includes(flag)) {
           context.report({ node, messageId: "forbidden" });
         }
       },
-      CallExpression: checkConstruction,
-      NewExpression: checkConstruction,
+      ...(mayReadGlobal(context.sourceCode, "RegExp") && {
+        CallExpression: checkConstruction,
+        NewExpression: checkConstruction,
+      }),
     };
   },
 };

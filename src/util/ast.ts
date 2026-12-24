@@ -10,34 +10,250 @@ import type {
   VariableDeclaration,
 } from "estree";
 
-export function isWithScopeActive(sourceCode: SourceCode, scope: Scope.Scope, node: Node): boolean {
-  if (scope.type !== "with") return false;
-  if (scope.block.type !== "WithStatement") return true;
-  return scope.block.object !== node && !sourceCode.getAncestors(node).includes(scope.block.object);
+/**
+ * What gives a name its meaning: the scopes, or the object of a `with` statement. It is unknown if
+ * nothing in the file shows whether that object has the name.
+ */
+type Holder = "scopes" | "object" | "unknown";
+
+export interface Binding {
+  /** What the scopes say. A global has none, or one without definitions if a configuration lists it. */
+  readonly variable: Scope.Variable | undefined;
+  readonly holder: Holder;
 }
 
-interface Binding {
-  readonly variable?: Scope.Variable;
-  readonly scope?: Scope.Scope;
-  /** Whether the function that reads the name declares it. */
-  readonly isLocal?: boolean;
-}
+const bindings = new WeakMap<Scope.Scope, Map<string, Binding>>();
 
-/** The variable that a name reads. Null if the object of a `with` statement may have the name. */
-function resolveName(node: Identifier, sourceCode: SourceCode): Binding | null {
-  let scope: Scope.Scope | null = sourceCode.getScope(node);
-  const { variableScope } = scope;
-  for (; scope; scope = scope.upper) {
-    if (isWithScopeActive(sourceCode, scope, node)) return null;
-    const variable = scope.set.get(node.name);
-    if (variable) return { variable, scope, isLocal: scope.variableScope === variableScope };
+function bindingIn(scope: Scope.Scope, name: string, sourceCode: SourceCode): Binding {
+  let known = bindings.get(scope);
+  if (!known) {
+    known = new Map();
+    bindings.set(scope, known);
   }
-  return {};
+  let binding = known.get(name);
+  if (!binding) {
+    const { block, set, upper } = scope;
+    const variable = set.get(name);
+    binding =
+      variable || !upper ? { variable, holder: "scopes" } : bindingIn(upper, name, sourceCode);
+    if (block.type === "WithStatement")
+      binding = bindingInWith(block.object, name, binding, sourceCode);
+    known.set(name, binding);
+  }
+  return binding;
+}
+
+function bindingInWith(
+  object: Node,
+  name: string,
+  outside: Binding,
+  sourceCode: SourceCode,
+): Binding {
+  const origin = originOfWith(object, sourceCode);
+  if (typeof origin === "string" && GLOBAL_OBJECT_NAMES.has(origin))
+    return outside.variable?.defs.length ? outside : { ...outside, holder: "scopes" };
+  const isMember = hasMember(object, origin, name, sourceCode);
+  if (isMember) return { ...outside, holder: "object" };
+  if (isMember === false || outside.holder === "object") return outside;
+  return { ...outside, holder: "unknown" };
+}
+
+export function bindingOf(node: Identifier, sourceCode: SourceCode): Binding {
+  const scope = sourceCode.getScope(node);
+  const outer = isWithObject(node, scope, sourceCode) ? scope.upper : null;
+  return bindingIn(outer ?? scope, node.name, sourceCode);
+}
+
+/** Whether the node is in the object of the statement that owns the scope, and not in its body. */
+function isWithObject(node: Node, { type, block }: Scope.Scope, sourceCode: SourceCode): boolean {
+  if (type !== "with" || block.type !== "WithStatement") return false;
+  return block.object === node || sourceCode.getAncestors(node).includes(block.object);
 }
 
 /** Built-in globals have no definitions. Explicit declarations shadow them. */
-function isUnshadowed({ variable, scope }: Binding): boolean {
-  return !variable || (scope?.type === "global" && variable.defs.length === 0);
+function isShadowed({ variable, holder }: Binding): boolean {
+  return (
+    holder === "object" ||
+    (!!variable && (variable.scope.type !== "global" || variable.defs.length > 0))
+  );
+}
+
+/** Where an object comes from: the literal that makes it, or a path to it. Null if unknown. */
+type Origin = Node | string | null;
+
+const withOrigins = new WeakMap<Node, Origin>();
+
+/** The origin of the object of a `with` statement. The statements around it can hide its name. */
+function originOfWith(object: Node, sourceCode: SourceCode): Origin {
+  let origin = withOrigins.get(object);
+  if (origin === undefined) {
+    let root = unwrap(object);
+    while (root.type === "MemberExpression") root = unwrap(root.object);
+    const isHidden = root.type === "Identifier" && bindingOf(root, sourceCode).holder === "object";
+    origin = isHidden ? null : originOf(object, sourceCode);
+    withOrigins.set(object, origin);
+  }
+  return origin;
+}
+
+/** Reads names as the scopes do, because the members of an object depend on origins. */
+function originOf(object: Node, sourceCode: SourceCode): Origin {
+  const names: string[] = [];
+  const passed = new Set<Scope.Variable>();
+  let next: Node | null = object;
+  while (next) {
+    const node = unwrap(next);
+    if (/^(?:Array|ArrowFunction|Function|Object)Expression$/.test(node.type))
+      return names.length ? null : node;
+    if (node.type === "MemberExpression") {
+      const name = spelledKey(node.property, node.computed);
+      if (name === null) return null;
+      names.push(name);
+      next = node.object;
+    } else if (node.type === "CallExpression" || node.type === "NewExpression") {
+      // A function of the platform that gets no object cannot return one of the file.
+      if (node.arguments.some(({ type }) => type !== "Literal")) return null;
+      names.push("()");
+      next = node.callee;
+    } else if (node.type === "Identifier") {
+      const variable = findVariable(node, sourceCode);
+      if (!variable?.defs.length) return pathFrom([node.name, ...names.reverse()]);
+      if (passed.has(variable)) return null;
+      passed.add(variable);
+      next = readOnlyValue(variable);
+    } else return null;
+  }
+  return null;
+}
+
+function findVariable(node: Identifier, sourceCode: SourceCode): Scope.Variable | undefined {
+  let scope: Scope.Scope | null = sourceCode.getScope(node);
+  while (scope && !scope.set.has(node.name)) scope = scope.upper;
+  return scope?.set.get(node.name);
+}
+
+/** `window.document` and `document` are one path. */
+function pathFrom(names: readonly string[]): string {
+  const start = names.findIndex((name) => !GLOBAL_OBJECT_NAMES.has(name));
+  return names.slice(start).join(".");
+}
+
+/** Two globals are two objects, but two longer paths can lead to one. */
+function mayBeSame(left: Origin, right: Origin): boolean {
+  if (!left || !right || left === right) return true;
+  return typeof left === "string" && typeof right === "string" && `${left}${right}`.includes(".");
+}
+
+/** Whether the file gives an object a member of its own. Undefined if only a run can tell. */
+function hasMember(
+  object: Node,
+  origin: Origin,
+  name: string,
+  sourceCode: SourceCode,
+): boolean | undefined {
+  const isPath = typeof origin === "string";
+  const value = origin && !isPath ? memberOf(origin, name) : undefined;
+  const { assigned, keys, isOpen } = givenMembers(sourceCode);
+  const targets = assigned.get(name) ?? [];
+  // Every object inherits from it.
+  if (targets.includes("Object.prototype")) return true;
+  if (value === null && origin === unwrap(object)) return false;
+  if (targets.some((target) => mayBeSame(target, origin))) return true;
+  // `{ structuredClone }` has the member of the platform.
+  if (value) return originOf(value, sourceCode) === name ? undefined : true;
+  if (keys.has(name) && (isOpen || (value === undefined && !isPath))) return true;
+  // A proxy can have every name.
+  if (!origin && usesGlobal(sourceCode, "Proxy")) return true;
+  return value === null && !isOpen ? false : undefined;
+}
+
+/** The value that a literal gives a member. Null if it gives none, undefined if only a run can tell. */
+function memberOf(literal: Node, name: string): Node | null | undefined {
+  let value: Node | null | undefined = null;
+  if (literal.type !== "ObjectExpression") return value;
+  for (const property of literal.properties) {
+    const key = property.type === "Property" ? spelledKey(property.key, property.computed) : null;
+    if (key === name && property.type === "Property") value = property.value;
+    else if (!value && (key === null || key === "__proto__")) value = undefined;
+  }
+  return value;
+}
+
+/** How the file gives members to objects. */
+interface GivenMembers {
+  /** The keys of its literals and classes. */
+  readonly keys: ReadonlySet<string>;
+  /** The origins of the objects that it assigns a member to, by the name of the member. */
+  readonly assigned: ReadonlyMap<string, readonly Origin[]>;
+  /** Whether a statement gives a member without showing both the object and the name. */
+  readonly isOpen: boolean;
+}
+
+const givenByFile = new WeakMap<Node, GivenMembers>();
+
+/** The built-in functions that give members to an object. */
+const DEFINERS: ReadonlySet<string> = new Set([
+  ...["assign", "defineProperties", "defineProperty", "set", "setPrototypeOf"],
+  ...["__defineGetter__", "__defineSetter__"],
+]);
+
+function givenMembers(sourceCode: SourceCode): GivenMembers {
+  const { ast, visitorKeys } = sourceCode;
+  const known = givenByFile.get(ast);
+  if (known) return known;
+
+  const [keys, strings] = [new Set<string>(), new Set<string>()];
+  const assigned = new Map<string, Origin[]>();
+  let isOpen = false;
+
+  function addKey(name: string | null, isShared: boolean): void {
+    if (name === null) isOpen = true;
+    else if (isShared) keys.add(name);
+  }
+
+  function addAssigned(object: Node, name: string | null): void {
+    if (name === null || name === "__proto__") isOpen = true;
+    else {
+      const targets = assigned.get(name) ?? [];
+      assigned.set(name, targets);
+      targets.push(originOf(object, sourceCode));
+    }
+  }
+
+  const nodes: Node[] = [ast];
+  for (const node of nodes) {
+    switch (node.type) {
+      case "Property": {
+        const { parent } = node as Rule.Node & Property;
+        // Nothing else has the object that a `with` statement makes for itself.
+        const isShared = parent.parent?.type !== "WithStatement";
+        if (parent.type === "ObjectExpression")
+          addKey(spelledKey(node.key, node.computed), isShared);
+        break;
+      }
+      case "PropertyDefinition":
+      case "MethodDefinition":
+        addKey(spelledKey(node.key, node.computed), true);
+        break;
+      case "MemberExpression": {
+        const name = spelledKey(node.property, node.computed);
+        const access = accessOf(node);
+        if (access === "write" || access === "update") addAssigned(node.object, name);
+        else isOpen ||= name !== null && DEFINERS.has(name);
+        break;
+      }
+      default:
+        strings.add(staticKeyValue(node) ?? "");
+    }
+    for (const field of visitorKeys[node.type] ?? []) {
+      const children = (node as unknown as Record<string, Node | (Node | null)[] | null>)[field];
+      for (const child of [children].flat()) if (child) nodes.push(child);
+    }
+  }
+  if (isOpen) for (const text of strings) keys.add(text);
+  const given = { keys, assigned, isOpen };
+  givenByFile.set(ast, given);
+  return given;
 }
 
 export const GLOBAL_OBJECT_NAMES: ReadonlySet<string> = new Set(["window", "globalThis", "self"]);
@@ -140,16 +356,19 @@ export function getValueSource(node: Node, sourceCode: SourceCode): Node {
   const links: Scope.Variable[] = [];
   let source = unwrap(node);
   while (source.type === "Identifier") {
-    const variable = resolveName(source, sourceCode)?.variable;
-    if (!variable) break;
+    const { variable, holder } = bindingOf(source, sourceCode);
+    if (!variable || holder === "object") break;
     let value = valueSources.get(variable);
     if (value === undefined) {
       value = readOnlyValue(variable);
-      // The variables of a cycle stand for nothing else.
       valueSources.set(variable, null);
       if (value) links.push(variable);
     }
-    if (!value) break;
+    if (!value) {
+      // The variables of a cycle stand for nothing else and keep no value.
+      if (links.includes(variable)) links.length = links.indexOf(variable);
+      break;
+    }
     source = unwrap(value);
   }
   for (const link of links) valueSources.set(link, source);
@@ -173,23 +392,20 @@ function staticKeyValue(key: Node): string | null {
   return staticPropertyName(node, true);
 }
 
+/** The name that a key spells, without the values of variables. */
+function spelledKey(key: Node, computed: boolean): string | null {
+  return !computed && key.type === "Identifier" ? key.name : staticKeyValue(key);
+}
+
 /** The one `const` declaration of a name that ends before the use, if that is what the name has. */
-function constantDefinition(node: Identifier, binding: Binding | null) {
-  const { variable, scope, isLocal } = binding ?? {};
-  if (!variable || scope?.type === "switch" || variable.defs.length !== 1) return null;
+function constantDefinition(node: Identifier, { variable, holder }: Binding) {
+  if (!variable || holder === "object") return null;
+  if (variable.scope.type === "switch" || variable.defs.length !== 1) return null;
   const [definition] = variable.defs;
   if (definition.type !== "Variable" || definition.parent.kind !== "const") return null;
   const { id, init, range } = definition.node;
   if (!init || !range || !node.range || range[1] > node.range[0]) return null;
-  return { id, init, variable, isLocal, declaration: definition.parent };
-}
-
-/** What the name in an expression holds, if one `const` declares it. */
-function getConstantValue(node: Node, sourceCode: SourceCode) {
-  const reference = unwrap(node);
-  if (reference.type !== "Identifier") return null;
-  const definition = constantDefinition(reference, resolveName(reference, sourceCode));
-  return definition?.id.type === "Identifier" ? { ...definition, id: definition.id } : null;
+  return { id, init, variable, declaration: definition.parent };
 }
 
 /** Whether TypeScript syntax declares the type of a variable. Parsers can set the field to undefined. */
@@ -211,9 +427,11 @@ function hasTypeComment(
 
 /** The value of an unannotated `const`, whose declared type is only what its value shows. */
 export function getInferredInitializer(node: Node, sourceCode: SourceCode): Node | undefined {
-  const constant = getConstantValue(node, sourceCode);
+  const reference = unwrap(node);
+  if (reference.type !== "Identifier") return;
+  const constant = constantDefinition(reference, bindingOf(reference, sourceCode));
   if (
-    !constant ||
+    constant?.id.type !== "Identifier" ||
     isAnnotated(constant.id) ||
     hasTypeComment(constant.id, constant.declaration, sourceCode)
   )
@@ -221,9 +439,12 @@ export function getInferredInitializer(node: Node, sourceCode: SourceCode): Node
   return constant.init;
 }
 
+/** The `const` declaration of a name in the function that reads it. */
 function localConst(node: Identifier, sourceCode: SourceCode) {
-  const definition = constantDefinition(node, resolveName(node, sourceCode));
-  return definition?.isLocal && definition.id.type === "Identifier" ? definition : null;
+  const definition = constantDefinition(node, bindingOf(node, sourceCode));
+  if (definition?.id.type !== "Identifier") return null;
+  const { variableScope } = sourceCode.getScope(node);
+  return definition.variable.scope.variableScope === variableScope ? definition : null;
 }
 
 export function getStaticMemberName(node: Node, sourceCode: SourceCode): string | null {
@@ -242,8 +463,9 @@ export function getStaticPropertyName(
   computed: boolean,
   sourceCode: SourceCode,
 ): string | null {
-  if (!computed) return staticPropertyName(property, false);
-  if (property.type !== "Identifier") return staticKeyValue(property);
+  if (property.type !== "Identifier")
+    return computed ? staticKeyValue(property) : staticPropertyName(property, computed);
+  if (!computed) return property.name;
   const local = localConst(property, sourceCode);
   return local && staticKeyValue(local.init);
 }
@@ -257,47 +479,79 @@ export interface GlobalPath {
   readonly isAlias?: boolean;
 }
 
-/** The paths of `const` initializers, so that a chain of aliases is followed once. */
-const constantPaths = new WeakMap<Node, GlobalPath | null>();
+/** One step from an expression toward a global: the expression behind it, and what is read there. */
+interface PathStep {
+  readonly source: Node;
+  readonly member?: { readonly name: string; readonly read: Node };
+  /** The `const` that the step goes through. */
+  readonly variable?: Scope.Variable;
+}
 
-function getConstantPath(init: Node, sourceCode: SourceCode): GlobalPath | null {
-  const links: Node[] = [];
-  let end = init;
-  while (!constantPaths.has(end)) {
-    links.push(end);
-    const target = getConstantValue(end, sourceCode);
-    if (!target) break;
-    end = target.init;
+function memberStep(property: Node, computed: boolean, read: Node, sourceCode: SourceCode) {
+  const name = getStaticPropertyName(property, computed, sourceCode);
+  return name === null ? null : { name, read };
+}
+
+function nextStep(node: Node, sourceCode: SourceCode): PathStep | null {
+  if (node.type === "MemberExpression") {
+    const member = memberStep(node.property, node.computed, node, sourceCode);
+    return member && { source: unwrap(node.object), member };
   }
-  const known = constantPaths.get(end);
-  const path = known === undefined ? getGlobalPath(end, sourceCode) : known;
-  for (const link of links) constantPaths.set(link, path);
-  return path && { ...path, isAlias: true };
+  if (node.type !== "Identifier") return null;
+  const definition = constantDefinition(node, bindingOf(node, sourceCode));
+  if (!definition) return null;
+  const { id, variable } = definition;
+  const source = unwrap(definition.init);
+  if (id.type === "Identifier") return { source, variable };
+  if (id.type !== "ObjectPattern") return null;
+  const [name] = variable.identifiers;
+  const property = id.properties.find((entry) => "value" in entry && entry.value === name);
+  if (property?.type !== "Property") return null;
+  const member = memberStep(property.key, property.computed, property, sourceCode);
+  return member && { source, member, variable };
+}
+
+function globalAt(node: Node, sourceCode: SourceCode): GlobalPath | null {
+  if (node.type !== "Identifier" || isShadowed(bindingOf(node, sourceCode))) return null;
+  return { names: [node.name], reads: [node] };
+}
+
+const constantPaths = new WeakMap<Scope.Variable, GlobalPath | null>();
+
+function followPath(first: PathStep, sourceCode: SourceCode): GlobalPath | null {
+  const steps = [first];
+  let known: GlobalPath | null | undefined;
+  let step = nextStep(first.source, sourceCode);
+  while (step) {
+    known = step.variable && constantPaths.get(step.variable);
+    if (known !== undefined) break;
+    steps.push(step);
+    step = nextStep(step.source, sourceCode);
+  }
+  if (known === undefined) known = globalAt(steps[steps.length - 1].source, sourceCode);
+  if (!known) {
+    for (const { variable } of steps) if (variable) constantPaths.set(variable, null);
+    return null;
+  }
+  let { isAlias } = known;
+  const [names, reads] = [[...known.names], [...known.reads]];
+  for (const { member, variable } of steps.reverse()) {
+    if (member) {
+      // `window.URL` and `self.window.URL` are the global `URL`.
+      if (names.length === 1 && GLOBAL_OBJECT_NAMES.has(names[0])) names.pop();
+      names.push(member.name);
+      reads.push(member.read);
+    }
+    if (!variable) continue;
+    isAlias = true;
+    constantPaths.set(variable, { names: [...names], reads: [...reads], isAlias });
+  }
+  return { names, reads, isAlias };
 }
 
 /** Follows members, `const` aliases and `const` patterns from an expression to a platform global. */
 export function getGlobalPath(node: Node, sourceCode: SourceCode): GlobalPath | null {
-  const reference = unwrap(node);
-  if (reference.type === "MemberExpression") {
-    const name = getStaticMemberName(reference, sourceCode);
-    return name === null ? null : extendPath(reference.object, name, reference, sourceCode);
-  }
-  if (reference.type !== "Identifier") return null;
-  const binding = resolveName(reference, sourceCode);
-  if (!binding) return null;
-  const definition = constantDefinition(reference, binding);
-  if (definition?.id.type === "Identifier") return getConstantPath(definition.init, sourceCode);
-  if (definition?.id.type === "ObjectPattern") {
-    const [name] = definition.variable.identifiers;
-    const property = definition.id.properties.find(
-      (entry) => "value" in entry && entry.value === name,
-    );
-    if (property?.type !== "Property") return null;
-    const path = getPatternPath(property, definition.init, sourceCode);
-    return path && { ...path, isAlias: true };
-  }
-  if (!isUnshadowed(binding)) return null;
-  return { names: [reference.name], reads: [reference] };
+  return followPath({ source: unwrap(node) }, sourceCode);
 }
 
 /** The path that a property of an object pattern reads from its source. */
@@ -306,18 +560,8 @@ export function getPatternPath(
   source: Node,
   sourceCode: SourceCode,
 ): GlobalPath | null {
-  const name = getStaticPropertyName(property.key, property.computed, sourceCode);
-  return name === null ? null : extendPath(source, name, property, sourceCode);
-}
-
-function extendPath(object: Node, name: string, read: Node, sourceCode: SourceCode) {
-  const path = getGlobalPath(object, sourceCode);
-  if (!path) return null;
-  // `window.URL` and `self.window.URL` are the global `URL`.
-  const [root] = path.names;
-  const isOfGlobalObject = path.names.length === 1 && GLOBAL_OBJECT_NAMES.has(root);
-  const names = isOfGlobalObject ? [name] : [...path.names, name];
-  return { ...path, names, reads: [...path.reads, read] };
+  const member = memberStep(property.key, property.computed, property, sourceCode);
+  return member && followPath({ source: unwrap(source), member }, sourceCode);
 }
 
 /** Whether an expression names a platform global directly. */
@@ -326,8 +570,30 @@ export function isGlobalBaseNotShadowed(
   node: Node,
   baseName: string,
 ): boolean {
-  const path = getGlobalPath(node, context.sourceCode);
-  return !!path && !path.isAlias && path.names.length === 1 && path.names[0] === baseName;
+  const { sourceCode } = context;
+  if (getCalleeName(node, sourceCode) !== baseName) return false;
+  const path = getGlobalPath(node, sourceCode);
+  return !!path && !path.isAlias && path.names.length === 1;
+}
+
+const undeclaredNames = new WeakMap<Scope.Scope, ReadonlySet<string>>();
+
+export function usesGlobal(sourceCode: SourceCode, name: string): boolean {
+  const scope = sourceCode.scopeManager.globalScope;
+  if (!scope) return false;
+  const variable = scope.set.get(name);
+  if (variable?.defs.length === 0 && variable.references.length > 0) return true;
+  let names = undeclaredNames.get(scope);
+  if (!names) {
+    names = new Set(scope.through.map(({ identifier }) => identifier.name));
+    undeclaredNames.set(scope, names);
+  }
+  return names.has(name);
+}
+
+/** Whether some expression of the file can be the global, by its name or as in `window.name`. */
+export function mayReadGlobal(sourceCode: SourceCode, name: string): boolean {
+  return [name, ...GLOBAL_OBJECT_NAMES].some((it) => usesGlobal(sourceCode, it));
 }
 
 export function getMemberPropertyNode(node: Node): Node | null {

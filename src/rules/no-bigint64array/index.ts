@@ -1,6 +1,6 @@
 import type { Rule } from "eslint";
 import type { Node } from "estree";
-import { isGlobalBaseNotShadowed } from "../../util/ast";
+import { getCalleeName, isGlobalBaseNotShadowed, mayReadGlobal } from "../../util/ast";
 
 // TODO(improve-detection)
 // - Detect aliasing: const C = BigInt64Array; new C(); (needs reference tracking)
@@ -17,39 +17,21 @@ const rule: Rule.RuleModule = {
     schema: [],
   },
   create(context) {
-    function report(node: Node, name: string) {
+    const names = ["BigInt64Array", "BigUint64Array"].filter((name) =>
+      mayReadGlobal(context.sourceCode, name),
+    );
+    if (names.length === 0) return {};
+
+    function check(node: Node) {
+      const name = getCalleeName(node, context.sourceCode);
+      if (name === null || !names.includes(name)) return;
+      if (!isGlobalBaseNotShadowed(context, node, name)) return;
       context.report({ node, messageId: "forbidden", data: { name } });
     }
-
-    function resolveBigIntArrayBase(node: Node): string | null {
-      if (isGlobalBaseNotShadowed(context, node, "BigInt64Array")) {
-        return "BigInt64Array";
-      }
-      if (isGlobalBaseNotShadowed(context, node, "BigUint64Array")) {
-        return "BigUint64Array";
-      }
-      return null;
-    }
-
     return {
-      NewExpression(node) {
-        const name = resolveBigIntArrayBase(node.callee);
-        if (name) {
-          report(node.callee, name);
-        }
-      },
-      CallExpression(node) {
-        const name = resolveBigIntArrayBase(node.callee);
-        if (name) {
-          report(node.callee, name);
-        }
-      },
-      MemberExpression(node) {
-        const name = resolveBigIntArrayBase(node.object);
-        if (name) {
-          report(node.object, name);
-        }
-      },
+      NewExpression: ({ callee }) => check(callee),
+      CallExpression: ({ callee }) => check(callee),
+      MemberExpression: ({ object }) => check(object),
     };
   },
 };

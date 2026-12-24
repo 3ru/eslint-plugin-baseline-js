@@ -22,10 +22,9 @@ const runtimeInterfaces: ReadonlyMap<string, string> = new Map([
   ["ReadonlyMap", "Map"],
 ]);
 
-// `ts.SymbolFlags.Method` and `ts.SymbolFlags.Optional`. The plugin has no
-// TypeScript to import at run time.
-const method = 1 << 13;
-const optional = 1 << 24;
+// The plugin has no TypeScript to import at run time. The types check the values.
+const method: ts.SymbolFlags.Method = 8192;
+const optional: ts.SymbolFlags.Optional = 16777216;
 
 /** The interface that a value has at run time, for the name of a declared one. */
 export function runtimeName(name: string): string {

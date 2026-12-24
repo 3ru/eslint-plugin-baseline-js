@@ -81,8 +81,8 @@ interface NativeMember {
 // data lists under `Iterator` exist only on an `IteratorObject`.
 const nativeInstanceTypes: ReadonlyMap<string, string> = new Map([["Iterator", "IteratorObject"]]);
 
-// `ts.TypeFlags.Any`. The plugin has no TypeScript to import at run time.
-const any = 1;
+// The plugin has no TypeScript to import at run time. The type checks the value.
+const any: ts.TypeFlags.Any = 1;
 
 /** The answers for a file that is linted without type information. */
 export const noTypes: PlatformTypes = {

@@ -1,11 +1,6 @@
-import type { Rule, Scope } from "eslint";
+import type { Rule } from "eslint";
 import type { Node } from "estree";
-import {
-  getStaticMemberName,
-  isGlobalBaseNotShadowed,
-  isWithScopeActive,
-  unwrap,
-} from "../../util/ast";
+import { bindingOf, getStaticMemberName, isGlobalBaseNotShadowed, unwrap } from "../../util/ast";
 
 const rule: Rule.RuleModule = {
   meta: {
@@ -35,31 +30,22 @@ const rule: Rule.RuleModule = {
           return false;
       }
 
-      let scope: Scope.Scope | null = context.sourceCode.getScope(receiver);
-      while (scope) {
-        if (isWithScopeActive(context.sourceCode, scope, receiver)) return false;
-        const variable = scope.set.get(receiver.name);
-        if (variable) {
-          if (
-            variable.defs.length !== 1 ||
-            variable.references.some((reference) => reference.isWrite() && !reference.init)
-          ) {
-            return false;
-          }
-          const definition = variable.defs[0];
-          if (definition.type === "FunctionName") return true;
-          if (definition.type !== "Variable" || definition.node.id.type !== "Identifier") {
-            return false;
-          }
-          const initializer = definition.node.init;
-          return (
-            initializer?.type === "FunctionExpression" ||
-            initializer?.type === "ArrowFunctionExpression"
-          );
-        }
-        scope = scope.upper;
-      }
-      return false;
+      const { variable, holder } = bindingOf(receiver, context.sourceCode);
+      if (
+        !variable ||
+        holder === "object" ||
+        variable.defs.length !== 1 ||
+        variable.references.some((reference) => reference.isWrite() && !reference.init)
+      )
+        return false;
+      const [definition] = variable.defs;
+      if (definition.type === "FunctionName") return true;
+      if (definition.type !== "Variable" || definition.node.id.type !== "Identifier") return false;
+      const initializer = definition.node.init;
+      return (
+        initializer?.type === "FunctionExpression" ||
+        initializer?.type === "ArrowFunctionExpression"
+      );
     }
     return {
       MemberExpression(node) {

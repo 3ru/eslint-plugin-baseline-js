@@ -3,12 +3,14 @@ import type {
   ForInStatement,
   ForOfStatement,
   ForStatement,
+  Identifier,
   Node,
   SwitchStatement,
   TryStatement,
   WhileStatement,
+  WithStatement,
 } from "estree";
-import { isTypeSyntax } from "../../../util/ast";
+import { bindingOf, isTypeSyntax } from "../../../util/ast";
 import type { JumpTarget } from "./frames";
 import type { Gap } from "./gaps";
 import { maxElements, maxRounds } from "./limits";
@@ -205,16 +207,27 @@ export class Statements {
       case "TryStatement":
         return this.runTry(node);
       case "WithStatement":
-        // Any name in the body can be a member of the object.
-        this.machine.giveUp(node);
-        this.machine.heap.forget("now");
-        return true;
+        return this.runWith(node);
       default:
         if (isTypeSyntax(node) || isAmbient(node)) return true;
         if (/Statement$|Declaration$|Block$/.test(node.type)) expressions.evaluateChildren(node);
         else expressions.evaluate(node);
         return true;
     }
+  }
+
+  /** Runs the body only if every name in it surely means what it means outside. */
+  private runWith(node: WithStatement): boolean {
+    const { expressions, heap, realm, sourceCode, state } = this.machine;
+    if (!expressions.evaluate(node.object).every(realm.isPresent)) state.noteRisk();
+    const names = sourceCode.scopeManager.acquire(node)?.through;
+    const isCertain = names?.every(
+      ({ identifier }) => bindingOf(identifier as Identifier, sourceCode).holder === "scopes",
+    );
+    if (isCertain) return this.runPart(node.body);
+    this.machine.giveUp(node.body);
+    heap.forget("now");
+    return true;
   }
 
   // Jumps

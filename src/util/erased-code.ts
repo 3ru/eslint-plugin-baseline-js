@@ -25,6 +25,7 @@ interface TypeScriptNode {
 /** Includes `.d.css.ts`, the declarations of a file in another language. */
 const DECLARATION_FILE = /\.d(?:\.[cm]?ts|\.[^/\\]+\.ts)$/;
 const JAVASCRIPT_FILE = /\.[cm]?jsx?$/;
+const TYPESCRIPT_FILE = /\.[cm]?tsx?$/;
 
 const MODULE_STATEMENTS: ReadonlySet<string> = new Set([
   "ExportAllDeclaration",
@@ -43,14 +44,14 @@ function isModuleStatement(node: TypeScriptNode): node is ModuleStatement {
   return MODULE_STATEMENTS.has(node.type);
 }
 
-function isOverloadSignature({ value }: TypeScriptNode): boolean {
-  return (value as TypeScriptNode | undefined)?.type === "TSEmptyBodyFunctionExpression";
-}
-
 /** TypeScript removes a declared or abstract field and still calls its legacy decorators. */
 function erases(node: TypeScriptNode, child: TypeScriptNode | undefined): boolean {
   if (child?.type === "Decorator") return false;
-  return node.declare === true || isTypeSyntax(node) || isOverloadSignature(node);
+  // TypeScript writes the value of a `const enum` where the code reads it.
+  if (node.declare === true || node.const === true || isTypeSyntax(node)) return true;
+  // The value of an overload signature.
+  const value = node.value as TypeScriptNode | null | undefined;
+  return value?.type === "TSEmptyBodyFunctionExpression";
 }
 
 function isErasedDeclaration(declaration: TypeScriptNode): boolean {
@@ -108,7 +109,20 @@ export function createErasedCheck({ filename, sourceCode }: Rule.RuleContext) {
     if (statement.importKind === "type") return true;
     if (statement.importKind === undefined || JAVASCRIPT_FILE.test(filename)) return false;
     const importsNames = sourceCode.getTokenBefore(statement.source)?.value === "from";
-    return importsNames && !isUsed(statement);
+    if (!importsNames || isUsed(statement)) return false;
+    return (
+      TYPESCRIPT_FILE.test(filename) ||
+      !sourceCode.getDeclaredVariables(statement).some(mayServeTemplate)
+    );
+  }
+
+  /** A parser of components shows the template's use of a name at the import, or not at all. */
+  function mayServeTemplate({ defs, identifiers, references }: Scope.Variable): boolean {
+    if (defs.some(({ node }) => (node as TypeScriptNode).importKind === "type")) return false;
+    return (
+      references.length === 0 ||
+      references.some(({ identifier }) => identifiers.some((name) => name === identifier))
+    );
   }
 
   function namesOnlyTypes(name: TypeScriptNode): boolean {
@@ -123,23 +137,34 @@ export function createErasedCheck({ filename, sourceCode }: Rule.RuleContext) {
     if (statement.exportKind === "type") return true;
     if (statement.type === "ExportAllDeclaration") return false;
     const { source, specifiers } = statement;
-    if (specifiers.length === 0) return Boolean(source);
+    if (specifiers.length === 0) return Boolean(source) && !JAVASCRIPT_FILE.test(filename);
     return specifiers.every(
       (specifier: ExportSpecifier & Pick<TypeScriptNode, "exportKind">) =>
         specifier.exportKind === "type" || (!source && namesOnlyTypes(specifier.local)),
     );
   }
 
+  /** Whether the code around a node erases it, so that reports in one place ask once. */
+  const surroundings = new Map<TypeScriptNode, boolean>();
+
   return function isErased(node: Node): boolean {
+    const passed: TypeScriptNode[] = [];
+    let erased: boolean | undefined;
     let child: TypeScriptNode | undefined;
     let current: TypeScriptNode | null | undefined = node;
-    for (; current; child = current, current = current.parent) {
-      if (erases(current, child)) return true;
+    while (current && erased === undefined) {
+      if (erases(current, child)) erased = true;
       // A declaration means the same with and without `export`.
-      if (isModuleStatement(current) && !(child && child === current.declaration)) {
-        return isErasedStatement(current);
+      else if (isModuleStatement(current) && !(child && child === current.declaration))
+        erased = isErasedStatement(current);
+      else {
+        erased = surroundings.get(current);
+        passed.push(current);
+        child = current;
+        current = current.parent;
       }
     }
-    return false;
+    for (const place of passed) surroundings.set(place, erased ?? false);
+    return erased ?? false;
   };
 }

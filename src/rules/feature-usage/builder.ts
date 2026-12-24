@@ -163,11 +163,10 @@ export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Ru
   const ownEvents = createOwnEvents(resolver.index, names, resolver);
   const canSupply = createOwnMembers(resolver.index, names, resolver);
 
-  /** The last name that a callee stands for, through `const` aliases if its own is not listed. */
-  function calleeName(callee: Node, listed: ReadonlyMap<string, unknown>): string | null {
+  /** The last name of the member or the global that a callee stands for, also through a `const`. */
+  function calleeName(callee: Node): string | null {
     const node = unwrap(callee);
     if (node.type !== "Identifier") return getStaticMemberName(node, sourceCode);
-    if (listed.has(node.name)) return node.name;
     return getGlobalPath(node, sourceCode)?.names.slice(-1)[0] ?? null;
   }
 
@@ -246,11 +245,14 @@ export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Ru
     return isGlobalBaseNotShadowed(context, node, node.name);
   }
 
-  function reportTypedMembers(site: MemberSite, name: string | null) {
-    const { node, key, computed, receiver } = site;
-    if (name !== null) {
-      if (!typedNames.has(name)) return;
-    } else if (!computed || !canNameMember(key as Expression, sourceCode)) return;
+  /** Whether the types can lead to a listed member. A key without a name may be a symbol. */
+  function mayBeTyped(name: string | null, key: Node, computed: boolean): boolean {
+    if (name !== null) return typedNames.has(name);
+    return typed.size > 0 && computed && canNameMember(key as Expression, sourceCode);
+  }
+
+  function reportTypedMembers(site: MemberSite) {
+    const { node, key, receiver } = site;
     if (isNamespace(receiver)) return;
     const { descriptors, isOneOfSeveral } = resolver.selectMembers(site);
     for (const descriptor of descriptors) {
@@ -263,7 +265,7 @@ export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Ru
   const listeners: Rule.RuleListener = {};
   if (calls.size > 0 || events.size > 0) {
     listeners.CallExpression = (node) => {
-      const name = calleeName(node.callee, calls);
+      const name = calleeName(node.callee);
       if (name === null) return;
       if (name === "addEventListener") {
         const found = matchEventListener(sourceCode, receivers, ownEvents, canSupply, node, events);
@@ -274,12 +276,12 @@ export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Ru
   }
   if (constructions.size > 0) {
     listeners.NewExpression = (node) => {
-      const name = calleeName(node.callee, constructions);
+      const name = calleeName(node.callee);
       if (name !== null) reportMatches(node, constructions.get(name), matchConstruction);
     };
     const checkSuperclass = ({ superClass }: Class) => {
       if (!superClass) return;
-      const name = calleeName(superClass, constructions);
+      const name = calleeName(superClass);
       if (name !== null) reportMatches(superClass, constructions.get(name), matchSuperclass);
     };
     listeners.ClassDeclaration = checkSuperclass;
@@ -287,18 +289,19 @@ export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Ru
   }
   if (members.size > 0 || typed.size > 0) {
     listeners.MemberExpression = (node) => {
-      const name = getStaticMemberName(node, sourceCode);
+      const { property, computed } = node;
+      const name = getStaticPropertyName(property, computed, sourceCode);
       if (name !== null) reportMatches(node, members.get(name), matchMember);
-      if (typed.size > 0) reportTypedMembers(siteOf(node), name);
+      if (mayBeTyped(name, property, computed)) reportTypedMembers(siteOf(node));
     };
     listeners.Property = (node: Property & Rule.NodeParentExtension) => {
       const { key, computed, parent } = node;
       if (parent.type !== "ObjectPattern") return;
       const name = getStaticPropertyName(key, computed, sourceCode);
       if (name !== null) reportMatches(node, members.get(name), matchPattern);
-      if (typed.size === 0) return;
+      if (!mayBeTyped(name, key, computed)) return;
       const receiver = getPatternSource(parent) ?? parent;
-      reportTypedMembers({ node, key, computed, receiver }, name);
+      reportTypedMembers({ node, key, computed, receiver });
     };
   }
   return listeners;

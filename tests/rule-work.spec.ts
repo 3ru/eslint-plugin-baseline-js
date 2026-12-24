@@ -120,6 +120,15 @@ const programs: Record<string, (size: number) => string> = {
       size,
       () => `Object.assign(document.createElement("div"), { getHTML: () => "" }).getHTML();`,
     ),
+  "calls in functions inside each other": (size) => {
+    const depth = size / 5;
+    const calls = repeat(10, (index) => `track${index}(depth);`);
+    return `declare const depth: number;
+      ${repeat(10, (index) => `declare function track${index}(value: number): void;`)}
+      ${repeat(depth, () => `(() => { ${calls}`)}
+      ${"})();".repeat(depth)}`;
+  },
+  "members of a member": (size) => `declare const state: any; state${".map".repeat(size)};`,
   "methods of a class": (size) =>
     `export class Registry {
       id = 0;
@@ -320,6 +329,23 @@ describe("work per file", () => {
       expect(rises[2]).toBeLessThanOrEqual(1.25 * Math.max(rises[0], rises[1]));
     }
     expect(found[0].blocks).toBeGreaterThan(empty.blocks);
+  });
+
+  it.each([
+    ["a read of a member that no feature has", "state.itemTotal;", 30],
+    ["a call of a function that the file declares", "track(state);", 25],
+    ["a construction of a class that the file declares", "new Item(state);", 25],
+    ["a string", 'track("text");', 30],
+    ["a regular expression", "track(/text/);", 40],
+  ])("needs few steps for %s", async (_name, line, limit) => {
+    const steps = async (size: number) => {
+      const { blocks } = await measure(`declare const state: { itemTotal: number };
+        declare function track(value: unknown): void;
+        declare class Item { constructor(value: unknown); }
+        ${repeat(size, () => line)}`);
+      return blocks;
+    };
+    expect(((await steps(200)) - (await steps(100))) / 100).toBeLessThanOrEqual(limit);
   });
 
   it.each([

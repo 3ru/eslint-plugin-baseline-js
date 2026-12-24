@@ -1,6 +1,6 @@
 import type { Rule } from "eslint";
 import type { MemberExpression, Node } from "estree";
-import { isGlobalBaseNotShadowed, unwrap } from "../../util/ast";
+import { isGlobalBaseNotShadowed, mayReadGlobal, unwrap } from "../../util/ast";
 
 // TODO(improve-detection)
 // - Detect deeper aliasing: const T = Temporal; T.Now.instant().
@@ -32,6 +32,7 @@ const rule: Rule.RuleModule = {
     schema: [],
   },
   create(context) {
+    if (!mayReadGlobal(context.sourceCode, "Temporal")) return {};
     function report(node: Node) {
       context.report({ node, messageId: "forbidden" });
     }

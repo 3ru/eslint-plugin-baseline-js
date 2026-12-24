@@ -1,3 +1,4 @@
+import typescriptParser from "@typescript-eslint/parser";
 import type { Rule } from "eslint";
 import { RuleTester } from "eslint";
 import { describe, it } from "vitest";
@@ -51,6 +52,53 @@ const t = Temporal.Now.instant();
 </script>`,
           options: [{ available: reportingPolicyFor("temporal") }],
           errors: [{ message: /temporal/i }],
+        },
+      ],
+    });
+  });
+
+  it("keeps an import that only the template of a component uses", () => {
+    const options = [{ available: reportingPolicyFor("css-modules") }];
+    const tester = new RuleTester({
+      languageOptions: { parser: vueParser, parserOptions: { parser: typescriptParser } },
+    });
+    tester.run("baseline-js/use-baseline (vue import)", rule, {
+      valid: [
+        {
+          filename: "sheet.ts",
+          code: 'import sheet from "./sheet.css" with { type: "css" };',
+          languageOptions: { parser: typescriptParser },
+          options,
+        },
+        {
+          filename: "Component.vue",
+          code: `<script lang="ts">
+import sheet, { type Rule } from "./sheet.css" with { type: "css" };
+export type Sheet = typeof sheet;
+</script>
+<template><p></p></template>`,
+          options,
+        },
+      ],
+      invalid: [
+        {
+          filename: "Component.vue",
+          code: `<script setup lang="ts">
+import sheet from "./sheet.css" with { type: "css" };
+</script>
+<template><p>{{ sheet.cssRules.length }}</p></template>`,
+          options,
+          errors: [{ message: /css-modules/ }],
+        },
+        {
+          filename: "Component.vue",
+          code: `<script setup lang="ts">
+import sheet from "./sheet.css" with { type: "css" };
+type Sheet = typeof sheet;
+</script>
+<template><p>{{ sheet.cssRules.length }}</p></template>`,
+          options,
+          errors: [{ message: /css-modules/ }],
         },
       ],
     });
