@@ -147,11 +147,12 @@ A browser event and your own event can have the same name. The rule skips a list
 - **Your own type.** The receiver's type is a class or interface that your project declares. A part that only adds other members, as in `HTMLElement & { timer?: number }`, does not count.
 - **Your own event.** The file can send an event with that name, to any object. It dispatches one, as in `document.dispatchEvent(new CustomEvent("freeze"))`, or it uses the name as a string for something else than a listener or a comparison, as in `emit("freeze")`. A file that can make an event whose name the rule cannot read, as in `new CustomEvent(name)`, can send all names.
 - **Your own method.** The file can give an object its own `addEventListener`. It assigns or defines one on any object, or it sets members that the rule cannot read, as in `Object.assign(document.body, mixin)` or `target[key] = value`. Members that the rule cannot read count only if the object can be a browser object. Without type information, that is every object that the file does not create itself.
+- **Your own object.** The file makes the receiver, as in `Object.assign({}, mixin) as HTMLElement`, or it replaces the lookup that gives it, as in `document.createElement = makeFake`.
 - **A custom element.** The file uses `customElements`, or gives a method such as `createElement` or `querySelector` the name of a custom element or a name that the rule cannot read. The receiver's type is `Element`, `HTMLElement`, or the type that the file gives to such a request, as in `document.querySelector("my-dialog") as HTMLDialogElement`.
 
-The second and third cases also apply to handler properties such as `onfreeze`. An assignment to a handler property registers the handler, so it does not count as your own method.
+The second, third and fourth cases also apply to handler properties such as `onfreeze`. An assignment to a handler property registers the handler, so it does not count as your own method.
 
-The rule looks at one file at a time. It still reports a listener for your own event if only another file sends it, or if your file hands over the name as a property key, as in `emitAll({ freeze: true })`, or in parts, as in `emit("free" + "ze")`. It also does not know which custom elements another file returns.
+The rule looks at one file at a time. It still reports a listener for your own event if only another file sends it, or if your file hands over the name as a property key, as in `emitAll({ freeze: true })`, or in parts, as in `emit("free" + "ze")`. The same is true if your file picks the constructor of the event by a name that the rule cannot read, as in `send(new window[kind](name))`. It also does not know which custom elements another file returns.
 
 A file that uses `self` or `globalThis` can run in a worker. There, the rule checks only the events that no other kind of global scope has.
 

@@ -57,8 +57,11 @@ export interface MemberResolver {
    * differently from the interface that they extend.
    */
   interfacesOf(member: MemberExpression): readonly (readonly string[])[];
-  /** Whether the type of an expression allows a member. Without a type, any object can have it. */
-  mayHave(expression: Node, prop: string): boolean;
+  /**
+   * Whether the type of an expression allows a member, or a map of descriptors can define it. Without
+   * a type, any object can have it.
+   */
+  mayHave(expression: Node, prop: string, values?: "descriptors"): boolean;
   /** The nearest interface of the library for each type of an expression, and of a list's items. */
   nearestInterfaces(expression: Node): readonly string[];
   /** Whether the program replaced what one of the places reads. */
@@ -200,7 +203,7 @@ export function createMemberResolver(
       const holders = holdersAt(member, member.object, branches, { prop });
       return holders.map((branch) => types.interfacesOf(branch, prop));
     },
-    mayHave: (expression, prop) => types.mayHave(types.typeAt(expression), prop),
+    mayHave: (expression, prop, values) => types.mayHave(types.typeAt(expression), prop, values),
     nearestInterfaces: (expression) =>
       receiverBranches(expression)
         .flatMap((type) => [type, ...types.branches(type.getNumberIndexType())])

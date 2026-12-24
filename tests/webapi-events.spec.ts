@@ -482,6 +482,26 @@ describe("events on global objects without type information", () => {
       "Object.assign({}, ...mixins);",
     ],
     [
+      "copies members with a function that a variable or a pattern holds",
+      "var { assign } = Object; assign(document.body, mixin);",
+      "var { assign } = lodash; assign(document.body, mixin);",
+    ],
+    [
+      "copies members with a pattern in a parameter",
+      "const extend = (target, { assign } = Object) => assign(target, mixin);",
+      "const extend = (target, { assign } = lodash) => assign(target, mixin);",
+    ],
+    [
+      "copies members with `Object` behind another name",
+      "var $Object = Object; $Object.assign(document.body, mixin);",
+      "var $Object = lodash; $Object.assign(document.body, mixin); value instanceof Object;",
+    ],
+    [
+      "passes `Object` on",
+      "((O) => O.assign(document.body, mixin))(Object);",
+      "((O) => O.assign(document.body, mixin))(lodash); Object.keys(mixin);",
+    ],
+    [
       "passes on a function that copies members",
       "mixins.reduce(Object.assign, document.body);",
       "mixins.reduce(Array.of, document.body);",
@@ -495,6 +515,11 @@ describe("events on global objects without type information", () => {
       "answers for an object with a proxy",
       "const body = new Proxy(document.body, { get: () => wrap });",
       "const options = new Proxy({}, { set: () => false }); app.start(new app.Proxy(options));",
+    ],
+    [
+      "takes `Proxy` out of the window",
+      "let { Proxy: Mirror } = window; new Mirror(document.body, traps);",
+      "let { Proxy: Mirror } = app; new Mirror(document.body, traps);",
     ],
     [
       "makes a proxy that it can revoke",

@@ -1,7 +1,7 @@
 import type { SourceCode } from "eslint";
 import type { CallExpression, Node } from "estree";
 import webApiDescriptors from "../../../baseline/data/descriptors.api";
-import type { Descriptor, EventDescriptor } from "../../../baseline/types";
+import type { EventDescriptor } from "../../../baseline/types";
 import { getStaticPropertyName, getValueSource, unwrap } from "../../../util/ast";
 import type { PlatformReceivers } from "../platform-receivers";
 import type { OwnEvents } from "./own-events";
@@ -16,15 +16,19 @@ for (const descriptor of webApiDescriptors) {
   else interfacesByType.set(descriptor.type, new Set([descriptor.iface]));
 }
 
-/** Whether a member is a handler property that code of the program can explain. */
+/** Whether a match is a handler property that code of the program can explain. */
 export function isOwnHandler(
-  descriptor: Descriptor,
+  { descriptor, reference }: DescriptorMatch,
   ownEvents: OwnEvents,
-  { canSupply }: OwnMembers,
+  { canSupply, isOwnObject }: OwnMembers,
 ): boolean {
   if (descriptor.kind !== "instanceMember" || !descriptor.prop.startsWith("on")) return false;
   const type = descriptor.prop.slice(2);
-  return interfacesByType.has(type) && (canSupply(descriptor.prop) || ownEvents.canSend(type));
+  if (!interfacesByType.has(type)) return false;
+  const receiver = receiverOf(reference);
+  return (
+    canSupply(descriptor.prop) || ownEvents.canSend(type) || (!!receiver && isOwnObject(receiver))
+  );
 }
 
 function isEmpty(node: Node): boolean {
@@ -39,7 +43,7 @@ export function matchEventListener(
   sourceCode: SourceCode,
   receivers: PlatformReceivers,
   ownEvents: OwnEvents,
-  { canSupply }: OwnMembers,
+  { canSupply, isOwnObject }: OwnMembers,
   node: CallExpression,
   events: ReadonlyMap<string, readonly EventDescriptor[]>,
 ): readonly DescriptorMatch[] {
@@ -54,7 +58,8 @@ export function matchEventListener(
 
   const callee = unwrap(node.callee);
   const receiver = receiverOf(callee);
-  if (receiver && isEmpty(getValueSource(receiver, sourceCode))) return [];
+  if (receiver && (isEmpty(getValueSource(receiver, sourceCode)) || isOwnObject(receiver)))
+    return [];
   const isCustom = !!receiver && ownEvents.mayBeCustomElement(receiver);
   const heardOn = (isCustom ? [] : receivers.interfacesOf(callee)).map((lineage) =>
     lineage.find((iface) => interfaces.has(iface)),

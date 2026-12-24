@@ -71,8 +71,11 @@ export interface PlatformTypes {
    * Without a member, any part that the program declares counts.
    */
   interfacesOf(branch: ts.Type, prop?: string): readonly string[];
-  /** Whether a value of a type can have a member. A type that names no member says nothing. */
-  mayHave(type: ts.Type | undefined, prop: string): boolean;
+  /**
+   * Whether a value of a type can have a member, or a map of descriptors can define it. A type that
+   * names no member says nothing.
+   */
+  mayHave(type: ts.Type | undefined, prop: string, values?: "descriptors"): boolean;
 }
 
 type Chain = readonly (ts.Symbol | undefined)[];
@@ -426,12 +429,16 @@ export function createPlatformTypes(services: TypedParserServices, ast: Node): P
       );
       return isProgramType ? [] : [...libraryAncestry(branch).values()].map(interfaceName);
     },
-    mayHave: (type, prop) =>
+    mayHave: (type, prop, values) =>
       !type ||
       branches(type).some((branch) => {
         if (propertyOf(branch, prop) || isOpen(branch)) return true;
         const value = branch.getStringIndexType();
-        return !!value && branches(value).some((it) => isOpen(it) || !!propertyOf(it, "call"));
+        const needed = values ? ["get", "value"] : ["call"];
+        return (
+          !!value &&
+          branches(value).some((it) => isOpen(it) || needed.some((name) => propertyOf(it, name)))
+        );
       }),
   };
 }

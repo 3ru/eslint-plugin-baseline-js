@@ -23,7 +23,6 @@ import type {
   TypedDescriptor,
 } from "../../baseline/types";
 import {
-  accessOf,
   getGlobalPath,
   getStaticMemberName,
   getStaticPropertyName,
@@ -266,7 +265,7 @@ export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Ru
     // The rule for `Temporal` reports where the code reads it, if nothing can replace it.
     if (path?.names[0] === "Temporal" && !isSpelledOut(path)) return;
     if (isCalledLater(match)) return;
-    if (isOwnHandler(match.descriptor, ownEvents, ownMembers)) return;
+    if (isOwnHandler(match, ownEvents, ownMembers)) return;
     opt.onMatch({ ...match, isAlias: !!path?.isAlias });
   }
 

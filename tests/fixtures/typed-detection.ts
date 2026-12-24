@@ -579,6 +579,65 @@ export const examples: Example[] = [
   [
     "silent",
     "scrollend",
+    "declare const stubs: PropertyDescriptorMap; Object.defineProperties(document.body, stubs); document.body.addEventListener('scrollend', () => {});",
+  ],
+  [
+    "silent",
+    "scrollend",
+    "declare const stubs: Record<string, () => void>; Object.defineProperties(window, Object.getOwnPropertyDescriptors(stubs)); document.body.addEventListener('scrollend', () => {});",
+  ],
+  [
+    "report",
+    "scrollend",
+    "declare const stubs: PropertyDescriptorMap; Object.defineProperties({}, stubs); document.body.addEventListener('scrollend', () => {});",
+    "'scrollend'",
+  ],
+  [
+    "silent",
+    "scrollend",
+    "declare const mixin: Partial<HTMLElement>; const el = Object.assign({}, mixin) as HTMLElement; el.addEventListener('scrollend', () => {});",
+  ],
+  [
+    "silent",
+    "scrollend",
+    "declare const mixin: Partial<HTMLElement>; const el: HTMLElement = Object.assign(Object.create(HTMLElement.prototype), mixin); el.addEventListener('scrollend', () => {});",
+  ],
+  [
+    "silent",
+    "scrollend",
+    "const el: HTMLElement = Object.create(HTMLElement.prototype); el.onscrollend = () => {}; el.addEventListener('scrollend', () => {});",
+  ],
+  [
+    "report",
+    "scrollend",
+    "declare const page: { id: string }; const el: HTMLElement = Object.assign(document.body, page); el.addEventListener('scrollend', () => {});",
+    "'scrollend'",
+  ],
+  [
+    "silent",
+    "scrollend",
+    "declare const make: () => HTMLElement; document.createElement = make; document.createElement('div').addEventListener('scrollend', () => {});",
+  ],
+  [
+    "silent",
+    "scrollend",
+    "declare const make: () => HTMLElement; Object.defineProperty(Document.prototype, 'body', { get: make }); document.body.addEventListener('scrollend', () => {});",
+  ],
+  [
+    "report",
+    "scrollend",
+    "declare const make: () => HTMLElement; const tools = { createElement: make }; tools.createElement(); document.createElement('div').addEventListener('scrollend', () => {});",
+    "'scrollend'",
+  ],
+  [
+    "report",
+    "scrollend",
+    "declare const request: { body: string }; request.body = 'a'; document.body.addEventListener('scrollend', () => {});",
+    "'scrollend'",
+  ],
+  [
+    "silent",
+    "scrollend",
     "class Scroller extends EventTarget {} new Scroller().addEventListener('scrollend', () => {});",
   ],
   [

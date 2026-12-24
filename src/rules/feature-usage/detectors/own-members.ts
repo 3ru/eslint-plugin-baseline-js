@@ -1,10 +1,18 @@
+import type { Rule } from "eslint";
 import type { Node, Property } from "estree";
-import { GLOBAL_OBJECT_NAMES, getGlobalPath, getValueSource, unwrap } from "../../../util/ast";
+import {
+  GLOBAL_OBJECT_NAMES,
+  getGlobalPath,
+  getPatternPath,
+  getValueSource,
+  unwrap,
+} from "../../../util/ast";
 import { enclosingFunction } from "../evaluation/syntax";
 import { memoize, once } from "../memoize";
 import { type Child, isTarget, type SourceIndex, wrapped } from "../source-index";
 import type { MemberResolver } from "../typed-members";
 import { callAt, type OwnNames } from "./own-names";
+import { getPatternSource } from "./safe-core";
 
 /** What the statements of the file can do to a member. An unclear case counts. */
 export interface OwnMembers {
@@ -12,6 +20,8 @@ export interface OwnMembers {
   canSupply(name: string): boolean;
   /** Whether a statement can change a global such as `Temporal`, or a member of one. */
   canReplace(path: readonly string[]): boolean;
+  /** Whether the file makes an object itself, or can change the lookup that gives it. */
+  isOwnObject(expression: Node): boolean;
 }
 
 /** A statement that gives an object members with names that the file does not spell. */
@@ -30,12 +40,20 @@ interface Supply {
  * is the key, or all the others are objects that have the members.
  */
 const suppliers = [
-  { method: "assign", takesKey: false, runsSetter: true },
-  { method: "defineProperties", takesKey: false, runsSetter: false },
-  { method: "defineProperty", takesKey: true, runsSetter: false },
-  { method: "set", takesKey: true, runsSetter: true },
-  { method: "setPrototypeOf", takesKey: false, runsSetter: false },
+  { method: "assign", owners: ["Object"], takesKey: false, runsSetter: true },
+  { method: "defineProperties", owners: ["Object"], takesKey: false, runsSetter: false },
+  { method: "defineProperty", owners: ["Object", "Reflect"], takesKey: true, runsSetter: false },
+  { method: "set", owners: ["Reflect"], takesKey: true, runsSetter: true },
+  { method: "setPrototypeOf", owners: ["Object", "Reflect"], takesKey: false, runsSetter: false },
 ] as const;
+
+/** The expression that a pattern takes apart, or can take apart as the default of a parameter. */
+function sourceOf(pattern: Child): Node | undefined {
+  const { parent } = pattern;
+  return parent.type === "AssignmentPattern"
+    ? parent.right
+    : getPatternSource(pattern as Rule.Node);
+}
 
 /** The names that lead to the global object, or to the one of another window. */
 const windowNames: ReadonlySet<string> = new Set([
@@ -49,7 +67,14 @@ export function createOwnMembers(
   members: Pick<MemberResolver, "mayHave">,
 ): OwnMembers {
   const { sourceCode } = index;
-  const pathOf = (node: Node) => getGlobalPath(node, sourceCode)?.names ?? [];
+
+  function pathOf(node: Node): readonly string[] {
+    const source = node.type === "Property" && sourceOf((node as Child).parent);
+    const path = source
+      ? getPatternPath(node as Property, source, sourceCode)
+      : getGlobalPath(node, sourceCode);
+    return path?.names ?? [];
+  }
 
   function hasKey(property: Property, name: string): boolean {
     const key = index.keyOf(property);
@@ -58,30 +83,44 @@ export function createOwnMembers(
   }
 
   /** Whether an object that another one gets its members from can have one of a name. */
-  function canHold(source: Node, name: string): boolean {
+  function canHold(source: Node, name: string, values?: "descriptors"): boolean {
     const object = unwrap(source);
     if (object.type === "SpreadElement") return true;
-    if (object.type !== "ObjectExpression") return members.mayHave(object, name);
+    if (object.type !== "ObjectExpression") return members.mayHave(object, name, values);
     return object.properties.some((property) =>
-      property.type === "SpreadElement" ? canHold(property.argument, name) : hasKey(property, name),
+      property.type === "SpreadElement"
+        ? canHold(property.argument, name, values)
+        : hasKey(property, name),
+    );
+  }
+
+  /** Whether a use of a function can be the one of `Object` or `Reflect`, whatever holds it. */
+  function belongsTo(use: Child, owners: readonly string[]): boolean {
+    const [owner] = pathOf(use);
+    if (owner) return owners.includes(owner);
+    return (
+      use.type === "MemberExpression" && owners.some((global) => canBeGlobal(use.object, global))
     );
   }
 
   const supplies = once((): readonly Supply[] => [
     ...index.nodesWithin(sourceCode.ast, "[").flatMap(suppliesAt),
-    ...suppliers.flatMap(({ method, takesKey, runsSetter }) =>
+    ...suppliers.flatMap(({ method, owners, takesKey, runsSetter }) =>
       index
         .sitesOf(method)
         .flatMap(usesOf)
-        .filter((use) => /^(?:Object|Reflect)$/.test(pathOf(use)[0]))
+        .filter((use) => belongsTo(use, owners))
         .map((use): Supply => {
           const call = callAt(use);
           const [target, ...given] = call?.arguments ?? [];
-          const gives = takesKey ? canBe : canHold;
+          const values = method === "defineProperties" ? "descriptors" : undefined;
           return {
             ...{ target, runsSetter, givesFunctions: true },
-            gives: (name) =>
-              !call || given.slice(0, takesKey ? 1 : undefined).some((it) => gives(it, name)),
+            gives(name) {
+              if (!call) return true;
+              if (takesKey) return given.slice(0, 1).some((key) => canBe(key, name));
+              return given.some((source) => canHold(source, name, values));
+            },
           };
         }),
     ),
@@ -116,10 +155,12 @@ export function createOwnMembers(
 
   /** Whether an expression makes an object. */
   function isMade(object: Node): boolean {
-    return (
-      /^(?:Array|Class|Object|(?:Arrow)?Function)Expression$/.test(object.type) ||
-      (object.type === "CallExpression" && pathOf(object.callee).join(".") === "Object.create")
-    );
+    if (object.type !== "CallExpression")
+      return /^(?:Array|Class|Object|(?:Arrow)?Function)Expression$/.test(object.type);
+    const callee = pathOf(object.callee).join(".");
+    if (callee === "Object.create") return true;
+    const [target] = object.arguments;
+    return callee === "Object.assign" && !!target && isMade(getValueSource(target, sourceCode));
   }
 
   /** Whether an object that gets members can be one of the platform. */
@@ -205,17 +246,38 @@ export function createOwnMembers(
     return isPassedOn(global);
   }
 
-  /** Whether a statement can change what a global has under a name. */
-  function isChanged(global: string | undefined, name: string): boolean {
+  /** Whether a statement gives an object another value under a name. The object must exist. */
+  function isChanged(name: string, canBe: (target: Node) => boolean): boolean {
     return (
-      index.changesOf(name).some((site) => {
-        if (site.type === "MemberExpression")
-          return isTarget(site) && canBeGlobal(site.object, global);
-        return !global && site.type === "Identifier" && isTarget(site);
-      }) ||
-      supplies().some(
-        ({ target, gives }) => (!target || canBeGlobal(target, global)) && gives(name),
-      )
+      index
+        .changesOf(name)
+        .some((site) => site.type === "MemberExpression" && isTarget(site) && canBe(site.object)) ||
+      supplies().some(({ target, gives }) => (!target || canBe(target)) && gives(name))
+    );
+  }
+
+  function canReplace([name, member]: readonly string[]): boolean {
+    return (
+      isDeclared(name) ||
+      index.changesOf(name).some((site) => site.type === "Identifier" && isTarget(site)) ||
+      isChanged(name, (target) => canBeGlobal(target, undefined)) ||
+      (!!member && isChanged(member, (target) => canBeGlobal(target, name)))
+    );
+  }
+
+  /** Whether a statement can change a method that is called, or a member such as `document.body`. */
+  function isOwnLookup(object: Node): boolean {
+    const lookup = object.type === "CallExpression" ? unwrap(object.callee) : object;
+    const [holder, ...names] = pathOf(lookup).slice(-2);
+    if (lookup.type !== "MemberExpression" || (lookup === object && !names.length)) return false;
+    const name = index.keyOf(lookup);
+    return (
+      name !== null &&
+      isChanged(name, (target) => {
+        if (!canTake(target, name)) return false;
+        const isPrototype = pathOf(target).slice(-1)[0] === "prototype";
+        return isPrototype || !names.length || canBeGlobal(target, holder);
+      })
     );
   }
 
@@ -235,7 +297,10 @@ export function createOwnMembers(
         )
       );
     }),
-    canReplace: ([name, member]) =>
-      isDeclared(name) || isChanged(undefined, name) || (!!member && isChanged(name, member)),
+    canReplace,
+    isOwnObject(expression) {
+      const object = getValueSource(expression, sourceCode);
+      return isMade(object) || isOwnLookup(object);
+    },
   };
 }
