@@ -19,6 +19,7 @@ interface TypeScriptNode {
   declare?: boolean;
   exportKind?: "type" | "value";
   importKind?: "type" | "value";
+  moduleReference?: TypeScriptNode;
   value?: unknown;
 }
 
@@ -42,6 +43,13 @@ type ModuleStatement = (ImportDeclaration | ExportNamedDeclaration | ExportAllDe
 
 function isModuleStatement(node: TypeScriptNode): node is ModuleStatement {
   return MODULE_STATEMENTS.has(node.type);
+}
+
+/** Whether a statement at the top of a file makes the file a module. */
+function makesModule({ type, moduleReference }: TypeScriptNode): boolean {
+  if (type === "TSImportEqualsDeclaration")
+    return moduleReference?.type === "TSExternalModuleReference";
+  return /^(?:Import|Export|TSExportAssignment)/.test(type);
 }
 
 /** TypeScript removes a declared or abstract field and still calls its legacy decorators. */
@@ -144,10 +152,15 @@ export function createErasedCheck({ filename, sourceCode }: Rule.RuleContext) {
     );
   }
 
-  /** TypeScript keeps `import A = B.C` only if an expression uses the name, or for an export. */
+  /** Whether other scripts can use the names at the top of the file. */
+  const isScript = !/\.[cm]ts$/.test(filename) && !sourceCode.ast.body.some(makesModule);
+
+  /** TypeScript drops `import A = B.C` if no expression uses the name and no other file can. */
   function isUnusedAlias(node: TypeScriptNode): boolean {
     if (node.type !== "TSImportEqualsDeclaration") return false;
-    return node.parent?.type !== "ExportNamedDeclaration" && !isUsed(node as Node);
+    const place = node.parent?.type;
+    if (place === "ExportNamedDeclaration" || (place === "Program" && isScript)) return false;
+    return !isUsed(node as Node);
   }
 
   /** Whether the code around a node erases it, so that reports in one place ask once. */

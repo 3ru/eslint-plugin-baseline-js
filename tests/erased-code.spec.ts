@@ -164,8 +164,10 @@ describe("names in types", () => {
     "class Box extends Base<WeakRef<object>> {}",
     "abstract class Box { abstract ref: WeakRef<object>; abstract [Symbol.iterator](): void; }",
     "class Box { [Symbol.iterator](a: string): void; [Symbol.iterator](a: 1): void; [name]() {} }",
-    "import Ref = WeakRef; let ref: Ref<object>;",
-    "import Ref = WeakRef; import Copy = Ref; type Refs = Copy<object>[];",
+    "import Ref = WeakRef; let ref: Ref<object>; export {};",
+    "import Ref = WeakRef; import Copy = Ref; export type Refs = Copy<object>[];",
+    "import Ref = WeakRef; import path = require('path'); path.join();",
+    "namespace Refs { import Ref = WeakRef; let ref: Ref<object>; }",
   ])("are not uses: %s", async (code) => {
     expect(mark(code, lint(code, "sample.ts"))).toBe(code);
     expect(mark(code, await lintWithTypes(code, "sample.ts"))).toBe(code);
@@ -188,6 +190,7 @@ describe("names in types", () => {
     "class Box { [Symbol.iterator](a: 1): void; [Symbol.«iterator»](a: unknown) {} }",
     "abstract class Box { @property({ type: «WeakRef» }) abstract ref: WeakRef<object>; }",
     "import Ref = «WeakRef»; new Ref(value);",
+    "import Ref = «WeakRef»; let ref: Ref<object>;",
     "import Ref = «WeakRef»; export { Ref };",
     "export import Ref = «WeakRef»;",
   ])("are told from values: %s", async (expected) => {
