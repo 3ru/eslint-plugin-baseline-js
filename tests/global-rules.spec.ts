@@ -17,12 +17,22 @@ const rules = [
       "run(«Temporal»);",
       "if («window.Temporal») run();",
       "typeof «Temporal».PlainDate; typeof «Temporal»['PlainDate'];",
-      "if (typeof Temporal === 'undefined') window.Temporal = polyfill; run(«Temporal»);",
-      "async function load(run) { window.Temporal = polyfill; await run(); «Temporal».PlainDate; }",
+      "if (typeof Temporal === 'undefined') window.Temporal = polyfill; «Temporal».PlainDate.from(text);",
+      "window.dates = polyfill; Object.assign(state, changes); run(«Temporal»);",
+      "for (const name in changes) state[name] = changes[name]; const { Now } = «Temporal»;",
+      "calendar.Temporal = polyfill; const { PlainDate } = «Temporal»;",
     ],
     lookalikes: [
       "typeof Temporal; typeof window.Temporal; delete window.Temporal;",
       "window.Temporal = polyfill; const { PlainDate } = Temporal; run(Temporal);",
+      "window.Temporal = polyfill; Temporal.Now.instant(); Temporal[kind].from(text);",
+      "window.Temporal = polyfill; run(); value instanceof Temporal['PlainDate'];",
+      "async function load(run) { window.Temporal = polyfill; await run(); Temporal.PlainDate; }",
+      "if (typeof Temporal === 'undefined') window.Temporal = polyfill; run(Temporal);",
+      "Object.assign(window, polyfills); const { PlainDate } = Temporal;",
+      "for (const name in polyfills) self[name] = polyfills[name]; const { Now } = Temporal;",
+      "function install(root) { Object.assign(root, polyfills); } install(globalThis); run(Temporal);",
+      "(function (root) { root[name] = polyfill; })(this); const { PlainDate } = Temporal;",
       "const T = { PlainDate: class {} }; new T.PlainDate();",
       "import { Temporal } from './temporal.js'; const { PlainDate } = Temporal; new PlainDate();",
       "const { Temporal } = calendar; Temporal.PlainDate.from(text);",
@@ -45,6 +55,8 @@ const rules = [
       "function total(Math) { const { sumPrecise } = Math; return sumPrecise; }",
       "typeof Math.sumPrecise; delete Math.sumPrecise;",
       "Math.sumPrecise = sum; const { sumPrecise } = Math; const M = Math; M.sumPrecise([1]);",
+      "Math.sumPrecise = sum; Math.sumPrecise([1]);",
+      "Object.assign(Math, shims); const { sumPrecise } = Math;",
     ],
   },
   {
@@ -120,4 +132,6 @@ it("does not report a global that only a type names", () => {
   expect(mark(types, rule, undefined, { parser })).toBe(types);
   const value = "new («Temporal» as any).PlainDate(2020, 1, 1);";
   expect(mark(withoutMarks(value), rule, undefined, { parser })).toBe(value);
+  const own = "(window as any).Temporal = polyfill; (window as any).Temporal.Now.instant();";
+  expect(mark(own, rule, undefined, { parser })).toBe(own);
 });

@@ -445,4 +445,5 @@ These rules are also exported directly. When enabled directly, they report match
 
 The four rules for globals check for shadowed globals and support `window` and `globalThis` prefixes. A `typeof` check of the global or the member itself has no report.
 They follow a `const` to a member, as in `const M = Math; M.sumPrecise(values)`. An alias of the global itself, as in `const { PlainDate } = Temporal`, has one report, where the code reads `Temporal`.
+If the file can replace the global, for example with a polyfill, only `Temporal.Now`, `new Temporal.PlainDate()` and the like keep a report, and only while the browser's version can still be there. An alias, a key such as `Temporal[name]` and a cast have none.
 `no-function-caller-arguments` recognizes function expressions, function declarations and function initializers without reassignment, and unshadowed `Function.prototype`. It skips unknown receivers, parameters, imports, aliases, and reassigned bindings.

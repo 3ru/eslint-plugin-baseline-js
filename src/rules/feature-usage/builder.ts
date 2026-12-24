@@ -29,6 +29,7 @@ import {
   getStaticPropertyName,
   isGlobalBaseNotShadowed,
   isMemberUse,
+  isSpelledOut,
   unwrap,
 } from "../../util/ast";
 import { getTypedParserServices } from "../../util/typed-parser-services";
@@ -167,7 +168,7 @@ export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Ru
   const receivers = createPlatformReceivers(sourceCode, resolver, webServices);
   const names = createOwnNames(resolver.index);
   const ownEvents = createOwnEvents(resolver.index, names, resolver);
-  const canSupply = createOwnMembers(resolver.index, names, resolver);
+  const ownMembers = createOwnMembers(resolver.index, names, resolver);
 
   /** The last name of the member or the global that a callee stands for, also through a `const`. */
   function calleeName(callee: Node): string | null {
@@ -188,7 +189,7 @@ export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Ru
         const isUntyped = descriptor.globals && !webServices;
         const typedMembers = isUntyped ? undefined : resolver;
         const match = matchMethodCall(sourceCode, receivers, typedMembers, node, descriptor);
-        return match && isUntyped && canSupply(descriptor.prop) ? undefined : match;
+        return match && isUntyped && ownMembers.canSupply(descriptor.prop) ? undefined : match;
       }
     }
   }
@@ -262,8 +263,10 @@ export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Ru
 
   function report({ path, ...match }: DescriptorMatch) {
     if (path && resolver.isReplaced(path.reads)) return;
+    // The rule for `Temporal` reports where the code reads it, if nothing can replace it.
+    if (path?.names[0] === "Temporal" && !isSpelledOut(path)) return;
     if (isIdleRead(match)) return;
-    if (isOwnHandler(match.descriptor, ownEvents, canSupply)) return;
+    if (isOwnHandler(match.descriptor, ownEvents, ownMembers)) return;
     opt.onMatch({ ...match, isAlias: !!path?.isAlias });
   }
 
@@ -308,7 +311,14 @@ export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Ru
       const name = calleeName(node.callee);
       if (name === null) return;
       if (name === "addEventListener") {
-        const found = matchEventListener(sourceCode, receivers, ownEvents, canSupply, node, events);
+        const found = matchEventListener(
+          sourceCode,
+          receivers,
+          ownEvents,
+          ownMembers,
+          node,
+          events,
+        );
         for (const match of found) report(match);
       }
       reportMatches(node, calls.get(name), matchCall);

@@ -566,6 +566,16 @@ export function getGlobalPath(node: Node, sourceCode: SourceCode): GlobalPath | 
   return followPath({ source: unwrap(node) }, sourceCode);
 }
 
+/** Whether the code spells a path out: no variable, no pattern and no cast is a part of it. */
+export function isSpelledOut({ reads, isAlias }: GlobalPath): boolean {
+  return (
+    !isAlias &&
+    reads.every(
+      (read, at) => at === 0 || (read.type === "MemberExpression" && read.object === reads[at - 1]),
+    )
+  );
+}
+
 /** The path that a property of an object pattern reads from its source. */
 export function getPatternPath(
   property: { key: Node; computed: boolean } & Node,

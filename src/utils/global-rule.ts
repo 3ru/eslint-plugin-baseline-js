@@ -1,9 +1,11 @@
 import type { Rule } from "eslint";
 import type { Node, Property } from "estree";
 import { indexDescriptors } from "../rules/feature-usage/builder";
+import { createOwnMembers } from "../rules/feature-usage/detectors/own-members";
+import { createOwnNames } from "../rules/feature-usage/detectors/own-names";
 import { getPatternSource } from "../rules/feature-usage/detectors/safe-core";
 import { once } from "../rules/feature-usage/memoize";
-import { type Child, wrapped } from "../rules/feature-usage/source-index";
+import type { Child } from "../rules/feature-usage/source-index";
 import { createMemberResolver } from "../rules/feature-usage/typed-members";
 import {
   GLOBAL_OBJECT_NAMES,
@@ -13,6 +15,7 @@ import {
   getPatternPath,
   getStaticPropertyName,
   isMemberUse,
+  isSpelledOut,
 } from "../util/ast";
 import { createErasedCheck } from "../util/erased-code";
 
@@ -26,20 +29,18 @@ interface GlobalRuleOptions {
 }
 
 /** Whether the code uses the global where it names it, as in `Math.sumPrecise` or `Temporal.Now`. */
-function isUsedInPlace(read: Node, { names, isAlias }: GlobalPath): boolean {
-  if (isAlias) return false;
-  if (read.type === "MemberExpression" && names.length > 1) return !read.computed;
-  const place = wrapped(read as Child);
-  const { parent } = place;
-  if (parent.type === "MemberExpression") return parent.object === place;
-  const isCall = parent.type === "CallExpression" || parent.type === "NewExpression";
-  return isCall && parent.callee === place;
+function isUsedInPlace(read: Node, path: GlobalPath): boolean {
+  if (!isSpelledOut(path)) return false;
+  if (read.type === "MemberExpression" && path.names.length > 1) return !read.computed;
+  const { parent } = read as Child;
+  if (parent.type === "MemberExpression") return parent.object === read && !parent.computed;
+  return parent.type === "NewExpression" && parent.callee === read;
 }
 
 /**
  * A rule that reports each place that reads one of the globals, also through an alias of the object
- * in front of it. An alias of the global itself is one read, whatever the code does with it. A file
- * that replaces the global keeps the reports of its uses in place, and loses only the others.
+ * in front of it. An alias of the global itself is one read, whatever the code does with it. A use in
+ * place is silent if the file surely replaced the global, and any other read if it can do so.
  */
 export function createGlobalRule({
   globals,
@@ -66,6 +67,10 @@ export function createGlobalRule({
       if (pathStarts.length === 0) return {};
       const isErased = createErasedCheck(context);
       const resolver = once(() => createMemberResolver(sourceCode, undefined, noDescriptors));
+      const ownMembers = once(() => {
+        const { index } = resolver();
+        return createOwnMembers(index, createOwnNames(index), resolver());
+      });
 
       function mayRead(key: Node, computed: boolean): boolean {
         return lastNames.has(getStaticPropertyName(key, computed, sourceCode) ?? "");
@@ -75,7 +80,8 @@ export function createGlobalRule({
         if (!path) return;
         const name = path.names.join(".");
         if (!globals.includes(name) || isErased(read)) return;
-        if (!isUsedInPlace(read, path) && resolver().isReplaced(path.reads)) return;
+        if (resolver().isReplaced(path.reads)) return;
+        if (!isUsedInPlace(read, path) && ownMembers().canReplace(path.names)) return;
         const member = name.includes(".") ? getMemberPropertyNode(read) : null;
         context.report({ node: member ?? read, messageId: "forbidden", data: { name } });
       }

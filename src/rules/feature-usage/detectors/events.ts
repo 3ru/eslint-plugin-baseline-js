@@ -23,7 +23,7 @@ const genericInterfaces: ReadonlySet<string> = new Set(["Element", "HTMLElement"
 export function isOwnHandler(
   descriptor: Descriptor,
   ownEvents: OwnEvents,
-  canSupply: OwnMembers,
+  { canSupply }: OwnMembers,
 ): boolean {
   if (descriptor.kind !== "instanceMember" || !descriptor.prop.startsWith("on")) return false;
   const type = descriptor.prop.slice(2);
@@ -42,7 +42,7 @@ export function matchEventListener(
   sourceCode: SourceCode,
   receivers: PlatformReceivers,
   ownEvents: OwnEvents,
-  canSupply: OwnMembers,
+  { canSupply }: OwnMembers,
   node: CallExpression,
   events: ReadonlyMap<string, readonly EventDescriptor[]>,
 ): readonly DescriptorMatch[] {

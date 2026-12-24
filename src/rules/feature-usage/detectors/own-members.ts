@@ -1,12 +1,18 @@
 import type { Node, Property } from "estree";
-import { getGlobalPath, getValueSource, unwrap } from "../../../util/ast";
+import { GLOBAL_OBJECT_NAMES, getGlobalPath, getValueSource, unwrap } from "../../../util/ast";
+import { enclosingFunction } from "../evaluation/syntax";
 import { memoize, once } from "../memoize";
 import { type Child, isTarget, type SourceIndex, wrapped } from "../source-index";
 import type { MemberResolver } from "../typed-members";
 import { callAt, type OwnNames } from "./own-names";
 
-/** Whether the file can give an object its own member of a name. An unclear case counts. */
-export type OwnMembers = (name: string) => boolean;
+/** What the statements of the file can do to a member. An unclear case counts. */
+export interface OwnMembers {
+  /** Whether the file can give an object its own method or handler of a name. */
+  canSupply(name: string): boolean;
+  /** Whether a statement can change a global such as `Temporal`, or a member of one. */
+  canReplace(path: readonly string[]): boolean;
+}
 
 /** A statement that gives an object members with names that the file does not spell. */
 interface Supply {
@@ -14,6 +20,8 @@ interface Supply {
   readonly target?: Node;
   /** Whether it runs a setter of the platform instead, if the object has one of that name. */
   readonly runsSetter: boolean;
+  /** Whether the members can be functions. */
+  readonly givesFunctions: boolean;
   gives(name: string): boolean;
 }
 
@@ -28,6 +36,12 @@ const suppliers = [
   { method: "set", takesKey: true, runsSetter: true },
   { method: "setPrototypeOf", takesKey: false, runsSetter: false },
 ] as const;
+
+/** The names that lead to the global object, or to the one of another window. */
+const windowNames: ReadonlySet<string> = new Set([
+  ...GLOBAL_OBJECT_NAMES,
+  ...["defaultView", "frames", "parent", "top"],
+]);
 
 export function createOwnMembers(
   index: SourceIndex,
@@ -65,7 +79,7 @@ export function createOwnMembers(
           const [target, ...given] = call?.arguments ?? [];
           const gives = takesKey ? canBe : canHold;
           return {
-            ...{ target, runsSetter },
+            ...{ target, runsSetter, givesFunctions: true },
             gives: (name) =>
               !call || given.slice(0, takesKey ? 1 : undefined).some((it) => gives(it, name)),
           };
@@ -75,16 +89,18 @@ export function createOwnMembers(
       const { parent } = wrapped(site);
       if (site.type !== "MemberExpression" || parent.type !== "AssignmentExpression") return [];
       const { object: target } = site;
-      return { target, runsSetter: false, gives: (name) => canHold(parent.right, name) };
+      const gives = (name: string) => canHold(parent.right, name);
+      return { target, runsSetter: false, givesFunctions: true, gives };
     }),
   ]);
 
   /** What an assignment to a member in brackets gives, if only a run can tell the key. */
   function suppliesAt(node: Child): Supply | [] {
-    if (node.type !== "MemberExpression" || index.keyOf(node) !== null) return [];
-    if (!isTarget(node) || !getsFunction(node)) return [];
+    if (node.type !== "MemberExpression" || index.keyOf(node) !== null || !isTarget(node))
+      return [];
     const { object: target, property } = node;
-    return { target, runsSetter: true, gives: (name) => canBe(property, name) };
+    const gives = (name: string) => canBe(property, name);
+    return { target, runsSetter: true, givesFunctions: getsFunction(node), gives };
   }
 
   /** Whether the value that an assignment gives a member can be a function. */
@@ -98,14 +114,20 @@ export function createOwnMembers(
     );
   }
 
+  /** Whether an expression makes an object. */
+  function isMade(object: Node): boolean {
+    return (
+      /^(?:Array|Class|Object|(?:Arrow)?Function)Expression$/.test(object.type) ||
+      (object.type === "CallExpression" && pathOf(object.callee).join(".") === "Object.create")
+    );
+  }
+
   /** Whether an object that gets members can be one of the platform. */
   function canTake(target: Node, name: string): boolean {
     const object = getValueSource(target, sourceCode);
-    if (/^(?:Array|Class|Object|(?:Arrow)?Function)Expression$/.test(object.type)) return false;
+    if (isMade(object)) return false;
     // Both hold strings, and no element inherits from them.
     if (object.type === "MemberExpression" && /^(?:style|dataset)$/.test(index.keyOf(object) ?? ""))
-      return false;
-    if (object.type === "CallExpression" && pathOf(object.callee).join(".") === "Object.create")
       return false;
     return members.mayHave(object, name);
   }
@@ -154,16 +176,66 @@ export function createOwnMembers(
     );
   }
 
-  return memoize((name) => {
-    const isHandler = name.startsWith("on");
+  /** The places of the global object, or of the global with a name. */
+  function placesOf(global: string | undefined): readonly Child[] {
+    if (global) return index.sitesOf(global);
+    const scriptThis = index
+      .nodesWithin(sourceCode.ast, "this")
+      .filter((it) => !enclosingFunction(it));
+    return [...[...GLOBAL_OBJECT_NAMES].flatMap(index.sitesOf), ...scriptThis];
+  }
+
+  /** Whether the file passes a global on, so that another expression can stand for it. */
+  const isPassedOn = memoize((global: string | undefined) =>
+    placesOf(global)
+      .flatMap(usesOf)
+      .some(({ parent }) => {
+        const target = "id" in parent ? parent.id : "left" in parent ? parent.left : null;
+        return parent.type !== "MemberExpression" && target?.type !== "ObjectPattern";
+      }),
+  );
+
+  /** Whether an expression can be a global. Without a name, whether it can be the global object. */
+  function canBeGlobal(expression: Node, global: string | undefined): boolean {
+    const object = getValueSource(expression, sourceCode);
+    if (object.type === "ThisExpression") return !global && !enclosingFunction(object as Child);
+    if (isMade(object)) return false;
+    const [last] = pathOf(object).slice(-1);
+    if (last) return global ? last === global : windowNames.has(last);
+    return isPassedOn(global);
+  }
+
+  /** Whether a statement can change what a global has under a name. */
+  function isChanged(global: string | undefined, name: string): boolean {
     return (
-      isSpelled(name, isHandler) ||
-      isDeclared(name) ||
-      isTrapped(isHandler) ||
+      index.changesOf(name).some((site) => {
+        if (site.type === "MemberExpression")
+          return isTarget(site) && canBeGlobal(site.object, global);
+        return !global && site.type === "Identifier" && isTarget(site);
+      }) ||
       supplies().some(
-        ({ target, runsSetter, gives }) =>
-          !(runsSetter && isHandler) && (!target || canTake(target, name)) && gives(name),
+        ({ target, gives }) => (!target || canBeGlobal(target, global)) && gives(name),
       )
     );
-  });
+  }
+
+  return {
+    canSupply: memoize((name) => {
+      const isHandler = name.startsWith("on");
+      return (
+        isSpelled(name, isHandler) ||
+        isDeclared(name) ||
+        isTrapped(isHandler) ||
+        supplies().some(
+          ({ target, runsSetter, givesFunctions, gives }) =>
+            givesFunctions &&
+            !(runsSetter && isHandler) &&
+            (!target || canTake(target, name)) &&
+            gives(name),
+        )
+      );
+    }),
+    canReplace: ([name, member]) =>
+      isDeclared(name) || isChanged(undefined, name) || (!!member && isChanged(name, member)),
+  };
 }
