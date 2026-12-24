@@ -714,7 +714,8 @@ export function getMethodOptions(
   return options?.type === "ObjectExpression" ? options : null;
 }
 
-function isUndefined(node: Node): boolean {
+function isUndefined(value: Node): boolean {
+  const node = unwrap(value);
   return (
     (node.type === "Identifier" && node.name === "undefined") ||
     (node.type === "UnaryExpression" && node.operator === "void")

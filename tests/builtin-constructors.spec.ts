@@ -187,6 +187,24 @@ describe("built-in constructors and static members", () => {
     for (const code of lookalikes) expect(await count(code), code).toBe(0);
   });
 
+  it("reads the value of an option behind a type assertion", async () => {
+    const compatKey =
+      "javascript.builtins.Intl.NumberFormat.NumberFormat.options_parameter.options_notation_parameter";
+    const messages = await lintTypedSource(
+      [
+        `new Intl.NumberFormat("en", { notation: "compact" as const });`,
+        `new Intl.NumberFormat("en", { notation: undefined as never });`,
+      ].join("\n"),
+      {
+        available: reportingPolicyForCompat("intl", compatKey),
+        includeJsBuiltins: { preset: "safe", only: ["intl"] },
+      },
+    );
+    expect(
+      messages.flatMap(({ line, message }) => (message.includes("{ notation: ... }") ? line : [])),
+    ).toEqual([1]);
+  });
+
   it("does not report a superclass in a TypeScript declaration", async () => {
     const code = [
       "declare class Declared extends Iterator<number> { next(): IteratorResult<number>; }",
