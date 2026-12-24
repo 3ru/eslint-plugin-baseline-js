@@ -240,32 +240,32 @@ export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Ru
     return callee.parent.type === "CallExpression" && callee.parent.callee === callee;
   }
 
-  /**
-   * Whether a read of a static method has no report of its own: the calls of the `const` that keeps
-   * the method have it, or the file deletes the method, so that the read can find nothing.
-   */
-  function isIdleRead({ reference, descriptor }: DescriptorMatch): boolean {
+  /** Whether a call through the `const` that keeps a static method has the report of the read. */
+  function isCalledLater({ reference, descriptor }: DescriptorMatch): boolean {
     if (descriptor.kind !== "callStatic" || isCalled(reference)) return false;
-    const isMethod = (node: Node) =>
-      matchGlobalReference(sourceCode, node, nameOf(descriptor)) !== undefined;
-    const read = reference as Child;
+    const holders = [declaratorOf(reference as Child)];
+    for (const holder of holders)
+      for (const { references } of holder ? sourceCode.getDeclaredVariables(holder) : [])
+        for (const { identifier, init } of references) {
+          const use = identifier as Child;
+          if (init || !matchGlobalReference(sourceCode, use, nameOf(descriptor))) continue;
+          if (isCalled(use)) return true;
+          holders.push(declaratorOf(use));
+        }
+    return false;
+  }
+
+  /** The declaration that keeps a value under a name. */
+  function declaratorOf(read: Child): Node | undefined {
     const { parent } = read.type === "Property" ? read.parent : wrapped(read);
-    const kept =
-      parent.type === "VariableDeclarator" ? sourceCode.getDeclaredVariables(parent) : [];
-    const uses = kept.flatMap(({ references }) => references.map((it) => it.identifier as Node));
-    return (
-      uses.some((use) => isCalled(use) && isMethod(use)) ||
-      resolver.index
-        .changesOf(descriptor.prop)
-        .some((site) => accessOf(site) === "delete" && isMethod(site))
-    );
+    return parent.type === "VariableDeclarator" ? parent : undefined;
   }
 
   function report({ path, ...match }: DescriptorMatch) {
     if (path && resolver.isReplaced(path.reads)) return;
     // The rule for `Temporal` reports where the code reads it, if nothing can replace it.
     if (path?.names[0] === "Temporal" && !isSpelledOut(path)) return;
-    if (isIdleRead(match)) return;
+    if (isCalledLater(match)) return;
     if (isOwnHandler(match.descriptor, ownEvents, ownMembers)) return;
     opt.onMatch({ ...match, isAlias: !!path?.isAlias });
   }
