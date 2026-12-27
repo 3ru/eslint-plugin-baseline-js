@@ -47,6 +47,8 @@ Web IDL also decides whether a key names an operation or an attribute, and wheth
   NODE_PATH=/tmp/tsgo/node_modules BASELINE_TEST_BACKEND=tsgo pnpm test
   ```
 
+- After building, run `pnpm check:packed-typescript` to install the tarball in a temporary npm project with TypeScript 7. This checks what the plugin's dependencies resolve when they load `typescript` by name. The parser still uses its supported compiler from this checkout. CI runs this check with both parser backends.
+- The typed prototype checks use the guard helper from `eslint-plugin-es-x`. Its internal path is why the package is pinned. When updating it, check the playground's import list and runtime versions and run `pnpm test:website` too.
 - Type check: `pnpm typecheck`
 - Format check (Biome): `pnpm format:check`
 - Descriptor and compat-key consistency: `pnpm check:descriptor-compat`

@@ -117,6 +117,19 @@ function octal(bytes: Uint8Array): number {
   return value;
 }
 
+function supportsDependencies(dependencies: unknown): boolean {
+  if (!isObject(dependencies)) return false;
+  const count = Object.keys(dependencies).length;
+  const esx = dependencies["eslint-plugin-es-x"];
+  // Keep serving the published plugin while the new dependency set rolls out.
+  if (count === 1) return esx === `^${PLAYGROUND_RUNTIME.esx}`;
+  return (
+    count === 2 &&
+    esx === PLAYGROUND_RUNTIME.esx &&
+    dependencies["@eslint-community/eslint-utils"] === `^${PLAYGROUND_RUNTIME.eslintUtils}`
+  );
+}
+
 function packageEntry(archive: Buffer, release: Release): string {
   const unpacked = gunzipSync(archive, { maxOutputLength: MAX_UNPACKED_BYTES });
   let offset = 0;
@@ -182,9 +195,7 @@ function packageEntry(archive: Buffer, release: Release): string {
     manifest.type !== "module" ||
     !isObject(manifest.exports) ||
     manifest.exports["."] !== "./dist/index.mjs" ||
-    !isObject(manifest.dependencies) ||
-    Object.keys(manifest.dependencies).length !== 1 ||
-    manifest.dependencies["eslint-plugin-es-x"] !== `^${PLAYGROUND_RUNTIME.esx}` ||
+    !supportsDependencies(manifest.dependencies) ||
     !isObject(manifest.peerDependencies) ||
     Object.keys(manifest.peerDependencies).length !== 1 ||
     manifest.peerDependencies.eslint !== ">=9.29.0 <11" ||

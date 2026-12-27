@@ -8,8 +8,11 @@ importers:
 
   .:
     dependencies:
+      '@eslint-community/eslint-utils':
+        specifier: ^4.10.1
+        version: 4.10.1(eslint@10.17.0(jiti@2.6.1))
       eslint-plugin-es-x:
-        specifier: ^9.7.0
+        specifier: 9.7.0
         version: 9.7.0(eslint@10.17.0(jiti@2.6.1))
     devDependencies:
       '@biomejs/biome':

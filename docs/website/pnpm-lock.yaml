@@ -23,6 +23,9 @@ importers:
       '@codemirror/view':
         specifier: ^6.43.15
         version: 6.43.15
+      '@eslint-community/eslint-utils':
+        specifier: 4.10.1
+        version: 4.10.1(eslint@10.16.0(jiti@2.7.0))
       '@lezer/highlight':
         specifier: ^1.2.5
         version: 1.2.5

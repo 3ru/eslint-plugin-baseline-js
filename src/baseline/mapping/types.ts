@@ -4,7 +4,8 @@ import type { OwnRuleName } from "../../utils/delegate-resolver";
 
 /** A rule of ESLint, eslint-plugin-es-x or this plugin that reports the construct. */
 export type NamedRule = (
-  | { plugin: "core" | "es-x"; rule: string }
+  | { plugin: "core"; rule: string }
+  | { plugin: "es-x"; rule: string; checksPrototype?: true }
   | { plugin: "self"; rule: OwnRuleName }
 ) & { options?: readonly unknown[]; find?: undefined };
 

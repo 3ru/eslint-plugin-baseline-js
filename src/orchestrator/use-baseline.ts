@@ -4,6 +4,8 @@ import type { Delegate } from "../baseline/mapping/types";
 import { RULE_SCHEMA } from "../config";
 import { buildListeners } from "../rules/feature-usage/builder";
 import { receiverOf } from "../rules/feature-usage/detectors/safe-core";
+import { once } from "../rules/feature-usage/memoize";
+import { createMemberResolver } from "../rules/feature-usage/typed-members";
 import { isOnlyTested, unwrap } from "../util/ast";
 import { createErasedCheck, isDeclarationFile } from "../util/erased-code";
 import { getTypedParserServices } from "../util/typed-parser-services";
@@ -27,7 +29,7 @@ function tokenAt(
   return sourceCode.getTokenByRangeStart(sourceCode.getIndexFromLoc(start));
 }
 
-function delegateHost(ctx: Rule.RuleContext) {
+function delegateHost(ctx: Rule.RuleContext, typed: boolean) {
   // SAFETY: ESLint 9 and 10 expose different subsets of these fields.
   const { settings, parserOptions, parserServices, languageOptions } = ctx as unknown as {
     readonly settings?: unknown;
@@ -35,13 +37,24 @@ function delegateHost(ctx: Rule.RuleContext) {
     readonly parserServices?: unknown;
     readonly languageOptions?: { readonly parserOptions?: object };
   };
+  // Some parsers expose a program without a working checker or node map. Let
+  // es-x take its JavaScript path without mutating the host's parser services.
+  const incomplete = !typed && ctx.sourceCode.parserServices?.program;
+  const sourceCode: SourceCode = incomplete
+    ? Object.create(ctx.sourceCode, {
+        parserServices: { value: { ...ctx.sourceCode.parserServices, program: null } },
+        getScope: { value: ctx.sourceCode.getScope.bind(ctx.sourceCode) },
+      })
+    : ctx.sourceCode;
   // An ES-X rule reports only syntax that the configured ECMAScript version lacks.
   const ecmaVersion = 3;
   return {
     filename: ctx.filename,
-    sourceCode: ctx.sourceCode,
+    sourceCode,
     settings,
-    parserServices: parserServices ?? ctx.sourceCode.parserServices,
+    parserServices: incomplete
+      ? sourceCode.parserServices
+      : (parserServices ?? sourceCode.parserServices),
     parserOptions: { ...parserOptions, ecmaVersion },
     languageOptions: {
       ...languageOptions,
@@ -66,7 +79,8 @@ const rule: Rule.RuleModule = {
     // Avoid running when the parser did not produce a JS Program (eg, non-ESTree processors)
     if (ast?.type && ast.type !== "Program") return {};
     if (isDeclarationFile(ctx.filename)) return {};
-    const plan = planFor(ctx.options[0] ?? {}, getTypedParserServices(ctx) !== undefined);
+    const services = getTypedParserServices(ctx);
+    const plan = planFor(ctx.options[0] ?? {}, services !== undefined);
     const { target, delegates, mappedFeatureIds, reported } = plan;
     const pendingDelegates: Array<{
       featureId: string;
@@ -102,27 +116,34 @@ const rule: Rule.RuleModule = {
       if (receiver) claimReference(receiver, featureId);
     }
 
-    const host = delegateHost(ctx);
+    function queueReport(featureId: string, delegate: Delegate, report: Rule.ReportDescriptor) {
+      const place = "node" in report ? report.node : tokenAt(report.loc, sourceCode);
+      if (place && plan.ignoresNodeType(place.type)) return;
+      if ("node" in report) {
+        const node = report.node as Node;
+        if (isErased(node) || isOnlyTested(node)) return;
+      }
+      pendingDelegates.push({ featureId, delegate, report });
+    }
+
+    const host = delegateHost(ctx, services !== undefined);
     const delegateListeners = delegates.map(({ featureId, delegate, rule: delegateRule }) => {
       const delegateContext = {
         ...host,
         options: delegate.options ?? [],
         report(report: Rule.ReportDescriptor) {
-          const place = "node" in report ? report.node : tokenAt(report.loc, sourceCode);
-          if (place && plan.ignoresNodeType(place.type)) return;
-          if ("node" in report) {
-            const node = report.node as Node;
-            if (isErased(node) || isOnlyTested(node)) return;
-          }
-          pendingDelegates.push({ featureId, delegate, report });
+          queueReport(featureId, delegate, report);
         },
       };
       return delegateRule.create(delegateContext as unknown as Rule.RuleContext);
     });
+    const resolver = once(() => createMemberResolver(sourceCode, services, plan.descriptors));
+    if (services && plan.prototypes)
+      delegateListeners.push(plan.prototypes.create(ctx, services, resolver, queueReport));
 
     const descriptorListeners = buildListeners(ctx, {
       descriptors: plan.descriptors,
-      typed: plan.typed,
+      typed: plan.typed && services ? { ...plan.typed, services, resolver: resolver() } : undefined,
       onMatch({ node, reference, descriptor, isAlias, isOneOfSeveral }) {
         if (mappedFeatureIds.has(descriptor.featureId)) {
           // The delegate already reports the global where the alias reads it.
