@@ -14,6 +14,7 @@
     "scripts/data/webref-idl.d.ts",
     "scripts/qa/check-descriptor-compat.mjs",
     "scripts/qa/check-mapping.mjs",
+    "scripts/qa/check-packed-typescript.mjs",
     "scripts/qa/lint-uses.mjs"
   ],
   "exclude": []

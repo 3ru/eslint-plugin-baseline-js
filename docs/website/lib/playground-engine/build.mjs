@@ -8,7 +8,15 @@ import { workerSource } from "./worker-source.mjs";
 export const PLAYGROUND_RUNTIME = Object.freeze({
   eslint: "10.16.0",
   esx: "9.7.0",
+  eslintUtils: "4.10.1",
 });
+
+const pluginImports = new Set([
+  "node:module",
+  "eslint/use-at-your-own-risk",
+  "eslint-plugin-es-x",
+  "eslint-plugin-es-x/dist/util/type-checker/property-guards.js",
+]);
 
 export async function buildPlaygroundWorker(release) {
   const root = process.cwd();
@@ -17,7 +25,9 @@ export async function buildPlaygroundWorker(release) {
   const esxPackage = require("eslint-plugin-es-x/package.json");
   if (
     eslintPackage.version !== PLAYGROUND_RUNTIME.eslint ||
-    esxPackage.version !== PLAYGROUND_RUNTIME.esx
+    esxPackage.version !== PLAYGROUND_RUNTIME.esx ||
+    require("@eslint-community/eslint-utils/package.json").version !==
+      PLAYGROUND_RUNTIME.eslintUtils
   ) {
     throw new Error("The installed playground dependencies do not match the supported versions.");
   }
@@ -76,9 +86,9 @@ export async function buildPlaygroundWorker(release) {
         name: "playground-browser-imports",
         setup(build) {
           build.onResolve({ filter: /.*/, namespace: "published-plugin" }, ({ path }) => {
-            if (
-              !["node:module", "eslint/use-at-your-own-risk", "eslint-plugin-es-x"].includes(path)
-            ) {
+            // Use the same copy as es-x, which loads the CommonJS entry.
+            if (path === "@eslint-community/eslint-utils") return { path: require.resolve(path) };
+            if (!pluginImports.has(path)) {
               throw new Error(`Unsupported import in the published plugin: ${path}`);
             }
           });

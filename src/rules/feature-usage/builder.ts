@@ -31,7 +31,7 @@ import {
   isSpelledOut,
   unwrap,
 } from "../../util/ast";
-import { getTypedParserServices } from "../../util/typed-parser-services";
+import type { TypedParserServices } from "../../util/typed-parser-services";
 import { isOwnHandler, matchEventListener } from "./detectors/events";
 import { createOwnEvents } from "./detectors/own-events";
 import { createOwnMembers } from "./detectors/own-members";
@@ -48,7 +48,12 @@ import {
 import { canNameMember } from "./member-keys";
 import { createPlatformReceivers } from "./platform-receivers";
 import { type Child, wrapped } from "./source-index";
-import { createMemberResolver, type MemberSite, siteOf } from "./typed-members";
+import {
+  createMemberResolver,
+  type MemberResolver,
+  type MemberSite,
+  siteOf,
+} from "./typed-members";
 
 type CallDescriptor = CallGlobalDescriptor | CallStaticDescriptor | CallMemberWithArgsDescriptor;
 type ConstructionDescriptor = NewIdentDescriptor | NewMemberDescriptor | NewWithOptionsDescriptor;
@@ -86,6 +91,7 @@ function add<T>(buckets: Map<string, T[]>, name: string, descriptor: T) {
 export function indexDescriptors(
   descriptors: readonly Descriptor[],
   usesTypes: (descriptor: Descriptor) => boolean,
+  prototypeNames?: Iterable<string>,
 ): DescriptorIndex {
   const calls = new Map<string, CallDescriptor[]>();
   const constructions = new Map<string, ConstructionDescriptor[]>();
@@ -93,7 +99,7 @@ export function indexDescriptors(
   const events = new Map<string, EventDescriptor[]>();
   const typed = new Set<TypedDescriptor>();
   const typedNames = new Set<string>();
-  const receiverNames = new Set<string>();
+  const receiverNames = new Set(prototypeNames);
 
   function addTyped(descriptor: TypedDescriptor) {
     receiverNames.add(descriptor.prop);
@@ -155,15 +161,19 @@ export interface BuildOptions {
     /** Whether the use reaches the global through a `const`. */
     readonly isAlias: boolean;
   }) => void;
-  typed?: { readonly webApis: boolean };
+  typed?: {
+    readonly webApis: boolean;
+    readonly services: TypedParserServices;
+    readonly resolver: MemberResolver;
+  };
 }
 
 export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Rule.RuleListener {
   const { sourceCode } = context;
   const { calls, constructions, members, events, typed, typedNames } = opt.descriptors;
-  const services = opt.typed ? getTypedParserServices(context) : undefined;
-  const resolver = createMemberResolver(sourceCode, services, opt.descriptors);
-  const webServices = opt.typed?.webApis ? services : undefined;
+  const resolver =
+    opt.typed?.resolver ?? createMemberResolver(sourceCode, undefined, opt.descriptors);
+  const webServices = opt.typed?.webApis ? opt.typed.services : undefined;
   const receivers = createPlatformReceivers(sourceCode, resolver, webServices);
   const names = createOwnNames(resolver.index);
   const ownEvents = createOwnEvents(resolver.index, names, resolver);

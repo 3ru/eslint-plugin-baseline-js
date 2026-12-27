@@ -110,6 +110,10 @@ function regexpFlag(flag: string): Delegate {
   return { plugin: "self", rule: "regexp-flag", options: [flag] };
 }
 
+function prototypeRule(rule: string): Delegate {
+  return { plugin: "es-x", rule, checksPrototype: true };
+}
+
 const mapping: SyntaxMapping = {
   "nullish-coalescing": [{ plugin: "es-x", rule: "no-nullish-coalescing-operators" }],
   "logical-assignments": [{ plugin: "es-x", rule: "no-logical-assignment-operators" }],
@@ -119,7 +123,7 @@ const mapping: SyntaxMapping = {
   "weak-references": [{ plugin: "es-x", rule: "no-weakrefs" }],
   "arguments-callee": [{ plugin: "core", rule: "no-caller" }],
   with: [{ plugin: "core", rule: "no-with" }],
-  "date-get-year-set-year": [{ plugin: "es-x", rule: "no-date-prototype-getyear-setyear" }],
+  "date-get-year-set-year": [prototypeRule("no-date-prototype-getyear-setyear")],
   "escape-unescape": [{ plugin: "es-x", rule: "no-escape-unescape" }],
   "async-await": [{ plugin: "es-x", rule: "no-async-functions" }],
   "async-generators": [{ plugin: "es-x", rule: "no-async-iteration" }],
@@ -195,7 +199,7 @@ const mapping: SyntaxMapping = {
     ),
   ],
   globalthis: [{ plugin: "es-x", rule: "no-global-this" }],
-  "html-wrapper-methods": [{ plugin: "es-x", rule: "no-string-create-html-methods" }],
+  "html-wrapper-methods": [prototypeRule("no-string-create-html-methods")],
   "let-const": [{ plugin: "es-x", rule: "no-block-scoped-variables" }],
   "optional-catch-binding": [{ plugin: "es-x", rule: "no-optional-catch-binding" }],
   "proxy-reflect": [
@@ -214,12 +218,12 @@ const mapping: SyntaxMapping = {
   "unicode-point-escapes": [{ plugin: "es-x", rule: "no-unicode-codepoint-escapes" }],
   bigint64array: [{ plugin: "self", rule: "no-bigint64array" }],
   "accessor-methods": [{ plugin: "es-x", rule: "no-legacy-object-prototype-accessor-methods" }],
-  "date-to-gmt-string": [{ plugin: "es-x", rule: "no-date-prototype-togmtstring" }],
+  "date-to-gmt-string": [prototypeRule("no-date-prototype-togmtstring")],
   "error-cause": [{ plugin: "es-x", rule: "no-error-cause" }],
   "is-error": [{ plugin: "es-x", rule: "no-error-iserror" }],
   "object-hasown": [{ plugin: "es-x", rule: "no-object-hasown" }],
   proto: [{ plugin: "core", rule: "no-proto" }],
-  "transferable-arraybuffer": [{ plugin: "es-x", rule: "no-arraybuffer-prototype-transfer" }],
+  "transferable-arraybuffer": [prototypeRule("no-arraybuffer-prototype-transfer")],
   "functions-caller-arguments": [{ plugin: "self", rule: "no-function-caller-arguments" }],
   "math-sum-precise": [{ plugin: "self", rule: "no-math-sum-precise" }],
   temporal: [{ plugin: "self", rule: "no-temporal" }],

@@ -10,7 +10,12 @@ export interface TypedParserServices {
 export function getTypedParserServices(context: Rule.RuleContext): TypedParserServices | undefined {
   // SAFETY: ESLint leaves parserServices untyped; TypeScript parsers own this contract.
   const services = context.sourceCode.parserServices as Partial<TypedParserServices> | undefined;
-  if (!services?.program || !services.esTreeNodeToTSNodeMap) return undefined;
+  if (
+    typeof services?.esTreeNodeToTSNodeMap?.get !== "function" ||
+    typeof services.program?.getTypeChecker !== "function" ||
+    !services.program.getTypeChecker()
+  )
+    return undefined;
   return {
     program: services.program,
     esTreeNodeToTSNodeMap: services.esTreeNodeToTSNodeMap,

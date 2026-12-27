@@ -14,7 +14,7 @@ import type { TypedParserServices } from "../../util/typed-parser-services";
 import type { DescriptorIndex } from "./builder";
 import { getPatternSource } from "./detectors/safe-core";
 import { createInquiry } from "./evaluation/inquiry";
-import { createPlatformTypes, noTypes } from "./platform-types";
+import { createPlatformTypes, noTypes, type PlatformTypes } from "./platform-types";
 import type { MemberKey } from "./program-types";
 import { createSourceIndex, type SourceIndex } from "./source-index";
 import { effectOnType } from "./write-effects";
@@ -48,6 +48,14 @@ export interface SelectedMembers {
  * the receiver answers, unless the file visibly writes the member on the values that reach the place.
  */
 export interface MemberResolver {
+  /** Prototype delegates consult the same declared types and visible writes as descriptors. */
+  readonly types: PlatformTypes;
+  holdersAt(
+    site: Node,
+    object: Node,
+    branches: readonly ts.Type[],
+    key: MemberKey,
+  ): readonly ts.Type[];
   selectMembers(site: MemberSite): SelectedMembers;
   /** Whether every value at the place has the platform member of the interface. */
   provesOwner(member: MemberExpression, iface: string): boolean;
@@ -173,6 +181,8 @@ export function createMemberResolver(
   }
 
   return {
+    types,
+    holdersAt,
     selectMembers(site) {
       const selections = keysOf(site).map((key) => selectForKey(site, key));
       const features = selections.map((found) => new Set(found.map(({ featureId }) => featureId)));

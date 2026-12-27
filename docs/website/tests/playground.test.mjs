@@ -128,6 +128,12 @@ test("checks the editor examples and alternatives with the packaged rule", async
   ).toMatchObject({
     messages: [],
   });
+  expect(
+    ts("function read(item: { link: string }) { return item.link; }", 2023, "ts"),
+  ).toMatchObject({ messages: [] });
+  expect(ts("function html(s: string) { return s.link('url'); }", 2023, "ts")).toMatchObject({
+    messages: [{ kind: "baseline", line: 1 }],
+  });
   expect(ts("let x: number =\n}", 2023, "ts")).toMatchObject({
     messages: [{ kind: "syntax", line: 2, column: 1 }],
   });

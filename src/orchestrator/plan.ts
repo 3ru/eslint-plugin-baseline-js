@@ -11,13 +11,10 @@ import {
   type Detector,
   parseRuleOptions,
 } from "../config";
-import {
-  type BuildOptions,
-  type DescriptorIndex,
-  indexDescriptors,
-} from "../rules/feature-usage/builder";
+import { type DescriptorIndex, indexDescriptors } from "../rules/feature-usage/builder";
 import { resolveDelegateRule } from "../utils/delegate-resolver";
 import { createFinderRule } from "../utils/finder-rule";
+import { planPrototypeChecks } from "./prototype-checks";
 
 interface PlannedDelegate {
   readonly featureId: string;
@@ -28,10 +25,11 @@ interface PlannedDelegate {
 export interface RulePlan {
   readonly target: BaselineOption;
   readonly delegates: readonly PlannedDelegate[];
+  readonly prototypes: ReturnType<typeof planPrototypeChecks>;
   readonly mappedFeatureIds: ReadonlySet<string>;
   readonly descriptors: DescriptorIndex;
   readonly reported: ReadonlySet<Descriptor>;
-  readonly typed: BuildOptions["typed"];
+  readonly typed: { readonly webApis: boolean } | undefined;
   readonly ignoresNodeType: (nodeType: string) => boolean;
 }
 
@@ -63,12 +61,22 @@ function compilePlan(options: CommonRuleOptions, typesAvailable: boolean): RuleP
     !ignores(featureId, compatKey) && isBeyondBaseline(featureId, target, compatKey);
 
   const delegates: PlannedDelegate[] = [];
+  const prototypes = new Map<string, Delegate>();
   const mappedFeatureIds = new Set<string>();
   for (const [featureId, entries] of Object.entries(mapping)) {
     for (const delegate of entries) {
       const { compatKey, coveredBy } = delegate;
       if (!reports({ featureId, compatKey }) || (coveredBy && reports(coveredBy))) continue;
       if (!compatKey) mappedFeatureIds.add(featureId);
+      if (
+        typesAvailable &&
+        !delegate.find &&
+        delegate.plugin === "es-x" &&
+        delegate.checksPrototype
+      ) {
+        prototypes.set(featureId, delegate);
+        continue;
+      }
       const rule = delegate.find ? createFinderRule(delegate.find) : resolveDelegateRule(delegate);
       delegates.push({ featureId, delegate, rule });
     }
@@ -87,13 +95,16 @@ function compilePlan(options: CommonRuleOptions, typesAvailable: boolean): RuleP
   const typed = new Set([...(typedWeb ? web : []), ...(typedJs ? builtIns : [])]);
   const candidates = [...web, ...builtIns];
   const reported = new Set(candidates.filter(reports));
+  const prototypeChecks = planPrototypeChecks(prototypes);
   return {
     target,
     delegates,
+    prototypes: prototypeChecks,
     mappedFeatureIds,
     descriptors: indexDescriptors(
       candidates.filter((d) => reported.has(d) || mappedFeatureIds.has(d.featureId)),
       (d) => typed.has(d),
+      prototypeChecks?.names,
     ),
     reported,
     typed: typedWeb || typedJs ? { webApis: typedWeb } : undefined,
