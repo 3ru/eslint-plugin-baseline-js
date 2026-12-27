@@ -1,9 +1,9 @@
 {
   "version": 3,
-  "generatedAt": "2026-12-24",
+  "generatedAt": "2026-12-27",
   "plugin": "0.7.8",
   "typescript": "6.0.3",
-  "inputs": {"data":"63de0b824ebc7005efab0ce52ba2f53d7d9c0c538fcba5e0aa554a9908ed0af2"},
+  "inputs": {"data":"6d2010695c55f934e004a365e5f8ef96e5080db04770ef7e80e21781f6e99ed9"},
   "untyped": [
     ["callStatic","aborting","AbortSignal.abort(0);",6,["AbortSignal"],0,1],
     ["newIdent","aborting","new AbortController(0);",4,["AbortController"],0,1],
