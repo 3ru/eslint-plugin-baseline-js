@@ -40,6 +40,7 @@ describe("descriptor compatibility validation", () => {
         { ...desc, prop: "otherMethod" },
         { ...desc, globals: ["unrelated"] },
         { ...desc, viaMember: { prop: "other", ifaces: ["Element"] } },
+        ...(desc.promiseResult ? [{ ...desc, promiseResult: undefined }] : []),
         ...(viaMember
           ? [
               { ...desc, viaMember: undefined },

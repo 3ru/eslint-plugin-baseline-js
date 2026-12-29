@@ -24,6 +24,7 @@
     "js-modules-workers",
     "js-modules-service-workers",
     "scroll-into-view-container",
+    "scroll-promises",
     "js-modules-shared-workers",
     "transformstream-transformer-cancel",
     "webgpu-subgroups",

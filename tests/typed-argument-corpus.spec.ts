@@ -54,10 +54,12 @@ function callFor(
       ? member(receiver, descriptor.viaMember.prop)
       : receiver;
   const callee = member(base, descriptor.prop, !!descriptor.viaCall);
-  return `${callee}${form === "optional" || form === "parenthesized" ? "?." : ""}(${Array.from(
+  const call = `${callee}${form === "optional" || form === "parenthesized" ? "?." : ""}(${Array.from(
     { length: args.length },
     (_, index) => args[index] ?? "null!",
-  ).join(", ")});`;
+  ).join(", ")})`;
+  // The DOM library still declares the scroll methods as returning void.
+  return descriptor.promiseResult ? `(${call} as unknown as Promise<unknown>).then();` : `${call};`;
 }
 
 describe("typed argument descriptor corpus", () => {
@@ -74,7 +76,10 @@ describe("typed argument descriptor corpus", () => {
         "  read(_options: object) {},",
         "  features: new Set<string>(),",
         "  register(..._args: unknown[]) {},",
-        "  scrollIntoView(_options: ScrollIntoViewOptions) {},",
+        "  scroll() { return Promise.resolve(); },",
+        "  scrollBy() { return Promise.resolve(); },",
+        "  scrollTo() { return Promise.resolve(); },",
+        "  scrollIntoView(_options?: ScrollIntoViewOptions) { return Promise.resolve(); },",
         "  getContext(_mode: string, _options: object) {},",
         "  getExtension(_name: string) {},",
         "  getSupportedExtensions(): string[] { return []; },",

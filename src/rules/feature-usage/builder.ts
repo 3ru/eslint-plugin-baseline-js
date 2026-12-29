@@ -224,6 +224,7 @@ export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Ru
         if (unwrap(node.callee).type !== "Identifier") return;
         return matchGlobalReference(sourceCode, node.callee, nameOf(descriptor));
       case "callMemberWithArgs": {
+        if (descriptor.promiseResult && !usesPromiseResult(node)) return;
         const isUntyped = descriptor.globals && !webServices;
         const typedMembers = isUntyped ? undefined : resolver;
         return matchMethodCall(sourceCode, receivers, typedMembers, node, descriptor);
@@ -301,6 +302,16 @@ export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Ru
   function isCalled(node: Node): boolean {
     const callee = wrapped(node as Child);
     return callee.parent.type === "CallExpression" && callee.parent.callee === callee;
+  }
+
+  /** Await also accepts the old undefined result. Calling a promise method needs the new one. */
+  function usesPromiseResult(call: CallExpression): boolean {
+    const result = wrapped(call as Child);
+    const member = result.parent;
+    if (member.type !== "MemberExpression" || member.object !== result || !isCalled(member))
+      return false;
+    const name = getStaticMemberName(member, sourceCode);
+    return name === "then" || name === "catch" || name === "finally";
   }
 
   /** Whether a call through the `const` that keeps a static method has the report of the read. */

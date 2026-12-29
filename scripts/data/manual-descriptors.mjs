@@ -6,6 +6,23 @@ const targetAddressSpace = {
   keyValues: [{ key: "targetAddressSpace", values: ["public", "local", "loopback"] }],
 };
 
+// https://drafts.csswg.org/cssom-view-1/#scrolling
+// Both overloads return Promise<ScrollResult>. Only Element has scrollIntoView().
+/** @param {"Window" | "Element"} iface @returns {GeneratedDescriptor[]} */
+function scrollPromises(iface) {
+  const methods = ["scroll", "scrollBy", "scrollTo"];
+  if (iface === "Element") methods.push("scrollIntoView");
+  return methods.map((prop) => ({
+    featureId: "scroll-promises",
+    compatKey: `api.${iface}.${prop}.returns_promise`,
+    kind: "callMemberWithArgs",
+    iface,
+    ...(iface === "Window" ? { globals: ["window", "self"] } : {}),
+    prop,
+    promiseResult: true,
+  }));
+}
+
 /** @type {GeneratedDescriptor[]} */
 export const manualApi = [
   // https://html.spec.whatwg.org/multipage/interaction.html#dom-focus
@@ -328,6 +345,8 @@ export const manualApi = [
     prop: "scrollIntoView",
     objectArg: { index: 0, keyValues: [{ key: "container", values: ["nearest", "all"] }] },
   },
+  ...scrollPromises("Window"),
+  ...scrollPromises("Element"),
   {
     featureId: "js-modules-shared-workers",
     compatKey: "api.SharedWorker.SharedWorker.ecmascript_modules",

@@ -100,9 +100,12 @@ export function matchMethodCall(
   descriptor: CallMemberWithArgsDescriptor,
 ): Match | undefined {
   const callee = unwrap(node.callee);
-  if (callee.type !== "MemberExpression") return;
+  // A bare function can name a method of the running global scope.
+  if (callee.type !== "MemberExpression" && !(callee.type === "Identifier" && descriptor.globals))
+    return;
   let ownedMember = callee;
   if (descriptor.viaCall) {
+    if (callee.type !== "MemberExpression") return;
     const call = unwrap(callee.object);
     if (call.type !== "CallExpression") return;
     const member = unwrap(call.callee);
@@ -120,13 +123,16 @@ export function matchMethodCall(
   }
   if (!matchesCallOptions(sourceCode, node, descriptor.objectArg)) return;
 
-  if (
-    !receivers.isListedGlobal(ownedMember, descriptor) &&
-    !typedMembers?.provesOwner(ownedMember, descriptor.iface)
-  )
-    return;
+  if (!receivers.isListedGlobal(ownedMember, descriptor)) {
+    if (
+      ownedMember.type !== "MemberExpression" ||
+      !typedMembers?.provesOwner(ownedMember, descriptor.iface)
+    )
+      return;
+  }
 
   if (descriptor.viaMember) {
+    if (ownedMember.type !== "MemberExpression") return;
     const source = getValueSource(ownedMember.object, sourceCode);
     const { prop, ifaces } = descriptor.viaMember;
     if (

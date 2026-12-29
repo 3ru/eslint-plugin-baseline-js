@@ -157,7 +157,7 @@ function matchesApiDescriptor(desc, keys, feature) {
           ((prop === "getExtension" && isDeepStrictEqual(path, {})) ||
             (prop === "includes" &&
               isDeepStrictEqual(path, { viaCall: { prop: "getSupportedExtensions" } }))) &&
-          isDeepStrictEqual(stringArg, { index: 0, values: [compatKey.slice(4)] })
+          isDeepStrictEqual(stringArg, { index: 0, values: [compatKey.slice("api.".length)] })
         );
       }
       // A method may select several capabilities. Check the whole reviewed argument and

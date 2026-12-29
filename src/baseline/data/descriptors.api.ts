@@ -60817,6 +60817,74 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     }
   },
   {
+    "featureId": "scroll-promises",
+    "compatKey": "api.Window.scroll.returns_promise",
+    "kind": "callMemberWithArgs",
+    "iface": "Window",
+    "globals": [
+      "window",
+      "self"
+    ],
+    "prop": "scroll",
+    "promiseResult": true
+  },
+  {
+    "featureId": "scroll-promises",
+    "compatKey": "api.Window.scrollBy.returns_promise",
+    "kind": "callMemberWithArgs",
+    "iface": "Window",
+    "globals": [
+      "window",
+      "self"
+    ],
+    "prop": "scrollBy",
+    "promiseResult": true
+  },
+  {
+    "featureId": "scroll-promises",
+    "compatKey": "api.Window.scrollTo.returns_promise",
+    "kind": "callMemberWithArgs",
+    "iface": "Window",
+    "globals": [
+      "window",
+      "self"
+    ],
+    "prop": "scrollTo",
+    "promiseResult": true
+  },
+  {
+    "featureId": "scroll-promises",
+    "compatKey": "api.Element.scroll.returns_promise",
+    "kind": "callMemberWithArgs",
+    "iface": "Element",
+    "prop": "scroll",
+    "promiseResult": true
+  },
+  {
+    "featureId": "scroll-promises",
+    "compatKey": "api.Element.scrollBy.returns_promise",
+    "kind": "callMemberWithArgs",
+    "iface": "Element",
+    "prop": "scrollBy",
+    "promiseResult": true
+  },
+  {
+    "featureId": "scroll-promises",
+    "compatKey": "api.Element.scrollTo.returns_promise",
+    "kind": "callMemberWithArgs",
+    "iface": "Element",
+    "prop": "scrollTo",
+    "promiseResult": true
+  },
+  {
+    "featureId": "scroll-promises",
+    "compatKey": "api.Element.scrollIntoView.returns_promise",
+    "kind": "callMemberWithArgs",
+    "iface": "Element",
+    "prop": "scrollIntoView",
+    "promiseResult": true
+  },
+  {
     "featureId": "js-modules-shared-workers",
     "compatKey": "api.SharedWorker.SharedWorker.ecmascript_modules",
     "kind": "newWithOptions",

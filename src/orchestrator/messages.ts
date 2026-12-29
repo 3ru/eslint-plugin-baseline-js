@@ -74,6 +74,8 @@ export function descriptorSubject(
     case "event":
       return `The '${descriptor.type}' event on ${descriptor.iface}`;
     case "callMemberWithArgs":
+      if (descriptor.promiseResult)
+        return `The promise returned by ${descriptor.iface}.${descriptor.prop}()`;
       return callSubject(descriptor);
     case "newWithOptions":
       return `${calledWithoutNew ? "" : "new "}${callSubject(descriptor)}`;
