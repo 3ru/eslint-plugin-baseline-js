@@ -10,6 +10,7 @@
     "webgl2-desynchronized",
     "clipboard-svg",
     "clipboard-custom-format",
+    "clipboard-unsanitized-formats",
     "connection-allowlists",
     "reporting-coep-violations",
     "reporting-csp-violations",

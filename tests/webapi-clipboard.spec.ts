@@ -6,7 +6,7 @@ import {
   compatYearPolicyMessage,
   reportingPolicyForCompat,
 } from "./utils/policy";
-import { lintTypedSource } from "./utils/typed-fixture";
+import { lintTypedPrograms, lintTypedSource } from "./utils/typed-fixture";
 
 const svg = "clipboard-svg";
 const custom = "clipboard-custom-format";
@@ -193,5 +193,71 @@ describe("ClipboardItem representations", () => {
       [4, 10, 23, `${custom}.`],
       [16, 5, 9, `${custom}.`],
     ]);
+  });
+});
+
+describe("unsanitized HTML reads", () => {
+  const feature = "clipboard-unsanitized-formats";
+  const key = "api.Clipboard.read.formats_unsanitized_parameter";
+  const target = reportingPolicyForCompat(feature, key);
+  const options = {
+    available: target,
+    includeWebApis: { preset: "auto", only: [feature] },
+  } satisfies CommonRuleOptions;
+  const call = 'navigator.clipboard.read({ unsanitized: ["text/html"] });';
+  const report = compatYearPolicyMessage(
+    feature,
+    key,
+    target,
+    'read({ unsanitized: ["text/html"] })',
+  );
+
+  it("checks the explicit request independently of the read method", async () => {
+    for (const source of [
+      call,
+      'const { clipboard } = navigator; clipboard?.read({ unsanitized: [...["text/html"]] });',
+      'const opts = { unsanitized: ["text/html", "text/html"] }; window.navigator.clipboard.read(opts);',
+      "const mine = { read() {} }; " + call,
+    ])
+      expect(await lint(source, options), source).toEqual([report]);
+    expect(await lint(call, { ...options, ignoreFeatures: [key] })).toEqual([]);
+    expect(await lint(call, { ...options, ignoreFeatures: [feature] })).toEqual([]);
+    expect(await lint(call, { ...options, ignoreNodeTypes: ["CallExpression"] })).toEqual([]);
+    expect(await lint(call, { ...options, available: target + 1 })).toHaveLength(
+      compatReportedUnder(feature, key, target + 1) ? 1 : 0,
+    );
+  });
+
+  it("skips empty, uncertain, unsupported and replaced requests", async () => {
+    for (const source of [
+      "navigator.clipboard.read();",
+      "navigator.clipboard.read({ unsanitized: [] });",
+      'navigator.clipboard.read({ unsanitized: ["text/plain"] });',
+      'navigator.clipboard.read({ unsanitized: ["text/html"], ...config });',
+      'navigator.clipboard.read({ unsanitized: ["text/html"], unsanitized: [] });',
+      "navigator.clipboard.read({ unsanitized: [format] });",
+      'navigator.clipboard.readText({ unsanitized: ["text/html"] });',
+      'app.clipboard.read({ unsanitized: ["text/html"] });',
+      `navigator.clipboard.read = mock; ${call}`,
+      `Object.defineProperty(navigator, "clipboard", { value: local }); ${call}`,
+      `function local(navigator) { ${call} }`,
+    ])
+      expect(await lint(source, options), source).toEqual([]);
+  });
+
+  it("requires the native Clipboard interface for a typed receiver", async () => {
+    // Some DOM library versions only declare read() without parameters.
+    const extra =
+      "declare global { interface Clipboard { read(options: { unsanitized: string[] }): Promise<ClipboardItems> } }";
+    const cases = [
+      "declare const api: Clipboard;",
+      'declare const api: Pick<Clipboard, "read">;',
+      "declare const api: Clipboard; api.read = async () => [];",
+    ];
+    const messages = await lintTypedPrograms(
+      cases.map((line) => `${extra}\n${line}\napi.read({ unsanitized: ["text/html" as const] });`),
+      options,
+    );
+    expect(messages.map((uses) => uses.map(({ message }) => message))).toEqual([[report], [], []]);
   });
 });

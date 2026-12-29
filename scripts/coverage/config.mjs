@@ -34,10 +34,6 @@ export default {
       "custom-media-queries": { memo: "CSS at-rule — use stylelint", exclude: true },
 
       // Runtime/permission/context dependent — not robust for static AST detection
-      "clipboard-unsanitized-formats": {
-        memo: "Permissioned/unsanitized data — not static-detectable",
-        exclude: true,
-      },
       "partitioned-cookies": {
         memo: "Storage/partitioning semantics — not static-detectable",
         exclude: true,
@@ -51,6 +47,9 @@ export default {
 
       "clipboard-custom-format": { memo: "Explicit custom MIME keys in `new ClipboardItem()`" },
       "clipboard-svg": { memo: "Explicit `image/svg+xml` keys in `new ClipboardItem()`" },
+      "clipboard-unsanitized-formats": {
+        memo: "Explicit `text/html` requests in `Clipboard.read()`",
+      },
       "webgpu-subgroups": {
         memo: 'Checks `features.has("subgroups")` on GPU adapters and devices',
       },

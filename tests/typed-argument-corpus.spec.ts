@@ -21,7 +21,9 @@ function callFor(
     args[descriptor.stringArg.index] = JSON.stringify(descriptor.stringArg.values[0]);
   }
   if (descriptor.objectArg) {
+    const { arrayIncludes } = descriptor.objectArg;
     const entries = [
+      ...(arrayIncludes ? [[arrayIncludes.key, [arrayIncludes.value]]] : []),
       ...(descriptor.objectArg.hasKeys ?? []).map((key) => [key, true]),
       ...(descriptor.objectArg.knownDefinedKeys ?? []).map((key) => [key, true]),
       ...(descriptor.objectArg.nameKeys ?? []).map((key) => [key, "x-y"]),
@@ -65,9 +67,11 @@ describe("typed argument descriptor corpus", () => {
       expect(descriptors.length).toBeGreaterThan(0);
       const lines = [
         'declare global { interface ScrollIntoViewOptions { container?: "nearest" | "all" } }',
+        "declare global { interface Clipboard { read(options: { unsanitized: string[] }): Promise<ClipboardItems> } }",
         "var custom = {",
         "  focus(_options: FocusOptions) {},",
         "  query(_descriptor: object) {},",
+        "  read(_options: object) {},",
         "  features: new Set<string>(),",
         "  register(..._args: unknown[]) {},",
         "  scrollIntoView(_options: ScrollIntoViewOptions) {},",

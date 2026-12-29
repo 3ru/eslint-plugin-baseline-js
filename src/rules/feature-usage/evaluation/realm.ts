@@ -259,7 +259,7 @@ export function createRealm(
     const isLanguage = names.some((name) => isLanguageObject(name));
     const holder = pathOf(describedBy);
     const path = holder && `${holder}.${key}`;
-    // Both navigator.serviceWorker and navigator.permissions have [SameObject] in Web IDL.
+    // The listed method receivers on navigator have [SameObject] in Web IDL.
     if (path && receiverInterface(path)) return builtin(path, { type, member });
     const made = { type, member, path, suppliedBy: origin.type?.(), isLanguage };
     const isUnknown = object.knownBy === "nothing" && !member;

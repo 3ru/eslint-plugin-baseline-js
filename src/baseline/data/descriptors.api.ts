@@ -60485,6 +60485,23 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     }
   },
   {
+    "featureId": "clipboard-unsanitized-formats",
+    "compatKey": "api.Clipboard.read.formats_unsanitized_parameter",
+    "kind": "callMemberWithArgs",
+    "iface": "Clipboard",
+    "globals": [
+      "navigator.clipboard"
+    ],
+    "prop": "read",
+    "objectArg": {
+      "index": 0,
+      "arrayIncludes": {
+        "key": "unsanitized",
+        "value": "text/html"
+      }
+    }
+  },
+  {
     "featureId": "connection-allowlists",
     "compatKey": "api.ReportingObserver.ReportingObserver.options_parameter.types_property.connection-allowlist",
     "kind": "newWithOptions",

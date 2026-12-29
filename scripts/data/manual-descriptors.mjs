@@ -173,6 +173,17 @@ export const manualApi = [
     name: "ClipboardItem",
     objectArg: { index: 0, clipboardType: "web" },
   },
+  // https://w3c.github.io/clipboard-apis/#dictdef-clipboardunsanitizedformats
+  // The request is visible even when the browser will deny permission.
+  {
+    featureId: "clipboard-unsanitized-formats",
+    compatKey: "api.Clipboard.read.formats_unsanitized_parameter",
+    kind: "callMemberWithArgs",
+    iface: "Clipboard",
+    globals: ["navigator.clipboard"],
+    prop: "read",
+    objectArg: { index: 0, arrayIncludes: { key: "unsanitized", value: "text/html" } },
+  },
   // https://w3c.github.io/reporting/#dom-reportingobserveroptions-types
   // types is a sequence. Each distinct report type has its own compatibility key.
   ...[
