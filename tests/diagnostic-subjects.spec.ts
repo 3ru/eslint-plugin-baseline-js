@@ -269,18 +269,16 @@ describe("diagnostic subjects", () => {
     const fixture = await createTypedFixture(
       `declare const canvas: HTMLCanvasElement; declare const gl: WebGLRenderingContext;\n${code}`,
     );
-    let messages;
     try {
       const program = ts.createProgram([fixture.samplePath], fixture.compilerOptions);
       expect(ts.getPreEmitDiagnostics(program)).toEqual([]);
-      messages = await lintTypedFixture(fixture, options);
+      const messages = await lintTypedFixture(fixture, options);
+      expect(messages).toHaveLength(1);
+      expect(messages[0].message.startsWith(`${subject} `)).toBe(true);
+      expect(messages[0].message.endsWith(`Feature ID: ${id}.`)).toBe(true);
     } finally {
       await rm(fixture.root, { recursive: true, force: true });
     }
-
-    expect(messages).toHaveLength(1);
-    expect(messages[0].message.startsWith(`${subject} `)).toBe(true);
-    expect(messages[0].message.endsWith(`Feature ID: ${id}.`)).toBe(true);
   });
 
   it.each([

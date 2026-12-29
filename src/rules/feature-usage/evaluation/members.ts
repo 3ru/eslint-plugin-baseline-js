@@ -161,7 +161,10 @@ export class Members {
       if (member?.prop === key)
         record.prependsArguments = (record.prependsArguments ?? true) && !!binding?.prepends;
       const method = binding?.target ?? builtin ?? path;
-      if (method?.endsWith(`.prototype.${key}`)) (record.methods ??= new Set()).add(method);
+      if (method?.endsWith(`.prototype.${key}`)) {
+        record.methods ??= new Set();
+        record.methods.add(method);
+      }
     }
     if (found === "skipped") record.program = true;
     else if (found === "absent") record.described = true;

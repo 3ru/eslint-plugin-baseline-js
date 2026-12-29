@@ -51,7 +51,7 @@ export interface PlatformTypes {
   /** What `Object.assign` copies from a value of the type. */
   placementOf(type: ts.Type, prop: string): Placement;
   /** The type of the instances that a constructor type makes. */
-  instanceOf(constructor: ts.Type | undefined): ts.Type | undefined;
+  instanceOf(constructorType: ts.Type | undefined): ts.Type | undefined;
   isCallable(type: ts.Type): boolean;
   /** Whether a function type belongs to the platform. */
   isPlatformFunction(type: ts.Type | undefined): boolean;
@@ -406,8 +406,8 @@ export function createPlatformTypes(services: TypedParserServices, ast: Node): P
       const key = symbols.get(prop);
       return key && types.placementOfSymbol(type, key);
     },
-    instanceOf(constructor) {
-      const prototype = constructor && propertyOf(constructor, "prototype");
+    instanceOf(constructorType) {
+      const prototype = constructorType && propertyOf(constructorType, "prototype");
       const declaration = prototype?.getDeclarations()?.[0];
       return declaration && checker.getTypeOfSymbolAtLocation(prototype, declaration);
     },

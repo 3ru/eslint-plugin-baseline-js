@@ -187,7 +187,10 @@ function fillCollection(
   at: Node,
 ): void {
   const { heap, model, protocols } = machine;
-  if (name === "WeakRef") return model.setList(collection, [given]);
+  if (name === "WeakRef") {
+    model.setList(collection, [given]);
+    return;
+  }
   const isEmpty = given.every((it) => it === undefined || it === null);
   // Weak collection constructors read the insertion method before consuming the iterable.
   const method = name === "WeakMap" ? "set" : name === "WeakSet" ? "add" : undefined;
@@ -195,12 +198,14 @@ function fillCollection(
     machine.members.read([collection], method, at);
   const source = isEmpty ? given : protocols.toList(given, at);
   const items = isEmpty ? [] : heap.visibleElements(source);
-  if (!items) return model.setList(collection, [heap.itemsIn(source, at)], false);
-  if (name.endsWith("Set")) return model.setList(collection, items);
-  model.setList(
-    collection,
-    items.map((entry, index) => [heap.makeEntry(at, partsOf(machine, entry), index)]),
-  );
+  if (!items) model.setList(collection, [heap.itemsIn(source, at)], false);
+  else if (name.endsWith("Set")) model.setList(collection, items);
+  else {
+    model.setList(
+      collection,
+      items.map((entry, index) => [heap.makeEntry(at, partsOf(machine, entry), index)]),
+    );
+  }
 }
 
 /** The constructors of collections. Without `new` they throw. */
