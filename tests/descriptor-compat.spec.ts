@@ -177,6 +177,65 @@ describe("descriptor compatibility validation", () => {
     expect(checkDescriptors(statics, webFeatures, "api.")).toHaveLength(statics.length);
   });
 
+  it("distinguishes static operations and attributes even with a _static key", () => {
+    const statics = apiDescriptors.filter(
+      (desc) => desc.kind === "callStatic" || desc.kind === "staticMember",
+    );
+    expect(new Set(statics.map(({ kind }) => kind)).size).toBe(2);
+    expect(checkDescriptors(statics, webFeatures, "api.")).toEqual([]);
+    const invalid = statics.map((desc) => ({
+      ...desc,
+      kind: desc.kind === "callStatic" ? "staticMember" : "callStatic",
+    }));
+    expect(checkDescriptors(invalid, webFeatures, "api.")).toHaveLength(invalid.length);
+  });
+
+  it("rejects a focus option treated as a constructor option or a dotted global", () => {
+    const featureId = "focus-events";
+    const compatKey = "api.HTMLElement.focus.options_preventScroll_parameter";
+    const invalid = [
+      {
+        kind: "newWithOptions",
+        name: "HTMLElement",
+        objectArg: { index: 1, hasKeys: ["preventScroll"] },
+      },
+      { kind: "callGlobal", name: compatKey.slice(4) },
+      { kind: "newIdent", name: compatKey.slice(4) },
+    ].map((desc) => ({ featureId, compatKey, ...desc }));
+    expect(checkDescriptors(invalid, webFeatures, "api.")).toHaveLength(invalid.length);
+  });
+
+  it("checks the argument positions for non-registered symbols and rejects behavior labels as members", () => {
+    const patterns = builtinDescriptors.filter(({ compatKey }) =>
+      /\.symbol_as_(?:keys|target)$/.test(compatKey),
+    );
+    expect(new Set(patterns.map(({ compatKey }) => compatKey)).size).toBe(5);
+    expect(checkDescriptors(patterns, webFeatures, "javascript.builtins.")).toEqual([]);
+    const invalid = patterns.flatMap((desc) => {
+      const { featureId, compatKey } = desc;
+      const path = compatKey.slice("javascript.builtins.".length).split(".");
+      const prop = path.pop();
+      const base = path.join(".");
+      return [
+        { featureId, compatKey, kind: "instanceMember", iface: base, prop },
+        { featureId, compatKey, kind: "callStatic", base, prop },
+        { featureId, compatKey, kind: "staticMember", base, prop },
+        ...(desc.kind === "newIdent"
+          ? [
+              { ...desc, weakSymbol: undefined },
+              { ...desc, weakSymbol: desc.weakSymbol === "target" ? "entries" : "target" },
+            ]
+          : [
+              { ...desc, weakSymbolArgs: undefined },
+              { ...desc, weakSymbolArgs: [1] },
+            ]),
+      ];
+    });
+    expect(checkDescriptors(invalid, webFeatures, "javascript.builtins.")).toHaveLength(
+      invalid.length,
+    );
+  });
+
   it("requires the reviewed ClipboardItem type and argument for each format key", () => {
     const formats = apiDescriptors
       .filter((descriptor) => descriptor.kind === "newWithOptions")
@@ -240,6 +299,11 @@ describe("descriptor compatibility validation", () => {
     const options = builtinDescriptors.filter(({ kind }) => kind === "newWithOptions");
     const problems = (descriptors: object[]) =>
       checkDescriptors(descriptors, webFeatures, "javascript.builtins.");
+    const malformed = options.flatMap((option) => [
+      { ...option, objectArg: undefined },
+      { ...option, objectArg: { ...option.objectArg, index: 9 } },
+    ]);
+    expect(problems(malformed)).toHaveLength(malformed.length);
     expect(problems(options)).toEqual([]);
     const swapped = options.flatMap((descriptor) =>
       options

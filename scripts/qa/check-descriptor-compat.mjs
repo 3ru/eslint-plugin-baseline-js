@@ -103,18 +103,25 @@ function isReviewed(desc) {
  * @param {string} prefix
  */
 function namesOption({ name, compatKey, objectArg }, prefix) {
-  const { hasKeys = [], keyValues = [] } = objectArg;
-  const options = [...hasKeys, ...keyValues.flatMap(({ key, values }) => (values ? [] : key))];
-  return (
-    compatKey.startsWith(`${prefix}${name}.`) &&
-    options.length === 1 &&
-    compatKey.endsWith(`.options_${options[0]}_parameter`)
+  const owner = `${prefix}${name}.${name?.split(".").at(-1)}.`;
+  if (!compatKey.startsWith(owner)) return false;
+  const key = /^(?:options_parameter\.)?options_(\w+)_parameter$/.exec(
+    compatKey.slice(owner.length),
+  )?.[1];
+  if (!key) return false;
+  // SharedWorker, Error and the Intl constructors take their options second.
+  // Error installs a cause even when its value is undefined.
+  return isDeepStrictEqual(
+    objectArg,
+    key === "cause" ? { index: 1, keyValues: [{ key }] } : { index: 1, hasKeys: [key] },
   );
 }
 
 /** @param {GeneratedDescriptor} desc @param {Set<string>} keys @param {SourceFeatures[string]} feature */
 function matchesApiDescriptor(desc, keys, feature) {
   if (!keys.size) return true;
+  if ((desc.kind === "callGlobal" || desc.kind === "newIdent") && desc.name?.includes("."))
+    return false;
   switch (desc.kind) {
     case "callGlobal":
       if (desc.objectArg) return isReviewed(desc);
@@ -128,13 +135,15 @@ function matchesApiDescriptor(desc, keys, feature) {
     case "newWithOptions":
       return namesOption(desc, "api.") || isReviewed(desc);
     case "callStatic":
-    case "staticMember":
+    case "staticMember": {
       // An unqualified key can also describe a behavior, such as ClipboardItem.type_web.
+      const member = definitions.get(desc.base)?.statics.get(desc.prop);
+      const key = `api.${desc.base}.${desc.prop}`;
       return (
-        keys.has(`api.${desc.base}.${desc.prop}_static`) ||
-        (keys.has(`api.${desc.base}.${desc.prop}`) &&
-          !!definitions.get(desc.base)?.statics.has(desc.prop))
+        member?.isOperation === (desc.kind === "callStatic") &&
+        (keys.has(`${key}_static`) || keys.has(key))
       );
+    }
     case "event":
       return matchesEvent(desc.iface, desc.type, desc.compatKey);
     case "member":
@@ -200,6 +209,10 @@ function matchesJsbiDescriptor(desc, keys) {
   if (!keys.size) return true;
   /** @param {string} k */
   const hasKey = (k) => keys.has(k);
+  // These labels describe an argument. They never name a member, even on the right owner.
+  if (/\.symbol_as_(?:keys|target)$/.test(desc.compatKey)) return isReviewed(desc);
+  if (/\.options_\w+_parameter$/.test(desc.compatKey) && desc.kind !== "newWithOptions")
+    return false;
   switch (desc.kind) {
     case "newMember":
       return (
@@ -211,7 +224,7 @@ function matchesJsbiDescriptor(desc, keys) {
     case "member":
       return builtinMemberKeys(desc.base, desc.prop).some(hasKey);
     case "newIdent":
-      if (desc.weakSymbol) return isReviewed(desc);
+      if (desc.weakSymbol) return false;
       if (desc.withoutArguments) {
         const { name } = desc;
         return hasKey(`javascript.builtins.${name}.${name}.constructor_without_parameters`);

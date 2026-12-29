@@ -16,10 +16,15 @@ function reportedAs(featureId, code) {
   return { code, featureId };
 }
 
+/** @param {string} method @param {string} code @returns {KeyUse} */
+function weakSymbol(method, code) {
+  return { code, subjects: [`A non-registered symbol in ${method}()`] };
+}
+
 /**
  * Uses of the keys whose name does not say how a program uses them.
  *
- * @type {Readonly<Record<string, string | KeyUse | string[]>>}
+ * @type {Readonly<Record<string, string | KeyUse | KeyUse[]>>}
  */
 const WRITTEN_USES = {
   "builtins.Array.@@unscopables": "with ([]) { keys; }",
@@ -42,11 +47,19 @@ const WRITTEN_USES = {
   "builtins.Date.toLocaleTimeString.iana_time_zone_names":
     'new Date().toLocaleTimeString("en", { timeZone: "Asia/Tokyo" });',
   "builtins.FinalizationRegistry.register.symbol_as_target": [
-    "new FinalizationRegistry(() => {}).register(Symbol(), 1);",
-    "declare const registry: FinalizationRegistry<number>; registry.register({}, 1, Symbol());",
+    weakSymbol(
+      "FinalizationRegistry.prototype.register",
+      "new FinalizationRegistry(() => {}).register(Symbol(), 1);",
+    ),
+    weakSymbol(
+      "FinalizationRegistry.prototype.register",
+      "declare const registry: FinalizationRegistry<number>; registry.register({}, 1, Symbol());",
+    ),
   ],
-  "builtins.FinalizationRegistry.unregister.symbol_as_target":
+  "builtins.FinalizationRegistry.unregister.symbol_as_target": weakSymbol(
+    "FinalizationRegistry.prototype.unregister",
     "new FinalizationRegistry(() => {}).unregister(Symbol());",
+  ),
   "builtins.Generator": "(function* () {})();",
   "builtins.GeneratorFunction": "(function* () {}).constructor;",
   "builtins.GeneratorFunction.GeneratorFunction": "new (function* () {}).constructor();",
@@ -98,13 +111,16 @@ const WRITTEN_USES = {
   "builtins.Temporal": "Temporal.Now;",
   "builtins.TypedArray.constructor_without_parameters": "new Uint8Array();",
   "builtins.WeakMap.symbol_as_keys": [
-    "new WeakMap([[Symbol(), 1]]);",
-    "declare const map: WeakMap<symbol, number>; map.set(Symbol(), 1);",
+    weakSymbol("new WeakMap", "new WeakMap([[Symbol(), 1]]);"),
+    weakSymbol(
+      "WeakMap.prototype.set",
+      "declare const map: WeakMap<symbol, number>; map.set(Symbol(), 1);",
+    ),
   ],
-  "builtins.WeakRef.WeakRef.symbol_as_target": "new WeakRef(Symbol());",
+  "builtins.WeakRef.WeakRef.symbol_as_target": weakSymbol("new WeakRef", "new WeakRef(Symbol());"),
   "builtins.WeakSet.symbol_as_keys": [
-    "new WeakSet([Symbol()]);",
-    "declare const set: WeakSet<symbol>; set.add(Symbol());",
+    weakSymbol("new WeakSet", "new WeakSet([Symbol()]);"),
+    weakSymbol("WeakSet.prototype.add", "declare const set: WeakSet<symbol>; set.add(Symbol());"),
   ],
   classes: "(class {});",
   "classes.constructor": "(class { constructor() {} });",
@@ -362,7 +378,7 @@ function memberUses(owner, property, place = placeOf(owner, property)) {
  */
 export function usesOf(compatKey) {
   const written = WRITTEN_USES[compatKey.replace("javascript.", "")];
-  if (Array.isArray(written)) return written.map((code) => ({ code }));
+  if (Array.isArray(written)) return written;
   if (written) return [typeof written === "string" ? { code: written } : written];
 
   const path = /^javascript\.builtins\.([\w.]+)$/.exec(compatKey)?.[1];
@@ -376,9 +392,9 @@ export function usesOf(compatKey) {
   }
   const withoutArguments = /^(\w+)\.\1\.constructor_without_parameters$/.exec(path)?.[1];
   if (withoutArguments) return [{ code: `new ${withoutArguments}();` }];
-  const constructor = /^((?:\w+\.)?(\w+))\.\2$/.exec(path)?.[1];
-  if (constructor)
-    return [{ code: `new ${constructor}();` }, { code: `(class extends ${constructor} {});` }];
+  const className = /^((?:\w+\.)?(\w+))\.\2$/.exec(path)?.[1];
+  if (className)
+    return [{ code: `new ${className}();` }, { code: `(class extends ${className} {});` }];
   const trap = /^Proxy\.handler\.(\w+)$/.exec(path)?.[1];
   if (trap) return [{ code: `new Proxy({}, { ${trap}() {} });` }];
 
