@@ -261,7 +261,14 @@ export function createRealm(
     const path = holder && `${holder}.${key}`;
     // The listed method receivers on navigator have [SameObject] in Web IDL.
     if (path && receiverInterface(path)) return builtin(path, { type, member });
-    const made = { type, member, path, suppliedBy: origin.type?.(), isLanguage };
+    const made = {
+      type,
+      member,
+      path,
+      suppliedBy: origin.type?.(),
+      suppliedAs: describedBy.assertedType,
+      isLanguage,
+    };
     const isUnknown = object.knownBy === "nothing" && !member;
     return adopt(new AbstractObject(made, isUnknown ? "nothing" : "type"), at);
   }

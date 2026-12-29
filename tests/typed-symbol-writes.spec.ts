@@ -51,6 +51,7 @@ it("reports the native iterator only where it can still be read", async () => {
     "declare const x: () => symbol; const k: typeof key = (x as () => typeof key)(); Reflect.set(s, k, local); s[«key»]();",
     "declare const x: () => typeof key; const k: typeof key = x(); Reflect.set(s, k, local); s[key]();",
     "function install(k: typeof key) { Reflect.set(s, k, local); } install(Symbol.iterator as unknown as typeof key); s[«key»]();",
+    "declare const x: { k: symbol }; function install(o: { k: typeof key }) { s[o.k] = local; } install(x as { k: typeof key }); s[«key»]();",
     "function install(k: typeof Symbol.asyncIterator) { Reflect.set(s, k, local); s[key](); }",
     "Reflect.set(s, key, local); const { [Symbol.asyncIterator]: read } = s;",
     "Object.assign({}, s)[key]?.(); s[«key»]();",

@@ -77,6 +77,8 @@ export interface Origin {
   readonly isLanguage?: boolean;
   /** The type that describes the object holding this value, when the value itself is not visible. */
   readonly suppliedBy?: ts.Type;
+  /** The type asserted for an object before a member was read from it. */
+  readonly suppliedAs?: () => ts.Type | undefined;
   /** Whether the object is a serialized copy, which holds the attributes of its type as data. */
   readonly isSnapshot?: boolean;
   /** What a parser reads from a text that visible code made. */

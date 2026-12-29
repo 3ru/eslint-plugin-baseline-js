@@ -60,6 +60,9 @@ it("checks the names a key can have at the read", async () => {
     'declare const x: { on: true, k: "getOrInsert" } | { on: false, k: "set" }; const alias = x; if (alias.on) { const { k } = alias; m[k] = () => 0; m.getOrInsert("a", 1); }',
     'declare const x: ["getOrInsert"]; const [k] = x; Reflect.set(m, k, () => 0); m.getOrInsert("a", 1);',
     'declare const x: string; function install(k: "getOrInsert") { m[k] = () => 0; } install(x as "getOrInsert"); m.«getOrInsert»("a", 1);',
+    'declare const x: { k: string }; function install({ k }: { k: "getOrInsert" }) { m[k] = () => 0; } install(x as { k: "getOrInsert" }); m.«getOrInsert»("a", 1);',
+    'declare const x: unknown; function install(o: { k: "getOrInsert" }) { Reflect.set(m, o.k, () => 0); } install(x as { k: "getOrInsert" }); m.«getOrInsert»("a", 1);',
+    'declare const x: { k: "getOrInsert" }; function install({ k }: { k: "getOrInsert" }) { m[k] = () => 0; } install(x); m.getOrInsert("a", 1);',
     'function f(k: string) { if (k !== "getOrInsert") return; const alias = k; m[alias] = () => 0; return m.getOrInsert("a", 1); }',
     "const k = `union`; function f() { return s[«k»](s); }",
   ];

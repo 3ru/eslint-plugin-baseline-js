@@ -1,4 +1,5 @@
 import type { Node } from "estree";
+import type ts from "typescript";
 import { getValueSource, unwrap } from "../../../util/ast";
 import type { PlatformTypes } from "../platform-types";
 import type { SourceIndex } from "../source-index";
@@ -60,8 +61,14 @@ export function canSupplyKey(index: SourceIndex, types: PlatformTypes, place: No
   // A later guard can narrow an alias. Compare the value at its declaration.
   const alias = given.type === "Identifier" ? index.variableOf(given)?.defs[0] : undefined;
   const init = alias?.type === "Variable" ? alias.node.init : undefined;
-  const before = types.typeAt(source);
-  const after = types.typeAt(init ?? given);
+  return supportsAssertion(types, types.typeAt(source), types.typeAt(init ?? given));
+}
+
+function supportsAssertion(
+  types: PlatformTypes,
+  before: ts.Type | undefined,
+  after: ts.Type | undefined,
+): boolean {
   if (!before || !after || types.isAny(before)) return false;
   return (
     before === after || types.branches(before).every((part) => types.isAssignable(part, after))
@@ -103,8 +110,12 @@ export function typedKeys(
   // A default or a branch can supply the same name as a declared key.
   const matches = value.every((item) => {
     if (!(item instanceof AbstractObject)) return !symbol && item === names[0];
-    const { place } = item;
-    return item.knownBy === "type" && place && agrees(place) && canSupplyKey(index, types, place);
+    const { place, origin } = item;
+    if (item.knownBy !== "type" || !place || !agrees(place)) return false;
+    // A caller can assert the shape of the object before the callee extracts its key.
+    if (origin.suppliedAs && !supportsAssertion(types, origin.suppliedBy, origin.suppliedAs()))
+      return false;
+    return canSupplyKey(index, types, place);
   });
   return matches || narrowed(key) || narrowed(getValueSource(key, index.sourceCode)) ? keys : "any";
 }
