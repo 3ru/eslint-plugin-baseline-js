@@ -37,6 +37,7 @@ it("reports native members that survive a write to a frozen receiver", async () 
       "if (Math.random()) Object.freeze(ReadableStream.prototype); else s[key] = local; Reflect.set(s, key, local); s[«key»]();",
       "const freeze = Object.freeze; freeze(ReadableStream.prototype); Reflect.set(s, key, local); s[«key»]();",
       "const proto = Object.getPrototypeOf(s); Object.freeze(proto); Reflect.set(s, key, local); s[«key»]();",
+      "if (Math.random()) { Object.freeze(ReadableStream.prototype); Object.defineProperty(s, key, { value: local }); } else { s[key] = local; } Reflect.set(s, key, local); s[key]();",
       "Object.freeze(ReadableStream.prototype); Reflect.defineProperty(s, key, { value: local }); s[key]();",
       "s[key] = local; Object.freeze(ReadableStream.prototype); Reflect.set(s, key, local); s[key]();",
     ],

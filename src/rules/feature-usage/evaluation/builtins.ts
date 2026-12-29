@@ -12,6 +12,7 @@ import {
   type Arguments,
   argumentsOf,
   type Descriptor,
+  type KeySelection,
   type Origin,
   plain,
   type Slot,
@@ -59,7 +60,7 @@ function writeDescriptor(machine: Machine, slot: Slot, at: Node, role: string): 
   return [descriptor];
 }
 
-/** A direct write can take an identifier whose type fixes the name at the call. */
+/** A direct write can take a key whose type fixes the internal name at the call. */
 export function typedWriteName(
   at: Node,
   index: SourceIndex,
@@ -68,18 +69,23 @@ export function typedWriteName(
   if (at.type !== "CallExpression") return;
   // A spread, `call` or `bind` can put the key in a different position.
   const [target, key] = at.arguments;
-  if (key?.type !== "Identifier" || target.type === "SpreadElement") return;
+  if (!key || target.type === "SpreadElement") return;
+  if (key.type !== "Identifier" && key.type !== "MemberExpression") return;
   const path = getGlobalPath(at.callee, index.sourceCode)?.names.join(".");
   if (!path || namedWrites.get(path) !== 1) return;
+  const symbol = types.symbolKey(key);
+  if (symbol) return symbol.prop;
+  if (key.type !== "Identifier") return;
   const names = types.literalKeys(key);
-  return names.length === 1 ? names[0] : undefined;
+  const keys = names.length === 1 ? keysIn(names) : "any";
+  return keys === "any" ? undefined : keys[0];
 }
 
 function writtenKeys(machine: Machine, at: Node, value: Value): Keys {
   const keys = keysIn(value);
   if (keys !== "any") return keys;
   const name = typedWriteName(at, machine.index, machine.types);
-  return name === undefined ? keys : keysIn([name]);
+  return name === undefined ? keys : [name];
 }
 
 function defineProperty(onFailure: "throw" | "ignore"): Operation {
@@ -103,7 +109,8 @@ function defineProperty(onFailure: "throw" | "ignore"): Operation {
 function defineAll(machine: Machine, target: Value, descriptors: Value, at: Node): void {
   const { model } = machine;
   model.each(present(descriptors), (source) => {
-    const names = source instanceof AbstractObject ? model.namesOf(source, false, true) : undefined;
+    const names =
+      source instanceof AbstractObject ? model.namesOf(source, "enumerable") : undefined;
     const define = (name: string) => {
       const descriptor = readDescriptor(machine, model.get(source, name, at), at);
       model.each(names?.isExact ? [true] : [true, false], (isDefined) => {
@@ -187,18 +194,21 @@ const getOwnPropertyDescriptors: Operation = (machine, invocation) => {
   });
 };
 
+type ListEntry = (
+  key: Value,
+  value: () => Value,
+  machine: Machine,
+  at: Node,
+  index: number,
+) => Value;
+
 /** Lists the members of an object as an array. */
-function listProperties(
-  isAll: boolean,
-  entryOf: (key: Value, value: () => Value, machine: Machine, at: Node, index: number) => Value,
-  includeSymbols = false,
-): Operation {
+function listProperties(mode: KeySelection, entryOf: ListEntry = (key) => key): Operation {
   return (machine, invocation) => {
     const { at } = invocation;
     const { heap, model } = machine;
     return model.collect(argument(invocation, 0, machine), (source) => {
-      const names =
-        source instanceof AbstractObject ? model.namesOf(source, isAll, includeSymbols) : undefined;
+      const names = source instanceof AbstractObject ? model.namesOf(source, mode) : undefined;
       if (!names) return [heap.typed(at)];
       const read = (key: Value) => {
         const names = keysIn(key);
@@ -211,9 +221,6 @@ function listProperties(
     });
   };
 }
-
-const listKeys = listProperties(false, (key) => key);
-const listAllKeys = listProperties(true, (key) => key);
 
 /** Whether an object has a member of its own. */
 function hasOwn(target: Value, key: Value): Value {
@@ -301,7 +308,7 @@ const createProxy: Operation = (machine, invocation) => {
   const { calls, heap, identity, model, state } = machine;
   const [target, handler] = [0, 1].map((index) => argument(invocation, index, machine));
   const [holder] = handler;
-  const names = holder instanceof AbstractObject ? model.namesOf(holder, true) : undefined;
+  const names = holder instanceof AbstractObject ? model.namesOf(holder, "strings") : undefined;
   const type = () => machine.types.typeAt(at);
   if (handler.length !== 1 || !names?.isExact) {
     identity.lose(target);
@@ -517,11 +524,12 @@ export const builtins: ReadonlyMap<string, Operation> = new Map(
     "Object.getOwnPropertyDescriptor": getOwnPropertyDescriptor,
     "Reflect.getOwnPropertyDescriptor": getOwnPropertyDescriptor,
     "Object.getOwnPropertyDescriptors": getOwnPropertyDescriptors,
-    "Object.getOwnPropertyNames": listAllKeys,
-    "Object.keys": listKeys,
-    "Reflect.ownKeys": listProperties(true, (key) => key, true),
-    "Object.values": listProperties(false, (_key, value) => value()),
-    "Object.entries": listProperties(false, (key, value, machine, at, index) => [
+    "Object.getOwnPropertyNames": listProperties("strings"),
+    "Object.getOwnPropertySymbols": listProperties("symbols"),
+    "Object.keys": listProperties("enumerableStrings"),
+    "Reflect.ownKeys": listProperties("all"),
+    "Object.values": listProperties("enumerableStrings", (_key, value) => value()),
+    "Object.entries": listProperties("enumerableStrings", (key, value, machine, at, index) => [
       machine.heap.makeEntry(at, [key, value()], index),
     ]),
     "Object.fromEntries": fromEntries,
@@ -672,7 +680,8 @@ export const namedWrites: ReadonlyMap<string, number> = new Map([
 /** The operations that leave the object that they get as it is. */
 export const readings: ReadonlySet<string> = new Set([
   ...["Object.keys", "Object.values", "Object.entries", "Object.hasOwn", "Reflect.ownKeys"],
-  ...["Object.getOwnPropertyNames", "Object.getOwnPropertyDescriptor", "Object.getPrototypeOf"],
+  ...["Object.getOwnPropertyNames", "Object.getOwnPropertySymbols"],
+  ...["Object.getOwnPropertyDescriptor", "Object.getPrototypeOf"],
   ...["Reflect.get", "Reflect.getOwnPropertyDescriptor", "Reflect.getPrototypeOf"],
 ]);
 

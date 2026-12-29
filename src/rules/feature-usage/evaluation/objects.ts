@@ -39,6 +39,9 @@ export interface PlatformMember {
   readonly isGlobal?: boolean;
 }
 
+/** Which own keys an operation visits. */
+export type KeySelection = "enumerableStrings" | "enumerable" | "strings" | "symbols" | "all";
+
 /** The elements of an array, the values of a set, or the entries of a map. */
 export interface List {
   readonly items: readonly Value[];
@@ -469,7 +472,7 @@ export function createObjectModel(state: State, realm: Realm, identities: Identi
     for (const candidate of candidates) {
       if (typeof candidate === "string" || !("describedBy" in candidate)) continue;
       const { frozen } = candidate.describedBy;
-      if (!frozen || frozen.holds.length === 1) continue;
+      if (!frozen || frozen.holds.length < 2) continue;
       // An own member may only exist on the path where its prototype was frozen.
       each(frozen.holds, (isFrozen) => {
         state.assume(frozen, isFrozen);
@@ -707,29 +710,34 @@ export function createObjectModel(state: State, realm: Realm, identities: Identi
    */
   function namesOf(
     object: AbstractObject,
-    isAll = false,
-    includeSymbols = false,
+    mode: KeySelection = "enumerableStrings",
   ): List | undefined {
     const { elements, origin, others, properties } = object;
-    if (elements.holds.length === 1 && elements.holds[0] !== unseen) {
-      const [{ items, isExact }] = elements.holds;
-      if (origin.iface === "Array")
-        return {
-          items: isExact ? items.map((_item, index) => [String(index)]) : [[unseen]],
-          isExact,
-        };
-    }
-    if (origin.type || object.oneOf) return;
+    const includeSymbols = mode === "symbols" || mode === "all" || mode === "enumerable";
+    const includeNonEnumerable = mode !== "enumerableStrings" && mode !== "enumerable";
+    const array =
+      origin.iface === "Array" && elements.holds.length === 1 ? elements.holds[0] : unseen;
+    if (object.oneOf || (origin.type && array === unseen)) return;
     let isExact = !object.isOpen() && others.holds.every((slot) => slot === "absent");
     const items: Value[] = isExact ? [] : [[unseen]];
+    if (array !== unseen && mode !== "symbols") {
+      isExact &&= array.isExact;
+      if (array.isExact) array.items.forEach((_item, index) => items.push([String(index)]));
+      else items.push([unseen]);
+      if (includeNonEnumerable) items.push(["length"]);
+    }
     const symbols: Value[] = [];
     for (const [key, { holds }] of properties) {
       const isListed = (slot: Slot) =>
-        typeof slot === "object" ? isAll || slot.enumerable : slot === "hidden" || slot === unseen;
+        typeof slot === "object"
+          ? includeNonEnumerable || slot.enumerable
+          : slot === "hidden" || slot === unseen;
       if (/^(?:#|\[\[)/.test(key) || !holds.some(isListed)) continue;
       const value = realm.keyValue(key);
-      if (typeof value === "string") items.push([value]);
-      else if (includeSymbols) symbols.push([value]);
+      if (typeof value === "string") {
+        if (mode === "symbols") continue;
+        items.push([value]);
+      } else if (includeSymbols) symbols.push([value]);
       else continue;
       isExact &&= holds.every((slot) => typeof slot === "object" && isListed(slot));
     }

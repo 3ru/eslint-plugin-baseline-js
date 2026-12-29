@@ -1293,7 +1293,8 @@ const writes: ReadonlySet<string> = new Set<Node["type"]>([
 
 /** The operations that give a list of what an object has. */
 const listing: ReadonlySet<string> = new Set([
-  ...["Object.entries", "Object.values", "Object.keys", "Object.getOwnPropertyNames"],
+  ...["Object.entries", "Object.values", "Object.keys"],
+  ...["Object.getOwnPropertyNames", "Object.getOwnPropertySymbols"],
   ...[...builtins.keys()].filter((path) => /\.(?:ownKeys|from|of)$/.test(path)),
 ]);
 
