@@ -100,6 +100,41 @@ describe("RequestInit options", () => {
     },
   );
 
+  it("checks fetch and its options when other code can call back before replacement", async () => {
+    const use = "fetch('/', { priority: 'high' });";
+    const load = `function load() { ${use} }`;
+    const replace = "window['fet' + 'ch'] = shim;";
+    const native = await fetchReports(use);
+    expect(native).toHaveLength(2);
+    for (const give of [
+      "consume(load);",
+      "window.consume(load);",
+      "app.consume({ run: load });",
+      "consume([load]);",
+      "new Subscriber(load);",
+      "consume(load.bind(null));",
+      "function setTimeout(run) { run(); } setTimeout(load);",
+    ]) {
+      expect(await fetchReports(`${load} ${give} ${replace}`), give).toEqual(native);
+      expect(await fetchReports(`${load} ${replace} ${give}`), give).toEqual([]);
+    }
+
+    for (const defer of [
+      "setTimeout(load);",
+      "addEventListener('click', load);",
+      "const later = window.setTimeout; later(load);",
+      "queueMicrotask(load);",
+      "requestAnimationFrame(load);",
+      "new MutationObserver(load);",
+      "Promise.resolve().then(load);",
+    ])
+      expect(await fetchReports(`${load} ${defer} ${replace}`), defer).toEqual([]);
+    expect(await fetchReports(`${load} consume(load); window.fetch = shim;`)).toEqual(native);
+    expect(await fetchReports(`function load(fetch) { ${use} } consume(load); ${replace}`)).toEqual(
+      [],
+    );
+  });
+
   it("keeps the native check when a key changes or its definition is recursive", async () => {
     const use = "fetch('/', { priority: 'high' });";
     const native = await lint(use);

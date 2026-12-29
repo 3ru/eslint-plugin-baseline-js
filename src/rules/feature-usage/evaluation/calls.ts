@@ -6,7 +6,9 @@ import type {
   TaggedTemplateExpression,
 } from "estree";
 import { unwrap } from "../../../util/ast";
+import { isLanguageObject } from "../member-tables";
 import { memoize } from "../memoize";
+import { bindingAt, propertyAt } from "../write-effects";
 import { builtins } from "./builtins";
 import type { Owner } from "./callers";
 import type { Context, Frame } from "./frames";
@@ -137,7 +139,21 @@ export class Calls {
     const isGiven = given.values.flat().some((thing) => thing instanceof AbstractObject);
     const matters = isGiven || this.machine.outside.isWaiting;
     if (matters && !this.isPlatform(callee.origin, at)) return this.callUnseen(given, at);
+    if (isGiven && !isLanguage) this.mayCallBackNow(callee.origin, args, at);
     return this.callPlatform(given, at, isLanguage ? "language" : "web");
+  }
+
+  /**
+   * A name on the global object can belong to an application. Without a type or a platform
+   * binding, the call may run a callback before it returns, even one inside an argument.
+   */
+  mayCallBackNow({ member, path, type }: Origin, args: Arguments, at: Node): void {
+    if (!member || !args.values.length || type?.()) return;
+    const root = member.isGlobal ? member.prop : path?.split(".")[0];
+    if (!root || isLanguageObject(root) || bindingAt("window", root) || propertyAt("window", root))
+      return;
+    const passed = [...this.machine.heap.reachableFrom(args.values.flat())];
+    this.mayRun(callbacksIn(unseen, passed).map((it) => () => this.callBack(it, at)));
   }
 
   /** Whether the platform has a function. Without a type, the name of the callee tells. */

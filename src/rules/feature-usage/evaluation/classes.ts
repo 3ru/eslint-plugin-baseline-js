@@ -222,7 +222,10 @@ export class Classes {
     }
     if (constructors.has(builtin)) return calls.call(callee, [undefined], args, at);
     if (callee === unseen || !calls.isPlatform(origin, at)) calls.callUnseen(args, at);
-    else calls.callPlatform(args, at, isLanguage ? "language" : "web");
+    else {
+      if (!isLanguage) calls.mayCallBackNow(origin, args, at);
+      calls.callPlatform(args, at, isLanguage ? "language" : "web");
+    }
     const instance = heap.instance(at, builtin || undefined);
     this.constructed.set(instance, args);
     // An object made through a proxy can have any member.

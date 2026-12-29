@@ -59,6 +59,7 @@ describe.each([
       `const p = new Proxy(store, { get: () => fn }); ${call}`,
       `if (flag) ${proto}.${method} = fn; ${call}`,
       `${call} ${prop} = fn;`,
+      `function use() { ${call} } app.run(use); ${prop} = fn;`,
       `const saved = ${prop}; ${prop} = fn; ${prop} = saved; ${call}`,
       `${prop} = fn; delete ${prop}; ${call}`,
       `Object.freeze(${proto}); Reflect.set(${receiver}, "${method}", fn); ${call}`,
