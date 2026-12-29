@@ -60465,6 +60465,26 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.HTMLCanvasElement.getContext.webgl2_context.options_desynchronized_parameter"
   },
   {
+    "featureId": "clipboard-svg",
+    "compatKey": "api.ClipboardItem.type_image_svg_xml",
+    "kind": "newWithOptions",
+    "name": "ClipboardItem",
+    "objectArg": {
+      "index": 0,
+      "clipboardType": "image/svg+xml"
+    }
+  },
+  {
+    "featureId": "clipboard-custom-format",
+    "compatKey": "api.ClipboardItem.type_web",
+    "kind": "newWithOptions",
+    "name": "ClipboardItem",
+    "objectArg": {
+      "index": 0,
+      "clipboardType": "web"
+    }
+  },
+  {
     "featureId": "fetch",
     "compatKey": "api.fetch.options_parameter.referrerPolicy",
     "kind": "callGlobal",

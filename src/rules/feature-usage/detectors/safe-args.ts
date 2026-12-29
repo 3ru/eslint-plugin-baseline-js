@@ -11,6 +11,7 @@ import {
   getGlobalPath,
   getMethodOptions,
   getStaticMemberName,
+  getStaticPropertyName,
   getValueSource,
   objectHasKey,
   objectHasKeyWithValues,
@@ -23,8 +24,42 @@ import type { PlatformReceivers } from "../platform-receivers";
 import type { MemberResolver } from "../typed-members";
 import { type Match, matchGlobalReference } from "./safe-core";
 
-function matchesObjectArg(object: ObjectExpression | null, descriptor: ObjectArg): boolean {
+// https://mimesniff.spec.whatwg.org/#parse-a-mime-type
+// Both parts must be HTTP tokens. Parameters cannot change the essence or cause parse failure.
+const MIME_ESSENCE = /^[\t\n\r ]*([\w!#$%&'*+.^`|~-]+\/[\w!#$%&'*+.^`|~-]+)[\t\n\r ]*(?:;|$)/;
+
+/** A spread can replace a representation's data, but it cannot remove its key from the record. */
+function hasClipboardType(
+  sourceCode: SourceCode,
+  record: ObjectExpression,
+  type: NonNullable<ObjectArg["clipboardType"]>,
+): boolean {
+  const records = [record];
+  for (const object of records) {
+    for (const property of object.properties) {
+      if (property.type === "SpreadElement") {
+        const spread = unwrap(property.argument);
+        if (spread.type === "ObjectExpression") records.push(spread);
+        continue;
+      }
+      const key = getStaticPropertyName(property.key, property.computed, sourceCode);
+      if (!key) continue;
+      const custom = key.startsWith("web ");
+      const essence = MIME_ESSENCE.exec(custom ? key.slice(4) : key)?.[1];
+      if (essence && (custom ? "web" : essence.toLowerCase()) === type) return true;
+    }
+  }
+  return false;
+}
+
+function matchesObjectArg(
+  sourceCode: SourceCode,
+  object: ObjectExpression | null,
+  descriptor: ObjectArg,
+): boolean {
   if (!object) return false;
+  if (descriptor.clipboardType && !hasClipboardType(sourceCode, object, descriptor.clipboardType))
+    return false;
   for (const key of descriptor.hasKeys ?? []) {
     if (!objectHasKey(object, key)) return false;
   }
@@ -45,7 +80,10 @@ export function matchesCallOptions(
   node: CallExpression,
   options: ObjectArg | undefined,
 ) {
-  return !options || matchesObjectArg(getMethodOptions(node, options.index, sourceCode), options);
+  return (
+    !options ||
+    matchesObjectArg(sourceCode, getMethodOptions(node, options.index, sourceCode), options)
+  );
 }
 
 export function matchMethodCall(
@@ -107,7 +145,8 @@ export function matchConstructorOptions(
   callee = node.callee,
 ): Match | undefined {
   const match = matchGlobalReference(sourceCode, callee, name);
-  return match && matchesObjectArg(getCallObjectArg(node, objectArg.index, spreadLength), objectArg)
+  return match &&
+    matchesObjectArg(sourceCode, getCallObjectArg(node, objectArg.index, spreadLength), objectArg)
     ? match
     : undefined;
 }

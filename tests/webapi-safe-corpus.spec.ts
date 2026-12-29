@@ -26,9 +26,16 @@ function argumentsFor(descriptor: SafeDescriptor, computed = false): string {
         JSON.stringify(values?.[0] ?? true),
       ]),
     ];
-    args[options.index] = `{ ${entries
-      .map(([key, value]) => `${computed ? `[${JSON.stringify(key)}]` : key}: ${value}`)
-      .join(", ")} }`;
+    const properties = entries.map(
+      ([key, value]) => `${computed ? `[${JSON.stringify(key)}]` : key}: ${value}`,
+    );
+    if (options.clipboardType) {
+      const key = JSON.stringify(
+        options.clipboardType === "web" ? "web text/csv" : options.clipboardType,
+      );
+      properties.push(`${computed ? `[${key}]` : key}: ""`);
+    }
+    args[options.index] = `{ ${properties.join(", ")} }`;
   }
   return Array.from({ length: args.length }, (_, index) => args[index] ?? "null").join(", ");
 }

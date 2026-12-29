@@ -81,6 +81,8 @@ describe("descriptor compatibility validation", () => {
   it.each([
     ["ReadableStream", "transferable", "transferable-streams"],
     ["Clipboard", "type_image-png", "async-clipboard"],
+    ["ClipboardItem", "type_image_svg_xml", "clipboard-svg"],
+    ["ClipboardItem", "type_web", "clipboard-custom-format"],
   ])("rejects a member %s.%s that only labels a behavior", (iface, prop, featureId) => {
     const descriptor = {
       ...{ featureId, kind: "instanceMember", iface, prop },
@@ -89,6 +91,33 @@ describe("descriptor compatibility validation", () => {
     expect(checkDescriptors([descriptor], webFeatures, "api.")).toEqual([
       { featureId, descriptor, reason: "no-compat-key-match" },
     ]);
+  });
+
+  it("requires the reviewed ClipboardItem type and argument for each format key", () => {
+    const formats = apiDescriptors
+      .filter((descriptor) => descriptor.kind === "newWithOptions")
+      .filter(({ name }) => name === "ClipboardItem");
+    expect(formats).toHaveLength(2);
+    expect(checkDescriptors(formats, webFeatures, "api.")).toEqual([]);
+    const wrong = formats.flatMap((descriptor) => [
+      ...["callStatic", "staticMember"].map((kind) => ({
+        kind,
+        featureId: descriptor.featureId,
+        compatKey: descriptor.compatKey,
+        base: descriptor.name,
+        prop: descriptor.compatKey.split(".").at(-1),
+      })),
+      { ...descriptor, name: "Blob" },
+      { ...descriptor, objectArg: { ...descriptor.objectArg, index: 1 } },
+      {
+        ...descriptor,
+        objectArg: {
+          index: 0,
+          clipboardType: descriptor.objectArg.clipboardType === "web" ? "image/svg+xml" : "web",
+        },
+      },
+    ]);
+    expect(checkDescriptors(wrong, webFeatures, "api.")).toHaveLength(wrong.length);
   });
 
   it.each([

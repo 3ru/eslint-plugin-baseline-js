@@ -8,6 +8,8 @@
     "canvas-2d-color-management",
     "webgl-desynchronized",
     "webgl2-desynchronized",
+    "clipboard-svg",
+    "clipboard-custom-format",
     "fetch",
     "fetch-priority",
     "local-network-access",

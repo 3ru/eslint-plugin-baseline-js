@@ -49,9 +49,8 @@ export default {
       },
       "transferable-streams": { memo: "Transfer semantics — not static-detectable", exclude: true },
 
-      // The name of the feature is a string argument or an option that no descriptor reads.
-      "clipboard-custom-format": { memo: "Not checked: `web` types of a `ClipboardItem`" },
-      "clipboard-svg": { memo: "Not checked: the `image/svg+xml` type of a `ClipboardItem`" },
+      "clipboard-custom-format": { memo: "Explicit custom MIME keys in `new ClipboardItem()`" },
+      "clipboard-svg": { memo: "Explicit `image/svg+xml` keys in `new ClipboardItem()`" },
       "webgpu-subgroups": {
         memo: 'Checks `features.has("subgroups")` on GPU adapters and devices',
       },

@@ -137,9 +137,11 @@ function matchesApiDescriptor(desc, keys, feature) {
       return namesOption(desc, "api.") || isReviewed(desc);
     case "callStatic":
     case "staticMember":
+      // An unqualified key can also describe a behavior, such as ClipboardItem.type_web.
       return (
         keys.has(`api.${desc.base}.${desc.prop}_static`) ||
-        keys.has(`api.${desc.base}.${desc.prop}`)
+        (keys.has(`api.${desc.base}.${desc.prop}`) &&
+          !!definitions.get(desc.base)?.statics.has(desc.prop))
       );
     case "event":
       return matchesEvent(desc.iface, desc.type, desc.compatKey);

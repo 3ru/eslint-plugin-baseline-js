@@ -157,6 +157,22 @@ export const manualApi = [
     },
     compatKey: "api.HTMLCanvasElement.getContext.webgl2_context.options_desynchronized_parameter",
   },
+  // https://w3c.github.io/clipboard-apis/#optional-data-types-x
+  // The constructor takes a record of representations before the optional dictionary.
+  {
+    featureId: "clipboard-svg",
+    compatKey: "api.ClipboardItem.type_image_svg_xml",
+    kind: "newWithOptions",
+    name: "ClipboardItem",
+    objectArg: { index: 0, clipboardType: "image/svg+xml" },
+  },
+  {
+    featureId: "clipboard-custom-format",
+    compatKey: "api.ClipboardItem.type_web",
+    kind: "newWithOptions",
+    name: "ClipboardItem",
+    objectArg: { index: 0, clipboardType: "web" },
+  },
   // https://fetch.spec.whatwg.org/#requestinit
   // https://w3c.github.io/webappsec-referrer-policy/#referrer-policy
   // Only fetch() has a compatibility key for the referrerPolicy option.

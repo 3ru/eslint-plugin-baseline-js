@@ -160,6 +160,7 @@ export interface EventDescriptor extends ReceiverDescriptor {
 
 export interface ObjectArg {
   index: number;
+  clipboardType?: "image/svg+xml" | "web"; // MIME type or custom format in a ClipboardItem record
   hasKeys?: string[]; // with any value but `undefined`
   knownDefinedKeys?: string[];
   nameKeys?: string[]; // keys whose value is a literal, non-empty string
