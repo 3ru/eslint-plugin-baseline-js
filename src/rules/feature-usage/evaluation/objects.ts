@@ -2,7 +2,7 @@ import type { Node } from "estree";
 import type ts from "typescript";
 import type { WriteEffect } from "../../../baseline/types";
 import { maxAlternatives, maxElements } from "./limits";
-import { Cell, isSameSet, type State, union, unseen } from "./state";
+import { Cell, Condition, isSameSet, type State, union, unseen } from "./state";
 
 type Primitive = string | number | bigint | boolean | null | undefined;
 
@@ -152,6 +152,8 @@ export class AbstractObject {
   readonly references = new Set<AbstractObject>();
   /** Whether a write can leave it as it is, because it takes no new members. */
   mayRefuse = false;
+  /** Whether this object was frozen on each path that reaches a write. */
+  frozen?: Condition;
   /** A type that the program asserts for an object that no visible code made. */
   assertedType?: () => ts.Type | undefined;
   /** The members that only a declared type describes, by key, and when a read found them first. */
@@ -418,6 +420,23 @@ export function createObjectModel(state: State, realm: Realm, identities: Identi
       ]);
   }
 
+  /** A conditional freeze can go with a replacement that only the frozen object has. */
+  function changeProperty(
+    target: Thing,
+    key: string,
+    action: (object: AbstractObject) => void,
+  ): void {
+    const apply = (object: AbstractObject) => {
+      const { frozen } = object;
+      if (!frozen || frozen.holds.length === 1) return action(object);
+      each(frozen.holds, (isFrozen) => {
+        state.assume(frozen, isFrozen);
+        action(object);
+      });
+    };
+    change(target, apply, hasOwn(key));
+  }
+
   /** Returns whether the write may run a platform setter. Otherwise it runs nothing of the platform. */
   function set(
     target: Thing,
@@ -428,11 +447,10 @@ export function createObjectModel(state: State, realm: Realm, identities: Identi
   ): boolean {
     let runsPlatform = !(target instanceof AbstractObject);
     if (trapOf(target)?.("set", [[realm.keyValue(key)], value, [target]], at)) return false;
-    const setIn = (object: AbstractObject) => {
+    changeProperty(target, key, (object) => {
       const isSetter = setOn(object, key, value, at, onFailure);
-      if (object === target) runsPlatform = isSetter;
-    };
-    change(target, setIn, hasOwn(key));
+      if (object === target) runsPlatform ||= isSetter;
+    });
     return runsPlatform;
   }
 
@@ -446,10 +464,12 @@ export function createObjectModel(state: State, realm: Realm, identities: Identi
     if (isElementKey(key) && setElement(target, key, value)) return false;
     let runsPlatform = false;
     each(find(target, key), (found) => {
-      if (typeof found === "string") write(target, key, value, plain);
+      const make = () => {
+        if (!refuses(target, onFailure)) write(target, key, value, plain);
+      };
+      if (typeof found === "string") make();
       else if ("describedBy" in found) {
         const { effect, mayLack } = realm.effectOfWrite(found.describedBy, key, at);
-        const make = () => write(target, key, value, plain);
         if (found.isChanged) state.write(target.slot(key), [unseen]);
         // What a setter takes, a later read can give back, such as the handler of an event.
         else if (effect === "sets") write(target, key, value, plain, ["skipped"]);
@@ -459,8 +479,10 @@ export function createObjectModel(state: State, realm: Realm, identities: Identi
       } else if ("get" in found.property) {
         if (found.property.set !== undefined)
           call(found.property.set, [target], argumentsOf(value), at);
-      } else if (found.property.writable)
-        write(target, key, value, found.holder === target ? found.property : plain);
+      } else if (found.property.writable) {
+        if (found.holder === target) write(target, key, value, found.property);
+        else make();
+      }
     });
     return runsPlatform;
   }
@@ -515,7 +537,9 @@ export function createObjectModel(state: State, realm: Realm, identities: Identi
     descriptor: Descriptor | undefined,
     onFailure: "throw" | "ignore" = "throw",
   ): void {
-    change(target, (object) => defineOn(object, key, descriptor, onFailure), hasOwn(key));
+    changeProperty(target, key, (object) => {
+      if (!refuses(object, onFailure)) defineOn(object, key, descriptor, onFailure);
+    });
   }
 
   function defineOn(
@@ -568,6 +592,7 @@ export function createObjectModel(state: State, realm: Realm, identities: Identi
 
   /** Gives every member of an object the same state. */
   function fill(object: AbstractObject, slot: Slot): void {
+    if (object.frozen) state.write(object.frozen, [false]);
     for (const cell of [object.others, ...object.properties.values()])
       if (cell.holds.length !== 1 || cell.holds[0] !== slot) state.write(cell, [slot]);
   }
@@ -580,22 +605,37 @@ export function createObjectModel(state: State, realm: Realm, identities: Identi
       if (realm.tracked.has(key) && cell.holds[0] !== "hidden") state.write(cell, ["hidden"]);
   }
 
-  /** Keeps the properties of an object as they are. No later write adds or changes one. */
+  /** Freezing an object fixes its own properties, leaving inherited members and setters in place. */
   function freeze(object: AbstractObject): void {
+    if (!object.frozen) {
+      object.frozen = new Condition();
+      object.frozen.holds = [false];
+    }
+    state.write(object.frozen, [true]);
     for (const cell of [object.others, ...object.properties.values()])
       state.write(
         cell,
         cell.holds.map((slot) =>
           typeof slot === "object"
             ? intern({ ...slot, writable: false, configurable: false })
-            : unseen,
+            : slot,
         ),
       );
   }
 
+  /** A failed Reflect operation continues with the original member. A throwing write does not. */
+  function refuses(object: AbstractObject, onFailure: "throw" | "ignore"): boolean {
+    if (!object.frozen?.holds[0]) return false;
+    if (onFailure === "ignore") return true;
+    state.raise();
+    if (state.risk) state.depart();
+    return false;
+  }
+
   function remove(target: Thing, key: string, at: Node): void {
     if (trapOf(target)?.("deleteProperty", [[realm.keyValue(key)]], at)) return;
-    const removeFrom = (object: AbstractObject) => {
+    changeProperty(target, key, (object) => {
+      if (object.frozen?.holds[0]) return;
       if (isElementKey(key) && setElement(object, key, [undefined])) return;
       const slot = object.slot(key);
       const isGone = realm.canDelete(object, key);
@@ -603,8 +643,7 @@ export function createObjectModel(state: State, realm: Realm, identities: Identi
         slot,
         slot.holds.map((held) => afterDelete(held, isGone)),
       );
-    };
-    change(target, removeFrom, hasOwn(key));
+    });
   }
 
   // Keys that are not visible
