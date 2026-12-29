@@ -44,6 +44,30 @@ export function keysIn(value: Value): Keys {
   return keys.every((key) => key !== undefined) ? keys : "any";
 }
 
+/** A cast on the source of a member, binding or call can assert a key it never supplies. */
+export function canSupplyKey(index: SourceIndex, types: PlatformTypes, place: Node): boolean {
+  let given: Node | null | undefined;
+  if (place.type === "MemberExpression") given = place.object;
+  if (place.type === "CallExpression") given = place.callee;
+  if (place.type === "Identifier") {
+    const definition = index.variableOf(place)?.defs[0];
+    if (definition?.type === "Variable" && definition.node.id.type !== "Identifier")
+      given = definition.node.init;
+  }
+  if (!given) return true;
+  const source = getValueSource(given, index.sourceCode);
+  if (source === given) return true;
+  // A later guard can narrow an alias. Compare the value at its declaration.
+  const alias = given.type === "Identifier" ? index.variableOf(given)?.defs[0] : undefined;
+  const init = alias?.type === "Variable" ? alias.node.init : undefined;
+  const before = types.typeAt(source);
+  const after = types.typeAt(init ?? given);
+  if (!before || !after || types.isAny(before)) return false;
+  return (
+    before === after || types.branches(before).every((part) => types.isAssignable(part, after))
+  );
+}
+
 /** The names that a key's type gives when the caller is outside the file. */
 export function typedKeys(
   index: SourceIndex,
@@ -77,7 +101,11 @@ export function typedKeys(
 
   const matches = value.every(
     (item) =>
-      item instanceof AbstractObject && item.knownBy === "type" && item.place && agrees(item.place),
+      item instanceof AbstractObject &&
+      item.knownBy === "type" &&
+      item.place &&
+      agrees(item.place) &&
+      canSupplyKey(index, types, item.place),
   );
   return matches || narrowed(key) || narrowed(getValueSource(key, index.sourceCode)) ? keys : "any";
 }

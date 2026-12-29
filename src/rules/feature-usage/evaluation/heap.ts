@@ -14,6 +14,7 @@ import {
   type Thing,
   type Value,
 } from "./objects";
+import { canSupplyKey } from "./operation";
 import { Cell, union, unseen } from "./state";
 import { isClass } from "./syntax";
 
@@ -100,11 +101,12 @@ export class Heap {
 
   /** A declared unique symbol can name a member even when the file never makes the key. */
   declared(node: Node): Origin {
-    const { types } = this.machine;
+    const { index, types } = this.machine;
     return {
       type: () => types.typeAt(node),
       get key() {
-        return types.symbolKey(node)?.prop;
+        const symbol = types.symbolKey(node);
+        return symbol && canSupplyKey(index, types, node) ? symbol.prop : undefined;
       },
     };
   }
