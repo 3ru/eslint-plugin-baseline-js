@@ -389,7 +389,7 @@ function readOnlyValue({ defs, references }: Scope.Variable): Node | null {
   return init ?? null;
 }
 
-function literalString(node: Node): string | null {
+export function literalString(node: Node): string | null {
   if (node.type === "TemplateLiteral" && node.expressions.length === 0)
     return node.quasis[0].value.cooked ?? null;
   return staticPropertyName(node, true);
@@ -734,17 +734,21 @@ function lastProperty(
   object: ObjectExpression,
   name: string,
   exact: boolean,
+  sourceCode?: SourceCode,
 ): Property | null | undefined {
   let setter: Property | undefined;
   for (let index = object.properties.length - 1; index >= 0; index--) {
     const property = object.properties[index];
     if (property.type === "SpreadElement") {
       const source = unwrap(property.argument);
-      const copied = source.type === "ObjectExpression" ? lastProperty(source, name, exact) : null;
+      const copied =
+        source.type === "ObjectExpression" ? lastProperty(source, name, exact, sourceCode) : null;
       if (copied || (exact && copied === null)) return setter ?? copied;
       continue;
     }
-    const key = spelledKey(property.key, property.computed);
+    const key = sourceCode
+      ? getStaticPropertyName(unwrap(property.key), property.computed, sourceCode)
+      : spelledKey(property.key, property.computed);
     if (exact && key === null && property.computed && unwrap(property.key).type !== "Literal")
       return null;
     if (key !== name) continue;
@@ -812,6 +816,10 @@ export function objectArrayIncludes(
   return false;
 }
 
-export function finalObjectProperty(object: ObjectExpression, name: string): Property | undefined {
-  return lastProperty(object, name, true) ?? undefined;
+export function finalObjectProperty(
+  object: ObjectExpression,
+  name: string,
+  sourceCode?: SourceCode,
+): Property | undefined {
+  return lastProperty(object, name, true, sourceCode) ?? undefined;
 }
