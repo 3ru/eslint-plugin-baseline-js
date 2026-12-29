@@ -236,7 +236,14 @@ export function createInquiry(
     const patched = (isDirect ? [name, ...namesOn(group)] : [name]).filter((used) =>
       isChanged(prototypes, used),
     );
-    if (patched.length) groups.push(prototypes, ...patched.map((used) => aliases.at(used)));
+    // A freeze changes no value, but can stop an assignment on an instance from taking effect.
+    const mayRefuse =
+      isDirect &&
+      [...prototypes.handed].some(
+        (site) => site.type === "CallExpression" && aliases.operationOf(site) === "Object.freeze",
+      );
+    if (patched.length || mayRefuse)
+      groups.push(prototypes, ...patched.map((used) => aliases.at(used)));
     return isDirect || patched.length ? groups : [];
   }
 

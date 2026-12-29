@@ -324,6 +324,9 @@ export function createRealm(
       const isIdentified = !type || name || invoke || object.prototype || chainsOf(object).length;
       if (!isIdentified) ambiguous.add(key);
     },
+    noteFrozenPrototype() {
+      for (const key of tracked) patched.add(key);
+    },
     isAmbiguous: (key) => ambiguous.has(key),
     isPatched: (key) => patched.has(key),
     classPrototypesOf(object, key) {

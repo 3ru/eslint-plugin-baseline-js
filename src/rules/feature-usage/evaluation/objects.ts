@@ -207,6 +207,8 @@ export interface Realm {
   classPrototypesOf(object: AbstractObject, key: string): Value | undefined;
   /** Records a setter on an object that nothing identifies. It may be any prototype. */
   noteSetter(object: AbstractObject, key: string): void;
+  /** A freeze can make even a member with no visible write non-writable. */
+  noteFrozenPrototype(): void;
   /** Whether such a setter exists for the key. */
   isAmbiguous(key: string): boolean;
   /** Whether visible code changed the key on a prototype that the platform provides. */
@@ -463,7 +465,19 @@ export function createObjectModel(state: State, realm: Realm, identities: Identi
   ): boolean {
     if (isElementKey(key) && setElement(target, key, value)) return false;
     let runsPlatform = false;
-    each(find(target, key), (found) => {
+    const candidates = find(target, key);
+    for (const candidate of candidates) {
+      if (typeof candidate === "string" || !("describedBy" in candidate)) continue;
+      const { frozen } = candidate.describedBy;
+      if (!frozen || frozen.holds.length === 1) continue;
+      // An own member may only exist on the path where its prototype was frozen.
+      each(frozen.holds, (isFrozen) => {
+        state.assume(frozen, isFrozen);
+        if (setOn(target, key, value, at, onFailure)) runsPlatform = true;
+      });
+      return runsPlatform;
+    }
+    each(candidates, (found) => {
       const make = () => {
         if (!refuses(target, onFailure)) write(target, key, value, plain);
       };
@@ -473,7 +487,12 @@ export function createObjectModel(state: State, realm: Realm, identities: Identi
         if (found.isChanged) state.write(target.slot(key), [unseen]);
         // What a setter takes, a later read can give back, such as the handler of an event.
         else if (effect === "sets") write(target, key, value, plain, ["skipped"]);
-        else if (effect === "keeps") changeProtected(target, key, mayLack, onFailure, make);
+        // [[Set]] checks the inherited descriptor before it creates an own property.
+        else if (
+          effect === "keeps" ||
+          (found.describedBy !== target && found.describedBy.frozen?.holds[0])
+        )
+          changeProtected(target, key, mayLack, onFailure, make);
         else make();
         runsPlatform ||= !found.isChanged && effect === "sets";
       } else if ("get" in found.property) {
@@ -607,6 +626,7 @@ export function createObjectModel(state: State, realm: Realm, identities: Identi
 
   /** Freezing an object fixes its own properties, leaving inherited members and setters in place. */
   function freeze(object: AbstractObject): void {
+    if (object.origin.builtin?.endsWith(".prototype")) realm.noteFrozenPrototype();
     if (!object.frozen) {
       object.frozen = new Condition();
       object.frozen.holds = [false];
