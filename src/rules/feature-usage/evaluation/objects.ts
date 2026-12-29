@@ -222,6 +222,8 @@ export interface Realm {
   protects(object: AbstractObject, key: string): boolean;
   /** Whether the object itself has a member of the platform that a program can delete. */
   canDelete(object: AbstractObject, key: string): boolean;
+  /** The initial descriptor of an own data property that the platform provides. */
+  ownDataProperty(object: AbstractObject, key: string): Property | undefined;
   /** Whether the declared type gives the member as an attribute and not as a method. */
   isAttribute(describedBy: AbstractObject, key: string): boolean;
   /** What a copy takes from a member that only the declared type of its source describes. */
@@ -631,7 +633,8 @@ export function createObjectModel(state: State, realm: Realm, identities: Identi
     const slot = target.slot(key);
     const redefined = slot.holds.map((current): readonly Slot[] => {
       if (!descriptor) return [unseen];
-      const known = typeof current === "object" ? current : undefined;
+      const existing = current === "absent" ? realm.ownDataProperty(target, key) : current;
+      const known = typeof existing === "object" ? existing : undefined;
       const isAccessor = "get" in descriptor || "set" in descriptor;
       const isFixed = known && !known.configurable && !(known.writable && !isAccessor);
       if (isFixed && onFailure === "ignore") return [known];
@@ -648,7 +651,7 @@ export function createObjectModel(state: State, realm: Realm, identities: Identi
         return (descriptor.get ?? [accessor.get]).flatMap((get) =>
           (descriptor.set ?? [accessor.set]).map((set) => intern({ get, set, ...attributes })),
         );
-      if (current === unseen && !descriptor.value) return [unseen];
+      if ((current === unseen || current === "hidden") && !descriptor.value) return [current];
       const kept = known && "value" in known ? known.value : undefined;
       return (descriptor.value ?? [kept]).map((value) => intern({ value, ...attributes }));
     });

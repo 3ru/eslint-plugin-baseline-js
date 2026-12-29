@@ -375,6 +375,22 @@ export function createRealm(
         return properties.every((it) => deletableFrom(it) === (path ?? "window"));
       return path !== undefined && isDeletableBinding(path, key);
     },
+    ownDataProperty(object, key) {
+      const path = pathOf(object);
+      if (!path) return;
+      const isGlobal = object === globalObject;
+      const name = isGlobal ? key : `${path}.${key}`;
+      // ECMAScript installs constructors, namespaces and static methods as writable,
+      // non-enumerable, configurable data properties. An omitted field keeps that value.
+      if (!isLanguageObject(name.split(".")[0])) return;
+      const property = propertyAt(path, key);
+      if (!isDeletableBinding(path, key) && (property?.kind !== "callStatic" || property.fixed))
+        return;
+      const value =
+        object.described.get(key)?.member ??
+        builtin(name, { member: { prop: key, isGlobal }, isLanguage: true });
+      return { value, enumerable: false, writable: true, configurable: true };
+    },
     isAttribute: (object, key) =>
       branchesOf(object).some((branch) => types.isAttribute(branch, key)),
     supply(source, key) {

@@ -129,7 +129,43 @@ describe.each(rules)("$rule", ({ rule, featureId, uses, lookalikes }) => {
 });
 
 describe("global reads that es-x also checks", () => {
+  it.each([
+    ["Object.defineProperty(Object, 'hasOwn', { writable: false });", true],
+    ["Reflect.defineProperty(Object, 'hasOwn', {});", true],
+    [
+      "Object.defineProperties(Object, { hasOwn: { configurable: false } }); Reflect.deleteProperty(Object, 'hasOwn');",
+      true,
+    ],
+    [
+      "Reflect.defineProperty(Object, 'hasOwn', { writable: false }); Reflect.set(Object, 'hasOwn', shim);",
+      true,
+    ],
+    ["Object.defineProperty(Object, 'hasOwn', { enumerable: true }); Object.hasOwn = shim;", false],
+    [
+      "Object.defineProperty(Object, 'hasOwn', { writable: false }); Reflect.defineProperty(Object, 'hasOwn', { value: shim });",
+      false,
+    ],
+    ["delete Object.hasOwn; Object.defineProperty(Object, 'hasOwn', {});", false],
+    ["Object.hasOwn = shim; Object.defineProperty(Object, 'hasOwn', {});", false],
+    ["Object.defineProperty(Object, 'hasOwn', { get: () => shim });", false],
+    ["Object.defineProperty(Object, 'hasOwn', { set: shim });", false],
+    ["Object.defineProperty(Object, 'hasOwn', { value: undefined });", false],
+  ])("checks the method left after changing its descriptor in %s", (setup, native) => {
+    const feature = "object-hasown";
+    for (const includeJsBuiltins of [false, { preset: "safe" }]) {
+      const options = { available: reportingPolicyFor(feature), includeJsBuiltins };
+      const entry: Linter.RulesRecord = { "baseline-js/use-baseline": ["error", options] };
+      const read = includeJsBuiltins ? "Object.«hasOwn»" : "«Object.hasOwn»";
+      const expected = `${setup} ${native ? read : "Object.hasOwn"}?.(obj, key);`;
+      expect(mark(withoutMarks(expected), entry, feature)).toBe(expected);
+    }
+  });
+
   const cases = [
+    [
+      "bigint",
+      "Object.defineProperty(globalThis, 'BigInt', { writable: false }); Reflect.set(self, 'BigInt', shim); «BigInt»(text);",
+    ],
     ["bigint", "window.BigInt = parse; BigInt(text); const n = «1n»;"],
     [
       "bigint",

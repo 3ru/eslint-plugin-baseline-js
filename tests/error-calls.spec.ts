@@ -102,6 +102,11 @@ describe("[error-cause] error constructors", () => {
       expect(await lint(derived, { includeJsBuiltins })).toEqual([
         yearPolicyMessage(feature, available),
       ]);
+      const retained = `Object.defineProperty(globalThis, "Error", { writable: false });
+        Reflect.set(self, "Error", shim); new Error(${args});`;
+      expect(await lint(retained, { includeJsBuiltins })).toEqual([
+        includeJsBuiltins ? message("Error", "new ") : yearPolicyMessage(feature, available),
+      ]);
     },
   );
 
