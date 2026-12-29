@@ -351,7 +351,7 @@ export function createInquiry(
 
   return {
     mayChange(name) {
-      if (index.hasChange(name)) return true;
+      if (index.hasChange(name) || index.hasTypeName(name)) return true;
       copied ??= namesInCopies();
       return copied === "any" || copied.has(name);
     },

@@ -2,11 +2,10 @@ import type { MemberExpression, Node } from "estree";
 import type ts from "typescript";
 import { GLOBAL_OBJECT_NAMES } from "../../../util/ast";
 import { entryOf } from "../memoize";
-import { maxAlternatives } from "./limits";
 import { isHandler } from "./listeners";
 import type { Machine } from "./machine";
 import { AbstractObject, type Found, type PlatformMember, type Thing, type Value } from "./objects";
-import { type Keys, keysIn, present } from "./operation";
+import { type Keys, keysIn, present, typedKeys } from "./operation";
 import { union, unseen } from "./state";
 
 /** Every member that running the file reads at one place. */
@@ -123,10 +122,8 @@ export class Members {
     const keys = keysIn(value);
     if (keys !== "any") return keys;
     const converted = keysIn(protocols.toPrimitive(value, "string", key));
-    if (converted !== "any" || key.type !== "Identifier") return converted;
-    // A parameter can have a fixed name even when the caller is outside this file.
-    const names = this.machine.types.literalKeys(key);
-    return names.length && names.length <= maxAlternatives ? keysIn(names) : "any";
+    if (converted !== "any") return converted;
+    return typedKeys(this.machine.index, this.machine.types, key, value);
   }
 
   /** Reads a member expression. `self` is what a call of the member gets as `this`. */

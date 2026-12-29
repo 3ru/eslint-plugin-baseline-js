@@ -34,6 +34,8 @@ export interface SourceIndex {
   /** Those of the sites that are more than a read of a member. */
   changesOf(name: string): readonly Child[];
   hasChange(name: string): boolean;
+  /** A type can give a computed key a fixed name without naming it at the write. */
+  hasTypeName(name: string): boolean;
   /** Whether more places spell the name than an evaluation can follow. */
   isCommon(name: string): boolean;
   /** The nodes at the tokens with a text inside a node or another stretch of the file. */
@@ -302,6 +304,9 @@ export function createSourceIndex(sourceCode: SourceCode): SourceIndex {
     ),
     isCommon: (name) => positionsOf(textOf(name)).length > maxUses,
     changesOf,
+    hasTypeName: memoize((name: string) =>
+      positionsOf(name).some((position) => mayChange(position) && !nodeAt(position)),
+    ),
     hasChange: memoize((name: string) => {
       for (const _site of changesAt(name)) return true;
       return false;

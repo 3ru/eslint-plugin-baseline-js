@@ -319,7 +319,8 @@ export function createPlatformTypes(services: TypedParserServices, ast: Node): P
     branches: (type) => (type ? branches(type) : []),
     membersOf,
     symbolKey(property) {
-      const type = typeAt(property);
+      const given = typeAt(property);
+      const type = given?.isTypeParameter() ? checker.getBaseConstraintOfType(given) : given;
       if (!type || !isUniqueSymbolType(type)) return;
       const { symbol, escapedName } = type;
       const isWellKnown = symbol

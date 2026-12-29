@@ -34,6 +34,18 @@ it("checks the names a key can have at the read", async () => {
     'function f(k: "getOrInsert", other: string) { Reflect.set(m, other, () => 0); return m[«k»]("id", 1); }',
     'function f(k: "getOrInsert", other: "getOrInsert" | "set") { Object.defineProperty(m, other, { value: () => 0 }); return m[«k»]("id", 1); }',
     'function f(k: "getOrInsert", other: string) { Reflect.set(...[m, other] as const, k); return m[«k»]("id", 1); }',
+    'declare const k: "getOrInsert"; m.«getOrInsert»("a", 1); m[k] = () => 0; m.getOrInsert("a", 1);',
+    'declare const k: keyof { getOrInsert: 1 }; const alias = k; m[alias] = () => 0; m.getOrInsert("a", 1);',
+    'function f<K extends "getOrInsert">(k: K) { m[k] = () => 0; return m.getOrInsert("a", 1); }',
+    'function f<K extends "getOrInsert">(k: K) { Reflect.set(m, k, () => 0); return m.getOrInsert("a", 1); }',
+    'function f(k: "getOrInsert") { Object.defineProperty(m, k, { value: () => 0 }); return m.getOrInsert("a", 1); }',
+    'declare const k: "getOrInsert"; m[«k»] ??= () => 0; m.«getOrInsert»("a", 1);',
+    'declare const k: "getOrInsert"; if (Math.random()) m[k] = () => 0; m.«getOrInsert»("a", 1);',
+    'declare const k: "getOrInsert"; { const k = "set"; Reflect.set(m, k, () => 0); } m.«getOrInsert»("a", 1);',
+    'declare const x: string; const k = x as "getOrInsert"; m[k] = () => 0; m.«getOrInsert»("a", 1);',
+    'declare const x: string; const k: "set" | "getOrInsert" = x as "getOrInsert"; Reflect.set(m, k, () => 0); m.«getOrInsert»("a", 1);',
+    'declare const x: string; function install(k: "getOrInsert") { m[k] = () => 0; } install(x as "getOrInsert"); m.«getOrInsert»("a", 1);',
+    'function f(k: string) { if (k !== "getOrInsert") return; const alias = k; m[alias] = () => 0; return m.getOrInsert("a", 1); }',
     "const k = `union`; function f() { return s[«k»](s); }",
   ];
   const sources = cases.map((code) => `${setup}\n${withoutMarks(code)}`);

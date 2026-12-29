@@ -1,4 +1,8 @@
 import type { Node } from "estree";
+import { getValueSource } from "../../../util/ast";
+import type { PlatformTypes } from "../platform-types";
+import type { SourceIndex } from "../source-index";
+import { maxAlternatives } from "./limits";
 import type { Machine } from "./machine";
 import { AbstractObject, type Arguments, type Thing, type Value } from "./objects";
 import { union, unseen } from "./state";
@@ -38,6 +42,44 @@ export function keysIn(value: Value): Keys {
     return typeof item === "string" || typeof item === "number" ? String(item) : undefined;
   });
   return keys.every((key) => key !== undefined) ? keys : "any";
+}
+
+/** The names that a key's type gives when the caller is outside the file. */
+export function typedKeys(
+  index: SourceIndex,
+  types: PlatformTypes,
+  key: Node,
+  value?: Value,
+): Keys {
+  if (key.type !== "Identifier" && key.type !== "MemberExpression") return "any";
+  const symbol = types.symbolKey(key);
+  const names = !symbol && key.type === "Identifier" ? types.literalKeys(key) : [];
+  if (!symbol && (!names.length || names.length > maxAlternatives)) return "any";
+  const keys = symbol ? [symbol.prop] : keysIn(names);
+  // Alias analysis only needs possible names. A definite write must agree with the value
+  // behind any assertions or arguments, or follow a narrowing test.
+  if (!value || keys === "any" || keys.length !== 1) return keys;
+
+  function agrees(node: Node): boolean {
+    if (symbol) return types.symbolKey(node)?.prop === symbol.prop;
+    const given = types.literalKeys(node);
+    return given.length === 1 && given[0] === names[0];
+  }
+
+  function narrowed(node: Node): boolean {
+    if (node.type !== "Identifier") return false;
+    const variable = index.variableOf(node);
+    if (!variable || variable.defs.length !== 1 || index.changesTo(variable).length) return false;
+    const [definition] = variable.defs;
+    const init = definition.type === "Variable" && definition.node.init;
+    return !agrees(definition.name) && !(init && agrees(init)) && agrees(node);
+  }
+
+  const matches = value.every(
+    (item) =>
+      item instanceof AbstractObject && item.knownBy === "type" && item.place && agrees(item.place),
+  );
+  return matches || narrowed(key) || narrowed(getValueSource(key, index.sourceCode)) ? keys : "any";
 }
 
 /** Runs an action for each name that a key can give, or another one if only a run tells it. */

@@ -28,6 +28,7 @@ import {
   keysIn,
   type Operation,
   present,
+  typedKeys,
   undefinedValue,
 } from "./operation";
 import { truthOf } from "./operators";
@@ -65,26 +66,22 @@ export function typedWriteName(
   at: Node,
   index: SourceIndex,
   types: PlatformTypes,
+  value?: Value,
 ): string | undefined {
   if (at.type !== "CallExpression") return;
   // A spread, `call` or `bind` can put the key in a different position.
   const [target, key] = at.arguments;
   if (!key || target.type === "SpreadElement") return;
-  if (key.type !== "Identifier" && key.type !== "MemberExpression") return;
   const path = getGlobalPath(at.callee, index.sourceCode)?.names.join(".");
   if (!path || namedWrites.get(path) !== 1) return;
-  const symbol = types.symbolKey(key);
-  if (symbol) return symbol.prop;
-  if (key.type !== "Identifier") return;
-  const names = types.literalKeys(key);
-  const keys = names.length === 1 ? keysIn(names) : "any";
-  return keys === "any" ? undefined : keys[0];
+  const keys = typedKeys(index, types, key, value);
+  return keys === "any" || keys.length !== 1 ? undefined : keys[0];
 }
 
 function writtenKeys(machine: Machine, at: Node, value: Value): Keys {
   const keys = keysIn(value);
   if (keys !== "any") return keys;
-  const name = typedWriteName(at, machine.index, machine.types);
+  const name = typedWriteName(at, machine.index, machine.types, value);
   return name === undefined ? keys : [name];
 }
 
