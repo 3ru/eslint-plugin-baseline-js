@@ -13,10 +13,10 @@ function keyOf(value: GeneratedDescriptor): string {
 function collectAutoClassifiedDescriptors(): GeneratedDescriptor[] {
   const out: GeneratedDescriptor[] = [];
   for (const [featureId, feature] of Object.entries(wfFeatures)) {
-    const compatFeatures = Array.isArray(feature.compat_features) ? feature.compat_features : [];
-    for (const compatKey of compatFeatures) {
+    if (feature.kind !== "feature" || !Array.isArray(feature.compat_features)) continue;
+    for (const compatKey of feature.compat_features) {
       for (const pattern of classifyJsBuiltinCompatFeature(compatKey))
-        out.push({ featureId, ...pattern } as GeneratedDescriptor);
+        out.push({ featureId, compatKey, ...pattern });
     }
   }
   return out;

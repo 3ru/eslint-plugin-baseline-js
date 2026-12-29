@@ -1,4 +1,4 @@
-import parser, { type ParserOptions } from "@typescript-eslint/parser";
+import parser from "@typescript-eslint/parser";
 import { Linter } from "eslint";
 import { describe, expect, it } from "vitest";
 import plugin from "../dist/index.mjs";
@@ -12,7 +12,7 @@ const available = reportingPolicyForCompat(
 
 function lint(code: string, languageParser = parser) {
   const messages = new Linter().verify(code, {
-    languageOptions: { parser: languageParser },
+    languageOptions: { parser: languageParser as Linter.Parser },
     plugins: { "baseline-js": { rules: plugin.rules } },
     rules: {
       "baseline-js/use-baseline": [
@@ -24,7 +24,7 @@ function lint(code: string, languageParser = parser) {
         },
       ],
     },
-  } as Linter.Config);
+  });
   expect(messages.filter(({ fatal }) => fatal)).toEqual([]);
   return messages.map(({ message }) => message);
 }
@@ -37,7 +37,7 @@ describe("parser token values", () => {
     expect(native[0]).toMatch(/Feature ID: fetch-priority\.$/);
     const result = lint(`tag\`\\xg\${'part'}\\xg\`; ${use}`, {
       ...parser,
-      parseForESLint(code: string, options: ParserOptions) {
+      parseForESLint(code, options) {
         const parsed = parser.parseForESLint(code, options);
         // @babel/eslint-parser may expose the missing cooked value on these tokens.
         for (const token of parsed.ast.tokens ?? []) {

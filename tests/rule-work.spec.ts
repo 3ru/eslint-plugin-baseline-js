@@ -4,7 +4,7 @@ import os from "node:os";
 import { join } from "node:path";
 import { setFlagsFromString } from "node:v8";
 import type { ParserOptions } from "@typescript-eslint/parser";
-import { ESLint } from "eslint";
+import { ESLint, type Linter } from "eslint";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import plugin from "../dist/index.mjs";
 import type { TypedParserServices } from "../src/util/typed-parser-services";
@@ -66,7 +66,7 @@ async function measure(source: string) {
               });
               return { ...result, services: { ...services, program } };
             },
-          },
+          } as Linter.Parser,
           parserOptions,
         },
         plugins: { "baseline-js": { meta: plugin.meta, rules: plugin.rules } },

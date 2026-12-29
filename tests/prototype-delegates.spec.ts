@@ -263,7 +263,8 @@ it.each([
   const code = "'text'.bold(); new Date().getYear(); const local = { link: 1 }; local.link;";
   function verify(options: CommonRuleOptions) {
     return new Linter().verify(code, {
-      languageOptions: { parser },
+      // ESLint 9's token union omits token kinds returned by typescript-eslint.
+      languageOptions: { parser: parser as Linter.Parser },
       plugins: { "baseline-js": plugin },
       rules: { "baseline-js/use-baseline": ["error", { available, ...options }] },
     });

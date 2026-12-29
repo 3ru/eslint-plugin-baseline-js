@@ -4,13 +4,22 @@ import { features as webFeatures } from "web-features";
 import { checkDescriptors, findUncoveredEvents } from "../scripts/qa/check-descriptor-compat.mjs";
 import apiDescriptors from "../src/baseline/data/descriptors.api";
 import builtinDescriptors from "../src/baseline/data/descriptors.jsbi";
+import type { GeneratedDescriptor } from "../src/baseline/types";
+
+/** Feed deliberately malformed rows to the runtime validator while checking their identity. */
+function checkMalformed(
+  rows: readonly Pick<GeneratedDescriptor, "kind" | "featureId" | "compatKey">[],
+  prefix: "api." | "javascript.builtins.",
+) {
+  return checkDescriptors(rows as readonly GeneratedDescriptor[], webFeatures, prefix);
+}
 
 const urlParse = {
   featureId: "url",
   kind: "callStatic",
   base: "URL",
   prop: "parse",
-};
+} as const;
 
 describe("descriptor compatibility validation", () => {
   it("requires the declared owner for argument member patterns", () => {
@@ -24,17 +33,14 @@ describe("descriptor compatibility validation", () => {
         { ...pattern, iface: "CustomReceiver" },
         { ...pattern, iface: undefined },
       ]) {
-        expect(
-          checkDescriptors([mutation], webFeatures, "api."),
-          JSON.stringify(mutation),
-        ).toHaveLength(1);
+        expect(checkMalformed([mutation], "api."), JSON.stringify(mutation)).toHaveLength(1);
       }
     }
   });
 
   it("checks the receiver path and the argument that selects each API capability", () => {
     const methods = apiDescriptors.filter((desc) => desc.kind === "callMemberWithArgs");
-    const invalid = methods.flatMap((desc) => {
+    const invalid = methods.flatMap<GeneratedDescriptor>((desc) => {
       const { objectArg, stringArg, viaMember } = desc;
       return [
         { ...desc, prop: "otherMethod" },
@@ -44,7 +50,10 @@ describe("descriptor compatibility validation", () => {
         ...(viaMember
           ? [
               { ...desc, viaMember: undefined },
-              { ...desc, viaMember: { ...viaMember, ifaces: ["Set"] } },
+              {
+                ...desc,
+                viaMember: { ...viaMember, ifaces: ["Set"] },
+              } satisfies GeneratedDescriptor,
             ]
           : []),
         ...(objectArg
@@ -75,7 +84,7 @@ describe("descriptor compatibility validation", () => {
       { ...desc, globals: ["document"] },
       { ...desc, typedOnly: false },
     ]);
-    expect(checkDescriptors(invalid, webFeatures, "api.")).toHaveLength(invalid.length);
+    expect(checkMalformed(invalid, "api.")).toHaveLength(invalid.length);
   });
 
   it("rejects swapped report types, permission names and request option positions", () => {
@@ -101,7 +110,7 @@ describe("descriptor compatibility validation", () => {
             other.compatKey !== desc.compatKey &&
             !isDeepStrictEqual(other.objectArg, desc.objectArg),
         )
-        .map((other) => ({ ...desc, objectArg: other.objectArg })),
+        .flatMap((other) => (other.objectArg ? [{ ...desc, objectArg: other.objectArg }] : [])),
     ]);
     expect(checkDescriptors(invalid, webFeatures, "api.")).toHaveLength(invalid.length);
   });
@@ -118,7 +127,7 @@ describe("descriptor compatibility validation", () => {
 
     const scrollend = {
       featureId: "scrollend",
-      kind: "event",
+      kind: "event" as const,
       type: "scrollend",
       compatKey: "api.Element.scrollend_event",
     };
@@ -161,13 +170,16 @@ describe("descriptor compatibility validation", () => {
     ["GPUSupportedFeatures", "feature_subgroups", "webgpu-subgroups"],
   ])("rejects a member %s.%s that only labels a behavior", (iface, prop, featureId) => {
     const descriptor = {
-      ...{ featureId, kind: "instanceMember", iface, prop },
+      featureId,
+      kind: "instanceMember" as const,
+      iface,
+      prop,
       compatKey: `api.${iface}.${prop}`,
     };
     expect(checkDescriptors([descriptor], webFeatures, "api.")).toEqual([
       { featureId, descriptor, reason: "no-compat-key-match" },
     ]);
-    const statics = ["callStatic", "staticMember"].map((kind) => ({
+    const statics = (["callStatic", "staticMember"] as const).map((kind) => ({
       featureId,
       kind,
       base: iface,
@@ -183,7 +195,7 @@ describe("descriptor compatibility validation", () => {
     );
     expect(new Set(statics.map(({ kind }) => kind)).size).toBe(2);
     expect(checkDescriptors(statics, webFeatures, "api.")).toEqual([]);
-    const invalid = statics.map((desc) => ({
+    const invalid = statics.map<GeneratedDescriptor>((desc) => ({
       ...desc,
       kind: desc.kind === "callStatic" ? "staticMember" : "callStatic",
     }));
@@ -193,15 +205,17 @@ describe("descriptor compatibility validation", () => {
   it("rejects a focus option treated as a constructor option or a dotted global", () => {
     const featureId = "focus-events";
     const compatKey = "api.HTMLElement.focus.options_preventScroll_parameter";
-    const invalid = [
+    const invalid: GeneratedDescriptor[] = [
       {
+        featureId,
+        compatKey,
         kind: "newWithOptions",
         name: "HTMLElement",
         objectArg: { index: 1, hasKeys: ["preventScroll"] },
       },
-      { kind: "callGlobal", name: compatKey.slice(4) },
-      { kind: "newIdent", name: compatKey.slice(4) },
-    ].map((desc) => ({ featureId, compatKey, ...desc }));
+      { featureId, compatKey, kind: "callGlobal", name: compatKey.slice(4) },
+      { featureId, compatKey, kind: "newIdent", name: compatKey.slice(4) },
+    ];
     expect(checkDescriptors(invalid, webFeatures, "api.")).toHaveLength(invalid.length);
   });
 
@@ -211,11 +225,11 @@ describe("descriptor compatibility validation", () => {
     );
     expect(new Set(patterns.map(({ compatKey }) => compatKey)).size).toBe(5);
     expect(checkDescriptors(patterns, webFeatures, "javascript.builtins.")).toEqual([]);
-    const invalid = patterns.flatMap((desc) => {
+    const invalid = patterns.flatMap<GeneratedDescriptor>((desc) => {
       const { featureId, compatKey } = desc;
-      const path = compatKey.slice("javascript.builtins.".length).split(".");
-      const prop = path.pop();
-      const base = path.join(".");
+      const split = compatKey.lastIndexOf(".");
+      const prop = compatKey.slice(split + 1);
+      const base = compatKey.slice("javascript.builtins.".length, split);
       return [
         { featureId, compatKey, kind: "instanceMember", iface: base, prop },
         { featureId, compatKey, kind: "callStatic", base, prop },
@@ -223,7 +237,10 @@ describe("descriptor compatibility validation", () => {
         ...(desc.kind === "newIdent"
           ? [
               { ...desc, weakSymbol: undefined },
-              { ...desc, weakSymbol: desc.weakSymbol === "target" ? "entries" : "target" },
+              {
+                ...desc,
+                weakSymbol: desc.weakSymbol === "target" ? "entries" : "target",
+              } satisfies GeneratedDescriptor,
             ]
           : [
               { ...desc, weakSymbolArgs: undefined },
@@ -242,13 +259,13 @@ describe("descriptor compatibility validation", () => {
       .filter(({ name }) => name === "ClipboardItem");
     expect(formats).toHaveLength(2);
     expect(checkDescriptors(formats, webFeatures, "api.")).toEqual([]);
-    const wrong = formats.flatMap((descriptor) => [
-      ...["callStatic", "staticMember"].map((kind) => ({
+    const wrong = formats.flatMap<GeneratedDescriptor>((descriptor) => [
+      ...(["callStatic", "staticMember"] as const).map((kind) => ({
         kind,
         featureId: descriptor.featureId,
         compatKey: descriptor.compatKey,
         base: descriptor.name,
-        prop: descriptor.compatKey.split(".").at(-1),
+        prop: descriptor.compatKey.slice(descriptor.compatKey.lastIndexOf(".") + 1),
       })),
       { ...descriptor, name: "Blob" },
       { ...descriptor, objectArg: { ...descriptor.objectArg, index: 1 } },
@@ -270,25 +287,31 @@ describe("descriptor compatibility validation", () => {
     ["Uint8Array", "from", "array-from", "javascript.builtins.TypedArray.from", true],
     ["Map", "from", "array-from", "javascript.builtins.TypedArray.from", false],
   ])("checks the key of %s.%s in %s", (base, prop, featureId, compatKey, valid) => {
-    const descriptor = { featureId, kind: "callStatic", base, prop, compatKey };
+    const descriptor: GeneratedDescriptor = {
+      featureId,
+      kind: "callStatic",
+      base,
+      prop,
+      compatKey,
+    };
     expect(checkDescriptors([descriptor], webFeatures, "javascript.builtins.")).toHaveLength(
       valid ? 0 : 1,
     );
   });
 
   it("tells a constructor from its call without arguments", () => {
-    const construction = {
+    const construction: GeneratedDescriptor = {
       featureId: "typed-arrays",
       kind: "newIdent",
       name: "Uint8Array",
       compatKey: "javascript.builtins.Uint8Array.Uint8Array",
     };
-    const withoutArguments = {
+    const withoutArguments: GeneratedDescriptor = {
       ...construction,
       withoutArguments: true,
       compatKey: `${construction.compatKey}.constructor_without_parameters`,
     };
-    const problems = (descriptor: object) =>
+    const problems = (descriptor: GeneratedDescriptor) =>
       checkDescriptors([descriptor], webFeatures, "javascript.builtins.");
     expect(problems(construction)).toEqual([]);
     expect(problems(withoutArguments)).toEqual([]);
@@ -296,14 +319,14 @@ describe("descriptor compatibility validation", () => {
   });
 
   it("requires the key that names the constructor and the option", () => {
-    const options = builtinDescriptors.filter(({ kind }) => kind === "newWithOptions");
-    const problems = (descriptors: object[]) =>
+    const options = builtinDescriptors.filter((desc) => desc.kind === "newWithOptions");
+    const problems = (descriptors: GeneratedDescriptor[]) =>
       checkDescriptors(descriptors, webFeatures, "javascript.builtins.");
     const malformed = options.flatMap((option) => [
       { ...option, objectArg: undefined },
       { ...option, objectArg: { ...option.objectArg, index: 9 } },
     ]);
-    expect(problems(malformed)).toHaveLength(malformed.length);
+    expect(checkMalformed(malformed, "javascript.builtins.")).toHaveLength(malformed.length);
     expect(problems(options)).toEqual([]);
     const swapped = options.flatMap((descriptor) =>
       options

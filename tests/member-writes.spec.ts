@@ -2,6 +2,7 @@ import { rm } from "node:fs/promises";
 import { ESLint } from "eslint";
 import { describe, expect, it, onTestFinished } from "vitest";
 import plugin from "../src";
+import type { CommonRuleOptions } from "../src/config";
 import { reportingPolicyForCompat } from "./utils/policy";
 import { createTypedFixture, lintTypedFixture } from "./utils/typed-fixture";
 
@@ -10,7 +11,7 @@ function optionsFor(feature: string, compatKey: string) {
     available: reportingPolicyForCompat(feature, compatKey),
     includeWebApis: { preset: "auto", only: [feature] },
     includeJsBuiltins: { preset: "auto", only: [feature] },
-  } as const;
+  } satisfies CommonRuleOptions;
 }
 
 /** The lines with a report in JavaScript that is linted without types. */
