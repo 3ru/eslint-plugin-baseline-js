@@ -7,10 +7,11 @@ import {
   matchGlobalReference,
   matchPatternProperty,
   receiverOf,
+  superclassOf,
 } from "../rules/feature-usage/detectors/safe-core";
 import { once } from "../rules/feature-usage/memoize";
 import { createMemberResolver } from "../rules/feature-usage/typed-members";
-import { isMemberUse, isOnlyTested, unwrap } from "../util/ast";
+import { getGlobalPath, getValueSource, isMemberUse, isOnlyTested, unwrap } from "../util/ast";
 import { createErasedCheck, isDeclarationFile } from "../util/erased-code";
 import { getTypedParserServices } from "../util/typed-parser-services";
 import { combineListeners } from "../utils/listeners";
@@ -114,7 +115,7 @@ const rule: Rule.RuleModule = {
       const node = unwrap(reference);
       if (node.type === "MemberExpression") addFeature(claimedFeatures, node.property, featureId);
       else if (node.type === "Property") addFeature(claimedFeatures, node.key, featureId);
-      else if (node.type !== "Identifier") return;
+      else if (node.type !== "Identifier" && node.type !== "Super") return;
       addFeature(claimedFeatures, node, featureId);
       const receiver = receiverOf(node);
       if (receiver) claimReference(receiver, featureId);
@@ -150,8 +151,9 @@ const rule: Rule.RuleModule = {
       typed: plan.typed && services ? { ...plan.typed, services, resolver: resolver() } : undefined,
       onMatch({ node, reference, descriptor, isAlias, isOneOfSeveral, calledWithoutNew }) {
         if (mappedFeatureIds.has(descriptor.featureId)) {
-          // The delegate already reports the global where the alias reads it.
-          if (isAlias) return;
+          // Most delegates report the global where the alias reads it. Error cause depends
+          // on the arguments of each invocation, so a read alone gets no report.
+          if (isAlias && descriptor.featureId !== "error-cause") return;
           claimReference(reference, descriptor.featureId);
         }
         if (!reported.has(descriptor)) return;
@@ -169,7 +171,9 @@ const rule: Rule.RuleModule = {
           message: baselineMessage(
             descriptor.featureId,
             target,
-            descriptorSubject(descriptor, isOneOfSeveral, calledWithoutNew),
+            reference.type === "Super"
+              ? undefined
+              : descriptorSubject(descriptor, isOneOfSeveral, calledWithoutNew),
             descriptor.compatKey,
           ),
         });
@@ -186,11 +190,19 @@ const rule: Rule.RuleModule = {
       return !isMemberUse(reference, () => false) || resolver().isReplaced(match.path.reads);
     }
 
+    /** no-error-cause reports a whole construction or super() without naming the constructor. */
+    function usesReplacedError(reference: Node) {
+      const callee = reference.type === "Super" ? superclassOf(sourceCode, reference) : reference;
+      const path = callee && getGlobalPath(getValueSource(callee, sourceCode), sourceCode);
+      return path && resolver().isReplaced(path.reads);
+    }
+
     function reportDelegates() {
       for (const { featureId, delegate, report } of pendingDelegates.splice(0)) {
         if ("node" in report) {
           const reference = delegateReference(report.node as Node);
           if (claimedFeatures.get(reference)?.has(featureId)) continue;
+          if (featureId === "error-cause" && usesReplacedError(reference)) continue;
           if (
             !delegate.find &&
             delegate.plugin === "es-x" &&

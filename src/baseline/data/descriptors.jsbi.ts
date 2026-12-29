@@ -9760,6 +9760,90 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "featureId": "error-cause",
     "compatKey": "javascript.builtins.Error.Error.options_cause_parameter",
     "kind": "newWithOptions",
+    "name": "EvalError",
+    "objectArg": {
+      "index": 1,
+      "keyValues": [
+        {
+          "key": "cause"
+        }
+      ]
+    }
+  },
+  {
+    "featureId": "error-cause",
+    "compatKey": "javascript.builtins.Error.Error.options_cause_parameter",
+    "kind": "newWithOptions",
+    "name": "RangeError",
+    "objectArg": {
+      "index": 1,
+      "keyValues": [
+        {
+          "key": "cause"
+        }
+      ]
+    }
+  },
+  {
+    "featureId": "error-cause",
+    "compatKey": "javascript.builtins.Error.Error.options_cause_parameter",
+    "kind": "newWithOptions",
+    "name": "ReferenceError",
+    "objectArg": {
+      "index": 1,
+      "keyValues": [
+        {
+          "key": "cause"
+        }
+      ]
+    }
+  },
+  {
+    "featureId": "error-cause",
+    "compatKey": "javascript.builtins.Error.Error.options_cause_parameter",
+    "kind": "newWithOptions",
+    "name": "SyntaxError",
+    "objectArg": {
+      "index": 1,
+      "keyValues": [
+        {
+          "key": "cause"
+        }
+      ]
+    }
+  },
+  {
+    "featureId": "error-cause",
+    "compatKey": "javascript.builtins.Error.Error.options_cause_parameter",
+    "kind": "newWithOptions",
+    "name": "TypeError",
+    "objectArg": {
+      "index": 1,
+      "keyValues": [
+        {
+          "key": "cause"
+        }
+      ]
+    }
+  },
+  {
+    "featureId": "error-cause",
+    "compatKey": "javascript.builtins.Error.Error.options_cause_parameter",
+    "kind": "newWithOptions",
+    "name": "URIError",
+    "objectArg": {
+      "index": 1,
+      "keyValues": [
+        {
+          "key": "cause"
+        }
+      ]
+    }
+  },
+  {
+    "featureId": "error-cause",
+    "compatKey": "javascript.builtins.Error.Error.options_cause_parameter",
+    "kind": "newWithOptions",
     "name": "AggregateError",
     "objectArg": {
       "index": 2,

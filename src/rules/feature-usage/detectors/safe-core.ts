@@ -21,6 +21,15 @@ export interface DescriptorMatch extends Match {
   readonly isOneOfSeveral?: boolean;
 }
 
+/** A super() call reads its base when the containing class evaluates its extends clause. */
+export function superclassOf(sourceCode: SourceCode, reference: Node) {
+  return sourceCode
+    .getAncestors(reference)
+    .reverse()
+    .find((node) => node.type === "ClassDeclaration" || node.type === "ClassExpression")
+    ?.superClass;
+}
+
 /** The dotted name of a member. The base `window` stands for the global object. */
 export function nameOf({ base, prop }: { readonly base: string; readonly prop: string }): string {
   return base === "window" ? prop : `${base}.${prop}`;

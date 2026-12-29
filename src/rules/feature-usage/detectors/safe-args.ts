@@ -92,8 +92,9 @@ export function matchConstructorOptions(
   node: NewExpression | CallExpression,
   { name, objectArg }: NewWithOptionsDescriptor,
   spreadLength: SpreadLength,
+  callee = node.callee,
 ): Match | undefined {
-  const match = matchGlobalReference(sourceCode, node.callee, name);
+  const match = matchGlobalReference(sourceCode, callee, name);
   return match && matchesObjectArg(getCallObjectArg(node, objectArg.index, spreadLength), objectArg)
     ? match
     : undefined;

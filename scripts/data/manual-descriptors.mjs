@@ -433,13 +433,25 @@ export const manualJsbi = [
     base: "Float16Array",
     prop: "of",
   },
-  {
-    featureId: "error-cause",
-    compatKey: "javascript.builtins.Error.Error.options_cause_parameter",
-    kind: "newWithOptions",
-    name: "AggregateError",
-    objectArg: { index: 2, keyValues: [{ key: "cause" }] },
-  },
+  // NativeError and AggregateError run the same InstallErrorCause operation as Error.
+  // https://tc39.es/ecma262/#sec-installerrorcause
+  ...[
+    "EvalError",
+    "RangeError",
+    "ReferenceError",
+    "SyntaxError",
+    "TypeError",
+    "URIError",
+    "AggregateError",
+  ].map(
+    /** @returns {GeneratedDescriptor} */ (name) => ({
+      featureId: "error-cause",
+      compatKey: "javascript.builtins.Error.Error.options_cause_parameter",
+      kind: "newWithOptions",
+      name,
+      objectArg: { index: name === "AggregateError" ? 2 : 1, keyValues: [{ key: "cause" }] },
+    }),
+  ),
   {
     featureId: "intl",
     compatKey:

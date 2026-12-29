@@ -48,6 +48,7 @@ import {
   matchGlobalReference,
   matchPatternProperty,
   nameOf,
+  superclassOf,
 } from "./detectors/safe-core";
 import { canNameMember } from "./member-keys";
 import { createPlatformReceivers } from "./platform-receivers";
@@ -63,8 +64,7 @@ type CallDescriptor =
   | CallGlobalDescriptor
   | CallStaticDescriptor
   | CallMemberWithArgsDescriptor
-  | NewMemberDescriptor
-  | NewWithOptionsDescriptor;
+  | ConstructionDescriptor;
 type ConstructionDescriptor = NewIdentDescriptor | NewMemberDescriptor | NewWithOptionsDescriptor;
 type GlobalMemberDescriptor =
   | MemberDescriptor
@@ -79,8 +79,19 @@ type GlobalMemberDescriptor =
  */
 const NAMESPACES: ReadonlySet<string> = new Set(["Atomics", "Intl", "JSON", "Math", "Reflect"]);
 
-/** Only these Intl constructors also accept ordinary calls. https://tc39.es/ecma402/#sec-api-conventions */
-const CALLABLE_INTL: ReadonlySet<string> = new Set([
+/** Constructor checks that also apply to ordinary calls. */
+const CALLABLE_CONSTRUCTORS: ReadonlySet<string> = new Set([
+  // https://tc39.es/ecma262/#sec-error-objects
+  "Error",
+  "EvalError",
+  "RangeError",
+  "ReferenceError",
+  "SyntaxError",
+  "TypeError",
+  "URIError",
+  "AggregateError",
+  "SuppressedError",
+  // https://tc39.es/ecma402/#sec-api-conventions
   "Intl.Collator",
   "Intl.DateTimeFormat",
   "Intl.NumberFormat",
@@ -137,13 +148,12 @@ export function indexDescriptors(
       case "newWithOptions": {
         const name = descriptor.name.slice(descriptor.name.lastIndexOf(".") + 1);
         add(constructions, name, descriptor);
-        if (descriptor.kind === "newWithOptions" && CALLABLE_INTL.has(descriptor.name))
-          add(calls, name, descriptor);
+        if (CALLABLE_CONSTRUCTORS.has(descriptor.name)) add(calls, name, descriptor);
         break;
       }
       case "newMember":
         add(constructions, descriptor.prop, descriptor);
-        if (CALLABLE_INTL.has(nameOf(descriptor))) add(calls, descriptor.prop, descriptor);
+        if (CALLABLE_CONSTRUCTORS.has(nameOf(descriptor))) add(calls, descriptor.prop, descriptor);
         break;
       case "callStatic":
         add(members, descriptor.prop, descriptor);
@@ -224,6 +234,7 @@ export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Ru
         const match = matchMethodCall(sourceCode, receivers, typedMembers, node, descriptor);
         return match && isUntyped && ownMembers.canSupply(descriptor.prop) ? undefined : match;
       }
+      case "newIdent":
       case "newMember":
       case "newWithOptions":
         return matchConstruction(node, descriptor);
@@ -256,6 +267,25 @@ export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Ru
       return matchGlobalReference(sourceCode, superClass, descriptor.name);
     if (descriptor.kind === "newMember" && !startsAtTemporal(superClass))
       return matchGlobalReference(sourceCode, superClass, nameOf(descriptor));
+  }
+
+  /** Check each super() separately, including one that calls an aliased error constructor. */
+  function checkErrorSuper(node: CallExpression) {
+    const base = superclassOf(sourceCode, node.callee);
+    if (!base) return;
+    const name = calleeName(base);
+    if (!name) return;
+    for (const descriptor of constructions.get(name) ?? []) {
+      if (descriptor.kind !== "newWithOptions" || descriptor.featureId !== "error-cause") continue;
+      const match = matchConstructorOptions(
+        sourceCode,
+        node,
+        descriptor,
+        resolver.spreadLength,
+        base,
+      );
+      if (match) report({ node, reference: node.callee, path: match.path, descriptor });
+    }
   }
 
   function matchMember(node: MemberExpression, descriptor: GlobalMemberDescriptor) {
@@ -349,6 +379,7 @@ export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Ru
   const listeners: Rule.RuleListener = {};
   if (calls.size > 0 || events.size > 0) {
     listeners.CallExpression = (node) => {
+      if (node.callee.type === "Super") return checkErrorSuper(node);
       const name = calleeName(node.callee);
       if (name === null) return;
       if (name === "addEventListener") {
