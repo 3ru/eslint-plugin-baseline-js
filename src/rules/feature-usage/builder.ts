@@ -31,6 +31,7 @@ import {
   isGlobalBaseNotShadowed,
   isMemberUse,
   isSpelledOut,
+  mayReadGlobal,
   unwrap,
 } from "../../util/ast";
 import type { TypedParserServices } from "../../util/typed-parser-services";
@@ -57,6 +58,7 @@ import {
 } from "./detectors/safe-core";
 import { hasWeakSymbol, matchWeakMethod } from "./detectors/weak-symbols";
 import { canNameMember } from "./member-keys";
+import { once } from "./memoize";
 import { createPlatformReceivers } from "./platform-receivers";
 import { type Child, wrapped } from "./source-index";
 import {
@@ -214,6 +216,8 @@ export interface BuildOptions {
 export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Rule.RuleListener {
   const { sourceCode } = context;
   const { calls, constructions, members, events, typedNames } = opt.descriptors;
+  if (!calls.size && !constructions.size && !members.size && !events.size && !typedNames.size)
+    return {};
   const resolver =
     opt.typed?.resolver ?? createMemberResolver(sourceCode, undefined, opt.descriptors);
   const webServices = opt.typed?.webApis ? opt.typed.services : undefined;
@@ -221,12 +225,15 @@ export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Ru
   const names = createOwnNames(resolver.index);
   const ownEvents = createOwnEvents(resolver.index, names, resolver);
   const ownMembers = createOwnMembers(resolver.index, names, resolver);
+  // Only a path to the global Symbol can prove the argument is not registered.
+  const mayReadSymbol = once(() => mayReadGlobal(sourceCode, "Symbol"));
 
   /** The last name of the member or the global that a callee stands for, also through a `const`. */
   function calleeName(callee: Node): string | null {
     const node = unwrap(callee);
     if (node.type !== "Identifier") return getStaticMemberName(node, sourceCode);
-    return getGlobalPath(node, sourceCode)?.names.slice(-1)[0] ?? null;
+    const names = getGlobalPath(node, sourceCode)?.names;
+    return names ? names[names.length - 1] : null;
   }
 
   function matchCall(node: CallExpression, descriptor: CallDescriptor) {
@@ -239,8 +246,10 @@ export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Ru
         if (unwrap(node.callee).type !== "Identifier") return;
         return matchGlobalReference(sourceCode, node.callee, nameOf(descriptor));
       case "callMemberWithArgs": {
-        if (descriptor.weakSymbolArgs)
+        if (descriptor.weakSymbolArgs) {
+          if (!mayReadSymbol()) return;
           return matchWeakMethod(sourceCode, resolver, !!opt.typed?.jsBuiltins, node, descriptor);
+        }
         if (descriptor.promiseResult && !usesPromiseResult(node)) return;
         const isUntyped = descriptor.globals && !webServices;
         const typedMembers = isUntyped ? undefined : resolver;
@@ -259,7 +268,11 @@ export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Ru
   ) {
     switch (descriptor.kind) {
       case "newIdent":
-        if (descriptor.weakSymbol && !hasWeakSymbol(sourceCode, resolver, node, descriptor)) return;
+        if (
+          descriptor.weakSymbol &&
+          (!mayReadSymbol() || !hasWeakSymbol(sourceCode, resolver, node, descriptor))
+        )
+          return;
         if (descriptor.withoutArguments && node.arguments.length > 0) return;
         return matchGlobalReference(sourceCode, node.callee, descriptor.name);
       case "newMember":

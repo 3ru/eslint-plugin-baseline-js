@@ -48,6 +48,19 @@ describe("non-registered symbols held weakly", () => {
       "const r = new FinalizationRegistry(f); r.register = r.register.bind(r); r.register(Symbol(), 0);",
     ],
     [weak, ref, "new WeakRef", "const S = window.Symbol; new globalThis.WeakRef(S('value'));"],
+    [weak, ref, "new WeakRef", "new WeakRef(Sym\\u0062ol());"],
+    [
+      weak,
+      ref,
+      "new WeakRef",
+      "const root = globalThis; const k = 'Symbol'; const { [k]: S } = root; new WeakRef(S.iterator);",
+    ],
+    [
+      "weakset",
+      set,
+      "WeakSet.prototype.add",
+      "const { Symbol: S } = self; new WeakSet().add(S());",
+    ],
     [weak, ref, "new WeakRef", "const { asyncIterator: key } = Symbol; new WeakRef(key);"],
     ["weakmap", map, "new WeakMap", "new WeakMap([[{}, 0], [Symbol(), 1]]);"],
     ["weakset", set, "new WeakSet", "new WeakSet([{}, Symbol.iterator]);"],
@@ -128,6 +141,14 @@ describe("non-registered symbols held weakly", () => {
     "FinalizationRegistry.prototype.register = f; new FinalizationRegistry(f).register(Symbol(), 1);",
   ])("leaves other values, positions and replacements alone in %s", async (code) => {
     expect(await lint(code)).toEqual([]);
+  });
+
+  it("keeps the ordinary constructor check in a file without Symbol", async () => {
+    const key = "javascript.builtins.WeakRef.WeakRef";
+    const target = reportingPolicyForCompat(weak, key);
+    expect(await lint("new WeakRef({});", target)).toEqual([
+      compatYearPolicyMessage(weak, key, target, "'WeakRef'"),
+    ]);
   });
 
   it("keeps the older constructor check when the argument check is ignored", async () => {
