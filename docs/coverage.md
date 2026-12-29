@@ -9,8 +9,8 @@
 ## JavaScript Language (syntax)
 
 - total: `59`
-- excluded (reasons below): `3`
-- mapped: `56`
+- excluded (reasons below): `2`
+- mapped: `57`
 - coverage: `100.0%`
 
 | Feature ID | Name | Baseline | Year | Mapped | Mechanism | Delegates |
@@ -46,7 +46,7 @@
 | iterators | ` Iterators and the for...of loop ` | widely | 2015 | ❌ | ` - ` | - |
 | javascript | ` JavaScript (initial core language support) ` | widely | 2015 | ✅ | ` descriptor ` | - |
 | js-modules | ` JavaScript modules ` | widely | 2018 | ✅ | ` self ` | `node:ImportExpression`, `node:MetaProperty`, `node:ExportAllDeclaration`, `node:ImportSpecifier`, `node:ExportSpecifier`, `self:import-attributes` |
-| js-modules-service-workers | ` JavaScript modules in service workers ` | newly | 2026 | ❌ | ` - ` | - |
+| js-modules-service-workers | ` JavaScript modules in service workers ` | newly | 2026 | ✅ | ` descriptor ` | - |
 | js-modules-workers | ` JavaScript modules in workers ` | widely | 2023 | ✅ | ` descriptor ` | - |
 | json-modules | ` JSON import attributes ` | newly | 2025 | ✅ | ` self ` | `self:import-attributes`, `es-x:no-trailing-dynamic-import-commas` |
 | let-const | ` Let and const ` | widely | 2016 | ✅ | ` delegate ` | `es-x:no-block-scoped-variables` |
@@ -78,10 +78,10 @@
 ## Web APIs (api.*)
 
 - total: `560`
-- excluded (out-of-scope): `24`
-- included (in-scope): `536`
-- mapped: `522`
-- coverage: `97.4%`
+- excluded (out-of-scope): `23`
+- included (in-scope): `537`
+- mapped: `528`
+- coverage: `98.3%`
 
 | Feature ID | Name | Baseline | Year | Mapped | Patterns | Descriptors | Memo |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -153,10 +153,10 @@
 | channel-messaging | ` Channel messaging ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 9 | - |
 | check-visibility | ` checkVisibility() ` | widely | 2024 | ✅ | ` typed ` | 1 | - |
 | clip-path | ` clip-path ` | widely | 2021 | ✅ | ` typed ` | 2 | - |
-| clipboard-custom-format | ` Custom formats for clipboard items ` | limited | - | ❌ | - | - | Not checked: `web` types of a `ClipboardItem` |
+| clipboard-custom-format | ` Custom formats for clipboard items ` | limited | - | ✅ | ` safe ` | 1 | Explicit custom MIME keys in `new ClipboardItem()` |
 | clipboard-events | ` Clipboard events ` | widely | 2017 | ✅ | ` safe `, ` typed ` | 26 | - |
 | clipboard-supports | ` ClipboardItem.supports() ` | newly | 2025 | ✅ | ` safe ` | 1 | - |
-| clipboard-svg | ` SVG clipboard items ` | limited | - | ❌ | - | - | Not checked: the `image/svg+xml` type of a `ClipboardItem` |
+| clipboard-svg | ` SVG clipboard items ` | limited | - | ✅ | ` safe ` | 1 | Explicit `image/svg+xml` keys in `new ClipboardItem()` |
 | clipboard-unsanitized-formats | ` Read unsanitized clipboard data ` | limited | - | ❌ | - | - | Permissioned/unsanitized data — not static-detectable |
 | clipboardchange | ` clipboardchange ` | limited | - | ✅ | ` safe `, ` typed ` | 3 | - |
 | closewatcher | ` CloseWatcher ` | limited | - | ✅ | ` safe `, ` typed ` | 8 | - |
@@ -332,7 +332,7 @@
 | is-input-pending | ` isInputPending() ` | limited | - | ✅ | ` safe `, ` typed ` | 2 | - |
 | is-secure-context | ` isSecureContext ` | widely | 2018 | ✅ | ` safe ` | 1 | - |
 | js-modules | ` JavaScript modules ` | widely | 2018 | ✅ | - | 0 | - |
-| js-modules-service-workers | ` JavaScript modules in service workers ` | newly | 2026 | ❌ | - | - | Not checked: `type: "module"` in `navigator.serviceWorker.register()` |
+| js-modules-service-workers | ` JavaScript modules in service workers ` | newly | 2026 | ✅ | ` safe ` | 1 | - |
 | js-modules-shared-workers | ` JavaScript modules in shared workers ` | newly | 2026 | ✅ | ` safe ` | 1 | - |
 | js-modules-workers | ` JavaScript modules in workers ` | widely | 2023 | ✅ | ` safe ` | 1 | - |
 | keyboard-events | ` Keyboard events ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 27 | - |
@@ -352,7 +352,7 @@
 | loading-lazy | ` Lazy-loading images and iframes ` | widely | 2023 | ✅ | ` typed ` | 2 | - |
 | loading-lazy-media | ` Lazy-loading media ` | limited | - | ✅ | ` typed ` | 1 | - |
 | local-fonts | ` Local fonts ` | limited | - | ✅ | ` safe `, ` typed ` | 7 | - |
-| local-network-access | ` Local network access ` | limited | - | ❌ | - | - | Not checked: the names of permissions |
+| local-network-access | ` Local network access ` | limited | - | ✅ | ` safe ` | 4 | - |
 | localstorage | ` localStorage and sessionStorage ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 16 | - |
 | location | ` Location ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 16 | - |
 | long-animation-frames | ` Long animation frames performance entries ` | limited | - | ✅ | ` typed ` | 17 | - |
@@ -487,7 +487,7 @@
 | scroll-driven-animations | ` Scroll-driven animations ` | newly | 2026 | ✅ | ` safe `, ` typed ` | 7 | - |
 | scroll-elements | ` Scroll methods on elements ` | widely | 2020 | ✅ | ` safe `, ` typed ` | 24 | - |
 | scroll-into-view | ` scrollIntoView() ` | widely | 2020 | ✅ | ` typed ` | 1 | - |
-| scroll-into-view-container | ` scrollIntoView() container ` | limited | - | ❌ | - | - | Option detection requires typed receiver validation (Element.scrollIntoView) — future enhancement |
+| scroll-into-view-container | ` scrollIntoView() container ` | limited | - | ✅ | ` typed ` | 1 | - |
 | scroll-promises | ` Scroll method promises ` | limited | - | ❌ | - | - | - |
 | scroll-snap-events | ` Scroll snap events ` | limited | - | ✅ | ` safe `, ` typed ` | 9 | - |
 | scroll-to-text-fragment | ` Scroll to text fragment ` | newly | 2024 | ✅ | ` typed ` | 1 | - |
@@ -608,7 +608,7 @@
 | webgl2-color-management | ` Color management for WebGL2 ` | newly | 2024 | ✅ | ` typed ` | 2 | - |
 | webgl2-desynchronized | ` Desynchronized WebGL2 canvas ` | limited | - | ✅ | ` typed ` | 1 | - |
 | webgpu | ` WebGPU ` | limited | - | ✅ | ` safe `, ` typed ` | 206 | - |
-| webgpu-subgroups | ` WebGPU subgroups ` | limited | - | ❌ | - | - | Not checked: the names of GPU features |
+| webgpu-subgroups | ` WebGPU subgroups ` | limited | - | ✅ | ` typed ` | 1 | Checks `features.has("subgroups")` on GPU adapters and devices |
 | webhid | ` WebHID ` | limited | - | ✅ | ` safe `, ` typed ` | 26 | - |
 | webnn | ` WebNN ` | limited | - | ✅ | ` safe `, ` typed ` | 119 | - |
 | webrtc | ` WebRTC ` | widely | 2020 | ✅ | ` safe `, ` typed ` | 173 | - |
@@ -684,7 +684,7 @@
 | date | ` Date ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 44 | - |
 | date-get-year-set-year | ` getYear() and setYear() ` | limited | - | ✅ | ` typed ` | 2 | - |
 | date-to-gmt-string | ` toGMTString() ` | limited | - | ✅ | ` typed ` | 1 | - |
-| error-cause | ` Error cause ` | widely | 2021 | ✅ | ` safe `, ` typed ` | 3 | - |
+| error-cause | ` Error cause ` | widely | 2021 | ✅ | ` safe `, ` typed ` | 9 | - |
 | escape-unescape | ` escape() and unescape() ` | limited | - | ✅ | - | 0 | Covered by JS Language (syntax); |
 | explicit-resource-management | ` Explicit resource management ` | limited | - | ✅ | ` safe `, ` typed ` | 19 | - |
 | float16array | ` Float16Array ` | newly | 2025 | ✅ | ` safe `, ` typed ` | 6 | - |
