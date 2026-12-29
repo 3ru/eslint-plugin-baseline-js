@@ -178,13 +178,13 @@ fetch(url, { ...defaults, priority }); // The final priority is known.
 fetch(url, { priority, ...defaults }); // The spread could change it.
 ```
 
-The rule reads literal spreads and fixed keys, including computed strings. For options that require a specific value, it uses the last definition and skips an uncertain value. A local `const` can supply a literal key or a primitive value. A type assertion alone cannot establish the value.
+The rule reads literal spreads and fixed keys, including computed strings. For options that require a specific value, it uses the last definition and skips an uncertain value. A local `const` can supply a literal key or a primitive value. For example, with `const debug = false`, a later `...(debug && overrides)` cannot change the option. A type assertion alone cannot establish the value.
 
 Some options select several features at once. For instance, `new ReportingObserver(callback, { types: ["coep", "deprecation"] })` checks each report type against its own Baseline status. A `ClipboardItem` record can likewise request both an SVG image and a web custom format.
 
 When two options share a feature, the rule reports that feature once at the call. Ignoring the reported compatibility key can reveal another option on the same call.
 
-The rule can find an option after a spread of a fixed array literal, as in `new Worker(...["worker.js"], { type: "module" })`. It skips the option if an earlier spread has an unknown length.
+The rule can find an option after a spread of a fixed array literal, as in `new Worker(...["worker.js"], { type: "module" })`. It skips the option if an earlier spread has an unknown length. Each detector uses tuple types for argument positions only when its own `useTypes` setting allows it.
 
 ### Symbols in weak collections and references
 
