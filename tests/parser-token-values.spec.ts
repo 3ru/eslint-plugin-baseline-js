@@ -5,9 +5,10 @@ import plugin from "../dist/index.mjs";
 import { reportingPolicyForCompat } from "./utils/policy";
 
 const use = "fetch('/', { priority: 'high' });";
-const available = reportingPolicyForCompat(
-  "fetch-priority",
-  "api.fetch.options_parameter.priority",
+const available = Math.min(
+  reportingPolicyForCompat("fetch-priority", "api.fetch.options_parameter.priority"),
+  reportingPolicyForCompat("scrollend", "api.Document.scrollend_event"),
+  reportingPolicyForCompat("scrollend", "api.Element.scrollend_event"),
 );
 
 function lint(code: string, languageParser = parser) {
@@ -19,7 +20,7 @@ function lint(code: string, languageParser = parser) {
         "error",
         {
           available,
-          includeWebApis: { preset: "safe", only: ["fetch-priority"] },
+          includeWebApis: { preset: "safe", only: ["fetch-priority", "scrollend"] },
           includeJsBuiltins: false,
         },
       ],
@@ -30,12 +31,19 @@ function lint(code: string, languageParser = parser) {
 }
 
 describe("parser token values", () => {
-  it("accepts null values for invalid escapes in a tagged template", () => {
+  it.each([
+    [use, "fetch-priority"],
+    ["document.addEventListener('scrollend', run);", "scrollend"],
+    ["document.body.onscrollend = run;", "scrollend"],
+    ["new Event('scroll' + 'end'); document.addEventListener('scrollend', run);", null],
+  ] as const)("accepts a tagged template with invalid escapes before %s", (code, feature) => {
     let count = 0;
-    const native = lint(use);
-    expect(native).toHaveLength(1);
-    expect(native[0]).toMatch(/Feature ID: fetch-priority\.$/);
-    const result = lint(`tag\`\\xg\${'part'}\\xg\`; ${use}`, {
+    const native = lint(code);
+    if (feature) {
+      expect(native).toHaveLength(1);
+      expect(native[0]).toContain(`Feature ID: ${feature}.`);
+    } else expect(native).toEqual([]);
+    const result = lint(`tag\`\\xg\${'part'}\\xg\`; ${code}`, {
       ...parser,
       parseForESLint(code, options) {
         const parsed = parser.parseForESLint(code, options);

@@ -58,13 +58,14 @@ function constantFor(use: Child): Node | undefined {
 
 export function createOwnNames(index: SourceIndex): OwnNames {
   const { sourceCode } = index;
-  const valueOf = (node: Node) => getValueSource(node, sourceCode);
+  const sourceOf = (node: Node) => getValueSource(node, sourceCode);
 
   /** The strings and the parts of templates by their text, with every escape resolved. */
   const strings = once(() => {
     const found = new Map<string, Child[]>();
     for (const token of sourceCode.ast.tokens) {
-      if (!/^(?:String|Template|JSXText)$/.test(token.type)) continue;
+      if (typeof token.value !== "string" || !/^(?:String|Template|JSXText)$/.test(token.type))
+        continue;
       for (const node of index.nodesWithin(token as unknown as Node, token.value)) {
         const part = node.type === "TemplateElement" ? node.value.cooked : null;
         const text = node.type === "Literal" ? String(node.value) : part;
@@ -83,19 +84,19 @@ export function createOwnNames(index: SourceIndex): OwnNames {
   }
 
   function fixedString(node: Node | undefined): string | null {
-    return node ? getStaticPropertyName(valueOf(node), true, sourceCode) : null;
+    return node ? getStaticPropertyName(sourceOf(node), true, sourceCode) : null;
   }
 
   /** The text at one end of a string. Empty if the file does not show it. */
   function endOf(string: Node, side: "left" | "right"): string {
-    let part = valueOf(string);
+    let part = sourceOf(string);
     while (part.type === "BinaryExpression") part = unwrap(part[side] as Node);
     if (part.type !== "TemplateLiteral") return fixedString(part) ?? "";
     return part.quasis[side === "left" ? 0 : part.quasis.length - 1].value.cooked ?? "";
   }
 
   function isNumber(node: Node): boolean {
-    const value = valueOf(node);
+    const value = sourceOf(node);
     switch (value.type) {
       case "Literal":
         return typeof value.value === "number";
