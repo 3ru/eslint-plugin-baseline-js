@@ -162,6 +162,33 @@ describe("[error-cause] error constructors", () => {
     },
   );
 
+  it.each([false, safe])(
+    "keeps a constructor forwarded by Reflect.construct with includeJsBuiltins=%j",
+    async (includeJsBuiltins) => {
+      const config = { includeJsBuiltins };
+      const expected = includeJsBuiltins
+        ? message("Error", "new ")
+        : yearPolicyMessage(feature, available);
+      for (const setup of [
+        "globalThis.Error = new Proxy(Error, { construct: Reflect.construct });",
+        "const pass = Reflect.construct; globalThis.Error = new Proxy(Error, { construct: pass });",
+        "const h = Object.freeze({ construct: Reflect.construct }); globalThis.Error = new Proxy(Error, h);",
+      ]) {
+        const code = `${setup} const E = Error; window.Error = shim; new E(${args}); new Error(${args});`;
+        expect(await lint(code, config), code).toEqual([expected]);
+      }
+      for (const setup of [
+        "const Reflect = { construct: shim }; globalThis.Error = new Proxy(Error, { construct: Reflect.construct });",
+        "Reflect.construct = shim; globalThis.Error = new Proxy(Error, { construct: Reflect.construct });",
+        "const h = { construct: Reflect.construct }; globalThis.Error = new Proxy(Error, h); h.construct = shim;",
+        "globalThis.Error = new Proxy(Error, { get construct() { return shim; } });",
+        "globalThis.Error = new Proxy(shim, { construct: Reflect.construct });",
+        "globalThis.Error = new Proxy(AggregateError, { construct: Reflect.construct });",
+      ])
+        expect(await lint(`${setup} new Error(${args});`, config), setup).toEqual([]);
+    },
+  );
+
   it("reports only the saved constructor behind TypeScript syntax", async () => {
     const code = [
       "const E = TypeError;",

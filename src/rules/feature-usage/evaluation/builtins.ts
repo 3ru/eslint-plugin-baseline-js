@@ -299,6 +299,29 @@ const bindFunction: Operation = (machine, invocation) => {
   });
 };
 
+/** A private literal or a frozen handler can keep Reflect.construct as its only trap. */
+function forwardsConstruction({ index, region }: Machine, handler: Thing, at: Node): boolean {
+  if (!(handler instanceof AbstractObject) || handler.prototype) return false;
+  const { place, frozen } = handler;
+  const inline =
+    at.type === "NewExpression" && place?.type === "ObjectExpression" && at.arguments[1] === place;
+  if (!inline && !frozen?.holds.every(Boolean)) return false;
+  // The region can omit a write to the global object or its static methods.
+  if (
+    index.hasChange("Reflect") ||
+    index.sitesOf("Reflect").some((site) => region.isOpen(site, "construct"))
+  )
+    return false;
+  const [slot, ...others] = handler.slot("construct").holds;
+  return (
+    !others.length &&
+    typeof slot === "object" &&
+    "value" in slot &&
+    slot.value instanceof AbstractObject &&
+    slot.value.origin.builtin === "Reflect.construct"
+  );
+}
+
 /** What a handler has no trap for goes to the target. */
 const createProxy: Operation = (machine, invocation) => {
   const { at } = invocation;
@@ -330,7 +353,9 @@ const createProxy: Operation = (machine, invocation) => {
     heap.makeList(site, open ? [...values, rest] : values, !open, "arguments"),
   ];
   const [first] = target;
-  const isCall = traps.has("apply") || traps.has("construct");
+  const isCall =
+    traps.has("apply") ||
+    (traps.has("construct") && !(traps.size === 1 && forwardsConstruction(machine, holder, at)));
   const origin: Origin = {
     type,
     trap,
