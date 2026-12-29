@@ -177,7 +177,9 @@ export function createMemberResolver(
           types.namesOf(branch, key).some(isReportable) ||
           (branch.isIntersection() && membersOf(branch.types, key).length > 0),
       );
-    return isRelated ? membersOf(holdersAt(node, receiver, branches, key), key) : described;
+    if (!isRelated) return described;
+    const holders = holdersAt(node, receiver, branches, key);
+    return holders === branches ? described : membersOf(holders, key);
   }
 
   /** The types whose platform member the place can read, after every visible write. */
@@ -216,6 +218,7 @@ export function createMemberResolver(
   function keysOfSymbol(key: Node, declared: MemberKey): readonly MemberKey[] {
     const site = getValueSource(key, sourceCode);
     const symbol = site === key ? declared : (types.symbolKey(site) ?? declared);
+    if (!typedNames.has(symbol.prop)) return [];
     if (site.type === "CallExpression") {
       const factory = getGlobalPath(site.callee, sourceCode);
       if (
@@ -252,6 +255,9 @@ export function createMemberResolver(
     hasProgramMember,
     selectMembers(site) {
       const selections = keysOf(site).map((key) => selectForKey(site, key));
+      if (!selections.length) return { descriptors: [], isOneOfSeveral: false };
+      if (selections.length === 1 && selections[0].length <= 1)
+        return { descriptors: selections[0], isOneOfSeveral: false };
       const features = selections.map((found) => new Set(found.map(({ featureId }) => featureId)));
       const descriptors = new Set(selections.flat());
       return {

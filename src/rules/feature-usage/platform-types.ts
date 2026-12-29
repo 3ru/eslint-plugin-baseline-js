@@ -260,10 +260,8 @@ export function createPlatformTypes(services: TypedParserServices, ast: Node): P
     key: MemberKey,
     canOwn: (name: string) => boolean,
   ): NativeMember | undefined {
-    const declarations = memberDeclarations(branch, key);
-    // JavaScript can use a member that the loaded library is too old to declare.
-    if (!declarations && branch.getStringIndexType()) return;
     const ancestry = libraryAncestry(branch);
+    if (!ancestry.size) return;
     const possibleOwners = new Map<string, ts.Type>();
     for (const type of ancestry.values()) {
       const name = interfaceName(type);
@@ -274,8 +272,13 @@ export function createPlatformTypes(services: TypedParserServices, ast: Node): P
         !all.some((other) => other !== type && extendsLibraryType(other, type)),
     );
     if (owners.length !== 1) return;
+    const declarations = memberDeclarations(branch, key);
+    // JavaScript can use a member that the loaded library is too old to declare.
+    if (!declarations && branch.getStringIndexType()) return;
     const [owner] = owners;
-    const exposedByOwner = new Set(memberDeclarations(owner, key));
+    const exposedByOwner = new Set(
+      owner === branch ? declarations : memberDeclarations(owner, key),
+    );
     if (programSupplies(branch, key, owner, exposedByOwner)) return;
     const origin = memberOrigin(owner, key, declarations ?? [], exposedByOwner.size > 0);
     if (!origin) return;
