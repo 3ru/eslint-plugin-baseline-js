@@ -93,8 +93,7 @@ function defineProperty(onFailure: "throw" | "ignore"): Operation {
     const descriptor = readDescriptor(machine, field, invocation.at);
     const defineAny = () => {
       machine.calls.callUnseen(invocation.args, invocation.at);
-      const added = descriptor?.value ?? [unseen];
-      model.each(objects, (thing) => model.setAny(thing, added));
+      model.each(objects, (thing) => model.defineAny(thing, descriptor, onFailure));
     };
     const define = (name: string) =>
       model.each(objects, (thing) => model.define(thing, name, descriptor, onFailure));

@@ -281,6 +281,11 @@ export function createRealm(
   }
 
   function supply(source: AbstractObject, prop: string): ReturnType<Realm["supply"]> {
+    // A Web IDL global operation such as fetch survives an object spread.
+    if (source === globalObject && bindingAt("window", prop)?.enumerable) {
+      const member = builtin(prop, { member: { prop, isGlobal: true } });
+      return { value: [member], certain: true };
+    }
     const { isSnapshot } = source.origin;
     const type = typeOf(source);
     if (!type || types.isAny(type)) {

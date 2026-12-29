@@ -263,7 +263,7 @@ export class Expressions {
             this.machine,
             keys,
             (key) => model.write(object, key, value, plain),
-            () => model.setAny(object, value),
+            () => model.defineAny(object, { value, ...plain }),
           );
       }
     }

@@ -45,6 +45,13 @@ function lint(code: string, overrides: CommonRuleOptions = {}) {
   );
 }
 
+async function fetchReports(code: string, key = "api.fetch") {
+  const available = reportingPolicyForCompat("fetch", key);
+  return (await lint(code, { available })).filter((message) =>
+    /Feature ID: fetch(?:-priority)?\.$/.test(message),
+  );
+}
+
 describe("RequestInit options", () => {
   it.each([
     ["fetch", "fetch"],
@@ -84,11 +91,7 @@ describe("RequestInit options", () => {
     "checks a computed replacement before reporting the operation or its options in %s",
     async (setup, call, key) => {
       const use = `${call}('/', { priority: 'high' });`;
-      const target = reportingPolicyForCompat("fetch", key);
-      const checks = async (code: string) =>
-        (await lint(code, { available: target })).filter((message) =>
-          /Feature ID: fetch(?:-priority)?\.$/.test(message),
-        );
+      const checks = (code: string) => fetchReports(code, key);
       const native = await checks(use);
       expect(native).toHaveLength(2);
       expect(await checks(`${setup} ${use}`)).toEqual([]);
@@ -122,12 +125,51 @@ describe("RequestInit options", () => {
     expect(await lint(code, { includeWebApis: false })).toEqual([]);
   });
 
+  it("tracks an enumerable operation restored from a copy of the global object", async () => {
+    const use = "fetch('/', { priority: 'high' });";
+    const check = (setup: string) => fetchReports(`${setup} ${use}`);
+    const native = await check("");
+    expect(native).toHaveLength(2);
+    for (const setup of [
+      "const saved = { ...window }; window.fetch = saved.fetch;",
+      "const saved = Object.assign({}, self); window.fetch = saved.fetch;",
+      "const saved = { ...globalThis }; window.fetch = shim; Object.assign(window, { fetch: saved.fetch });",
+      "const { fetch: saved } = { ...window }; window.fetch = saved;",
+      "const original = window.fetch; window.fetch = shim; Object.assign(window, { [key]: original });",
+      "const original = window.fetch; window.fetch = shim; const map = {}; map[key] = original; Object.assign(window, map);",
+      "const { Request: ignored, ...saved } = window; window.fetch = shim; Object.assign(window, { fetch: saved.fetch });",
+      "const { fetch: ignored, ...saved } = { fetch: shim }; Object.assign(window, saved);",
+      "const { [key]: ignored, ...saved } = { fetch: shim }; Object.assign(window, saved);",
+      "const original = window.fetch; window.fetch = shim; const saved = {}; Reflect.defineProperty(saved, key, { value: original, enumerable: true }); Object.assign(window, saved);",
+      "const original = window.fetch; window.fetch = shim; const saved = { fetch: shim }; Object.defineProperty(saved, key, { value: original }); Object.assign(window, saved);",
+    ])
+      expect(await check(setup), setup).toEqual(native);
+    for (const setup of [
+      "window.fetch = shim; const saved = { ...window }; window.fetch = saved.fetch;",
+      "delete window.fetch; window.fetch = { ...window }.fetch;",
+      "Object.defineProperty(window, 'fetch', { enumerable: false }); window.fetch = { ...window }.fetch;",
+      "const saved = { ...window, fetch: shim }; window.fetch = saved.fetch;",
+      "const original = window.fetch; window.fetch = shim; Object.assign(window, { [key]: original, fetch: shim });",
+      "const original = window.fetch; window.fetch = shim; Object.assign(window, { other: original });",
+      "const { fetch: ignored, ...saved } = window; window.fetch = shim; Object.assign(window, saved);",
+      "const { ['fetch']: ignored, ...saved } = window; window.fetch = shim; Object.assign(window, saved);",
+      "const saved = { ...Object.create(window) }; window.fetch = shim; Object.assign(window, saved);",
+      "const original = window.fetch; window.fetch = shim; const saved = {}; Reflect.defineProperty(saved, key, { value: original }); Object.assign(window, saved);",
+      "const original = window.fetch; window.fetch = shim; const saved = {}; Object.defineProperty(saved, 'fetch', { value: shim, writable: true }); saved[key] = original; Object.assign(window, saved);",
+      "const original = window.fetch; window.fetch = shim; const saved = { fetch: shim }; Object.defineProperty(saved, key, { value: original, enumerable: false }); Object.assign(window, saved);",
+    ])
+      expect(await check(setup), setup).toEqual([]);
+    // An interface constructor is non-enumerable.
+    expect(
+      await fetchReports(
+        "window.Request = { ...window }.Request; new Request('/', { priority: 'high' });",
+        "api.Request.Request",
+      ),
+    ).toEqual([]);
+  });
+
   it("looks up the descriptor on the Reflect.set target and writes to its receiver", async () => {
-    const available = reportingPolicyForCompat("fetch", "api.fetch");
-    const check = async (setup: string) =>
-      (await lint(`${setup} fetch('/', { priority: 'high' });`, { available })).filter((message) =>
-        /Feature ID: fetch(?:-priority)?\.$/.test(message),
-      );
+    const check = (setup: string) => fetchReports(`${setup} fetch('/', { priority: 'high' });`);
     const native = await check("");
     expect(native).toHaveLength(2);
     for (const setup of [

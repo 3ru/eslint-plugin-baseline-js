@@ -252,18 +252,21 @@ export class Bindings {
         }
         break;
       }
-      case "ObjectPattern":
+      case "ObjectPattern": {
         if (!value.every(realm.isPresent)) state.noteRisk();
+        const last = node.properties[node.properties.length - 1];
+        const excluded: Keys[] | undefined = last?.type === "RestElement" ? [] : undefined;
         for (const property of node.properties) {
           if (property.type === "RestElement") {
             const rest = heap.make(property, {});
-            model.copy(rest, value, "define", property);
+            model.copy(rest, value, "define", property, excluded);
             this.bind(property.argument, [rest]);
             continue;
           }
           const at =
             property.value.type === "AssignmentPattern" ? property.value.left : property.value;
           const keys = members.keysOf(property);
+          excluded?.push(keys);
           const given =
             keys === "any"
               ? members.readAny(value, at)
@@ -271,6 +274,7 @@ export class Bindings {
           this.bind(property.value, given);
         }
         break;
+      }
       default:
         if ("parameter" in node) this.bind(node.parameter as Node, value);
         else expressions.evaluate(node);

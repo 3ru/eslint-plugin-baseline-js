@@ -2,6 +2,7 @@ import type { Node } from "estree";
 import type ts from "typescript";
 import type { WriteEffect } from "../../../baseline/types";
 import { maxAlternatives, maxElements } from "./limits";
+import type { Keys } from "./operation";
 import { Cell, Condition, isSameSet, type State, union, unseen } from "./state";
 
 type Primitive = string | number | bigint | boolean | null | undefined;
@@ -718,28 +719,33 @@ export function createObjectModel(state: State, realm: Realm, identities: Identi
     const redefined = slot.holds.map((current): readonly Slot[] => {
       if (!descriptor) return [unseen];
       const existing = current === "absent" ? realm.ownDataProperty(target, key) : current;
-      const known = typeof existing === "object" ? existing : undefined;
-      const isAccessor = "get" in descriptor || "set" in descriptor;
-      const isFixed = known && !known.configurable && !(known.writable && !isAccessor);
-      if (isFixed && onFailure === "ignore") return [known];
-      const attributes = {
-        enumerable: descriptor.enumerable ?? known?.enumerable ?? false,
-        writable: !isAccessor && (descriptor.writable ?? known?.writable ?? false),
-        configurable: descriptor.configurable ?? known?.configurable ?? false,
-      };
-      const accessor = known && "get" in known ? known : { get: undefined, set: undefined };
-      if (
-        isAccessor ||
-        (known === accessor && !("value" in descriptor || "writable" in descriptor))
-      )
-        return (descriptor.get ?? [accessor.get]).flatMap((get) =>
-          (descriptor.set ?? [accessor.set]).map((set) => intern({ get, set, ...attributes })),
-        );
-      if ((current === unseen || current === "hidden") && !descriptor.value) return [current];
-      const kept = known && "value" in known ? known.value : undefined;
-      return (descriptor.value ?? [kept]).map((value) => intern({ value, ...attributes }));
+      return redefinedSlots(existing, descriptor, onFailure);
     });
     state.write(slot, union(redefined));
+  }
+
+  function redefinedSlots(
+    existing: Slot | undefined,
+    descriptor: Descriptor,
+    onFailure: "throw" | "ignore",
+  ): readonly Slot[] {
+    const known = typeof existing === "object" ? existing : undefined;
+    const isAccessor = "get" in descriptor || "set" in descriptor;
+    const isFixed = known && !known.configurable && !(known.writable && !isAccessor);
+    if (isFixed && onFailure === "ignore") return [known];
+    const attributes = {
+      enumerable: descriptor.enumerable ?? known?.enumerable ?? false,
+      writable: !isAccessor && (descriptor.writable ?? known?.writable ?? false),
+      configurable: descriptor.configurable ?? known?.configurable ?? false,
+    };
+    const accessor = known && "get" in known ? known : { get: undefined, set: undefined };
+    if (isAccessor || (known === accessor && !("value" in descriptor || "writable" in descriptor)))
+      return (descriptor.get ?? [accessor.get]).flatMap((get) =>
+        (descriptor.set ?? [accessor.set]).map((set) => intern({ get, set, ...attributes })),
+      );
+    if ((existing === unseen || existing === "hidden") && !descriptor.value) return [existing];
+    const kept = known && "value" in known ? known.value : undefined;
+    return (descriptor.value ?? [kept]).map((value) => intern({ value, ...attributes }));
   }
 
   /** Gives every member of an object the same state. */
@@ -836,7 +842,31 @@ export function createObjectModel(state: State, realm: Realm, identities: Identi
 
   function setAny(target: Thing, value: Value): void {
     const slots = value.map((item) => intern({ value: item, ...plain }));
-    changeAny(target, () => slots, value);
+    changeAny(
+      target,
+      (held) => {
+        if (typeof held !== "object") return slots;
+        if (!("value" in held) || !held.writable) return [];
+        // An ordinary assignment preserves the flags of an existing property.
+        return value.map((item) => intern({ ...held, value: item }));
+      },
+      value,
+    );
+  }
+
+  /** A new property is non-enumerable unless a definition explicitly requests otherwise. */
+  function defineAny(
+    target: Thing,
+    descriptor: Descriptor | undefined,
+    onFailure: "throw" | "ignore" = "throw",
+  ): void {
+    if (!descriptor) setAny(target, [unseen]);
+    else
+      changeAny(
+        target,
+        (held) => redefinedSlots(held, descriptor, onFailure),
+        descriptor.value ?? [unseen],
+      );
   }
 
   function removeAny(target: Thing): void {
@@ -945,7 +975,29 @@ export function createObjectModel(state: State, realm: Realm, identities: Identi
   }
 
   /** Copies own enumerable properties, through setters for `Object.assign` or directly for a spread. */
-  function copy(target: AbstractObject, source: Value, through: "set" | "define", at: Node): void {
+  function copy(
+    target: AbstractObject,
+    source: Value,
+    through: "set" | "define",
+    at: Node,
+    excluded?: readonly Keys[],
+  ): void {
+    // Object rest omits the keys already bound, without reading those properties again.
+    function include(key: string, take: () => void): void {
+      let uncertain = false;
+      if (excluded)
+        for (const keys of excluded) {
+          if (keys !== "any" && !keys.includes(key)) continue;
+          if (keys !== "any" && keys.length === 1) return;
+          uncertain = true;
+        }
+      if (!uncertain) take();
+      else
+        each([true, false], (present) => {
+          if (present) take();
+        });
+    }
+
     function put(key: string, value: Value): void {
       if (through === "set") set(target, key, value, at, "throw");
       else write(target, key, value, plain);
@@ -954,31 +1006,43 @@ export function createObjectModel(state: State, realm: Realm, identities: Identi
       if (from === unseen) setAny(target, [unseen]);
       if (!(from instanceof AbstractObject)) return;
       trapOf(from)?.("ownKeys", [], at);
-      if (from.oneOf) copy(target, from.oneOf.holds, through, at);
-      for (const [key, slot] of [...from.properties]) {
-        each(slot.holds, (held) => {
-          if (typeof held !== "object") return;
-          if (held.enumerable) put(key, "value" in held ? [held.value] : get(from, key, at));
-          else skip(target, key);
-        });
+      if (from.oneOf) copy(target, from.oneOf.holds, through, at, excluded);
+      // A computed key can copy a value back under a name with no slot of its own.
+      const properties = [...from.properties];
+      if (from.others.holds.some((held) => typeof held === "object")) {
+        for (const key of realm.tracked) {
+          if (!from.properties.has(key)) properties.push([key, from.others]);
+        }
+      }
+      for (const [key, slot] of properties) {
+        include(key, () =>
+          each(slot.holds, (held) => {
+            if (typeof held !== "object") return;
+            if (held.enumerable) put(key, "value" in held ? [held.value] : get(from, key, at));
+            else skip(target, key);
+          }),
+        );
       }
       for (const key of realm.tracked) {
         const { holds } = from.properties.get(key) ?? from.others;
         const isUnknown = holds.includes(unseen) || holds.includes("hidden");
         if (!isUnknown && !holds.includes("absent")) continue;
-        for (const found of inherited(from, key)) {
-          const isDescribed = typeof found === "object" && "describedBy" in found;
-          const supplied = isDescribed ? realm.supply(found.describedBy, key) : undefined;
-          // Code that is not visible may have given the source a method of its own. An assignment to
-          // an attribute runs the accessor, which stays on the prototype.
-          const isOwn = isUnknown && !(isDescribed && realm.isAttribute(found.describedBy, key));
-          if (typeof supplied === "object")
-            each(supplied.certain && !isUnknown ? [true] : [true, false], (isPresent) => {
-              if (isPresent) put(key, supplied.value);
-            });
-          else if (isOwn) state.write(target.slot(key), ["hidden"]);
-          else if (supplied || typeof found === "object") skip(target, key);
-        }
+        include(key, () => {
+          for (const found of inherited(from, key)) {
+            const isDescribed = typeof found === "object" && "describedBy" in found;
+            const supplied =
+              isDescribed && found.describedBy === from ? realm.supply(from, key) : undefined;
+            // Code that is not visible may have given the source a method of its own. An assignment to
+            // an attribute runs the accessor, which stays on the prototype.
+            const isOwn = isUnknown && !(isDescribed && realm.isAttribute(found.describedBy, key));
+            if (typeof supplied === "object")
+              each(supplied.certain && !isUnknown ? [true] : [true, false], (isPresent) => {
+                if (isPresent) put(key, supplied.value);
+              });
+            else if (isOwn) state.write(target.slot(key), ["hidden"]);
+            else if (supplied || typeof found === "object") skip(target, key);
+          }
+        });
       }
     });
   }
@@ -995,7 +1059,7 @@ export function createObjectModel(state: State, realm: Realm, identities: Identi
   return {
     ...{ each, collect, find, get, set, write, define },
     ...{ fill, hide, freeze, remove, copy, change },
-    ...{ getAny, setAny, removeAny, namesOf, itemsOf, setList, intern },
+    ...{ getAny, setAny, defineAny, removeAny, namesOf, itemsOf, setList, intern },
   };
 }
 
