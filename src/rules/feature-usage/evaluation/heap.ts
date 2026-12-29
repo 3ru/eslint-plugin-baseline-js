@@ -201,10 +201,9 @@ export class Heap {
   /** A symbol. No other place makes a key of the same name. */
   makeSymbol(site: Node): AbstractObject {
     const symbol = this.instance(site);
-    symbol.origin = {
-      ...symbol.origin,
-      key: entryOf(this.symbols, symbol, () => `@@${this.symbols.size}`),
-    };
+    const key = entryOf(this.symbols, symbol, () => `@@${this.symbols.size}`);
+    this.machine.realm.symbols.set(key, symbol);
+    symbol.origin = { ...symbol.origin, key };
     return symbol;
   }
 

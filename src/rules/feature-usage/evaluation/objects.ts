@@ -197,6 +197,8 @@ export interface Realm {
   readonly tracked: ReadonlySet<string>;
   /** The names of the members that a browser of the target may lack. */
   readonly optional: ReadonlySet<string>;
+  /** The original string or symbol that an enumeration or a proxy trap receives. */
+  keyValue(key: string): string | AbstractObject;
   /** The next objects on the prototype chain that a read of the key can reach. */
   prototypesOf(object: AbstractObject, key?: string): Value;
   /** The prototypes that classes in the file made, if one has the key and the object is an instance. */
@@ -425,7 +427,7 @@ export function createObjectModel(state: State, realm: Realm, identities: Identi
     onFailure: "throw" | "ignore" = "ignore",
   ): boolean {
     let runsPlatform = !(target instanceof AbstractObject);
-    if (trapOf(target)?.("set", [[key], value, [target]], at)) return false;
+    if (trapOf(target)?.("set", [[realm.keyValue(key)], value, [target]], at)) return false;
     const setIn = (object: AbstractObject) => {
       const isSetter = setOn(object, key, value, at, onFailure);
       if (object === target) runsPlatform = isSetter;
@@ -592,7 +594,7 @@ export function createObjectModel(state: State, realm: Realm, identities: Identi
   }
 
   function remove(target: Thing, key: string, at: Node): void {
-    if (trapOf(target)?.("deleteProperty", [[key]], at)) return;
+    if (trapOf(target)?.("deleteProperty", [[realm.keyValue(key)]], at)) return;
     const removeFrom = (object: AbstractObject) => {
       if (isElementKey(key) && setElement(object, key, [undefined])) return;
       const slot = object.slot(key);
@@ -644,7 +646,11 @@ export function createObjectModel(state: State, realm: Realm, identities: Identi
    * The names of an object's own members that an enumeration gives, or all of them. None if only a
    * declared type describes the object.
    */
-  function namesOf(object: AbstractObject, isAll = false): List | undefined {
+  function namesOf(
+    object: AbstractObject,
+    isAll = false,
+    includeSymbols = false,
+  ): List | undefined {
     const { elements, origin, others, properties } = object;
     if (elements.holds.length === 1 && elements.holds[0] !== unseen) {
       const [{ items, isExact }] = elements.holds;
@@ -657,14 +663,19 @@ export function createObjectModel(state: State, realm: Realm, identities: Identi
     if (origin.type || object.oneOf) return;
     let isExact = !object.isOpen() && others.holds.every((slot) => slot === "absent");
     const items: Value[] = isExact ? [] : [[unseen]];
+    const symbols: Value[] = [];
     for (const [key, { holds }] of properties) {
       const isListed = (slot: Slot) =>
         typeof slot === "object" ? isAll || slot.enumerable : slot === "hidden" || slot === unseen;
-      if (/^(?:@@|#|\[\[)/.test(key) || !holds.some(isListed)) continue;
-      items.push([key]);
+      if (/^(?:#|\[\[)/.test(key) || !holds.some(isListed)) continue;
+      const value = realm.keyValue(key);
+      if (typeof value === "string") items.push([value]);
+      else if (includeSymbols) symbols.push([value]);
+      else continue;
       isExact &&= holds.every((slot) => typeof slot === "object" && isListed(slot));
     }
-    return { items, isExact };
+    // Own keys list all strings before symbols, regardless of their insertion order.
+    return { items: symbols.length ? items.concat(symbols) : items, isExact };
   }
 
   // Collections

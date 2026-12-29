@@ -76,7 +76,7 @@ function defineProperty(onFailure: "throw" | "ignore"): Operation {
 function defineAll(machine: Machine, target: Value, descriptors: Value, at: Node): void {
   const { model } = machine;
   model.each(present(descriptors), (source) => {
-    const names = source instanceof AbstractObject ? model.namesOf(source, true) : undefined;
+    const names = source instanceof AbstractObject ? model.namesOf(source, false, true) : undefined;
     const define = (name: string) => {
       const descriptor = readDescriptor(machine, model.get(source, name, at), at);
       model.each(names?.isExact ? [true] : [true, false], (isDefined) => {
@@ -85,11 +85,6 @@ function defineAll(machine: Machine, target: Value, descriptors: Value, at: Node
     };
     const defineAny = () => model.each(target, (thing) => model.setAny(thing, [unseen]));
     for (const key of names?.items ?? [[unseen]]) eachKey(machine, keysIn(key), define, defineAny);
-    // `defineProperties` also visits enumerable symbols, which the list of strings omits.
-    if (names && source instanceof AbstractObject)
-      for (const [key, { holds }] of source.properties)
-        if (key.startsWith("@@") && holds.every((it) => typeof it === "object" && it.enumerable))
-          define(key);
   });
 }
 
@@ -169,15 +164,19 @@ const getOwnPropertyDescriptors: Operation = (machine, invocation) => {
 function listProperties(
   isAll: boolean,
   entryOf: (key: Value, value: () => Value, machine: Machine, at: Node, index: number) => Value,
+  includeSymbols = false,
 ): Operation {
   return (machine, invocation) => {
     const { at } = invocation;
     const { heap, model } = machine;
     return model.collect(argument(invocation, 0, machine), (source) => {
-      const names = source instanceof AbstractObject ? model.namesOf(source, isAll) : undefined;
+      const names =
+        source instanceof AbstractObject ? model.namesOf(source, isAll, includeSymbols) : undefined;
       if (!names) return [heap.typed(at)];
-      const read = ([key]: Value) =>
-        typeof key === "string" ? model.get(source, key, at) : model.getAny(source, at);
+      const read = (key: Value) => {
+        const names = keysIn(key);
+        return names === "any" ? model.getAny(source, at) : model.get(source, names[0], at);
+      };
       const entries = names.items.map((key, index) =>
         entryOf(key, () => read(key), machine, at, index),
       );
@@ -305,7 +304,7 @@ const createProxy: Operation = (machine, invocation) => {
     type,
     trap,
     member: first instanceof AbstractObject && !isCall ? first.origin.member : undefined,
-    read: (key, receiver, site) => trap("get", [[key], receiver], site),
+    read: (key, receiver, site) => trap("get", [[machine.realm.keyValue(key)], receiver], site),
     ...((traps.has("apply") || target.some(isVisibleFunction)) && {
       invoke: (self: Value, args: Arguments, site: Node) =>
         trap("apply", [self, listOf(args, site)], site) ??
@@ -493,7 +492,7 @@ export const builtins: ReadonlyMap<string, Operation> = new Map(
     "Object.getOwnPropertyDescriptors": getOwnPropertyDescriptors,
     "Object.getOwnPropertyNames": listAllKeys,
     "Object.keys": listKeys,
-    "Reflect.ownKeys": listAllKeys,
+    "Reflect.ownKeys": listProperties(true, (key) => key, true),
     "Object.values": listProperties(false, (_key, value) => value()),
     "Object.entries": listProperties(false, (key, value, machine, at, index) => [
       machine.heap.makeEntry(at, [key, value()], index),

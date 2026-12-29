@@ -44,6 +44,7 @@ export function createRealm(
 ) {
   const builtins = new Map<string, AbstractObject>();
   const methods = new Map<string, AbstractObject>();
+  const symbols = new Map<string, AbstractObject>();
   /** Keys that visible code wrote on a built-in prototype, and on the prototype of a class. */
   const patched = new Set<string>();
   const classKeys = new Set<string>();
@@ -312,6 +313,12 @@ export function createRealm(
     tracked,
     optional,
     prototypesOf,
+    keyValue(key) {
+      if (!key.startsWith("@@")) return key;
+      // Undo the escaping in keysIn before exposing a key to the program.
+      if (key.startsWith("@@@")) return key.slice(1);
+      return symbols.get(key) ?? builtin(`Symbol.${key.slice(2)}`, { key });
+    },
     noteSetter(object, key) {
       const { type, builtin: name, invoke } = object.origin;
       const isIdentified = !type || name || invoke || object.prototype || chainsOf(object).length;
@@ -370,7 +377,7 @@ export function createRealm(
   };
 
   return {
-    ...{ ...realm, globalObject, builtin, classKeys, isPresent },
+    ...{ ...realm, globalObject, builtin, classKeys, symbols, isPresent },
     /** Whether the object is one of the platform, and not data that was read from one. */
     isPlatformObject: (object: AbstractObject) =>
       !object.origin.isSnapshot && (!!object.origin.builtin || chainsOf(object).length > 0),
