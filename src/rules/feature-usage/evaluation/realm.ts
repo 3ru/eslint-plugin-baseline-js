@@ -9,6 +9,7 @@ import {
   deletableFrom,
   effectOnName,
   effectOnType,
+  isDeletableBinding,
   type PlatformProperty,
   propertyAt,
 } from "../write-effects";
@@ -352,9 +353,11 @@ export function createRealm(
     },
     canDelete(object, key) {
       // Of the objects that no path names, only a window has a member that a program can delete.
-      const path = pathOf(object) ?? "window";
+      const path = pathOf(object);
       const properties = propertiesOf(object, key);
-      return properties.length > 0 && properties.every((it) => deletableFrom(it) === path);
+      if (properties.length)
+        return properties.every((it) => deletableFrom(it) === (path ?? "window"));
+      return path !== undefined && isDeletableBinding(path, key);
     },
     isAttribute: (object, key) =>
       branchesOf(object).some((branch) => types.isAttribute(branch, key)),

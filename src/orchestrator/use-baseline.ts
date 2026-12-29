@@ -3,10 +3,14 @@ import type { Node } from "estree";
 import type { Delegate } from "../baseline/mapping/types";
 import { RULE_SCHEMA } from "../config";
 import { buildListeners } from "../rules/feature-usage/builder";
-import { receiverOf } from "../rules/feature-usage/detectors/safe-core";
+import {
+  matchGlobalReference,
+  matchPatternProperty,
+  receiverOf,
+} from "../rules/feature-usage/detectors/safe-core";
 import { once } from "../rules/feature-usage/memoize";
 import { createMemberResolver } from "../rules/feature-usage/typed-members";
-import { isOnlyTested, unwrap } from "../util/ast";
+import { isMemberUse, isOnlyTested, unwrap } from "../util/ast";
 import { createErasedCheck, isDeclarationFile } from "../util/erased-code";
 import { getTypedParserServices } from "../util/typed-parser-services";
 import { combineListeners } from "../utils/listeners";
@@ -166,11 +170,29 @@ const rule: Rule.RuleModule = {
       },
     });
 
+    /** A delegate can see the original name even when the file installs a replacement. */
+    function skipsGlobal(reference: Node, name: string): boolean {
+      const match =
+        reference.type === "Property"
+          ? matchPatternProperty(sourceCode, reference as Rule.Node & typeof reference, name)
+          : matchGlobalReference(sourceCode, reference, name);
+      if (!match?.path) return false;
+      return !isMemberUse(reference, () => false) || resolver().isReplaced(match.path.reads);
+    }
+
     function reportDelegates() {
       for (const { featureId, delegate, report } of pendingDelegates.splice(0)) {
         if ("node" in report) {
           const reference = delegateReference(report.node as Node);
           if (claimedFeatures.get(reference)?.has(featureId)) continue;
+          if (
+            !delegate.find &&
+            delegate.plugin === "es-x" &&
+            !delegate.checksPrototype &&
+            typeof report.data?.name === "string" &&
+            skipsGlobal(reference, report.data.name)
+          )
+            continue;
         }
         const name = delegate.subject ?? report.data?.name;
         const subject = name ? delegateSubject(String(name)) : undefined;

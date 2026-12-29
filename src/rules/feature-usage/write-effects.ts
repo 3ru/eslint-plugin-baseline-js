@@ -47,20 +47,45 @@ export function deletableFrom(property: PlatformProperty): string | undefined {
 }
 
 function propertiesNamed(prop: string): readonly PlatformProperty[] {
-  return properties().get(prop) ?? [];
+  return properties().members.get(prop) ?? [];
+}
+
+/** Functions, constructors and namespaces are configurable own properties of their holder. */
+export function isDeletableBinding(path: string, key: string): boolean {
+  return properties().bindings.get(path)?.has(key) ?? false;
 }
 
 const properties = once(() => {
-  const found = new Map<string, PlatformProperty[]>();
+  const members = new Map<string, PlatformProperty[]>();
+  const bindings = new Map<string, Set<string>>();
+  function addBinding(name: string) {
+    const dot = name.lastIndexOf(".");
+    const owner = dot < 0 ? "window" : name.slice(0, dot);
+    entryOf(bindings, owner, () => new Set()).add(name.slice(dot + 1));
+  }
+
+  // The standalone rule covers Math.sumPrecise even before the library declares it.
+  addBinding("Math.sumPrecise");
   for (const descriptor of [...webApiDescriptors, ...builtInDescriptors])
     switch (descriptor.kind) {
+      case "callGlobal":
+      case "newIdent":
+      case "newWithOptions":
+        addBinding(descriptor.name);
+        break;
+      case "newMember":
+        addBinding(descriptor.base);
+        addBinding(`${descriptor.base}.${descriptor.prop}`);
+        break;
       case "member":
       case "instanceMember":
       case "staticMember":
       case "callStatic":
-        entryOf(found, descriptor.prop, () => []).push(descriptor);
+        if (descriptor.kind === "staticMember" || descriptor.kind === "callStatic")
+          addBinding(descriptor.base);
+        entryOf(members, descriptor.prop, () => []).push(descriptor);
     }
-  return found;
+  return { members, bindings };
 });
 
 /** The paths of the global objects that have the member. */

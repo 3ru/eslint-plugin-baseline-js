@@ -323,12 +323,13 @@ it.each([
     [10],
   ],
   [
-    "a check of a built-in behind a cast",
+    "a check and a deletion of a configurable built-in behind a cast",
     "math-sum-precise",
     `typeof (Math as any).sumPrecise;
+    (Math as any).sumPrecise([1]);
     delete (Math as any).sumPrecise;
-    (Math as any).sumPrecise([1]);`,
-    [3],
+    (Math as any).sumPrecise?.([1]);`,
+    [2],
   ],
   [
     "a key whose every value belongs to one feature",

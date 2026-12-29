@@ -116,7 +116,7 @@ describe("static member keys", () => {
   });
 });
 
-describe("static methods", () => {
+describe("globals and static methods", () => {
   it.each([
     ["array-group", "const group = Object.«groupBy»; run(group);"],
     ["array-group", "const group = Object.groupBy; «group»(list, key); «group»(rows, key);"],
@@ -134,6 +134,37 @@ describe("static methods", () => {
     ["array-group", "typeof Object.groupBy === 'function'; delete Object.groupBy;"],
     ["array-group", "delete Object.groupBy; run(Object.groupBy); Object.groupBy(list, key);"],
     ["array-group", "delete Object.groupBy; const { groupBy } = Object;"],
+    [
+      "promise-try",
+      "delete globalThis.Promise; self.Promise ??= { try: f => f() }; Promise.try(fn);",
+    ],
+    ["promise-try", "if (mock) delete window.Promise; Promise.«try»(fn);"],
+    ["promise-try", "const P = Promise; delete window.Promise; P.«try»(fn);"],
+    [
+      "promise-try",
+      "const P = Promise; delete window.Promise; self.Promise = P; Promise.«try»(fn);",
+    ],
+    ["url-canparse", "Reflect.deleteProperty(window, 'URL'); URL?.canParse('/');"],
+    ["intl-segmenter", "delete Intl.Segmenter; Intl.Segmenter ??= shim; new Intl.Segmenter();"],
+    ["intl-segmenter", "if (mock) delete self.Intl; new Intl.«Segmenter»();"],
+    [
+      "structured-clone",
+      "delete window.structuredClone; self.structuredClone ??= x => x; structuredClone(obj);",
+    ],
+    [
+      "structured-clone",
+      "Reflect.deleteProperty(globalThis, 'structuredClone'); window.structuredClone?.(obj);",
+    ],
+    [
+      "structured-clone",
+      "const clone = structuredClone; delete window.structuredClone; «clone»(obj);",
+    ],
+    ["structured-clone", "if (mock) delete self.structuredClone; «structuredClone»(obj);"],
+    ["structured-clone", "delete other.structuredClone; «structuredClone»(obj);"],
+    [
+      "dedicated-workers",
+      "delete window.Worker; self.Worker ||= class {}; new Worker('worker.js');",
+    ],
     ["array-group", "delete groups.groupBy; run(Object.«groupBy»);"],
     ["array-group", "if (old) delete Object.groupBy; run(Object.«groupBy»);"],
     ["array-group", "Object.groupBy = group; Object.groupBy(list, key); run(Object.groupBy);"],
