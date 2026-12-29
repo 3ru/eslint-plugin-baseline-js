@@ -104,15 +104,22 @@ type Sheet = typeof sheet;
     });
   });
 
-  it("checks a replacement in the body of a single Svelte script", () => {
-    // Supply the parser's script wrapper around real statements, references and scopes.
+  it("checks a replacement confined to one Svelte script", () => {
+    // Wrap each line as a script with the same shared scope as the Svelte parser.
     const parser = {
       ...typescriptParser,
       parseForESLint(text: string, options: ParserOptions) {
         const result = typescriptParser.parseForESLint(text, options);
         const { ast, visitorKeys } = result;
-        const { body, range, loc } = ast;
-        Object.assign(ast, { body: [{ type: "SvelteScriptElement", body, range, loc }] });
+        const scripts = text.split("\n").map((_, index) => {
+          const body = ast.body.filter(({ loc }) => loc.start.line === index + 1);
+          const first = body[0];
+          const last = body[body.length - 1];
+          const range = [first.range[0], last.range[1]];
+          const loc = { start: first.loc.start, end: last.loc.end };
+          return { type: "SvelteScriptElement", body, range, loc };
+        });
+        Object.assign(ast, { body: scripts });
         return { ...result, visitorKeys: { ...visitorKeys, SvelteScriptElement: ["body"] } };
       },
     };
@@ -128,6 +135,8 @@ type Sheet = typeof sheet;
       valid: [
         { code: "window['fet' + 'ch'] = shim; fetch('/');", options },
         { code: "Object.assign(window, { fetch: shim }); fetch('/');", options },
+        { code: "const title = document.title;\nwindow.fetch = shim; fetch('/');", options },
+        { code: "window.fetch = shim; fetch('/');\nconst label = 'ready';", options },
       ],
       invalid: [
         "fetch('/'); window.fetch = shim;",
@@ -136,6 +145,11 @@ type Sheet = typeof sheet;
         "const original = writable(window.fetch); window.fetch = $original; fetch('/');",
         "function send() { fetch('/'); } consume(send); window.fetch = shim;",
         "const saved = Object.assign({}, window); window.fetch = saved.fetch; fetch('/');",
+        // The instance's constant cannot decide which branch the module runs.
+        "if (!self) window.fetch = shim; fetch('/');\nconst self = false;",
+        "const fetch = () => {};\nwindow.fetch = fetch; window.fetch('/');",
+        // The module can make the global read-only before the instance runs.
+        "Reflect.set(self, 'fetch', shim); fetch('/');\nObject.defineProperty(window, 'fetch', { writable: false });",
       ].map((code) => ({ code, options, errors })),
     });
   });

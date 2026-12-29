@@ -31,8 +31,8 @@ export interface ThrowingCall {
  */
 export interface SourceIndex {
   readonly sourceCode: SourceCode;
-  /** A script whose top-level statements run together inside a component. */
-  readonly script?: Node;
+  /** Component scripts whose top-level statements can run independently. */
+  readonly scripts?: readonly Node[];
   /** The members, properties, class members, global names and strings that spell a name. */
   sitesOf(name: string): readonly Child[];
   /** Those of the sites that are more than a read of a member. */
@@ -343,7 +343,7 @@ export function createSourceIndex(sourceCode: SourceCode): SourceIndex {
   let classList: readonly Class[] | undefined;
   return {
     sourceCode,
-    script: isolatedScript(sourceCode),
+    scripts: isolatedScripts(sourceCode),
     sitesOf: memoize((name: string) =>
       positionsOf(textOf(name)).flatMap((position) =>
         isVariable(position, name) ? [] : sitesAt(position, name),
@@ -394,16 +394,34 @@ export function createSourceIndex(sourceCode: SourceCode): SourceIndex {
  * Svelte runs module and instance scripts in different phases. Props, stores and reactive
  * statements can also change the value an ordinary JavaScript initialization would give.
  */
-function isolatedScript({ ast, visitorKeys }: SourceCode): Node | undefined {
+function isolatedScripts({
+  ast,
+  visitorKeys,
+  scopeManager,
+}: SourceCode): readonly Node[] | undefined {
   if (!visitorKeys?.SvelteScriptElement) return;
-  const [script, other] = ast.body.filter(({ type }) => (type as string) === "SvelteScriptElement");
-  if (!script || other) return;
+  const scripts = ast.body.filter(({ type }) => (type as string) === "SvelteScriptElement");
+  if (!scripts.length || scripts.length > 2) return;
   // The TypeScript parser can leave an initial dollar sign escaped in the token text.
   const special = ast.tokens.some(
     ({ type, value }) =>
       value === "export" || value === "await" || (type === "Identifier" && /^[\\$]/.test(value)),
   );
-  return special ? undefined : script;
+  if (special) return;
+  if (scripts.length === 1) return scripts;
+
+  // The parser shares a module scope across scripts. Even a constant that the region
+  // need not run can shadow a global in the other script.
+  const scope = scopeManager.acquire(ast, true);
+  if (scope?.type !== "module") return;
+  const owner = ({ range }: Pick<Node, "range">) => range && itemAt(scripts, range[0]);
+  for (const { defs, references } of scope.variables) {
+    if (!defs.length) continue;
+    const script = owner(defs[0].name);
+    if (!script || defs.some(({ name }) => owner(name) !== script)) return;
+    if (references.some(({ identifier }) => owner(identifier) !== script)) return;
+  }
+  return scripts;
 }
 
 /** The text of the token that spells a name. A private name has no token with its `#`. */

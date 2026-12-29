@@ -143,9 +143,16 @@ export class RegionBuilder implements Region {
   }
 
   get programBody(): Node {
-    const { script, sourceCode } = this.index;
+    const { scripts, sourceCode } = this.index;
+    const { ast } = sourceCode;
     // A callback can also run from the template after initialization.
-    if (!script || this.involved.size) return sourceCode.ast;
+    if (!scripts || this.involved.size) return ast;
+    if (scripts.length === 1) return scripts[0];
+    // Never combine scripts or assume a relative execution order.
+    const script = scripts.find((node) => this.marked.has(node));
+    if (!script) return ast;
+    for (const node of this.marked)
+      if ((node as { parent?: Node }).parent === ast && node !== script) return ast;
     return script;
   }
 
