@@ -1,5 +1,6 @@
 import { baselineYearLabel, getFeatureRecord, getKeyStatus } from "../baseline/resolve";
 import type {
+  CallGlobalDescriptor,
   CallMemberWithArgsDescriptor,
   Descriptor,
   NewWithOptionsDescriptor,
@@ -54,7 +55,7 @@ export function descriptorSubject(
     case "newIdent":
       return descriptor.withoutArguments ? `new ${descriptor.name}()` : `'${descriptor.name}'`;
     case "callGlobal":
-      return `'${descriptor.name}'`;
+      return descriptor.objectArg ? callSubject(descriptor) : `'${descriptor.name}'`;
     case "newMember":
     case "callStatic":
     case "staticMember":
@@ -79,7 +80,9 @@ export function descriptorSubject(
   }
 }
 
-function callSubject(descriptor: CallMemberWithArgsDescriptor | NewWithOptionsDescriptor) {
+function callSubject(
+  descriptor: CallGlobalDescriptor | CallMemberWithArgsDescriptor | NewWithOptionsDescriptor,
+) {
   const args: string[] = [];
   const objectArg = descriptor.objectArg;
 
@@ -110,9 +113,7 @@ function callSubject(descriptor: CallMemberWithArgsDescriptor | NewWithOptionsDe
 
   const argumentsText = Array.from(args, (argument) => argument ?? "...").join(", ");
 
-  if (descriptor.kind === "newWithOptions") {
-    return `${descriptor.name}(${argumentsText})`;
-  }
+  if ("name" in descriptor) return `${descriptor.name}(${argumentsText})`;
 
   const receiver = descriptor.viaCall ? `${descriptor.viaCall.prop}().` : "";
 

@@ -3,6 +3,7 @@ import type { CallExpression, NewExpression, ObjectExpression } from "estree";
 import type {
   CallMemberWithArgsDescriptor,
   NewWithOptionsDescriptor,
+  ObjectArg,
 } from "../../../baseline/types";
 import {
   getCallObjectArg,
@@ -20,10 +21,7 @@ import type { PlatformReceivers } from "../platform-receivers";
 import type { MemberResolver } from "../typed-members";
 import { type Match, matchGlobalReference } from "./safe-core";
 
-function matchesObjectArg(
-  object: ObjectExpression | null,
-  descriptor: NonNullable<CallMemberWithArgsDescriptor["objectArg"]>,
-): boolean {
+function matchesObjectArg(object: ObjectExpression | null, descriptor: ObjectArg): boolean {
   if (!object) return false;
   for (const key of descriptor.hasKeys ?? []) {
     if (!objectHasKey(object, key)) return false;
@@ -38,6 +36,14 @@ function matchesObjectArg(
     if (!objectHasKeyWithValues(object, keyValue)) return false;
   }
   return true;
+}
+
+export function matchesCallOptions(
+  sourceCode: SourceCode,
+  node: CallExpression,
+  options: ObjectArg | undefined,
+) {
+  return !options || matchesObjectArg(getMethodOptions(node, options.index, sourceCode), options);
 }
 
 export function matchMethodCall(
@@ -66,14 +72,7 @@ export function matchMethodCall(
     const argument = getCallStringArg(node, descriptor.stringArg.index);
     if (!argument || !descriptor.stringArg.values.includes(argument)) return;
   }
-  if (
-    descriptor.objectArg &&
-    !matchesObjectArg(
-      getMethodOptions(node, descriptor.objectArg.index, sourceCode),
-      descriptor.objectArg,
-    )
-  )
-    return;
+  if (!matchesCallOptions(sourceCode, node, descriptor.objectArg)) return;
 
   if (
     !receivers.isListedGlobal(ownedMember, descriptor) &&

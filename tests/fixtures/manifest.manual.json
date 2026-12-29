@@ -8,6 +8,8 @@
     "canvas-2d-color-management",
     "webgl-desynchronized",
     "webgl2-desynchronized",
+    "fetch",
+    "fetch-priority",
     "js-modules-workers",
     "js-modules-shared-workers",
     "transformstream-transformer-cancel",

@@ -60465,6 +60465,93 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.HTMLCanvasElement.getContext.webgl2_context.options_desynchronized_parameter"
   },
   {
+    "featureId": "fetch",
+    "compatKey": "api.fetch.options_parameter.referrerPolicy",
+    "kind": "callGlobal",
+    "name": "fetch",
+    "objectArg": {
+      "index": 1,
+      "keyValues": [
+        {
+          "key": "referrerPolicy",
+          "values": [
+            "",
+            "no-referrer",
+            "no-referrer-when-downgrade",
+            "same-origin",
+            "origin",
+            "strict-origin",
+            "origin-when-cross-origin",
+            "strict-origin-when-cross-origin",
+            "unsafe-url"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "featureId": "fetch",
+    "compatKey": "api.fetch.options_parameter.keepalive",
+    "kind": "callGlobal",
+    "name": "fetch",
+    "objectArg": {
+      "index": 1,
+      "knownDefinedKeys": [
+        "keepalive"
+      ]
+    }
+  },
+  {
+    "featureId": "fetch",
+    "compatKey": "api.Request.Request.options_parameter.keepalive",
+    "kind": "newWithOptions",
+    "name": "Request",
+    "objectArg": {
+      "index": 1,
+      "knownDefinedKeys": [
+        "keepalive"
+      ]
+    }
+  },
+  {
+    "featureId": "fetch-priority",
+    "compatKey": "api.fetch.options_parameter.priority",
+    "kind": "callGlobal",
+    "name": "fetch",
+    "objectArg": {
+      "index": 1,
+      "keyValues": [
+        {
+          "key": "priority",
+          "values": [
+            "high",
+            "low",
+            "auto"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "featureId": "fetch-priority",
+    "compatKey": "api.Request.Request.options_parameter.priority",
+    "kind": "newWithOptions",
+    "name": "Request",
+    "objectArg": {
+      "index": 1,
+      "keyValues": [
+        {
+          "key": "priority",
+          "values": [
+            "high",
+            "low",
+            "auto"
+          ]
+        }
+      ]
+    }
+  },
+  {
     "featureId": "js-modules-workers",
     "compatKey": "api.Worker.Worker.ecmascript_modules",
     "kind": "newWithOptions",

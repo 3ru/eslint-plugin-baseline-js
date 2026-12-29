@@ -36,7 +36,11 @@ import { isOwnHandler, matchEventListener } from "./detectors/events";
 import { createOwnEvents } from "./detectors/own-events";
 import { createOwnMembers } from "./detectors/own-members";
 import { createOwnNames } from "./detectors/own-names";
-import { matchConstructorOptions, matchMethodCall } from "./detectors/safe-args";
+import {
+  matchConstructorOptions,
+  matchesCallOptions,
+  matchMethodCall,
+} from "./detectors/safe-args";
 import {
   type DescriptorMatch,
   getPatternSource,
@@ -208,6 +212,7 @@ export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Ru
   function matchCall(node: CallExpression, descriptor: CallDescriptor) {
     switch (descriptor.kind) {
       case "callGlobal":
+        if (!matchesCallOptions(sourceCode, node, descriptor.objectArg)) return;
         return matchGlobalReference(sourceCode, node.callee, descriptor.name);
       case "callStatic":
         // `URL.parse()` reads the member. `parse()` needs it through a `const`.

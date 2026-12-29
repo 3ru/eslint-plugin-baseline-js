@@ -251,9 +251,9 @@
 | fedcm | ` Federated credential management ` | limited | - | ✅ | ` typed ` | 1 | - |
 | federated-credentials | ` Federated credentials ` | limited | - | ✅ | ` safe `, ` typed ` | 3 | - |
 | fencedframe | ` <fencedframe> ` | limited | - | ✅ | ` safe `, ` typed ` | 11 | - |
-| fetch | ` Fetch ` | widely | 2017 | ✅ | ` safe `, ` typed ` | 53 | - |
+| fetch | ` Fetch ` | widely | 2017 | ✅ | ` safe `, ` typed ` | 56 | - |
 | fetch-formdata | ` Fetch form data ` | limited | - | ✅ | ` typed ` | 2 | - |
-| fetch-priority | ` Fetch priority ` | newly | 2024 | ✅ | ` typed ` | 3 | - |
+| fetch-priority | ` Fetch priority ` | newly | 2024 | ✅ | ` safe `, ` typed ` | 5 | - |
 | fetch-request-streams | ` Fetch upload streams ` | limited | - | ✅ | ` typed ` | 1 | - |
 | fetchlater | ` fetchLater ` | limited | - | ✅ | ` safe `, ` typed ` | 3 | - |
 | fieldset | ` <fieldset> and <legend> ` | widely | 2015 | ✅ | ` typed ` | 6 | - |

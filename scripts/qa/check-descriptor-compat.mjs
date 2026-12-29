@@ -125,6 +125,7 @@ function matchesApiDescriptor(desc, keys, feature) {
   if (!keys.size) return true;
   switch (desc.kind) {
     case "callGlobal":
+      if (desc.objectArg) return isReviewed(desc);
       return keys.has(`api.${desc.name}`) || keys.has(`api.Window.${desc.name}`);
     case "newIdent":
       return (

@@ -2440,6 +2440,17 @@ const statuses: CompatStatusOverrides = {
       "baseline": "high",
       "baseline_low_date": "2017-10-17",
       "baseline_high_date": "2020-04-17"
+    },
+    "api.fetch.options_parameter.referrerPolicy": {
+      "baseline": false
+    },
+    "api.fetch.options_parameter.keepalive": {
+      "baseline": "low",
+      "baseline_low_date": "2024-11-26"
+    },
+    "api.Request.Request.options_parameter.keepalive": {
+      "baseline": "low",
+      "baseline_low_date": "2024-11-26"
     }
   },
   "fieldset": {

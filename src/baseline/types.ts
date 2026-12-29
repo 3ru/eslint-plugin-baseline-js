@@ -68,6 +68,7 @@ export interface CallStaticDescriptor extends BaseDescriptor, PropertyTraits {
 export interface CallGlobalDescriptor extends BaseDescriptor {
   kind: "callGlobal";
   name: string; // e.g. 'structuredClone', 'queueMicrotask'
+  objectArg?: ObjectArg; // e.g. the RequestInit argument of fetch()
 }
 
 /**

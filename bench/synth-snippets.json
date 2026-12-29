@@ -1,9 +1,9 @@
 {
   "version": 3,
-  "generatedAt": "2026-12-27",
+  "generatedAt": "2026-12-29",
   "plugin": "0.7.8",
   "typescript": "6.0.3",
-  "inputs": {"data":"6d2010695c55f934e004a365e5f8ef96e5080db04770ef7e80e21781f6e99ed9"},
+  "inputs": {"data":"bd3124cdd51d24db40c4a86f378388ef091656ed75dc9ec3dbdcf95615c274bb"},
   "untyped": [
     ["callStatic","aborting","AbortSignal.abort(0);",6,["AbortSignal"],0,1],
     ["newIdent","aborting","new AbortController(0);",4,["AbortController"],0,1],
@@ -232,8 +232,11 @@
     ["callStatic","fetch","Response.json(0);",6,["Response"],0,1],
     ["callStatic","fetch","Response.redirect(0);",6,["Response"],0,1],
     ["callGlobal","fetch","fetch(0);",4,["fetch"],0,1],
+    ["callGlobal","fetch","fetch(0, { \"keepalive\": 0 });",8,["fetch"],0,1],
+    ["callGlobal","fetch","fetch(0, { \"referrerPolicy\": \"\" });",8,["fetch"],0,1],
     ["newIdent","fetch","new Headers(0);",4,["Headers"],0,1],
     ["newIdent","fetch","new Request(0);",4,["Request"],0,1],
+    ["newWithOptions","fetch","new Request(0, { \"keepalive\": 0 });",8,["Request"],0,1],
     ["newIdent","fetch","new Response(0);",4,["Response"],0,1],
     ["callGlobal","fetchlater","fetchLater(0);",4,["fetchLater"],0,1],
     ["member","fetchlater","void window.fetchLater;",5,["window"],0,1],

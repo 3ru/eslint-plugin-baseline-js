@@ -105,7 +105,7 @@ function eligible(descriptors: readonly BenchDescriptor[]): BenchDescriptor[] {
   return kept;
 }
 
-function renderObject(
+function renderArguments(
   objectArg: NonNullable<Extract<BenchDescriptor, { kind: "newWithOptions" }>["objectArg"]>,
 ): string {
   const properties = [...(objectArg.hasKeys ?? []), ...(objectArg.knownDefinedKeys ?? [])].map(
@@ -116,7 +116,9 @@ function renderObject(
     properties.push(`${JSON.stringify(key)}: ${JSON.stringify(values?.[0] ?? 0)}`);
   }
 
-  return `{ ${properties.join(", ")} }`;
+  const parts = Array.from({ length: objectArg.index + 1 }, () => "0");
+  parts[objectArg.index] = `{ ${properties.join(", ")} }`;
+  return parts.join(", ");
 }
 
 function untypedCandidate(d: BenchDescriptor): Candidate | null {
@@ -129,8 +131,10 @@ function untypedCandidate(d: BenchDescriptor): Candidate | null {
   });
 
   switch (d.kind) {
-    case "callGlobal":
-      return of(d.kind, `${d.name}(0);`, [d.name]);
+    case "callGlobal": {
+      const args = d.objectArg ? renderArguments(d.objectArg) : "0";
+      return of(d.kind, `${d.name}(${args});`, [d.name]);
+    }
     case "newIdent":
       return of(d.kind, `new ${d.name}(${d.withoutArguments ? "" : "0"});`, [d.name]);
     case "member":
@@ -143,10 +147,7 @@ function untypedCandidate(d: BenchDescriptor): Candidate | null {
       return of(d.kind, `new ${d.base}.${d.prop}(0);`, [d.base]);
     case "newWithOptions": {
       if (d.typedOnly) return null;
-      const parts = Array.from({ length: d.objectArg.index + 1 }, () => "0");
-      parts[d.objectArg.index] = renderObject(d.objectArg);
-
-      return of(d.kind, `new ${d.name}(${parts.join(", ")});`, [globalRoot(d.name)]);
+      return of(d.kind, `new ${d.name}(${renderArguments(d.objectArg)});`, [globalRoot(d.name)]);
     }
 
     case "instanceMember": {

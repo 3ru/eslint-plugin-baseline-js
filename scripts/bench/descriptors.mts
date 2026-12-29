@@ -59,7 +59,12 @@ const DescriptorSchema = z.discriminatedUnion("kind", [
   }),
   z.strictObject({ ...common, kind: z.literal("newMember"), base: z.string(), prop: z.string() }),
   z.strictObject({ ...common, kind: z.literal("callStatic"), base: z.string(), prop: z.string() }),
-  z.strictObject({ ...common, kind: z.literal("callGlobal"), name: z.string() }),
+  z.strictObject({
+    ...common,
+    kind: z.literal("callGlobal"),
+    name: z.string(),
+    objectArg: ObjectArgSchema.exactOptional(),
+  }),
   z.strictObject({
     ...common,
     kind: z.literal("staticMember"),

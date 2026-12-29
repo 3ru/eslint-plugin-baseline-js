@@ -1,0 +1,165 @@
+import { describe, expect, it } from "vitest";
+import type { CommonRuleOptions } from "../src/config";
+import { lintWithBaseline } from "./helpers";
+import {
+  compatReportedUnder,
+  compatYearPolicyMessage,
+  reportingPolicyForCompat,
+} from "./utils/policy";
+import { lintTypedSource } from "./utils/typed-fixture";
+
+const includeWebApis = {
+  preset: "safe",
+  only: ["fetch", "fetch-priority"],
+} satisfies CommonRuleOptions["includeWebApis"];
+const fetchKey = "api.fetch.options_parameter";
+const requestKey = "api.Request.Request.options_parameter";
+const priority = 'priority: "high" | "low" | "auto"';
+const referrers = [
+  "",
+  "no-referrer",
+  "no-referrer-when-downgrade",
+  "same-origin",
+  "origin",
+  "strict-origin",
+  "origin-when-cross-origin",
+  "strict-origin-when-cross-origin",
+  "unsafe-url",
+];
+const referrerPolicy = `referrerPolicy: ${referrers.map((value) => JSON.stringify(value)).join(" | ")}`;
+const cases = [
+  ["fetch", `${fetchKey}.referrerPolicy`, "fetch", 'referrerPolicy: "origin"', referrerPolicy],
+  ["fetch", `${fetchKey}.keepalive`, "fetch", "keepalive: true", "keepalive: ..."],
+  ["fetch", `${requestKey}.keepalive`, "new Request", "keepalive: false", "keepalive: ..."],
+  ["fetch-priority", `${fetchKey}.priority`, "fetch", 'priority: "low"', priority],
+  ["fetch-priority", `${requestKey}.priority`, "new Request", 'priority: "high"', priority],
+] as const;
+const available = Math.min(...cases.map(([id, key]) => reportingPolicyForCompat(id, key)));
+
+function lint(code: string, overrides: CommonRuleOptions = {}) {
+  return lintWithBaseline(
+    code,
+    available,
+    { sourceType: "module" },
+    { includeWebApis, ...overrides },
+  );
+}
+
+describe("RequestInit options", () => {
+  it.each(cases)("checks %s by the exact status of %s", async (id, key, call, property, label) => {
+    const code = `${call}("/", { ${property} });`;
+    const target = reportingPolicyForCompat(id, key);
+    const report = compatYearPolicyMessage(id, key, target, `${call}(..., { ${label} })`);
+    expect(await lint(code, { available: target })).toEqual([report]);
+    const next = target + 1;
+    expect(await lint(code, { available: next })).toHaveLength(
+      compatReportedUnder(id, key, next) ? 1 : 0,
+    );
+    expect(await lint(code, { ignoreFeatures: [key] })).toEqual([]);
+    expect(await lint(code, { ignoreFeatures: [id] })).toEqual([]);
+    expect(await lint(code, { ignoreNodeTypes: ["Identifier"] })).toEqual([]);
+    expect(await lint(code, { includeWebApis: false })).toEqual([]);
+  });
+
+  it("keeps one report for the underlying API if the target already excludes it", async () => {
+    for (const [call, key, subject] of [
+      ["fetch", "api.fetch", "'fetch'"],
+      ["window.fetch", "api.fetch", "'fetch'"],
+      ["new Request", "api.Request.Request", "'Request'"],
+    ]) {
+      const target = reportingPolicyForCompat("fetch", key);
+      const report = compatYearPolicyMessage("fetch", key, target, subject);
+      for (const args of ['"/"', '"/", { keepalive: true }']) {
+        expect(await lint(`${call}(${args});`, { available: target })).toEqual([report]);
+      }
+      expect(await lint(`${call}("/");`)).toEqual([]);
+    }
+  });
+
+  it("reports each feature once and keeps the other options after a key is ignored", async () => {
+    const code =
+      'fetch("/", { priority: "auto", keepalive: true, referrerPolicy: "same-origin" });';
+    const messages = await lint(code);
+    expect(messages).toHaveLength(2);
+    expect(messages[0]).toContain(`${fetchKey}.referrerPolicy.`);
+    expect(messages[1]).toContain("Feature ID: fetch-priority.");
+    const result = await lint(code, {
+      ignoreFeatures: [`${fetchKey}.referrerPolicy`, "fetch-priority"],
+    });
+    expect(result).toHaveLength(1);
+    expect(result[0]).toContain(`${fetchKey}.keepalive.`);
+  });
+
+  it("follows native globals and aliases and checks only the final value", async () => {
+    const calls = [
+      'const { fetch: load } = self; load("/", { priority: "auto" });',
+      'const send = window.fetch; window.fetch = mock; send("/", { priority: "low" });',
+      'globalThis["fetch"]?.("/", { ...init, ["priority"]: "high" });',
+      'fetch(...["/", { priority: undefined, priority: "high" }]);',
+      'const { Request: Local } = window; new Local("/", { priority: "high" });',
+      'new self.Request("/", { [key]: undefined, priority: "low" });',
+      'new globalThis["Request"](...["/", { priority: "auto" }]);',
+    ];
+    for (const code of calls) {
+      const messages = await lint(code);
+      expect(messages, code).toHaveLength(1);
+      expect(messages[0]).toContain("Feature ID: fetch-priority.");
+    }
+    const requests = referrers.map(
+      (value) => `fetch("/", { referrerPolicy: ${JSON.stringify(value)} });`,
+    );
+    expect(await lint(requests.join("\n"))).toHaveLength(referrers.length);
+  });
+
+  it("skips lookalikes, replaced globals and ambiguous values", async () => {
+    for (const code of [
+      'function local(fetch, Request) { fetch("/", { priority: "high" }); new Request("/", { keepalive: true }); }',
+      'const self = other; self.fetch("/", { keepalive: true });',
+      'const { fetch: load } = client; load("/", { priority: "high" });',
+      'const window = api; new window.Request("/", { priority: "high" });',
+      'window.fetch = mock; fetch("/", { keepalive: true });',
+      'Object.assign(globalThis, { fetch: mock }); self.fetch("/", { referrerPolicy: "origin" });',
+      'globalThis.Request = Fake; new Request("/", { priority: "high" });',
+      'new Request("/", { referrerPolicy: "origin" });',
+      'fetch("/", { referrerPolicy: "not-a-policy" });',
+      'fetch("/", { priority: "high", ...overrides });',
+      'fetch("/", { keepalive: true, ["keepalive"]: void 0 });',
+      'fetch("/", { get priority() { return "high"; } });',
+      "fetch(...unknown, { keepalive: true });",
+      'fetch({ priority: "high" });',
+      'new Request("/", { priority: "high", [key]: other });',
+      'new Request("/", { priority: "urgent", keepalive: undefined });',
+      'new Request("/", { keepalive: true, ...init });',
+      'new Request("/", { priority: unknown, keepalive: dynamic });',
+      'const init = { priority: "low" }; edit(init); fetch("/", init);',
+    ])
+      expect(await lint(code), code).toEqual([]);
+  });
+
+  it("reports the called names in typed code and respects local implementations", async () => {
+    const messages = await lintTypedSource(
+      [
+        'const options: RequestInit = { priority: "low" };',
+        "const load = window.fetch;",
+        'load("/", options);',
+        'new self.Request("/", { keepalive: true });',
+        "function local(fetch: typeof window.fetch, Request: typeof window.Request) {",
+        '  fetch("/", { priority: "high" });',
+        '  new Request("/", { keepalive: false });',
+        "}",
+      ].join("\n"),
+      { available, includeWebApis: { preset: "auto", only: includeWebApis.only } },
+    );
+    expect(
+      messages.map(({ line, column, endColumn, message }) => [
+        line,
+        column,
+        endColumn,
+        message.split("Feature ID: ")[1],
+      ]),
+    ).toEqual([
+      [3, 1, 5, "fetch-priority."],
+      [4, 10, 17, "fetch."],
+    ]);
+  });
+});
