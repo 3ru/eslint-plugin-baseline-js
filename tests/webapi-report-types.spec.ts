@@ -3,6 +3,7 @@ import type { CommonRuleOptions } from "../src/config";
 import { lintWithBaseline } from "./helpers";
 import {
   compatReportedUnder,
+  compatStatusOf,
   compatYearPolicyMessage,
   reportingPolicyForCompat,
 } from "./utils/policy";
@@ -69,6 +70,26 @@ describe("ReportingObserver report types", () => {
       compatYearPolicyMessage("reporting", baseKey, target, "'ReportingObserver'"),
     );
   });
+
+  it.each(["newly", "widely"] as const)(
+    "checks mixed report types independently under %s",
+    async (target) => {
+      const code =
+        'new ReportingObserver(report, { types: ["integrity-violation", "coep", "coep", "deprecation"] });';
+      const requested = types.filter(([, type]) =>
+        ["integrity-violation", "coep", "deprecation"].includes(type),
+      );
+      const expected = requested
+        .filter(([id, type]) => {
+          const status = compatStatusOf(id, key(type))?.baseline;
+          return target === "newly" ? status === false : status !== "high";
+        })
+        .map(([id]) => expect.stringContaining(`Feature ID: ${id}.`));
+      const reports = await lint(code, { available: target });
+      expect(reports).toHaveLength(expected.length);
+      expect(reports).toEqual(expect.arrayContaining(expected));
+    },
+  );
 
   it("keeps a known element across array spreads and reads only the final types property", async () => {
     const expected = message("reporting-coep-violations", "coep");
