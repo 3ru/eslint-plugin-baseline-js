@@ -22,6 +22,44 @@ async function messages(
 
 describe("Web API global access forms", () => {
   it.each([
+    [
+      "window",
+      "structuredClone",
+      "structuredClone(value)",
+      "structured-clone",
+      "api.structuredClone",
+    ],
+    ["window", "Request", "new Request(url)", "fetch", "api.Request.Request"],
+    ["URL", "parse", "URL.parse(input)", "url", "api.URL.parse_static"],
+    [
+      "ClipboardItem",
+      "supports",
+      "ClipboardItem.supports(type)",
+      "clipboard-supports",
+      "api.ClipboardItem.supports_static",
+    ],
+  ])("preserves %s.%s when only flags change", async (holder, name, use, id, compat) => {
+    const target = `${holder}, "${name}"`;
+    const native = await messages(`${use};`, id, "module", compat);
+    expect(native).toHaveLength(1);
+    for (const setup of [
+      `Reflect.defineProperty(${target}, {});`,
+      `Object.defineProperty(${target}, { writable: false }); Reflect.set(${target}, shim);`,
+      `Object.defineProperty(${target}, { configurable: false }); Reflect.deleteProperty(${target});`,
+      `Object.defineProperties(${holder}, { ${name}: { enumerable: true } });`,
+    ])
+      expect(await messages(`${setup} ${use};`, id, "module", compat), setup).toEqual(native);
+
+    for (const setup of [
+      `Reflect.deleteProperty(${target}); Object.defineProperty(${target}, {});`,
+      `Object.defineProperty(${target}, { value: shim });`,
+      `Object.defineProperty(${target}, { get() { return shim; } });`,
+      `Reflect.defineProperty(${target}, { enumerable: false }); Reflect.set(${target}, shim);`,
+    ])
+      expect(await messages(`${setup} ${use};`, id, "module", compat), setup).toEqual([]);
+  });
+
+  it.each([
     "window.fetchLater('/collect');",
     "globalThis.fetchLater('/collect');",
     "self.fetchLater('/collect');",

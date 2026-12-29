@@ -53,9 +53,9 @@ function propertiesNamed(prop: string): readonly PlatformProperty[] {
   return properties().members.get(prop) ?? [];
 }
 
-/** Functions, constructors and namespaces are configurable own properties of their holder. */
-export function isDeletableBinding(path: string, key: string): boolean {
-  return properties().bindings.get(path)?.has(key) ?? false;
+/** Global functions, constructors and namespaces are configurable own data properties. */
+export function bindingAt(path: string, key: string): { readonly enumerable: boolean } | undefined {
+  return properties().bindings.get(path)?.get(key);
 }
 
 /** The interface of a listed method receiver, even when the parser supplies no types. */
@@ -65,12 +65,12 @@ export function receiverInterface(path: string): string | undefined {
 
 const properties = once(() => {
   const members = new Map<string, PlatformProperty[]>();
-  const bindings = new Map<string, Set<string>>();
+  const bindings = new Map<string, Map<string, { enumerable: boolean }>>();
   const receivers = new Map([["navigator", "Navigator"]]);
-  function addBinding(name: string) {
+  function addBinding(name: string, enumerable = false) {
     const dot = name.lastIndexOf(".");
     const owner = dot < 0 ? "window" : name.slice(0, dot);
-    entryOf(bindings, owner, () => new Set()).add(name.slice(dot + 1));
+    entryOf(bindings, owner, () => new Map()).set(name.slice(dot + 1), { enumerable });
   }
 
   // The standalone rule covers Math.sumPrecise even before the library declares it.
@@ -82,6 +82,9 @@ const properties = once(() => {
         for (const path of descriptor.globals ?? []) receivers.set(path, descriptor.iface);
         break;
       case "callGlobal":
+        // Web IDL exposes global operations as enumerable properties.
+        addBinding(descriptor.name, true);
+        break;
       case "newIdent":
       case "newWithOptions":
         addBinding(descriptor.name);

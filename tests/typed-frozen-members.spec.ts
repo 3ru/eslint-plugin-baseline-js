@@ -42,6 +42,10 @@ it("reports native members that survive a write to a frozen receiver", async () 
       "s[key] = local; Object.freeze(ReadableStream.prototype); Reflect.set(s, key, local); s[key]();",
     ],
     gethtml: [
+      'Object.defineProperty(Element.prototype, "getHTML", { writable: false }); Reflect.set(element, "getHTML", text); element.«getHTML»();',
+      'Object.defineProperty(Element.prototype, "getHTML", {}); element.«getHTML»();',
+      'Object.defineProperty(HTMLElement.prototype, "getHTML", {}); element.getHTML();',
+      'Object.defineProperty(element, "getHTML", { writable: false }); element.getHTML();',
       "s[key] = local; Object.freeze(s); try { Object.defineProperty(s, key, { value: local }); } catch { element.getHTML = text; } element.«getHTML»();",
       "s[key] = local; Object.freeze(s); try { Object.defineProperty(s, key, {}); element.getHTML = text; } catch {} element.getHTML();",
       "s[key] = local; Object.freeze(s); try { Object.defineProperty(s, key, { writable: true }); } catch { element.getHTML = text; } element.getHTML();",
@@ -61,6 +65,9 @@ it("reports native members that survive a write to a frozen receiver", async () 
       "Object.defineProperty(ReadableStream.prototype, key, { set() { element.getHTML = text; } }); Object.freeze(s); Reflect.set(s, key, local); element.getHTML();",
     ],
     "uint8array-base64-hex": [
+      'Object.defineProperty(Uint8Array.prototype, "toHex", { writable: false }); Reflect.set(bytes, "toHex", text); bytes.«toHex»();',
+      'Object.defineProperty(Uint8Array.prototype, "toHex", { value: text }); bytes.toHex();',
+      'Object.defineProperty(bytes, "toHex", {}); bytes.toHex();',
       'Object.freeze(bytes); Reflect.defineProperty(bytes, "toHex", { value: text }); bytes.«toHex»();',
       'Object.freeze(bytes); Reflect.set(bytes, "toHex", text); bytes.«toHex»();',
       'bytes.toHex = text; Object.freeze(bytes); Reflect.deleteProperty(bytes, "toHex"); bytes.toHex();',

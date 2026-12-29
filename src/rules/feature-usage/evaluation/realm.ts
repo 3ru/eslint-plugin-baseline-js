@@ -6,10 +6,10 @@ import { isLanguageObject, ownerOf } from "../member-tables";
 import type { PlatformTypes } from "../platform-types";
 import { interfaceName } from "../program-types";
 import {
+  bindingAt,
   deletableFrom,
   effectOnName,
   effectOnType,
-  isDeletableBinding,
   type PlatformProperty,
   propertyAt,
   receiverInterface,
@@ -380,23 +380,31 @@ export function createRealm(
       const properties = propertiesOf(object, key);
       if (properties.length)
         return properties.every((it) => deletableFrom(it) === (path ?? "window"));
-      return path !== undefined && isDeletableBinding(path, key);
+      return path !== undefined && bindingAt(path, key) !== undefined;
     },
     ownDataProperty(object, key) {
       const path = pathOf(object);
       if (!path) return;
       const isGlobal = object === globalObject;
       const name = isGlobal ? key : `${path}.${key}`;
-      // ECMAScript installs constructors, namespaces and static methods as writable,
-      // non-enumerable, configurable data properties. An omitted field keeps that value.
-      if (!isLanguageObject(name.split(".")[0])) return;
+      // Web IDL operations are enumerable, unlike ECMAScript methods. Defining
+      // a property on an instance must still shadow any inherited method.
       const property = propertyAt(path, key);
-      if (!isDeletableBinding(path, key) && (property?.kind !== "callStatic" || property.fixed))
-        return;
+      const method =
+        property &&
+        !property.write &&
+        !property.fixed &&
+        (property.kind === "callStatic" ||
+          (property.kind === "instanceMember" && path.endsWith(".prototype")));
+      const enumerable = method
+        ? property.compatKey?.startsWith("api.")
+        : bindingAt(path, key)?.enumerable;
+      if (enumerable === undefined) return;
+      const isLanguage = isLanguageObject(name.split(".")[0]);
       const value =
         object.described.get(key)?.member ??
-        builtin(name, { member: { prop: key, isGlobal }, isLanguage: true });
-      return { value, enumerable: false, writable: true, configurable: true };
+        builtin(name, { member: { prop: key, isGlobal }, isLanguage });
+      return { value, enumerable, writable: true, configurable: true };
     },
     isAttribute: (object, key) =>
       branchesOf(object).some((branch) => types.isAttribute(branch, key)),
