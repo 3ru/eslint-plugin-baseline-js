@@ -364,6 +364,8 @@ const createProxy: Operation = (machine, invocation) => {
   const origin: Origin = {
     type,
     trap,
+    definitionTarget:
+      traps.has("getOwnPropertyDescriptor") || traps.has("defineProperty") ? undefined : target,
     member: first instanceof AbstractObject && !isCall ? first.origin.member : undefined,
     binding: first instanceof AbstractObject && !isCall ? first.origin.binding : undefined,
     read: (key, receiver, site) => trap("get", [[machine.realm.keyValue(key)], receiver], site),
@@ -582,13 +584,18 @@ export const builtins: ReadonlyMap<string, Operation> = new Map(
     },
     "Reflect.set": (machine, invocation) => {
       const { model } = machine;
+      const { args, at } = invocation;
       const [target, key, value] = [0, 1, 2].map((index) => argument(invocation, index, machine));
+      // A spread may omit the receiver, which differs from passing undefined.
+      const receiver =
+        args.values[3] ??
+        (args.open ? union([target, argument(invocation, 3, machine)]) : undefined);
       model.each(present(target), (thing) =>
         eachKey(
           machine,
-          writtenKeys(machine, invocation.at, key),
-          (name) => model.set(thing, name, value, invocation.at),
-          () => model.setAny(thing, value),
+          writtenKeys(machine, at, key),
+          (name) => model.set(thing, name, value, at, "ignore", receiver),
+          () => model.each(receiver ?? [thing], (object) => model.setAny(object, value)),
         ),
       );
       return [unseen];

@@ -65,6 +65,7 @@ describe("[focus-events] HTMLElement.focus options", () => {
       "const local = { focus(_options: FocusOptions) {} };",
       "declare const local: Pick<HTMLElement, 'focus'>;",
       "declare const local: HTMLElement | { focus(options: FocusOptions): void };",
+      "const local = document.createElement('button'); Reflect.set(Object.getPrototypeOf(local), 'fo' + 'cus', () => {}, local);",
       "declare const local: any;",
       "class Widget extends HTMLElement { override focus(_options?: FocusOptions) {} } const local = new Widget();",
       "const local = document.createElement('button'); local.focus = () => {};",

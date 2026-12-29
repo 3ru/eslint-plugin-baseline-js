@@ -122,6 +122,35 @@ describe("RequestInit options", () => {
     expect(await lint(code, { includeWebApis: false })).toEqual([]);
   });
 
+  it("looks up the descriptor on the Reflect.set target and writes to its receiver", async () => {
+    const available = reportingPolicyForCompat("fetch", "api.fetch");
+    const check = async (setup: string) =>
+      (await lint(`${setup} fetch('/', { priority: 'high' });`, { available })).filter((message) =>
+        /Feature ID: fetch(?:-priority)?\.$/.test(message),
+      );
+    const native = await check("");
+    expect(native).toHaveLength(2);
+    for (const setup of [
+      "Reflect.set(window, 'fet' + 'ch', mock, {});",
+      "Reflect.set(window, 'fetch', mock, undefined);",
+      "Reflect.set(window, 'fetch', mock, receiver);",
+      "Reflect.set(window, 'fetch', mock, maybe ? window : {});",
+      "Reflect.set(Object.create(Object.freeze({ fetch: mock })), 'fetch', mock, window);",
+      "Object.freeze(window); Reflect.set({}, 'fetch', mock, window);",
+      "Object.defineProperty(window, 'fetch', { writable: false }); Reflect.set({}, 'fetch', mock, window);",
+      "const p = new Proxy(window, { set: Reflect.set }); Reflect.set(p, 'fetch', mock, {});",
+    ])
+      expect(await check(setup), setup).toEqual(native);
+    for (const setup of [
+      "Reflect.set(window, 'fetch', mock, window);",
+      "Reflect.set({}, 'fet' + 'ch', mock, window);",
+      "const p = Object.create({ set fetch(v) { this.fetch = v; } }); Reflect.set(p, 'fetch', mock, window);",
+      "const p = new Proxy({}, { set: Reflect.set }); Reflect.set(p, 'fetch', mock, window);",
+      "const p = new Proxy(window, { set() { return true; } }); Reflect.set({}, 'fetch', mock, p);",
+    ])
+      expect(await check(setup), setup).toEqual([]);
+  });
+
   it("keeps one report for the underlying API if the target already excludes it", async () => {
     for (const [call, key, subject] of [
       ["fetch", "api.fetch", "'fetch'"],

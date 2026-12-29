@@ -87,6 +87,8 @@ export interface Origin {
   readonly data?: Value;
   /** What an exotic object gives for a key, instead of a property. */
   readonly read?: (key: string, receiver: Value, at: Node) => Value | undefined;
+  /** What a proxy forwards an own descriptor lookup and definition to, if it traps neither. */
+  readonly definitionTarget?: Value;
   /** Runs a trap of a proxy. Returns nothing if the proxy has no such trap. */
   readonly trap?: (name: string, args: readonly Value[], at: Node) => Value | undefined;
   readonly invoke?: (self: Value, args: Arguments, at: Node) => Value;
@@ -455,14 +457,80 @@ export function createObjectModel(state: State, realm: Realm, identities: Identi
     value: Value,
     at: Node,
     onFailure: "throw" | "ignore" = "ignore",
+    receiver?: Value,
   ): boolean {
     let runsPlatform = !(target instanceof AbstractObject);
-    if (trapOf(target)?.("set", [[realm.keyValue(key)], value, [target]], at)) return false;
+    if (trapOf(target)?.("set", [[realm.keyValue(key)], value, receiver ?? [target]], at))
+      return false;
+    if (receiver && (receiver.length !== 1 || receiver[0] !== target)) {
+      if (target instanceof AbstractObject) setWithReceiver(target, key, value, at, receiver);
+      return false;
+    }
     changeProperty(target, key, (object) => {
       const isSetter = setOn(object, key, value, at, onFailure);
       if (object === target) runsPlatform ||= isSetter;
     });
     return runsPlatform;
+  }
+
+  /** Reflect.set looks up the descriptor on the target but writes to its receiver. */
+  function setWithReceiver(
+    target: AbstractObject,
+    key: string,
+    value: Value,
+    at: Node,
+    receiver: Value,
+  ): void {
+    const put = (object: Thing) => {
+      if (object instanceof AbstractObject && !object.origin.trap)
+        changeProperty(object, key, (own) => writeReceiver(own, key, value));
+    };
+    const store = () =>
+      each(receiver, (object) => {
+        const forwarded = object instanceof AbstractObject && object.origin.definitionTarget;
+        if (forwarded) each(forwarded, put);
+        else put(object);
+      });
+    each(find(target, key), (found) => {
+      if (typeof found === "string") return store();
+      if ("describedBy" in found) {
+        const holder = found.describedBy;
+        if (realm.effectOfWrite(holder, key, at).effect !== "replaces") return;
+        if (holder.frozen?.holds.includes(true) && realm.canDelete(holder, key)) return;
+        // The prototype can inherit a writable method without owning it.
+        const known =
+          holder.knownBy === "place" ||
+          holder.origin.builtin?.endsWith(".prototype") ||
+          realm.ownDataProperty(holder, key);
+        if (known && !found.isChanged) store();
+        else
+          each([true, false], (allowed) => {
+            if (allowed) store();
+          });
+        return;
+      }
+      const { property } = found;
+      if ("get" in property) {
+        if (property.set !== undefined) call(property.set, receiver, argumentsOf(value), at);
+      } else if (property.writable) store();
+    });
+  }
+
+  /** An ordinary data write neither calls a setter on the receiver nor checks its prototype. */
+  function writeReceiver(object: AbstractObject, key: string, value: Value): void {
+    if (object.frozen?.holds[0]) return;
+    if (isElementKey(key) && setElement(object, key, value)) return;
+    each(object.slot(key).holds, (slot) => {
+      if (slot === unseen || slot === "hidden") return;
+      if (typeof slot === "object") {
+        if ("value" in slot && slot.writable) write(object, key, value, slot);
+        return;
+      }
+      if (slot !== "deleted" && realm.protectionOf(object, key)) return;
+      const own = slot === "deleted" ? undefined : realm.ownDataProperty(object, key);
+      if (!own && slot !== "deleted" && realm.canDelete(object, key)) return;
+      write(object, key, value, own ?? plain);
+    });
   }
 
   function setOn(
