@@ -3,13 +3,14 @@ import type { Class, Identifier, Node } from "estree";
 import {
   accessOf,
   bindingOf,
+  getConstantString,
   getGlobalPath,
   getStaticPropertyName,
   isTypeSyntax,
   unwrap,
   usesGlobal,
 } from "../../util/ast";
-import { maxUses } from "./evaluation/limits";
+import { maxSources, maxUses } from "./evaluation/limits";
 import { enclosingFunction, type FunctionNode, isClass, isFunction } from "./evaluation/syntax";
 import { entryOf, memoize, once } from "./memoize";
 
@@ -85,7 +86,7 @@ export function createSourceIndex(sourceCode: SourceCode): SourceIndex {
   /** Where a word stands as a token, or alone in a string or in a template. */
   const positionsOf = memoize((text: string): readonly number[] => {
     const found = [text, `"${text}"`, `'${text}'`, `\`${text}\``].flatMap(
-      (token) => texts().get(token) ?? [],
+      (token) => texts().positions.get(token) ?? [],
     );
     return found.sort((a, b) => a - b);
   });
@@ -222,6 +223,43 @@ export function createSourceIndex(sourceCode: SourceCode): SourceIndex {
 
   // Names
 
+  // The fast token check misses a write such as window["fet" + "ch"] = shim.
+  // Only ask the evaluator about the assembled name. It decides whether the
+  // expression actually writes the object before this particular read.
+  const assembledNames = once(() => {
+    const names = new Set<string>();
+    for (const node of nodesOf(texts().assembled)) {
+      const expression = node.type === "TemplateElement" ? node.parent : node;
+      const { parent } = expression;
+      if (parent.type === "BinaryExpression" && parent.operator === "+") continue;
+      const name = assembledName(expression, 0);
+      if (name !== null) names.add(name);
+    }
+    return names;
+  });
+
+  function assembledName(expression: Node, depth: number): string | null {
+    if (depth >= maxSources) return null;
+    const value = unwrap(expression);
+    if (value.type === "BinaryExpression" && value.operator === "+") {
+      const left = assembledName(value.left, depth + 1);
+      if (left === null) return null;
+      const right = assembledName(value.right, depth + 1);
+      return right === null ? null : left + right;
+    }
+    if (value.type === "TemplateLiteral") {
+      let text = value.quasis[0].value.cooked;
+      for (const [index, part] of value.expressions.entries()) {
+        const next = assembledName(part, depth + 1);
+        const suffix = value.quasis[index + 1].value.cooked;
+        if (text == null || next === null || suffix == null) return null;
+        text += next + suffix;
+      }
+      return text ?? null;
+    }
+    return getConstantString(value, sourceCode);
+  }
+
   /** The nodes that spell a name at a position: a member or a property instead of its key. */
   function sitesAt(position: number, name: string): readonly Child[] {
     const node = isSymbol(name) ? nodeAt(position)?.parent : nodeAt(position);
@@ -309,7 +347,7 @@ export function createSourceIndex(sourceCode: SourceCode): SourceIndex {
     ),
     hasChange: memoize((name: string) => {
       for (const _site of changesAt(name)) return true;
-      return false;
+      return assembledNames().has(name);
     }),
     countTokens: (range, text) => (range ? positionsIn(range, text).length : 0),
     nodesWithin: (owner, text) => nodesOf(positionsIn(owner.range ?? [0, 0], text)),
@@ -353,17 +391,24 @@ function isSymbol(name: string): boolean {
   return name.startsWith("@@");
 }
 
-function createTextIndex(tokens: SourceCode["ast"]["tokens"]): ReadonlyMap<string, number[]> {
+function createTextIndex(tokens: SourceCode["ast"]["tokens"]) {
   const positions = new Map<string, number[]>();
+  const assembled: number[] = [];
   function addText(text: string): number[] {
     const found: number[] = [];
     positions.set(text, found);
     return found;
   }
-  tokens.forEach(({ value }, position) => {
+  tokens.forEach(({ type, value }, position) => {
     (positions.get(value) ?? addText(value)).push(position);
+    if (
+      value === "+" ||
+      (type === "Template" && value.startsWith("`") && value.endsWith("${")) ||
+      ((type === "String" || type === "Template") && value.includes("\\"))
+    )
+      assembled.push(position);
   });
-  return positions;
+  return { positions, assembled };
 }
 
 export function contains({ range }: Node, offset: number): boolean {

@@ -46,6 +46,34 @@ function lint(code: string, overrides: CommonRuleOptions = {}) {
 }
 
 describe("RequestInit options", () => {
+  it.each([
+    ["window['fet' + 'ch'] = shim;", "fetch", "api.fetch"],
+    ["const start = 'fe'; Reflect.set(window, start + 't' + 'ch', shim);", "fetch", "api.fetch"],
+    [
+      "const key = 'fe' + 'tch'; Object.defineProperty(window, key, { value: shim });",
+      "fetch",
+      "api.fetch",
+    ],
+    ["Object.assign(window, { ['Re' + 'quest']: Shim });", "new Request", "api.Request.Request"],
+    ["const end = 'quest'; window[`Re${end}`] = Shim;", "new Request", "api.Request.Request"],
+    ["window['Re\\u0071uest'] = Shim;", "new Request", "api.Request.Request"],
+  ])(
+    "checks a computed replacement before reporting the operation or its options in %s",
+    async (setup, call, key) => {
+      const use = `${call}('/', { priority: 'high' });`;
+      const target = reportingPolicyForCompat("fetch", key);
+      const checks = async (code: string) =>
+        (await lint(code, { available: target })).filter((message) =>
+          /Feature ID: fetch(?:-priority)?\.$/.test(message),
+        );
+      const native = await checks(use);
+      expect(native).toHaveLength(2);
+      expect(await checks(`${setup} ${use}`)).toEqual([]);
+      expect(await checks(`${use} ${setup}`)).toEqual(native);
+      expect(await checks(`if (mock) { ${setup} } ${use}`)).toEqual(native);
+    },
+  );
+
   it.each(cases)("checks %s by the exact status of %s", async (id, key, call, property, label) => {
     const code = `${call}("/", { ${property} });`;
     const target = reportingPolicyForCompat(id, key);

@@ -68,6 +68,8 @@ describe("[focus-events] HTMLElement.focus options", () => {
       "declare const local: any;",
       "class Widget extends HTMLElement { override focus(_options?: FocusOptions) {} } const local = new Widget();",
       "const local = document.createElement('button'); local.focus = () => {};",
+      "const local = document.createElement('button'); Object.assign(local, { ['fo' + 'cus']() {} });",
+      "const local = document.createElement('button'); const end = 'cus'; local[`fo${end}` as 'focus'] = () => {};",
       "const local = Object.assign(document.createElement('input'), { focus(_options: FocusOptions) {} });",
     ].map((setup) => `${setup}\nlocal.focus({ preventScroll: true, focusVisible: false });`);
     expect((await lintTypedPrograms(programs, options)).flat()).toEqual([]);
