@@ -39,8 +39,8 @@ export class Classes {
 
   constructor(private readonly machine: Machine) {}
 
-  has(constructor: AbstractObject): boolean {
-    return this.records.has(constructor);
+  has(classObject: AbstractObject): boolean {
+    return this.records.has(classObject);
   }
 
   entries(): Iterable<[AbstractObject, ClassRecord]> {
@@ -74,18 +74,18 @@ export class Classes {
   evaluate(node: Class): Value {
     const { bindings, calls, expressions, frames, heap, model, statements, types } = this.machine;
     const parent = node.superClass ? expressions.evaluate(node.superClass) : undefined;
-    const constructor = heap.make(node, { type: () => types.typeAt(node) });
+    const classObject = heap.make(node, { type: () => types.typeAt(node) });
     const prototype = heap.make(node, {}, "prototype");
     if (parent) {
-      heap.setPrototype(constructor, parent);
+      heap.setPrototype(classObject, parent);
       heap.setPrototype(
         prototype,
         model.collect(parent, (thing) => model.get(thing, "prototype", node)),
       );
     }
-    model.define(prototype, "constructor", { value: [constructor], writable: true });
-    model.define(constructor, "prototype", { value: [prototype] });
-    bindings.declare(node, [constructor]);
+    model.define(prototype, "constructor", { value: [classObject], writable: true });
+    model.define(classObject, "prototype", { value: [prototype] });
+    bindings.declare(node, [classObject]);
     let initializer: FunctionNode | undefined;
     const fields: PropertyDefinition[] = [];
     const statics: Path[] = [];
@@ -93,37 +93,37 @@ export class Classes {
       if (member.type === "StaticBlock") {
         statics.push(() => statements.runAll(member));
       } else if (member.type === "MethodDefinition") {
-        const home = member.static ? constructor : prototype;
+        const home = member.static ? classObject : prototype;
         if (member.kind === "constructor") initializer = member.value;
         else this.defineMethod(home, member, calls.makeFunction(member.value, home), false);
       } else if (member.type === "PropertyDefinition" && !isAmbient(member)) {
         if (!member.static) fields.push(member);
-        else statics.push(() => this.defineField([constructor], member));
+        else statics.push(() => this.defineField([classObject], member));
       }
     }
     const frame = frames.current;
-    this.records.set(constructor, { node, parent, prototype, initializer, fields, frame });
-    const context = { self: [constructor], home: constructor };
+    this.records.set(classObject, { node, parent, prototype, initializer, fields, frame });
+    const context = { self: [classObject], home: classObject };
     frames.within(frames.activate(node, node, null, frame, context), () => {
-      for (const member of node.body.body) this.decorate(member, constructor);
+      for (const member of node.body.body) this.decorate(member, classObject);
       for (const initialize of statics) initialize();
     });
-    const decorated = this.decorate(node, constructor);
-    if (decorated[0] !== constructor) bindings.declare(node, decorated);
+    const decorated = this.decorate(node, classObject);
+    if (decorated[0] !== classObject) bindings.declare(node, decorated);
     return decorated;
   }
 
   /** Runs the decorators of a class or a member. Returns the class, or what replaces it. */
-  private decorate(node: Node, constructor: AbstractObject): Value {
+  private decorate(node: Node, classObject: AbstractObject): Value {
     const { calls, expressions, heap, model } = this.machine;
     const { decorators = [] } = node as { decorators?: { expression: Expression }[] };
-    let current: Value = [constructor];
+    let current: Value = [classObject];
     for (const { expression } of [...decorators].reverse()) {
       const addInitializer = heap.make(expression, {
         type: () => undefined,
         invoke: (_self, { values: [callbacks = []] }, at) =>
           model.collect(callbacks, (callback) =>
-            calls.call(callback, [constructor], argumentsOf(), at),
+            calls.call(callback, [classObject], argumentsOf(), at),
           ),
       });
       const context = heap.make(expression, {}, "context");
