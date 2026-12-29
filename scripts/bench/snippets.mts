@@ -112,6 +112,10 @@ function renderArguments(
     (key) => `${JSON.stringify(key)}: 0`,
   );
 
+  if (objectArg.arrayIncludes) {
+    const { key, value } = objectArg.arrayIncludes;
+    properties.push(`${JSON.stringify(key)}: ${JSON.stringify([value])}`);
+  }
   if (objectArg.clipboardType) {
     const key = objectArg.clipboardType === "web" ? "web text/csv" : objectArg.clipboardType;
     properties.push(`${JSON.stringify(key)}: ""`);

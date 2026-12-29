@@ -60485,6 +60485,97 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     }
   },
   {
+    "featureId": "connection-allowlists",
+    "compatKey": "api.ReportingObserver.ReportingObserver.options_parameter.types_property.connection-allowlist",
+    "kind": "newWithOptions",
+    "name": "ReportingObserver",
+    "objectArg": {
+      "index": 1,
+      "arrayIncludes": {
+        "key": "types",
+        "value": "connection-allowlist"
+      }
+    }
+  },
+  {
+    "featureId": "reporting-coep-violations",
+    "compatKey": "api.ReportingObserver.ReportingObserver.options_parameter.types_property.coep",
+    "kind": "newWithOptions",
+    "name": "ReportingObserver",
+    "objectArg": {
+      "index": 1,
+      "arrayIncludes": {
+        "key": "types",
+        "value": "coep"
+      }
+    }
+  },
+  {
+    "featureId": "reporting-csp-violations",
+    "compatKey": "api.ReportingObserver.ReportingObserver.options_parameter.types_property.csp-violation",
+    "kind": "newWithOptions",
+    "name": "ReportingObserver",
+    "objectArg": {
+      "index": 1,
+      "arrayIncludes": {
+        "key": "types",
+        "value": "csp-violation"
+      }
+    }
+  },
+  {
+    "featureId": "reporting-deprecation",
+    "compatKey": "api.ReportingObserver.ReportingObserver.options_parameter.types_property.deprecation",
+    "kind": "newWithOptions",
+    "name": "ReportingObserver",
+    "objectArg": {
+      "index": 1,
+      "arrayIncludes": {
+        "key": "types",
+        "value": "deprecation"
+      }
+    }
+  },
+  {
+    "featureId": "reporting-integrity-violations",
+    "compatKey": "api.ReportingObserver.ReportingObserver.options_parameter.types_property.integrity-violation",
+    "kind": "newWithOptions",
+    "name": "ReportingObserver",
+    "objectArg": {
+      "index": 1,
+      "arrayIncludes": {
+        "key": "types",
+        "value": "integrity-violation"
+      }
+    }
+  },
+  {
+    "featureId": "reporting-interventions",
+    "compatKey": "api.ReportingObserver.ReportingObserver.options_parameter.types_property.intervention",
+    "kind": "newWithOptions",
+    "name": "ReportingObserver",
+    "objectArg": {
+      "index": 1,
+      "arrayIncludes": {
+        "key": "types",
+        "value": "intervention"
+      }
+    }
+  },
+  {
+    "featureId": "reporting-permissions-policy-violations",
+    "compatKey": "api.ReportingObserver.ReportingObserver.options_parameter.types_property.permissions-policy-violation",
+    "kind": "newWithOptions",
+    "name": "ReportingObserver",
+    "objectArg": {
+      "index": 1,
+      "arrayIncludes": {
+        "key": "types",
+        "value": "permissions-policy-violation"
+      }
+    }
+  },
+  {
     "featureId": "fetch",
     "compatKey": "api.fetch.options_parameter.referrerPolicy",
     "kind": "callGlobal",

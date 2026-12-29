@@ -160,6 +160,8 @@ export interface EventDescriptor extends ReceiverDescriptor {
 
 export interface ObjectArg {
   index: number;
+  /** A literal member of a sequence, such as a report type in ReportingObserverOptions. */
+  arrayIncludes?: { key: string; value: string };
   clipboardType?: "image/svg+xml" | "web"; // MIME type or custom format in a ClipboardItem record
   hasKeys?: string[]; // with any value but `undefined`
   knownDefinedKeys?: string[];

@@ -95,6 +95,11 @@ function callSubject(
   if (objectArg) {
     const properties = new Map<string, string>();
 
+    if (objectArg.arrayIncludes) {
+      const { key, value } = objectArg.arrayIncludes;
+      properties.set(key, JSON.stringify([value]));
+    }
+
     if (objectArg.clipboardType) {
       const key =
         objectArg.clipboardType === "web" ? "web <type>/<subtype>" : objectArg.clipboardType;

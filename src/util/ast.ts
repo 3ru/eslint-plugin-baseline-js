@@ -793,6 +793,25 @@ export function objectHasName(object: ObjectExpression, key: string): boolean {
   return !!value && !!literalString(value);
 }
 
+/** Spreading other values into an array cannot remove an element that the file supplies. */
+export function objectArrayIncludes(
+  object: ObjectExpression,
+  { key, value }: { key: string; value: string },
+): boolean {
+  const array = optionValue(object, key);
+  if (array?.type !== "ArrayExpression") return false;
+  const arrays = [array];
+  for (const items of arrays) {
+    for (const element of items.elements) {
+      if (element?.type === "SpreadElement") {
+        const spread = unwrap(element.argument);
+        if (spread.type === "ArrayExpression") arrays.push(spread);
+      } else if (element && literalString(unwrap(element)) === value) return true;
+    }
+  }
+  return false;
+}
+
 export function finalObjectProperty(object: ObjectExpression, name: string): Property | undefined {
   return lastProperty(object, name, true) ?? undefined;
 }

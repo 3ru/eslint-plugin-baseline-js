@@ -13,6 +13,7 @@ import {
   getStaticMemberName,
   getStaticPropertyName,
   getValueSource,
+  objectArrayIncludes,
   objectHasKey,
   objectHasKeyWithValues,
   objectHasKnownDefinedKey,
@@ -58,6 +59,8 @@ function matchesObjectArg(
   descriptor: ObjectArg,
 ): boolean {
   if (!object) return false;
+  if (descriptor.arrayIncludes && !objectArrayIncludes(object, descriptor.arrayIncludes))
+    return false;
   if (descriptor.clipboardType && !hasClipboardType(sourceCode, object, descriptor.clipboardType))
     return false;
   for (const key of descriptor.hasKeys ?? []) {

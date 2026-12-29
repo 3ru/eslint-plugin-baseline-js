@@ -173,6 +173,25 @@ export const manualApi = [
     name: "ClipboardItem",
     objectArg: { index: 0, clipboardType: "web" },
   },
+  // https://w3c.github.io/reporting/#dom-reportingobserveroptions-types
+  // types is a sequence. Each distinct report type has its own compatibility key.
+  ...[
+    ["connection-allowlists", "connection-allowlist"],
+    ["reporting-coep-violations", "coep"],
+    ["reporting-csp-violations", "csp-violation"],
+    ["reporting-deprecation", "deprecation"],
+    ["reporting-integrity-violations", "integrity-violation"],
+    ["reporting-interventions", "intervention"],
+    ["reporting-permissions-policy-violations", "permissions-policy-violation"],
+  ].map(
+    /** @returns {GeneratedDescriptor} */ ([featureId, value]) => ({
+      featureId,
+      compatKey: `api.ReportingObserver.ReportingObserver.options_parameter.types_property.${value}`,
+      kind: "newWithOptions",
+      name: "ReportingObserver",
+      objectArg: { index: 1, arrayIncludes: { key: "types", value } },
+    }),
+  ),
   // https://fetch.spec.whatwg.org/#requestinit
   // https://w3c.github.io/webappsec-referrer-policy/#referrer-policy
   // Only fetch() has a compatibility key for the referrerPolicy option.

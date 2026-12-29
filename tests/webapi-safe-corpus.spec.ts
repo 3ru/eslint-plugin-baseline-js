@@ -21,6 +21,9 @@ function argumentsFor(descriptor: SafeDescriptor, computed = false): string {
     const entries = [
       ...(options.hasKeys ?? []).map((key) => [key, "true"]),
       ...(options.knownDefinedKeys ?? []).map((key) => [key, "16"]),
+      ...(options.arrayIncludes
+        ? [[options.arrayIncludes.key, JSON.stringify([options.arrayIncludes.value])]]
+        : []),
       ...(options.keyValues ?? []).map(({ key, values }) => [
         key,
         JSON.stringify(values?.[0] ?? true),

@@ -24,6 +24,7 @@ const { default: syntaxMapping }: { default: Readonly<Record<string, unknown>> }
 
 const ObjectArgSchema = z.strictObject({
   index: z.number(),
+  arrayIncludes: z.strictObject({ key: z.string(), value: z.string() }).exactOptional(),
   clipboardType: z.enum(["image/svg+xml", "web"]).exactOptional(),
   hasKeys: z.array(z.string()).exactOptional(),
   knownDefinedKeys: z.array(z.string()).exactOptional(),
