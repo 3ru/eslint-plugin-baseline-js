@@ -86,7 +86,7 @@ export function matchMethodCall(
 
 export function matchConstructorOptions(
   sourceCode: SourceCode,
-  node: NewExpression,
+  node: NewExpression | CallExpression,
   { name, objectArg }: NewWithOptionsDescriptor,
   spreadLength: SpreadLength,
 ): Match | undefined {

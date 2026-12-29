@@ -55,7 +55,12 @@ import {
   siteOf,
 } from "./typed-members";
 
-type CallDescriptor = CallGlobalDescriptor | CallStaticDescriptor | CallMemberWithArgsDescriptor;
+type CallDescriptor =
+  | CallGlobalDescriptor
+  | CallStaticDescriptor
+  | CallMemberWithArgsDescriptor
+  | NewMemberDescriptor
+  | NewWithOptionsDescriptor;
 type ConstructionDescriptor = NewIdentDescriptor | NewMemberDescriptor | NewWithOptionsDescriptor;
 type GlobalMemberDescriptor =
   | MemberDescriptor
@@ -69,6 +74,13 @@ type GlobalMemberDescriptor =
  * https://tc39.es/ecma402/#intl-object
  */
 const NAMESPACES: ReadonlySet<string> = new Set(["Atomics", "Intl", "JSON", "Math", "Reflect"]);
+
+/** Only these Intl constructors also accept ordinary calls. https://tc39.es/ecma402/#sec-api-conventions */
+const CALLABLE_INTL: ReadonlySet<string> = new Set([
+  "Intl.Collator",
+  "Intl.DateTimeFormat",
+  "Intl.NumberFormat",
+]);
 
 export interface DescriptorIndex {
   readonly calls: ReadonlyMap<string, readonly CallDescriptor[]>;
@@ -118,11 +130,16 @@ export function indexDescriptors(
         receiverNames.add(descriptor.viaCall?.prop ?? descriptor.prop);
         break;
       case "newIdent":
-      case "newWithOptions":
-        add(constructions, descriptor.name.slice(descriptor.name.lastIndexOf(".") + 1), descriptor);
+      case "newWithOptions": {
+        const name = descriptor.name.slice(descriptor.name.lastIndexOf(".") + 1);
+        add(constructions, name, descriptor);
+        if (descriptor.kind === "newWithOptions" && CALLABLE_INTL.has(descriptor.name))
+          add(calls, name, descriptor);
         break;
+      }
       case "newMember":
         add(constructions, descriptor.prop, descriptor);
+        if (CALLABLE_INTL.has(nameOf(descriptor))) add(calls, descriptor.prop, descriptor);
         break;
       case "callStatic":
         add(members, descriptor.prop, descriptor);
@@ -160,6 +177,8 @@ export interface BuildOptions {
     readonly isOneOfSeveral?: boolean;
     /** Whether the use reaches the global through a `const`. */
     readonly isAlias: boolean;
+    /** Whether an ordinary call supplied the constructor options. */
+    readonly calledWithoutNew: boolean;
   }) => void;
   typed?: {
     readonly webApis: boolean;
@@ -200,10 +219,16 @@ export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Ru
         const match = matchMethodCall(sourceCode, receivers, typedMembers, node, descriptor);
         return match && isUntyped && ownMembers.canSupply(descriptor.prop) ? undefined : match;
       }
+      case "newMember":
+      case "newWithOptions":
+        return matchConstruction(node, descriptor);
     }
   }
 
-  function matchConstruction(node: NewExpression, descriptor: ConstructionDescriptor) {
+  function matchConstruction(
+    node: CallExpression | NewExpression,
+    descriptor: ConstructionDescriptor,
+  ) {
     switch (descriptor.kind) {
       case "newIdent":
         if (descriptor.withoutArguments && node.arguments.length > 0) return;
@@ -276,7 +301,9 @@ export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Ru
     if (path?.names[0] === "Temporal" && !isSpelledOut(path)) return;
     if (isCalledLater(match)) return;
     if (isOwnHandler(match, ownEvents, ownMembers)) return;
-    opt.onMatch({ ...match, isAlias: !!path?.isAlias });
+    const calledWithoutNew =
+      match.descriptor.kind === "newWithOptions" && isCalled(match.reference);
+    opt.onMatch({ ...match, isAlias: !!path?.isAlias, calledWithoutNew });
   }
 
   function reportMatches<N extends Node, D extends Descriptor>(

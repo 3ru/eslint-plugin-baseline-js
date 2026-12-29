@@ -45,7 +45,11 @@ export function delegateSubject(name: string): string {
 }
 
 /** What a report is about. A key that can name several members gets no name. */
-export function descriptorSubject(descriptor: Descriptor, isOneOfSeveral = false): string {
+export function descriptorSubject(
+  descriptor: Descriptor,
+  isOneOfSeveral = false,
+  calledWithoutNew = false,
+): string {
   switch (descriptor.kind) {
     case "newIdent":
       return descriptor.withoutArguments ? `new ${descriptor.name}()` : `'${descriptor.name}'`;
@@ -69,8 +73,9 @@ export function descriptorSubject(descriptor: Descriptor, isOneOfSeveral = false
     case "event":
       return `The '${descriptor.type}' event on ${descriptor.iface}`;
     case "callMemberWithArgs":
-    case "newWithOptions":
       return callSubject(descriptor);
+    case "newWithOptions":
+      return `${calledWithoutNew ? "" : "new "}${callSubject(descriptor)}`;
   }
 }
 
@@ -106,7 +111,7 @@ function callSubject(descriptor: CallMemberWithArgsDescriptor | NewWithOptionsDe
   const argumentsText = Array.from(args, (argument) => argument ?? "...").join(", ");
 
   if (descriptor.kind === "newWithOptions") {
-    return `new ${descriptor.name}(${argumentsText})`;
+    return `${descriptor.name}(${argumentsText})`;
   }
 
   const receiver = descriptor.viaCall ? `${descriptor.viaCall.prop}().` : "";
