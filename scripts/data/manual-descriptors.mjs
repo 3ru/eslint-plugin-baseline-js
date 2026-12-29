@@ -2,6 +2,24 @@
 
 /** @type {GeneratedDescriptor[]} */
 export const manualApi = [
+  // https://html.spec.whatwg.org/multipage/interaction.html#dom-focus
+  // A call that sets both options gets one report. Check preventScroll first.
+  {
+    featureId: "focus-events",
+    kind: "callMemberWithArgs",
+    iface: "HTMLElement",
+    prop: "focus",
+    objectArg: { index: 0, knownDefinedKeys: ["preventScroll"] },
+    compatKey: "api.HTMLElement.focus.options_preventScroll_parameter",
+  },
+  {
+    featureId: "focus-events",
+    kind: "callMemberWithArgs",
+    iface: "HTMLElement",
+    prop: "focus",
+    objectArg: { index: 0, knownDefinedKeys: ["focusVisible"] },
+    compatKey: "api.HTMLElement.focus.options_focusVisible_parameter",
+  },
   {
     featureId: "customized-built-in-elements",
     kind: "callMemberWithArgs",

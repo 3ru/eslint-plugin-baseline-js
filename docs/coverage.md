@@ -259,7 +259,7 @@
 | fieldset | ` <fieldset> and <legend> ` | widely | 2015 | ✅ | ` typed ` | 6 | - |
 | file | ` File API ` | widely | 2020 | ✅ | ` safe `, ` typed ` | 39 | - |
 | file-system-access | ` File system access ` | limited | - | ✅ | ` safe `, ` typed ` | 13 | - |
-| focus-events | ` Focus events ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 18 | - |
+| focus-events | ` Focus events ` | widely | 2015 | ✅ | ` safe `, ` typed ` | 20 | - |
 | focusgroup | ` focusgroup ` | limited | - | ✅ | ` typed ` | 4 | - |
 | font-face | ` @font-face ` | widely | 2016 | ✅ | ` typed ` | 1 | - |
 | font-loading | ` Font loading ` | widely | 2020 | ✅ | ` safe `, ` typed ` | 37 | - |

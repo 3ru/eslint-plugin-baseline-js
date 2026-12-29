@@ -23,7 +23,7 @@ function callFor(
   if (descriptor.objectArg) {
     const entries = [
       ...(descriptor.objectArg.hasKeys ?? []).map((key) => [key, true]),
-      ...(descriptor.objectArg.knownDefinedKeys ?? []).map((key) => [key, 16]),
+      ...(descriptor.objectArg.knownDefinedKeys ?? []).map((key) => [key, true]),
       ...(descriptor.objectArg.nameKeys ?? []).map((key) => [key, "x-y"]),
       ...(descriptor.objectArg.keyValues ?? []).map(({ key, values }) => [
         key,
@@ -59,7 +59,7 @@ describe("typed argument descriptor corpus", () => {
     async (native) => {
       expect(descriptors.length).toBeGreaterThan(0);
       const lines = [
-        "var custom = { getContext(_mode: string, _options: object) {}, getExtension(_name: string) {}, getSupportedExtensions(): string[] { return []; }, define(..._args: unknown[]) {}, createElement(..._args: unknown[]) {}, createElementNS(..._args: unknown[]) {} };",
+        "var custom = { focus(_options: FocusOptions) {}, getContext(_mode: string, _options: object) {}, getExtension(_name: string) {}, getSupportedExtensions(): string[] { return []; }, define(..._args: unknown[]) {}, createElement(..._args: unknown[]) {}, createElementNS(..._args: unknown[]) {} };",
       ];
       const expected: Array<{ line: number; featureId: string }> = [];
       for (const [index, descriptor] of descriptors.entries()) {

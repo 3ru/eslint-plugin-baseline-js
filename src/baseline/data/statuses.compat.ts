@@ -2653,6 +2653,13 @@ const statuses: CompatStatusOverrides = {
       "baseline": "high",
       "baseline_low_date": "2017-03-07",
       "baseline_high_date": "2019-09-07"
+    },
+    "api.HTMLElement.focus.options_preventScroll_parameter": {
+      "baseline": false
+    },
+    "api.HTMLElement.focus.options_focusVisible_parameter": {
+      "baseline": "low",
+      "baseline_low_date": "2026-02-14"
     }
   },
   "font-face": {
