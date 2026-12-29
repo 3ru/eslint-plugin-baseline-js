@@ -156,7 +156,13 @@ const rule: Rule.RuleModule = {
         }
         if (!reported.has(descriptor)) return;
         if (plan.ignoresNodeType(node.type) || isErased(node)) return;
-        if (!addFeature(reportedFeatures, node, descriptor.featureId)) return;
+        // The call is visited before its callee. A report for an option also covers the
+        // method of the same feature, whose report would point at the property.
+        const use =
+          descriptor.kind === "callMemberWithArgs" && reference.type === "MemberExpression"
+            ? reference.property
+            : node;
+        if (!addFeature(reportedFeatures, use, descriptor.featureId)) return;
 
         ctx.report({
           node,
