@@ -23,8 +23,8 @@ export interface Reads {
   assignedGlobals?: Set<string>;
   /** Native methods reached at this site. A borrowed method can have a different signature. */
   methods?: Set<string>;
-  /** Binding a function can move arguments to different positions. */
-  bound?: boolean;
+  /** Every visible version of the member has arguments bound in advance. */
+  prependsArguments?: boolean;
   /** Some read reaches an object that nothing identifies. */
   unknown: boolean;
   readonly members: Set<PlatformMember>;
@@ -157,9 +157,10 @@ export class Members {
   private noteRead(record: Reads, key: string, found: Found, value: Value): void {
     for (const item of value) {
       if (!(item instanceof AbstractObject)) continue;
-      const { member, builtin, path, invoke } = item.origin;
-      if (invoke && member?.prop === key) record.bound = true;
-      const method = builtin ?? path;
+      const { member, builtin, path, binding } = item.origin;
+      if (member?.prop === key)
+        record.prependsArguments = (record.prependsArguments ?? true) && !!binding?.prepends;
+      const method = binding?.target ?? builtin ?? path;
       if (method?.endsWith(`.prototype.${key}`)) (record.methods ??= new Set()).add(method);
     }
     if (found === "skipped") record.program = true;
@@ -206,12 +207,13 @@ export class Members {
     else if (isMember || identity.mayBeMember(value, key)) record.described = true;
     if (record.described || record.members.size) record.platform.add(true);
     if (isMember) return;
-    // A bound function may have extra arguments. Only the built-in itself keeps its signature.
+    // An equivalent built-in can keep its signature through a receiver-only bind.
     if (
       holder === realm.globalObject &&
       member?.isGlobal &&
       value instanceof AbstractObject &&
-      value.origin.builtin === member.prop
+      (value.origin.builtin === member.prop ||
+        (!value.origin.binding?.prepends && value.origin.binding?.target === member.prop))
     ) {
       record.assignedGlobals ??= new Set();
       record.assignedGlobals.add(member.prop);

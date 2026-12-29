@@ -71,6 +71,8 @@ export interface Origin {
   readonly path?: string;
   /** The member that the platform has the value under. No store, copy or `bind` changes it. */
   readonly member?: PlatformMember;
+  /** Binding only the receiver leaves the argument positions intact. */
+  readonly binding?: { readonly target?: string; readonly prepends: boolean };
   /** Whether the value is a method of the platform. */
   readonly isMethod?: boolean;
   /** Whether the function belongs to ECMAScript, whose functions call back before they return. */

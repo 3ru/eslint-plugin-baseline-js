@@ -94,10 +94,7 @@ export function matchWeakMethod(
   if (receiver.range && member.object.range && receiver.range[0] > member.object.range[1]) return;
   if (receiver.type === "NewExpression") {
     const path = getGlobalPath(receiver.callee, sourceCode);
-    if (
-      path?.names.join(".") !== iface ||
-      resolver.isReplaced(path.reads, { checkMethod: true, unbound: true })
-    )
+    if (path?.names.join(".") !== iface || resolver.isReplaced(path.reads, { checkMethod: true }))
       return;
   } else {
     if (

@@ -47,6 +47,18 @@ function lint(code: string, overrides: CommonRuleOptions = {}) {
 
 describe("RequestInit options", () => {
   it.each([
+    ["fetch", "fetch"],
+    ["Request", "new Request"],
+  ])("checks the position of RequestInit after binding %s", async (name, call) => {
+    const use = `${call}('/', { priority: 'high' });`;
+    const bind = `window.${name} = ${name}.bind`;
+    const report = await lint(use);
+    expect(report).toHaveLength(1);
+    expect(await lint(`${bind}(window); ${use}`)).toEqual(report);
+    expect(await lint(`${bind}(window, '/fixed', {}); ${use}`)).toEqual([]);
+  });
+
+  it.each([
     ["window['fet' + 'ch'] = shim;", "fetch", "api.fetch"],
     ["const start = 'fe'; Reflect.set(window, start + 't' + 'ch', shim);", "fetch", "api.fetch"],
     [

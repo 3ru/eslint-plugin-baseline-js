@@ -248,6 +248,13 @@ export function createRealm(
     if (key === "toJSON" && chainsOf(describedBy).length) return builtin("toJSON");
     const method = platformMethod(describedBy, key, at);
     if (method && !builtinMethods.has(key)) return method;
+    // A method read on an untyped native instance can be bound and put back.
+    if (!method && !member && origin.iface && isLanguageObject(origin.iface) && tracked.has(key)) {
+      const prototype = `${origin.iface}.prototype`;
+      const property = propertyAt(prototype, key);
+      if (property && !property.write)
+        return builtin(`${prototype}.${key}`, { type, member: { prop: key } });
+    }
     const operation = builtinMember(describedBy, key);
     if (operation) return builtin(operation, { type, member: method?.origin.member ?? member });
     if (method) return method;

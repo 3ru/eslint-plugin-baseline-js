@@ -30,6 +30,37 @@ function message(name: string, prefix = "") {
 }
 
 describe("[error-cause] error constructors", () => {
+  it.each([false, safe])(
+    "checks the options position after bind with includeJsBuiltins=%j",
+    async (includeJsBuiltins) => {
+      const config = { includeJsBuiltins };
+      const construct = `new Error(${args});`;
+      const expected = await lint(construct, config);
+      expect(expected).toHaveLength(1);
+      for (const source of [
+        "Error.bind(null)",
+        "Error.bind().bind(null)",
+        "TypeError.bind(null)",
+        "Reflect.apply(Function.prototype.bind, Error, [null])",
+        "flag ? Error : Error.bind(null, 'prefix')",
+        "flag ? Error.bind(null, 'prefix') : TypeError",
+      ]) {
+        expect(await lint(`window.Error = ${source}; ${construct}`, config), source).toEqual(
+          expected,
+        );
+      }
+      for (const source of [
+        "Error.bind(null, 'prefix')",
+        "Error.bind(null, 'prefix').bind(null)",
+        "Error.bind(null).bind(null, 'prefix')",
+        "Reflect.apply(Function.prototype.bind, Error, [null, 'prefix'])",
+        "new Proxy(Error.bind(null, 'prefix'), { construct: Reflect.construct })",
+      ]) {
+        expect(await lint(`window.Error = ${source}; ${construct}`, config), source).toEqual([]);
+      }
+    },
+  );
+
   it("checks the cause key on calls and constructions even when its value is undefined", async () => {
     const code =
       'const key = "cause"; Error("a", { [key]: undefined }); new TypeError("b", { [key]: err });';

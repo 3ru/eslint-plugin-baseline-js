@@ -28,6 +28,25 @@ describe("non-registered symbols held weakly", () => {
   it.each([
     [weak, ref, "new WeakRef", "new WeakRef(Symbol());"],
     [weak, ref, "new WeakRef", "new WeakRef(...[Symbol()]);"],
+    [weak, ref, "new WeakRef", "WeakRef = WeakRef.bind(null); new WeakRef(Symbol());"],
+    [
+      "weakmap",
+      map,
+      "WeakMap.prototype.set",
+      "const m = new WeakMap(); m.set = m.set.bind(m); m.set(Symbol(), 1);",
+    ],
+    [
+      "weakmap",
+      map,
+      "WeakMap.prototype.set",
+      "WeakMap = WeakMap.bind(null, []); new WeakMap().set(Symbol(), 1);",
+    ],
+    [
+      weak,
+      register,
+      "FinalizationRegistry.prototype.register",
+      "const r = new FinalizationRegistry(f); r.register = r.register.bind(r); r.register(Symbol(), 0);",
+    ],
     [weak, ref, "new WeakRef", "const S = window.Symbol; new globalThis.WeakRef(S('value'));"],
     [weak, ref, "new WeakRef", "const { asyncIterator: key } = Symbol; new WeakRef(key);"],
     ["weakmap", map, "new WeakMap", "new WeakMap([[{}, 0], [Symbol(), 1]]);"],
@@ -90,6 +109,7 @@ describe("non-registered symbols held weakly", () => {
     "WeakMap.prototype.set = WeakMap.prototype.set.bind(new WeakMap(), {}); new WeakMap().set(Symbol(), 0);",
     "WeakSet.prototype.add = Set.prototype.add.bind(new Set()); new WeakSet([Symbol()]);",
     "WeakRef = WeakRef.bind(null, {}); new WeakRef(Symbol());",
+    "const m = new WeakMap(); m.set = m.set.bind(m, {}); m.set(Symbol(), 1);",
     "const r = new FinalizationRegistry(f); r.register = r.register.bind(r, {}); r.register(Symbol());",
     "const r = new FinalizationRegistry(f); r.register = ServiceWorkerContainer.prototype.register; r.register(Symbol(), 1);",
     "const r = new FinalizationRegistry(f); r.unregister = ServiceWorkerRegistration.prototype.unregister; r.unregister(Symbol());",

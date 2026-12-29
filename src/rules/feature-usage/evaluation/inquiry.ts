@@ -41,8 +41,8 @@ export interface Answer {
 export interface ReplacementCheck {
   /** Check the receiver even when a write computes the method name. */
   readonly checkMethod?: boolean;
-  /** A bound constructor may already have the argument of interest. */
-  readonly unbound?: boolean;
+  /** A bound function may already have the argument of interest. */
+  readonly checkArguments?: boolean;
   /** Other built-ins whose calls use the same feature at the same argument position. */
   readonly equivalentGlobals?: ReadonlySet<string>;
 }
@@ -326,7 +326,7 @@ export function createInquiry(
     const owner = question.methodOwner;
     const differentMethod =
       owner &&
-      (reads.bound ||
+      (reads.prependsArguments ||
         [...(reads.methods ?? [])].some(
           (method) =>
             method.endsWith(`.prototype.${name}`) && method !== `${owner}.prototype.${name}`,
@@ -352,12 +352,12 @@ export function createInquiry(
       const isPlatform = ({ platform }: Reads) =>
         platform.has(true) || path.some(({ name }) => platform.has(name));
       const found = evaluation.readsAt(last.site);
-      if (check?.unbound && found?.bound) return true;
-      if (found && isPlatform(found)) return false;
       if (check?.equivalentGlobals && found?.assignedGlobals) {
         for (const name of found.assignedGlobals)
           if (check.equivalentGlobals.has(name)) return false;
       }
+      if (check?.checkArguments && found?.prependsArguments) return true;
+      if (found && isPlatform(found)) return false;
       // What an unknown object has depends on whose object it is.
       const isUnknown = !found || found.unknown || found.platform.size > 0;
       const decisive = isUnknown ? evaluation.readsAt(question.site) : found;

@@ -385,11 +385,19 @@ export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Ru
 
   function report({ path, ...match }: DescriptorMatch) {
     if (path) {
-      const unbound = match.descriptor.kind === "newIdent" && !!match.descriptor.weakSymbol;
-      const checkMethod = match.descriptor.kind === "callMemberWithArgs" || unbound;
+      const { descriptor } = match;
+      const weak = descriptor.kind === "newIdent" && !!descriptor.weakSymbol;
+      const checkMethod = descriptor.kind === "callMemberWithArgs" || weak;
+      const checkArguments =
+        weak ||
+        descriptor.kind === "newWithOptions" ||
+        (descriptor.kind === "callGlobal" && !!descriptor.objectArg) ||
+        (descriptor.kind === "callMemberWithArgs" &&
+          !!(descriptor.objectArg || descriptor.stringArg));
       const equivalentGlobals =
         match.descriptor.featureId === "error-cause" ? errorsWithSameOptions(path) : undefined;
-      if (resolver.isReplaced(path.reads, { checkMethod, equivalentGlobals, unbound })) return;
+      if (resolver.isReplaced(path.reads, { checkMethod, equivalentGlobals, checkArguments }))
+        return;
     }
     // The rule for `Temporal` reports where the code reads it, if nothing can replace it.
     if (path?.names[0] === "Temporal" && !isSpelledOut(path)) return;

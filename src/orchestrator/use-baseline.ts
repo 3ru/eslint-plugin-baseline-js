@@ -200,7 +200,10 @@ const rule: Rule.RuleModule = {
       const path = getGlobalPath(getValueSource(callee, sourceCode), sourceCode);
       return (
         path &&
-        resolver().isReplaced(path.reads, { equivalentGlobals: errorsWithSameOptions(path) })
+        resolver().isReplaced(path.reads, {
+          checkArguments: true,
+          equivalentGlobals: errorsWithSameOptions(path),
+        })
       );
     }
 

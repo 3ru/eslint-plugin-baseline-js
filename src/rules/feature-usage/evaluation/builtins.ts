@@ -288,7 +288,12 @@ const bindFunction: Operation = (machine, invocation) => {
       const values = [...args.values.slice(1), ...given.values];
       return calls.call(target, bound, { ...given, values }, site);
     };
-    const made = heap.make(at, { type: noType, member: target.origin.member, invoke }, target);
+    const { member, binding, builtin, path } = target.origin;
+    const boundTarget = {
+      target: binding?.target ?? builtin ?? path,
+      prepends: !!binding?.prepends || args.open || args.values.length > 1,
+    };
+    const made = heap.make(at, { type: noType, member, binding: boundTarget, invoke }, target);
     // Who gets the function gets it with the values that it is bound to.
     const closure = calls.closureOf(target);
     if (closure && region.isInvolved(closure.node))
@@ -360,6 +365,7 @@ const createProxy: Operation = (machine, invocation) => {
     type,
     trap,
     member: first instanceof AbstractObject && !isCall ? first.origin.member : undefined,
+    binding: first instanceof AbstractObject && !isCall ? first.origin.binding : undefined,
     read: (key, receiver, site) => trap("get", [[machine.realm.keyValue(key)], receiver], site),
     ...((traps.has("apply") || target.some(isVisibleFunction)) && {
       invoke: (self: Value, args: Arguments, site: Node) =>

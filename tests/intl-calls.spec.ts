@@ -35,6 +35,12 @@ describe.each(cases)("Intl.$name as a function", ({ name, key, option, label }) 
     compatYearPolicyMessage("intl", compatKey, target, `${prefix}Intl.${name}(..., { ${label} })`);
   const lint = (code: string) => lintWithBaseline(code, target, { sourceType: "module" }, options);
 
+  it("checks the position of options after binding a receiver or a locale", async () => {
+    const bind = `Intl.${name} = Intl.${name}.bind`;
+    expect(await lint(`${bind}(Intl); ${call} new ${call}`)).toEqual([message(), message("new ")]);
+    expect(await lint(`${bind}(Intl, "ja"); ${call} new ${call}`)).toEqual([]);
+  });
+
   it("uses the same option status with and without new", async () => {
     expect(await lint(`${call} new ${call}`)).toEqual([message(), message("new ")]);
     expect(await lintWithBaseline(call, target + 1, {}, options)).toEqual([]);
