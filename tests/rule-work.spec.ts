@@ -111,6 +111,16 @@ const copiedPanel = `
 
 const programs: Record<string, (size: number) => string> = {
   "computed reads in a loop": computedReads,
+  "function aliases in one destructuring pattern": (size) =>
+    `declare const methods: Record<string, () => void>;
+    const { ${repeat(size, (index) => `m${index}: run${index},`)} } = methods;
+    ${repeat(size, (index) => `run${index}();`)}`,
+  "distinct receivers beside prefix updates": (size) =>
+    `declare const counters: Record<string, number>, views: Record<string, () => HTMLElement>;
+    ${repeat(
+      size,
+      (index) => `++counters.count; views.read${index}().addEventListener("scrollend", run);`,
+    )}`,
   "calls of a global function": (size) => repeat(size, () => "structuredClone(1);"),
   "reads of one receiver": (size) =>
     `declare const element: HTMLElement;

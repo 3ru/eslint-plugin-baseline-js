@@ -88,10 +88,13 @@ export function createSourceIndex(sourceCode: SourceCode): SourceIndex {
 
   /** Where a word stands as a token, or alone in a string or in a template. */
   const positionsOf = memoize((text: string): readonly number[] => {
-    const found = [text, `"${text}"`, `'${text}'`, `\`${text}\``].flatMap(
-      (token) => texts().positions.get(token) ?? [],
-    );
-    return found.sort((a, b) => a - b);
+    const { positions } = texts();
+    const direct = positions.get(text) ?? [];
+    const double = positions.get(`"${text}"`);
+    const single = positions.get(`'${text}'`);
+    const template = positions.get(`\`${text}\``);
+    if (!double && !single && !template) return direct;
+    return direct.concat(double ?? [], single ?? [], template ?? []).sort((a, b) => a - b);
   });
 
   function positionsIn([start, end]: Range, text: string): readonly number[] {
@@ -302,17 +305,23 @@ export function createSourceIndex(sourceCode: SourceCode): SourceIndex {
         for (const site of sitesAt(position, name))
           if (!/^(?:MemberExpression|Identifier)$/.test(site.type) || isTarget(site)) yield site;
           else if (site.type === "Identifier" && accessOf(site) === "delete") yield site;
-    for (const member of operands()) if (keyOf(member) === name) yield member;
+    const members = operands().get(name);
+    if (members) yield* members;
   }
 
   /** The members that `delete`, `++` or `--` changes from before. */
-  const operands = once((): readonly Child[] => {
+  const operands = once(() => {
     const deletes = positionsOf("delete").filter((position) => !isAfterDot(position));
     const updates = ["++", "--"].flatMap(positionsOf).filter(isBeforeMember);
-    return nodesOf([...deletes, ...updates]).flatMap((node) => {
-      const operand = "prefix" in node && node.prefix && unwrap(node.argument);
-      return operand && operand.type === "MemberExpression" ? [operand as Child] : [];
-    });
+    const byName = new Map<string, Child[]>();
+    for (const node of nodesOf([...deletes, ...updates])) {
+      if (!("prefix" in node) || !node.prefix) continue;
+      const operand = unwrap(node.argument);
+      if (operand.type !== "MemberExpression") continue;
+      const name = keyOf(operand);
+      if (name !== null) entryOf(byName, name, (): Child[] => []).push(operand as Child);
+    }
+    return byName;
   });
 
   /** Whether more than one name follows an operator. */

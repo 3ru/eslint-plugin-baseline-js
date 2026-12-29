@@ -508,43 +508,42 @@ function memberStep(property: Node, computed: boolean, read: Node, sourceCode: S
   return name === null ? null : { name, read };
 }
 
-function nextStep(node: Node, sourceCode: SourceCode): PathStep | null {
+const constantPaths = new WeakMap<Scope.Variable, GlobalPath | null>();
+
+function nextStep(node: Node, sourceCode: SourceCode): PathStep | GlobalPath | null {
   if (node.type === "MemberExpression") {
     const member = memberStep(node.property, node.computed, node, sourceCode);
     return member && { source: unwrap(node.object), member };
   }
   if (node.type !== "Identifier") return null;
-  const definition = constantDefinition(node, bindingOf(node, sourceCode));
-  if (!definition) return null;
+  const binding = bindingOf(node, sourceCode);
+  const definition = constantDefinition(node, binding);
+  if (!definition) return isShadowed(binding) ? null : { names: [node.name], reads: [node] };
   const { id, variable } = definition;
+  const known = constantPaths.get(variable);
+  if (known !== undefined) return known;
   const source = unwrap(definition.init);
   if (id.type === "Identifier") return { source, variable };
   if (id.type !== "ObjectPattern") return null;
-  const [name] = variable.identifiers;
-  const property = id.properties.find((entry) => "value" in entry && entry.value === name);
-  if (property?.type !== "Property") return null;
+  const name = variable.identifiers[0] as Rule.Node | undefined;
+  const property = name?.parent;
+  if (property?.type !== "Property" || property.parent !== id || property.value !== name)
+    return null;
   const member = memberStep(property.key, property.computed, property, sourceCode);
   return member && { source, member, variable };
 }
 
-function globalAt(node: Node, sourceCode: SourceCode): GlobalPath | null {
-  if (node.type !== "Identifier" || isShadowed(bindingOf(node, sourceCode))) return null;
-  return { names: [node.name], reads: [node] };
-}
-
-const constantPaths = new WeakMap<Scope.Variable, GlobalPath | null>();
-
-function followPath(first: PathStep, sourceCode: SourceCode): GlobalPath | null {
+function followPath(
+  first: PathStep | GlobalPath | null,
+  sourceCode: SourceCode,
+): GlobalPath | null {
+  if (!first || !("source" in first)) return first;
   const steps = [first];
-  let known: GlobalPath | null | undefined;
-  let step = nextStep(first.source, sourceCode);
-  while (step) {
-    known = step.variable && constantPaths.get(step.variable);
-    if (known !== undefined) break;
-    steps.push(step);
-    step = nextStep(step.source, sourceCode);
+  let known = nextStep(first.source, sourceCode);
+  while (known && "source" in known) {
+    steps.push(known);
+    known = nextStep(known.source, sourceCode);
   }
-  if (known === undefined) known = globalAt(steps[steps.length - 1].source, sourceCode);
   if (!known) {
     for (const { variable } of steps) if (variable) constantPaths.set(variable, null);
     return null;
@@ -567,7 +566,7 @@ function followPath(first: PathStep, sourceCode: SourceCode): GlobalPath | null 
 
 /** Follows members, `const` aliases and `const` patterns from an expression to a platform global. */
 export function getGlobalPath(node: Node, sourceCode: SourceCode): GlobalPath | null {
-  return followPath({ source: unwrap(node) }, sourceCode);
+  return followPath(nextStep(unwrap(node), sourceCode), sourceCode);
 }
 
 /** Whether the code spells a path out: no variable, no pattern and no cast is a part of it. */

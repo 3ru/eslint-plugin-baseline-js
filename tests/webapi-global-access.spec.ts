@@ -274,6 +274,13 @@ describe("Web API global access forms", () => {
     expect(await messages(code, featureId)).toHaveLength(1);
   });
 
+  it("follows a computed pattern for each call but not a nested local method", async () => {
+    const direct = "const key = 'structuredClone'; const { [key]: copy } = self;";
+    expect(await messages(`${direct} copy({}); copy({});`, "structured-clone")).toHaveLength(2);
+    const nested = "const { box: { structuredClone: copy } } = window;";
+    expect(await messages(`${nested} copy({}); copy({});`, "structured-clone")).toEqual([]);
+  });
+
   it("follows a path of any length to a global", async () => {
     const length = 8000;
     const patterns = Array.from({ length }, (_, i) => `const { window: w${i + 1} } = w${i};`);
@@ -288,6 +295,11 @@ describe("Web API global access forms", () => {
     const all = await messages(code, featureId, "script");
     return all.filter((message) => message.endsWith(`Feature ID: ${featureId}.`));
   }
+
+  it("checks the binding at each use of a cached global alias", async () => {
+    const code = "const copy = structuredClone; copy({}); with ({ copy: shim }) copy({});";
+    expect(await reportsIn(code, "structured-clone")).toHaveLength(1);
+  });
 
   it.each([
     "with ({}) structuredClone({});",
