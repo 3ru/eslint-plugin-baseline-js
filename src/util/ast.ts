@@ -609,6 +609,11 @@ export function usesGlobal(sourceCode: SourceCode, name: string): boolean {
   if (!scope) return false;
   const variable = scope.set.get(name);
   if (variable?.defs.length === 0 && variable.references.length > 0) return true;
+  return hasThroughReference(scope, name);
+}
+
+/** Whether a reference here or in a nested scope needs a binding outside this scope. */
+function hasThroughReference(scope: Scope.Scope, name: string): boolean {
   let names = undeclaredNames.get(scope);
   if (!names) {
     names = new Set(scope.through.map(({ identifier }) => identifier.name));
@@ -694,7 +699,7 @@ function isSingleUseConst(
     variable.scope.type === "global" ||
     !variable.scope.isStrict ||
     variable.references.some((ref) => !ref.init && ref.identifier !== node) ||
-    variable.scope.through.some((ref) => ref.identifier.name === "eval")
+    hasThroughReference(variable.scope, "eval")
   )
     return false;
   const ancestors = sourceCode.getAncestors(def.parent);
