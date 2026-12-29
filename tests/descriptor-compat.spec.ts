@@ -1,3 +1,4 @@
+import { isDeepStrictEqual } from "node:util";
 import { describe, expect, it } from "vitest";
 import { features as webFeatures } from "web-features";
 import { checkDescriptors, findUncoveredEvents } from "../scripts/qa/check-descriptor-compat.mjs";
@@ -29,6 +30,65 @@ describe("descriptor compatibility validation", () => {
         ).toHaveLength(1);
       }
     }
+  });
+
+  it("checks the receiver path and the argument that selects each API capability", () => {
+    const methods = apiDescriptors.filter((desc) => desc.kind === "callMemberWithArgs");
+    const invalid = methods.flatMap((desc) => {
+      const { objectArg, stringArg, viaMember } = desc;
+      return [
+        { ...desc, prop: "otherMethod" },
+        { ...desc, globals: ["unrelated"] },
+        { ...desc, viaMember: { prop: "other", ifaces: ["Element"] } },
+        ...(viaMember
+          ? [
+              { ...desc, viaMember: undefined },
+              { ...desc, viaMember: { ...viaMember, ifaces: ["Set"] } },
+            ]
+          : []),
+        ...(objectArg
+          ? [
+              { ...desc, objectArg: undefined },
+              { ...desc, objectArg: { ...objectArg, index: objectArg.index + 1 } },
+            ]
+          : [{ ...desc, objectArg: { index: 0, hasKeys: ["extra"] } }]),
+        ...(stringArg
+          ? [
+              { ...desc, stringArg: { ...stringArg, index: stringArg.index + 1 } },
+              { ...desc, stringArg: { ...stringArg, values: ["unrelated"] } },
+            ]
+          : []),
+      ];
+    });
+    expect(checkDescriptors(invalid, webFeatures, "api.")).toHaveLength(invalid.length);
+  });
+
+  it("rejects swapped report types, permission names and request option positions", () => {
+    const patterns = apiDescriptors
+      .filter(
+        (desc) =>
+          desc.kind === "newWithOptions" ||
+          desc.kind === "callGlobal" ||
+          desc.kind === "callMemberWithArgs",
+      )
+      .filter(({ objectArg }) => objectArg?.arrayIncludes || objectArg?.keyValues);
+    expect(patterns.some(({ featureId }) => featureId === "local-network-access")).toBe(true);
+    expect(
+      patterns.some((desc) => desc.kind === "newWithOptions" && desc.name === "ReportingObserver"),
+    ).toBe(true);
+    expect(checkDescriptors(patterns, webFeatures, "api.")).toEqual([]);
+    const invalid = patterns.flatMap((desc) => [
+      { ...desc, objectArg: { ...desc.objectArg, index: 9 } },
+      ...patterns
+        .filter(
+          (other) =>
+            other.kind === desc.kind &&
+            other.compatKey !== desc.compatKey &&
+            !isDeepStrictEqual(other.objectArg, desc.objectArg),
+        )
+        .map((other) => ({ ...desc, objectArg: other.objectArg })),
+    ]);
+    expect(checkDescriptors(invalid, webFeatures, "api.")).toHaveLength(invalid.length);
   });
 
   it("requires the key of the nearest interface for listeners and handlers", () => {
@@ -83,6 +143,7 @@ describe("descriptor compatibility validation", () => {
     ["Clipboard", "type_image-png", "async-clipboard"],
     ["ClipboardItem", "type_image_svg_xml", "clipboard-svg"],
     ["ClipboardItem", "type_web", "clipboard-custom-format"],
+    ["GPUSupportedFeatures", "feature_subgroups", "webgpu-subgroups"],
   ])("rejects a member %s.%s that only labels a behavior", (iface, prop, featureId) => {
     const descriptor = {
       ...{ featureId, kind: "instanceMember", iface, prop },
@@ -91,6 +152,14 @@ describe("descriptor compatibility validation", () => {
     expect(checkDescriptors([descriptor], webFeatures, "api.")).toEqual([
       { featureId, descriptor, reason: "no-compat-key-match" },
     ]);
+    const statics = ["callStatic", "staticMember"].map((kind) => ({
+      featureId,
+      kind,
+      base: iface,
+      prop,
+      compatKey: descriptor.compatKey,
+    }));
+    expect(checkDescriptors(statics, webFeatures, "api.")).toHaveLength(statics.length);
   });
 
   it("requires the reviewed ClipboardItem type and argument for each format key", () => {
@@ -134,22 +203,22 @@ describe("descriptor compatibility validation", () => {
   });
 
   it("tells a constructor from its call without arguments", () => {
-    const constructor = {
+    const construction = {
       featureId: "typed-arrays",
       kind: "newIdent",
       name: "Uint8Array",
       compatKey: "javascript.builtins.Uint8Array.Uint8Array",
     };
     const withoutArguments = {
-      ...constructor,
+      ...construction,
       withoutArguments: true,
-      compatKey: `${constructor.compatKey}.constructor_without_parameters`,
+      compatKey: `${construction.compatKey}.constructor_without_parameters`,
     };
     const problems = (descriptor: object) =>
       checkDescriptors([descriptor], webFeatures, "javascript.builtins.");
-    expect(problems(constructor)).toEqual([]);
+    expect(problems(construction)).toEqual([]);
     expect(problems(withoutArguments)).toEqual([]);
-    expect(problems({ ...withoutArguments, compatKey: constructor.compatKey })).toHaveLength(1);
+    expect(problems({ ...withoutArguments, compatKey: construction.compatKey })).toHaveLength(1);
   });
 
   it("requires the key that names the constructor and the option", () => {

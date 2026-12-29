@@ -18,14 +18,6 @@ import { readDescriptors } from "./read-descriptors.mjs";
 /** @typedef {import("../../src/baseline/types").GeneratedDescriptor} GeneratedDescriptor */
 /** @typedef {typeof import("web-features").features} SourceFeatures */
 
-// The one key for these options is named after the behavior, not after a method or an option.
-const CUSTOMIZED_BUILT_IN_KEY = "api.CustomElementRegistry.builtin_element_support";
-const CUSTOMIZED_BUILT_IN_CALLS = new Set([
-  "CustomElementRegistry.define",
-  "Document.createElement",
-  "Document.createElementNS",
-]);
-
 const definitions = readDefinitions(await loadWebIdl());
 const instanceMembers = buildWebIdlInstanceMembers(definitions);
 const libraryEvents = readLibraryEvents();
@@ -157,30 +149,26 @@ function matchesApiDescriptor(desc, keys, feature) {
           (desc.prop.startsWith("on") &&
             matchesEvent(desc.iface, desc.prop.slice(2), desc.compatKey)))
       );
-    case "callMemberWithArgs":
-      // These keys identify a capability, while the argument belongs to a separate method.
-      if (
-        desc.compatKey === "api.ServiceWorker.ecmascript_modules" ||
-        desc.compatKey === "api.GPUSupportedFeatures.feature_subgroups" ||
-        desc.compatKey.startsWith("api.Permissions.permission_")
-      )
-        return isReviewed(desc);
-      if (keys.has(CUSTOMIZED_BUILT_IN_KEY)) {
-        return CUSTOMIZED_BUILT_IN_CALLS.has(`${desc.iface}.${desc.prop}`);
-      }
+    case "callMemberWithArgs": {
       if ("group" in feature && feature.group?.includes("webgl-extensions")) {
+        const { featureId, compatKey, kind, iface, prop, stringArg, ...path } = desc;
         return (
-          desc.iface === "WebGLRenderingContextBase" &&
-          ((desc.prop === "getExtension" && !desc.viaCall) ||
-            (desc.prop === "includes" && desc.viaCall?.prop === "getSupportedExtensions")) &&
-          desc.stringArg?.index === 0 &&
-          desc.stringArg.values.length === 1 &&
-          keys.has(`api.${desc.stringArg.values[0]}`)
+          iface === "WebGLRenderingContextBase" &&
+          ((prop === "getExtension" && isDeepStrictEqual(path, {})) ||
+            (prop === "includes" &&
+              isDeepStrictEqual(path, { viaCall: { prop: "getSupportedExtensions" } }))) &&
+          isDeepStrictEqual(stringArg, { index: 0, values: [compatKey.slice(4)] })
         );
       }
-      return [...keys].some((key) =>
-        key.startsWith(`api.${desc.iface}.${desc.viaCall?.prop ?? desc.prop}.`),
+      // A method may select several capabilities. Check the whole reviewed argument and
+      // receiver path, then independently verify that the operations exist in Web IDL.
+      const { viaMember } = desc;
+      return (
+        isReviewed(desc) &&
+        !!instanceMembers.get(desc.iface)?.get(desc.prop)?.isOperation &&
+        (!viaMember || viaMember.ifaces.every((iface) => definesMember(iface, viaMember.prop)))
       );
+    }
     default:
       return false;
   }
