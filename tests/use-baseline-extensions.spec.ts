@@ -1,10 +1,10 @@
-import typescriptParser from "@typescript-eslint/parser";
+import typescriptParser, { type ParserOptions } from "@typescript-eslint/parser";
 import type { Rule } from "eslint";
 import { RuleTester } from "eslint";
 import { describe, it } from "vitest";
 import vueParser from "vue-eslint-parser";
 import plugin from "../dist/index.mjs";
-import { reportingPolicyFor } from "./utils/policy";
+import { reportingPolicyFor, reportingPolicyForCompat } from "./utils/policy";
 
 const rule = (plugin as unknown as { rules: Record<string, Rule.RuleModule> }).rules[
   "use-baseline"
@@ -101,6 +101,42 @@ type Sheet = typeof sheet;
           errors: [{ message: /css-modules/ }],
         },
       ],
+    });
+  });
+
+  it("checks a replacement in the body of a single Svelte script", () => {
+    // Supply the parser's script wrapper around real statements, references and scopes.
+    const parser = {
+      ...typescriptParser,
+      parseForESLint(text: string, options: ParserOptions) {
+        const result = typescriptParser.parseForESLint(text, options);
+        const { ast, visitorKeys } = result;
+        const { body, range, loc } = ast;
+        Object.assign(ast, { body: [{ type: "SvelteScriptElement", body, range, loc }] });
+        return { ...result, visitorKeys: { ...visitorKeys, SvelteScriptElement: ["body"] } };
+      },
+    };
+    const tester = new RuleTester({ languageOptions: { parser } });
+    const options = [
+      {
+        available: reportingPolicyForCompat("fetch", "api.fetch"),
+        includeWebApis: { preset: "safe", only: ["fetch"] },
+      },
+    ];
+    const errors = [{ message: /Feature ID: fetch\./ }];
+    tester.run("baseline-js/use-baseline (wrapped script)", rule, {
+      valid: [
+        { code: "window['fet' + 'ch'] = shim; fetch('/');", options },
+        { code: "Object.assign(window, { fetch: shim }); fetch('/');", options },
+      ],
+      invalid: [
+        "fetch('/'); window.fetch = shim;",
+        "if (enabled) window.fetch = shim; fetch('/');",
+        "export let enabled = true; if (enabled) window.fetch = shim; fetch('/');",
+        "const original = writable(window.fetch); window.fetch = $original; fetch('/');",
+        "function send() { fetch('/'); } consume(send); window.fetch = shim;",
+        "const saved = Object.assign({}, window); window.fetch = saved.fetch; fetch('/');",
+      ].map((code) => ({ code, options, errors })),
     });
   });
 

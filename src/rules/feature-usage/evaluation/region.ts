@@ -31,6 +31,8 @@ import {
 export interface Region {
   /** The innermost function that has every statement of the region, or the file. */
   readonly root: FunctionNode | Program;
+  /** The node that owns the statements of the file. */
+  readonly programBody: Node;
   /** The names of the members that the statements read or write. */
   readonly names: ReadonlySet<string>;
   has(node: Node): boolean;
@@ -138,6 +140,13 @@ export class RegionBuilder implements Region {
   get root(): FunctionNode | Program {
     const inner = this.path?.[this.path.length - 1] as FunctionNode | undefined;
     return inner ?? this.index.sourceCode.ast;
+  }
+
+  get programBody(): Node {
+    const { script, sourceCode } = this.index;
+    // A callback can also run from the template after initialization.
+    if (!script || this.involved.size) return sourceCode.ast;
+    return script;
   }
 
   get isClosed(): boolean {

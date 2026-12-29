@@ -31,6 +31,8 @@ export interface ThrowingCall {
  */
 export interface SourceIndex {
   readonly sourceCode: SourceCode;
+  /** A script whose top-level statements run together inside a component. */
+  readonly script?: Node;
   /** The members, properties, class members, global names and strings that spell a name. */
   sitesOf(name: string): readonly Child[];
   /** Those of the sites that are more than a read of a member. */
@@ -341,6 +343,7 @@ export function createSourceIndex(sourceCode: SourceCode): SourceIndex {
   let classList: readonly Class[] | undefined;
   return {
     sourceCode,
+    script: isolatedScript(sourceCode),
     sitesOf: memoize((name: string) =>
       positionsOf(textOf(name)).flatMap((position) =>
         isVariable(position, name) ? [] : sitesAt(position, name),
@@ -385,6 +388,22 @@ export function createSourceIndex(sourceCode: SourceCode): SourceIndex {
     keyOf,
     copies: findCopies,
   };
+}
+
+/**
+ * Svelte runs module and instance scripts in different phases. Props, stores and reactive
+ * statements can also change the value an ordinary JavaScript initialization would give.
+ */
+function isolatedScript({ ast, visitorKeys }: SourceCode): Node | undefined {
+  if (!visitorKeys?.SvelteScriptElement) return;
+  const [script, other] = ast.body.filter(({ type }) => (type as string) === "SvelteScriptElement");
+  if (!script || other) return;
+  // The TypeScript parser can leave an initial dollar sign escaped in the token text.
+  const special = ast.tokens.some(
+    ({ type, value }) =>
+      value === "export" || value === "await" || (type === "Identifier" && /^[\\$]/.test(value)),
+  );
+  return special ? undefined : script;
 }
 
 /** The text of the token that spells a name. A private name has no token with its `#`. */
