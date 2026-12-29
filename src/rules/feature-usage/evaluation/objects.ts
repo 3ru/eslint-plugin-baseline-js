@@ -560,8 +560,51 @@ export function createObjectModel(state: State, realm: Realm, identities: Identi
     onFailure: "throw" | "ignore" = "throw",
   ): void {
     changeProperty(target, key, (object) => {
+      if (object.frozen?.holds[0] && onFailure === "throw" && descriptor) {
+        const accepted = object
+          .slot(key)
+          .holds.map((slot) => keepsFrozen(object, key, slot, descriptor));
+        if (accepted.some((ok) => ok !== false)) {
+          if (!accepted.every(Boolean)) state.noteRisk();
+          return;
+        }
+      }
       if (!refuses(object, onFailure)) defineOn(object, key, descriptor, onFailure);
     });
+  }
+
+  /** A definition can succeed on a frozen own property when it changes nothing. */
+  function keepsFrozen(
+    object: AbstractObject,
+    key: string,
+    slot: Slot,
+    descriptor: Descriptor,
+  ): boolean | undefined {
+    const { configurable, enumerable, writable, value, get, set } = descriptor;
+    if (configurable || writable) return false;
+    if (slot === unseen || slot === "hidden") return;
+    const same = (current: Thing, next?: Value) => {
+      if (!next) return true;
+      if (current === unseen || next.includes(unseen)) return;
+      if (!next.some((item) => Object.is(current, item))) return false;
+      return next.length === 1 ? true : undefined;
+    };
+    // A browser can supply an own property that no visible code defined. A frozen
+    // instance cannot define a property that only its prototype has.
+    if (typeof slot !== "object") {
+      if (slot === "deleted" || !(realm.canDelete(object, key) || realm.protects(object, key)))
+        return false;
+      if (get || set || enumerable !== undefined) return;
+      const member = object.described.get(key)?.member;
+      if (value && !member) return false;
+      const kept = same(member ?? unseen, value);
+      return kept && realm.optional.has(key) ? undefined : kept;
+    }
+    if (enumerable !== undefined && enumerable !== slot.enumerable) return false;
+    if ("value" in slot) return !get && !set && same(slot.value, value);
+    if (value || writable !== undefined) return false;
+    const matches = [same(slot.get, get), same(slot.set, set)];
+    return matches.includes(false) ? false : matches.includes(undefined) ? undefined : true;
   }
 
   function defineOn(
@@ -722,8 +765,9 @@ export function createObjectModel(state: State, realm: Realm, identities: Identi
     const items: Value[] = isExact ? [] : [[unseen]];
     if (array !== unseen && mode !== "symbols") {
       isExact &&= array.isExact;
-      if (array.isExact) array.items.forEach((_item, index) => items.push([String(index)]));
-      else items.push([unseen]);
+      if (array.isExact) {
+        for (let index = 0; index < array.items.length; index++) items.push([String(index)]);
+      } else items.push([unseen]);
       if (includeNonEnumerable) items.push(["length"]);
     }
     const symbols: Value[] = [];
