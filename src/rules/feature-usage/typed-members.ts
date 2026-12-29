@@ -3,17 +3,19 @@ import type { MemberExpression, Node, SpreadElement } from "estree";
 import type ts from "typescript";
 import type { TypedDescriptor } from "../../baseline/types";
 import {
+  getGlobalPath,
   getInferredInitializer,
   getReadName,
   getStaticMemberName,
   getStaticPropertyName,
+  getValueSource,
   innerExpression,
   isMemberUse,
 } from "../../util/ast";
 import type { TypedParserServices } from "../../util/typed-parser-services";
 import type { DescriptorIndex } from "./builder";
 import { getPatternSource } from "./detectors/safe-core";
-import { createInquiry, type ReplacementCheck } from "./evaluation/inquiry";
+import { createInquiry, type Question, type ReplacementCheck } from "./evaluation/inquiry";
 import { createPlatformTypes, noTypes, type PlatformTypes } from "./platform-types";
 import type { MemberKey } from "./program-types";
 import { createSourceIndex, type SourceIndex } from "./source-index";
@@ -93,7 +95,7 @@ export function createMemberResolver(
     const prop = getStaticPropertyName(key, computed, sourceCode);
     if (prop !== null) return prop.startsWith("@@") ? [] : [{ prop }];
     const symbol = types.symbolKey(key);
-    if (symbol) return [symbol];
+    if (symbol) return keysOfSymbol(key, symbol);
     const names = types.literalKeys(key);
     // A union can only report a feature shared by all of its names.
     if (names.some((name) => name.startsWith("@@") || !typedNames.has(name))) return [];
@@ -198,6 +200,47 @@ export function createMemberResolver(
     return inquiry.answer({ site, object, name, types, methodOwner }).hasProgramMember;
   }
 
+  function questionsFor(reads: readonly Node[]): Question[] {
+    return reads.flatMap((site) => {
+      const name = getReadName(site, sourceCode);
+      return name === null ? [] : [{ site, object: objectOf(site), name, types: [] }];
+    });
+  }
+
+  /** A cast can obscure the symbol, and a definition can change it without changing its type. */
+  function keysOfSymbol(key: Node, declared: MemberKey): readonly MemberKey[] {
+    const site = getValueSource(key, sourceCode);
+    const symbol = site === key ? declared : (types.symbolKey(site) ?? declared);
+    if (site.type === "CallExpression") {
+      const factory = getGlobalPath(site.callee, sourceCode);
+      if (
+        factory &&
+        (factory.names.join(".") === "Symbol" || factory.names.join(".") === "Symbol.for") &&
+        !inquiry.isReplaced(questionsFor(factory.reads))
+      )
+        return [];
+    }
+    if (site.type !== "MemberExpression") {
+      const alias = getGlobalPath(site, sourceCode);
+      if (
+        alias?.names[0] === "Symbol" &&
+        alias.names.length === 2 &&
+        inquiry.isReplaced(questionsFor(alias.reads))
+      )
+        return [];
+      return [symbol];
+    }
+    const path = getGlobalPath(site.object, sourceCode);
+    if (path?.names[0] !== "Symbol" || path.names.length !== 1) return [symbol];
+    // A computed property such as Symbol[name] can get its name from a declaration alone.
+    const name = getReadName(site, sourceCode) ?? symbol.prop.slice(2);
+    const replaced = inquiry.isReplaced([
+      ...questionsFor(path.reads),
+      { site, object: site.object, name, types: [] },
+    ]);
+    return replaced ? [] : [symbol];
+  }
+
   return {
     types,
     holdersAt,
@@ -238,14 +281,7 @@ export function createMemberResolver(
       receiverBranches(expression)
         .flatMap((type) => [type, ...types.branches(type.getNumberIndexType())])
         .flatMap((type) => types.interfacesOf(type).slice(0, 1)),
-    isReplaced: (reads, check) =>
-      inquiry.isReplaced(
-        reads.flatMap((site) => {
-          const name = getReadName(site, sourceCode);
-          return name === null ? [] : [{ site, object: objectOf(site), name, types: [] }];
-        }),
-        check,
-      ),
+    isReplaced: (reads, check) => inquiry.isReplaced(questionsFor(reads), check),
     spreadLength: (spread) => inquiry.spreadLength(spread),
     index,
   };

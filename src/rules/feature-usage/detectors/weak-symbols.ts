@@ -34,9 +34,7 @@ function isWeakSymbol(sourceCode: SourceCode, resolver: MemberResolver, node?: N
   if (path?.names[0] !== "Symbol") return false;
   if (call ? path.names.length !== 1 : path.names.length !== 2 || !wellKnown.has(path.names[1]))
     return false;
-  // Well-known symbols are fixed properties. Only the global itself can be replaced.
-  const reads = call ? path.reads : path.reads.slice(0, -1);
-  return !resolver.isReplaced(reads, { checkMethod: true });
+  return !resolver.isReplaced(path.reads, { checkMethod: true });
 }
 
 function weakArgument(

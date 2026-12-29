@@ -96,6 +96,11 @@ export function createInquiry(
     return names;
   }
 
+  /** A declared key can name a write even though its only literal is erased. */
+  function hasWrite(name: string): boolean {
+    return index.hasChange(name) || index.hasTypeName(name);
+  }
+
   /** Whether every place that spells the name to change a member is an assignment. */
   const isOnlyAssigned = memoize((name: string) =>
     index.changesOf(name).every(({ type }) => type === "MemberExpression"),
@@ -347,7 +352,7 @@ export function createInquiry(
     const last = path[path.length - 1];
     for (const question of path) {
       // A computed write can build the method name out of several strings.
-      if (!(check?.checkMethod && question === last) && !index.hasChange(question.name)) continue;
+      if (!(check?.checkMethod && question === last) && !hasWrite(question.name)) continue;
       const evaluation = evaluationFor(decidingGroups(question), question, last.name);
       const isPlatform = ({ platform }: Reads) =>
         platform.has(true) || path.some(({ name }) => platform.has(name));
@@ -378,7 +383,7 @@ export function createInquiry(
 
   return {
     mayChange(name) {
-      if (index.hasChange(name) || index.hasTypeName(name)) return true;
+      if (hasWrite(name)) return true;
       copied ??= namesInCopies();
       return copied === "any" || copied.has(name);
     },

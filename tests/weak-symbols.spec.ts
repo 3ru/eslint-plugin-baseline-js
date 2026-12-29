@@ -99,6 +99,8 @@ describe("non-registered symbols held weakly", () => {
     "class Local extends WeakRef {}",
     'globalThis["Sym" + "bol"] = () => ({}); new WeakRef(window.Symbol());',
     "window.Symbol = {iterator: {}}; new WeakMap([[Symbol.iterator, 1]]);",
+    'Object.defineProperty(Symbol, "asyncIterator", { value: {} }); new WeakRef(Symbol.asyncIterator);',
+    'Object.defineProperty(Symbol, "iterator", { value: Symbol.for("x") }); new WeakSet().add(Symbol.iterator);',
     "globalThis.WeakRef = class {}; new WeakRef(Symbol());",
     "WeakMap = class {set(){}}; new WeakMap().set(Symbol(), 1);",
     'const s = new WeakSet(); const alias = s; alias["a"+"dd"] = f; s.add(Symbol());',

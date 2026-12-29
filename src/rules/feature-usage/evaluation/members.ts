@@ -198,6 +198,13 @@ export class Members {
   private noteValue(record: Reads, key: string, value: Thing, holder: AbstractObject): void {
     const { identity, realm } = this.machine;
     const { member, suppliedBy } = value instanceof AbstractObject ? value.origin : {};
+    // A restored Symbol.match counts only for a read through Symbol.
+    if (
+      value instanceof AbstractObject &&
+      value.knownBy !== "place" &&
+      value.origin.key === `@@${key}`
+    )
+      record.platform.add("Symbol");
     // A global variable can share its name with a member of another object.
     const isMember =
       value === realm.globalObject
