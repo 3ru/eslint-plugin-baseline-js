@@ -122,6 +122,15 @@ test("checks the editor examples and alternatives with the packaged rule", async
     expect(lint(example.alternative.code, year, example.language), example.filename).toMatchObject({
       messages: [],
     });
+    // The compatibility table and the packaged rule use separately installed WebDX data.
+    const { status } = example.compatibility;
+    for (const target of ["widely", "newly"]) {
+      const reports = target === "widely" ? status !== "widely" : status === "limited";
+      expect(
+        lint(example.code, target, example.language),
+        `${example.filename} at ${target}`,
+      ).toMatchObject({ messages: reports ? [{ kind: "baseline" }] : [] });
+    }
   }
   expect(
     ts("function check(item: { difference(): void }) { item.difference(); }", 2015, "ts"),

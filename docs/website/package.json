@@ -33,7 +33,7 @@
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
     "shiki": "^4.5.0",
-    "web-features": "3.44.0"
+    "web-features": "3.51.0"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.3",
