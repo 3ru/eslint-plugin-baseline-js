@@ -33,6 +33,8 @@ export type Keys = readonly string[] | "any";
 export function keysIn(value: Value): Keys {
   const keys = value.map((item) => {
     if (item instanceof AbstractObject) return item.origin.key;
+    // Only a symbol can have the internal name `@@iterator`.
+    if (typeof item === "string" && item.startsWith("@@")) return `@${item}`;
     return typeof item === "string" || typeof item === "number" ? String(item) : undefined;
   });
   return keys.every((key) => key !== undefined) ? keys : "any";

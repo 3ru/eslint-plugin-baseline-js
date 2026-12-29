@@ -190,6 +190,8 @@ export function createInquiry(
 
   /** Whether a statement of the file can change the member on an object of the group. */
   function isChanged(group: Group, name: string, hasSetter = false): boolean {
+    // A computed write can take a symbol, which has no string spelling in the group of the key.
+    if (group.keys.size && name.startsWith("@@")) return true;
     const mayName = (keys: Group) => {
       const { changed, isComputed, strings, supplied } = find(keys);
       return isComputed || strings.has(name) || supplied.has(name) || changed.has(name);

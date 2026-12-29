@@ -1,0 +1,44 @@
+import { expect, it } from "vitest";
+import { markReports, withoutMarks } from "./utils/marks";
+import { reportingPolicyFor } from "./utils/policy";
+import { lintTypedPrograms } from "./utils/typed-fixture";
+
+it("reports the native iterator only where it can still be read", async () => {
+  const feature = "async-iterable-streams";
+  const setup = `const s = new ReadableStream<number>();
+    async function* local() { yield 1; return undefined; }
+    const key: typeof Symbol.asyncIterator = Symbol.asyncIterator;`;
+  const cases = [
+    "s[«Symbol.asyncIterator»](); s[key] = local; s[Symbol.asyncIterator]();",
+    "const alias = s; alias[Symbol.asyncIterator] = local; s[key]();",
+    "const save = s[«key»]; s[key] = local; s[key](); s[key] = save; s[«key»]();",
+    "s[key] = local; Reflect.deleteProperty(s, key); s[«Symbol.asyncIterator»]();",
+    "Object.defineProperty(s, Symbol.asyncIterator, { value: local }); s[key]();",
+    "Object.defineProperties(s, { [key]: { value: local } }); s[key]();",
+    "Object.assign(s, { [Symbol.asyncIterator]: local }); s[key]();",
+    "declare const patch: { [Symbol.asyncIterator]: typeof local }; Object.assign(s, patch); s[key]();",
+    "declare const patch: { '@@asyncIterator': typeof local }; Object.assign(s, patch); s[«key»]();",
+    "declare const k: typeof Symbol.asyncIterator; s[k] = local; s[key]();",
+    "function install(k: typeof Symbol.asyncIterator) { Reflect.set(s, k, local); s[key](); }",
+    "Reflect.set(s, key, local); const { [Symbol.asyncIterator]: read } = s;",
+    "Object.assign({}, s)[key]?.(); s[«key»]();",
+    "ReadableStream.prototype[key] = local; s[Symbol.asyncIterator]();",
+    "Reflect.deleteProperty(ReadableStream.prototype, key); s[key]?.();",
+    "class Own extends ReadableStream<number> { [key] = local } const x: ReadableStream = new Own(); x[key]();",
+    "s[key] = local; new ReadableStream()[«key»]();",
+    "if (Math.random()) s[key] = local; s[«key»]();",
+    "declare const unknown: symbol; Reflect.set(s, unknown, local); s[«key»]();",
+    "Object.assign(s, { [Symbol.iterator]: local, [Symbol('asyncIterator')]: local }); s[«key»]();",
+    "Object.assign(s, { '@@asyncIterator': local }); s[«key»]();",
+    "s[key] = local; Reflect.deleteProperty(s, '@@asyncIterator'); s[key]();",
+    "declare const name: '@@asyncIterator'; const x = Object.assign(s, { [name]: local }); x[name](); x[«key»]();",
+  ];
+  const sources = cases.map((code) => `${setup}\n${withoutMarks(code)}`);
+  const results = await lintTypedPrograms(sources, {
+    available: reportingPolicyFor(feature),
+    includeWebApis: { preset: "type-aware", only: [feature] },
+  });
+  expect(results.map((reports, index) => markReports(withoutMarks(cases[index]), reports))).toEqual(
+    cases,
+  );
+});

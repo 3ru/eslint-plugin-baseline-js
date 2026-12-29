@@ -91,7 +91,9 @@ export function createMemberResolver(
     const prop = getStaticPropertyName(key, computed, sourceCode);
     if (prop !== null) return prop.startsWith("@@") ? [] : [{ prop }];
     const symbol = types.symbolKey(key);
-    return symbol ? [symbol] : types.literalKeys(key).map((name) => ({ prop: name }));
+    if (symbol) return [symbol];
+    const names = types.literalKeys(key);
+    return names.some((name) => name.startsWith("@@")) ? [] : names.map((prop) => ({ prop }));
   }
 
   /**
@@ -174,7 +176,8 @@ export function createMemberResolver(
     branches: readonly ts.Type[],
     key: MemberKey,
   ): readonly ts.Type[] {
-    if (key.escapedName !== undefined || !inquiry.mayChange(key.prop)) return branches;
+    // A symbol can reach a write through an alias, with no token that spells its name there.
+    if (key.escapedName === undefined && !inquiry.mayChange(key.prop)) return branches;
     const effects = branches.map((branch) => effectOnType(types, branch, key));
     const hasSetter = effects.length > 0 && effects.every((effect) => effect === "sets");
     return inquiry.answer({ site, object, name: key.prop, types: branches, hasSetter }).types;

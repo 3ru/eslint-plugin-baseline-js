@@ -204,21 +204,21 @@ function createProgramTypes(program: ts.Program) {
     );
   }
 
-  function placementIn(branch: ts.Type, prop: string): Placement {
-    if (!propertyOf(branch, prop)) return;
+  function placementIn(branch: ts.Type, key: MemberKey): Placement {
+    if (!memberSymbol(branch, key)) return;
     // Members of a constructed type stay on its prototype. Dictionary types only describe data.
     const isInherited = [...libraryAncestry(branch).values(), ...programParts(branch)].some(
       (type) => {
         if (!constructsOwnType(type.symbol)) return false;
-        const member = propertyOf(type, prop);
+        const member = memberSymbol(type, key);
         return !!member && (isLibraryType(type.symbol) || (member.flags & method) !== 0);
       },
     );
     if (isInherited) return "inherited";
-    if (requiresMember(branch, { prop })) return "own";
+    if (requiresMember(branch, key)) return "own";
     // `Partial<HTMLElement>` describes the members of an element, which stay on its prototype.
-    const isMapped = memberDeclarations(branch, { prop })?.some((declaration) => {
-      const declaring = declaringType(declaration, { prop });
+    const isMapped = memberDeclarations(branch, key)?.some((declaration) => {
+      const declaring = declaringType(declaration, key);
       return !!declaring && constructsOwnType(declaring.symbol);
     });
     return isMapped ? undefined : "sometimes";
@@ -245,12 +245,12 @@ function createProgramTypes(program: ts.Program) {
 
   const isNullable = memoize((type: ts.Type) => checker.getNonNullableType(type) !== type);
 
-  const placementOf = memoizeByName((type, prop): Placement => {
-    const placements = new Set(branches(type).map((branch) => placementIn(branch, prop)));
+  function placementOf(type: ts.Type, key: MemberKey): Placement {
+    const placements = new Set(branches(type).map((branch) => placementIn(branch, key)));
     if (placements.size === 1 && !(placements.has("own") && isNullable(type)))
       return [...placements][0];
     return placements.has("own") || placements.has("sometimes") ? "sometimes" : "inherited";
-  });
+  }
 
   return {
     checker,
@@ -271,7 +271,8 @@ function createProgramTypes(program: ts.Program) {
     prototypeChain,
     isAttribute,
     isNullable,
-    placementOf,
+    placementOf: memoizeByName((type, prop) => placementOf(type, { prop })),
+    placementOfSymbol: placementOf,
   };
 }
 

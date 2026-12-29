@@ -85,6 +85,11 @@ function defineAll(machine: Machine, target: Value, descriptors: Value, at: Node
     };
     const defineAny = () => model.each(target, (thing) => model.setAny(thing, [unseen]));
     for (const key of names?.items ?? [[unseen]]) eachKey(machine, keysIn(key), define, defineAny);
+    // `defineProperties` also visits enumerable symbols, which the list of strings omits.
+    if (names && source instanceof AbstractObject)
+      for (const [key, { holds }] of source.properties)
+        if (key.startsWith("@@") && holds.every((it) => typeof it === "object" && it.enumerable))
+          define(key);
   });
 }
 

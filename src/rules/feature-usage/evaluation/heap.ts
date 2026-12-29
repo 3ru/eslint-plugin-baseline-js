@@ -98,9 +98,20 @@ export class Heap {
     return Object.assign(earlier, { isOpen, mayRefuse, place, isSeveral: true });
   }
 
+  /** A declared unique symbol can name a member even when the file never makes the key. */
+  declared(node: Node): Origin {
+    const { types } = this.machine;
+    return {
+      type: () => types.typeAt(node),
+      get key() {
+        return types.symbolKey(node)?.prop;
+      },
+    };
+  }
+
   /** The value of a place that only its declared type describes. */
   typed(node: Node): AbstractObject {
-    return this.make(node, { type: () => this.machine.types.typeAt(node) }, "typed", "type");
+    return this.make(node, this.declared(node), "typed", "type");
   }
 
   /** What a call of the platform gives. Some calls give an object that exists only since then. */

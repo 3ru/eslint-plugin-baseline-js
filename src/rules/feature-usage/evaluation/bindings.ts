@@ -111,7 +111,7 @@ export class Bindings {
   /** Gives a variable what it holds before a statement of the region writes it. */
   private initialize(variable: Scope.Variable, cell: Cell<Thing>): void {
     const definition = definitionOf(variable);
-    const { calls, classes, expressions, heap, region, state, types } = this.machine;
+    const { calls, classes, expressions, heap, region, state } = this.machine;
     const { name, node, type } = definition;
     if (type === "FunctionName" && node.type === "FunctionDeclaration") {
       cell.holds = [calls.makeFunction(node)];
@@ -119,7 +119,7 @@ export class Bindings {
     }
     const isMade = type === "ClassName" || type === "Variable";
     if (!isMade || isAmbient(node) || isAmbient(definition.parent)) {
-      const object = new AbstractObject({ type: () => types.typeAt(name) }, "type");
+      const object = new AbstractObject(heap.declared(name), "type");
       cell.holds = [heap.adopt(object, name)];
       return;
     }

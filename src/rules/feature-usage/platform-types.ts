@@ -146,6 +146,7 @@ export function createPlatformTypes(services: TypedParserServices, ast: Node): P
     describesAnotherLibraryType,
     prototypeChain,
   } = types;
+  const symbols = new Map<string, MemberKey>();
   const fileName = esTreeNodeToTSNodeMap.get(ast)?.getSourceFile().fileName;
 
   function askType(expression: Node): ts.Type | undefined {
@@ -329,7 +330,10 @@ export function createPlatformTypes(services: TypedParserServices, ast: Node): P
             checker.getTypeAtLocation(declaration.parent).getSymbol()?.getName() ===
               "SymbolConstructor",
         );
-      return isWellKnown ? { prop: `@@${symbol.getName()}`, escapedName } : undefined;
+      if (!isWellKnown) return;
+      const key = { prop: `@@${symbol.getName()}`, escapedName };
+      symbols.set(key.prop, key);
+      return key;
     },
     namesOf(branch, key) {
       const byOwner = membersNamed(key.prop);
@@ -395,7 +399,11 @@ export function createPlatformTypes(services: TypedParserServices, ast: Node): P
       );
     },
     isAttribute: types.isAttribute,
-    placementOf: types.placementOf,
+    placementOf(type, prop) {
+      if (!prop.startsWith("@@")) return types.placementOf(type, prop);
+      const key = symbols.get(prop);
+      return key && types.placementOfSymbol(type, key);
+    },
     instanceOf(constructor) {
       const prototype = constructor && propertyOf(constructor, "prototype");
       const declaration = prototype?.getDeclarations()?.[0];
