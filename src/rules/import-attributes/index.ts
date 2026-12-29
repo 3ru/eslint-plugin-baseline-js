@@ -1,4 +1,4 @@
-import type { Rule } from "eslint";
+import type { Rule, SourceCode } from "eslint";
 import type {
   ExportAllDeclaration,
   ExportNamedDeclaration,
@@ -12,6 +12,7 @@ import {
   finalObjectProperty,
   getConstantString,
   getStaticPropertyName,
+  spreadSource,
   unwrap,
 } from "../../util/ast";
 
@@ -27,12 +28,12 @@ interface Options {
 }
 
 /** The attributes written in a dynamic request, including those copied from another literal. */
-function* propertiesOf(object: ObjectExpression): Iterable<Property> {
+function* propertiesOf(object: ObjectExpression, sourceCode: SourceCode): Iterable<Property> {
   for (const entry of object.properties) {
     if (entry.type === "Property") yield entry;
     else {
-      const spread = unwrap(entry.argument);
-      if (spread.type === "ObjectExpression") yield* propertiesOf(spread);
+      const spread = spreadSource(entry.argument, sourceCode);
+      if (spread.type === "ObjectExpression") yield* propertiesOf(spread, sourceCode);
     }
   }
 }
@@ -99,7 +100,7 @@ const rule: Rule.RuleModule = {
         // A spread can change the type without removing the key. In that case report an
         // ordinary attribute at the last explicit type, just as for `type: variable`.
         const others = new Map<string | Property, Property>();
-        for (const entry of propertiesOf(attributes)) {
+        for (const entry of propertiesOf(attributes, sourceCode)) {
           const name = getStaticPropertyName(unwrap(entry.key), entry.computed, sourceCode);
           // A prototype setter in an object literal does not create an enumerable attribute.
           if (

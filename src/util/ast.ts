@@ -724,6 +724,56 @@ function isUndefined(value: Node): boolean {
   );
 }
 
+/** Nullish and other falsy values select different operands of ?? and ||. */
+function literalCondition(node: Node, sourceCode: SourceCode) {
+  if (node.type === "Literal") {
+    if ("regex" in node) return "truthy";
+    if (node.value === null) return "bigint" in node ? undefined : "nullish";
+    return node.value ? "truthy" : "falsy";
+  }
+  if (node.type === "ObjectExpression" || node.type === "ArrayExpression") return "truthy";
+  if (node.type === "UnaryExpression" && node.operator === "void") return "nullish";
+  if (
+    node.type === "Identifier" &&
+    node.name === "undefined" &&
+    !isShadowed(bindingOf(node, sourceCode))
+  )
+    return "nullish";
+  const text = literalString(node);
+  if (text !== null) return text ? "truthy" : "falsy";
+}
+
+/** Follow branches selected by the written value, never by an asserted type. */
+export function spreadSource(value: Node, sourceCode: SourceCode): Node {
+  let node = optionLiteral(value, sourceCode);
+  while (node.type === "ConditionalExpression" || node.type === "LogicalExpression") {
+    const left = optionLiteral(
+      node.type === "ConditionalExpression" ? node.test : node.left,
+      sourceCode,
+    );
+    let test = left;
+    let negated = false;
+    while (test.type === "UnaryExpression" && test.operator === "!") {
+      // Even an unknown boolean is never nullish.
+      if (node.type === "LogicalExpression" && node.operator === "??") return left;
+      negated = !negated;
+      test = optionLiteral(test.argument, sourceCode);
+    }
+    const result = literalCondition(test, sourceCode);
+    if (!result) break;
+    const truthy = (result === "truthy") !== negated;
+    if (node.type === "ConditionalExpression") {
+      node = optionLiteral(truthy ? node.consequent : node.alternate, sourceCode);
+    } else {
+      if (node.operator === "&&" && !truthy) return left;
+      if (node.operator === "||" && truthy) return left;
+      if (node.operator === "??" && result !== "nullish") return left;
+      node = optionLiteral(node.right, sourceCode);
+    }
+  }
+  return node;
+}
+
 /** A conditional spread can only obscure an earlier value if a branch could supply this key. */
 function spreadProperty(
   argument: Node,
@@ -731,19 +781,21 @@ function spreadProperty(
   exact: boolean,
   sourceCode: SourceCode,
 ): Property | null | undefined {
-  const source = unwrap(argument);
+  const source = spreadSource(argument, sourceCode);
   if (source.type === "ObjectExpression") return lastProperty(source, name, exact, sourceCode);
   if (!exact) return;
 
   const pending: Node[] = [source];
-  for (let next = pending.pop(); next; next = pending.pop()) {
-    const node = optionLiteral(next, sourceCode);
+  for (let node = pending.pop(); node; node = pending.pop()) {
     if (node.type === "ConditionalExpression") {
-      pending.push(node.consequent, node.alternate);
+      pending.push(
+        spreadSource(node.consequent, sourceCode),
+        spreadSource(node.alternate, sourceCode),
+      );
     } else if (node.type === "LogicalExpression") {
       // A short-circuiting && supplies a falsy value.
-      if (node.operator !== "&&") pending.push(node.left);
-      pending.push(node.right);
+      if (node.operator !== "&&") pending.push(spreadSource(node.left, sourceCode));
+      pending.push(spreadSource(node.right, sourceCode));
     } else if (node.type === "ObjectExpression") {
       if (lastProperty(node, name, true, sourceCode) !== undefined) return null;
     } else if (

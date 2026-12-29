@@ -164,6 +164,21 @@ describe("attributes on module requests", () => {
     "...undefined",
     "...void 0",
     "...empty",
+    "...(false && overrides)",
+    "...(empty && { type: 'json' })",
+    "...(empty ? overrides : {})",
+    "...(true || overrides)",
+    "...(0 ?? overrides)",
+    "...(0n && overrides)",
+    "...(!empty || overrides)",
+    "...(!!empty && overrides)",
+    "...(!flag ?? overrides)",
+    "...(`fixed` || overrides)",
+    "...([] || overrides)",
+    "...(/test/ || overrides)",
+    "...('' ?? overrides)",
+    "...(null && overrides)",
+    "...(flag ? (empty && overrides) : {})",
     "...[entry]",
     '..."abc"',
     "...(flag && { integrity: hash })",
@@ -179,12 +194,56 @@ describe("attributes on module requests", () => {
     }
   });
 
-  it("allows an option spread to shadow the global undefined", () => {
-    const code =
-      'function load(undefined) { import(path, { with: { type: "css", ...undefined } }); }';
+  it.each([
+    'true && { type: "json" }',
+    '!enabled || { type: "json" }',
+    '!!enabled ? { type: "json" } : {}',
+    'enabled ? { type: "json" } : overrides',
+    'false || { type: "json" }',
+    'null ?? { type: "json" }',
+    'undefined ?? { type: "json" }',
+    'void 0 ?? { type: "json" }',
+    'enabled && (false || { type: "json" })',
+  ])("uses only the reachable module type from %s", (spread) => {
+    const code = `const enabled = true; import(path, { with: { type: "css", ...(${spread}) } });`;
     for (const parser of [espree, typescript]) {
       expect(reportedText("css-modules", `${attribute}.type_css`, code, parser)).toEqual([]);
-      expect(reportedText("js-modules", attribute, code, parser)).toEqual(['type: "css"']);
+      expect(reportedText("json-modules", `${attribute}.type_json`, code, parser)).toEqual([
+        'type: "json"',
+      ]);
+      expect(reportedText("js-modules", attribute, code, parser)).toEqual([]);
+    }
+  });
+
+  it("selects ordinary attributes and ignores unreachable ones in import option spreads", () => {
+    const code = `const debug = false; import(path, { ...(debug ? overrides : { with: {
+      ...(true && { integrity: "required" }), ...(debug && { ignored: 1 })
+    } }) });`.replaceAll("\n", " ");
+    for (const parser of [espree, typescript]) {
+      expect(reportedText("js-modules", attribute, code, parser)).toEqual([
+        'integrity: "required"',
+      ]);
+    }
+  });
+
+  it.each([
+    "let disabled = false;",
+    "const { disabled } = settings;",
+    "const disabled = settings.enabled;",
+    "const disabled = unknown as false;",
+  ])("keeps the spread ambiguous for %s", (declaration) => {
+    const code = `${declaration} import(path, { with: { type: "css", ...(disabled && overrides) } });`;
+    expect(reportedText("css-modules", `${attribute}.type_css`, code, typescript)).toEqual([]);
+    expect(reportedText("js-modules", attribute, code, typescript)).toEqual(['type: "css"']);
+  });
+
+  it("allows an option spread to shadow the global undefined", () => {
+    for (const source of ["undefined", "undefined ?? {}", "undefined && overrides"]) {
+      const code = `function load(undefined) { import(path, { with: { type: "css", ...(${source}) } }); }`;
+      for (const parser of [espree, typescript]) {
+        expect(reportedText("css-modules", `${attribute}.type_css`, code, parser)).toEqual([]);
+        expect(reportedText("js-modules", attribute, code, parser)).toEqual(['type: "css"']);
+      }
     }
   });
 
