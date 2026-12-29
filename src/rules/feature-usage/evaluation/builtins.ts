@@ -1,4 +1,7 @@
 import type { Node } from "estree";
+import { getGlobalPath } from "../../../util/ast";
+import type { PlatformTypes } from "../platform-types";
+import type { SourceIndex } from "../source-index";
 import { copies } from "./copies";
 import { maxElements } from "./limits";
 import { listMethods } from "./lists";
@@ -20,6 +23,7 @@ import {
   argument,
   callEach,
   eachKey,
+  type Keys,
   keysIn,
   type Operation,
   present,
@@ -55,6 +59,29 @@ function writeDescriptor(machine: Machine, slot: Slot, at: Node, role: string): 
   return [descriptor];
 }
 
+/** A direct write can take an identifier whose type fixes the name at the call. */
+export function typedWriteName(
+  at: Node,
+  index: SourceIndex,
+  types: PlatformTypes,
+): string | undefined {
+  if (at.type !== "CallExpression") return;
+  // A spread, `call` or `bind` can put the key in a different position.
+  const [target, key] = at.arguments;
+  if (key?.type !== "Identifier" || target.type === "SpreadElement") return;
+  const path = getGlobalPath(at.callee, index.sourceCode)?.names.join(".");
+  if (!path || namedWrites.get(path) !== 1) return;
+  const names = types.literalKeys(key);
+  return names.length === 1 ? names[0] : undefined;
+}
+
+function writtenKeys(machine: Machine, at: Node, value: Value): Keys {
+  const keys = keysIn(value);
+  if (keys !== "any") return keys;
+  const name = typedWriteName(at, machine.index, machine.types);
+  return name === undefined ? keys : keysIn([name]);
+}
+
 function defineProperty(onFailure: "throw" | "ignore"): Operation {
   return (machine, invocation) => {
     const { model } = machine;
@@ -68,7 +95,7 @@ function defineProperty(onFailure: "throw" | "ignore"): Operation {
     };
     const define = (name: string) =>
       model.each(objects, (thing) => model.define(thing, name, descriptor, onFailure));
-    eachKey(machine, keysIn(key), define, defineAny);
+    eachKey(machine, writtenKeys(machine, invocation.at, key), define, defineAny);
     return onFailure === "throw" ? objects : [unseen];
   };
 }
@@ -523,7 +550,7 @@ export const builtins: ReadonlyMap<string, Operation> = new Map(
       model.each(present(target), (thing) =>
         eachKey(
           machine,
-          keysIn(key),
+          writtenKeys(machine, invocation.at, key),
           (name) => model.set(thing, name, value, invocation.at),
           () => model.setAny(thing, value),
         ),
@@ -536,7 +563,7 @@ export const builtins: ReadonlyMap<string, Operation> = new Map(
       model.each(present(target), (thing) =>
         eachKey(
           machine,
-          keysIn(key),
+          writtenKeys(machine, invocation.at, key),
           (name) => model.remove(thing, name, invocation.at),
           () => model.removeAny(thing),
         ),

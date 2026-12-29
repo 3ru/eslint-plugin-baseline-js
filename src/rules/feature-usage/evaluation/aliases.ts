@@ -5,7 +5,7 @@ import { canNameMember } from "../member-keys";
 import { entryOf, memoize } from "../memoize";
 import type { PlatformTypes } from "../platform-types";
 import { type Child, contains, isTarget, type SourceIndex, wrapped } from "../source-index";
-import { builtinMethods, builtins, namedWrites, openWrites } from "./builtins";
+import { builtinMethods, builtins, namedWrites, openWrites, typedWriteName } from "./builtins";
 import { type Flow, flows } from "./flows";
 import { addAll, type Call, find, Group, Groups, isBusy, type Send } from "./groups";
 import { maxNames, maxUses } from "./limits";
@@ -555,8 +555,7 @@ export class Aliases extends Groups {
       return;
     }
     const key = namedWrites.get(operation);
-    if (key !== undefined && call.arguments.length > key + 1)
-      this.joinNamed(call.arguments[key], call.arguments[key + 1], operation);
+    if (key !== undefined && call.arguments.length > key + 1) this.joinNamed(call, key, operation);
     for (const [index, argument] of call.arguments.entries()) {
       const given = this.valueOf(argument);
       find(given).isPassed = true;
@@ -619,8 +618,11 @@ export class Aliases extends Groups {
   }
 
   /** Gives the member that an argument names the value of the next argument, or of its descriptor. */
-  private joinNamed(key: Node, given: Node, operation: string): void {
-    const name = key.type === "Literal" ? String(key.value) : undefined;
+  private joinNamed(call: Call, position: number, operation: string): void {
+    const key = call.arguments[position];
+    const given = call.arguments[position + 1];
+    const name =
+      key.type === "Literal" ? String(key.value) : typedWriteName(call, this.index, this.types);
     if (name === undefined) return;
     const member = this.groupOf(name);
     if (operation === "Reflect.set") {
@@ -1143,7 +1145,10 @@ export class Aliases extends Groups {
     if (parent.type === "CallExpression" && namedWrites.has(this.operationOf(parent) ?? "")) {
       // A descriptor gives its functions and its value to the member that the call names.
       const name = parent.arguments[namedWrites.get(this.operationOf(parent) ?? "") ?? 0];
-      const isNamed = !!name && getStaticPropertyName(name, true, this.index.sourceCode) !== null;
+      const isNamed =
+        !!name &&
+        (getStaticPropertyName(name, true, this.index.sourceCode) !== null ||
+          typedWriteName(parent, this.index, this.types) !== undefined);
       if (!isNamed) find(group).isLeft = true;
       this.followCall(parent);
       return;

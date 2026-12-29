@@ -27,6 +27,13 @@ it("checks the names a key can have at the read", async () => {
     'function f<K extends "getOrInsert">(k: K) { m.getOrInsert = () => 0; return m[k]("id", 1); }',
     'function f<K extends "getOrInsert">(k: K) { m[k] = () => 0; return m[k]("id", 1); }',
     'declare const k: "getOrInsert"; m[k] = () => 0; m[k]("id", 1);',
+    'function f<K extends "getOrInsert">(k: K) { Reflect.set(m, k, () => 0); return m[k]("id", 1); }',
+    'function f<K extends "getOrInsert">(k: K) { Object.defineProperty(m, k, { value: () => 0 }); return m[k]("id", 1); }',
+    'function f(k: string) { if (k === "getOrInsert") { Reflect.defineProperty(m, k, { value: () => 0 }); return m[k]("id", 1); } }',
+    'function f(k: "getOrInsert") { Reflect.set(m, k, () => 0); Reflect.deleteProperty(m, k); return m[«k»]("id", 1); }',
+    'function f(k: "getOrInsert", other: string) { Reflect.set(m, other, () => 0); return m[«k»]("id", 1); }',
+    'function f(k: "getOrInsert", other: "getOrInsert" | "set") { Object.defineProperty(m, other, { value: () => 0 }); return m[«k»]("id", 1); }',
+    'function f(k: "getOrInsert", other: string) { Reflect.set(...[m, other] as const, k); return m[«k»]("id", 1); }',
     "const k = `union`; function f() { return s[«k»](s); }",
   ];
   const sources = cases.map((code) => `${setup}\n${withoutMarks(code)}`);
