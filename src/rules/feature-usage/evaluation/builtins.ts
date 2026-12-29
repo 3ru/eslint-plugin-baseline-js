@@ -303,13 +303,26 @@ const bindFunction: Operation = (machine, invocation) => {
   });
 };
 
-/** A private literal or a frozen handler can keep Reflect.construct as its only trap. */
-function forwardsConstruction({ index, region }: Machine, handler: Thing, at: Node): boolean {
+/** Only a private literal or a frozen handler without a custom prototype has a known set of traps. */
+function hasKnownTraps(handler: Thing, at: Node, index: SourceIndex): handler is AbstractObject {
   if (!(handler instanceof AbstractObject) || handler.prototype) return false;
   const { place, frozen } = handler;
-  const inline =
-    at.type === "NewExpression" && place?.type === "ObjectExpression" && at.arguments[1] === place;
-  if (!inline && !frozen?.holds.every(Boolean)) return false;
+  if (frozen?.holds.every(Boolean)) return true;
+  if (at.type !== "NewExpression" || place?.type !== "ObjectExpression") return false;
+  const input = at.arguments[1];
+  if (input === place) return true;
+  const alias = input?.type === "Identifier" ? index.variableOf(input) : undefined;
+  const definition = alias?.defs[0];
+  return (
+    definition?.type === "Variable" &&
+    definition.node.init === place &&
+    !!alias?.references.every((ref) => ref.init || ref.identifier === input)
+  );
+}
+
+/** A private literal or a frozen handler can keep Reflect.construct as its only trap. */
+function forwardsConstruction({ index, region }: Machine, handler: Thing, at: Node): boolean {
+  if (!hasKnownTraps(handler, at, index)) return false;
   // The region can omit a write to the global object or its static methods.
   if (
     index.hasChange("Reflect") ||
@@ -342,7 +355,14 @@ const createProxy: Operation = (machine, invocation) => {
     return [proxy];
   }
   const traps = new Set(names.items.flat());
-  if (!traps.size) return target;
+  const known = hasKnownTraps(holder, at, machine.index);
+  // A trap can assign another through `this`, or inherit one later from Object.prototype.
+  const forwards = (name: string) =>
+    known &&
+    !traps.has(name) &&
+    !machine.index.changesOf(name).some((site) => site.type !== "Property");
+  if (!traps.size && ["set", "defineProperty", "getOwnPropertyDescriptor"].every(forwards))
+    return target;
   const trap = (name: string, args: readonly Value[], site: Node): Value | undefined =>
     traps.has(name)
       ? callEach(
@@ -363,8 +383,9 @@ const createProxy: Operation = (machine, invocation) => {
   const origin: Origin = {
     type,
     trap,
+    mayTrapSet: !forwards("set"),
     definitionTarget:
-      traps.has("getOwnPropertyDescriptor") || traps.has("defineProperty") ? undefined : target,
+      forwards("getOwnPropertyDescriptor") && forwards("defineProperty") ? target : undefined,
     member: first instanceof AbstractObject && !isCall ? first.origin.member : undefined,
     binding: first instanceof AbstractObject && !isCall ? first.origin.binding : undefined,
     read: (key, receiver, site) => trap("get", [[machine.realm.keyValue(key)], receiver], site),

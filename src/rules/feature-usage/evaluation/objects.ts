@@ -90,6 +90,8 @@ export interface Origin {
   readonly read?: (key: string, receiver: Value, at: Node) => Value | undefined;
   /** What a proxy forwards an own descriptor lookup and definition to, if it traps neither. */
   readonly definitionTarget?: Value;
+  /** A proxy can intercept a set before an own descriptor lookup, even on the prototype chain. */
+  readonly mayTrapSet?: boolean;
   /** Runs a trap of a proxy. Returns nothing if the proxy has no such trap. */
   readonly trap?: (name: string, args: readonly Value[], at: Node) => Value | undefined;
   readonly invoke?: (self: Value, args: Arguments, at: Node) => Value;
@@ -330,15 +332,17 @@ export function createObjectModel(state: State, realm: Realm, identities: Identi
     object: AbstractObject,
     key: string,
     below: readonly AbstractObject[] = [],
+    forSet = false,
   ): readonly Found[] {
     if (below.includes(object)) return [];
     state.spend(1);
+    if (forSet && object.origin.mayTrapSet) return [{ describedBy: object }];
     const slots = slotOf(object, key).holds;
     return union(
       slots.map((slot): readonly Found[] => {
-        if (slot === "absent") return inherited(object, key, below);
+        if (slot === "absent") return inherited(object, key, below, forSet);
         if (slot === "skipped") {
-          const found = inherited(object, key, below);
+          const found = inherited(object, key, below, forSet);
           if (found.every((end) => end === "absent")) return ["skipped"];
           return found.map((end) =>
             typeof end === "object" && "describedBy" in end ? { ...end, isKept: true } : end,
@@ -356,11 +360,12 @@ export function createObjectModel(state: State, realm: Realm, identities: Identi
     object: AbstractObject,
     key: string,
     below: readonly AbstractObject[] = [],
+    forSet = false,
   ): readonly Found[] {
     if (object.oneOf)
       return union(
         object.oneOf.holds.map((one) =>
-          one instanceof AbstractObject ? find(one, key, [...below, object]) : [],
+          one instanceof AbstractObject ? find(one, key, [...below, object], forSet) : [],
         ),
       );
     const end: Found = object.origin.type ? { describedBy: object } : "absent";
@@ -371,7 +376,9 @@ export function createObjectModel(state: State, realm: Realm, identities: Identi
     const found = prototypes.map((prototype): readonly Found[] => {
       if (prototype === unseen) return [{ describedBy: object }];
       if (!(prototype instanceof AbstractObject)) return [end];
-      return find(prototype, key, [...below, object]).map((up) => (up === "absent" ? end : up));
+      return find(prototype, key, [...below, object], forSet).map((up) =>
+        up === "absent" ? end : up,
+      );
     });
     const isShadowed = !object.origin.type || !realm.isAmbiguous(key);
     return union(isShadowed ? found : [...found, [{ describedBy: object, isChanged: true }]]);
@@ -461,12 +468,11 @@ export function createObjectModel(state: State, realm: Realm, identities: Identi
     receiver?: Value,
   ): boolean {
     let runsPlatform = !(target instanceof AbstractObject);
-    if (trapOf(target)?.("set", [[realm.keyValue(key)], value, receiver ?? [target]], at))
-      return false;
     if (receiver && (receiver.length !== 1 || receiver[0] !== target)) {
       if (target instanceof AbstractObject) setWithReceiver(target, key, value, at, receiver);
       return false;
     }
+    if (trapOf(target)?.("set", [[realm.keyValue(key)], value, [target]], at)) return false;
     changeProperty(target, key, (object) => {
       const isSetter = setOn(object, key, value, at, onFailure);
       if (object === target) runsPlatform ||= isSetter;
@@ -492,10 +498,14 @@ export function createObjectModel(state: State, realm: Realm, identities: Identi
         if (forwarded) each(forwarded, put);
         else put(object);
       });
-    each(find(target, key), (found) => {
+    each(find(target, key, [], true), (found) => {
       if (typeof found === "string") return store();
       if ("describedBy" in found) {
         const holder = found.describedBy;
+        if (holder.origin.mayTrapSet) {
+          holder.origin.trap?.("set", [[realm.keyValue(key)], value, receiver], at);
+          return;
+        }
         if (realm.effectOfWrite(holder, key, at).effect !== "replaces") return;
         if (holder.frozen?.holds.includes(true) && realm.canDelete(holder, key)) return;
         // The prototype can inherit a writable method without owning it.

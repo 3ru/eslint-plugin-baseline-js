@@ -181,6 +181,13 @@ describe("RequestInit options", () => {
       "Object.freeze(window); Reflect.set({}, 'fetch', mock, window);",
       "Object.defineProperty(window, 'fetch', { writable: false }); Reflect.set({}, 'fetch', mock, window);",
       "const p = new Proxy(window, { set: Reflect.set }); Reflect.set(p, 'fetch', mock, {});",
+      "const p = new Proxy({}, { set() { return true; } }); Reflect.set(Object.create(p), 'fetch', mock, window);",
+      "const p = new Proxy({}, { set() { return true; } }); Reflect.set(new Proxy(p, { get: Reflect.get }), 'fetch', mock, window);",
+      "const h = {}; const p = new Proxy(window, h); h.defineProperty = () => false; Reflect.set({}, 'fetch', mock, p);",
+      "const p = new Proxy(window, { get() { this.defineProperty = () => false; } }); p.x; Reflect.set({}, 'fetch', mock, p);",
+      "Object.prototype.set = () => true; const p = new Proxy({}, {}); Reflect.set(p, 'fetch', mock, window);",
+      "const h = Object.create({ defineProperty() { return false; } }); Reflect.set({}, 'fetch', mock, new Proxy(window, h));",
+      "const h = {}; const p = new Proxy({}, h); h.set = () => true; Reflect.set(p, 'fetch', mock, window);",
     ])
       expect(await check(setup), setup).toEqual(native);
     for (const setup of [
@@ -188,6 +195,9 @@ describe("RequestInit options", () => {
       "Reflect.set({}, 'fet' + 'ch', mock, window);",
       "const p = Object.create({ set fetch(v) { this.fetch = v; } }); Reflect.set(p, 'fetch', mock, window);",
       "const p = new Proxy({}, { set: Reflect.set }); Reflect.set(p, 'fetch', mock, window);",
+      "const p = new Proxy({}, { set: Reflect.set }); Reflect.set(Object.create(p), 'fetch', mock, window);",
+      "const h = Object.freeze({ get: Reflect.get }); Reflect.set({}, 'fetch', mock, new Proxy(window, h));",
+      "const h = {}; const p = new Proxy(window, h); Reflect.set(p, 'fetch', mock);",
       "const p = new Proxy(window, { set() { return true; } }); Reflect.set({}, 'fetch', mock, p);",
     ])
       expect(await check(setup), setup).toEqual([]);
