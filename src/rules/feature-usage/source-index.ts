@@ -6,6 +6,7 @@ import {
   getConstantString,
   getGlobalPath,
   getStaticPropertyName,
+  getValueSource,
   isTypeSyntax,
   unwrap,
   usesGlobal,
@@ -232,32 +233,37 @@ export function createSourceIndex(sourceCode: SourceCode): SourceIndex {
       const expression = node.type === "TemplateElement" ? node.parent : node;
       const { parent } = expression;
       if (parent.type === "BinaryExpression" && parent.operator === "+") continue;
-      const name = assembledName(expression, 0);
+      const name = assembledName(expression);
       if (name !== null) names.add(name);
     }
     return names;
   });
 
-  function assembledName(expression: Node, depth: number): string | null {
-    if (depth >= maxSources) return null;
-    const value = unwrap(expression);
-    if (value.type === "BinaryExpression" && value.operator === "+") {
-      const left = assembledName(value.left, depth + 1);
-      if (left === null) return null;
-      const right = assembledName(value.right, depth + 1);
-      return right === null ? null : left + right;
-    }
-    if (value.type === "TemplateLiteral") {
-      let text = value.quasis[0].value.cooked;
-      for (const [index, part] of value.expressions.entries()) {
-        const next = assembledName(part, depth + 1);
-        const suffix = value.quasis[index + 1].value.cooked;
-        if (text == null || next === null || suffix == null) return null;
-        text += next + suffix;
+  function assembledName(expression: Node): string | null {
+    // Count both branches. An initializer can use its predecessor twice or refer to itself.
+    let remaining = maxSources;
+    function partOf(node: Node): string | null {
+      if (remaining-- <= 0) return null;
+      const value = getValueSource(node, sourceCode);
+      if (value.type === "BinaryExpression" && value.operator === "+") {
+        const left = partOf(value.left);
+        if (left === null) return null;
+        const right = partOf(value.right);
+        return right === null ? null : left + right;
       }
-      return text ?? null;
+      if (value.type === "TemplateLiteral") {
+        let text = value.quasis[0].value.cooked;
+        for (const [index, part] of value.expressions.entries()) {
+          const next = partOf(part);
+          const suffix = value.quasis[index + 1].value.cooked;
+          if (text == null || next === null || suffix == null) return null;
+          text += next + suffix;
+        }
+        return text ?? null;
+      }
+      return getConstantString(value, sourceCode);
     }
-    return getConstantString(value, sourceCode);
+    return partOf(expression);
   }
 
   /** The nodes that spell a name at a position: a member or a property instead of its key. */

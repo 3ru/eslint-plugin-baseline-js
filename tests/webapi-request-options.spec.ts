@@ -61,6 +61,17 @@ describe("RequestInit options", () => {
   it.each([
     ["window['fet' + 'ch'] = shim;", "fetch", "api.fetch"],
     ["const start = 'fe'; Reflect.set(window, start + 't' + 'ch', shim);", "fetch", "api.fetch"],
+    ["const start = 'f' + 'e'; window[start + 'tch'] = shim;", "fetch", "api.fetch"],
+    [
+      `const start = 'fe'; const alias = start; window[\`\${alias}tch\`] = shim;`,
+      "fetch",
+      "api.fetch",
+    ],
+    [
+      "const start = 'fe'; function mockFetch() { window[start + 'tch'] = shim; } mockFetch();",
+      "fetch",
+      "api.fetch",
+    ],
     [
       "const key = 'fe' + 'tch'; Object.defineProperty(window, key, { value: shim });",
       "fetch",
@@ -85,6 +96,16 @@ describe("RequestInit options", () => {
       expect(await checks(`if (mock) { ${setup} } ${use}`)).toEqual(native);
     },
   );
+
+  it("keeps the native check when a key changes or its definition is recursive", async () => {
+    const use = "fetch('/', { priority: 'high' });";
+    const native = await lint(use);
+    expect(native).toHaveLength(1);
+    expect(await lint(`let part = 'fe'; part = 'ma'; window[part + 'tch'] = shim; ${use}`)).toEqual(
+      native,
+    );
+    expect(await lint(`function unused() { const key = key + 'ch'; } ${use}`)).toEqual(native);
+  });
 
   it.each(cases)("checks %s by the exact status of %s", async (id, key, call, property, label) => {
     const code = `${call}("/", { ${property} });`;
