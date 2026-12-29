@@ -64,7 +64,11 @@ export function createPlatformReceivers(
       if (!path || (isBare && path.names.length > 1)) return false;
       const holder = isBare ? { ...path, names: [] } : path;
       if (!globals.includes(listedName(holder, sourceCode))) return false;
-      if (members.isReplaced([...readsOfGlobal(path), reference], kind === "awaitedMember"))
+      if (
+        members.isReplaced([...readsOfGlobal(path), reference], {
+          checkMethod: kind === "awaitedMember",
+        })
+      )
         return false;
       return !isPlatformGlobal || isPlatformGlobal(path);
     },

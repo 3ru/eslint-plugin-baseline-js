@@ -21,7 +21,7 @@ export interface DescriptorMatch extends Match {
   readonly isOneOfSeveral?: boolean;
 }
 
-export const ERROR_CAUSE_CONSTRUCTORS: ReadonlySet<string> = new Set([
+const ordinaryErrors: ReadonlySet<string> = new Set([
   "Error",
   "EvalError",
   "RangeError",
@@ -29,8 +29,16 @@ export const ERROR_CAUSE_CONSTRUCTORS: ReadonlySet<string> = new Set([
   "SyntaxError",
   "TypeError",
   "URIError",
+]);
+export const ERROR_CAUSE_CONSTRUCTORS: ReadonlySet<string> = new Set([
+  ...ordinaryErrors,
   "AggregateError",
 ]);
+
+/** A different native error can still read the same options. AggregateError takes them third. */
+export function errorsWithSameOptions({ names }: GlobalPath) {
+  return names.length === 1 && ordinaryErrors.has(names[0]) ? ordinaryErrors : undefined;
+}
 
 /** A nested class's extends clause and computed keys still run in the outer constructor. */
 export function superclassOf(sourceCode: SourceCode, reference: Node, delegated = false) {

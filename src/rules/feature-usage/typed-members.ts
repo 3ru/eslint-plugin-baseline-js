@@ -13,7 +13,7 @@ import {
 import type { TypedParserServices } from "../../util/typed-parser-services";
 import type { DescriptorIndex } from "./builder";
 import { getPatternSource } from "./detectors/safe-core";
-import { createInquiry } from "./evaluation/inquiry";
+import { createInquiry, type ReplacementCheck } from "./evaluation/inquiry";
 import { createPlatformTypes, noTypes, type PlatformTypes } from "./platform-types";
 import type { MemberKey } from "./program-types";
 import { createSourceIndex, type SourceIndex } from "./source-index";
@@ -73,8 +73,8 @@ export interface MemberResolver {
   declares(expression: Node, prop: string): boolean;
   /** The nearest interface of the library for each type of an expression, and of a list's items. */
   nearestInterfaces(expression: Node): readonly string[];
-  /** For method options, check the actual receiver even if a write computes the method name. */
-  isReplaced(reads: readonly Node[], checkMethod?: boolean): boolean;
+  /** Whether a write replaced the platform value that the check needs. */
+  isReplaced(reads: readonly Node[], check?: ReplacementCheck): boolean;
   spreadLength(spread: SpreadElement): number | undefined;
   /** The names in the file, for other questions about it. */
   readonly index: SourceIndex;
@@ -237,13 +237,13 @@ export function createMemberResolver(
       receiverBranches(expression)
         .flatMap((type) => [type, ...types.branches(type.getNumberIndexType())])
         .flatMap((type) => types.interfacesOf(type).slice(0, 1)),
-    isReplaced: (reads, checkMethod) =>
+    isReplaced: (reads, check) =>
       inquiry.isReplaced(
         reads.flatMap((site) => {
           const name = getReadName(site, sourceCode);
           return name === null ? [] : [{ site, object: objectOf(site), name, types: [] }];
         }),
-        checkMethod,
+        check,
       ),
     spreadLength: (spread) => inquiry.spreadLength(spread),
     index,

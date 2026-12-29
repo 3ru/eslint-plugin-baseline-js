@@ -19,6 +19,8 @@ export interface Reads {
    * because only data tells which of them are the platform's.
    */
   readonly platform: Set<string | true>;
+  /** Built-in globals that a visible write installed under another global name. */
+  assignedGlobals?: Set<string>;
   /** Some read reaches an object that nothing identifies. */
   unknown: boolean;
   readonly members: Set<PlatformMember>;
@@ -193,6 +195,16 @@ export class Members {
     else if (isMember || identity.mayBeMember(value, key)) record.described = true;
     if (record.described || record.members.size) record.platform.add(true);
     if (isMember) return;
+    // A bound function may have extra arguments. Only the built-in itself keeps its signature.
+    if (
+      holder === realm.globalObject &&
+      member?.isGlobal &&
+      value instanceof AbstractObject &&
+      value.origin.builtin === member.prop
+    ) {
+      record.assignedGlobals ??= new Set();
+      record.assignedGlobals.add(member.prop);
+    }
     record.program = true;
     if (suppliedBy) record.suppliedBy.add(suppliedBy);
   }

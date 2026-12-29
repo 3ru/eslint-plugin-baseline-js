@@ -36,6 +36,13 @@ export interface Answer {
   readonly hasProgramMember: boolean;
 }
 
+export interface ReplacementCheck {
+  /** Check the receiver even when a write computes the method name. */
+  readonly checkMethod?: boolean;
+  /** Other built-ins whose calls use the same feature at the same argument position. */
+  readonly equivalentGlobals?: ReadonlySet<string>;
+}
+
 /** Decides what a place reads. It runs the part of the file that can change the declared answer. */
 export interface Inquiry {
   /** Whether some statement can give an object another member under the name, also by a copy. */
@@ -45,7 +52,7 @@ export interface Inquiry {
    * Whether the last of some reads finds what the program supplied. Each read has the object of the
    * next one, and an object of the program can have the platform's member too.
    */
-  isReplaced(path: readonly Question[], checkMethod?: boolean): boolean;
+  isReplaced(path: readonly Question[], check?: ReplacementCheck): boolean;
   /** How many values a spread gives, if every run agrees. */
   spreadLength(spread: SpreadElement): number | undefined;
 }
@@ -322,16 +329,20 @@ export function createInquiry(
     };
   }
 
-  function isReplaced(path: readonly Question[], checkMethod: boolean): boolean {
+  function isReplaced(path: readonly Question[], check?: ReplacementCheck): boolean {
     const last = path[path.length - 1];
     for (const question of path) {
       // A computed write can build the method name out of several strings.
-      if (!(checkMethod && question === last) && !index.hasChange(question.name)) continue;
+      if (!(check?.checkMethod && question === last) && !index.hasChange(question.name)) continue;
       const evaluation = evaluationFor(decidingGroups(question), question, last.name);
       const isPlatform = ({ platform }: Reads) =>
         platform.has(true) || path.some(({ name }) => platform.has(name));
       const found = evaluation.readsAt(last.site);
       if (found && isPlatform(found)) return false;
+      if (check?.equivalentGlobals && found?.assignedGlobals) {
+        for (const name of found.assignedGlobals)
+          if (check.equivalentGlobals.has(name)) return false;
+      }
       // What an unknown object has depends on whose object it is.
       const isUnknown = !found || found.unknown || found.platform.size > 0;
       const decisive = isUnknown ? evaluation.readsAt(question.site) : found;
@@ -360,7 +371,7 @@ export function createInquiry(
       guarded(() => answer(question), undefined) ?? {
         ...{ types: question.types, hasPlatformMember: true, hasProgramMember: false },
       },
-    isReplaced: (path, checkMethod = false) => guarded(() => isReplaced(path, checkMethod), false),
+    isReplaced: (path, check) => guarded(() => isReplaced(path, check), false),
     spreadLength: (spread) =>
       guarded(() => {
         const group = aliases.groupAt(spread.argument);

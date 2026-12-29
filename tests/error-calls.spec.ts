@@ -118,6 +118,35 @@ describe("[error-cause] error constructors", () => {
       ]);
   });
 
+  it.each([false, { ...safe, useTypes: "off" }, { ...safe, useTypes: "auto" }])(
+    "keeps the cause position of a different native error with includeJsBuiltins=%j",
+    async (includeJsBuiltins) => {
+      const config = { includeJsBuiltins };
+      const report = yearPolicyMessage(feature, available);
+      const swapped = `window.Error = TypeError;
+        class Fail extends Error { constructor() { super(${args}); } }
+        const E = Error; self.Error = shim;
+        new E(${args}); E(${args}); new Error(${args});`;
+      expect(await lint(swapped, config)).toEqual(
+        includeJsBuiltins ? [report, message("Error", "new "), message("Error")] : [report, report],
+      );
+      const saved = `const native = RangeError; self.RangeError = shim;
+        Reflect.set(globalThis, "SyntaxError", native); new SyntaxError(${args});`;
+      expect(await lint(saved, config)).toEqual([
+        includeJsBuiltins ? message("SyntaxError", "new ") : report,
+      ]);
+      for (const code of [
+        `window.Error = AggregateError; new Error(${args});`,
+        `window.AggregateError = Error; new AggregateError([], ${args});`,
+        `window.Error = SuppressedError; new Error(${args});`,
+        `const TypeError = class {}; window.Error = TypeError; new Error(${args});`,
+        `self.TypeError = shim; window.Error = TypeError; new Error(${args});`,
+        `window.Error = TypeError.bind(null, "prefix"); new Error(${args});`,
+      ])
+        expect(await lint(code, config), code).toEqual([]);
+    },
+  );
+
   it.each([false, safe])(
     "reports each delegated construction once with includeJsBuiltins=%j",
     async (includeJsBuiltins) => {

@@ -46,6 +46,7 @@ import {
 import {
   type DescriptorMatch,
   ERROR_CAUSE_CONSTRUCTORS,
+  errorsWithSameOptions,
   getPatternSource,
   type Match,
   matchGlobalReference,
@@ -371,8 +372,12 @@ export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Ru
   }
 
   function report({ path, ...match }: DescriptorMatch) {
-    if (path && resolver.isReplaced(path.reads, match.descriptor.kind === "callMemberWithArgs"))
-      return;
+    if (path) {
+      const checkMethod = match.descriptor.kind === "callMemberWithArgs";
+      const equivalentGlobals =
+        match.descriptor.featureId === "error-cause" ? errorsWithSameOptions(path) : undefined;
+      if (resolver.isReplaced(path.reads, { checkMethod, equivalentGlobals })) return;
+    }
     // The rule for `Temporal` reports where the code reads it, if nothing can replace it.
     if (path?.names[0] === "Temporal" && !isSpelledOut(path)) return;
     if (isCalledLater(match)) return;

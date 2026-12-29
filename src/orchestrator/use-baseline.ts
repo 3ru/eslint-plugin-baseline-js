@@ -4,6 +4,7 @@ import type { Delegate } from "../baseline/mapping/types";
 import { RULE_SCHEMA } from "../config";
 import { buildListeners } from "../rules/feature-usage/builder";
 import {
+  errorsWithSameOptions,
   matchGlobalReference,
   matchPatternProperty,
   receiverOf,
@@ -197,7 +198,10 @@ const rule: Rule.RuleModule = {
         reference.type === "Super" ? superclassOf(sourceCode, reference, true) : reference;
       if (!callee) return true;
       const path = getGlobalPath(getValueSource(callee, sourceCode), sourceCode);
-      return path && resolver().isReplaced(path.reads);
+      return (
+        path &&
+        resolver().isReplaced(path.reads, { equivalentGlobals: errorsWithSameOptions(path) })
+      );
     }
 
     function reportDelegates() {
