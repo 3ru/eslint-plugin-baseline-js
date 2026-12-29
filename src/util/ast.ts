@@ -724,6 +724,46 @@ function isUndefined(value: Node): boolean {
   );
 }
 
+/** A conditional spread can only obscure an earlier value if a branch could supply this key. */
+function spreadProperty(
+  argument: Node,
+  name: string,
+  exact: boolean,
+  sourceCode: SourceCode,
+): Property | null | undefined {
+  const source = unwrap(argument);
+  if (source.type === "ObjectExpression") return lastProperty(source, name, exact, sourceCode);
+  if (!exact) return;
+
+  const pending: Node[] = [source];
+  for (let next = pending.pop(); next; next = pending.pop()) {
+    const node = optionLiteral(next, sourceCode);
+    if (node.type === "ConditionalExpression") {
+      pending.push(node.consequent, node.alternate);
+    } else if (node.type === "LogicalExpression") {
+      // A short-circuiting && supplies a falsy value.
+      if (node.operator !== "&&") pending.push(node.left);
+      pending.push(node.right);
+    } else if (node.type === "ObjectExpression") {
+      if (lastProperty(node, name, true, sourceCode) !== undefined) return null;
+    } else if (
+      node.type === "ArrayExpression" ||
+      node.type === "Literal" ||
+      node.type === "TemplateLiteral" ||
+      node.type === "UnaryExpression"
+    ) {
+      // Of these, only strings and arrays can contribute enumerable keys, all of them indices.
+      if (/^\d+$/.test(name)) return null;
+    } else if (
+      node.type !== "Identifier" ||
+      node.name !== "undefined" ||
+      isShadowed(bindingOf(node, sourceCode))
+    ) {
+      return null;
+    }
+  }
+}
+
 /**
  * The last property that supplies a key. An unknown spread or computed name can change an exact
  * value (null), while a literal with no such property (undefined) leaves the earlier value alone.
@@ -738,14 +778,17 @@ function lastProperty(
   for (let index = object.properties.length - 1; index >= 0; index--) {
     const property = object.properties[index];
     if (property.type === "SpreadElement") {
-      const source = unwrap(property.argument);
-      const copied =
-        source.type === "ObjectExpression" ? lastProperty(source, name, exact, sourceCode) : null;
+      const copied = spreadProperty(property.argument, name, exact, sourceCode);
       if (copied || (exact && copied === null)) return setter ?? copied;
       continue;
     }
     const key = getStaticPropertyName(unwrap(property.key), property.computed, sourceCode);
-    if (exact && key === null && property.computed && unwrap(property.key).type !== "Literal")
+    if (
+      exact &&
+      key === null &&
+      property.computed &&
+      optionLiteral(property.key, sourceCode).type !== "Literal"
+    )
       return null;
     if (key !== name) continue;
     // Defining a setter keeps an earlier getter, but replaces a data property.

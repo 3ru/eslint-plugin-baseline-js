@@ -133,6 +133,14 @@ describe("attributes on module requests", () => {
     ['with: { type: "css" }, ...{ with: { ["type"]: `json` } }', '["type"]: `json`'],
     ['...options, with: { type: "css", ...extra, ...{ [key]: "json" } }', '[key]: "json"'],
     ['with: { type: "json", ...{ integrity: "a" } }', 'type: "json"', ['integrity: "a"']],
+    ['with: { type: "json", ...null }, ...[]', 'type: "json"'],
+    ['with: { type: "json", ...{ __proto__: null } }', 'type: "json"'],
+    ['with: { type: "json", __proto__: null }', 'type: "json"'],
+    ['with: { ...{ __proto__: { type: "json" } } }', null],
+    ['with: { ...{ ["__proto__"]: "x" } }', null, ['["__proto__"]: "x"']],
+    ["with: { __proto__ }", null, ["__proto__"]],
+    ["with: { __proto__() {} }", null, ["__proto__() {}"]],
+    ["with: { get __proto__() {} }", null, ["get __proto__() {}"]],
     ['with: { type: "css" }, ...options', null],
     ['with: { type: "css", ...extra }', null, ['type: "css"']],
     ["with: { type: kind, ...extra }", null, ["type: kind"]],
@@ -148,6 +156,35 @@ describe("attributes on module requests", () => {
         expected ? [expected] : [],
       );
       expect(reportedText("js-modules", attribute, code, parser)).toEqual(others);
+    }
+  });
+
+  it.each([
+    "...false",
+    "...undefined",
+    "...void 0",
+    "...empty",
+    "...[entry]",
+    '..."abc"',
+    "...(flag && { integrity: hash })",
+    "...(flag ? { integrity: hash } : {})",
+    "...(flag ? { ...{ other: 1 } } : null)",
+    "[empty]: value",
+  ])("keeps the CSS type when %s cannot set it", (extra) => {
+    const code = `const empty = false; import(path, { with: { type: "css", ${extra} } });`;
+    for (const parser of [espree, typescript]) {
+      expect(reportedText("css-modules", `${attribute}.type_css`, code, parser)).toEqual([
+        'type: "css"',
+      ]);
+    }
+  });
+
+  it("allows an option spread to shadow the global undefined", () => {
+    const code =
+      'function load(undefined) { import(path, { with: { type: "css", ...undefined } }); }';
+    for (const parser of [espree, typescript]) {
+      expect(reportedText("css-modules", `${attribute}.type_css`, code, parser)).toEqual([]);
+      expect(reportedText("js-modules", attribute, code, parser)).toEqual(['type: "css"']);
     }
   });
 

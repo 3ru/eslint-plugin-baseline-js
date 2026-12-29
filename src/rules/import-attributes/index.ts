@@ -101,6 +101,15 @@ const rule: Rule.RuleModule = {
         const others = new Map<string | Property, Property>();
         for (const entry of propertiesOf(attributes)) {
           const name = getStaticPropertyName(unwrap(entry.key), entry.computed, sourceCode);
+          // A prototype setter in an object literal does not create an enumerable attribute.
+          if (
+            name === "__proto__" &&
+            !entry.computed &&
+            !entry.shorthand &&
+            !entry.method &&
+            entry.kind === "init"
+          )
+            continue;
           if (!exactType || name !== "type") others.set(name ?? entry, entry);
         }
         for (const entry of others.values()) checkAttribute(entry, null);
