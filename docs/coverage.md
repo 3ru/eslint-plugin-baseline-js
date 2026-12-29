@@ -78,10 +78,10 @@
 ## Web APIs (api.*)
 
 - total: `560`
-- excluded (out-of-scope): `23`
-- included (in-scope): `537`
-- mapped: `528`
-- coverage: `98.3%`
+- excluded (out-of-scope): `22`
+- included (in-scope): `538`
+- mapped: `537`
+- coverage: `99.8%`
 
 | Feature ID | Name | Baseline | Year | Mapped | Patterns | Descriptors | Memo |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -157,14 +157,14 @@
 | clipboard-events | ` Clipboard events ` | widely | 2017 | ✅ | ` safe `, ` typed ` | 26 | - |
 | clipboard-supports | ` ClipboardItem.supports() ` | newly | 2025 | ✅ | ` safe ` | 1 | - |
 | clipboard-svg | ` SVG clipboard items ` | limited | - | ✅ | ` safe ` | 1 | Explicit `image/svg+xml` keys in `new ClipboardItem()` |
-| clipboard-unsanitized-formats | ` Read unsanitized clipboard data ` | limited | - | ❌ | - | - | Permissioned/unsanitized data — not static-detectable |
+| clipboard-unsanitized-formats | ` Read unsanitized clipboard data ` | limited | - | ✅ | ` safe ` | 1 | Explicit `text/html` requests in `Clipboard.read()` |
 | clipboardchange | ` clipboardchange ` | limited | - | ✅ | ` safe `, ` typed ` | 3 | - |
 | closewatcher | ` CloseWatcher ` | limited | - | ✅ | ` safe `, ` typed ` | 8 | - |
 | composed-ranges | ` Selection composed ranges ` | newly | 2025 | ✅ | ` typed ` | 1 | - |
 | composition-events | ` Composition events ` | widely | 2017 | ✅ | ` safe `, ` typed ` | 5 | - |
 | compression-streams | ` Compression streams ` | widely | 2023 | ✅ | ` safe `, ` typed ` | 6 | - |
 | compute-pressure | ` CPU compute pressure ` | limited | - | ✅ | ` safe `, ` typed ` | 10 | - |
-| connection-allowlists | ` Connection allowlists ` | limited | - | ❌ | - | - | - |
+| connection-allowlists | ` Connection allowlists ` | limited | - | ✅ | ` safe ` | 1 | - |
 | console | ` Console ` | widely | 2015 | ✅ | ` safe ` | 19 | - |
 | constraint-validation | ` Constraint validation API ` | widely | 2018 | ✅ | ` typed ` | 55 | - |
 | constructed-stylesheets | ` Constructed stylesheets ` | widely | 2023 | ✅ | ` safe `, ` typed ` | 5 | - |
@@ -178,7 +178,7 @@
 | controls-list | ` controlslist ` | limited | - | ✅ | ` typed ` | 1 | - |
 | cookie-enabled | ` cookieEnabled ` | newly | 2024 | ✅ | ` safe ` | 1 | - |
 | cookie-store | ` Cookie store ` | limited | - | ✅ | ` safe `, ` typed ` | 20 | - |
-| cookie-store-get-metadata | ` cookieStore.get() metadata ` | limited | - | ❌ | - | - | - |
+| cookie-store-get-metadata | ` cookieStore.get() metadata ` | limited | - | ✅ | ` typed ` | 5 | - |
 | cookies | ` Cookies ` | widely | 2015 | ✅ | ` typed ` | 1 | - |
 | counter-style | ` @counter-style ` | widely | 2023 | ✅ | ` typed ` | 11 | - |
 | createimagebitmap | ` createImageBitmap ` | widely | 2023 | ✅ | ` safe `, ` typed ` | 4 | - |
@@ -458,13 +458,13 @@
 | related-website-sets | ` Related website sets ` | limited | - | ✅ | ` typed ` | 1 | - |
 | remote-playback | ` Remote playback ` | limited | - | ✅ | ` typed ` | 12 | - |
 | reporting | ` Reporting API ` | newly | 2026 | ✅ | ` safe `, ` typed ` | 4 | - |
-| reporting-coep-violations | ` COEP violation reports ` | limited | - | ❌ | - | - | - |
+| reporting-coep-violations | ` COEP violation reports ` | limited | - | ✅ | ` safe ` | 1 | - |
 | reporting-crashes-storage | ` Crash report storage ` | limited | - | ✅ | ` safe `, ` typed ` | 4 | - |
-| reporting-csp-violations | ` CSP violation reports ` | newly | 2026 | ❌ | - | - | - |
-| reporting-deprecation | ` Deprecation reports ` | limited | - | ❌ | - | - | - |
-| reporting-integrity-violations | ` Integrity violation reports ` | limited | - | ❌ | - | - | - |
-| reporting-interventions | ` Intervention reports ` | limited | - | ✅ | ` typed ` | 6 | - |
-| reporting-permissions-policy-violations | ` Permissions policy violation reporting ` | limited | - | ❌ | - | - | - |
+| reporting-csp-violations | ` CSP violation reports ` | newly | 2026 | ✅ | ` safe ` | 1 | - |
+| reporting-deprecation | ` Deprecation reports ` | limited | - | ✅ | ` safe ` | 1 | - |
+| reporting-integrity-violations | ` Integrity violation reports ` | limited | - | ✅ | ` safe ` | 1 | - |
+| reporting-interventions | ` Intervention reports ` | limited | - | ✅ | ` safe `, ` typed ` | 7 | - |
+| reporting-permissions-policy-violations | ` Permissions policy violation reporting ` | limited | - | ✅ | ` safe ` | 1 | - |
 | request-animation-frame | ` requestAnimationFrame() ` | widely | 2015 | ✅ | ` safe ` | 4 | - |
 | request-animation-frame-workers | ` requestAnimationFrame() in workers ` | widely | 2023 | ✅ | ` typed ` | 2 | - |
 | request-video-frame-callback | ` requestVideoFrameCallback() ` | newly | 2024 | ✅ | ` typed ` | 2 | - |
@@ -488,7 +488,7 @@
 | scroll-elements | ` Scroll methods on elements ` | widely | 2020 | ✅ | ` safe `, ` typed ` | 24 | - |
 | scroll-into-view | ` scrollIntoView() ` | widely | 2020 | ✅ | ` typed ` | 1 | - |
 | scroll-into-view-container | ` scrollIntoView() container ` | limited | - | ✅ | ` typed ` | 1 | - |
-| scroll-promises | ` Scroll method promises ` | limited | - | ❌ | - | - | - |
+| scroll-promises | ` Scroll method promises ` | limited | - | ✅ | ` safe `, ` typed ` | 7 | - |
 | scroll-snap-events | ` Scroll snap events ` | limited | - | ✅ | ` safe `, ` typed ` | 9 | - |
 | scroll-to-text-fragment | ` Scroll to text fragment ` | newly | 2024 | ✅ | ` typed ` | 1 | - |
 | scroll-triggered-animations | ` Scroll-triggered animations ` | limited | - | ❌ | - | - | - |
