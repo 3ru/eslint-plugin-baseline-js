@@ -427,9 +427,11 @@ function createTextIndex(
     positions.set(text, found);
     return found;
   }
-  tokens.forEach(({ type, value }, position) => {
+  tokens.forEach(({ type: tokenType, value }, position) => {
     // Babel can give a tagged template with an invalid escape a null token value.
     if (typeof value !== "string") return;
+    // ESLint 9 parsers emit Template tokens even though its TokenType omits them.
+    const type: string = tokenType;
     // TypeScript keeps escapes on tokens but decodes them on the identifier.
     const node = type === "Identifier" && value.includes("\\") ? nodeAt(position) : undefined;
     const text = node?.type === "Identifier" ? node.name : value;
