@@ -135,7 +135,7 @@ function classifyMember(owner, prop) {
     const traits = propertyTraits(owner, prop, instanceMember);
     return [{ kind: "instanceMember", iface: symbol.name, prop, ...traits }];
   }
-  // `no-temporal` reports a static member at the namespace. All of Temporal has one status.
+  // The static methods of Temporal share the namespace status and use `no-temporal`.
   if (owner.startsWith("Temporal.")) return [];
   const member = value.getProperty(prop);
   if (!member) return [];

@@ -32,6 +32,7 @@
     "ext-srgb"
   ],
   "jsbi": [
+    "bigint-math",
     "weakmap",
     "weakset",
     "weak-references",

@@ -8,6 +8,7 @@ import type {
   Node,
   Property,
 } from "estree";
+import { getKeyStatus } from "../../baseline/resolve";
 import type {
   AwaitedMemberDescriptor,
   CallGlobalDescriptor,
@@ -287,7 +288,7 @@ export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Ru
     }
   }
 
-  /** One status covers all of `Temporal`, so its own rule reports a path that starts there. */
+  /** The standalone rule covers reads that share the status of the Temporal namespace. */
   function startsAtTemporal(path: Node): boolean {
     return getGlobalPath(path, sourceCode)?.names[0] === "Temporal";
   }
@@ -452,7 +453,12 @@ export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Ru
     const { descriptors, isOneOfSeveral } = resolver.selectMembers(site);
     for (const descriptor of descriptors) {
       if (!receivers.trustsType(node, descriptor)) continue;
-      if (descriptor.featureId === "temporal" && startsAtTemporal(node)) continue;
+      if (
+        descriptor.featureId === "temporal" &&
+        !getKeyStatus(descriptor.featureId, descriptor.compatKey) &&
+        startsAtTemporal(node)
+      )
+        continue;
       report({ node: key, reference: node, descriptor, isOneOfSeveral });
     }
   }

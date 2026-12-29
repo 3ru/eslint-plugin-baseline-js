@@ -6596,34 +6596,10 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "container-timing",
-    "compatKey": "api.PerformanceContainerTiming.firstRenderTime",
-    "kind": "instanceMember",
-    "iface": "PerformanceContainerTiming",
-    "prop": "firstRenderTime",
-    "write": "keeps"
-  },
-  {
-    "featureId": "container-timing",
     "compatKey": "api.PerformanceContainerTiming.identifier",
     "kind": "instanceMember",
     "iface": "PerformanceContainerTiming",
     "prop": "identifier",
-    "write": "keeps"
-  },
-  {
-    "featureId": "container-timing",
-    "compatKey": "api.PerformanceContainerTiming.intersectionRect",
-    "kind": "instanceMember",
-    "iface": "PerformanceContainerTiming",
-    "prop": "intersectionRect",
-    "write": "keeps"
-  },
-  {
-    "featureId": "container-timing",
-    "compatKey": "api.PerformanceContainerTiming.lastPaintedElement",
-    "kind": "instanceMember",
-    "iface": "PerformanceContainerTiming",
-    "prop": "lastPaintedElement",
     "write": "keeps"
   },
   {
@@ -17898,6 +17874,14 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "image-maps",
+    "compatKey": "api.HTMLAreaElement.hreflang",
+    "kind": "instanceMember",
+    "iface": "HTMLAreaElement",
+    "prop": "hreflang",
+    "write": "sets"
+  },
+  {
+    "featureId": "image-maps",
     "compatKey": "api.HTMLAreaElement.origin",
     "kind": "instanceMember",
     "iface": "HTMLAreaElement",
@@ -17982,6 +17966,14 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "HTMLAreaElement",
     "prop": "toString"
+  },
+  {
+    "featureId": "image-maps",
+    "compatKey": "api.HTMLAreaElement.type",
+    "kind": "instanceMember",
+    "iface": "HTMLAreaElement",
+    "prop": "type",
+    "write": "sets"
   },
   {
     "featureId": "image-maps",
@@ -21601,11 +21593,115 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "write": "sets"
   },
   {
-    "featureId": "mathml",
-    "compatKey": "api.MathMLElement.tabIndex",
+    "featureId": "mathml-a",
+    "compatKey": "api.MathMLAnchorElement.hash",
     "kind": "instanceMember",
-    "iface": "MathMLElement",
-    "prop": "tabIndex",
+    "iface": "MathMLAnchorElement",
+    "prop": "hash",
+    "write": "sets"
+  },
+  {
+    "featureId": "mathml-a",
+    "compatKey": "api.MathMLAnchorElement.host",
+    "kind": "instanceMember",
+    "iface": "MathMLAnchorElement",
+    "prop": "host",
+    "write": "sets"
+  },
+  {
+    "featureId": "mathml-a",
+    "compatKey": "api.MathMLAnchorElement.hostname",
+    "kind": "instanceMember",
+    "iface": "MathMLAnchorElement",
+    "prop": "hostname",
+    "write": "sets"
+  },
+  {
+    "featureId": "mathml-a",
+    "compatKey": "api.MathMLAnchorElement.href",
+    "kind": "instanceMember",
+    "iface": "MathMLAnchorElement",
+    "prop": "href",
+    "write": "sets"
+  },
+  {
+    "featureId": "mathml-a",
+    "compatKey": "api.MathMLAnchorElement.hreflang",
+    "kind": "instanceMember",
+    "iface": "MathMLAnchorElement",
+    "prop": "hreflang",
+    "write": "sets"
+  },
+  {
+    "featureId": "mathml-a",
+    "compatKey": "api.MathMLAnchorElement.origin",
+    "kind": "instanceMember",
+    "iface": "MathMLAnchorElement",
+    "prop": "origin",
+    "write": "keeps"
+  },
+  {
+    "featureId": "mathml-a",
+    "compatKey": "api.MathMLAnchorElement.password",
+    "kind": "instanceMember",
+    "iface": "MathMLAnchorElement",
+    "prop": "password",
+    "write": "sets"
+  },
+  {
+    "featureId": "mathml-a",
+    "compatKey": "api.MathMLAnchorElement.pathname",
+    "kind": "instanceMember",
+    "iface": "MathMLAnchorElement",
+    "prop": "pathname",
+    "write": "sets"
+  },
+  {
+    "featureId": "mathml-a",
+    "compatKey": "api.MathMLAnchorElement.port",
+    "kind": "instanceMember",
+    "iface": "MathMLAnchorElement",
+    "prop": "port",
+    "write": "sets"
+  },
+  {
+    "featureId": "mathml-a",
+    "compatKey": "api.MathMLAnchorElement.protocol",
+    "kind": "instanceMember",
+    "iface": "MathMLAnchorElement",
+    "prop": "protocol",
+    "write": "sets"
+  },
+  {
+    "featureId": "mathml-a",
+    "compatKey": "api.MathMLAnchorElement.search",
+    "kind": "instanceMember",
+    "iface": "MathMLAnchorElement",
+    "prop": "search",
+    "write": "sets"
+  },
+  {
+    "featureId": "mathml-a",
+    "compatKey": "api.MathMLAnchorElement.target",
+    "kind": "instanceMember",
+    "iface": "MathMLAnchorElement",
+    "prop": "target",
+    "write": "sets"
+  },
+  {
+    "featureId": "mathml-a",
+    "compatKey": "api.MathMLAnchorElement.type",
+    "kind": "instanceMember",
+    "iface": "MathMLAnchorElement",
+    "prop": "type",
+    "write": "sets"
+  },
+  {
+    "featureId": "mathml-a",
+    "compatKey": "api.MathMLAnchorElement.username",
+    "kind": "instanceMember",
+    "iface": "MathMLAnchorElement",
+    "prop": "username",
     "write": "sets"
   },
   {
@@ -26963,6 +27059,22 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "write": "keeps"
   },
   {
+    "featureId": "opaquerange",
+    "compatKey": "api.NodeRange.endContainer",
+    "kind": "instanceMember",
+    "iface": "NodeRange",
+    "prop": "endContainer",
+    "write": "keeps"
+  },
+  {
+    "featureId": "opaquerange",
+    "compatKey": "api.NodeRange.startContainer",
+    "kind": "instanceMember",
+    "iface": "NodeRange",
+    "prop": "startContainer",
+    "write": "keeps"
+  },
+  {
     "featureId": "orientation-sensor",
     "compatKey": "api.AbsoluteOrientationSensor.AbsoluteOrientationSensor",
     "kind": "newIdent",
@@ -28799,6 +28911,34 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "iface": "HTMLIFrameElement",
     "prop": "allow",
     "write": "sets"
+  },
+  {
+    "featureId": "permissions-policy",
+    "compatKey": "api.PermissionsPolicy.allowedFeatures",
+    "kind": "instanceMember",
+    "iface": "PermissionsPolicy",
+    "prop": "allowedFeatures"
+  },
+  {
+    "featureId": "permissions-policy",
+    "compatKey": "api.PermissionsPolicy.allowsFeature",
+    "kind": "instanceMember",
+    "iface": "PermissionsPolicy",
+    "prop": "allowsFeature"
+  },
+  {
+    "featureId": "permissions-policy",
+    "compatKey": "api.PermissionsPolicy.features",
+    "kind": "instanceMember",
+    "iface": "PermissionsPolicy",
+    "prop": "features"
+  },
+  {
+    "featureId": "permissions-policy",
+    "compatKey": "api.PermissionsPolicy.getAllowlistForFeature",
+    "kind": "instanceMember",
+    "iface": "PermissionsPolicy",
+    "prop": "getAllowlistForFeature"
   },
   {
     "featureId": "picture-in-picture",
@@ -31222,6 +31362,30 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "write": "sets"
   },
   {
+    "featureId": "referrer-policy",
+    "compatKey": "api.SVGFEImageElement.referrerPolicy",
+    "kind": "instanceMember",
+    "iface": "SVGFEImageElement",
+    "prop": "referrerPolicy",
+    "write": "sets"
+  },
+  {
+    "featureId": "referrer-policy",
+    "compatKey": "api.SVGImageElement.referrerPolicy",
+    "kind": "instanceMember",
+    "iface": "SVGImageElement",
+    "prop": "referrerPolicy",
+    "write": "sets"
+  },
+  {
+    "featureId": "referrer-policy",
+    "compatKey": "api.SVGScriptElement.referrerPolicy",
+    "kind": "instanceMember",
+    "iface": "SVGScriptElement",
+    "prop": "referrerPolicy",
+    "write": "sets"
+  },
+  {
     "featureId": "region-capture",
     "compatKey": "api.BrowserCaptureMediaStreamTrack.clone",
     "kind": "instanceMember",
@@ -31989,6 +32153,13 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "Sanitizer",
     "prop": "setDataAttributes"
+  },
+  {
+    "featureId": "sanitizer",
+    "compatKey": "api.Sanitizer.setJavascriptURLs",
+    "kind": "instanceMember",
+    "iface": "Sanitizer",
+    "prop": "setJavascriptURLs"
   },
   {
     "featureId": "sanitizer",
@@ -37350,14 +37521,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
   },
   {
     "featureId": "svg",
-    "compatKey": "api.SVGElement.tabIndex",
-    "kind": "instanceMember",
-    "iface": "SVGElement",
-    "prop": "tabIndex",
-    "write": "sets"
-  },
-  {
-    "featureId": "svg",
     "compatKey": "api.SVGElement.viewportElement",
     "kind": "instanceMember",
     "iface": "SVGElement",
@@ -38744,38 +38907,6 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "instanceMember",
     "iface": "SVGTextContentElement",
     "prop": "textLength",
-    "write": "keeps"
-  },
-  {
-    "featureId": "svg",
-    "compatKey": "api.SVGTextPathElement.href",
-    "kind": "instanceMember",
-    "iface": "SVGTextPathElement",
-    "prop": "href",
-    "write": "keeps"
-  },
-  {
-    "featureId": "svg",
-    "compatKey": "api.SVGTextPathElement.method",
-    "kind": "instanceMember",
-    "iface": "SVGTextPathElement",
-    "prop": "method",
-    "write": "keeps"
-  },
-  {
-    "featureId": "svg",
-    "compatKey": "api.SVGTextPathElement.spacing",
-    "kind": "instanceMember",
-    "iface": "SVGTextPathElement",
-    "prop": "spacing",
-    "write": "keeps"
-  },
-  {
-    "featureId": "svg",
-    "compatKey": "api.SVGTextPathElement.startOffset",
-    "kind": "instanceMember",
-    "iface": "SVGTextPathElement",
-    "prop": "startOffset",
     "write": "keeps"
   },
   {
@@ -40664,6 +40795,22 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "write": "sets"
   },
   {
+    "featureId": "tabindex",
+    "compatKey": "api.MathMLElement.tabIndex",
+    "kind": "instanceMember",
+    "iface": "MathMLElement",
+    "prop": "tabIndex",
+    "write": "sets"
+  },
+  {
+    "featureId": "tabindex",
+    "compatKey": "api.SVGElement.tabIndex",
+    "kind": "instanceMember",
+    "iface": "SVGElement",
+    "prop": "tabIndex",
+    "write": "sets"
+  },
+  {
     "featureId": "table",
     "compatKey": "api.HTMLTableCellElement.abbr",
     "kind": "instanceMember",
@@ -41822,6 +41969,38 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "iface": "HTMLTextAreaElement",
     "prop": "wrap",
     "write": "sets"
+  },
+  {
+    "featureId": "textpath",
+    "compatKey": "api.SVGTextPathElement.href",
+    "kind": "instanceMember",
+    "iface": "SVGTextPathElement",
+    "prop": "href",
+    "write": "keeps"
+  },
+  {
+    "featureId": "textpath",
+    "compatKey": "api.SVGTextPathElement.method",
+    "kind": "instanceMember",
+    "iface": "SVGTextPathElement",
+    "prop": "method",
+    "write": "keeps"
+  },
+  {
+    "featureId": "textpath",
+    "compatKey": "api.SVGTextPathElement.spacing",
+    "kind": "instanceMember",
+    "iface": "SVGTextPathElement",
+    "prop": "spacing",
+    "write": "keeps"
+  },
+  {
+    "featureId": "textpath",
+    "compatKey": "api.SVGTextPathElement.startOffset",
+    "kind": "instanceMember",
+    "iface": "SVGTextPathElement",
+    "prop": "startOffset",
+    "write": "keeps"
   },
   {
     "featureId": "time",
@@ -43057,6 +43236,30 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "write": "keeps"
   },
   {
+    "featureId": "unload",
+    "compatKey": "api.Window.unload_event",
+    "kind": "event",
+    "iface": "Window",
+    "type": "unload",
+    "globals": [
+      "self",
+      "window"
+    ]
+  },
+  {
+    "featureId": "unload",
+    "compatKey": "api.Window.unload_event",
+    "kind": "instanceMember",
+    "iface": "Window",
+    "prop": "onunload",
+    "write": "sets",
+    "ownProperty": true,
+    "globals": [
+      "self",
+      "window"
+    ]
+  },
+  {
     "featureId": "url",
     "compatKey": "api.URL.URL",
     "kind": "newIdent",
@@ -43541,6 +43744,74 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "iface": "WorkerNavigator",
     "prop": "userAgent",
     "write": "keeps"
+  },
+  {
+    "featureId": "usermedia",
+    "compatKey": "api.HTMLUserMediaElement.cancel_event",
+    "kind": "event",
+    "iface": "HTMLUserMediaElement",
+    "type": "cancel"
+  },
+  {
+    "featureId": "usermedia",
+    "compatKey": "api.HTMLUserMediaElement.cancel_event",
+    "kind": "instanceMember",
+    "iface": "HTMLUserMediaElement",
+    "prop": "oncancel",
+    "write": "sets"
+  },
+  {
+    "featureId": "usermedia",
+    "compatKey": "api.HTMLUserMediaElement.error",
+    "kind": "instanceMember",
+    "iface": "HTMLUserMediaElement",
+    "prop": "error",
+    "write": "keeps"
+  },
+  {
+    "featureId": "usermedia",
+    "compatKey": "api.HTMLUserMediaElement.error_event",
+    "kind": "event",
+    "iface": "HTMLUserMediaElement",
+    "type": "error"
+  },
+  {
+    "featureId": "usermedia",
+    "compatKey": "api.HTMLUserMediaElement.error_event",
+    "kind": "instanceMember",
+    "iface": "HTMLUserMediaElement",
+    "prop": "onerror",
+    "write": "sets"
+  },
+  {
+    "featureId": "usermedia",
+    "compatKey": "api.HTMLUserMediaElement.setConstraints",
+    "kind": "instanceMember",
+    "iface": "HTMLUserMediaElement",
+    "prop": "setConstraints"
+  },
+  {
+    "featureId": "usermedia",
+    "compatKey": "api.HTMLUserMediaElement.stream",
+    "kind": "instanceMember",
+    "iface": "HTMLUserMediaElement",
+    "prop": "stream",
+    "write": "keeps"
+  },
+  {
+    "featureId": "usermedia",
+    "compatKey": "api.HTMLUserMediaElement.stream_event",
+    "kind": "event",
+    "iface": "HTMLUserMediaElement",
+    "type": "stream"
+  },
+  {
+    "featureId": "usermedia",
+    "compatKey": "api.HTMLUserMediaElement.stream_event",
+    "kind": "instanceMember",
+    "iface": "HTMLUserMediaElement",
+    "prop": "onstream",
+    "write": "sets"
   },
   {
     "featureId": "vibration",
@@ -55137,6 +55408,27 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "iface": "RTCTrackEvent",
     "prop": "transceiver",
     "write": "keeps"
+  },
+  {
+    "featureId": "webrtc-diagnostic-logging",
+    "compatKey": "api.RTCPeerConnection.cancelDiagnosticLogging_static",
+    "kind": "callStatic",
+    "base": "RTCPeerConnection",
+    "prop": "cancelDiagnosticLogging"
+  },
+  {
+    "featureId": "webrtc-diagnostic-logging",
+    "compatKey": "api.RTCPeerConnection.startDiagnosticLogging_static",
+    "kind": "callStatic",
+    "base": "RTCPeerConnection",
+    "prop": "startDiagnosticLogging"
+  },
+  {
+    "featureId": "webrtc-diagnostic-logging",
+    "compatKey": "api.RTCPeerConnection.stopDiagnosticLogging_static",
+    "kind": "callStatic",
+    "base": "RTCPeerConnection",
+    "prop": "stopDiagnosticLogging"
   },
   {
     "featureId": "webrtc-encoded-transform",

@@ -46,8 +46,8 @@ importers:
         specifier: ^8.75.0
         version: 8.75.0(typescript@6.0.3)
       '@webref/idl':
-        specifier: 3.88.0
-        version: 3.88.0(webidl2@24.5.0)
+        specifier: 3.88.3
+        version: 3.88.3(webidl2@24.5.0)
       eslint:
         specifier: ^10.17.0
         version: 10.17.0(jiti@2.6.1)
@@ -67,8 +67,8 @@ importers:
         specifier: ^10.4.1
         version: 10.4.1(eslint@10.17.0(jiti@2.6.1))
       web-features:
-        specifier: 3.49.0
-        version: 3.49.0
+        specifier: 3.51.0
+        version: 3.51.0
       webidl2:
         specifier: 24.5.0
         version: 24.5.0
@@ -788,8 +788,8 @@ packages:
   '@vitest/spy@5.1.2':
     resolution: {integrity: sha512-PQl0/3+p9GaY71+MHywN6oyHfLhVDD5kcbm7oNRldA2F0ExMU3S8RQdnpteJ9gFAdK5P6KCgE6LqCpUgy57KzA==}
 
-  '@webref/idl@3.88.0':
-    resolution: {integrity: sha512-jQ6DLwIbG3XYsnzREv9pMbiY7ZjYCo6+DWnvHeUDMDwhsu0TcoCV4voTE4ImXw0asGrkJXxmZPXYZtqyS44AXQ==}
+  '@webref/idl@3.88.3':
+    resolution: {integrity: sha512-XoOB9wy0Wfhb8Np7NNn/zyrv0a7z/SJTIJM5VX+SauC5R+koj7FLvlxULlRwCp9z0q9hVbWd1FknjovG8Xag0g==}
     peerDependencies:
       webidl2: ^24.5.0
 
@@ -2338,8 +2338,8 @@ packages:
     peerDependencies:
       eslint: ^8.57.0 || ^9.0.0 || ^10.0.0
 
-  web-features@3.49.0:
-    resolution: {integrity: sha512-A8ggHU7S/x1ZmgVI3fj+LjrDR7QN1kGWgkm3zhyloZzFFr3DdaOIyedSiX937+R/CoBFcyMJLK9baHAyxbjhWw==}
+  web-features@3.51.0:
+    resolution: {integrity: sha512-cQ5ukSa2VlHO8aUog12K4oEJhAZwDLSI8yyD+7ig/f6wDDmf8MzbJbpjTga0O22LGuWJ1/EkMkH5Q+8bTdlfrg==}
 
   web-worker@1.5.0:
     resolution: {integrity: sha512-RiMReJrTAiA+mBjGONMnjVDP2u3p9R1vkcGz6gDIrOMT3oGuYwX2WRMYI9ipkphSuE5XKEhydbhNEJh4NY9mlw==}
@@ -3054,7 +3054,7 @@ snapshots:
 
   '@vitest/spy@5.1.2': {}
 
-  '@webref/idl@3.88.0(webidl2@24.5.0)':
+  '@webref/idl@3.88.3(webidl2@24.5.0)':
     dependencies:
       webidl2: 24.5.0
 
@@ -4395,7 +4395,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  web-features@3.49.0: {}
+  web-features@3.51.0: {}
 
   web-worker@1.5.0: {}
 

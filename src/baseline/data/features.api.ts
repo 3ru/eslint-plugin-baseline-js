@@ -208,11 +208,14 @@ export default {
       "anchor-positioning"
     ],
     "status": {
-      "baseline": false,
+      "baseline": "low",
+      "baseline_low_date": "2026-12-08",
       "support": {
         "chrome": "157",
         "chrome_android": "157",
         "edge": "157",
+        "firefox": "162",
+        "firefox_android": "162",
         "safari": "27",
         "safari_ios": "27"
       }
@@ -352,8 +355,9 @@ export default {
       "clipboard"
     ],
     "status": {
-      "baseline": "low",
+      "baseline": "high",
       "baseline_low_date": "2024-06-11",
+      "baseline_high_date": "2026-12-11",
       "support": {
         "chrome": "76",
         "chrome_android": "76",
@@ -775,11 +779,14 @@ export default {
       "html"
     ],
     "status": {
-      "baseline": false,
+      "baseline": "low",
+      "baseline_low_date": "2026-12-08",
       "support": {
         "chrome": "105",
         "chrome_android": "105",
         "edge": "105",
+        "firefox": "162",
+        "firefox_android": "162",
         "safari": "18.2",
         "safari_ios": "18.2"
       }
@@ -1337,13 +1344,16 @@ export default {
     "id": "closewatcher",
     "name": "CloseWatcher",
     "status": {
-      "baseline": false,
+      "baseline": "low",
+      "baseline_low_date": "2026-12-14",
       "support": {
         "chrome": "126",
         "chrome_android": "126",
         "edge": "126",
         "firefox": "149",
-        "firefox_android": "149"
+        "firefox_android": "149",
+        "safari": "27.3",
+        "safari_ios": "27.3"
       }
     }
   },
@@ -1759,11 +1769,14 @@ export default {
       "view-transitions"
     ],
     "status": {
-      "baseline": false,
+      "baseline": "low",
+      "baseline_low_date": "2026-12-08",
       "support": {
         "chrome": "126",
         "chrome_android": "126",
         "edge": "126",
+        "firefox": "162",
+        "firefox_android": "162",
         "safari": "18.2",
         "safari_ios": "18.2"
       }
@@ -1841,9 +1854,9 @@ export default {
     "status": {
       "baseline": false,
       "support": {
-        "chrome": "149",
-        "chrome_android": "149",
-        "edge": "149"
+        "chrome": "152",
+        "chrome_android": "152",
+        "edge": "152"
       }
     }
   },
@@ -2214,13 +2227,16 @@ export default {
       "html-elements"
     ],
     "status": {
-      "baseline": false,
+      "baseline": "low",
+      "baseline_low_date": "2026-12-14",
       "support": {
         "chrome": "134",
         "chrome_android": "134",
         "edge": "134",
         "firefox": "141",
-        "firefox_android": "141"
+        "firefox_android": "141",
+        "safari": "27.3",
+        "safari_ios": "27.3"
       }
     }
   },
@@ -3080,11 +3096,16 @@ export default {
       "fetch"
     ],
     "status": {
-      "baseline": false,
+      "baseline": "low",
+      "baseline_low_date": "2026-12-14",
       "support": {
         "chrome": "105",
         "chrome_android": "105",
-        "edge": "105"
+        "edge": "105",
+        "firefox": "162",
+        "firefox_android": "162",
+        "safari": "27.3",
+        "safari_ios": "27.3"
       }
     }
   },
@@ -3238,13 +3259,16 @@ export default {
       "fonts"
     ],
     "status": {
-      "baseline": false,
+      "baseline": "low",
+      "baseline_low_date": "2026-12-14",
       "support": {
         "chrome": "87",
         "chrome_android": "87",
         "edge": "87",
         "firefox": "89",
-        "firefox_android": "89"
+        "firefox_android": "89",
+        "safari": "27.3",
+        "safari_ios": "27.3"
       }
     }
   },
@@ -3386,7 +3410,9 @@ export default {
       "support": {
         "chrome": "139",
         "chrome_android": "139",
-        "edge": "139"
+        "edge": "139",
+        "safari": "27.3",
+        "safari_ios": "27.3"
       }
     }
   },
@@ -3553,13 +3579,16 @@ export default {
       "indexeddb"
     ],
     "status": {
-      "baseline": false,
+      "baseline": "low",
+      "baseline_low_date": "2026-12-14",
       "support": {
         "chrome": "141",
         "chrome_android": "141",
         "edge": "141",
         "firefox": "153",
-        "firefox_android": "153"
+        "firefox_android": "153",
+        "safari": "27.3",
+        "safari_ios": "27.3"
       }
     }
   },
@@ -3595,10 +3624,16 @@ export default {
     "id": "gpc",
     "name": "Global privacy control",
     "status": {
-      "baseline": false,
+      "baseline": "low",
+      "baseline_low_date": "2026-12-14",
       "support": {
+        "chrome": "159",
+        "chrome_android": "159",
+        "edge": "159",
         "firefox": "120",
-        "firefox_android": "122"
+        "firefox_android": "122",
+        "safari": "27.3",
+        "safari_ios": "27.3"
       }
     }
   },
@@ -3682,7 +3717,12 @@ export default {
     ],
     "status": {
       "baseline": false,
-      "support": {}
+      "support": {
+        "firefox": "162",
+        "firefox_android": "162",
+        "safari": "27.3",
+        "safari_ios": "27.3"
+      }
     }
   },
   "headings": {
@@ -3744,13 +3784,16 @@ export default {
     "id": "highlightsfrompoint",
     "name": "Custom highlights from point",
     "status": {
-      "baseline": false,
+      "baseline": "low",
+      "baseline_low_date": "2026-12-14",
       "support": {
         "chrome": "140",
         "chrome_android": "140",
         "edge": "140",
         "firefox": "150",
-        "firefox_android": "150"
+        "firefox_android": "150",
+        "safari": "27.3",
+        "safari_ios": "27.3"
       }
     }
   },
@@ -4653,6 +4696,7 @@ export default {
       "baseline": false,
       "support": {
         "chrome": "138",
+        "chrome_android": "157",
         "edge": "148"
       }
     }
@@ -4946,6 +4990,17 @@ export default {
         "safari": "5.1",
         "safari_ios": "5"
       }
+    }
+  },
+  "mathml-a": {
+    "id": "mathml-a",
+    "name": "<a> (MathML)",
+    "group": [
+      "mathml"
+    ],
+    "status": {
+      "baseline": false,
+      "support": {}
     }
   },
   "measure-memory": {
@@ -5307,13 +5362,16 @@ export default {
       "navigation"
     ],
     "status": {
-      "baseline": false,
+      "baseline": "low",
+      "baseline_low_date": "2026-12-14",
       "support": {
         "chrome": "146",
         "chrome_android": "146",
         "edge": "146",
         "firefox": "148",
-        "firefox_android": "148"
+        "firefox_android": "148",
+        "safari": "27.3",
+        "safari_ios": "27.3"
       }
     }
   },
@@ -5727,6 +5785,21 @@ export default {
       }
     }
   },
+  "opaquerange": {
+    "id": "opaquerange",
+    "name": "OpaqueRange",
+    "group": [
+      "selection"
+    ],
+    "status": {
+      "baseline": false,
+      "support": {
+        "chrome": "152",
+        "chrome_android": "152",
+        "edge": "152"
+      }
+    }
+  },
   "orientation-sensor": {
     "id": "orientation-sensor",
     "name": "Orientation Sensor",
@@ -6123,9 +6196,9 @@ export default {
     "status": {
       "baseline": false,
       "support": {
-        "chrome": "108",
-        "chrome_android": "108",
-        "edge": "108"
+        "chrome": "85",
+        "chrome_android": "85",
+        "edge": "85"
       }
     }
   },
@@ -6239,13 +6312,16 @@ export default {
       "html"
     ],
     "status": {
-      "baseline": false,
+      "baseline": "low",
+      "baseline_low_date": "2026-12-14",
       "support": {
         "chrome": "151",
         "chrome_android": "151",
         "edge": "151",
         "firefox": "153",
-        "firefox_android": "153"
+        "firefox_android": "153",
+        "safari": "27.3",
+        "safari_ios": "27.3"
       }
     }
   },
@@ -6443,7 +6519,7 @@ export default {
       ],
       "reason": "Following the announcement that Chrome will maintain its current approach to third-party cookies, Chrome decided to withdraw certain Privacy Sandbox features including the protected audience API.",
       "reason_html": "Following the announcement that Chrome will maintain its current approach to third-party cookies, Chrome decided to withdraw certain Privacy Sandbox features including the protected audience API.",
-      "removal_date": "2026-10-27"
+      "removal_date": "2026-11-03"
     }
   },
   "push": {
@@ -6958,11 +7034,11 @@ export default {
     "status": {
       "baseline": false,
       "support": {
-        "chrome": "146",
-        "chrome_android": "146",
-        "edge": "146",
-        "firefox": "148",
-        "firefox_android": "148"
+        "chrome": "159",
+        "chrome_android": "159",
+        "edge": "159",
+        "firefox": "158",
+        "firefox_android": "158"
       }
     }
   },
@@ -7796,7 +7872,9 @@ export default {
       "support": {
         "chrome": "109",
         "chrome_android": "109",
-        "edge": "109"
+        "edge": "109",
+        "safari": "27.3",
+        "safari_ios": "27.3"
       }
     }
   },
@@ -8138,10 +8216,7 @@ export default {
     ],
     "status": {
       "baseline": false,
-      "support": {
-        "safari": "≤13.1",
-        "safari_ios": "≤13.4"
-      }
+      "support": {}
     },
     "discouraged": {
       "according_to": [
@@ -8330,6 +8405,27 @@ export default {
         "firefox_android": "4",
         "safari": "≤4",
         "safari_ios": "≤3"
+      }
+    }
+  },
+  "textpath": {
+    "id": "textpath",
+    "name": "<textPath>",
+    "group": [
+      "svg"
+    ],
+    "status": {
+      "baseline": "high",
+      "baseline_low_date": "2020-01-15",
+      "baseline_high_date": "2022-07-15",
+      "support": {
+        "chrome": "50",
+        "chrome_android": "50",
+        "edge": "79",
+        "firefox": "20",
+        "firefox_android": "20",
+        "safari": "12.1",
+        "safari_ios": "12.2"
       }
     }
   },
@@ -8555,6 +8651,20 @@ export default {
       }
     }
   },
+  "unload": {
+    "id": "unload",
+    "name": "unload",
+    "status": {
+      "baseline": false,
+      "support": {
+        "edge": "12",
+        "firefox": "1",
+        "firefox_android": "4",
+        "safari": "3",
+        "safari_ios": "1"
+      }
+    }
+  },
   "url": {
     "id": "url",
     "name": "URL",
@@ -8644,6 +8754,18 @@ export default {
         "firefox_android": "4",
         "safari": "10",
         "safari_ios": "10"
+      }
+    }
+  },
+  "usermedia": {
+    "id": "usermedia",
+    "name": "<usermedia>",
+    "status": {
+      "baseline": false,
+      "support": {
+        "chrome": "151",
+        "chrome_android": "151",
+        "edge": "151"
       }
     }
   },
@@ -9412,7 +9534,9 @@ export default {
       "support": {
         "chrome": "144",
         "chrome_android": "144",
-        "edge": "144"
+        "edge": "144",
+        "safari": "27.3",
+        "safari_ios": "27.3"
       }
     }
   },
@@ -9453,6 +9577,21 @@ export default {
         "firefox_android": "24",
         "safari": "11",
         "safari_ios": "11"
+      }
+    }
+  },
+  "webrtc-diagnostic-logging": {
+    "id": "webrtc-diagnostic-logging",
+    "name": "WebRTC diagnostic logging",
+    "group": [
+      "webrtc"
+    ],
+    "status": {
+      "baseline": false,
+      "support": {
+        "chrome": "156",
+        "chrome_android": "156",
+        "edge": "156"
       }
     }
   },

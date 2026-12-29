@@ -190,6 +190,11 @@ partial interface SVGScriptElement {
   attribute any defer;
 };
 
+// https://github.com/mozilla-firefox/firefox/blob/main/dom/webidl/SVGFEImageElement.webidl
+partial interface SVGFEImageElement {
+  attribute any referrerPolicy;
+};
+
 // https://drafts.fxtf.org/filter-effects-1/#InterfaceSVGFilterElement
 SVGFilterElement includes SVGURIReference;
 
