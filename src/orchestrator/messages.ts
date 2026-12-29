@@ -53,6 +53,7 @@ export function descriptorSubject(
 ): string {
   switch (descriptor.kind) {
     case "newIdent":
+      if (descriptor.weakSymbol) return `A non-registered symbol in new ${descriptor.name}()`;
       return descriptor.withoutArguments ? `new ${descriptor.name}()` : `'${descriptor.name}'`;
     case "callGlobal":
       return descriptor.objectArg ? callSubject(descriptor) : `'${descriptor.name}'`;
@@ -76,6 +77,8 @@ export function descriptorSubject(
     case "event":
       return `The '${descriptor.type}' event on ${descriptor.iface}`;
     case "callMemberWithArgs":
+      if (descriptor.weakSymbolArgs)
+        return `A non-registered symbol in ${descriptor.iface}.prototype.${descriptor.prop}()`;
       if (descriptor.promiseResult)
         return `The promise returned by ${descriptor.iface}.${descriptor.prop}()`;
       return callSubject(descriptor);

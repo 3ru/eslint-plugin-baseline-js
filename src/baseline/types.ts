@@ -52,6 +52,8 @@ export interface NewIdentDescriptor extends BaseDescriptor {
   kind: "newIdent";
   name: string; // e.g. 'PaymentRequest'
   withoutArguments?: true; // e.g. `new Uint8Array()`
+  /** A non-registered symbol, directly or in the constructor's iterable. */
+  weakSymbol?: "target" | "entries" | "values";
 }
 
 export interface NewMemberDescriptor extends BaseDescriptor {
@@ -149,6 +151,8 @@ export interface AwaitedMemberDescriptor extends ReceiverDescriptor {
 export interface CallMemberWithArgsDescriptor extends ReceiverDescriptor {
   kind: "callMemberWithArgs";
   prop: string; // method name on the receiver, e.g. 'getContext', 'includes'
+  /** Any of these arguments holds a non-registered symbol weakly. */
+  weakSymbolArgs?: number[];
   stringArg?: { index: number; values: string[] };
   objectArg?: ObjectArg;
   /** Only a call that uses the result as a promise, such as scrollTo().then(done). */

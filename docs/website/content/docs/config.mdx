@@ -184,6 +184,21 @@ Some options select several features at once. For instance, `new ReportingObserv
 
 The rule can find an option after a spread of a fixed array literal, as in `new Worker(...["worker.js"], { type: "module" })`. It skips the option if an earlier spread has an unknown length.
 
+### Symbols in weak collections and references
+
+The rule checks a symbol created with `Symbol()` or a well-known symbol such as `Symbol.iterator` when a weak collection or reference needs to hold it. These uses have a later Baseline date than the constructors.
+
+```js
+const key = Symbol("cache");
+new WeakMap([[key, 1]]);
+new WeakSet().add(key);
+new WeakRef(key);
+```
+
+The rule checks inline arrays passed to `WeakMap` and `WeakSet`. It also checks `set`, `add`, the target and unregister token of `FinalizationRegistry.register`, and the token of `unregister`. Safe mode recognizes direct native constructions and local aliases. With type information, the rule can also identify methods on standard library receivers.
+
+Registered symbols from `Symbol.for()` cannot be held weakly. The rule skips these and symbols of unknown origin, including a value known only to have the TypeScript type `symbol`.
+
 ### Property names and native receivers
 
 Use `auto` or `type-aware` with type information to check arguments on instances. For example, the rule checks Canvas context options, WebGL extension names and `element.focus({ preventScroll: true })` on the corresponding standard library interfaces. It checks `features.has("subgroups")` when the file shows that `features` came from a GPU adapter or device.

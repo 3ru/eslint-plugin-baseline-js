@@ -9687,6 +9687,32 @@ const statuses: CompatStatusOverrides = {
       "baseline_high_date": "2019-02-02"
     }
   },
+  "weakmap": {
+    "javascript.builtins.WeakMap.symbol_as_keys": {
+      "baseline": "low",
+      "baseline_low_date": "2025-12-09"
+    }
+  },
+  "weakset": {
+    "javascript.builtins.WeakSet.symbol_as_keys": {
+      "baseline": "low",
+      "baseline_low_date": "2025-12-09"
+    }
+  },
+  "weak-references": {
+    "javascript.builtins.WeakRef.WeakRef.symbol_as_target": {
+      "baseline": "low",
+      "baseline_low_date": "2025-12-09"
+    },
+    "javascript.builtins.FinalizationRegistry.register.symbol_as_target": {
+      "baseline": "low",
+      "baseline_low_date": "2025-12-09"
+    },
+    "javascript.builtins.FinalizationRegistry.unregister.symbol_as_target": {
+      "baseline": "low",
+      "baseline_low_date": "2025-12-09"
+    }
+  },
   "proxy-reflect": {
     "javascript.builtins.Proxy.handler.getPrototypeOf": {
       "baseline": "high",

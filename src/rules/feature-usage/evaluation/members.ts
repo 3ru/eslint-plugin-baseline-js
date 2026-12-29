@@ -21,6 +21,10 @@ export interface Reads {
   readonly platform: Set<string | true>;
   /** Built-in globals that a visible write installed under another global name. */
   assignedGlobals?: Set<string>;
+  /** Native methods reached at this site. A borrowed method can have a different signature. */
+  methods?: Set<string>;
+  /** Binding a function can move arguments to different positions. */
+  bound?: boolean;
   /** Some read reaches an object that nothing identifies. */
   unknown: boolean;
   readonly members: Set<PlatformMember>;
@@ -151,6 +155,13 @@ export class Members {
   // What a read finds
 
   private noteRead(record: Reads, key: string, found: Found, value: Value): void {
+    for (const item of value) {
+      if (!(item instanceof AbstractObject)) continue;
+      const { member, builtin, path, invoke } = item.origin;
+      if (invoke && member?.prop === key) record.bound = true;
+      const method = builtin ?? path;
+      if (method?.endsWith(`.prototype.${key}`)) (record.methods ??= new Set()).add(method);
+    }
     if (found === "skipped") record.program = true;
     else if (found === "absent") record.described = true;
     else if ("property" in found) {

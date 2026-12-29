@@ -630,10 +630,11 @@ export function getMemberPropertyNode(node: Node): Node | null {
 /** The number of arguments that a spread of an expression gives, if that is known. */
 export type SpreadLength = (spread: SpreadElement) => number | undefined;
 
-function argumentAt(
+export function argumentAt(
   call: CallExpression | NewExpression,
   index: number,
   spreadLength?: SpreadLength,
+  customIterator?: (spread: SpreadElement) => boolean,
 ): Node | null | undefined {
   let position = 0;
   for (const argument of call.arguments) {
@@ -643,6 +644,7 @@ function argumentAt(
     }
     const array = unwrap(argument.argument);
     if (array.type === "ArrayExpression") {
+      if (customIterator?.(argument)) return;
       for (const item of array.elements) {
         if (item?.type === "SpreadElement") return;
         if (position++ === index) return item;

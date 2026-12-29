@@ -145,6 +145,10 @@ function untypedCandidate(d: BenchDescriptor): Candidate | null {
       return of(d.kind, `${d.name}(${args});`, [d.name]);
     }
     case "newIdent":
+      if (d.weakSymbol) {
+        const args = { target: "Symbol()", entries: "[[Symbol(), 0]]", values: "[Symbol()]" };
+        return of(d.kind, `new ${d.name}(${args[d.weakSymbol]});`, [d.name, "Symbol"]);
+      }
       return of(d.kind, `new ${d.name}(${d.withoutArguments ? "" : "0"});`, [d.name]);
     case "member":
     case "staticMember":

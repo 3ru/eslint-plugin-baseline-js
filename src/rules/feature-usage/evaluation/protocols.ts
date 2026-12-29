@@ -32,7 +32,14 @@ export class Protocols {
     const isVisible = model
       .find(thing, key)
       .some((end) => typeof end === "object" && "property" in end);
-    return isVisible ? model.get(thing, key, at) : undefined;
+    if (!isVisible) return;
+    if (
+      key === "@@iterator" &&
+      (at.type === "SpreadElement" || at.type === "NewExpression") &&
+      this.machine.tracked.has(key)
+    )
+      return this.machine.members.read([thing], key, at);
+    return model.get(thing, key, at);
   }
 
   /** Calls a method that visible code gave to one of the values. */

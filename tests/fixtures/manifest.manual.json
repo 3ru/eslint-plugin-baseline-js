@@ -32,6 +32,9 @@
     "ext-srgb"
   ],
   "jsbi": [
+    "weakmap",
+    "weakset",
+    "weak-references",
     "date-get-year-set-year",
     "date-to-gmt-string",
     "iterator-includes",

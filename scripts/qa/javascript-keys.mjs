@@ -117,8 +117,6 @@ export const UNDETECTED_KEYS = [
       "javascript.builtins.Date.toLocaleString.options_parameter",
       "javascript.builtins.Date.toLocaleTimeString.locales_parameter",
       "javascript.builtins.Date.toLocaleTimeString.options_parameter",
-      "javascript.builtins.FinalizationRegistry.register.symbol_as_target",
-      "javascript.builtins.FinalizationRegistry.unregister.symbol_as_target",
       "javascript.builtins.Float32Array.Float32Array.iterable_allowed",
       "javascript.builtins.Float64Array.Float64Array.iterable_allowed",
       "javascript.builtins.Int16Array.Int16Array.iterable_allowed",
@@ -137,9 +135,6 @@ export const UNDETECTED_KEYS = [
       "javascript.builtins.Uint32Array.Uint32Array.iterable_allowed",
       "javascript.builtins.Uint8Array.Uint8Array.iterable_allowed",
       "javascript.builtins.Uint8ClampedArray.Uint8ClampedArray.iterable_allowed",
-      "javascript.builtins.WeakMap.symbol_as_keys",
-      "javascript.builtins.WeakRef.WeakRef.symbol_as_target",
-      "javascript.builtins.WeakSet.symbol_as_keys",
     ],
   },
 ];

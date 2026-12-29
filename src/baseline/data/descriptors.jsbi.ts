@@ -9666,6 +9666,68 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "fixed": true
   },
   {
+    "featureId": "weakmap",
+    "compatKey": "javascript.builtins.WeakMap.symbol_as_keys",
+    "kind": "newIdent",
+    "name": "WeakMap",
+    "weakSymbol": "entries"
+  },
+  {
+    "featureId": "weakmap",
+    "compatKey": "javascript.builtins.WeakMap.symbol_as_keys",
+    "kind": "callMemberWithArgs",
+    "iface": "WeakMap",
+    "prop": "set",
+    "weakSymbolArgs": [
+      0
+    ]
+  },
+  {
+    "featureId": "weakset",
+    "compatKey": "javascript.builtins.WeakSet.symbol_as_keys",
+    "kind": "newIdent",
+    "name": "WeakSet",
+    "weakSymbol": "values"
+  },
+  {
+    "featureId": "weakset",
+    "compatKey": "javascript.builtins.WeakSet.symbol_as_keys",
+    "kind": "callMemberWithArgs",
+    "iface": "WeakSet",
+    "prop": "add",
+    "weakSymbolArgs": [
+      0
+    ]
+  },
+  {
+    "featureId": "weak-references",
+    "compatKey": "javascript.builtins.WeakRef.WeakRef.symbol_as_target",
+    "kind": "newIdent",
+    "name": "WeakRef",
+    "weakSymbol": "target"
+  },
+  {
+    "featureId": "weak-references",
+    "compatKey": "javascript.builtins.FinalizationRegistry.register.symbol_as_target",
+    "kind": "callMemberWithArgs",
+    "iface": "FinalizationRegistry",
+    "prop": "register",
+    "weakSymbolArgs": [
+      0,
+      2
+    ]
+  },
+  {
+    "featureId": "weak-references",
+    "compatKey": "javascript.builtins.FinalizationRegistry.unregister.symbol_as_target",
+    "kind": "callMemberWithArgs",
+    "iface": "FinalizationRegistry",
+    "prop": "unregister",
+    "weakSymbolArgs": [
+      0
+    ]
+  },
+  {
     "featureId": "date-get-year-set-year",
     "compatKey": "javascript.builtins.Date.getYear",
     "kind": "instanceMember",

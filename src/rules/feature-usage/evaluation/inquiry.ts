@@ -25,6 +25,8 @@ export interface Question {
   readonly types: readonly ts.Type[];
   /** Whether an assignment runs a setter of the platform and leaves the member in place. */
   readonly hasSetter?: boolean;
+  /** The interface whose argument positions the check requires. */
+  readonly methodOwner?: string;
 }
 
 /** What the values at a place have under the name. */
@@ -39,6 +41,8 @@ export interface Answer {
 export interface ReplacementCheck {
   /** Check the receiver even when a write computes the method name. */
   readonly checkMethod?: boolean;
+  /** A bound constructor may already have the argument of interest. */
+  readonly unbound?: boolean;
   /** Other built-ins whose calls use the same feature at the same argument position. */
   readonly equivalentGlobals?: ReadonlySet<string>;
 }
@@ -234,6 +238,8 @@ export function createInquiry(
     const [group] = groups;
     if (groups.some((it) => it.isCrowded)) return [];
     const isDirect =
+      // A strong collection can satisfy a WeakMap or WeakSet type without any write.
+      question.methodOwner !== undefined ||
       isChanged(group, name, hasSetter) ||
       isMade(group, question) ||
       (!object && index.changesOf(name).some(({ type }) => type === "Identifier"));
@@ -317,6 +323,14 @@ export function createInquiry(
     const reads = evaluationFor(decidingGroups(question), question).readsAt(site);
     if (!reads) return;
     const { described, kept, members: found, program } = reads;
+    const owner = question.methodOwner;
+    const differentMethod =
+      owner &&
+      (reads.bound ||
+        [...(reads.methods ?? [])].some(
+          (method) =>
+            method.endsWith(`.prototype.${name}`) && method !== `${owner}.prototype.${name}`,
+        ));
     const open = described ? declared.filter((branch) => !isSupplied(branch, reads, name)) : [];
     return {
       types: [
@@ -325,7 +339,7 @@ export function createInquiry(
         ...open,
       ],
       hasPlatformMember: described || found.size > 0 || kept.size > 0,
-      hasProgramMember: program,
+      hasProgramMember: program || !!differentMethod,
     };
   }
 
@@ -338,6 +352,7 @@ export function createInquiry(
       const isPlatform = ({ platform }: Reads) =>
         platform.has(true) || path.some(({ name }) => platform.has(name));
       const found = evaluation.readsAt(last.site);
+      if (check?.unbound && found?.bound) return true;
       if (found && isPlatform(found)) return false;
       if (check?.equivalentGlobals && found?.assignedGlobals) {
         for (const name of found.assignedGlobals)

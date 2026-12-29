@@ -189,6 +189,10 @@ function fillCollection(
   const { heap, model, protocols } = machine;
   if (name === "WeakRef") return model.setList(collection, [given]);
   const isEmpty = given.every((it) => it === undefined || it === null);
+  // Weak collection constructors read the insertion method before consuming the iterable.
+  const method = name === "WeakMap" ? "set" : name === "WeakSet" ? "add" : undefined;
+  if (!isEmpty && method && machine.tracked.has(method) && machine.realm.isPatched(method))
+    machine.members.read([collection], method, at);
   const source = isEmpty ? given : protocols.toList(given, at);
   const items = isEmpty ? [] : heap.visibleElements(source);
   if (!items) return model.setList(collection, [heap.itemsIn(source, at)], false);

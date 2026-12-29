@@ -55,6 +55,7 @@ import {
   receiverOf,
   superclassOf,
 } from "./detectors/safe-core";
+import { hasWeakSymbol, matchWeakMethod } from "./detectors/weak-symbols";
 import { canNameMember } from "./member-keys";
 import { createPlatformReceivers } from "./platform-receivers";
 import { type Child, wrapped } from "./source-index";
@@ -147,7 +148,10 @@ export function indexDescriptors(
       case "newIdent":
       case "newWithOptions": {
         const name = descriptor.name.slice(descriptor.name.lastIndexOf(".") + 1);
-        add(constructions, name, descriptor);
+        // The argument can have a newer date than the constructor at the same place.
+        if (descriptor.kind === "newIdent" && descriptor.weakSymbol)
+          constructions.set(name, [descriptor, ...(constructions.get(name) ?? [])]);
+        else add(constructions, name, descriptor);
         if (CALLABLE_CONSTRUCTORS.has(descriptor.name)) add(calls, name, descriptor);
         break;
       }
@@ -201,6 +205,7 @@ export interface BuildOptions {
   }) => void;
   typed?: {
     readonly webApis: boolean;
+    readonly jsBuiltins: boolean;
     readonly services: TypedParserServices;
     readonly resolver: MemberResolver;
   };
@@ -234,6 +239,8 @@ export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Ru
         if (unwrap(node.callee).type !== "Identifier") return;
         return matchGlobalReference(sourceCode, node.callee, nameOf(descriptor));
       case "callMemberWithArgs": {
+        if (descriptor.weakSymbolArgs)
+          return matchWeakMethod(sourceCode, resolver, !!opt.typed?.jsBuiltins, node, descriptor);
         if (descriptor.promiseResult && !usesPromiseResult(node)) return;
         const isUntyped = descriptor.globals && !webServices;
         const typedMembers = isUntyped ? undefined : resolver;
@@ -252,6 +259,11 @@ export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Ru
   ) {
     switch (descriptor.kind) {
       case "newIdent":
+        if (
+          descriptor.weakSymbol &&
+          !hasWeakSymbol(sourceCode, resolver, node, descriptor.weakSymbol)
+        )
+          return;
         if (descriptor.withoutArguments && node.arguments.length > 0) return;
         return matchGlobalReference(sourceCode, node.callee, descriptor.name);
       case "newMember":
@@ -268,7 +280,7 @@ export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Ru
 
   /** `super()` runs the constructor of the superclass. */
   function matchSuperclass(superClass: Node, descriptor: ConstructionDescriptor) {
-    if (descriptor.kind === "newIdent" && !descriptor.withoutArguments)
+    if (descriptor.kind === "newIdent" && !descriptor.withoutArguments && !descriptor.weakSymbol)
       return matchGlobalReference(sourceCode, superClass, descriptor.name);
     if (descriptor.kind === "newMember" && !startsAtTemporal(superClass))
       return matchGlobalReference(sourceCode, superClass, nameOf(descriptor));
@@ -373,10 +385,11 @@ export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Ru
 
   function report({ path, ...match }: DescriptorMatch) {
     if (path) {
-      const checkMethod = match.descriptor.kind === "callMemberWithArgs";
+      const unbound = match.descriptor.kind === "newIdent" && !!match.descriptor.weakSymbol;
+      const checkMethod = match.descriptor.kind === "callMemberWithArgs" || unbound;
       const equivalentGlobals =
         match.descriptor.featureId === "error-cause" ? errorsWithSameOptions(path) : undefined;
-      if (resolver.isReplaced(path.reads, { checkMethod, equivalentGlobals })) return;
+      if (resolver.isReplaced(path.reads, { checkMethod, equivalentGlobals, unbound })) return;
     }
     // The rule for `Temporal` reports where the code reads it, if nothing can replace it.
     if (path?.names[0] === "Temporal" && !isSpelledOut(path)) return;

@@ -432,6 +432,44 @@ export const manualApi = [
  * @type {GeneratedDescriptor[]}
  */
 export const manualJsbi = [
+  // https://tc39.es/ecma262/#sec-canbeheldweakly
+  // WeakMap and WeakSet call their insertion methods for each entry of the iterable.
+  ...["WeakMap", "WeakSet"].flatMap(
+    /** @returns {GeneratedDescriptor[]} */ (name) => {
+      const featureId = name.toLowerCase();
+      const compatKey = `javascript.builtins.${name}.symbol_as_keys`;
+      const map = name === "WeakMap";
+      return [
+        { featureId, compatKey, kind: "newIdent", name, weakSymbol: map ? "entries" : "values" },
+        {
+          featureId,
+          compatKey,
+          kind: "callMemberWithArgs",
+          iface: name,
+          prop: map ? "set" : "add",
+          weakSymbolArgs: [0],
+        },
+      ];
+    },
+  ),
+  {
+    featureId: "weak-references",
+    compatKey: "javascript.builtins.WeakRef.WeakRef.symbol_as_target",
+    kind: "newIdent",
+    name: "WeakRef",
+    weakSymbol: "target",
+  },
+  // register checks both the target and the unregister token, but keeps the held value strongly.
+  ...["register", "unregister"].map(
+    /** @returns {GeneratedDescriptor} */ (prop) => ({
+      featureId: "weak-references",
+      compatKey: `javascript.builtins.FinalizationRegistry.${prop}.symbol_as_target`,
+      kind: "callMemberWithArgs",
+      iface: "FinalizationRegistry",
+      prop,
+      weakSymbolArgs: prop === "register" ? [0, 2] : [0],
+    }),
+  ),
   {
     featureId: "date-get-year-set-year",
     compatKey: "javascript.builtins.Date.getYear",
