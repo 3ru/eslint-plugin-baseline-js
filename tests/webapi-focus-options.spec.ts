@@ -99,6 +99,26 @@ describe("[focus-events] HTMLElement.focus options", () => {
       ["Reflect.set(Object.create(source), 'fo' + 'cus', mock, button);", possible],
       ["Object.setPrototypeOf(Reflect, { set() {} }); Reflect.set({}, 'focus', mock, button);", []],
       ["Reflect.set = () => true; Reflect.set({}, 'focus', mock, button);", native],
+      [
+        "Object.defineProperty(Reflect, 'set', { value: () => true }); Reflect.set({}, 'focus', mock, button);",
+        native,
+      ],
+      [
+        "Reflect.set({}, 'focus', mock, button); Object.defineProperty(button, 'focus', { writable: false });",
+        [],
+      ],
+      [
+        "Object.defineProperty(Object.prototype, 'set', { value: mock }); Reflect.set({}, 'focus', mock, button);",
+        [],
+      ],
+      [
+        "Object.defineProperty(Reflect, 'set', Object.create({ value: () => true })); Reflect.set({}, 'focus', mock, button);",
+        native,
+      ],
+      [
+        "Object.defineProperty(Object.prototype, 'value', { value: mock }); Object.defineProperty(Reflect, 'set', {}); Reflect.set({}, 'focus', mock, button);",
+        native,
+      ],
     ] as const;
     const programs = cases.map(
       ([write]) => `const button = document.createElement('button');

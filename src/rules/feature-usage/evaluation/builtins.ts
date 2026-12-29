@@ -12,6 +12,7 @@ import {
   type Arguments,
   argumentsOf,
   type Descriptor,
+  descriptorFields,
   type KeySelection,
   type Origin,
   plain,
@@ -46,8 +47,7 @@ function readDescriptors(
   const [source] = value;
   if (value.length !== 1 || !(source instanceof AbstractObject)) return [undefined];
   let choices: Record<string, Value | boolean>[] = [{}];
-  // ToPropertyDescriptor reads each field once, in this order.
-  for (const field of ["enumerable", "configurable", "value", "writable", "get", "set"]) {
+  for (const field of descriptorFields) {
     const found = model.find(source, field);
     if (found.every((end) => typeof end === "string")) continue;
     if (found.some((end) => typeof end === "object" && "describedBy" in end)) return [undefined];

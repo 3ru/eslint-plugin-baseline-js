@@ -20,6 +20,16 @@ interface Attributes {
 export type Property = Attributes &
   ({ readonly value: Thing } | { readonly get: Thing; readonly set: Thing });
 
+/** ToPropertyDescriptor reads each field once, in this order. */
+export const descriptorFields: readonly string[] = [
+  "enumerable",
+  "configurable",
+  "value",
+  "writable",
+  "get",
+  "set",
+];
+
 /** The fields of a property descriptor that the program gives. */
 export type Descriptor = Partial<Attributes & Record<"value" | "get" | "set", Value>>;
 
@@ -368,7 +378,9 @@ export function createObjectModel(state: State, realm: Realm, identities: Identi
           one instanceof AbstractObject ? find(one, key, [...below, object], forSet) : [],
         ),
       );
-    const end: Found = object.origin.type ? { describedBy: object } : "absent";
+    // Object.prototype supplies no descriptor fields except those written by the program.
+    const omitted = object.origin.builtin === "Object.prototype" && descriptorFields.includes(key);
+    const end: Found = object.origin.type && !omitted ? { describedBy: object } : "absent";
     const made = realm.classPrototypesOf(object, key);
     const isOrdinary = !made && !object.prototype && !realm.isPatched(key);
     if (isOrdinary && !realm.isAmbiguous(key)) return [end];
