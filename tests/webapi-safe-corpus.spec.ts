@@ -3,19 +3,27 @@ import { Linter } from "eslint";
 import { describe, expect, it } from "vitest";
 import apiDescriptors from "../src/baseline/data/descriptors.api";
 import builtinDescriptors from "../src/baseline/data/descriptors.jsbi";
-import type { Descriptor } from "../src/baseline/types";
+import type { GeneratedDescriptor } from "../src/baseline/types";
 import { buildListeners, indexDescriptors } from "../src/rules/feature-usage/builder";
 
 type SafeDescriptor = Exclude<
-  Descriptor,
+  GeneratedDescriptor,
   { kind: "instanceMember" | "awaitedMember" | "callMemberWithArgs" | "event" }
 >;
 const roots = ["window", "globalThis", "self"];
 
-function argumentsFor(descriptor: SafeDescriptor, computed = false): string {
+function argumentsFor(descriptor: SafeDescriptor, computed = false, symbol = "Symbol()"): string {
+  if (descriptor.kind === "newIdent") {
+    switch (descriptor.weakSymbol) {
+      case "entries":
+        return `[[${symbol}, 1]]`;
+      case "values":
+        return `[${symbol}]`;
+      case "target":
+        return symbol;
+    }
+  }
   const args: string[] = [];
-  if ("stringArg" in descriptor && descriptor.stringArg)
-    args[descriptor.stringArg.index] = JSON.stringify(descriptor.stringArg.values[0]);
   if ("objectArg" in descriptor && descriptor.objectArg) {
     const options = descriptor.objectArg;
     const entries = [
@@ -58,6 +66,14 @@ function casesFor(d: SafeDescriptor): { code: string; report: boolean }[] {
     const invoke = (callee: string, options = args) =>
       `${d.kind === "callGlobal" ? "" : "new "}${callee}(${options});`;
     positive.push(invoke(d.name));
+    if (d.kind === "newIdent" && d.weakSymbol) {
+      negative.push(
+        invoke(d.name, ""),
+        invoke(d.name, argumentsFor(d, false, "{}")),
+        invoke(d.name, argumentsFor(d, false, 'Symbol.for("registered")')),
+        `function shadow(Symbol) { ${invoke(d.name)} }`,
+      );
+    }
     for (const root of roots) {
       positive.push(
         invoke(qualify(root, d.name)),
@@ -124,7 +140,7 @@ describe("safe descriptor AST corpus", () => {
         d.kind !== "awaitedMember" &&
         d.kind !== "callMemberWithArgs" &&
         d.kind !== "event" &&
-        !d.typedOnly,
+        !("typedOnly" in d && d.typedOnly),
     );
     expect(safe.length).toBeGreaterThan(0);
     for (const descriptor of safe) {
