@@ -99,6 +99,9 @@ describe("RequestInit options", () => {
       'const { Request: Local } = window; new Local("/", { priority: "high" });',
       'new self.Request("/", { [key]: undefined, priority: "low" });',
       'new globalThis["Request"](...["/", { priority: "auto" }]);',
+      'const key = "priority", level = "high"; fetch("/", { [key]: level });',
+      'const other = "method"; new Request("/", { priority: "high", ...{[other]: "GET"} });',
+      'const priority = `low`; fetch("/", { priority });',
     ];
     for (const code of calls) {
       const messages = await lint(code);
@@ -131,6 +134,11 @@ describe("RequestInit options", () => {
       'new Request("/", { priority: "urgent", keepalive: undefined });',
       'new Request("/", { keepalive: true, ...init });',
       'new Request("/", { priority: unknown, keepalive: dynamic });',
+      'let level = "high"; fetch("/", { priority: level });',
+      'const level = "high"; function load(level) { fetch("/", { priority: level }); }',
+      'const key = "priority"; new Request("/", { priority: "low", [key]: "urgent" });',
+      'const key = "priority"; function load() { fetch("/", { [key]: "high" }); }',
+      'fetch("/", { priority: later }); const later = "high";',
       'const init = { priority: "low" }; edit(init); fetch("/", init);',
     ])
       expect(await lint(code), code).toEqual([]);
@@ -147,6 +155,11 @@ describe("RequestInit options", () => {
         '  fetch("/", { priority: "high" });',
         '  new Request("/", { keepalive: false });',
         "}",
+        'const key = "keepalive" as const, disabled = false as const;',
+        'fetch("/", { [key!]: disabled });',
+        'declare const level: "high";',
+        'fetch("/", { priority: level });',
+        'const kind = "urgent" as "high"; new Request("/", { priority: kind });',
       ].join("\n"),
       { available, includeWebApis: { preset: "auto", only: includeWebApis.only } },
     );
@@ -160,6 +173,7 @@ describe("RequestInit options", () => {
     ).toEqual([
       [3, 1, 5, "fetch-priority."],
       [4, 10, 17, "fetch."],
+      [10, 1, 6, "fetch."],
     ]);
   });
 });

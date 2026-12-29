@@ -7,7 +7,7 @@ import type {
 } from "../../../baseline/types";
 import {
   getCallObjectArg,
-  getCallStringArg,
+  getConstantStringArg,
   getGlobalPath,
   getMethodOptions,
   getStaticMemberName,
@@ -43,7 +43,7 @@ function hasClipboardType(
         if (spread.type === "ObjectExpression") records.push(spread);
         continue;
       }
-      const key = getStaticPropertyName(property.key, property.computed, sourceCode);
+      const key = getStaticPropertyName(unwrap(property.key), property.computed, sourceCode);
       if (!key) continue;
       const custom = key.startsWith("web ");
       const essence = MIME_ESSENCE.exec(custom ? key.slice(4) : key)?.[1];
@@ -59,21 +59,24 @@ function matchesObjectArg(
   descriptor: ObjectArg,
 ): boolean {
   if (!object) return false;
-  if (descriptor.arrayIncludes && !objectArrayIncludes(object, descriptor.arrayIncludes))
+  if (
+    descriptor.arrayIncludes &&
+    !objectArrayIncludes(object, descriptor.arrayIncludes, sourceCode)
+  )
     return false;
   if (descriptor.clipboardType && !hasClipboardType(sourceCode, object, descriptor.clipboardType))
     return false;
   for (const key of descriptor.hasKeys ?? []) {
-    if (!objectHasKey(object, key)) return false;
+    if (!objectHasKey(object, key, sourceCode)) return false;
   }
   for (const key of descriptor.knownDefinedKeys ?? []) {
-    if (!objectHasKnownDefinedKey(object, key)) return false;
+    if (!objectHasKnownDefinedKey(object, key, sourceCode)) return false;
   }
   for (const key of descriptor.nameKeys ?? []) {
-    if (!objectHasName(object, key)) return false;
+    if (!objectHasName(object, key, sourceCode)) return false;
   }
   for (const keyValue of descriptor.keyValues ?? []) {
-    if (!objectHasKeyWithValues(object, keyValue)) return false;
+    if (!objectHasKeyWithValues(object, keyValue, sourceCode)) return false;
   }
   return true;
 }
@@ -112,7 +115,7 @@ export function matchMethodCall(
   }
 
   if (descriptor.stringArg) {
-    const argument = getCallStringArg(node, descriptor.stringArg.index);
+    const argument = getConstantStringArg(node, descriptor.stringArg.index, sourceCode);
     if (!argument || !descriptor.stringArg.values.includes(argument)) return;
   }
   if (!matchesCallOptions(sourceCode, node, descriptor.objectArg)) return;

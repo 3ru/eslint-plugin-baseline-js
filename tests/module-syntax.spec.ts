@@ -126,6 +126,9 @@ describe("attributes on module requests", () => {
 
   it.each([
     ['with: { type: "css", type: "json" }', 'type: "json"'],
+    ["with: { type }", "type"],
+    ["with: { [key]: type }", "[key]: type"],
+    ["with: { type: variable }", null, ["type: variable"]],
     ['with: { type: "css" }, with: { type: "json" }', 'type: "json"'],
     ['with: { type: "css" }, ...{ with: { ["type"]: `json` } }', '["type"]: `json`'],
     ['...options, with: { type: "css", ...extra, ...{ [key]: "json" } }', '[key]: "json"'],
@@ -138,7 +141,7 @@ describe("attributes on module requests", () => {
     ['with: { type: "css", get type() { return "json" } }', null, ['get type() { return "json" }']],
     ['with: { type: "css", type: kind }', null, ["type: kind"]],
   ])("checks the final module type in import options %s", (options, expected, others = []) => {
-    const code = `const key = "type"; import("./data", { ${options} });`;
+    const code = `const key = "type", type = "json"; let variable = "json"; import("./data", { ${options} });`;
     for (const parser of [espree, typescript]) {
       expect(reportedText("css-modules", `${attribute}.type_css`, code, parser)).toEqual([]);
       expect(reportedText("json-modules", `${attribute}.type_json`, code, parser)).toEqual(
@@ -177,6 +180,7 @@ describe("attributes on module requests", () => {
       'import(path, { ["with" as const]: { type: ("text" satisfies string)! } } as const);',
       'import(path, { with: { type: kind as "json" } });',
       'import(path, { with: { type: "bytes" as "css" } });',
+      'const type = "json" as "css"; import(path, { with: { type: type! } });',
     ];
     const reports = await lintTypedSource(source.join("\n"), {
       available: reportingPolicyForCompat("js-modules", attribute),
@@ -192,6 +196,7 @@ describe("attributes on module requests", () => {
       ["text-modules", 'type: ("text" satisfies string)!'],
       ["js-modules", 'type: kind as "json"'],
       ["js-modules", 'type: "bytes" as "css"'],
+      ["json-modules", "type: type!"],
     ]);
   });
 

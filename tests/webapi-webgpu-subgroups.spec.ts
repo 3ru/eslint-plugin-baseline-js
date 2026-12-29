@@ -38,6 +38,10 @@ describe("[webgpu-subgroups] WebGPU feature queries", () => {
       "gpu.features.has(name);",
       'navigator.gpu.wgslLanguageFeatures.has("subgroups");',
       'adapter!.requestDevice({ requiredFeatures: ["subgroups"] });',
+      'const feature = "subgroups" as const;',
+      "gpu.features.has(feature!);",
+      'let changing = "subgroups"; gpu.features.has(changing);',
+      'const cast = "other" as "subgroups"; gpu.features.has(cast);',
     ].join("\n");
     const messages = await lintTypedSource(code, options);
     expect(
@@ -53,6 +57,7 @@ describe("[webgpu-subgroups] WebGPU feature queries", () => {
       [4, 1, 4, 41, report],
       [7, 5, 7, 27, report],
       [9, 1, 9, 30, report],
+      [17, 1, 17, 27, report],
     ]);
   });
 

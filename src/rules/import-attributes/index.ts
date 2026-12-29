@@ -8,7 +8,12 @@ import type {
   ObjectExpression,
   Property,
 } from "estree";
-import { finalObjectProperty, getStaticPropertyName, literalString, unwrap } from "../../util/ast";
+import {
+  finalObjectProperty,
+  getConstantString,
+  getStaticPropertyName,
+  unwrap,
+} from "../../util/ast";
 
 interface Options {
   /** `assert` is the withdrawn import assertions syntax. */
@@ -56,7 +61,7 @@ const rule: Rule.RuleModule = {
     const { sourceCode } = context;
 
     function checkAttribute(attribute: ImportAttribute | Property, name: string | null) {
-      const moduleType = name === "type" ? literalString(unwrap(attribute.value)) : null;
+      const moduleType = name === "type" ? getConstantString(attribute.value, sourceCode) : null;
       const matches =
         type === undefined
           ? moduleType === null || !exceptTypes.includes(moduleType)

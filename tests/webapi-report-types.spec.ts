@@ -76,6 +76,7 @@ describe("ReportingObserver report types", () => {
       'new globalThis.ReportingObserver(report, { ...init, ["types"]: [...more, "coep", ...extra] });',
       'new ReportingObserver(report, { types: ["csp-violation"], ...{ types: [...[`coep`]] } });',
       'new self.ReportingObserver(...[report], { types: ["coep"], ...{ buffered: true } });',
+      'const key = "types", type = `coep`; new ReportingObserver(report, { [key]: [type] });',
       'const Observer = ReportingObserver; window.ReportingObserver = fake; new Observer(report, { types: ["coep"] });',
     ])
       expect(await lint(code), code).toEqual([expected]);
@@ -93,6 +94,8 @@ describe("ReportingObserver report types", () => {
       'new ReportingObserver(report, { types: ["coep"], ...{ types: [] } });',
       'new ReportingObserver(report, { types: ["coep"], types: undefined });',
       'new ReportingObserver(report, { types: ["coep"].filter(enabled) });',
+      'const types = ["coep"]; types.pop(); new ReportingObserver(report, { types });',
+      'let type = "coep"; new ReportingObserver(report, { types: [type] });',
       'const options = { types: ["coep"] }; options.types.pop(); new ReportingObserver(report, options);',
       'new other.ReportingObserver(report, { types: ["coep"] });',
       'function log(ReportingObserver) { new ReportingObserver(report, { types: ["coep"] }); }',

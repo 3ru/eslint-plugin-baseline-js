@@ -389,7 +389,7 @@ function readOnlyValue({ defs, references }: Scope.Variable): Node | null {
   return init ?? null;
 }
 
-export function literalString(node: Node): string | null {
+function literalString(node: Node): string | null {
   if (node.type === "TemplateLiteral" && node.expressions.length === 0)
     return node.quasis[0].value.cooked ?? null;
   return staticPropertyName(node, true);
@@ -431,7 +431,7 @@ function hasTypeComment(
   const { parent } = declaration as VariableDeclaration & Rule.NodeParentExtension;
   return [id, parent.type === "ExportNamedDeclaration" ? parent : declaration]
     .flatMap((node) => sourceCode.getCommentsBefore(node))
-    .some(({ value }) => /^\*[^]*@type\b/.test(value));
+    .some(({ value }) => /^\*.*@type\b/s.test(value));
 }
 
 /** The value of an unannotated `const`, whose declared type is only what its value shows. */
@@ -655,22 +655,18 @@ function argumentAt(
   }
 }
 
-/** The value of a string argument, also through a `const` of the same function. */
+/** The string the file supplies, including a literal in a local const. */
+export function getConstantString(node: Node, sourceCode: SourceCode): string | null {
+  return literalString(optionLiteral(node, sourceCode));
+}
+
 export function getConstantStringArg(
   call: CallExpression | NewExpression,
   index: number,
   sourceCode: SourceCode,
 ): string | null {
   const argument = argumentAt(call, index);
-  return argument ? getStaticPropertyName(argument, true, sourceCode) : null;
-}
-
-export function getCallStringArg(
-  call: CallExpression | NewExpression,
-  index: number,
-): string | null {
-  const argument = argumentAt(call, index);
-  return argument ? literalString(unwrap(argument)) : null;
+  return argument ? getConstantString(argument, sourceCode) : null;
 }
 
 export function getCallObjectArg(
@@ -734,7 +730,7 @@ function lastProperty(
   object: ObjectExpression,
   name: string,
   exact: boolean,
-  sourceCode?: SourceCode,
+  sourceCode: SourceCode,
 ): Property | null | undefined {
   let setter: Property | undefined;
   for (let index = object.properties.length - 1; index >= 0; index--) {
@@ -746,9 +742,7 @@ function lastProperty(
       if (copied || (exact && copied === null)) return setter ?? copied;
       continue;
     }
-    const key = sourceCode
-      ? getStaticPropertyName(unwrap(property.key), property.computed, sourceCode)
-      : spelledKey(property.key, property.computed);
+    const key = getStaticPropertyName(unwrap(property.key), property.computed, sourceCode);
     if (exact && key === null && property.computed && unwrap(property.key).type !== "Literal")
       return null;
     if (key !== name) continue;
@@ -760,40 +754,69 @@ function lastProperty(
   return setter;
 }
 
-/** The value as written in the file. Type assertions cannot turn a variable into a literal. */
-function optionValue(object: ObjectExpression, key: string): Node | undefined {
-  const property = finalObjectProperty(object, key);
-  if (property?.kind === "init" && !property.method) return unwrap(property.value);
+function isPrimitiveLiteral(node: Node): boolean {
+  return (node.type === "Literal" && !("regex" in node)) || literalString(node) !== null;
+}
+
+/** A local const keeps a primitive value. Its arrays and objects can still change. */
+function optionLiteral(value: Node, sourceCode: SourceCode): Node {
+  const node = unwrap(value);
+  if (node.type !== "Identifier") return node;
+  const local = localConst(node, sourceCode);
+  if (!local) return node;
+  const init = unwrap(local.init);
+  return isPrimitiveLiteral(init) ? init : node;
+}
+
+function optionValue(
+  object: ObjectExpression,
+  key: string,
+  sourceCode: SourceCode,
+): Node | undefined {
+  const property = finalObjectProperty(object, key, sourceCode);
+  if (property?.kind === "init" && !property.method)
+    return optionLiteral(property.value, sourceCode);
 }
 
 /**
  * Whether an object sets an option. The last value of a key counts, and built-ins treat `undefined`
  * as absent. An unknown object that is spread later can only take the option away by setting it so.
  */
-export function objectHasKey(object: ObjectExpression, key: string): boolean {
-  const property = lastProperty(object, key, false);
+export function objectHasKey(
+  object: ObjectExpression,
+  key: string,
+  sourceCode: SourceCode,
+): boolean {
+  const property = lastProperty(object, key, false, sourceCode);
   return !!property && property.kind !== "set" && !isUndefined(property.value);
 }
 
 export function objectHasKeyWithValues(
   object: ObjectExpression,
   config: { key: string; values?: string[] },
+  sourceCode: SourceCode,
 ): boolean {
-  if (!config.values?.length) return !!lastProperty(object, config.key, false);
-  const value = optionValue(object, config.key);
+  if (!config.values?.length) return !!lastProperty(object, config.key, false, sourceCode);
+  const value = optionValue(object, config.key, sourceCode);
   const text = value && literalString(value);
   return text != null && config.values.includes(text);
 }
 
-export function objectHasKnownDefinedKey(object: ObjectExpression, key: string): boolean {
-  const value = optionValue(object, key);
-  return (
-    !!value && ((value.type === "Literal" && !("regex" in value)) || literalString(value) !== null)
-  );
+export function objectHasKnownDefinedKey(
+  object: ObjectExpression,
+  key: string,
+  sourceCode: SourceCode,
+): boolean {
+  const value = optionValue(object, key, sourceCode);
+  return !!value && isPrimitiveLiteral(value);
 }
 
-export function objectHasName(object: ObjectExpression, key: string): boolean {
-  const value = optionValue(object, key);
+export function objectHasName(
+  object: ObjectExpression,
+  key: string,
+  sourceCode: SourceCode,
+): boolean {
+  const value = optionValue(object, key, sourceCode);
   return !!value && !!literalString(value);
 }
 
@@ -801,8 +824,9 @@ export function objectHasName(object: ObjectExpression, key: string): boolean {
 export function objectArrayIncludes(
   object: ObjectExpression,
   { key, value }: { key: string; value: string },
+  sourceCode: SourceCode,
 ): boolean {
-  const array = optionValue(object, key);
+  const array = optionValue(object, key, sourceCode);
   if (array?.type !== "ArrayExpression") return false;
   const arrays = [array];
   for (const items of arrays) {
@@ -810,7 +834,7 @@ export function objectArrayIncludes(
       if (element?.type === "SpreadElement") {
         const spread = unwrap(element.argument);
         if (spread.type === "ArrayExpression") arrays.push(spread);
-      } else if (element && literalString(unwrap(element)) === value) return true;
+      } else if (element && getConstantString(element, sourceCode) === value) return true;
     }
   }
   return false;
@@ -819,7 +843,7 @@ export function objectArrayIncludes(
 export function finalObjectProperty(
   object: ObjectExpression,
   name: string,
-  sourceCode?: SourceCode,
+  sourceCode: SourceCode,
 ): Property | undefined {
   return lastProperty(object, name, true, sourceCode) ?? undefined;
 }

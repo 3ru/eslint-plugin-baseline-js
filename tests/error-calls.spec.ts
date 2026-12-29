@@ -30,6 +30,12 @@ function message(name: string, prefix = "") {
 }
 
 describe("[error-cause] error constructors", () => {
+  it("checks the cause key on calls and constructions even when its value is undefined", async () => {
+    const code =
+      'const key = "cause"; Error("a", { [key]: undefined }); new TypeError("b", { [key]: err });';
+    expect(await lint(code)).toEqual([message("Error"), message("TypeError", "new ")]);
+  });
+
   it.each([
     "Error",
     "EvalError",
