@@ -156,6 +156,15 @@ export class Members {
       if (type) record.kept.add(type);
       else record.described = true;
       this.noteHolder(record, describedBy);
+      // A proxy can forward a read. The trap must return the target's original member
+      // at this key, even if it also reads other keys or objects.
+      const [result] = value;
+      if (describedBy.origin.trap && value.length === 1 && result instanceof AbstractObject) {
+        for (const target of describedBy.oneOf?.holds ?? []) {
+          if (target instanceof AbstractObject && target.described.get(key)?.member === result)
+            this.noteHolder(record, target);
+        }
+      }
     }
   }
 
