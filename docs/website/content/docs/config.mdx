@@ -208,7 +208,15 @@ The rule also checks selected return values.
 - Calling `.then()`, `.catch()` or `.finally()` directly on a native scroll result depends on the promise that newer browsers return. Awaiting the call alone also works with the older `undefined` result, so `await element.scrollIntoView()` does not trigger this check.
 - With type information, `(await cookieStore.get("id"))?.domain` checks the metadata returned by `get()`. The same property on a value from `getAll()` or a change event is outside this check.
 
-The rule recognizes fixed property names in brackets, including template literals without substitutions. For example, `const key = "parse"; URL[key](input)` gets the same check as `URL.parse(input)`. The rule follows a local `const` initialized before the access with a string literal or a template literal without substitutions. The declaration and access must be in the same function or at the top level of the same file. It skips mutable keys. A key captured from another function needs type information, and its type must be one or more fixed strings. If the type allows several strings, the rule reports the access only if each of them names a member of the same feature that exceeds your target.
+The rule recognizes fixed property names in brackets. For example, `const key = "parse"; URL[key](input)` gets the same check as `URL.parse(input)`. Without type information, the rule follows a local `const` initialized with a string literal or a template literal without substitutions before the access in the same function or module.
+
+For instance members, type information can also identify a key captured by a closure, narrowed by a condition or constrained by a generic type. The type at the access matters, even for a variable that can change. If the type allows several strings, the rule reports the access only if each of them names a member of the same feature that exceeds your target.
+
+```ts
+function lookup(values: Map<string, number>, key: string) {
+  if (key === "getOrInsert") return values[key]("visits", 0);
+}
+```
 
 Typed instance checks identify the native interface in TypeScript's standard library, including any replacement library the compiler loads.
 The library must declare the interface, but not the member. The rule reports `visits.getOrInsert()` on a `Map` even if your library is too old to declare that method.

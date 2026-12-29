@@ -8,6 +8,7 @@ it("checks the names a key can have at the read", async () => {
   const setup = "const m = new Map<string, number>(), s = new Set<number>();";
   const cases = [
     'function f(k: string) { if (k === "getOrInsert") m[«k»]("a", 1); }',
+    'let k: "getOrInsert" | "set" = "set"; m[k]("a", 1); k = "getOrInsert"; m[«k»]("a", 1);',
     'function f(k: string) { if (k !== "getOrInsert") return; m[«k»]("a", 1); }',
     'function f(k: string) { if (k === "union" || k === "difference") s[«k»](s); }',
     'function f(k: string) { if (k === "union" || k === "add") return s[k]; }',
