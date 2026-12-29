@@ -159,6 +159,7 @@ function matchesApiDescriptor(desc, keys, feature) {
       // These keys identify a capability, while the argument belongs to a separate method.
       if (
         desc.compatKey === "api.ServiceWorker.ecmascript_modules" ||
+        desc.compatKey === "api.GPUSupportedFeatures.feature_subgroups" ||
         desc.compatKey.startsWith("api.Permissions.permission_")
       )
         return isReviewed(desc);

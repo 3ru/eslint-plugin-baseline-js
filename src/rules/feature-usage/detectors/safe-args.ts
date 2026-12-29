@@ -11,6 +11,7 @@ import {
   getGlobalPath,
   getMethodOptions,
   getStaticMemberName,
+  getValueSource,
   objectHasKey,
   objectHasKeyWithValues,
   objectHasKnownDefinedKey,
@@ -80,6 +81,17 @@ export function matchMethodCall(
     !typedMembers?.provesOwner(ownedMember, descriptor.iface)
   )
     return;
+
+  if (descriptor.viaMember) {
+    const source = getValueSource(ownedMember.object, sourceCode);
+    const { prop, ifaces } = descriptor.viaMember;
+    if (
+      source.type !== "MemberExpression" ||
+      getStaticMemberName(source, sourceCode) !== prop ||
+      !typedMembers?.provesOwner(source, ...ifaces)
+    )
+      return;
+  }
 
   // A typed global can still have a replacement at an intermediate step such as
   // navigator.serviceWorker. Check the whole path to the method at the time of the call.

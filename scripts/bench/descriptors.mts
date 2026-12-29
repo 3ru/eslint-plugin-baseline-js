@@ -92,6 +92,9 @@ const DescriptorSchema = z.discriminatedUnion("kind", [
     prop: z.string(),
     stringArg: z.strictObject({ index: z.number(), values: z.array(z.string()) }).exactOptional(),
     objectArg: ObjectArgSchema.exactOptional(),
+    viaMember: z
+      .strictObject({ prop: z.string(), ifaces: z.tuple([z.string()], z.string()) })
+      .exactOptional(),
     viaCall: z.strictObject({ prop: z.string() }).exactOptional(),
   }),
   z.strictObject({

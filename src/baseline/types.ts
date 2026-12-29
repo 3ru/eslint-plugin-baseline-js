@@ -140,6 +140,8 @@ export interface CallMemberWithArgsDescriptor extends ReceiverDescriptor {
   prop: string; // method name on the receiver, e.g. 'getContext', 'includes'
   stringArg?: { index: number; values: string[] };
   objectArg?: ObjectArg;
+  /** Also prove the property that supplied the receiver, such as GPUAdapter.features. */
+  viaMember?: { prop: string; ifaces: [string, ...string[]] };
   viaCall?: { prop: string }; // receiver is a call result like obj.getSupportedExtensions()
 }
 

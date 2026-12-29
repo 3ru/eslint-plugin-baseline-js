@@ -52,7 +52,9 @@ export default {
       // The name of the feature is a string argument or an option that no descriptor reads.
       "clipboard-custom-format": { memo: "Not checked: `web` types of a `ClipboardItem`" },
       "clipboard-svg": { memo: "Not checked: the `image/svg+xml` type of a `ClipboardItem`" },
-      "webgpu-subgroups": { memo: "Not checked: the names of GPU features" },
+      "webgpu-subgroups": {
+        memo: 'Checks `features.has("subgroups")` on GPU adapters and devices',
+      },
     },
   },
   jsbi: {

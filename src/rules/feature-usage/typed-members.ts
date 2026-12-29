@@ -57,8 +57,8 @@ export interface MemberResolver {
     key: MemberKey,
   ): readonly ts.Type[];
   selectMembers(site: MemberSite): SelectedMembers;
-  /** Whether every value at the place has the platform member of the interface. */
-  provesOwner(member: MemberExpression, iface: string): boolean;
+  /** Whether every value at the place has the platform member of one of the interfaces. */
+  provesOwner(member: MemberExpression, ...ifaces: [string, ...string[]]): boolean;
   /**
    * The interfaces of each type on which the place can read the platform's member, nearest first. A
    * type with the member that the program declares gives none, because its objects can behave
@@ -201,11 +201,13 @@ export function createMemberResolver(
         isOneOfSeveral: selections.length > 1,
       };
     },
-    provesOwner(member, iface) {
+    provesOwner(member, ...ifaces) {
       const prop = getStaticMemberName(member, sourceCode);
       if (prop === null) return false;
       const branches = receiverBranches(member.object);
-      const isProven = branches.every((branch) => types.provesOwner(branch, { prop }, iface));
+      const isProven = branches.every((branch) =>
+        ifaces.some((iface) => types.provesOwner(branch, { prop }, iface)),
+      );
       if (!branches.length || !isProven) return false;
       if (!inquiry.mayChange(prop)) return true;
       const question = { site: member, object: member.object, name: prop, types: branches };

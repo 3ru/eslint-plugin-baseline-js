@@ -143,6 +143,7 @@ export function indexDescriptors(
       case "callMemberWithArgs":
         add(calls, descriptor.prop, descriptor);
         receiverNames.add(descriptor.viaCall?.prop ?? descriptor.prop);
+        if (descriptor.viaMember) receiverNames.add(descriptor.viaMember.prop);
         break;
       case "newIdent":
       case "newWithOptions": {

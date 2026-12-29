@@ -46,7 +46,11 @@ function callFor(
         : `${base}${optional ? "?." : ""}[${JSON.stringify(prop)}]`;
     return form === "parenthesized" ? `(${access})` : access;
   };
-  const base = descriptor.viaCall ? `${member(receiver, descriptor.viaCall.prop)}()` : receiver;
+  const base = descriptor.viaCall
+    ? `${member(receiver, descriptor.viaCall.prop)}()`
+    : descriptor.viaMember
+      ? member(receiver, descriptor.viaMember.prop)
+      : receiver;
   const callee = member(base, descriptor.prop, !!descriptor.viaCall);
   return `${callee}${form === "optional" || form === "parenthesized" ? "?." : ""}(${Array.from(
     { length: args.length },
@@ -64,6 +68,7 @@ describe("typed argument descriptor corpus", () => {
         "var custom = {",
         "  focus(_options: FocusOptions) {},",
         "  query(_descriptor: object) {},",
+        "  features: new Set<string>(),",
         "  register(..._args: unknown[]) {},",
         "  scrollIntoView(_options: ScrollIntoViewOptions) {},",
         "  getContext(_mode: string, _options: object) {},",
@@ -77,7 +82,10 @@ describe("typed argument descriptor corpus", () => {
       const expected: Array<{ line: number; featureId: string }> = [];
       for (const [index, descriptor] of descriptors.entries()) {
         const receiver = native ? `receiver${index}` : "custom";
-        if (native) lines.push(`declare var ${receiver}: ${descriptor.iface};`);
+        if (native) {
+          const iface = descriptor.viaMember?.ifaces[0] ?? descriptor.iface;
+          lines.push(`declare var ${receiver}: ${iface};`);
+        }
         for (const form of forms) {
           lines.push(callFor(descriptor, receiver, form));
           if (native) expected.push({ line: lines.length, featureId: descriptor.featureId });

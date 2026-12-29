@@ -115,7 +115,11 @@ function callSubject(
 
   if ("name" in descriptor) return `${descriptor.name}(${argumentsText})`;
 
-  const receiver = descriptor.viaCall ? `${descriptor.viaCall.prop}().` : "";
+  const receiver = descriptor.viaCall
+    ? `${descriptor.viaCall.prop}().`
+    : descriptor.viaMember
+      ? `${descriptor.viaMember.prop}.`
+      : "";
 
   return `${receiver}${descriptor.prop}(${argumentsText})`;
 }

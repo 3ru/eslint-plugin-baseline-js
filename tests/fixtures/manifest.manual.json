@@ -16,6 +16,7 @@
     "scroll-into-view-container",
     "js-modules-shared-workers",
     "transformstream-transformer-cancel",
+    "webgpu-subgroups",
     "ext-srgb"
   ],
   "jsbi": [

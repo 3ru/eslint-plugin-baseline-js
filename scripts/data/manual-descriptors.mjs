@@ -307,6 +307,17 @@ export const manualApi = [
     },
     compatKey: "api.TransformStream.TransformStream.transformer_cancel",
   },
+  // https://gpuweb.github.io/gpuweb/#subgroups
+  // An ordinary Set<string> also fits GPUSupportedFeatures, so require the WebGPU property.
+  {
+    featureId: "webgpu-subgroups",
+    kind: "callMemberWithArgs",
+    iface: "GPUSupportedFeatures",
+    viaMember: { prop: "features", ifaces: ["GPUAdapter", "GPUDevice"] },
+    prop: "has",
+    stringArg: { index: 0, values: ["subgroups"] },
+    compatKey: "api.GPUSupportedFeatures.feature_subgroups",
+  },
   {
     featureId: "ext-srgb",
     kind: "callMemberWithArgs",
