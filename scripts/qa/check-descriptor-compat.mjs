@@ -156,8 +156,12 @@ function matchesApiDescriptor(desc, keys, feature) {
             matchesEvent(desc.iface, desc.prop.slice(2), desc.compatKey)))
       );
     case "callMemberWithArgs":
-      // Module support belongs to ServiceWorker, but the option is on the container.
-      if (desc.compatKey === "api.ServiceWorker.ecmascript_modules") return isReviewed(desc);
+      // These keys identify a capability, while the argument belongs to a separate method.
+      if (
+        desc.compatKey === "api.ServiceWorker.ecmascript_modules" ||
+        desc.compatKey.startsWith("api.Permissions.permission_")
+      )
+        return isReviewed(desc);
       if (keys.has(CUSTOMIZED_BUILT_IN_KEY)) {
         return CUSTOMIZED_BUILT_IN_CALLS.has(`${desc.iface}.${desc.prop}`);
       }

@@ -60552,6 +60552,86 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     }
   },
   {
+    "featureId": "local-network-access",
+    "compatKey": "api.fetch.options_parameter.targetAddressSpace",
+    "kind": "callGlobal",
+    "name": "fetch",
+    "objectArg": {
+      "index": 1,
+      "keyValues": [
+        {
+          "key": "targetAddressSpace",
+          "values": [
+            "public",
+            "local",
+            "loopback"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "featureId": "local-network-access",
+    "compatKey": "api.Request.Request.options_parameter.targetAddressSpace",
+    "kind": "newWithOptions",
+    "name": "Request",
+    "objectArg": {
+      "index": 1,
+      "keyValues": [
+        {
+          "key": "targetAddressSpace",
+          "values": [
+            "public",
+            "local",
+            "loopback"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "featureId": "local-network-access",
+    "compatKey": "api.Permissions.permission_local-network-access",
+    "kind": "callMemberWithArgs",
+    "iface": "Permissions",
+    "globals": [
+      "navigator.permissions"
+    ],
+    "prop": "query",
+    "objectArg": {
+      "index": 0,
+      "keyValues": [
+        {
+          "key": "name",
+          "values": [
+            "local-network-access"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "featureId": "local-network-access",
+    "compatKey": "api.Permissions.permission_local-network",
+    "kind": "callMemberWithArgs",
+    "iface": "Permissions",
+    "globals": [
+      "navigator.permissions"
+    ],
+    "prop": "query",
+    "objectArg": {
+      "index": 0,
+      "keyValues": [
+        {
+          "key": "name",
+          "values": [
+            "local-network"
+          ]
+        }
+      ]
+    }
+  },
+  {
     "featureId": "js-modules-workers",
     "compatKey": "api.Worker.Worker.ecmascript_modules",
     "kind": "newWithOptions",

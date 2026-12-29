@@ -1,5 +1,11 @@
 /** @typedef {import("../../src/baseline/types").GeneratedDescriptor} GeneratedDescriptor */
 
+// https://wicg.github.io/local-network-access/#fetch-api
+const targetAddressSpace = {
+  index: 1,
+  keyValues: [{ key: "targetAddressSpace", values: ["public", "local", "loopback"] }],
+};
+
 /** @type {GeneratedDescriptor[]} */
 export const manualApi = [
   // https://html.spec.whatwg.org/multipage/interaction.html#dom-focus
@@ -206,6 +212,40 @@ export const manualApi = [
     kind: "newWithOptions",
     name: "Request",
     objectArg: { index: 1, keyValues: [{ key: "priority", values: ["high", "low", "auto"] }] },
+  },
+  {
+    featureId: "local-network-access",
+    compatKey: "api.fetch.options_parameter.targetAddressSpace",
+    kind: "callGlobal",
+    name: "fetch",
+    objectArg: targetAddressSpace,
+  },
+  {
+    featureId: "local-network-access",
+    compatKey: "api.Request.Request.options_parameter.targetAddressSpace",
+    kind: "newWithOptions",
+    name: "Request",
+    objectArg: targetAddressSpace,
+  },
+  // https://wicg.github.io/local-network-access/#permissions
+  // The older name and the narrower permission have separate compatibility keys.
+  {
+    featureId: "local-network-access",
+    compatKey: "api.Permissions.permission_local-network-access",
+    kind: "callMemberWithArgs",
+    iface: "Permissions",
+    globals: ["navigator.permissions"],
+    prop: "query",
+    objectArg: { index: 0, keyValues: [{ key: "name", values: ["local-network-access"] }] },
+  },
+  {
+    featureId: "local-network-access",
+    compatKey: "api.Permissions.permission_local-network",
+    kind: "callMemberWithArgs",
+    iface: "Permissions",
+    globals: ["navigator.permissions"],
+    prop: "query",
+    objectArg: { index: 0, keyValues: [{ key: "name", values: ["local-network"] }] },
   },
   {
     featureId: "js-modules-workers",

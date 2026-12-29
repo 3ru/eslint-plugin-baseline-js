@@ -10,6 +10,7 @@
     "webgl2-desynchronized",
     "fetch",
     "fetch-priority",
+    "local-network-access",
     "js-modules-workers",
     "js-modules-service-workers",
     "scroll-into-view-container",

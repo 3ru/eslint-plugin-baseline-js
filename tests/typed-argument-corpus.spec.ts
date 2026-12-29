@@ -30,12 +30,13 @@ function callFor(
         values?.[0] ?? true,
       ]),
     ];
-    args[descriptor.objectArg.index] = `{ ${entries
-      .map(
-        ([key, value]) =>
-          `${form === "dot" ? JSON.stringify(key) : `[${JSON.stringify(key)}]`}: ${JSON.stringify(value)}`,
-      )
-      .join(", ")} }`;
+    const pairs = entries.map(([key, value]) => {
+      const name = JSON.stringify(key);
+      // The DOM library's PermissionName union lags behind the Permissions API.
+      const type = descriptor.iface === "Permissions" ? " as PermissionName" : "";
+      return `${form === "dot" ? name : `[${name}]`}: ${JSON.stringify(value)}${type}`;
+    });
+    args[descriptor.objectArg.index] = `{ ${pairs.join(", ")} }`;
   }
   const member = (base: string, prop: string, nullable = false) => {
     const optional = nullable || form === "optional" || form === "parenthesized";
@@ -62,6 +63,7 @@ describe("typed argument descriptor corpus", () => {
         'declare global { interface ScrollIntoViewOptions { container?: "nearest" | "all" } }',
         "var custom = {",
         "  focus(_options: FocusOptions) {},",
+        "  query(_descriptor: object) {},",
         "  register(..._args: unknown[]) {},",
         "  scrollIntoView(_options: ScrollIntoViewOptions) {},",
         "  getContext(_mode: string, _options: object) {},",
