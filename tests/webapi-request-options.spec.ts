@@ -209,6 +209,9 @@ describe("RequestInit options", () => {
     expect(native).toHaveLength(2);
     for (const setup of [
       "Reflect.set(window, 'fet' + 'ch', mock, {});",
+      "Reflect.set({ fetch: mock }, 'fe' + 'tch', mock, {});",
+      "Reflect.set({ get fetch() { return mock; } }, 'fe' + 'tch', mock, window);",
+      "Reflect.set({ fetch: mock }, maybe ? 'fetch' : 'other', mock, window);",
       "Reflect.set(window, 'fetch', mock, undefined);",
       "Reflect.set(window, 'fetch', mock, receiver);",
       "Reflect.set(window, 'fetch', mock, maybe ? window : {});",
@@ -228,6 +231,9 @@ describe("RequestInit options", () => {
     for (const setup of [
       "Reflect.set(window, 'fetch', mock, window);",
       "Reflect.set({}, 'fet' + 'ch', mock, window);",
+      "Reflect.set({ fetch: mock }, 'fe' + 'tch', mock, window);",
+      "Reflect.set({ value: mock, writable: false }, 'fe' + 'tch', mock, window);",
+      "Reflect.set({ set fetch(v) { this.fetch = v; } }, 'fe' + 'tch', mock, window);",
       "const p = Object.create({ set fetch(v) { this.fetch = v; } }); Reflect.set(p, 'fetch', mock, window);",
       "const p = new Proxy({}, { set: Reflect.set }); Reflect.set(p, 'fetch', mock, window);",
       "const p = new Proxy({}, { set: Reflect.set }); Reflect.set(Object.create(p), 'fetch', mock, window);",

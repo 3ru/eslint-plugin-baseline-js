@@ -1145,10 +1145,19 @@ export class Aliases extends Groups {
       return;
     }
     if (member.parent.type === "ObjectPattern") return;
-    const { parent } = wrapped(member.parent);
-    if (parent.type === "CallExpression" && namedWrites.has(this.operationOf(parent) ?? "")) {
+    const holder = wrapped(member.parent);
+    const { parent } = holder;
+    const operation = parent.type === "CallExpression" ? this.operationOf(parent) : undefined;
+    const position = operation ? namedWrites.get(operation) : undefined;
+    // A Reflect.set target supplies ordinary members. An unknown key does not
+    // make those members escape as if they were fields of a descriptor.
+    if (
+      parent.type === "CallExpression" &&
+      position !== undefined &&
+      !(operation === "Reflect.set" && parent.arguments[0] === holder)
+    ) {
       // A descriptor gives its functions and its value to the member that the call names.
-      const name = parent.arguments[namedWrites.get(this.operationOf(parent) ?? "") ?? 0];
+      const name = parent.arguments[position];
       const isNamed =
         !!name &&
         (getStaticPropertyName(name, true, this.index.sourceCode) !== null ||
