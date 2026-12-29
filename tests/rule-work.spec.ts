@@ -357,6 +357,16 @@ describe("work per file", () => {
     expect(((await steps(200)) - (await steps(100))) / 100).toBeLessThanOrEqual(limit);
   });
 
+  it("does not look up every member when a generic key can name an unrelated field", async () => {
+    const { checkerCalls } = await measure(`
+      type Panel = HTMLElement & { itemTotal: number };
+      export function read<K extends keyof Panel>(panel: Panel, key: K) {
+        return panel[key];
+      }`);
+    // Resolving the key and its constraint takes a few calls. HTMLElement has hundreds of members.
+    expect(checkerCalls).toBeLessThan(20);
+  });
+
   it.each([
     ["keys that cannot name a member", computedReads(3)],
     [

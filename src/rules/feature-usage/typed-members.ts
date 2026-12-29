@@ -81,7 +81,7 @@ export interface MemberResolver {
 export function createMemberResolver(
   sourceCode: SourceCode,
   services: TypedParserServices | undefined,
-  { typed, receiverNames }: DescriptorIndex,
+  { typed, typedNames, receiverNames }: DescriptorIndex,
 ): MemberResolver {
   const types = services ? createPlatformTypes(services, sourceCode.ast) : noTypes;
   const index = createSourceIndex(sourceCode);
@@ -93,7 +93,9 @@ export function createMemberResolver(
     const symbol = types.symbolKey(key);
     if (symbol) return [symbol];
     const names = types.literalKeys(key);
-    return names.some((name) => name.startsWith("@@")) ? [] : names.map((prop) => ({ prop }));
+    // A union can only report a feature shared by all of its names.
+    if (names.some((name) => name.startsWith("@@") || !typedNames.has(name))) return [];
+    return names.map((prop) => ({ prop }));
   }
 
   /**
