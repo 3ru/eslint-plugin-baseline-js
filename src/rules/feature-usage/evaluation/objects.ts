@@ -220,8 +220,8 @@ export interface Realm {
   isPatched(key: string): boolean;
   describe(object: AbstractObject, describedBy: AbstractObject, key: string, at: Node): Value;
   effectOfWrite(describedBy: AbstractObject, key: string, at: Node): MemberWrite;
-  /** Whether the object has a member of the platform that no program can redefine. */
-  protects(object: AbstractObject, key: string): boolean;
+  /** A fixed member can be a non-enumerable ECMAScript constant or another protected property. */
+  protectionOf(object: AbstractObject, key: string): "constant" | "fixed" | undefined;
   /** Whether the object itself has a member of the platform that a program can delete. */
   canDelete(object: AbstractObject, key: string): boolean;
   /** The initial descriptor of an own data property that the platform provides. */
@@ -596,9 +596,13 @@ export function createObjectModel(state: State, realm: Realm, identities: Identi
     // A browser can supply an own property that no visible code defined. A frozen
     // instance cannot define a property that only its prototype has.
     if (typeof slot !== "object") {
-      if (slot === "deleted" || !(realm.canDelete(object, key) || realm.protects(object, key)))
-        return false;
-      if (get || set || enumerable !== undefined) return;
+      if (slot === "deleted") return false;
+      const protection = realm.protectionOf(object, key);
+      if (!protection && !realm.canDelete(object, key)) return false;
+      if (protection === "constant") {
+        // Freezing cannot turn a fixed, non-enumerable value into an accessor.
+        if (get || set || enumerable) return false;
+      } else if (get || set || enumerable !== undefined) return;
       const member = object.described.get(key)?.member;
       if (value && !member) return false;
       const kept = same(member ?? unseen, value);
@@ -621,9 +625,17 @@ export function createObjectModel(state: State, realm: Realm, identities: Identi
     const make = () => redefine(target, key, descriptor, onFailure);
     const { holds } = target.slot(key);
     const isPlatform = holds.some((held) => typeof held === "string" && held !== "deleted");
-    if (isPlatform && realm.protects(target, key))
-      changeProtected(target, key, realm.optional.has(key), onFailure, make);
-    else make();
+    const protection = isPlatform && realm.protectionOf(target, key);
+    if (protection) {
+      // A constant already has all three flags false. Repeating them succeeds and keeps
+      // the value. A browser without the constant can still create an own property.
+      const keepsConstant =
+        protection === "constant" &&
+        descriptor &&
+        Object.values(descriptor).every((field) => field === false);
+      const failure = keepsConstant ? "ignore" : onFailure;
+      changeProtected(target, key, realm.optional.has(key), failure, make);
+    } else make();
   }
 
   function redefine(
@@ -703,16 +715,37 @@ export function createObjectModel(state: State, realm: Realm, identities: Identi
     return false;
   }
 
-  function remove(target: Thing, key: string, at: Node): void {
+  function remove(
+    target: Thing,
+    key: string,
+    at: Node,
+    onFailure: "throw" | "ignore" = "ignore",
+  ): void {
     if (trapOf(target)?.("deleteProperty", [[realm.keyValue(key)]], at)) return;
     changeProperty(target, key, (object) => {
+      // A strict delete can continue past a built-in constant only where it was missing.
+      if (onFailure === "throw" && realm.protectionOf(object, key) === "constant") {
+        const slot = object.slot(key);
+        if (slot.holds.some((held) => held === "absent" || held === "skipped")) {
+          changeProtected(object, key, realm.optional.has(key), onFailure, () => {
+            const remaining = slot.holds.map((held) => afterDelete(held, true));
+            state.write(slot, [...new Set(remaining)]);
+          });
+          return;
+        }
+      }
       if (object.frozen?.holds[0]) return;
       if (isElementKey(key) && setElement(object, key, [undefined])) return;
       const slot = object.slot(key);
       const isGone = realm.canDelete(object, key);
+      // A configurable replacement proves this browser never had the constant.
+      const isReplacement = (held: Slot) =>
+        typeof held === "object" &&
+        held.configurable &&
+        realm.protectionOf(object, key) === "constant";
       state.write(
         slot,
-        slot.holds.map((held) => afterDelete(held, isGone)),
+        slot.holds.map((held) => afterDelete(held, isGone || isReplacement(held))),
       );
     });
   }
@@ -921,7 +954,7 @@ function hasOwn(key: string): (object: AbstractObject) => boolean {
 
 /** `isGone` says that the object had the member of the platform itself and let the program delete it. */
 function afterDelete(held: Slot, isGone = false): Slot {
-  if (typeof held === "object" && !held.configurable) return held;
+  if (held === "deleted" || (typeof held === "object" && !held.configurable)) return held;
   // Code that is not visible may have made the member one that stays.
   return !isGone || held === "hidden" || held === unseen ? "skipped" : "deleted";
 }

@@ -371,8 +371,12 @@ export function createRealm(
       const isKnown = path || isTyped || isMade;
       return { effect: isKnown ? "replaces" : effectOnName(key), mayLack: true };
     },
-    protects(object, key) {
-      return propertiesOf(object, key).some(({ fixed }) => fixed);
+    protectionOf(object, key) {
+      const property = propertiesOf(object, key).find(({ fixed }) => fixed);
+      if (!property) return;
+      return property.kind === "staticMember" && isLanguageObject(property.base)
+        ? "constant"
+        : "fixed";
     },
     canDelete(object, key) {
       // Of the objects that no path names, only a window has a member that a program can delete.
