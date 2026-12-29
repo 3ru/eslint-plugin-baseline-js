@@ -323,6 +323,14 @@ it.each([
     [10],
   ],
   [
+    "a direct call after deleting a configurable built-in behind a cast",
+    "math-sum-precise",
+    `typeof (Math as any).sumPrecise;
+    delete (Math as any).sumPrecise;
+    (Math as any).sumPrecise([1]);`,
+    [],
+  ],
+  [
     "a check and a deletion of a configurable built-in behind a cast",
     "math-sum-precise",
     `typeof (Math as any).sumPrecise;
