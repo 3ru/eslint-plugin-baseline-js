@@ -380,7 +380,9 @@ export function createObjectModel(state: State, realm: Realm, identities: Identi
         up === "absent" ? end : up,
       );
     });
-    const isShadowed = !object.origin.type || !realm.isAmbiguous(key);
+    // An object known only by type can intercept a write before it reaches the prototype.
+    const mayIntercept = forSet && (object.knownBy === "type" || object.knownBy === "nothing");
+    const isShadowed = !mayIntercept && (!object.origin.type || !realm.isAmbiguous(key));
     return union(isShadowed ? found : [...found, [{ describedBy: object, isChanged: true }]]);
   }
 

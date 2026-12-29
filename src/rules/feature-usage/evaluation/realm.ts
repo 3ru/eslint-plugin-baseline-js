@@ -101,8 +101,10 @@ export function createRealm(
   }
 
   function prototypesOf(object: AbstractObject, key?: string): Value {
-    if (object.prototype) return object.prototype.holds;
     const { builtin: name, iface, invoke, isMethod, type } = object.origin;
+    // Reflect owns its operations even if a tracked key such as "set" also occurs on a prototype.
+    if (name === "Reflect" && key && operations.has(`Reflect.${key}`)) return [unseen];
+    if (object.prototype) return object.prototype.holds;
     if (name === "Object.prototype") return [null];
     if (invoke || isMethod || (name !== undefined && operations.has(name)))
       return [builtin("Function.prototype")];

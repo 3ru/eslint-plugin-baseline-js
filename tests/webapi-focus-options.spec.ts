@@ -5,7 +5,9 @@ import { lintWithBaseline } from "./helpers";
 import {
   compatReportedUnder,
   compatYearPolicyMessage,
+  reportingPolicyFor,
   reportingPolicyForCompat,
+  yearPolicyMessage,
 } from "./utils/policy";
 import {
   createTypedFixture,
@@ -27,8 +29,8 @@ const options = {
   includeWebApis: { preset: "auto", only: [feature] },
 } satisfies CommonRuleOptions;
 
-function report(option: keyof typeof keys) {
-  return compatYearPolicyMessage(feature, keys[option], available, `focus({ ${option}: ... })`);
+function report(option: keyof typeof keys, year = available) {
+  return compatYearPolicyMessage(feature, keys[option], year, `focus({ ${option}: ... })`);
 }
 
 describe("[focus-events] HTMLElement.focus options", () => {
@@ -75,6 +77,48 @@ describe("[focus-events] HTMLElement.focus options", () => {
       "const local = Object.assign(document.createElement('input'), { focus(_options: FocusOptions) {} });",
     ].map((setup) => `${setup}\nlocal.focus({ preventScroll: true, focusVisible: false });`);
     expect((await lintTypedPrograms(programs, options)).flat()).toEqual([]);
+  });
+
+  it("checks the frozen prototype on the Reflect.set target", async () => {
+    // Tracking Headers.set must not change how the evaluator resolves Reflect.set.
+    const year = Math.min(
+      reportingPolicyFor(feature),
+      reportingPolicyForCompat("fetch", "api.Headers.set"),
+    );
+    const native = [[7, 9, report("preventScroll", year)]];
+    // An external target can intercept the write. The member may be native, but options require proof.
+    const possible = [
+      [7, 16, yearPolicyMessage(feature, year, "The 'focus' member of HTMLElement instances")],
+    ];
+    const cases = [
+      ["Reflect.set({}, 'fo' + 'cus', mock, button);", []],
+      ["Reflect.set(HTMLElement.prototype, 'fo' + 'cus', mock, button);", native],
+      ["Reflect.set({}, 'fo' + 'cus', mock, receiver);", native],
+      ["Object.freeze(button); Reflect.set({}, 'fo' + 'cus', mock, button);", native],
+      ["Reflect.set(source, 'fo' + 'cus', mock, button);", possible],
+      ["Reflect.set(Object.create(source), 'fo' + 'cus', mock, button);", possible],
+      ["Object.setPrototypeOf(Reflect, { set() {} }); Reflect.set({}, 'focus', mock, button);", []],
+      ["Reflect.set = () => true; Reflect.set({}, 'focus', mock, button);", native],
+    ] as const;
+    const programs = cases.map(
+      ([write]) => `const button = document.createElement('button');
+        const mock = () => {};
+        declare const receiver: object;
+        declare const source: Object;
+        Object.freeze(HTMLElement.prototype);
+        ${write}
+        button.focus({ preventScroll: true });`,
+    );
+    const results = await lintTypedPrograms(programs, {
+      available: year,
+      includeWebApis: { preset: "auto", only: [feature, "fetch"] },
+    });
+    for (const [index, [write, expected]] of cases.entries()) {
+      const reports = results[index]
+        .filter(({ message }) => message.includes(`Feature ID: ${feature}.`))
+        .map(({ line, column, message }) => [line, column, message]);
+      expect(reports, write).toEqual(expected);
+    }
   });
 
   it("reports one applicable option per call in typed JavaScript and respects opt-outs", async () => {
