@@ -1,7 +1,9 @@
 import type { Scope } from "eslint";
 import type { Class, ForInStatement, ForOfStatement, MemberExpression, Node } from "estree";
 import { getGlobalPath, getStaticPropertyName, isTypeSyntax, unwrap } from "../../../util/ast";
+import { canNameMember } from "../member-keys";
 import { entryOf, memoize } from "../memoize";
+import type { PlatformTypes } from "../platform-types";
 import { type Child, contains, isTarget, type SourceIndex, wrapped } from "../source-index";
 import { builtinMethods, builtins, namedWrites, openWrites } from "./builtins";
 import { type Flow, flows } from "./flows";
@@ -39,7 +41,10 @@ export class Aliases extends Groups {
   /** Where the file names the prototype of each of its classes and functions. */
   private prototypeSites?: Map<Node, Child[]>;
 
-  constructor(private readonly index: SourceIndex) {
+  constructor(
+    private readonly index: SourceIndex,
+    private readonly types: PlatformTypes,
+  ) {
     super();
   }
 
@@ -674,6 +679,8 @@ export class Aliases extends Groups {
 
   /** Notes that a member changes whose name an expression gives. */
   private changeUnder(group: Group, key: Node): void {
+    if (key.type === "Identifier" && canNameMember(key, this.index.sourceCode))
+      for (const name of this.types.literalKeys(key)) find(group).changed.add(name);
     const keys = this.valueOf(key);
     find(group).keys.add(keys);
     this.need(group, keys);

@@ -62,7 +62,7 @@ export function createInquiry(
   /** The names of the members that a platform interface has. */
   members: ReadonlySet<string>,
 ): Inquiry {
-  const aliases = new Aliases(index);
+  const aliases = new Aliases(index, types);
   const callers = new Callers(aliases, index, types);
   const gaps = new Gaps(callers);
   /** The last evaluation for each group of a region. */

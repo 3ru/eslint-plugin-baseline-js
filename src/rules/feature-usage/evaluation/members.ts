@@ -2,6 +2,7 @@ import type { MemberExpression, Node } from "estree";
 import type ts from "typescript";
 import { GLOBAL_OBJECT_NAMES } from "../../../util/ast";
 import { entryOf } from "../memoize";
+import { maxAlternatives } from "./limits";
 import { isHandler } from "./listeners";
 import type { Machine } from "./machine";
 import { AbstractObject, type Found, type PlatformMember, type Thing, type Value } from "./objects";
@@ -120,7 +121,12 @@ export class Members {
     const { expressions, protocols } = this.machine;
     const value = expressions.evaluate(key);
     const keys = keysIn(value);
-    return keys === "any" ? keysIn(protocols.toPrimitive(value, "string", key)) : keys;
+    if (keys !== "any") return keys;
+    const converted = keysIn(protocols.toPrimitive(value, "string", key));
+    if (converted !== "any" || key.type !== "Identifier") return converted;
+    // A parameter can have a fixed name even when the caller is outside this file.
+    const names = this.machine.types.literalKeys(key);
+    return names.length && names.length <= maxAlternatives ? keysIn(names) : "any";
   }
 
   /** Reads a member expression. `self` is what a call of the member gets as `this`. */

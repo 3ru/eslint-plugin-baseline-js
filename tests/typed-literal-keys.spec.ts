@@ -1,0 +1,40 @@
+import { expect, it } from "vitest";
+import { markReports, withoutMarks } from "./utils/marks";
+import { reportingPolicyFor } from "./utils/policy";
+import { lintTypedPrograms } from "./utils/typed-fixture";
+
+it("checks the names a key can have at the read", async () => {
+  const features = ["getorinsert", "set-methods"];
+  const setup = "const m = new Map<string, number>(), s = new Set<number>();";
+  const cases = [
+    'function f(k: string) { if (k === "getOrInsert") m[«k»]("a", 1); }',
+    'function f(k: string) { if (k !== "getOrInsert") return; m[«k»]("a", 1); }',
+    'function f(k: string) { if (k === "union" || k === "difference") s[«k»](s); }',
+    'function f(k: string) { if (k === "union" || k === "add") return s[k]; }',
+    'function f(input: string) { const k = input + "n"; if (k === "union") s[«k»](s); }',
+    'for (const k in { union: true }) if (k === "union") s[«k»](s);',
+    'function f<K extends "getOrInsert">(k: K) { return m[«k»]("id", 1); }',
+    'function f<K extends "union" | "difference">(k: K) { return s[«k»](s); }',
+    'type Ops = Pick<Set<number>, "union" | "difference">; function f<K extends keyof Ops>(k: K) { return s[«k»](s); }',
+    'function f<K extends "union">(k: K | "difference") { return s[«k»](s); }',
+    'function f<T extends { key: "union" | "difference" }>(k: T["key"]) { return s[«k»](s); }',
+    'function f<K extends "union" | "add">(k: K) { return s[k]; }',
+    "function f<K extends keyof Set<number>>(k: K) { return s[k]; }",
+    "function f<K extends string>(k: K, table: Record<K, number>) { return table[k]; }",
+    'class Local extends Map<string, number> { getOrInsert() { return 0; } } function f<K extends "getOrInsert">(k: K) { return new Local()[k](); }',
+    'function f(k: string) { if (k === "getOrInsert") { m.getOrInsert = () => 1; m[k]("id", 1); } }',
+    'function f(k: string) { if (k === "getOrInsert") { m[k] = () => 1; m[k]("id", 1); } }',
+    'function f<K extends "getOrInsert">(k: K) { m.getOrInsert = () => 0; return m[k]("id", 1); }',
+    'function f<K extends "getOrInsert">(k: K) { m[k] = () => 0; return m[k]("id", 1); }',
+    'declare const k: "getOrInsert"; m[k] = () => 0; m[k]("id", 1);',
+    "const k = `union`; function f() { return s[«k»](s); }",
+  ];
+  const sources = cases.map((code) => `${setup}\n${withoutMarks(code)}`);
+  const results = await lintTypedPrograms(sources, {
+    available: reportingPolicyFor(...features),
+    includeJsBuiltins: { preset: "type-aware", only: features },
+  });
+  expect(results.map((reports, index) => markReports(withoutMarks(cases[index]), reports))).toEqual(
+    cases,
+  );
+});

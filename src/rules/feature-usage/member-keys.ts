@@ -2,11 +2,7 @@ import type { Rule, Scope, SourceCode } from "eslint";
 import type { Expression, Node, Pattern } from "estree";
 import { bindingOf } from "../../util/ast";
 
-const OPEN_KEYWORDS: ReadonlySet<string> = new Set([
-  "TSBigIntKeyword",
-  "TSNumberKeyword",
-  "TSStringKeyword",
-]);
+const OPEN_KEYWORDS: ReadonlySet<string> = new Set(["TSBigIntKeyword", "TSNumberKeyword"]);
 
 function hasOpenType(value: Node): boolean {
   switch (value.type) {
@@ -31,16 +27,38 @@ function annotation(pattern: Pattern): string | undefined {
   return typeAnnotation?.typeAnnotation.type;
 }
 
-function holdsOpenType({ defs }: Scope.Variable): boolean {
+/** A string can narrow to a few names if the program tests it before using it as a key. */
+const onlyAsKey = new WeakMap<Scope.Variable, boolean>();
+
+function isOnlyKey(variable: Scope.Variable): boolean {
+  let only = onlyAsKey.get(variable);
+  if (only === undefined) {
+    only = variable.references.every(({ identifier, init }) => {
+      const { parent } = identifier as Rule.Node;
+      return init || (parent?.type === "MemberExpression" && parent.property === identifier);
+    });
+    onlyAsKey.set(variable, only);
+  }
+  return only;
+}
+
+function holdsOpenType(variable: Scope.Variable): boolean {
+  const { defs } = variable;
   const [definition] = defs;
   if (defs.length !== 1 || definition.name.type !== "Identifier") return false;
   const declared = annotation(definition.name);
+  if (declared === "TSStringKeyword") return isOnlyKey(variable);
   if (declared) return OPEN_KEYWORDS.has(declared);
   if (definition.type !== "Variable" || definition.node.id !== definition.name) return false;
   const { init } = definition.node;
+  if (
+    (init?.type === "TemplateLiteral" && init.expressions.length) ||
+    (init?.type === "BinaryExpression" && init.operator === "+")
+  )
+    return isOnlyKey(variable);
   if (init) return hasOpenType(init);
   const loop = (definition.parent as Rule.Node).parent as Node | null;
-  return loop?.type === "ForInStatement" && loop.left === definition.parent;
+  return loop?.type === "ForInStatement" && loop.left === definition.parent && isOnlyKey(variable);
 }
 
 /**

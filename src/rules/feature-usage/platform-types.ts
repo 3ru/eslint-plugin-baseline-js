@@ -366,7 +366,8 @@ export function createPlatformTypes(services: TypedParserServices, ast: Node): P
         return !declaring || implementsMember(declaring, declaration);
       }),
     literalKeys(property) {
-      const type = typeAt(property);
+      const key = typeAt(property);
+      const type = key && !key.isLiteral() ? (checker.getBaseConstraintOfType(key) ?? key) : key;
       const parts = type?.isUnion() ? type.types : type ? [type] : [];
       const isClosed = parts.length > 0 && parts.every((part) => part.isStringLiteral());
       return isClosed ? parts.map((part) => (part as ts.StringLiteralType).value) : [];

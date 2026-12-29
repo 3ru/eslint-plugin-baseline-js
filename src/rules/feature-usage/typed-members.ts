@@ -176,8 +176,9 @@ export function createMemberResolver(
     branches: readonly ts.Type[],
     key: MemberKey,
   ): readonly ts.Type[] {
-    // A symbol can reach a write through an alias, with no token that spells its name there.
-    if (key.escapedName === undefined && !inquiry.mayChange(key.prop)) return branches;
+    // A key that only the type names can reach a write without any token spelling it.
+    const fromType = "computed" in site && site.computed && index.keyOf(site) === null;
+    if (!fromType && key.escapedName === undefined && !inquiry.mayChange(key.prop)) return branches;
     const effects = branches.map((branch) => effectOnType(types, branch, key));
     const hasSetter = effects.length > 0 && effects.every((effect) => effect === "sets");
     return inquiry.answer({ site, object, name: key.prop, types: branches, hasSetter }).types;
