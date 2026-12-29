@@ -22,6 +22,44 @@ async function messages(
 
 describe("Web API global access forms", () => {
   it.each([
+    [
+      "window",
+      "structuredClone",
+      "structuredClone(value)",
+      "structured-clone",
+      "api.structuredClone",
+    ],
+    ["window", "Request", "new Request(url)", "fetch", "api.Request.Request"],
+    ["URL", "parse", "URL.parse(input)", "url", "api.URL.parse_static"],
+    [
+      "ClipboardItem",
+      "supports",
+      "ClipboardItem.supports(type)",
+      "clipboard-supports",
+      "api.ClipboardItem.supports_static",
+    ],
+  ])("preserves %s.%s when only flags change", async (holder, name, use, id, compat) => {
+    const target = `${holder}, "${name}"`;
+    const native = await messages(`${use};`, id, "module", compat);
+    expect(native).toHaveLength(1);
+    for (const setup of [
+      `Reflect.defineProperty(${target}, {});`,
+      `Object.defineProperty(${target}, { writable: false }); Reflect.set(${target}, shim);`,
+      `Object.defineProperty(${target}, { configurable: false }); Reflect.deleteProperty(${target});`,
+      `Object.defineProperties(${holder}, { ${name}: { enumerable: true } });`,
+    ])
+      expect(await messages(`${setup} ${use};`, id, "module", compat), setup).toEqual(native);
+
+    for (const setup of [
+      `Reflect.deleteProperty(${target}); Object.defineProperty(${target}, {});`,
+      `Object.defineProperty(${target}, { value: shim });`,
+      `Object.defineProperty(${target}, { get() { return shim; } });`,
+      `Reflect.defineProperty(${target}, { enumerable: false }); Reflect.set(${target}, shim);`,
+    ])
+      expect(await messages(`${setup} ${use};`, id, "module", compat), setup).toEqual([]);
+  });
+
+  it.each([
     "window.fetchLater('/collect');",
     "globalThis.fetchLater('/collect');",
     "self.fetchLater('/collect');",
@@ -236,6 +274,25 @@ describe("Web API global access forms", () => {
     expect(await messages(code, featureId)).toHaveLength(1);
   });
 
+  it("follows a computed pattern for each call but not a nested local method", async () => {
+    const direct = "const key = 'structuredClone'; const { [key]: copy } = self;";
+    expect(await messages(`${direct} copy({}); copy({});`, "structured-clone")).toHaveLength(2);
+    const nested = "const { box: { structuredClone: copy } } = window;";
+    expect(await messages(`${nested} copy({}); copy({});`, "structured-clone")).toEqual([]);
+  });
+
+  it("keeps a deletion separate from other prefix operations on the same key", async () => {
+    const use = "structuredClone({});";
+    const before = "const key = 'structuredClone'; ++local.structuredClone;";
+    const after = "--local[key];";
+    const lint = (operation: string) =>
+      messages(`${before} ${operation} ${after} ${use}`, "structured-clone");
+    expect(await lint("delete window[key];")).toEqual([]);
+    expect(await lint("delete (window.structuredClone);")).toEqual([]);
+    expect(await lint("delete other.structuredClone;")).toHaveLength(1);
+    expect(await lint("if (reset) delete window.structuredClone;")).toHaveLength(1);
+  });
+
   it("follows a path of any length to a global", async () => {
     const length = 8000;
     const patterns = Array.from({ length }, (_, i) => `const { window: w${i + 1} } = w${i};`);
@@ -250,6 +307,11 @@ describe("Web API global access forms", () => {
     const all = await messages(code, featureId, "script");
     return all.filter((message) => message.endsWith(`Feature ID: ${featureId}.`));
   }
+
+  it("checks the binding at each use of a cached global alias", async () => {
+    const code = "const copy = structuredClone; copy({}); with ({ copy: shim }) copy({});";
+    expect(await reportsIn(code, "structured-clone")).toHaveLength(1);
+  });
 
   it.each([
     "with ({}) structuredClone({});",

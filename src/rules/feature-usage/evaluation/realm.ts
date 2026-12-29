@@ -6,11 +6,13 @@ import { isLanguageObject, ownerOf } from "../member-tables";
 import type { PlatformTypes } from "../platform-types";
 import { interfaceName } from "../program-types";
 import {
+  bindingAt,
   deletableFrom,
   effectOnName,
   effectOnType,
   type PlatformProperty,
   propertyAt,
+  receiverInterface,
 } from "../write-effects";
 import { builtinMethods, builtins as operations } from "./builtins";
 import type { Heap } from "./heap";
@@ -43,6 +45,7 @@ export function createRealm(
 ) {
   const builtins = new Map<string, AbstractObject>();
   const methods = new Map<string, AbstractObject>();
+  const symbols = new Map<string, AbstractObject>();
   /** Keys that visible code wrote on a built-in prototype, and on the prototype of a class. */
   const patched = new Set<string>();
   const classKeys = new Set<string>();
@@ -98,15 +101,20 @@ export function createRealm(
   }
 
   function prototypesOf(object: AbstractObject, key?: string): Value {
-    if (object.prototype) return object.prototype.holds;
     const { builtin: name, iface, invoke, isMethod, type } = object.origin;
+    // Reflect owns its operations even if a tracked key such as "set" also occurs on a prototype.
+    if (name === "Reflect" && key && operations.has(`Reflect.${key}`)) return [unseen];
+    if (object.prototype) return object.prototype.holds;
     if (name === "Object.prototype") return [null];
     if (invoke || isMethod || (name !== undefined && operations.has(name)))
       return [builtin("Function.prototype")];
     if (!type || name === "Function.prototype") return [builtin("Object.prototype")];
     if (name && isTypedArray(name)) return [builtin("TypedArray")];
     const chain = chainsOf(object);
-    if (chain.length === 0) return [iface ? builtin(`${iface}.prototype`) : unseen];
+    if (chain.length === 0) {
+      const owner = iface ?? (name && receiverInterface(name));
+      return [owner ? builtin(`${owner}.prototype`) : unseen];
+    }
     if (!name?.endsWith(".prototype")) return chain.map(([next]) => nextPrototype(next));
     return chain.map(([current, next]) => {
       if (name !== "TypedArray.prototype" && inheritsFromTypedArray(current, key))
@@ -242,6 +250,13 @@ export function createRealm(
     if (key === "toJSON" && chainsOf(describedBy).length) return builtin("toJSON");
     const method = platformMethod(describedBy, key, at);
     if (method && !builtinMethods.has(key)) return method;
+    // A method read on an untyped native instance can be bound and put back.
+    if (!method && !member && origin.iface && isLanguageObject(origin.iface) && tracked.has(key)) {
+      const prototype = `${origin.iface}.prototype`;
+      const property = propertyAt(prototype, key);
+      if (property && !property.write)
+        return builtin(`${prototype}.${key}`, { type, member: { prop: key } });
+    }
     const operation = builtinMember(describedBy, key);
     if (operation) return builtin(operation, { type, member: method?.origin.member ?? member });
     if (method) return method;
@@ -253,12 +268,26 @@ export function createRealm(
     const isLanguage = names.some((name) => isLanguageObject(name));
     const holder = pathOf(describedBy);
     const path = holder && `${holder}.${key}`;
-    const made = { type, member, path, suppliedBy: origin.type?.(), isLanguage };
+    // The listed method receivers on navigator have [SameObject] in Web IDL.
+    if (path && receiverInterface(path)) return builtin(path, { type, member });
+    const made = {
+      type,
+      member,
+      path,
+      suppliedBy: origin.type?.(),
+      suppliedAs: describedBy.assertedType,
+      isLanguage,
+    };
     const isUnknown = object.knownBy === "nothing" && !member;
     return adopt(new AbstractObject(made, isUnknown ? "nothing" : "type"), at);
   }
 
   function supply(source: AbstractObject, prop: string): ReturnType<Realm["supply"]> {
+    // A Web IDL global operation such as fetch survives an object spread.
+    if (source === globalObject && bindingAt("window", prop)?.enumerable) {
+      const member = builtin(prop, { member: { prop, isGlobal: true } });
+      return { value: [member], certain: true };
+    }
     const { isSnapshot } = source.origin;
     const type = typeOf(source);
     if (!type || types.isAny(type)) {
@@ -311,10 +340,19 @@ export function createRealm(
     tracked,
     optional,
     prototypesOf,
+    keyValue(key) {
+      if (!key.startsWith("@@")) return key;
+      // Undo the escaping in keysIn before exposing a key to the program.
+      if (key.startsWith("@@@")) return key.slice(1);
+      return symbols.get(key) ?? builtin(`Symbol.${key.slice(2)}`, { key });
+    },
     noteSetter(object, key) {
       const { type, builtin: name, invoke } = object.origin;
       const isIdentified = !type || name || invoke || object.prototype || chainsOf(object).length;
       if (!isIdentified) ambiguous.add(key);
+    },
+    noteFrozenPrototype() {
+      for (const key of tracked) patched.add(key);
     },
     isAmbiguous: (key) => ambiguous.has(key),
     isPatched: (key) => patched.has(key),
@@ -347,14 +385,44 @@ export function createRealm(
       const isKnown = path || isTyped || isMade;
       return { effect: isKnown ? "replaces" : effectOnName(key), mayLack: true };
     },
-    protects(object, key) {
-      return propertiesOf(object, key).some(({ fixed }) => fixed);
+    protectionOf(object, key) {
+      const property = propertiesOf(object, key).find(({ fixed }) => fixed);
+      if (!property) return;
+      return property.kind === "staticMember" && isLanguageObject(property.base)
+        ? "constant"
+        : "fixed";
     },
     canDelete(object, key) {
       // Of the objects that no path names, only a window has a member that a program can delete.
-      const path = pathOf(object) ?? "window";
+      const path = pathOf(object);
       const properties = propertiesOf(object, key);
-      return properties.length > 0 && properties.every((it) => deletableFrom(it) === path);
+      if (properties.length)
+        return properties.every((it) => deletableFrom(it) === (path ?? "window"));
+      return path !== undefined && bindingAt(path, key) !== undefined;
+    },
+    ownDataProperty(object, key) {
+      const path = pathOf(object);
+      if (!path) return;
+      const isGlobal = object === globalObject;
+      const name = isGlobal ? key : `${path}.${key}`;
+      // Web IDL operations are enumerable, unlike ECMAScript methods. Defining
+      // a property on an instance must still shadow any inherited method.
+      const property = propertyAt(path, key);
+      const method =
+        property &&
+        !property.write &&
+        !property.fixed &&
+        (property.kind === "callStatic" ||
+          (property.kind === "instanceMember" && path.endsWith(".prototype")));
+      const enumerable = method
+        ? property.compatKey?.startsWith("api.")
+        : bindingAt(path, key)?.enumerable;
+      if (enumerable === undefined) return;
+      const isLanguage = isLanguageObject(name.split(".")[0]);
+      const value =
+        object.described.get(key)?.member ??
+        builtin(name, { member: { prop: key, isGlobal }, isLanguage });
+      return { value, enumerable, writable: true, configurable: true };
     },
     isAttribute: (object, key) =>
       branchesOf(object).some((branch) => types.isAttribute(branch, key)),
@@ -367,7 +435,7 @@ export function createRealm(
   };
 
   return {
-    ...{ ...realm, globalObject, builtin, classKeys, isPresent },
+    ...{ ...realm, globalObject, builtin, classKeys, symbols, isPresent },
     /** Whether the object is one of the platform, and not data that was read from one. */
     isPlatformObject: (object: AbstractObject) =>
       !object.origin.isSnapshot && (!!object.origin.builtin || chainsOf(object).length > 0),

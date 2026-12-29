@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "noEmit": true,
+    "lib": ["ES2024"]
+  },
+  "include": ["tests/**/*.ts", "src/**/__tests__/**/*.ts"],
+  "exclude": ["tests/bench"]
+}

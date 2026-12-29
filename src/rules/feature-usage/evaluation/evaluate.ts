@@ -55,13 +55,14 @@ export function evaluate(
 function runRoot({
   calls,
   frames,
-  region: { isClosed, root },
+  region,
   sourceCode,
   state,
   statements,
 }: Machine): readonly (() => void)[] {
+  const { root } = region;
   if (root.type === "Program") {
-    statements.complete(() => statements.runAll(root));
+    statements.complete(() => statements.runAll(region.programBody));
     return [];
   }
   const outer: FunctionNode[] = [];
@@ -78,5 +79,5 @@ function runRoot({
   };
   state.turn(run);
   // Another run finds the same state, unless something outlives the first one.
-  return isClosed ? [] : [run];
+  return region.isClosed ? [] : [run];
 }

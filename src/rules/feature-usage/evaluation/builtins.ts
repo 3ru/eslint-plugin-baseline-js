@@ -1,6 +1,9 @@
 import type { Node } from "estree";
+import { getGlobalPath } from "../../../util/ast";
+import type { PlatformTypes } from "../platform-types";
+import type { SourceIndex } from "../source-index";
 import { copies } from "./copies";
-import { maxElements } from "./limits";
+import { maxAlternatives, maxElements } from "./limits";
 import { listMethods } from "./lists";
 import type { Machine } from "./machine";
 import { mapMethods } from "./maps";
@@ -9,6 +12,8 @@ import {
   type Arguments,
   argumentsOf,
   type Descriptor,
+  descriptorFields,
+  type KeySelection,
   type Origin,
   plain,
   type Slot,
@@ -20,31 +25,49 @@ import {
   argument,
   callEach,
   eachKey,
+  type Keys,
   keysIn,
   type Operation,
   present,
+  typedKeys,
   undefinedValue,
 } from "./operation";
-import { truthOf } from "./operators";
+import { truthOf, unanimous } from "./operators";
 import { Cell, union, unseen } from "./state";
 import { textMethods } from "./texts";
 import { isVisibleFunction, webBuiltins } from "./web-builtins";
 
 const noType = () => undefined;
 
-function readDescriptor({ model }: Machine, value: Value, at: Node): Descriptor | undefined {
+function readDescriptors(
+  { model }: Machine,
+  value: Value,
+  at: Node,
+): readonly (Descriptor | undefined)[] {
   const [source] = value;
-  if (value.length !== 1 || !(source instanceof AbstractObject)) return;
-  const fields: Record<string, unknown> = {};
-  for (const field of ["value", "get", "set", "enumerable", "writable", "configurable"]) {
+  if (value.length !== 1 || !(source instanceof AbstractObject)) return [undefined];
+  let choices: Record<string, Value | boolean>[] = [{}];
+  for (const field of descriptorFields) {
     const found = model.find(source, field);
-    if (found.length === 1 && found[0] === "absent") continue;
-    if (found.some((end) => typeof end === "object" && "describedBy" in end)) return;
-    const held = model.get(source, field, at);
+    if (found.every((end) => typeof end === "string")) continue;
+    if (found.some((end) => typeof end === "object" && "describedBy" in end)) return [undefined];
+    const supplied: Thing[] = [];
+    const held = model.get(source, field, at, (end, items) => {
+      if (typeof end === "object") supplied.push(...items);
+    });
     const isFlag = field !== "value" && field !== "get" && field !== "set";
-    fields[field] = isFlag ? held.some((item) => item !== false && item !== undefined) : held;
+    const result = isFlag ? unanimous(supplied, truthOf) : supplied.length ? supplied : held;
+    if (result === undefined)
+      choices = choices.flatMap((known) => [
+        { ...known, [field]: true },
+        { ...known, [field]: false },
+      ]);
+    // An omitted field can keep a native method. An explicit undefined value replaces it.
+    else if (found.some((end) => typeof end === "string"))
+      choices = choices.flatMap((known) => [known, { ...known, [field]: result }]);
+    else for (const known of choices) known[field] = result;
   }
-  return fields;
+  return choices.length > maxAlternatives ? [undefined] : choices;
 }
 
 function writeDescriptor(machine: Machine, slot: Slot, at: Node, role: string): Value {
@@ -55,20 +78,46 @@ function writeDescriptor(machine: Machine, slot: Slot, at: Node, role: string): 
   return [descriptor];
 }
 
+/** A direct write can take a key whose type fixes the internal name at the call. */
+export function typedWriteName(
+  at: Node,
+  index: SourceIndex,
+  types: PlatformTypes,
+  value?: Value,
+): string | undefined {
+  if (at.type !== "CallExpression") return;
+  // A spread, `call` or `bind` can put the key in a different position.
+  const [target, key] = at.arguments;
+  if (!key || target.type === "SpreadElement") return;
+  const path = getGlobalPath(at.callee, index.sourceCode)?.names.join(".");
+  if (!path || namedWrites.get(path) !== 1) return;
+  const keys = typedKeys(index, types, key, value);
+  return keys === "any" || keys.length !== 1 ? undefined : keys[0];
+}
+
+function writtenKeys(machine: Machine, at: Node, value: Value): Keys {
+  const keys = keysIn(value);
+  if (keys !== "any") return keys;
+  const name = typedWriteName(at, machine.index, machine.types, value);
+  return name === undefined ? keys : [name];
+}
+
 function defineProperty(onFailure: "throw" | "ignore"): Operation {
   return (machine, invocation) => {
     const { model } = machine;
     const [target, key, field] = [0, 1, 2].map((index) => argument(invocation, index, machine));
     const objects = present(target);
-    const descriptor = readDescriptor(machine, field, invocation.at);
-    const defineAny = () => {
-      machine.calls.callUnseen(invocation.args, invocation.at);
-      const added = descriptor?.value ?? [unseen];
-      model.each(objects, (thing) => model.setAny(thing, added));
+    const descriptors = readDescriptors(machine, field, invocation.at);
+    const define = (name?: string) => {
+      if (name === undefined) machine.calls.callUnseen(invocation.args, invocation.at);
+      model.each(objects, (thing) =>
+        model.each(descriptors, (descriptor) => {
+          if (name === undefined) model.defineAny(thing, descriptor, onFailure);
+          else model.define(thing, name, descriptor, onFailure);
+        }),
+      );
     };
-    const define = (name: string) =>
-      model.each(objects, (thing) => model.define(thing, name, descriptor, onFailure));
-    eachKey(machine, keysIn(key), define, defineAny);
+    eachKey(machine, writtenKeys(machine, invocation.at, key), define, define);
     return onFailure === "throw" ? objects : [unseen];
   };
 }
@@ -76,11 +125,15 @@ function defineProperty(onFailure: "throw" | "ignore"): Operation {
 function defineAll(machine: Machine, target: Value, descriptors: Value, at: Node): void {
   const { model } = machine;
   model.each(present(descriptors), (source) => {
-    const names = source instanceof AbstractObject ? model.namesOf(source, true) : undefined;
+    const names =
+      source instanceof AbstractObject ? model.namesOf(source, "enumerable") : undefined;
     const define = (name: string) => {
-      const descriptor = readDescriptor(machine, model.get(source, name, at), at);
+      const choices = readDescriptors(machine, model.get(source, name, at), at);
       model.each(names?.isExact ? [true] : [true, false], (isDefined) => {
-        if (isDefined) model.each(target, (thing) => model.define(thing, name, descriptor));
+        if (isDefined)
+          model.each(target, (thing) =>
+            model.each(choices, (descriptor) => model.define(thing, name, descriptor)),
+          );
       });
     };
     const defineAny = () => model.each(target, (thing) => model.setAny(thing, [unseen]));
@@ -160,19 +213,26 @@ const getOwnPropertyDescriptors: Operation = (machine, invocation) => {
   });
 };
 
+type ListEntry = (
+  key: Value,
+  value: () => Value,
+  machine: Machine,
+  at: Node,
+  index: number,
+) => Value;
+
 /** Lists the members of an object as an array. */
-function listProperties(
-  isAll: boolean,
-  entryOf: (key: Value, value: () => Value, machine: Machine, at: Node, index: number) => Value,
-): Operation {
+function listProperties(mode: KeySelection, entryOf: ListEntry = (key) => key): Operation {
   return (machine, invocation) => {
     const { at } = invocation;
     const { heap, model } = machine;
     return model.collect(argument(invocation, 0, machine), (source) => {
-      const names = source instanceof AbstractObject ? model.namesOf(source, isAll) : undefined;
+      const names = source instanceof AbstractObject ? model.namesOf(source, mode) : undefined;
       if (!names) return [heap.typed(at)];
-      const read = ([key]: Value) =>
-        typeof key === "string" ? model.get(source, key, at) : model.getAny(source, at);
+      const read = (key: Value) => {
+        const names = keysIn(key);
+        return names === "any" ? model.getAny(source, at) : model.get(source, names[0], at);
+      };
       const entries = names.items.map((key, index) =>
         entryOf(key, () => read(key), machine, at, index),
       );
@@ -180,9 +240,6 @@ function listProperties(
     });
   };
 }
-
-const listKeys = listProperties(false, (key) => key);
-const listAllKeys = listProperties(true, (key) => key);
 
 /** Whether an object has a member of its own. */
 function hasOwn(target: Value, key: Value): Value {
@@ -253,7 +310,12 @@ const bindFunction: Operation = (machine, invocation) => {
       const values = [...args.values.slice(1), ...given.values];
       return calls.call(target, bound, { ...given, values }, site);
     };
-    const made = heap.make(at, { type: noType, member: target.origin.member, invoke }, target);
+    const { member, binding, builtin, path } = target.origin;
+    const boundTarget = {
+      target: binding?.target ?? builtin ?? path,
+      prepends: !!binding?.prepends || args.open || args.values.length > 1,
+    };
+    const made = heap.make(at, { type: noType, member, binding: boundTarget, invoke }, target);
     // Who gets the function gets it with the values that it is bound to.
     const closure = calls.closureOf(target);
     if (closure && region.isInvolved(closure.node))
@@ -264,13 +326,49 @@ const bindFunction: Operation = (machine, invocation) => {
   });
 };
 
+/** Only a private literal or a frozen handler without a custom prototype has a known set of traps. */
+function hasKnownTraps(handler: Thing, at: Node, index: SourceIndex): handler is AbstractObject {
+  if (!(handler instanceof AbstractObject) || handler.prototype) return false;
+  const { place, frozen } = handler;
+  if (frozen?.holds.every(Boolean)) return true;
+  if (at.type !== "NewExpression" || place?.type !== "ObjectExpression") return false;
+  const input = at.arguments[1];
+  if (input === place) return true;
+  const alias = input?.type === "Identifier" ? index.variableOf(input) : undefined;
+  const definition = alias?.defs[0];
+  return (
+    definition?.type === "Variable" &&
+    definition.node.init === place &&
+    !!alias?.references.every((ref) => ref.init || ref.identifier === input)
+  );
+}
+
+/** A private literal or a frozen handler can keep Reflect.construct as its only trap. */
+function forwardsConstruction({ index, region }: Machine, handler: Thing, at: Node): boolean {
+  if (!hasKnownTraps(handler, at, index)) return false;
+  // The region can omit a write to the global object or its static methods.
+  if (
+    index.hasChange("Reflect") ||
+    index.sitesOf("Reflect").some((site) => region.isOpen(site, "construct"))
+  )
+    return false;
+  const [slot, ...others] = handler.slot("construct").holds;
+  return (
+    !others.length &&
+    typeof slot === "object" &&
+    "value" in slot &&
+    slot.value instanceof AbstractObject &&
+    slot.value.origin.builtin === "Reflect.construct"
+  );
+}
+
 /** What a handler has no trap for goes to the target. */
 const createProxy: Operation = (machine, invocation) => {
   const { at } = invocation;
   const { calls, heap, identity, model, state } = machine;
   const [target, handler] = [0, 1].map((index) => argument(invocation, index, machine));
   const [holder] = handler;
-  const names = holder instanceof AbstractObject ? model.namesOf(holder, true) : undefined;
+  const names = holder instanceof AbstractObject ? model.namesOf(holder, "strings") : undefined;
   const type = () => machine.types.typeAt(at);
   if (handler.length !== 1 || !names?.isExact) {
     identity.lose(target);
@@ -280,7 +378,14 @@ const createProxy: Operation = (machine, invocation) => {
     return [proxy];
   }
   const traps = new Set(names.items.flat());
-  if (!traps.size) return target;
+  const known = hasKnownTraps(holder, at, machine.index);
+  // A trap can assign another through `this`, or inherit one later from Object.prototype.
+  const forwards = (name: string) =>
+    known &&
+    !traps.has(name) &&
+    !machine.index.changesOf(name).some((site) => site.type !== "Property");
+  if (!traps.size && ["set", "defineProperty", "getOwnPropertyDescriptor"].every(forwards))
+    return target;
   const trap = (name: string, args: readonly Value[], site: Node): Value | undefined =>
     traps.has(name)
       ? callEach(
@@ -295,12 +400,18 @@ const createProxy: Operation = (machine, invocation) => {
     heap.makeList(site, open ? [...values, rest] : values, !open, "arguments"),
   ];
   const [first] = target;
-  const isCall = traps.has("apply") || traps.has("construct");
+  const isCall =
+    traps.has("apply") ||
+    (traps.has("construct") && !(traps.size === 1 && forwardsConstruction(machine, holder, at)));
   const origin: Origin = {
     type,
     trap,
+    mayTrapSet: !forwards("set"),
+    definitionTarget:
+      forwards("getOwnPropertyDescriptor") && forwards("defineProperty") ? target : undefined,
     member: first instanceof AbstractObject && !isCall ? first.origin.member : undefined,
-    read: (key, receiver, site) => trap("get", [[key], receiver], site),
+    binding: first instanceof AbstractObject && !isCall ? first.origin.binding : undefined,
+    read: (key, receiver, site) => trap("get", [[machine.realm.keyValue(key)], receiver], site),
     ...((traps.has("apply") || target.some(isVisibleFunction)) && {
       invoke: (self: Value, args: Arguments, site: Node) =>
         trap("apply", [self, listOf(args, site)], site) ??
@@ -486,11 +597,12 @@ export const builtins: ReadonlyMap<string, Operation> = new Map(
     "Object.getOwnPropertyDescriptor": getOwnPropertyDescriptor,
     "Reflect.getOwnPropertyDescriptor": getOwnPropertyDescriptor,
     "Object.getOwnPropertyDescriptors": getOwnPropertyDescriptors,
-    "Object.getOwnPropertyNames": listAllKeys,
-    "Object.keys": listKeys,
-    "Reflect.ownKeys": listAllKeys,
-    "Object.values": listProperties(false, (_key, value) => value()),
-    "Object.entries": listProperties(false, (key, value, machine, at, index) => [
+    "Object.getOwnPropertyNames": listProperties("strings"),
+    "Object.getOwnPropertySymbols": listProperties("symbols"),
+    "Object.keys": listProperties("enumerableStrings"),
+    "Reflect.ownKeys": listProperties("all"),
+    "Object.values": listProperties("enumerableStrings", (_key, value) => value()),
+    "Object.entries": listProperties("enumerableStrings", (key, value, machine, at, index) => [
       machine.heap.makeEntry(at, [key, value()], index),
     ]),
     "Object.fromEntries": fromEntries,
@@ -515,13 +627,18 @@ export const builtins: ReadonlyMap<string, Operation> = new Map(
     },
     "Reflect.set": (machine, invocation) => {
       const { model } = machine;
+      const { args, at } = invocation;
       const [target, key, value] = [0, 1, 2].map((index) => argument(invocation, index, machine));
+      // A spread may omit the receiver, which differs from passing undefined.
+      const receiver =
+        args.values[3] ??
+        (args.open ? union([target, argument(invocation, 3, machine)]) : undefined);
       model.each(present(target), (thing) =>
         eachKey(
           machine,
-          keysIn(key),
-          (name) => model.set(thing, name, value, invocation.at),
-          () => model.setAny(thing, value),
+          writtenKeys(machine, at, key),
+          (name) => model.set(thing, name, value, at, "ignore", receiver),
+          () => model.each(receiver ?? [thing], (object) => model.setAny(object, value)),
         ),
       );
       return [unseen];
@@ -532,7 +649,7 @@ export const builtins: ReadonlyMap<string, Operation> = new Map(
       model.each(present(target), (thing) =>
         eachKey(
           machine,
-          keysIn(key),
+          writtenKeys(machine, invocation.at, key),
           (name) => model.remove(thing, name, invocation.at),
           () => model.removeAny(thing),
         ),
@@ -641,7 +758,8 @@ export const namedWrites: ReadonlyMap<string, number> = new Map([
 /** The operations that leave the object that they get as it is. */
 export const readings: ReadonlySet<string> = new Set([
   ...["Object.keys", "Object.values", "Object.entries", "Object.hasOwn", "Reflect.ownKeys"],
-  ...["Object.getOwnPropertyNames", "Object.getOwnPropertyDescriptor", "Object.getPrototypeOf"],
+  ...["Object.getOwnPropertyNames", "Object.getOwnPropertySymbols"],
+  ...["Object.getOwnPropertyDescriptor", "Object.getPrototypeOf"],
   ...["Reflect.get", "Reflect.getOwnPropertyDescriptor", "Reflect.getPrototypeOf"],
 ]);
 

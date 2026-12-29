@@ -27,6 +27,22 @@ it("keeps the target's method when the source inherits it", async () => {
   ]);
 });
 
+it("omits the destructured keys from an object rest copy", async () => {
+  expect(
+    await diagnostics(`
+    const overrides = { getHTML() { return "custom"; }, title: "local" };
+    const { getHTML, ...rest } = overrides;
+    const { title, ...methods } = overrides;
+    const first = document.createElement("div");
+    const second = document.createElement("div");
+    Object.assign(first, rest);
+    Object.assign(second, methods);
+    first.getHTML();
+    second.getHTML();
+  `),
+  ).toEqual([[9, 11, "gethtml"]]);
+});
+
 it("checks the value at each access even when both receivers have the same type", async () => {
   expect(
     await diagnostics(`

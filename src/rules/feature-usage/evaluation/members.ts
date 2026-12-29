@@ -5,7 +5,7 @@ import { entryOf } from "../memoize";
 import { isHandler } from "./listeners";
 import type { Machine } from "./machine";
 import { AbstractObject, type Found, type PlatformMember, type Thing, type Value } from "./objects";
-import { type Keys, keysIn, present } from "./operation";
+import { type Keys, keysIn, present, typedKeys } from "./operation";
 import { union, unseen } from "./state";
 
 /** Every member that running the file reads at one place. */
@@ -19,6 +19,12 @@ export interface Reads {
    * because only data tells which of them are the platform's.
    */
   readonly platform: Set<string | true>;
+  /** Built-in globals that a visible write installed under another global name. */
+  assignedGlobals?: Set<string>;
+  /** Native methods reached at this site. A borrowed method can have a different signature. */
+  methods?: Set<string>;
+  /** Every visible version of the member has arguments bound in advance. */
+  prependsArguments?: boolean;
   /** Some read reaches an object that nothing identifies. */
   unknown: boolean;
   readonly members: Set<PlatformMember>;
@@ -120,7 +126,10 @@ export class Members {
     const { expressions, protocols } = this.machine;
     const value = expressions.evaluate(key);
     const keys = keysIn(value);
-    return keys === "any" ? keysIn(protocols.toPrimitive(value, "string", key)) : keys;
+    if (keys !== "any") return keys;
+    const converted = keysIn(protocols.toPrimitive(value, "string", key));
+    if (converted !== "any") return converted;
+    return typedKeys(this.machine.index, this.machine.types, key, value);
   }
 
   /** Reads a member expression. `self` is what a call of the member gets as `this`. */
@@ -146,6 +155,17 @@ export class Members {
   // What a read finds
 
   private noteRead(record: Reads, key: string, found: Found, value: Value): void {
+    for (const item of value) {
+      if (!(item instanceof AbstractObject)) continue;
+      const { member, builtin, path, binding } = item.origin;
+      if (member?.prop === key)
+        record.prependsArguments = (record.prependsArguments ?? true) && !!binding?.prepends;
+      const method = binding?.target ?? builtin ?? path;
+      if (method?.endsWith(`.prototype.${key}`)) {
+        record.methods ??= new Set();
+        record.methods.add(method);
+      }
+    }
     if (found === "skipped") record.program = true;
     else if (found === "absent") record.described = true;
     else if ("property" in found) {
@@ -156,6 +176,15 @@ export class Members {
       if (type) record.kept.add(type);
       else record.described = true;
       this.noteHolder(record, describedBy);
+      // A proxy can forward a read. The trap must return the target's original member
+      // at this key, even if it also reads other keys or objects.
+      const [result] = value;
+      if (describedBy.origin.trap && value.length === 1 && result instanceof AbstractObject) {
+        for (const target of describedBy.oneOf?.holds ?? []) {
+          if (target instanceof AbstractObject && target.described.get(key)?.member === result)
+            this.noteHolder(record, target);
+        }
+      }
     }
   }
 
@@ -172,6 +201,13 @@ export class Members {
   private noteValue(record: Reads, key: string, value: Thing, holder: AbstractObject): void {
     const { identity, realm } = this.machine;
     const { member, suppliedBy } = value instanceof AbstractObject ? value.origin : {};
+    // A restored Symbol.match counts only for a read through Symbol.
+    if (
+      value instanceof AbstractObject &&
+      value.knownBy !== "place" &&
+      value.origin.key === `@@${key}`
+    )
+      record.platform.add("Symbol");
     // A global variable can share its name with a member of another object.
     const isMember =
       value === realm.globalObject
@@ -181,6 +217,17 @@ export class Members {
     else if (isMember || identity.mayBeMember(value, key)) record.described = true;
     if (record.described || record.members.size) record.platform.add(true);
     if (isMember) return;
+    // An equivalent built-in can keep its signature through a receiver-only bind.
+    if (
+      holder === realm.globalObject &&
+      member?.isGlobal &&
+      value instanceof AbstractObject &&
+      (value.origin.builtin === member.prop ||
+        (!value.origin.binding?.prepends && value.origin.binding?.target === member.prop))
+    ) {
+      record.assignedGlobals ??= new Set();
+      record.assignedGlobals.add(member.prop);
+    }
     record.program = true;
     if (suppliedBy) record.suppliedBy.add(suppliedBy);
   }

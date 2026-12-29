@@ -93,7 +93,6 @@ export default [
   // TypeScript: .ts, .tsx, .mts, and .cts, with type information
   {
     ...baselineJs.configs["recommended-ts"]({ available }), // [!code ++]
-    files: ["**/*.{ts,tsx,mts,cts}"], // [!code ++]
     plugins: { "baseline-js": baselineJs },
     languageOptions: {
       globals: globals.browser,

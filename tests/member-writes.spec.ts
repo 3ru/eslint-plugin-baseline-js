@@ -2,6 +2,7 @@ import { rm } from "node:fs/promises";
 import { ESLint } from "eslint";
 import { describe, expect, it, onTestFinished } from "vitest";
 import plugin from "../src";
+import type { CommonRuleOptions } from "../src/config";
 import { reportingPolicyForCompat } from "./utils/policy";
 import { createTypedFixture, lintTypedFixture } from "./utils/typed-fixture";
 
@@ -10,7 +11,7 @@ function optionsFor(feature: string, compatKey: string) {
     available: reportingPolicyForCompat(feature, compatKey),
     includeWebApis: { preset: "auto", only: [feature] },
     includeJsBuiltins: { preset: "auto", only: [feature] },
-  } as const;
+  } satisfies CommonRuleOptions;
 }
 
 /** The lines with a report in JavaScript that is linted without types. */
@@ -191,6 +192,38 @@ it.each(["assign", "reload", "replace"])(
 );
 
 describe("a deleted member", () => {
+  it.each([
+    ["delete Symbol.asyncIterator;", "module", false],
+    ["delete Symbol.asyncIterator;", "script", true],
+    ['"use strict"; delete Symbol.asyncIterator;', "script", false],
+    ['Reflect.deleteProperty(Symbol, "asyncIterator");', "module", true],
+    ["try { delete Symbol.asyncIterator; } catch (error) {}", "module", true],
+    [
+      'delete Symbol.asyncIterator; Reflect.deleteProperty(Symbol, "asyncIterator");',
+      "module",
+      false,
+    ],
+    [
+      "try { delete Symbol.asyncIterator; } catch (error) {} delete Symbol.asyncIterator;",
+      "module",
+      false,
+    ],
+    [
+      'delete Symbol.asyncIterator; Object.defineProperty(Symbol, "asyncIterator", {});',
+      "module",
+      false,
+    ],
+    [
+      'Object.defineProperty(Symbol, "asyncIterator", {}); delete Symbol.asyncIterator;',
+      "module",
+      false,
+    ],
+  ] as const)("checks a fixed constant after %s in a %s", async (setup, sourceType, isReported) => {
+    const code = `${setup}\nSymbol.asyncIterator;`;
+    const key = "javascript.builtins.Symbol.asyncIterator";
+    expect(await linesIn(code, "async-iterators", key, sourceType)).toEqual(isReported ? [2] : []);
+  });
+
   const trustedTypes = ["trusted-types", "api.trustedTypes", "script"] as const;
   it.each([
     ["delete window.trustedTypes;\nwindow.trustedTypes = shim;\nwindow.trustedTypes;"],

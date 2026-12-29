@@ -139,7 +139,7 @@ const seenJsbi = new Set();
 const jsbiPatternMap = new Map();
 for (const d of descJsbi) {
   const rec = jsbiPatternMap.get(d.featureId) || { safe: 0, typed: 0, heuristic: 0 };
-  if (d.typedOnly || ("iface" in d && !d.globals)) rec.typed++;
+  if (d.typedOnly || ("iface" in d && !d.globals && !d.weakSymbolArgs)) rec.typed++;
   else rec.safe++;
   jsbiPatternMap.set(d.featureId, rec);
 }

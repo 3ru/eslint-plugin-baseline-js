@@ -24,6 +24,16 @@ interface Example {
 
 const examples: readonly Example[] = [
   {
+    featureId: "error-cause",
+    compatKey: "javascript.builtins.Error.Error.options_cause_parameter",
+    subject: "Error cause",
+    use: 'var SavedError = Error; «new SavedError("bad", { cause: 1 })»;',
+    lookalikes: [
+      'new Error("bad", { reason: 1 });',
+      'function local(Error) { new Error("bad", { cause: 1 }); }',
+    ],
+  },
+  {
     featureId: "object-object",
     compatKey: "javascript.operators.optional_chaining",
     subject: "Optional chaining",

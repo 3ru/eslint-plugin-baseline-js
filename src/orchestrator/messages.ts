@@ -1,5 +1,6 @@
 import { baselineYearLabel, getFeatureRecord, getKeyStatus } from "../baseline/resolve";
 import type {
+  CallGlobalDescriptor,
   CallMemberWithArgsDescriptor,
   Descriptor,
   NewWithOptionsDescriptor,
@@ -45,12 +46,17 @@ export function delegateSubject(name: string): string {
 }
 
 /** What a report is about. A key that can name several members gets no name. */
-export function descriptorSubject(descriptor: Descriptor, isOneOfSeveral = false): string {
+export function descriptorSubject(
+  descriptor: Descriptor,
+  isOneOfSeveral = false,
+  calledWithoutNew = false,
+): string {
   switch (descriptor.kind) {
     case "newIdent":
+      if (descriptor.weakSymbol) return `A non-registered symbol in new ${descriptor.name}()`;
       return descriptor.withoutArguments ? `new ${descriptor.name}()` : `'${descriptor.name}'`;
     case "callGlobal":
-      return `'${descriptor.name}'`;
+      return descriptor.objectArg ? callSubject(descriptor) : `'${descriptor.name}'`;
     case "newMember":
     case "callStatic":
     case "staticMember":
@@ -66,15 +72,24 @@ export function descriptorSubject(descriptor: Descriptor, isOneOfSeveral = false
         : descriptor.prop;
       return `The '${member}' member of ${descriptor.iface} instances`;
     }
+    case "awaitedMember":
+      return `The '${descriptor.prop}' property returned by ${descriptor.globals[0]}.${descriptor.method}()`;
     case "event":
       return `The '${descriptor.type}' event on ${descriptor.iface}`;
     case "callMemberWithArgs":
-    case "newWithOptions":
+      if (descriptor.weakSymbolArgs)
+        return `A non-registered symbol in ${descriptor.iface}.prototype.${descriptor.prop}()`;
+      if (descriptor.promiseResult)
+        return `The promise returned by ${descriptor.iface}.${descriptor.prop}()`;
       return callSubject(descriptor);
+    case "newWithOptions":
+      return `${calledWithoutNew ? "" : "new "}${callSubject(descriptor)}`;
   }
 }
 
-function callSubject(descriptor: CallMemberWithArgsDescriptor | NewWithOptionsDescriptor) {
+function callSubject(
+  descriptor: CallGlobalDescriptor | CallMemberWithArgsDescriptor | NewWithOptionsDescriptor,
+) {
   const args: string[] = [];
   const objectArg = descriptor.objectArg;
 
@@ -86,6 +101,17 @@ function callSubject(descriptor: CallMemberWithArgsDescriptor | NewWithOptionsDe
 
   if (objectArg) {
     const properties = new Map<string, string>();
+
+    if (objectArg.arrayIncludes) {
+      const { key, value } = objectArg.arrayIncludes;
+      properties.set(key, JSON.stringify([value]));
+    }
+
+    if (objectArg.clipboardType) {
+      const key =
+        objectArg.clipboardType === "web" ? "web <type>/<subtype>" : objectArg.clipboardType;
+      properties.set(JSON.stringify(key), "...");
+    }
 
     for (const key of [
       ...(objectArg.hasKeys ?? []),
@@ -105,11 +131,13 @@ function callSubject(descriptor: CallMemberWithArgsDescriptor | NewWithOptionsDe
 
   const argumentsText = Array.from(args, (argument) => argument ?? "...").join(", ");
 
-  if (descriptor.kind === "newWithOptions") {
-    return `new ${descriptor.name}(${argumentsText})`;
-  }
+  if ("name" in descriptor) return `${descriptor.name}(${argumentsText})`;
 
-  const receiver = descriptor.viaCall ? `${descriptor.viaCall.prop}().` : "";
+  const receiver = descriptor.viaCall
+    ? `${descriptor.viaCall.prop}().`
+    : descriptor.viaMember
+      ? `${descriptor.viaMember.prop}.`
+      : "";
 
   return `${receiver}${descriptor.prop}(${argumentsText})`;
 }

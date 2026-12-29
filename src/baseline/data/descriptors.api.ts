@@ -60270,6 +60270,32 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "prop": "transformToFragment"
   },
   {
+    "featureId": "focus-events",
+    "kind": "callMemberWithArgs",
+    "iface": "HTMLElement",
+    "prop": "focus",
+    "objectArg": {
+      "index": 0,
+      "knownDefinedKeys": [
+        "preventScroll"
+      ]
+    },
+    "compatKey": "api.HTMLElement.focus.options_preventScroll_parameter"
+  },
+  {
+    "featureId": "focus-events",
+    "kind": "callMemberWithArgs",
+    "iface": "HTMLElement",
+    "prop": "focus",
+    "objectArg": {
+      "index": 0,
+      "knownDefinedKeys": [
+        "focusVisible"
+      ]
+    },
+    "compatKey": "api.HTMLElement.focus.options_focusVisible_parameter"
+  },
+  {
     "featureId": "customized-built-in-elements",
     "kind": "callMemberWithArgs",
     "iface": "CustomElementRegistry",
@@ -60439,6 +60465,361 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "compatKey": "api.HTMLCanvasElement.getContext.webgl2_context.options_desynchronized_parameter"
   },
   {
+    "featureId": "clipboard-svg",
+    "compatKey": "api.ClipboardItem.type_image_svg_xml",
+    "kind": "newWithOptions",
+    "name": "ClipboardItem",
+    "objectArg": {
+      "index": 0,
+      "clipboardType": "image/svg+xml"
+    }
+  },
+  {
+    "featureId": "clipboard-custom-format",
+    "compatKey": "api.ClipboardItem.type_web",
+    "kind": "newWithOptions",
+    "name": "ClipboardItem",
+    "objectArg": {
+      "index": 0,
+      "clipboardType": "web"
+    }
+  },
+  {
+    "featureId": "clipboard-unsanitized-formats",
+    "compatKey": "api.Clipboard.read.formats_unsanitized_parameter",
+    "kind": "callMemberWithArgs",
+    "iface": "Clipboard",
+    "globals": [
+      "navigator.clipboard"
+    ],
+    "prop": "read",
+    "objectArg": {
+      "index": 0,
+      "arrayIncludes": {
+        "key": "unsanitized",
+        "value": "text/html"
+      }
+    }
+  },
+  {
+    "featureId": "cookie-store-get-metadata",
+    "compatKey": "api.CookieStore.get.domain_return_property",
+    "kind": "awaitedMember",
+    "iface": "CookieStore",
+    "globals": [
+      "cookieStore"
+    ],
+    "method": "get",
+    "prop": "domain",
+    "typedOnly": true
+  },
+  {
+    "featureId": "cookie-store-get-metadata",
+    "compatKey": "api.CookieStore.get.expires_return_property",
+    "kind": "awaitedMember",
+    "iface": "CookieStore",
+    "globals": [
+      "cookieStore"
+    ],
+    "method": "get",
+    "prop": "expires",
+    "typedOnly": true
+  },
+  {
+    "featureId": "cookie-store-get-metadata",
+    "compatKey": "api.CookieStore.get.path_return_property",
+    "kind": "awaitedMember",
+    "iface": "CookieStore",
+    "globals": [
+      "cookieStore"
+    ],
+    "method": "get",
+    "prop": "path",
+    "typedOnly": true
+  },
+  {
+    "featureId": "cookie-store-get-metadata",
+    "compatKey": "api.CookieStore.get.sameSite_return_property",
+    "kind": "awaitedMember",
+    "iface": "CookieStore",
+    "globals": [
+      "cookieStore"
+    ],
+    "method": "get",
+    "prop": "sameSite",
+    "typedOnly": true
+  },
+  {
+    "featureId": "cookie-store-get-metadata",
+    "compatKey": "api.CookieStore.get.secure_return_property",
+    "kind": "awaitedMember",
+    "iface": "CookieStore",
+    "globals": [
+      "cookieStore"
+    ],
+    "method": "get",
+    "prop": "secure",
+    "typedOnly": true
+  },
+  {
+    "featureId": "connection-allowlists",
+    "compatKey": "api.ReportingObserver.ReportingObserver.options_parameter.types_property.connection-allowlist",
+    "kind": "newWithOptions",
+    "name": "ReportingObserver",
+    "objectArg": {
+      "index": 1,
+      "arrayIncludes": {
+        "key": "types",
+        "value": "connection-allowlist"
+      }
+    }
+  },
+  {
+    "featureId": "reporting-coep-violations",
+    "compatKey": "api.ReportingObserver.ReportingObserver.options_parameter.types_property.coep",
+    "kind": "newWithOptions",
+    "name": "ReportingObserver",
+    "objectArg": {
+      "index": 1,
+      "arrayIncludes": {
+        "key": "types",
+        "value": "coep"
+      }
+    }
+  },
+  {
+    "featureId": "reporting-csp-violations",
+    "compatKey": "api.ReportingObserver.ReportingObserver.options_parameter.types_property.csp-violation",
+    "kind": "newWithOptions",
+    "name": "ReportingObserver",
+    "objectArg": {
+      "index": 1,
+      "arrayIncludes": {
+        "key": "types",
+        "value": "csp-violation"
+      }
+    }
+  },
+  {
+    "featureId": "reporting-deprecation",
+    "compatKey": "api.ReportingObserver.ReportingObserver.options_parameter.types_property.deprecation",
+    "kind": "newWithOptions",
+    "name": "ReportingObserver",
+    "objectArg": {
+      "index": 1,
+      "arrayIncludes": {
+        "key": "types",
+        "value": "deprecation"
+      }
+    }
+  },
+  {
+    "featureId": "reporting-integrity-violations",
+    "compatKey": "api.ReportingObserver.ReportingObserver.options_parameter.types_property.integrity-violation",
+    "kind": "newWithOptions",
+    "name": "ReportingObserver",
+    "objectArg": {
+      "index": 1,
+      "arrayIncludes": {
+        "key": "types",
+        "value": "integrity-violation"
+      }
+    }
+  },
+  {
+    "featureId": "reporting-interventions",
+    "compatKey": "api.ReportingObserver.ReportingObserver.options_parameter.types_property.intervention",
+    "kind": "newWithOptions",
+    "name": "ReportingObserver",
+    "objectArg": {
+      "index": 1,
+      "arrayIncludes": {
+        "key": "types",
+        "value": "intervention"
+      }
+    }
+  },
+  {
+    "featureId": "reporting-permissions-policy-violations",
+    "compatKey": "api.ReportingObserver.ReportingObserver.options_parameter.types_property.permissions-policy-violation",
+    "kind": "newWithOptions",
+    "name": "ReportingObserver",
+    "objectArg": {
+      "index": 1,
+      "arrayIncludes": {
+        "key": "types",
+        "value": "permissions-policy-violation"
+      }
+    }
+  },
+  {
+    "featureId": "fetch",
+    "compatKey": "api.fetch.options_parameter.referrerPolicy",
+    "kind": "callGlobal",
+    "name": "fetch",
+    "objectArg": {
+      "index": 1,
+      "keyValues": [
+        {
+          "key": "referrerPolicy",
+          "values": [
+            "",
+            "no-referrer",
+            "no-referrer-when-downgrade",
+            "same-origin",
+            "origin",
+            "strict-origin",
+            "origin-when-cross-origin",
+            "strict-origin-when-cross-origin",
+            "unsafe-url"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "featureId": "fetch",
+    "compatKey": "api.fetch.options_parameter.keepalive",
+    "kind": "callGlobal",
+    "name": "fetch",
+    "objectArg": {
+      "index": 1,
+      "knownDefinedKeys": [
+        "keepalive"
+      ]
+    }
+  },
+  {
+    "featureId": "fetch",
+    "compatKey": "api.Request.Request.options_parameter.keepalive",
+    "kind": "newWithOptions",
+    "name": "Request",
+    "objectArg": {
+      "index": 1,
+      "knownDefinedKeys": [
+        "keepalive"
+      ]
+    }
+  },
+  {
+    "featureId": "fetch-priority",
+    "compatKey": "api.fetch.options_parameter.priority",
+    "kind": "callGlobal",
+    "name": "fetch",
+    "objectArg": {
+      "index": 1,
+      "keyValues": [
+        {
+          "key": "priority",
+          "values": [
+            "high",
+            "low",
+            "auto"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "featureId": "fetch-priority",
+    "compatKey": "api.Request.Request.options_parameter.priority",
+    "kind": "newWithOptions",
+    "name": "Request",
+    "objectArg": {
+      "index": 1,
+      "keyValues": [
+        {
+          "key": "priority",
+          "values": [
+            "high",
+            "low",
+            "auto"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "featureId": "local-network-access",
+    "compatKey": "api.fetch.options_parameter.targetAddressSpace",
+    "kind": "callGlobal",
+    "name": "fetch",
+    "objectArg": {
+      "index": 1,
+      "keyValues": [
+        {
+          "key": "targetAddressSpace",
+          "values": [
+            "public",
+            "local",
+            "loopback"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "featureId": "local-network-access",
+    "compatKey": "api.Request.Request.options_parameter.targetAddressSpace",
+    "kind": "newWithOptions",
+    "name": "Request",
+    "objectArg": {
+      "index": 1,
+      "keyValues": [
+        {
+          "key": "targetAddressSpace",
+          "values": [
+            "public",
+            "local",
+            "loopback"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "featureId": "local-network-access",
+    "compatKey": "api.Permissions.permission_local-network-access",
+    "kind": "callMemberWithArgs",
+    "iface": "Permissions",
+    "globals": [
+      "navigator.permissions"
+    ],
+    "prop": "query",
+    "objectArg": {
+      "index": 0,
+      "keyValues": [
+        {
+          "key": "name",
+          "values": [
+            "local-network-access"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "featureId": "local-network-access",
+    "compatKey": "api.Permissions.permission_local-network",
+    "kind": "callMemberWithArgs",
+    "iface": "Permissions",
+    "globals": [
+      "navigator.permissions"
+    ],
+    "prop": "query",
+    "objectArg": {
+      "index": 0,
+      "keyValues": [
+        {
+          "key": "name",
+          "values": [
+            "local-network"
+          ]
+        }
+      ]
+    }
+  },
+  {
     "featureId": "js-modules-workers",
     "compatKey": "api.Worker.Worker.ecmascript_modules",
     "kind": "newWithOptions",
@@ -60454,6 +60835,114 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
         }
       ]
     }
+  },
+  {
+    "featureId": "js-modules-service-workers",
+    "compatKey": "api.ServiceWorker.ecmascript_modules",
+    "kind": "callMemberWithArgs",
+    "iface": "ServiceWorkerContainer",
+    "globals": [
+      "navigator.serviceWorker"
+    ],
+    "prop": "register",
+    "objectArg": {
+      "index": 1,
+      "keyValues": [
+        {
+          "key": "type",
+          "values": [
+            "module"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "featureId": "scroll-into-view-container",
+    "compatKey": "api.Element.scrollIntoView.options_parameter.container_option",
+    "kind": "callMemberWithArgs",
+    "iface": "Element",
+    "prop": "scrollIntoView",
+    "objectArg": {
+      "index": 0,
+      "keyValues": [
+        {
+          "key": "container",
+          "values": [
+            "nearest",
+            "all"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "featureId": "scroll-promises",
+    "compatKey": "api.Window.scroll.returns_promise",
+    "kind": "callMemberWithArgs",
+    "iface": "Window",
+    "globals": [
+      "window",
+      "self"
+    ],
+    "prop": "scroll",
+    "promiseResult": true
+  },
+  {
+    "featureId": "scroll-promises",
+    "compatKey": "api.Window.scrollBy.returns_promise",
+    "kind": "callMemberWithArgs",
+    "iface": "Window",
+    "globals": [
+      "window",
+      "self"
+    ],
+    "prop": "scrollBy",
+    "promiseResult": true
+  },
+  {
+    "featureId": "scroll-promises",
+    "compatKey": "api.Window.scrollTo.returns_promise",
+    "kind": "callMemberWithArgs",
+    "iface": "Window",
+    "globals": [
+      "window",
+      "self"
+    ],
+    "prop": "scrollTo",
+    "promiseResult": true
+  },
+  {
+    "featureId": "scroll-promises",
+    "compatKey": "api.Element.scroll.returns_promise",
+    "kind": "callMemberWithArgs",
+    "iface": "Element",
+    "prop": "scroll",
+    "promiseResult": true
+  },
+  {
+    "featureId": "scroll-promises",
+    "compatKey": "api.Element.scrollBy.returns_promise",
+    "kind": "callMemberWithArgs",
+    "iface": "Element",
+    "prop": "scrollBy",
+    "promiseResult": true
+  },
+  {
+    "featureId": "scroll-promises",
+    "compatKey": "api.Element.scrollTo.returns_promise",
+    "kind": "callMemberWithArgs",
+    "iface": "Element",
+    "prop": "scrollTo",
+    "promiseResult": true
+  },
+  {
+    "featureId": "scroll-promises",
+    "compatKey": "api.Element.scrollIntoView.returns_promise",
+    "kind": "callMemberWithArgs",
+    "iface": "Element",
+    "prop": "scrollIntoView",
+    "promiseResult": true
   },
   {
     "featureId": "js-modules-shared-workers",
@@ -60483,6 +60972,26 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
       ]
     },
     "compatKey": "api.TransformStream.TransformStream.transformer_cancel"
+  },
+  {
+    "featureId": "webgpu-subgroups",
+    "kind": "callMemberWithArgs",
+    "iface": "GPUSupportedFeatures",
+    "viaMember": {
+      "prop": "features",
+      "ifaces": [
+        "GPUAdapter",
+        "GPUDevice"
+      ]
+    },
+    "prop": "has",
+    "stringArg": {
+      "index": 0,
+      "values": [
+        "subgroups"
+      ]
+    },
+    "compatKey": "api.GPUSupportedFeatures.feature_subgroups"
   },
   {
     "featureId": "ext-srgb",

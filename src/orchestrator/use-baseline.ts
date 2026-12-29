@@ -3,10 +3,16 @@ import type { Node } from "estree";
 import type { Delegate } from "../baseline/mapping/types";
 import { RULE_SCHEMA } from "../config";
 import { buildListeners } from "../rules/feature-usage/builder";
-import { receiverOf } from "../rules/feature-usage/detectors/safe-core";
+import {
+  errorsWithSameOptions,
+  matchGlobalReference,
+  matchPatternProperty,
+  receiverOf,
+  superclassOf,
+} from "../rules/feature-usage/detectors/safe-core";
 import { once } from "../rules/feature-usage/memoize";
 import { createMemberResolver } from "../rules/feature-usage/typed-members";
-import { isOnlyTested, unwrap } from "../util/ast";
+import { getGlobalPath, getValueSource, isMemberUse, isOnlyTested, unwrap } from "../util/ast";
 import { createErasedCheck, isDeclarationFile } from "../util/erased-code";
 import { getTypedParserServices } from "../util/typed-parser-services";
 import { combineListeners } from "../utils/listeners";
@@ -110,7 +116,7 @@ const rule: Rule.RuleModule = {
       const node = unwrap(reference);
       if (node.type === "MemberExpression") addFeature(claimedFeatures, node.property, featureId);
       else if (node.type === "Property") addFeature(claimedFeatures, node.key, featureId);
-      else if (node.type !== "Identifier") return;
+      else if (node.type !== "Identifier" && node.type !== "Super") return;
       addFeature(claimedFeatures, node, featureId);
       const receiver = receiverOf(node);
       if (receiver) claimReference(receiver, featureId);
@@ -144,33 +150,81 @@ const rule: Rule.RuleModule = {
     const descriptorListeners = buildListeners(ctx, {
       descriptors: plan.descriptors,
       typed: plan.typed && services ? { ...plan.typed, services, resolver: resolver() } : undefined,
-      onMatch({ node, reference, descriptor, isAlias, isOneOfSeveral }) {
-        if (mappedFeatureIds.has(descriptor.featureId)) {
-          // The delegate already reports the global where the alias reads it.
-          if (isAlias) return;
+      onMatch({ node, reference, descriptor, isAlias, isOneOfSeveral, calledWithoutNew }) {
+        const checksCause = descriptor.featureId === "error-cause";
+        if (checksCause || mappedFeatureIds.has(descriptor.featureId)) {
+          // Most delegates report the global where the alias reads it. Error cause depends
+          // on the arguments of each invocation, so a read alone gets no report.
+          if (isAlias && !checksCause) return;
           claimReference(reference, descriptor.featureId);
         }
         if (!reported.has(descriptor)) return;
         if (plan.ignoresNodeType(node.type) || isErased(node)) return;
-        if (!addFeature(reportedFeatures, node, descriptor.featureId)) return;
+        // The call is visited before its callee. A report for an option also covers the
+        // method of the same feature, whose report would point at the property.
+        const use =
+          descriptor.kind === "callMemberWithArgs" && reference.type === "MemberExpression"
+            ? reference.property
+            : node;
+        if (!addFeature(reportedFeatures, use, descriptor.featureId)) return;
 
         ctx.report({
           node,
           message: baselineMessage(
             descriptor.featureId,
             target,
-            descriptorSubject(descriptor, isOneOfSeveral),
+            reference.type === "Super"
+              ? undefined
+              : descriptorSubject(descriptor, isOneOfSeveral, calledWithoutNew),
             descriptor.compatKey,
           ),
         });
       },
     });
 
+    /** A delegate can see the original name even when the file installs a replacement. */
+    function skipsGlobal(reference: Node, name: string): boolean {
+      const match =
+        reference.type === "Property"
+          ? matchPatternProperty(sourceCode, reference as Rule.Node & typeof reference, name)
+          : matchGlobalReference(sourceCode, reference, name);
+      if (!match?.path) return false;
+      return !isMemberUse(reference, () => false) || resolver().isReplaced(match.path.reads);
+    }
+
+    /** no-error-cause reports a whole construction or super() without naming the constructor. */
+    function skipsErrorCause(reference: Node) {
+      const callee =
+        reference.type === "Super" ? superclassOf(sourceCode, reference, true) : reference;
+      if (!callee) return true;
+      const path = getGlobalPath(getValueSource(callee, sourceCode), sourceCode);
+      return (
+        path &&
+        resolver().isReplaced(path.reads, {
+          checkArguments: true,
+          equivalentGlobals: errorsWithSameOptions(path),
+        })
+      );
+    }
+
     function reportDelegates() {
       for (const { featureId, delegate, report } of pendingDelegates.splice(0)) {
         if ("node" in report) {
           const reference = delegateReference(report.node as Node);
           if (claimedFeatures.get(reference)?.has(featureId)) continue;
+          if (featureId === "error-cause") {
+            if (skipsErrorCause(reference)) continue;
+            // es-x can reach the same construction from several assignments to its alias.
+            addFeature(claimedFeatures, reference, featureId);
+          }
+          if (
+            !delegate.find &&
+            delegate.plugin === "es-x" &&
+            !delegate.checksPrototype &&
+            typeof report.data?.name === "string" &&
+            skipsGlobal(reference, report.data.name)
+          )
+            continue;
         }
         const name = delegate.subject ?? report.data?.name;
         const subject = name ? delegateSubject(String(name)) : undefined;

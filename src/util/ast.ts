@@ -389,12 +389,16 @@ function readOnlyValue({ defs, references }: Scope.Variable): Node | null {
   return init ?? null;
 }
 
-function staticKeyValue(key: Node): string | null {
-  const node = unwrap(key);
-  if (node.type === "Literal" && typeof node.value === "number") return String(node.value);
+function literalString(node: Node): string | null {
   if (node.type === "TemplateLiteral" && node.expressions.length === 0)
     return node.quasis[0].value.cooked ?? null;
   return staticPropertyName(node, true);
+}
+
+function staticKeyValue(key: Node): string | null {
+  const node = unwrap(key);
+  if (node.type === "Literal" && typeof node.value === "number") return String(node.value);
+  return literalString(node);
 }
 
 /** The name that a key spells, without the values of variables. */
@@ -427,7 +431,7 @@ function hasTypeComment(
   const { parent } = declaration as VariableDeclaration & Rule.NodeParentExtension;
   return [id, parent.type === "ExportNamedDeclaration" ? parent : declaration]
     .flatMap((node) => sourceCode.getCommentsBefore(node))
-    .some(({ value }) => /^\*[^]*@type\b/.test(value));
+    .some(({ value }) => /^\*.*@type\b/s.test(value));
 }
 
 /** The value of an unannotated `const`, whose declared type is only what its value shows. */
@@ -504,43 +508,42 @@ function memberStep(property: Node, computed: boolean, read: Node, sourceCode: S
   return name === null ? null : { name, read };
 }
 
-function nextStep(node: Node, sourceCode: SourceCode): PathStep | null {
+const constantPaths = new WeakMap<Scope.Variable, GlobalPath | null>();
+
+function nextStep(node: Node, sourceCode: SourceCode): PathStep | GlobalPath | null {
   if (node.type === "MemberExpression") {
     const member = memberStep(node.property, node.computed, node, sourceCode);
     return member && { source: unwrap(node.object), member };
   }
   if (node.type !== "Identifier") return null;
-  const definition = constantDefinition(node, bindingOf(node, sourceCode));
-  if (!definition) return null;
+  const binding = bindingOf(node, sourceCode);
+  const definition = constantDefinition(node, binding);
+  if (!definition) return isShadowed(binding) ? null : { names: [node.name], reads: [node] };
   const { id, variable } = definition;
+  const known = constantPaths.get(variable);
+  if (known !== undefined) return known;
   const source = unwrap(definition.init);
   if (id.type === "Identifier") return { source, variable };
   if (id.type !== "ObjectPattern") return null;
-  const [name] = variable.identifiers;
-  const property = id.properties.find((entry) => "value" in entry && entry.value === name);
-  if (property?.type !== "Property") return null;
+  const name = variable.identifiers[0] as Rule.Node | undefined;
+  const property = name?.parent;
+  if (property?.type !== "Property" || property.parent !== id || property.value !== name)
+    return null;
   const member = memberStep(property.key, property.computed, property, sourceCode);
   return member && { source, member, variable };
 }
 
-function globalAt(node: Node, sourceCode: SourceCode): GlobalPath | null {
-  if (node.type !== "Identifier" || isShadowed(bindingOf(node, sourceCode))) return null;
-  return { names: [node.name], reads: [node] };
-}
-
-const constantPaths = new WeakMap<Scope.Variable, GlobalPath | null>();
-
-function followPath(first: PathStep, sourceCode: SourceCode): GlobalPath | null {
+function followPath(
+  first: PathStep | GlobalPath | null,
+  sourceCode: SourceCode,
+): GlobalPath | null {
+  if (!first || !("source" in first)) return first;
   const steps = [first];
-  let known: GlobalPath | null | undefined;
-  let step = nextStep(first.source, sourceCode);
-  while (step) {
-    known = step.variable && constantPaths.get(step.variable);
-    if (known !== undefined) break;
-    steps.push(step);
-    step = nextStep(step.source, sourceCode);
+  let known = nextStep(first.source, sourceCode);
+  while (known && "source" in known) {
+    steps.push(known);
+    known = nextStep(known.source, sourceCode);
   }
-  if (known === undefined) known = globalAt(steps[steps.length - 1].source, sourceCode);
   if (!known) {
     for (const { variable } of steps) if (variable) constantPaths.set(variable, null);
     return null;
@@ -563,7 +566,7 @@ function followPath(first: PathStep, sourceCode: SourceCode): GlobalPath | null 
 
 /** Follows members, `const` aliases and `const` patterns from an expression to a platform global. */
 export function getGlobalPath(node: Node, sourceCode: SourceCode): GlobalPath | null {
-  return followPath({ source: unwrap(node) }, sourceCode);
+  return followPath(nextStep(unwrap(node), sourceCode), sourceCode);
 }
 
 /** Whether the code spells a path out: no variable, no pattern and no cast is a part of it. */
@@ -605,6 +608,11 @@ export function usesGlobal(sourceCode: SourceCode, name: string): boolean {
   if (!scope) return false;
   const variable = scope.set.get(name);
   if (variable?.defs.length === 0 && variable.references.length > 0) return true;
+  return hasThroughReference(scope, name);
+}
+
+/** Whether a reference here or in a nested scope needs a binding outside this scope. */
+function hasThroughReference(scope: Scope.Scope, name: string): boolean {
   let names = undeclaredNames.get(scope);
   if (!names) {
     names = new Set(scope.through.map(({ identifier }) => identifier.name));
@@ -626,10 +634,11 @@ export function getMemberPropertyNode(node: Node): Node | null {
 /** The number of arguments that a spread of an expression gives, if that is known. */
 export type SpreadLength = (spread: SpreadElement) => number | undefined;
 
-function argumentAt(
+export function argumentAt(
   call: CallExpression | NewExpression,
   index: number,
   spreadLength?: SpreadLength,
+  customIterator?: (spread: SpreadElement) => boolean,
 ): Node | null | undefined {
   let position = 0;
   for (const argument of call.arguments) {
@@ -639,6 +648,7 @@ function argumentAt(
     }
     const array = unwrap(argument.argument);
     if (array.type === "ArrayExpression") {
+      if (customIterator?.(argument)) return;
       for (const item of array.elements) {
         if (item?.type === "SpreadElement") return;
         if (position++ === index) return item;
@@ -651,22 +661,18 @@ function argumentAt(
   }
 }
 
-/** The value of a string argument, also through a `const` of the same function. */
+/** The string the file supplies, including a literal in a local const. */
+export function getConstantString(node: Node, sourceCode: SourceCode): string | null {
+  return literalString(optionLiteral(node, sourceCode));
+}
+
 export function getConstantStringArg(
   call: CallExpression | NewExpression,
   index: number,
   sourceCode: SourceCode,
 ): string | null {
   const argument = argumentAt(call, index);
-  return argument ? getStaticPropertyName(argument, true, sourceCode) : null;
-}
-
-export function getCallStringArg(
-  call: CallExpression | NewExpression,
-  index: number,
-): string | null {
-  const argument = argumentAt(call, index);
-  return argument?.type === "Literal" && typeof argument.value === "string" ? argument.value : null;
+  return argument ? getConstantString(argument, sourceCode) : null;
 }
 
 export function getCallObjectArg(
@@ -692,7 +698,7 @@ function isSingleUseConst(
     variable.scope.type === "global" ||
     !variable.scope.isStrict ||
     variable.references.some((ref) => !ref.init && ref.identifier !== node) ||
-    variable.scope.through.some((ref) => ref.identifier.name === "eval")
+    hasThroughReference(variable.scope, "eval")
   )
     return false;
   const ancestors = sourceCode.getAncestors(def.parent);
@@ -722,56 +728,223 @@ function isUndefined(value: Node): boolean {
   );
 }
 
-/** The values that an object literal gives to a key, also with other literals that it spreads. */
-function valuesOfKey(object: ObjectExpression, key: string): Node[] {
-  return object.properties.flatMap((property) => {
-    if (property.type === "SpreadElement") {
-      const source = unwrap(property.argument);
-      return source.type === "ObjectExpression" ? valuesOfKey(source, key) : [];
+/** Nullish and other falsy values select different operands of ?? and ||. */
+function literalCondition(node: Node, sourceCode: SourceCode) {
+  if (node.type === "Literal") {
+    if ("regex" in node) return "truthy";
+    if (node.value === null) return "bigint" in node ? undefined : "nullish";
+    return node.value ? "truthy" : "falsy";
+  }
+  if (node.type === "ObjectExpression" || node.type === "ArrayExpression") return "truthy";
+  if (node.type === "UnaryExpression" && node.operator === "void") return "nullish";
+  if (
+    node.type === "Identifier" &&
+    node.name === "undefined" &&
+    !isShadowed(bindingOf(node, sourceCode))
+  )
+    return "nullish";
+  const text = literalString(node);
+  if (text !== null) return text ? "truthy" : "falsy";
+}
+
+/** Follow branches selected by the written value, never by an asserted type. */
+export function spreadSource(value: Node, sourceCode: SourceCode): Node {
+  let node = optionLiteral(value, sourceCode);
+  while (node.type === "ConditionalExpression" || node.type === "LogicalExpression") {
+    const left = optionLiteral(
+      node.type === "ConditionalExpression" ? node.test : node.left,
+      sourceCode,
+    );
+    let test = left;
+    let negated = false;
+    while (test.type === "UnaryExpression" && test.operator === "!") {
+      // Even an unknown boolean is never nullish.
+      if (node.type === "LogicalExpression" && node.operator === "??") return left;
+      negated = !negated;
+      test = optionLiteral(test.argument, sourceCode);
     }
-    return staticPropertyName(property.key, property.computed) === key ? property.value : [];
-  });
+    const result = literalCondition(test, sourceCode);
+    if (!result) break;
+    const truthy = (result === "truthy") !== negated;
+    if (node.type === "ConditionalExpression") {
+      node = optionLiteral(truthy ? node.consequent : node.alternate, sourceCode);
+    } else {
+      if (node.operator === "&&" && !truthy) return left;
+      if (node.operator === "||" && truthy) return left;
+      if (node.operator === "??" && result !== "nullish") return left;
+      node = optionLiteral(node.right, sourceCode);
+    }
+  }
+  return node;
+}
+
+/** A conditional spread can only obscure an earlier value if a branch could supply this key. */
+function spreadProperty(
+  argument: Node,
+  name: string,
+  exact: boolean,
+  sourceCode: SourceCode,
+): Property | null | undefined {
+  const source = spreadSource(argument, sourceCode);
+  if (source.type === "ObjectExpression") return lastProperty(source, name, exact, sourceCode);
+  if (!exact) return;
+
+  const pending: Node[] = [source];
+  for (let node = pending.pop(); node; node = pending.pop()) {
+    if (node.type === "ConditionalExpression") {
+      pending.push(
+        spreadSource(node.consequent, sourceCode),
+        spreadSource(node.alternate, sourceCode),
+      );
+    } else if (node.type === "LogicalExpression") {
+      // A short-circuiting && supplies a falsy value.
+      if (node.operator !== "&&") pending.push(spreadSource(node.left, sourceCode));
+      pending.push(spreadSource(node.right, sourceCode));
+    } else if (node.type === "ObjectExpression") {
+      if (lastProperty(node, name, true, sourceCode) !== undefined) return null;
+    } else if (
+      node.type === "ArrayExpression" ||
+      node.type === "Literal" ||
+      node.type === "TemplateLiteral" ||
+      node.type === "UnaryExpression"
+    ) {
+      // Of these, only strings and arrays can contribute enumerable keys, all of them indices.
+      if (/^\d+$/.test(name)) return null;
+    } else if (
+      node.type !== "Identifier" ||
+      node.name !== "undefined" ||
+      isShadowed(bindingOf(node, sourceCode))
+    ) {
+      return null;
+    }
+  }
+}
+
+/**
+ * The last property that supplies a key. An unknown spread or computed name can change an exact
+ * value (null), while a literal with no such property (undefined) leaves the earlier value alone.
+ */
+function lastProperty(
+  object: ObjectExpression,
+  name: string,
+  exact: boolean,
+  sourceCode: SourceCode,
+): Property | null | undefined {
+  let setter: Property | undefined;
+  for (let index = object.properties.length - 1; index >= 0; index--) {
+    const property = object.properties[index];
+    if (property.type === "SpreadElement") {
+      const copied = spreadProperty(property.argument, name, exact, sourceCode);
+      if (copied || (exact && copied === null)) return setter ?? copied;
+      continue;
+    }
+    const key = getStaticPropertyName(unwrap(property.key), property.computed, sourceCode);
+    if (
+      exact &&
+      key === null &&
+      property.computed &&
+      optionLiteral(property.key, sourceCode).type !== "Literal"
+    )
+      return null;
+    if (key !== name) continue;
+    // Defining a setter keeps an earlier getter, but replaces a data property.
+    if (property.kind === "get") return property;
+    if (property.kind === "init") return setter ?? property;
+    setter = property;
+  }
+  return setter;
+}
+
+function isPrimitiveLiteral(node: Node): boolean {
+  return (node.type === "Literal" && !("regex" in node)) || literalString(node) !== null;
+}
+
+/** A local const keeps a primitive value. Its arrays and objects can still change. */
+function optionLiteral(value: Node, sourceCode: SourceCode): Node {
+  const node = unwrap(value);
+  if (node.type !== "Identifier") return node;
+  const local = localConst(node, sourceCode);
+  if (!local) return node;
+  const init = unwrap(local.init);
+  return isPrimitiveLiteral(init) ? init : node;
+}
+
+function optionValue(
+  object: ObjectExpression,
+  key: string,
+  sourceCode: SourceCode,
+): Node | undefined {
+  const property = finalObjectProperty(object, key, sourceCode);
+  if (property?.kind === "init" && !property.method)
+    return optionLiteral(property.value, sourceCode);
 }
 
 /**
  * Whether an object sets an option. The last value of a key counts, and built-ins treat `undefined`
  * as absent. An unknown object that is spread later can only take the option away by setting it so.
  */
-export function objectHasKey(object: ObjectExpression, key: string): boolean {
-  const value = valuesOfKey(object, key).pop();
-  return value !== undefined && !isUndefined(value);
+export function objectHasKey(
+  object: ObjectExpression,
+  key: string,
+  sourceCode: SourceCode,
+): boolean {
+  const property = lastProperty(object, key, false, sourceCode);
+  return !!property && property.kind !== "set" && !isUndefined(property.value);
 }
 
 export function objectHasKeyWithValues(
   object: ObjectExpression,
   config: { key: string; values?: string[] },
+  sourceCode: SourceCode,
 ): boolean {
-  if (!config.values?.length) return valuesOfKey(object, config.key).length > 0;
-  const value = finalObjectProperty(object, config.key)?.value;
-  return value?.type === "Literal" && config.values.includes(String(value.value));
+  if (!config.values?.length) return !!lastProperty(object, config.key, false, sourceCode);
+  const value = optionValue(object, config.key, sourceCode);
+  const text = value && literalString(value);
+  return text != null && config.values.includes(text);
 }
 
-export function objectHasKnownDefinedKey(object: ObjectExpression, key: string): boolean {
-  const property = finalObjectProperty(object, key);
-  return (
-    property?.kind === "init" &&
-    !property.method &&
-    property.value.type === "Literal" &&
-    !("regex" in property.value)
-  );
+export function objectHasKnownDefinedKey(
+  object: ObjectExpression,
+  key: string,
+  sourceCode: SourceCode,
+): boolean {
+  const value = optionValue(object, key, sourceCode);
+  return !!value && isPrimitiveLiteral(value);
 }
 
-export function objectHasName(object: ObjectExpression, key: string): boolean {
-  const value = finalObjectProperty(object, key)?.value;
-  return value?.type === "Literal" && typeof value.value === "string" && value.value !== "";
+export function objectHasName(
+  object: ObjectExpression,
+  key: string,
+  sourceCode: SourceCode,
+): boolean {
+  const value = optionValue(object, key, sourceCode);
+  return !!value && !!literalString(value);
 }
 
-export function finalObjectProperty(object: ObjectExpression, name: string): Property | undefined {
-  for (let index = object.properties.length - 1; index >= 0; index--) {
-    const property = object.properties[index];
-    if (property.type !== "Property") return;
-    const key = staticPropertyName(property.key, property.computed);
-    if (key === null && property.computed && property.key.type !== "Literal") return;
-    if (key === name) return property;
+/** Spreading other values into an array cannot remove an element that the file supplies. */
+export function objectArrayIncludes(
+  object: ObjectExpression,
+  { key, value }: { key: string; value: string },
+  sourceCode: SourceCode,
+): boolean {
+  const array = optionValue(object, key, sourceCode);
+  if (array?.type !== "ArrayExpression") return false;
+  const arrays = [array];
+  for (const items of arrays) {
+    for (const element of items.elements) {
+      if (element?.type === "SpreadElement") {
+        const spread = unwrap(element.argument);
+        if (spread.type === "ArrayExpression") arrays.push(spread);
+      } else if (element && getConstantString(element, sourceCode) === value) return true;
+    }
   }
+  return false;
+}
+
+export function finalObjectProperty(
+  object: ObjectExpression,
+  name: string,
+  sourceCode: SourceCode,
+): Property | undefined {
+  return lastProperty(object, name, true, sourceCode) ?? undefined;
 }

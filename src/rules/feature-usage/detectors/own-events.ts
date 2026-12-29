@@ -69,9 +69,14 @@ export function createOwnEvents(
     return index.keyOf(site) !== "constructor" || members.mayHave(site.object, "preventDefault");
   }
 
-  const words = once(
-    () => new Set(sourceCode.ast.tokens.map(({ value }) => value.replace(/["'`]/g, ""))),
-  );
+  const words = once(() => {
+    const found = new Set<string>();
+    for (const { value } of sourceCode.ast.tokens) {
+      // A tagged template with an invalid escape can have no cooked value.
+      if (typeof value === "string") found.add(value.replace(/["'`]/g, ""));
+    }
+    return found;
+  });
 
   /** The uses of the members and globals whose name fits a pattern. */
   function usesLike(pattern: RegExp, counts: (site: Child) => boolean = () => true) {

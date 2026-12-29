@@ -1,9 +1,11 @@
 import type { Scope } from "eslint";
 import type { Class, ForInStatement, ForOfStatement, MemberExpression, Node } from "estree";
 import { getGlobalPath, getStaticPropertyName, isTypeSyntax, unwrap } from "../../../util/ast";
+import { canNameMember } from "../member-keys";
 import { entryOf, memoize } from "../memoize";
+import type { PlatformTypes } from "../platform-types";
 import { type Child, contains, isTarget, type SourceIndex, wrapped } from "../source-index";
-import { builtinMethods, builtins, namedWrites, openWrites } from "./builtins";
+import { builtinMethods, builtins, namedWrites, openWrites, typedWriteName } from "./builtins";
 import { type Flow, flows } from "./flows";
 import { addAll, type Call, find, Group, Groups, isBusy, type Send } from "./groups";
 import { maxNames, maxUses } from "./limits";
@@ -39,7 +41,10 @@ export class Aliases extends Groups {
   /** Where the file names the prototype of each of its classes and functions. */
   private prototypeSites?: Map<Node, Child[]>;
 
-  constructor(private readonly index: SourceIndex) {
+  constructor(
+    private readonly index: SourceIndex,
+    private readonly types: PlatformTypes,
+  ) {
     super();
   }
 
@@ -550,8 +555,7 @@ export class Aliases extends Groups {
       return;
     }
     const key = namedWrites.get(operation);
-    if (key !== undefined && call.arguments.length > key + 1)
-      this.joinNamed(call.arguments[key], call.arguments[key + 1], operation);
+    if (key !== undefined && call.arguments.length > key + 1) this.joinNamed(call, key, operation);
     for (const [index, argument] of call.arguments.entries()) {
       const given = this.valueOf(argument);
       find(given).isPassed = true;
@@ -614,8 +618,11 @@ export class Aliases extends Groups {
   }
 
   /** Gives the member that an argument names the value of the next argument, or of its descriptor. */
-  private joinNamed(key: Node, given: Node, operation: string): void {
-    const name = key.type === "Literal" ? String(key.value) : undefined;
+  private joinNamed(call: Call, position: number, operation: string): void {
+    const key = call.arguments[position];
+    const given = call.arguments[position + 1];
+    const name =
+      key.type === "Literal" ? String(key.value) : typedWriteName(call, this.index, this.types);
     if (name === undefined) return;
     const member = this.groupOf(name);
     if (operation === "Reflect.set") {
@@ -674,6 +681,12 @@ export class Aliases extends Groups {
 
   /** Notes that a member changes whose name an expression gives. */
   private changeUnder(group: Group, key: Node): void {
+    const source = unwrap(key);
+    if (
+      (source.type === "Identifier" || source.type === "MemberExpression") &&
+      canNameMember(source, this.index.sourceCode)
+    )
+      for (const name of this.types.literalKeys(source)) find(group).changed.add(name);
     const keys = this.valueOf(key);
     find(group).keys.add(keys);
     this.need(group, keys);
@@ -1132,11 +1145,23 @@ export class Aliases extends Groups {
       return;
     }
     if (member.parent.type === "ObjectPattern") return;
-    const { parent } = wrapped(member.parent);
-    if (parent.type === "CallExpression" && namedWrites.has(this.operationOf(parent) ?? "")) {
+    const holder = wrapped(member.parent);
+    const { parent } = holder;
+    const operation = parent.type === "CallExpression" ? this.operationOf(parent) : undefined;
+    const position = operation ? namedWrites.get(operation) : undefined;
+    // A Reflect.set target supplies ordinary members. An unknown key does not
+    // make those members escape as if they were fields of a descriptor.
+    if (
+      parent.type === "CallExpression" &&
+      position !== undefined &&
+      !(operation === "Reflect.set" && parent.arguments[0] === holder)
+    ) {
       // A descriptor gives its functions and its value to the member that the call names.
-      const name = parent.arguments[namedWrites.get(this.operationOf(parent) ?? "") ?? 0];
-      const isNamed = !!name && getStaticPropertyName(name, true, this.index.sourceCode) !== null;
+      const name = parent.arguments[position];
+      const isNamed =
+        !!name &&
+        (getStaticPropertyName(name, true, this.index.sourceCode) !== null ||
+          typedWriteName(parent, this.index, this.types) !== undefined);
       if (!isNamed) find(group).isLeft = true;
       this.followCall(parent);
       return;
@@ -1281,7 +1306,8 @@ const writes: ReadonlySet<string> = new Set<Node["type"]>([
 
 /** The operations that give a list of what an object has. */
 const listing: ReadonlySet<string> = new Set([
-  ...["Object.entries", "Object.values", "Object.keys", "Object.getOwnPropertyNames"],
+  ...["Object.entries", "Object.values", "Object.keys"],
+  ...["Object.getOwnPropertyNames", "Object.getOwnPropertySymbols"],
   ...[...builtins.keys()].filter((path) => /\.(?:ownKeys|from|of)$/.test(path)),
 ]);
 

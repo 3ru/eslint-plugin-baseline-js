@@ -34,10 +34,6 @@ export default {
       "custom-media-queries": { memo: "CSS at-rule — use stylelint", exclude: true },
 
       // Runtime/permission/context dependent — not robust for static AST detection
-      "clipboard-unsanitized-formats": {
-        memo: "Permissioned/unsanitized data — not static-detectable",
-        exclude: true,
-      },
       "partitioned-cookies": {
         memo: "Storage/partitioning semantics — not static-detectable",
         exclude: true,
@@ -49,19 +45,13 @@ export default {
       },
       "transferable-streams": { memo: "Transfer semantics — not static-detectable", exclude: true },
 
-      // The name of the feature is a string argument or an option that no descriptor reads.
-      "clipboard-custom-format": { memo: "Not checked: `web` types of a `ClipboardItem`" },
-      "clipboard-svg": { memo: "Not checked: the `image/svg+xml` type of a `ClipboardItem`" },
-      "js-modules-service-workers": {
-        memo: 'Not checked: `type: "module"` in `navigator.serviceWorker.register()`',
+      "clipboard-custom-format": { memo: "Explicit custom MIME keys in `new ClipboardItem()`" },
+      "clipboard-svg": { memo: "Explicit `image/svg+xml` keys in `new ClipboardItem()`" },
+      "clipboard-unsanitized-formats": {
+        memo: "Explicit `text/html` requests in `Clipboard.read()`",
       },
-      "local-network-access": { memo: "Not checked: the names of permissions" },
-      "webgpu-subgroups": { memo: "Not checked: the names of GPU features" },
-
-      // scrollIntoView() option semantics — requires typed receiver validation
-      "scroll-into-view-container": {
-        memo: "Option detection requires typed receiver validation (Element.scrollIntoView) — future enhancement",
-        exclude: true,
+      "webgpu-subgroups": {
+        memo: 'Checks `features.has("subgroups")` on GPU adapters and devices',
       },
     },
   },

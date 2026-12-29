@@ -9666,6 +9666,68 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "fixed": true
   },
   {
+    "featureId": "weakmap",
+    "compatKey": "javascript.builtins.WeakMap.symbol_as_keys",
+    "kind": "newIdent",
+    "name": "WeakMap",
+    "weakSymbol": "entries"
+  },
+  {
+    "featureId": "weakmap",
+    "compatKey": "javascript.builtins.WeakMap.symbol_as_keys",
+    "kind": "callMemberWithArgs",
+    "iface": "WeakMap",
+    "prop": "set",
+    "weakSymbolArgs": [
+      0
+    ]
+  },
+  {
+    "featureId": "weakset",
+    "compatKey": "javascript.builtins.WeakSet.symbol_as_keys",
+    "kind": "newIdent",
+    "name": "WeakSet",
+    "weakSymbol": "values"
+  },
+  {
+    "featureId": "weakset",
+    "compatKey": "javascript.builtins.WeakSet.symbol_as_keys",
+    "kind": "callMemberWithArgs",
+    "iface": "WeakSet",
+    "prop": "add",
+    "weakSymbolArgs": [
+      0
+    ]
+  },
+  {
+    "featureId": "weak-references",
+    "compatKey": "javascript.builtins.WeakRef.WeakRef.symbol_as_target",
+    "kind": "newIdent",
+    "name": "WeakRef",
+    "weakSymbol": "target"
+  },
+  {
+    "featureId": "weak-references",
+    "compatKey": "javascript.builtins.FinalizationRegistry.register.symbol_as_target",
+    "kind": "callMemberWithArgs",
+    "iface": "FinalizationRegistry",
+    "prop": "register",
+    "weakSymbolArgs": [
+      0,
+      2
+    ]
+  },
+  {
+    "featureId": "weak-references",
+    "compatKey": "javascript.builtins.FinalizationRegistry.unregister.symbol_as_target",
+    "kind": "callMemberWithArgs",
+    "iface": "FinalizationRegistry",
+    "prop": "unregister",
+    "weakSymbolArgs": [
+      0
+    ]
+  },
+  {
     "featureId": "date-get-year-set-year",
     "compatKey": "javascript.builtins.Date.getYear",
     "kind": "instanceMember",
@@ -9755,6 +9817,90 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "kind": "callStatic",
     "base": "Float16Array",
     "prop": "of"
+  },
+  {
+    "featureId": "error-cause",
+    "compatKey": "javascript.builtins.Error.Error.options_cause_parameter",
+    "kind": "newWithOptions",
+    "name": "EvalError",
+    "objectArg": {
+      "index": 1,
+      "keyValues": [
+        {
+          "key": "cause"
+        }
+      ]
+    }
+  },
+  {
+    "featureId": "error-cause",
+    "compatKey": "javascript.builtins.Error.Error.options_cause_parameter",
+    "kind": "newWithOptions",
+    "name": "RangeError",
+    "objectArg": {
+      "index": 1,
+      "keyValues": [
+        {
+          "key": "cause"
+        }
+      ]
+    }
+  },
+  {
+    "featureId": "error-cause",
+    "compatKey": "javascript.builtins.Error.Error.options_cause_parameter",
+    "kind": "newWithOptions",
+    "name": "ReferenceError",
+    "objectArg": {
+      "index": 1,
+      "keyValues": [
+        {
+          "key": "cause"
+        }
+      ]
+    }
+  },
+  {
+    "featureId": "error-cause",
+    "compatKey": "javascript.builtins.Error.Error.options_cause_parameter",
+    "kind": "newWithOptions",
+    "name": "SyntaxError",
+    "objectArg": {
+      "index": 1,
+      "keyValues": [
+        {
+          "key": "cause"
+        }
+      ]
+    }
+  },
+  {
+    "featureId": "error-cause",
+    "compatKey": "javascript.builtins.Error.Error.options_cause_parameter",
+    "kind": "newWithOptions",
+    "name": "TypeError",
+    "objectArg": {
+      "index": 1,
+      "keyValues": [
+        {
+          "key": "cause"
+        }
+      ]
+    }
+  },
+  {
+    "featureId": "error-cause",
+    "compatKey": "javascript.builtins.Error.Error.options_cause_parameter",
+    "kind": "newWithOptions",
+    "name": "URIError",
+    "objectArg": {
+      "index": 1,
+      "keyValues": [
+        {
+          "key": "cause"
+        }
+      ]
+    }
   },
   {
     "featureId": "error-cause",

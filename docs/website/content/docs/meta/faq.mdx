@@ -73,7 +73,7 @@ To check the file, add it to `include`:
 }
 ```
 
-To skip the file, add `ignores` to the TypeScript block. To skip a whole extension, such as `.mts`, remove it from `files`.
+To skip the file, add `ignores` to the TypeScript block. If your project only includes `.ts` and `.tsx` files, set `files: ['**/*.{ts,tsx}']` after spreading the preset.
 
 ```js title="eslint.config.mjs"
 import tsParser from '@typescript-eslint/parser';
@@ -83,7 +83,6 @@ export default [
   { plugins: { 'baseline-js': baselineJs } },
   {
     ...baselineJs.configs['recommended-ts']({ available: 'widely' }),
-    files: ['**/*.{ts,tsx,mts,cts}'],
     ignores: ['*.config.ts'], // [!code ++]
     languageOptions: {
       parser: tsParser,
@@ -104,12 +103,12 @@ A preset selects files, but it does not configure a parser. By default, ESLint c
 1:18  error  Parsing error: Unexpected token <
 ```
 
-`recommended` selects `.jsx` files. `baseline` also selects `.ts` and `.tsx` files.
+`recommended` selects `.jsx` files. `baseline` also selects `.ts`, `.tsx`, `.mts`, and `.cts` files.
 For JSX, set the [JSX parser option](/docs/examples#javascript). For TypeScript, [add the parser](/docs#add-typescript).
 
 ## Why is an API not reported?
 
-1. **Check the file scope.** `recommended` covers JavaScript. `recommended-ts` covers `.ts` and `.tsx`. For `.mts` and `.cts`, set `files` as in [Quick Start](/docs#add-typescript).
+1. **Check the file scope.** `recommended` covers JavaScript. `recommended-ts` covers `.ts`, `.tsx`, `.mts`, and `.cts` by default.
 2. **Enable the detector.** The `baseline` preset leaves Web API and JS builtin descriptor checks disabled.
 3. **Connect type information.** Checks of instance members need a configured TypeScript parser and a value whose type is a native interface.
 4. **Check the policy and coverage.** Reports need a matching detector and a feature that exceeds your Baseline threshold.
@@ -214,7 +213,6 @@ export default [
   { plugins: { 'baseline-js': baselineJs } },
   {
     ...baselineJs.configs['recommended-ts']({ available: 'widely' }),
-    files: ['**/*.{ts,tsx,mts,cts}'],
     languageOptions: {
       parser: tsParser,
       parserOptions: {

@@ -1,8 +1,11 @@
-import type { Rule } from "eslint";
+import type { Linter, Rule } from "eslint";
 import { RuleTester } from "eslint";
 import plugin from "../../dist/index.mjs";
 
-export function makeRuleTester(opts?: { ecmaVersion?: number; sourceType?: "script" | "module" }) {
+export function makeRuleTester(opts?: {
+  ecmaVersion?: Linter.EcmaVersion;
+  sourceType?: "script" | "module";
+}) {
   return new RuleTester({
     languageOptions: {
       ecmaVersion: opts?.ecmaVersion || 2022,

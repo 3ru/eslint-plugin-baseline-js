@@ -1,13 +1,20 @@
-import type { Rule } from "eslint";
+import type { Rule, SourceCode } from "eslint";
 import type {
   ExportAllDeclaration,
   ExportNamedDeclaration,
   ImportAttribute,
   ImportDeclaration,
   Node,
+  ObjectExpression,
   Property,
 } from "estree";
-import { finalObjectProperty, getStaticPropertyName } from "../../util/ast";
+import {
+  finalObjectProperty,
+  getConstantString,
+  getStaticPropertyName,
+  spreadSource,
+  unwrap,
+} from "../../util/ast";
 
 interface Options {
   /** `assert` is the withdrawn import assertions syntax. */
@@ -18,6 +25,17 @@ interface Options {
   exceptTypes?: readonly string[];
   /** Limits the reports to `import()`. */
   dynamicOnly?: boolean;
+}
+
+/** The attributes written in a dynamic request, including those copied from another literal. */
+function* propertiesOf(object: ObjectExpression, sourceCode: SourceCode): Iterable<Property> {
+  for (const entry of object.properties) {
+    if (entry.type === "Property") yield entry;
+    else {
+      const spread = spreadSource(entry.argument, sourceCode);
+      if (spread.type === "ObjectExpression") yield* propertiesOf(spread, sourceCode);
+    }
+  }
 }
 
 const rule: Rule.RuleModule = {
@@ -41,12 +59,14 @@ const rule: Rule.RuleModule = {
   },
   create(context) {
     const { keyword, type, exceptTypes = [], dynamicOnly } = context.options[0] as Options;
+    const { sourceCode } = context;
 
     function checkAttribute(attribute: ImportAttribute | Property, name: string | null) {
-      const { value } = attribute;
-      const moduleType = name === "type" && value.type === "Literal" ? value.value : undefined;
+      const moduleType = name === "type" ? getConstantString(attribute.value, sourceCode) : null;
       const matches =
-        type === undefined ? !exceptTypes.includes(String(moduleType)) : moduleType === type;
+        type === undefined
+          ? moduleType === null || !exceptTypes.includes(moduleType)
+          : moduleType === type;
       if (matches) context.report({ node: attribute as Node, messageId: "forbidden" });
     }
 
@@ -54,9 +74,9 @@ const rule: Rule.RuleModule = {
       request: ImportDeclaration | ExportNamedDeclaration | ExportAllDeclaration,
     ) {
       if (!request.source || !request.attributes?.length) return;
-      if (context.sourceCode.getTokenAfter(request.source)?.value !== keyword) return;
+      if (sourceCode.getTokenAfter(request.source)?.value !== keyword) return;
       for (const attribute of request.attributes) {
-        checkAttribute(attribute, getStaticPropertyName(attribute.key, false, context.sourceCode));
+        checkAttribute(attribute, getStaticPropertyName(attribute.key, false, sourceCode));
       }
     }
 
@@ -67,14 +87,33 @@ const rule: Rule.RuleModule = {
         ExportAllDeclaration: checkDeclaration,
       }),
       ImportExpression({ options }) {
-        if (options?.type !== "ObjectExpression") return;
-        const attributes = finalObjectProperty(options, keyword)?.value;
+        const request = options && unwrap(options);
+        if (request?.type !== "ObjectExpression") return;
+        const option = finalObjectProperty(request, keyword, sourceCode);
+        const attributes = option && unwrap(option.value);
         if (attributes?.type !== "ObjectExpression") return;
-        for (const attribute of attributes.properties) {
-          if (attribute.type !== "Property") continue;
-          const { key, computed } = attribute;
-          checkAttribute(attribute, getStaticPropertyName(key, computed, context.sourceCode));
+
+        const exactType = keyword === "with" && finalObjectProperty(attributes, "type", sourceCode);
+        if (exactType) checkAttribute(exactType, "type");
+        if (type !== undefined) return;
+
+        // A spread can change the type without removing the key. In that case report an
+        // ordinary attribute at the last explicit type, just as for `type: variable`.
+        const others = new Map<string | Property, Property>();
+        for (const entry of propertiesOf(attributes, sourceCode)) {
+          const name = getStaticPropertyName(unwrap(entry.key), entry.computed, sourceCode);
+          // A prototype setter in an object literal does not create an enumerable attribute.
+          if (
+            name === "__proto__" &&
+            !entry.computed &&
+            !entry.shorthand &&
+            !entry.method &&
+            entry.kind === "init"
+          )
+            continue;
+          if (!exactType || name !== "type") others.set(name ?? entry, entry);
         }
+        for (const entry of others.values()) checkAttribute(entry, null);
       },
     };
   },

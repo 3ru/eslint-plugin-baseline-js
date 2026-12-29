@@ -21,6 +21,8 @@ const rules = [
       "window.dates = polyfill; Object.assign(state, changes); run(«Temporal»);",
       "for (const name in changes) state[name] = changes[name]; const { Now } = «Temporal»;",
       "calendar.Temporal = polyfill; const { PlainDate } = «Temporal»;",
+      "if (mock) delete window.Temporal; «Temporal».PlainDate.from(text);",
+      "const dates = Temporal; delete self.Temporal; window.Temporal = dates; «Temporal».PlainDate.from(text);",
     ],
     lookalikes: [
       "typeof Temporal; typeof window.Temporal; delete window.Temporal;",
@@ -37,6 +39,7 @@ const rules = [
       "import { Temporal } from './temporal.js'; const { PlainDate } = Temporal; new PlainDate();",
       "const { Temporal } = calendar; Temporal.PlainDate.from(text);",
       "const calendar = { Temporal: 1 }; calendar.Temporal;",
+      "delete window.Temporal; self.Temporal ??= polyfill; Temporal.Now.instant();",
     ],
   },
   {
@@ -48,6 +51,10 @@ const rules = [
       "const sum = Math.«sumPrecise»; sum([1]);",
       "Math[«'sumPrecise'»]([1]);",
       "if (!Math.«sumPrecise») Math.sumPrecise = sum; Math.«sumPrecise»([1]);",
+      "if (mock) delete Math.sumPrecise; Math.«sumPrecise»([1]);",
+      "const sum = Math.«sumPrecise»; delete Math.sumPrecise; Math.sumPrecise = sum; Math.«sumPrecise»([1]);",
+      "Object.freeze(Math); Reflect.deleteProperty(Math, 'sumPrecise'); Math.«sumPrecise»([1]);",
+      "const M = Math; delete window.Math; M.«sumPrecise»([1]);",
     ],
     lookalikes: [
       "const M = Math; M.max(1, 2); const { max } = Math;",
@@ -57,6 +64,9 @@ const rules = [
       "Math.sumPrecise = sum; const { sumPrecise } = Math; const M = Math; M.sumPrecise([1]);",
       "Math.sumPrecise = sum; Math.sumPrecise([1]);",
       "Object.assign(Math, shims); const { sumPrecise } = Math;",
+      "delete Math.sumPrecise; Math.sumPrecise ??= sum; Math.sumPrecise?.([1]);",
+      "Reflect.deleteProperty(Math, 'sumPrecise'); Math.sumPrecise?.([1]);",
+      "delete self.Math; window.Math ??= { sumPrecise: sum }; Math.sumPrecise([1]);",
     ],
   },
   {
@@ -80,6 +90,7 @@ const rules = [
     lookalikes: [
       "import { BigInt64Array } from './arrays.js'; const Wide = BigInt64Array; new Wide(1);",
       "if (typeof BigUint64Array === 'undefined') run();",
+      "delete globalThis.BigInt64Array; self.BigInt64Array ||= class {}; new BigInt64Array(1);",
     ],
   },
 ] as const;
@@ -113,6 +124,77 @@ describe.each(rules)("$rule", ({ rule, featureId, uses, lookalikes }) => {
       expect(mark(code, { "baseline-js/use-baseline": ["error", options] }, featureId)).toBe(
         expected,
       );
+    }
+  });
+});
+
+describe("global reads that es-x also checks", () => {
+  it.each([
+    ["Object.defineProperty(Object, 'hasOwn', { writable: false });", true],
+    ["Reflect.defineProperty(Object, 'hasOwn', {});", true],
+    [
+      "Object.defineProperties(Object, { hasOwn: { configurable: false } }); Reflect.deleteProperty(Object, 'hasOwn');",
+      true,
+    ],
+    [
+      "Reflect.defineProperty(Object, 'hasOwn', { writable: false }); Reflect.set(Object, 'hasOwn', shim);",
+      true,
+    ],
+    ["Object.defineProperty(Object, 'hasOwn', { enumerable: true }); Object.hasOwn = shim;", false],
+    [
+      "Object.defineProperty(Object, 'hasOwn', { writable: false }); Reflect.defineProperty(Object, 'hasOwn', { value: shim });",
+      false,
+    ],
+    ["delete Object.hasOwn; Object.defineProperty(Object, 'hasOwn', {});", false],
+    ["Object.hasOwn = shim; Object.defineProperty(Object, 'hasOwn', {});", false],
+    ["Object.defineProperty(Object, 'hasOwn', { get: () => shim });", false],
+    ["Object.defineProperty(Object, 'hasOwn', { set: shim });", false],
+    ["Object.defineProperty(Object, 'hasOwn', { value: undefined });", false],
+  ])("checks the method left after changing its descriptor in %s", (setup, native) => {
+    const feature = "object-hasown";
+    for (const includeJsBuiltins of [false, { preset: "safe" }]) {
+      const options = { available: reportingPolicyFor(feature), includeJsBuiltins };
+      const entry: Linter.RulesRecord = { "baseline-js/use-baseline": ["error", options] };
+      const read = includeJsBuiltins ? "Object.«hasOwn»" : "«Object.hasOwn»";
+      const expected = `${setup} ${native ? read : "Object.hasOwn"}?.(obj, key);`;
+      expect(mark(withoutMarks(expected), entry, feature)).toBe(expected);
+    }
+  });
+
+  const cases = [
+    [
+      "bigint",
+      "Object.defineProperty(globalThis, 'BigInt', { writable: false }); Reflect.set(self, 'BigInt', shim); «BigInt»(text);",
+    ],
+    ["bigint", "window.BigInt = parse; BigInt(text); const n = «1n»;"],
+    [
+      "bigint",
+      "delete globalThis.BigInt64Array; self.BigInt64Array ??= class {}; new BigInt64Array(1);",
+    ],
+    ["bigint", "const parse = «BigInt»; window.BigInt = Number; parse(text); BigInt(text);"],
+    ["bigint", "if (mock) window.BigInt = parse; «BigInt»(text);"],
+    [
+      "bigint",
+      "const saved = «BigInt»; window.BigInt = parse; window.BigInt = saved; «BigInt»(text);",
+    ],
+    ["bigint", "delete other.BigInt; «BigInt»(text);"],
+    ["bigint", "Object.freeze(window); Reflect.deleteProperty(window, 'BigInt'); «BigInt»(text);"],
+    ["shared-memory", "self.SharedArrayBuffer = ArrayBuffer; new SharedArrayBuffer(2);"],
+    ["proxy-reflect", "window.Reflect = { get() {} }; Reflect.get(obj, key);"],
+    ["proxy-reflect", "window.Proxy = class {}; new Proxy({}, {});"],
+    ["object-hasown", "Object.hasOwn = check; Object.hasOwn(obj, key);"],
+    [
+      "object-hasown",
+      "Reflect.set(Object, 'hasOwn', check); const { hasOwn } = Object; hasOwn(obj, key);",
+    ],
+    ["object-hasown", "delete Object.hasOwn; Object.hasOwn ??= check; Object.hasOwn(obj, key);"],
+    ["atomics-wait-async", "Atomics.waitAsync = wait; Atomics.waitAsync(xs, 0, 1);"],
+  ];
+  it.each(cases)("does not report an installed replacement for %s in %s", (feature, expected) => {
+    for (const includeJsBuiltins of [false, { preset: "safe" }]) {
+      const options = { available: reportingPolicyFor(feature), includeJsBuiltins };
+      const entry: Linter.RulesRecord = { "baseline-js/use-baseline": ["error", options] };
+      expect(mark(withoutMarks(expected), entry, feature)).toBe(expected);
     }
   });
 });

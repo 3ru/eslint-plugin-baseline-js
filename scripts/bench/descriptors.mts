@@ -24,6 +24,8 @@ const { default: syntaxMapping }: { default: Readonly<Record<string, unknown>> }
 
 const ObjectArgSchema = z.strictObject({
   index: z.number(),
+  arrayIncludes: z.strictObject({ key: z.string(), value: z.string() }).exactOptional(),
+  clipboardType: z.enum(["image/svg+xml", "web"]).exactOptional(),
   hasKeys: z.array(z.string()).exactOptional(),
   knownDefinedKeys: z.array(z.string()).exactOptional(),
   nameKeys: z.array(z.string()).exactOptional(),
@@ -56,10 +58,16 @@ const DescriptorSchema = z.discriminatedUnion("kind", [
     kind: z.literal("newIdent"),
     name: z.string(),
     withoutArguments: z.literal(true).exactOptional(),
+    weakSymbol: z.enum(["target", "entries", "values"]).exactOptional(),
   }),
   z.strictObject({ ...common, kind: z.literal("newMember"), base: z.string(), prop: z.string() }),
   z.strictObject({ ...common, kind: z.literal("callStatic"), base: z.string(), prop: z.string() }),
-  z.strictObject({ ...common, kind: z.literal("callGlobal"), name: z.string() }),
+  z.strictObject({
+    ...common,
+    kind: z.literal("callGlobal"),
+    name: z.string(),
+    objectArg: ObjectArgSchema.exactOptional(),
+  }),
   z.strictObject({
     ...common,
     kind: z.literal("staticMember"),
@@ -83,10 +91,23 @@ const DescriptorSchema = z.discriminatedUnion("kind", [
   }),
   z.strictObject({
     ...receiver,
+    kind: z.literal("awaitedMember"),
+    globals: z.tuple([z.string()], z.string()),
+    method: z.string(),
+    prop: z.string(),
+    typedOnly: z.literal(true),
+  }),
+  z.strictObject({
+    ...receiver,
     kind: z.literal("callMemberWithArgs"),
     prop: z.string(),
+    weakSymbolArgs: z.array(z.number()).exactOptional(),
     stringArg: z.strictObject({ index: z.number(), values: z.array(z.string()) }).exactOptional(),
     objectArg: ObjectArgSchema.exactOptional(),
+    promiseResult: z.literal(true).exactOptional(),
+    viaMember: z
+      .strictObject({ prop: z.string(), ifaces: z.tuple([z.string()], z.string()) })
+      .exactOptional(),
     viaCall: z.strictObject({ prop: z.string() }).exactOptional(),
   }),
   z.strictObject({
@@ -194,6 +215,9 @@ export function listenerBuckets(list: readonly BenchDescriptor[]): ListenerBucke
       case "member":
       case "staticMember":
         add(buckets.members, d.prop, d);
+        break;
+      case "awaitedMember":
+        add(buckets.typedMembers, d.prop, d);
         break;
       case "instanceMember":
         add(buckets.typedMembers, d.prop, d);

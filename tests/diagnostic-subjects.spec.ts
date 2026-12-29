@@ -72,6 +72,31 @@ async function lint(code: string, options: CommonRuleOptions, typed = false) {
 }
 
 describe("diagnostic subjects", () => {
+  it("reports an option once when the target also excludes the method", async () => {
+    const key = "javascript.builtins.Date.toLocaleString";
+    const available = reportingPolicyForCompat("intl", key);
+    const messages = await lintTypedSource(
+      'new Date().toLocaleString("en", { timeZone: "Asia/Tokyo" });\nnew Date().toLocaleString();',
+      { available, includeJsBuiltins: { preset: "auto", only: ["intl"] } },
+    );
+    const option = compatYearPolicyMessage(
+      "intl",
+      `${key}.iana_time_zone_names`,
+      available,
+      "toLocaleString(..., { timeZone: ... })",
+    );
+    const member = compatYearPolicyMessage(
+      "intl",
+      key,
+      available,
+      "The 'toLocaleString' member of Date instances",
+    );
+    expect(messages.map(({ line, column, message }) => [line, column, message])).toEqual([
+      [1, 1, option],
+      [2, 12, member],
+    ]);
+  });
+
   it("distinguishes Set calls and references without widening their diagnostic ranges", async () => {
     const policy = reportingPolicyFor("set-methods");
 
@@ -244,18 +269,16 @@ describe("diagnostic subjects", () => {
     const fixture = await createTypedFixture(
       `declare const canvas: HTMLCanvasElement; declare const gl: WebGLRenderingContext;\n${code}`,
     );
-    let messages;
     try {
       const program = ts.createProgram([fixture.samplePath], fixture.compilerOptions);
       expect(ts.getPreEmitDiagnostics(program)).toEqual([]);
-      messages = await lintTypedFixture(fixture, options);
+      const messages = await lintTypedFixture(fixture, options);
+      expect(messages).toHaveLength(1);
+      expect(messages[0].message.startsWith(`${subject} `)).toBe(true);
+      expect(messages[0].message.endsWith(`Feature ID: ${id}.`)).toBe(true);
     } finally {
       await rm(fixture.root, { recursive: true, force: true });
     }
-
-    expect(messages).toHaveLength(1);
-    expect(messages[0].message.startsWith(`${subject} `)).toBe(true);
-    expect(messages[0].message.endsWith(`Feature ID: ${id}.`)).toBe(true);
   });
 
   it.each([

@@ -225,10 +225,11 @@ export class Expressions {
       if (member.type !== "MemberExpression" || member.object.type === "Super") return [unseen];
       this.evaluateChain(argument, () => {
         const object = present(this.passLink(member, this.evaluate(member.object)));
+        const onFailure = this.machine.sourceCode.getScope(member).isStrict ? "throw" : "ignore";
         eachKey(
           this.machine,
           members.keysOf(member),
-          (key) => model.each(object, (thing) => model.remove(thing, key, member)),
+          (key) => model.each(object, (thing) => model.remove(thing, key, member, onFailure)),
           () => model.each(object, model.removeAny),
         );
         return [];
@@ -262,7 +263,7 @@ export class Expressions {
             this.machine,
             keys,
             (key) => model.write(object, key, value, plain),
-            () => model.setAny(object, value),
+            () => model.defineAny(object, { value, ...plain }),
           );
       }
     }

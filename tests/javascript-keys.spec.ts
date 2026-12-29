@@ -104,6 +104,19 @@ describe("reports that a use must have", () => {
     expect(await findMissingReports(expected)).toEqual(expected.slice(2));
   });
 
+  it("distinguishes symbol uses reported under the same feature", async () => {
+    const wrong = usesOf("javascript.builtins.FinalizationRegistry.register.symbol_as_target").map(
+      (use) => ({
+        ...use,
+        code: "new WeakRef(Symbol());",
+        featureId: "weak-references",
+        target: 1900,
+      }),
+    );
+    expect(wrong).toHaveLength(2);
+    expect(await findMissingReports(wrong)).toEqual(wrong);
+  });
+
   it("rejects a program that does not parse", async () => {
     const use = { featureId: "array-at", code: "[1].at(", target: 1900 };
     await expect(findMissingReports([use])).rejects.toThrow("[1].at(");

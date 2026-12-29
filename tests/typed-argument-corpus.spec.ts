@@ -21,21 +21,24 @@ function callFor(
     args[descriptor.stringArg.index] = JSON.stringify(descriptor.stringArg.values[0]);
   }
   if (descriptor.objectArg) {
+    const { arrayIncludes } = descriptor.objectArg;
     const entries = [
+      ...(arrayIncludes ? [[arrayIncludes.key, [arrayIncludes.value]]] : []),
       ...(descriptor.objectArg.hasKeys ?? []).map((key) => [key, true]),
-      ...(descriptor.objectArg.knownDefinedKeys ?? []).map((key) => [key, 16]),
+      ...(descriptor.objectArg.knownDefinedKeys ?? []).map((key) => [key, true]),
       ...(descriptor.objectArg.nameKeys ?? []).map((key) => [key, "x-y"]),
       ...(descriptor.objectArg.keyValues ?? []).map(({ key, values }) => [
         key,
         values?.[0] ?? true,
       ]),
     ];
-    args[descriptor.objectArg.index] = `{ ${entries
-      .map(
-        ([key, value]) =>
-          `${form === "dot" ? JSON.stringify(key) : `[${JSON.stringify(key)}]`}: ${JSON.stringify(value)}`,
-      )
-      .join(", ")} }`;
+    const pairs = entries.map(([key, value]) => {
+      const name = JSON.stringify(key);
+      // The DOM library's PermissionName union lags behind the Permissions API.
+      const type = descriptor.iface === "Permissions" ? " as PermissionName" : "";
+      return `${form === "dot" ? name : `[${name}]`}: ${JSON.stringify(value)}${type}`;
+    });
+    args[descriptor.objectArg.index] = `{ ${pairs.join(", ")} }`;
   }
   const member = (base: string, prop: string, nullable = false) => {
     const optional = nullable || form === "optional" || form === "parenthesized";
@@ -45,12 +48,18 @@ function callFor(
         : `${base}${optional ? "?." : ""}[${JSON.stringify(prop)}]`;
     return form === "parenthesized" ? `(${access})` : access;
   };
-  const base = descriptor.viaCall ? `${member(receiver, descriptor.viaCall.prop)}()` : receiver;
+  const base = descriptor.viaCall
+    ? `${member(receiver, descriptor.viaCall.prop)}()`
+    : descriptor.viaMember
+      ? member(receiver, descriptor.viaMember.prop)
+      : receiver;
   const callee = member(base, descriptor.prop, !!descriptor.viaCall);
-  return `${callee}${form === "optional" || form === "parenthesized" ? "?." : ""}(${Array.from(
+  const call = `${callee}${form === "optional" || form === "parenthesized" ? "?." : ""}(${Array.from(
     { length: args.length },
     (_, index) => args[index] ?? "null!",
-  ).join(", ")});`;
+  ).join(", ")})`;
+  // The DOM library still declares the scroll methods as returning void.
+  return descriptor.promiseResult ? `(${call} as unknown as Promise<unknown>).then();` : `${call};`;
 }
 
 describe("typed argument descriptor corpus", () => {
@@ -59,12 +68,33 @@ describe("typed argument descriptor corpus", () => {
     async (native) => {
       expect(descriptors.length).toBeGreaterThan(0);
       const lines = [
-        "var custom = { getContext(_mode: string, _options: object) {}, getExtension(_name: string) {}, getSupportedExtensions(): string[] { return []; }, define(..._args: unknown[]) {}, createElement(..._args: unknown[]) {}, createElementNS(..._args: unknown[]) {} };",
+        'declare global { interface ScrollIntoViewOptions { container?: "nearest" | "all" } }',
+        "declare global { interface Clipboard { read(options: { unsanitized: string[] }): Promise<ClipboardItems> } }",
+        "var custom = {",
+        "  focus(_options: FocusOptions) {},",
+        "  query(_descriptor: object) {},",
+        "  read(_options: object) {},",
+        "  features: new Set<string>(),",
+        "  register(..._args: unknown[]) {},",
+        "  scroll() { return Promise.resolve(); },",
+        "  scrollBy() { return Promise.resolve(); },",
+        "  scrollTo() { return Promise.resolve(); },",
+        "  scrollIntoView(_options?: ScrollIntoViewOptions) { return Promise.resolve(); },",
+        "  getContext(_mode: string, _options: object) {},",
+        "  getExtension(_name: string) {},",
+        "  getSupportedExtensions(): string[] { return []; },",
+        "  define(..._args: unknown[]) {},",
+        "  createElement(..._args: unknown[]) {},",
+        "  createElementNS(..._args: unknown[]) {},",
+        "};",
       ];
       const expected: Array<{ line: number; featureId: string }> = [];
       for (const [index, descriptor] of descriptors.entries()) {
         const receiver = native ? `receiver${index}` : "custom";
-        if (native) lines.push(`declare var ${receiver}: ${descriptor.iface};`);
+        if (native) {
+          const iface = descriptor.viaMember?.ifaces[0] ?? descriptor.iface;
+          lines.push(`declare var ${receiver}: ${iface};`);
+        }
         for (const form of forms) {
           lines.push(callFor(descriptor, receiver, form));
           if (native) expected.push({ line: lines.length, featureId: descriptor.featureId });

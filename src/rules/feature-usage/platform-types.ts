@@ -51,7 +51,7 @@ export interface PlatformTypes {
   /** What `Object.assign` copies from a value of the type. */
   placementOf(type: ts.Type, prop: string): Placement;
   /** The type of the instances that a constructor type makes. */
-  instanceOf(constructor: ts.Type | undefined): ts.Type | undefined;
+  instanceOf(constructorType: ts.Type | undefined): ts.Type | undefined;
   isCallable(type: ts.Type): boolean;
   /** Whether a function type belongs to the platform. */
   isPlatformFunction(type: ts.Type | undefined): boolean;
@@ -146,6 +146,7 @@ export function createPlatformTypes(services: TypedParserServices, ast: Node): P
     describesAnotherLibraryType,
     prototypeChain,
   } = types;
+  const symbols = new Map<string, MemberKey>();
   const fileName = esTreeNodeToTSNodeMap.get(ast)?.getSourceFile().fileName;
 
   function askType(expression: Node): ts.Type | undefined {
@@ -259,10 +260,8 @@ export function createPlatformTypes(services: TypedParserServices, ast: Node): P
     key: MemberKey,
     canOwn: (name: string) => boolean,
   ): NativeMember | undefined {
-    const declarations = memberDeclarations(branch, key);
-    // JavaScript can use a member that the loaded library is too old to declare.
-    if (!declarations && branch.getStringIndexType()) return;
     const ancestry = libraryAncestry(branch);
+    if (!ancestry.size) return;
     const possibleOwners = new Map<string, ts.Type>();
     for (const type of ancestry.values()) {
       const name = interfaceName(type);
@@ -273,8 +272,13 @@ export function createPlatformTypes(services: TypedParserServices, ast: Node): P
         !all.some((other) => other !== type && extendsLibraryType(other, type)),
     );
     if (owners.length !== 1) return;
+    const declarations = memberDeclarations(branch, key);
+    // JavaScript can use a member that the loaded library is too old to declare.
+    if (!declarations && branch.getStringIndexType()) return;
     const [owner] = owners;
-    const exposedByOwner = new Set(memberDeclarations(owner, key));
+    const exposedByOwner = new Set(
+      owner === branch ? declarations : memberDeclarations(owner, key),
+    );
     if (programSupplies(branch, key, owner, exposedByOwner)) return;
     const origin = memberOrigin(owner, key, declarations ?? [], exposedByOwner.size > 0);
     if (!origin) return;
@@ -318,7 +322,8 @@ export function createPlatformTypes(services: TypedParserServices, ast: Node): P
     branches: (type) => (type ? branches(type) : []),
     membersOf,
     symbolKey(property) {
-      const type = typeAt(property);
+      const given = typeAt(property);
+      const type = given?.isTypeParameter() ? checker.getBaseConstraintOfType(given) : given;
       if (!type || !isUniqueSymbolType(type)) return;
       const { symbol, escapedName } = type;
       const isWellKnown = symbol
@@ -329,7 +334,10 @@ export function createPlatformTypes(services: TypedParserServices, ast: Node): P
             checker.getTypeAtLocation(declaration.parent).getSymbol()?.getName() ===
               "SymbolConstructor",
         );
-      return isWellKnown ? { prop: `@@${symbol.getName()}`, escapedName } : undefined;
+      if (!isWellKnown) return;
+      const key = { prop: `@@${symbol.getName()}`, escapedName };
+      symbols.set(key.prop, key);
+      return key;
     },
     namesOf(branch, key) {
       const byOwner = membersNamed(key.prop);
@@ -362,7 +370,8 @@ export function createPlatformTypes(services: TypedParserServices, ast: Node): P
         return !declaring || implementsMember(declaring, declaration);
       }),
     literalKeys(property) {
-      const type = typeAt(property);
+      const key = typeAt(property);
+      const type = key && !key.isLiteral() ? (checker.getBaseConstraintOfType(key) ?? key) : key;
       const parts = type?.isUnion() ? type.types : type ? [type] : [];
       const isClosed = parts.length > 0 && parts.every((part) => part.isStringLiteral());
       return isClosed ? parts.map((part) => (part as ts.StringLiteralType).value) : [];
@@ -395,9 +404,13 @@ export function createPlatformTypes(services: TypedParserServices, ast: Node): P
       );
     },
     isAttribute: types.isAttribute,
-    placementOf: types.placementOf,
-    instanceOf(constructor) {
-      const prototype = constructor && propertyOf(constructor, "prototype");
+    placementOf(type, prop) {
+      if (!prop.startsWith("@@")) return types.placementOf(type, prop);
+      const key = symbols.get(prop);
+      return key && types.placementOfSymbol(type, key);
+    },
+    instanceOf(constructorType) {
+      const prototype = constructorType && propertyOf(constructorType, "prototype");
       const declaration = prototype?.getDeclarations()?.[0];
       return declaration && checker.getTypeOfSymbolAtLocation(prototype, declaration);
     },

@@ -2440,6 +2440,17 @@ const statuses: CompatStatusOverrides = {
       "baseline": "high",
       "baseline_low_date": "2017-10-17",
       "baseline_high_date": "2020-04-17"
+    },
+    "api.fetch.options_parameter.referrerPolicy": {
+      "baseline": false
+    },
+    "api.fetch.options_parameter.keepalive": {
+      "baseline": "low",
+      "baseline_low_date": "2024-11-26"
+    },
+    "api.Request.Request.options_parameter.keepalive": {
+      "baseline": "low",
+      "baseline_low_date": "2024-11-26"
     }
   },
   "fieldset": {
@@ -2653,6 +2664,13 @@ const statuses: CompatStatusOverrides = {
       "baseline": "high",
       "baseline_low_date": "2017-03-07",
       "baseline_high_date": "2019-09-07"
+    },
+    "api.HTMLElement.focus.options_preventScroll_parameter": {
+      "baseline": false
+    },
+    "api.HTMLElement.focus.options_focusVisible_parameter": {
+      "baseline": "low",
+      "baseline_low_date": "2026-02-14"
     }
   },
   "font-face": {
@@ -9667,6 +9685,32 @@ const statuses: CompatStatusOverrides = {
       "baseline": "high",
       "baseline_low_date": "2016-08-02",
       "baseline_high_date": "2019-02-02"
+    }
+  },
+  "weakmap": {
+    "javascript.builtins.WeakMap.symbol_as_keys": {
+      "baseline": "low",
+      "baseline_low_date": "2025-12-09"
+    }
+  },
+  "weakset": {
+    "javascript.builtins.WeakSet.symbol_as_keys": {
+      "baseline": "low",
+      "baseline_low_date": "2025-12-09"
+    }
+  },
+  "weak-references": {
+    "javascript.builtins.WeakRef.WeakRef.symbol_as_target": {
+      "baseline": "low",
+      "baseline_low_date": "2025-12-09"
+    },
+    "javascript.builtins.FinalizationRegistry.register.symbol_as_target": {
+      "baseline": "low",
+      "baseline_low_date": "2025-12-09"
+    },
+    "javascript.builtins.FinalizationRegistry.unregister.symbol_as_target": {
+      "baseline": "low",
+      "baseline_low_date": "2025-12-09"
     }
   },
   "proxy-reflect": {

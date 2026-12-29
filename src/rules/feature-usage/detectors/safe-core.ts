@@ -21,6 +21,48 @@ export interface DescriptorMatch extends Match {
   readonly isOneOfSeveral?: boolean;
 }
 
+const ordinaryErrors: ReadonlySet<string> = new Set([
+  "Error",
+  "EvalError",
+  "RangeError",
+  "ReferenceError",
+  "SyntaxError",
+  "TypeError",
+  "URIError",
+]);
+export const ERROR_CAUSE_CONSTRUCTORS: ReadonlySet<string> = new Set([
+  ...ordinaryErrors,
+  "AggregateError",
+]);
+
+/** A different native error can still read the same options. AggregateError takes them third. */
+export function errorsWithSameOptions({ names }: GlobalPath) {
+  return names.length === 1 && ordinaryErrors.has(names[0]) ? ordinaryErrors : undefined;
+}
+
+/** A nested class's extends clause and computed keys still run in the outer constructor. */
+export function superclassOf(sourceCode: SourceCode, reference: Node, delegated = false) {
+  let inConstructor = false;
+  let nestedBase: Node | undefined;
+  for (const node of sourceCode.getAncestors(reference).reverse()) {
+    if (node.type === "MethodDefinition" && node.kind === "constructor") inConstructor = true;
+    if (node.type !== "ClassDeclaration" && node.type !== "ClassExpression") continue;
+    if (!inConstructor) {
+      nestedBase ??= node.superClass ?? undefined;
+      continue;
+    }
+    const base = node.superClass;
+    if (delegated && nestedBase && base) {
+      // es-x checked the nearest class. Its report applies only at the same options position.
+      const outer = getGlobalPath(base, sourceCode)?.names.join(".");
+      const inner = getGlobalPath(nestedBase, sourceCode)?.names.join(".");
+      if (!outer || !ERROR_CAUSE_CONSTRUCTORS.has(outer)) return;
+      if ((outer === "AggregateError") !== (inner === "AggregateError")) return;
+    }
+    return base;
+  }
+}
+
 /** The dotted name of a member. The base `window` stands for the global object. */
 export function nameOf({ base, prop }: { readonly base: string; readonly prop: string }): string {
   return base === "window" ? prop : `${base}.${prop}`;

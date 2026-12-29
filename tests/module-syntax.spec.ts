@@ -2,8 +2,10 @@ import typescriptParser from "@typescript-eslint/parser";
 import { Linter } from "eslint";
 import { describe, expect, it } from "vitest";
 import plugin from "../dist/index.mjs";
+import type { CommonRuleOptions } from "../src/config";
 import { lintWithBaseline } from "./helpers";
 import { reportingPolicyForCompat } from "./utils/policy";
+import { lintTypedSource } from "./utils/typed-fixture";
 
 const espree = undefined;
 const typescript = typescriptParser as unknown as Linter.Parser;
@@ -14,6 +16,7 @@ function reportedText(
   compatKey: string,
   code: string,
   parser: Linter.Parser | undefined,
+  options: CommonRuleOptions = {},
 ) {
   const messages = new Linter().verify(code, {
     languageOptions: { sourceType: "module", ...(parser && { parser }) },
@@ -21,7 +24,7 @@ function reportedText(
     rules: {
       "baseline-js/use-baseline": [
         "error",
-        { available: reportingPolicyForCompat(featureId, compatKey) },
+        { available: reportingPolicyForCompat(featureId, compatKey), ...options },
       ],
     },
   } as Linter.Config);
@@ -121,6 +124,178 @@ describe("attributes on module requests", () => {
     }
   });
 
+  it.each([
+    ['with: { type: "css", type: "json" }', 'type: "json"'],
+    ["with: { type }", "type"],
+    ["with: { [key]: type }", "[key]: type"],
+    ["with: { type: variable }", null, ["type: variable"]],
+    ['with: { type: "css" }, with: { type: "json" }', 'type: "json"'],
+    ['with: { type: "css" }, ...{ with: { ["type"]: `json` } }', '["type"]: `json`'],
+    ['...options, with: { type: "css", ...extra, ...{ [key]: "json" } }', '[key]: "json"'],
+    ['with: { type: "json", ...{ integrity: "a" } }', 'type: "json"', ['integrity: "a"']],
+    ['with: { type: "json", ...null }, ...[]', 'type: "json"'],
+    ['with: { type: "json", ...{ __proto__: null } }', 'type: "json"'],
+    ['with: { type: "json", __proto__: null }', 'type: "json"'],
+    ['with: { ...{ __proto__: { type: "json" } } }', null],
+    ['with: { ...{ ["__proto__"]: "x" } }', null, ['["__proto__"]: "x"']],
+    ["with: { __proto__ }", null, ["__proto__"]],
+    ["with: { __proto__() {} }", null, ["__proto__() {}"]],
+    ["with: { get __proto__() {} }", null, ["get __proto__() {}"]],
+    ['with: { type: "css" }, ...options', null],
+    ['with: { type: "css", ...extra }', null, ['type: "css"']],
+    ["with: { type: kind, ...extra }", null, ["type: kind"]],
+    ['with: { type: "css", ...{ type: "json", ...extra } }', null, ['type: "json"']],
+    ['with: { type: "css", [unknown]: "json" }', null, ['type: "css"', '[unknown]: "json"']],
+    ['with: { type: "css", get type() { return "json" } }', null, ['get type() { return "json" }']],
+    ['with: { type: "css", type: kind }', null, ["type: kind"]],
+  ])("checks the final module type in import options %s", (options, expected, others = []) => {
+    const code = `const key = "type", type = "json"; let variable = "json"; import("./data", { ${options} });`;
+    for (const parser of [espree, typescript]) {
+      expect(reportedText("css-modules", `${attribute}.type_css`, code, parser)).toEqual([]);
+      expect(reportedText("json-modules", `${attribute}.type_json`, code, parser)).toEqual(
+        expected ? [expected] : [],
+      );
+      expect(reportedText("js-modules", attribute, code, parser)).toEqual(others);
+    }
+  });
+
+  it.each([
+    "...false",
+    "...undefined",
+    "...void 0",
+    "...empty",
+    "...(false && overrides)",
+    "...(empty && { type: 'json' })",
+    "...(empty ? overrides : {})",
+    "...(true || overrides)",
+    "...(0 ?? overrides)",
+    "...(0n && overrides)",
+    "...(!empty || overrides)",
+    "...(!!empty && overrides)",
+    "...(!flag ?? overrides)",
+    "...(`fixed` || overrides)",
+    "...([] || overrides)",
+    "...(/test/ || overrides)",
+    "...('' ?? overrides)",
+    "...(null && overrides)",
+    "...(flag ? (empty && overrides) : {})",
+    "...[entry]",
+    '..."abc"',
+    "...(flag && { integrity: hash })",
+    "...(flag ? { integrity: hash } : {})",
+    "...(flag ? { ...{ other: 1 } } : null)",
+    "[empty]: value",
+  ])("keeps the CSS type when %s cannot set it", (extra) => {
+    const code = `const empty = false; import(path, { with: { type: "css", ${extra} } });`;
+    for (const parser of [espree, typescript]) {
+      expect(reportedText("css-modules", `${attribute}.type_css`, code, parser)).toEqual([
+        'type: "css"',
+      ]);
+    }
+  });
+
+  it.each([
+    'true && { type: "json" }',
+    '!enabled || { type: "json" }',
+    '!!enabled ? { type: "json" } : {}',
+    'enabled ? { type: "json" } : overrides',
+    'false || { type: "json" }',
+    'null ?? { type: "json" }',
+    'undefined ?? { type: "json" }',
+    'void 0 ?? { type: "json" }',
+    'enabled && (false || { type: "json" })',
+  ])("uses only the reachable module type from %s", (spread) => {
+    const code = `const enabled = true; import(path, { with: { type: "css", ...(${spread}) } });`;
+    for (const parser of [espree, typescript]) {
+      expect(reportedText("css-modules", `${attribute}.type_css`, code, parser)).toEqual([]);
+      expect(reportedText("json-modules", `${attribute}.type_json`, code, parser)).toEqual([
+        'type: "json"',
+      ]);
+      expect(reportedText("js-modules", attribute, code, parser)).toEqual([]);
+    }
+  });
+
+  it("selects ordinary attributes and ignores unreachable ones in import option spreads", () => {
+    const code = `const debug = false; import(path, { ...(debug ? overrides : { with: {
+      ...(true && { integrity: "required" }), ...(debug && { ignored: 1 })
+    } }) });`.replaceAll("\n", " ");
+    for (const parser of [espree, typescript]) {
+      expect(reportedText("js-modules", attribute, code, parser)).toEqual([
+        'integrity: "required"',
+      ]);
+    }
+  });
+
+  it.each([
+    "let disabled = false;",
+    "const { disabled } = settings;",
+    "const disabled = settings.enabled;",
+    "const disabled = unknown as false;",
+  ])("keeps the spread ambiguous for %s", (declaration) => {
+    const code = `${declaration} import(path, { with: { type: "css", ...(disabled && overrides) } });`;
+    expect(reportedText("css-modules", `${attribute}.type_css`, code, typescript)).toEqual([]);
+    expect(reportedText("js-modules", attribute, code, typescript)).toEqual(['type: "css"']);
+  });
+
+  it("allows an option spread to shadow the global undefined", () => {
+    for (const source of ["undefined", "undefined ?? {}", "undefined && overrides"]) {
+      const code = `function load(undefined) { import(path, { with: { type: "css", ...(${source}) } }); }`;
+      for (const parser of [espree, typescript]) {
+        expect(reportedText("css-modules", `${attribute}.type_css`, code, parser)).toEqual([]);
+        expect(reportedText("js-modules", attribute, code, parser)).toEqual(['type: "css"']);
+      }
+    }
+  });
+
+  it("keeps a spread attribute separate from the module type at each target", () => {
+    const code =
+      'const key = "with"; import(path, { [key]: { integrity: "a", ...{ type: "json", integrity: "b" } } });';
+    const jsonKey = `${attribute}.type_json`;
+    const year = reportingPolicyForCompat("json-modules", jsonKey) + 1;
+    for (const parser of [espree, typescript]) {
+      const json = (options?: CommonRuleOptions) =>
+        reportedText("json-modules", jsonKey, code, parser, options);
+      const others = (options?: CommonRuleOptions) =>
+        reportedText("js-modules", attribute, code, parser, options);
+      expect(json()).toEqual(['type: "json"']);
+      expect(others()).toEqual(['integrity: "b"']);
+      expect(json({ available: year })).toEqual([]);
+      expect(json({ ignoreNodeTypes: ["Property"] })).toEqual([]);
+      expect(json({ ignoreFeatures: ["json-modules"] })).toEqual([]);
+      expect(others({ ignoreFeatures: ["json-modules"] })).toEqual(['integrity: "b"']);
+      expect(json({ ignoreFeatures: [attribute] })).toEqual(['type: "json"']);
+      expect(others({ ignoreFeatures: [attribute] })).toEqual([]);
+    }
+  });
+
+  it("uses the runtime value through TypeScript syntax on import options, attributes and values", async () => {
+    const source = [
+      "declare const path: string, kind: string;",
+      'import(path, { with: { type: "json" as const } } satisfies ImportCallOptions);',
+      "import(path, { with: { ...({ type: `css` } as const) } satisfies ImportAttributes });",
+      'import(path, { ["with" as const]: { type: ("text" satisfies string)! } } as const);',
+      'import(path, { with: { type: kind as "json" } });',
+      'import(path, { with: { type: "bytes" as "css" } });',
+      'const type = "json" as "css"; import(path, { with: { type: type! } });',
+    ];
+    const reports = await lintTypedSource(source.join("\n"), {
+      available: reportingPolicyForCompat("js-modules", attribute),
+    });
+    expect(
+      reports.flatMap(({ line, column, endColumn, message }) => {
+        const id = message.match(/Feature ID: ((?:js|json|css|text)-modules)\.$/)?.[1];
+        return id ? [[id, source[line - 1].slice(column - 1, (endColumn ?? column) - 1)]] : [];
+      }),
+    ).toEqual([
+      ["json-modules", 'type: "json" as const'],
+      ["css-modules", "type: `css`"],
+      ["text-modules", 'type: ("text" satisfies string)!'],
+      ["js-modules", 'type: kind as "json"'],
+      ["js-modules", 'type: "bytes" as "css"'],
+      ["json-modules", "type: type!"],
+    ]);
+  });
+
   it("tells import assertions from import attributes", () => {
     const code = 'import "./data.json" assert { type: "json" };';
     expect(reportedText("import-assertions", assertion, code, typescript)).toEqual([
@@ -128,6 +303,11 @@ describe("attributes on module requests", () => {
     ]);
     const dynamic = 'import("./data.json", { assert: { type: "json" } });';
     expect(reportedText("json-modules", `${attribute}.type_json`, dynamic, typescript)).toEqual([]);
+    const spread = 'import(path, { assert: { type: "css", ...{ type: "json" } } } as const);';
+    expect(reportedText("import-assertions", assertion, spread, typescript)).toEqual([
+      'type: "json"',
+    ]);
+    expect(reportedText("json-modules", `${attribute}.type_json`, spread, typescript)).toEqual([]);
     expect(
       reportedText("import-assertions", assertion, code.replace("assert", "with"), typescript),
     ).toEqual([]);

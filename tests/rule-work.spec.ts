@@ -4,7 +4,7 @@ import os from "node:os";
 import { join } from "node:path";
 import { setFlagsFromString } from "node:v8";
 import type { ParserOptions } from "@typescript-eslint/parser";
-import { ESLint } from "eslint";
+import { ESLint, type Linter } from "eslint";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import plugin from "../dist/index.mjs";
 import type { TypedParserServices } from "../src/util/typed-parser-services";
@@ -66,7 +66,7 @@ async function measure(source: string) {
               });
               return { ...result, services: { ...services, program } };
             },
-          },
+          } as Linter.Parser,
           parserOptions,
         },
         plugins: { "baseline-js": { meta: plugin.meta, rules: plugin.rules } },
@@ -111,6 +111,16 @@ const copiedPanel = `
 
 const programs: Record<string, (size: number) => string> = {
   "computed reads in a loop": computedReads,
+  "function aliases in one destructuring pattern": (size) =>
+    `declare const methods: Record<string, () => void>;
+    const { ${repeat(size, (index) => `m${index}: run${index},`)} } = methods;
+    ${repeat(size, (index) => `run${index}();`)}`,
+  "distinct receivers beside prefix updates": (size) =>
+    `declare const counters: Record<string, number>, views: Record<string, () => HTMLElement>;
+    ${repeat(
+      size,
+      (index) => `++counters.count; views.read${index}().addEventListener("scrollend", run);`,
+    )}`,
   "calls of a global function": (size) => repeat(size, () => "structuredClone(1);"),
   "reads of one receiver": (size) =>
     `declare const element: HTMLElement;
@@ -355,6 +365,16 @@ describe("work per file", () => {
       return blocks;
     };
     expect(((await steps(200)) - (await steps(100))) / 100).toBeLessThanOrEqual(limit);
+  });
+
+  it("does not look up every member when a generic key can name an unrelated field", async () => {
+    const { checkerCalls } = await measure(`
+      type Panel = HTMLElement & { itemTotal: number };
+      export function read<K extends keyof Panel>(panel: Panel, key: K) {
+        return panel[key];
+      }`);
+    // Resolving the key and its constraint takes a few calls. HTMLElement has hundreds of members.
+    expect(checkerCalls).toBeLessThan(20);
   });
 
   it.each([

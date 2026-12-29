@@ -32,7 +32,10 @@ export function effectOnName(prop: string): WriteEffect {
 
 /** The member of the object that a path such as `navigator`, `document.body` or `Symbol` names. */
 export function propertyAt(path: string, prop: string): PlatformProperty | undefined {
-  return propertiesNamed(prop).find((property) => pathsOf(property).includes(path));
+  const prototype = path.endsWith(".prototype");
+  return propertiesNamed(prop).find((property) =>
+    prototype ? deletableFrom(property) === path : pathsOf(property).includes(path),
+  );
 }
 
 /** The path of the object from which a program can delete the member. None if the member stays. */
@@ -47,20 +50,58 @@ export function deletableFrom(property: PlatformProperty): string | undefined {
 }
 
 function propertiesNamed(prop: string): readonly PlatformProperty[] {
-  return properties().get(prop) ?? [];
+  return properties().members.get(prop) ?? [];
+}
+
+/** Global functions, constructors and namespaces are configurable own data properties. */
+export function bindingAt(path: string, key: string): { readonly enumerable: boolean } | undefined {
+  return properties().bindings.get(path)?.get(key);
+}
+
+/** The interface of a listed method receiver, even when the parser supplies no types. */
+export function receiverInterface(path: string): string | undefined {
+  return properties().receivers.get(path);
 }
 
 const properties = once(() => {
-  const found = new Map<string, PlatformProperty[]>();
+  const members = new Map<string, PlatformProperty[]>();
+  const bindings = new Map<string, Map<string, { enumerable: boolean }>>();
+  const receivers = new Map([["navigator", "Navigator"]]);
+  function addBinding(name: string, enumerable = false) {
+    const dot = name.lastIndexOf(".");
+    const owner = dot < 0 ? "window" : name.slice(0, dot);
+    entryOf(bindings, owner, () => new Map()).set(name.slice(dot + 1), { enumerable });
+  }
+
+  // The standalone rule covers Math.sumPrecise even before the library declares it.
+  addBinding("Math.sumPrecise");
   for (const descriptor of [...webApiDescriptors, ...builtInDescriptors])
     switch (descriptor.kind) {
+      case "callMemberWithArgs":
+      case "awaitedMember":
+        for (const path of descriptor.globals ?? []) receivers.set(path, descriptor.iface);
+        break;
+      case "callGlobal":
+        // Web IDL exposes global operations as enumerable properties.
+        addBinding(descriptor.name, true);
+        break;
+      case "newIdent":
+      case "newWithOptions":
+        addBinding(descriptor.name);
+        break;
+      case "newMember":
+        addBinding(descriptor.base);
+        addBinding(`${descriptor.base}.${descriptor.prop}`);
+        break;
       case "member":
       case "instanceMember":
       case "staticMember":
       case "callStatic":
-        entryOf(found, descriptor.prop, () => []).push(descriptor);
+        if (descriptor.kind === "staticMember" || descriptor.kind === "callStatic")
+          addBinding(descriptor.base);
+        entryOf(members, descriptor.prop, () => []).push(descriptor);
     }
-  return found;
+  return { members, bindings, receivers };
 });
 
 /** The paths of the global objects that have the member. */

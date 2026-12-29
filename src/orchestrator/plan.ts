@@ -29,7 +29,7 @@ export interface RulePlan {
   readonly mappedFeatureIds: ReadonlySet<string>;
   readonly descriptors: DescriptorIndex;
   readonly reported: ReadonlySet<Descriptor>;
-  readonly typed: { readonly webApis: boolean } | undefined;
+  readonly typed: { readonly webApis: boolean; readonly jsBuiltins: boolean } | undefined;
   readonly ignoresNodeType: (nodeType: string) => boolean;
 }
 
@@ -37,8 +37,9 @@ const plans = new Map<string, RulePlan>();
 
 /** Whether the rule can match the descriptor only with type information. */
 function needsTypes(descriptor: Descriptor): boolean {
-  if ("iface" in descriptor) return !descriptor.globals;
-  return descriptor.kind === "newWithOptions" && !!descriptor.typedOnly;
+  if ("typedOnly" in descriptor && descriptor.typedOnly) return true;
+  if (descriptor.kind === "callMemberWithArgs" && descriptor.weakSymbolArgs) return false;
+  return "iface" in descriptor && !descriptor.globals;
 }
 
 function usesTypes(
@@ -107,7 +108,7 @@ function compilePlan(options: CommonRuleOptions, typesAvailable: boolean): RuleP
       prototypeChecks?.names,
     ),
     reported,
-    typed: typedWeb || typedJs ? { webApis: typedWeb } : undefined,
+    typed: typedWeb || typedJs ? { webApis: typedWeb, jsBuiltins: typedJs } : undefined,
     ignoresNodeType,
   };
 }

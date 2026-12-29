@@ -88,6 +88,10 @@ jobs:
       - name: Type check
         run: pnpm typecheck
 
+      - name: Type-check the test suite against the built plugin
+        if: matrix.backend == 'classic'
+        run: pnpm exec tsc -p tsconfig.tests.json
+
       - name: Install tsgo without replacing the project's tsc
         if: matrix.backend == 'tsgo'
         run: |

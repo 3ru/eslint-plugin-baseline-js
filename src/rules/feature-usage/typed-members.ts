@@ -1,19 +1,23 @@
 import type { SourceCode } from "eslint";
-import type { MemberExpression, Node, SpreadElement } from "estree";
+import type { MemberExpression, Node } from "estree";
 import type ts from "typescript";
-import type { TypedDescriptor } from "../../baseline/types";
+import type { Descriptor, TypedDescriptor } from "../../baseline/types";
 import {
+  getGlobalPath,
   getInferredInitializer,
   getReadName,
   getStaticMemberName,
   getStaticPropertyName,
+  getValueSource,
   innerExpression,
   isMemberUse,
+  type SpreadLength,
 } from "../../util/ast";
 import type { TypedParserServices } from "../../util/typed-parser-services";
 import type { DescriptorIndex } from "./builder";
 import { getPatternSource } from "./detectors/safe-core";
-import { createInquiry } from "./evaluation/inquiry";
+import { createInquiry, type Question, type ReplacementCheck } from "./evaluation/inquiry";
+import { once } from "./memoize";
 import { createPlatformTypes, noTypes, type PlatformTypes } from "./platform-types";
 import type { MemberKey } from "./program-types";
 import { createSourceIndex, type SourceIndex } from "./source-index";
@@ -57,8 +61,10 @@ export interface MemberResolver {
     key: MemberKey,
   ): readonly ts.Type[];
   selectMembers(site: MemberSite): SelectedMembers;
-  /** Whether every value at the place has the platform member of the interface. */
-  provesOwner(member: MemberExpression, iface: string): boolean;
+  /** Whether the program supplied the member on any object that reaches this read. */
+  hasProgramMember(site: Node, object: Node, name: string, methodOwner?: string): boolean;
+  /** Whether every value at the place has the platform member of one of the interfaces. */
+  provesOwner(member: MemberExpression, ...ifaces: [string, ...string[]]): boolean;
   /**
    * The interfaces of each type on which the place can read the platform's member, nearest first. A
    * type with the member that the program declares gives none, because its objects can behave
@@ -71,9 +77,9 @@ export interface MemberResolver {
   declares(expression: Node, prop: string): boolean;
   /** The nearest interface of the library for each type of an expression, and of a list's items. */
   nearestInterfaces(expression: Node): readonly string[];
-  /** Whether the program replaced what one of the places reads. */
-  isReplaced(reads: readonly Node[]): boolean;
-  spreadLength(spread: SpreadElement): number | undefined;
+  /** Whether a write replaced the platform value that the check needs. */
+  isReplaced(reads: readonly Node[], check?: ReplacementCheck): boolean;
+  spreadLengthFor(descriptor: Descriptor): SpreadLength;
   /** The names in the file, for other questions about it. */
   readonly index: SourceIndex;
 }
@@ -81,17 +87,24 @@ export interface MemberResolver {
 export function createMemberResolver(
   sourceCode: SourceCode,
   services: TypedParserServices | undefined,
-  { typed, receiverNames }: DescriptorIndex,
+  { typed, typedNames, receiverNames }: DescriptorIndex,
 ): MemberResolver {
   const types = services ? createPlatformTypes(services, sourceCode.ast) : noTypes;
   const index = createSourceIndex(sourceCode);
   const inquiry = createInquiry(index, types, receiverNames);
+  // Evaluation can infer tuple lengths inside local arrays as well as on the spread itself.
+  const untyped = once(() => createInquiry(index, noTypes, receiverNames));
+  const untypedLength: SpreadLength = (spread) => untyped().spreadLength(spread);
 
   function keysOf({ key, computed }: MemberSite): readonly MemberKey[] {
     const prop = getStaticPropertyName(key, computed, sourceCode);
     if (prop !== null) return prop.startsWith("@@") ? [] : [{ prop }];
     const symbol = types.symbolKey(key);
-    return symbol ? [symbol] : types.literalKeys(key).map((name) => ({ prop: name }));
+    if (symbol) return keysOfSymbol(key, symbol);
+    const names = types.literalKeys(key);
+    // A union can only report a feature shared by all of its names.
+    if (names.some((name) => name.startsWith("@@") || !typedNames.has(name))) return [];
+    return names.map((prop) => ({ prop }));
   }
 
   /**
@@ -164,7 +177,9 @@ export function createMemberResolver(
           types.namesOf(branch, key).some(isReportable) ||
           (branch.isIntersection() && membersOf(branch.types, key).length > 0),
       );
-    return isRelated ? membersOf(holdersAt(node, receiver, branches, key), key) : described;
+    if (!isRelated) return described;
+    const holders = holdersAt(node, receiver, branches, key);
+    return holders === branches ? described : membersOf(holders, key);
   }
 
   /** The types whose platform member the place can read, after every visible write. */
@@ -174,17 +189,75 @@ export function createMemberResolver(
     branches: readonly ts.Type[],
     key: MemberKey,
   ): readonly ts.Type[] {
-    if (key.escapedName !== undefined || !inquiry.mayChange(key.prop)) return branches;
+    // A key that only the type names can reach a write without any token spelling it.
+    const fromType = "computed" in site && site.computed && index.keyOf(site) === null;
+    if (!fromType && key.escapedName === undefined && !inquiry.mayChange(key.prop)) return branches;
     const effects = branches.map((branch) => effectOnType(types, branch, key));
     const hasSetter = effects.length > 0 && effects.every((effect) => effect === "sets");
     return inquiry.answer({ site, object, name: key.prop, types: branches, hasSetter }).types;
   }
 
+  function hasProgramMember(
+    site: Node,
+    object: Node,
+    name: string,
+    methodOwner?: string,
+    types = receiverBranches(object),
+  ) {
+    return inquiry.answer({ site, object, name, types, methodOwner }).hasProgramMember;
+  }
+
+  function questionsFor(reads: readonly Node[]): Question[] {
+    return reads.flatMap((site) => {
+      const name = getReadName(site, sourceCode);
+      return name === null ? [] : [{ site, object: objectOf(site), name, types: [] }];
+    });
+  }
+
+  /** A cast can obscure the symbol, and a definition can change it without changing its type. */
+  function keysOfSymbol(key: Node, declared: MemberKey): readonly MemberKey[] {
+    const site = getValueSource(key, sourceCode);
+    const symbol = site === key ? declared : (types.symbolKey(site) ?? declared);
+    if (!typedNames.has(symbol.prop)) return [];
+    if (site.type === "CallExpression") {
+      const factory = getGlobalPath(site.callee, sourceCode);
+      if (
+        factory &&
+        (factory.names.join(".") === "Symbol" || factory.names.join(".") === "Symbol.for") &&
+        !inquiry.isReplaced(questionsFor(factory.reads))
+      )
+        return [];
+    }
+    if (site.type !== "MemberExpression") {
+      const alias = getGlobalPath(site, sourceCode);
+      if (
+        alias?.names[0] === "Symbol" &&
+        alias.names.length === 2 &&
+        inquiry.isReplaced(questionsFor(alias.reads))
+      )
+        return [];
+      return [symbol];
+    }
+    const path = getGlobalPath(site.object, sourceCode);
+    if (path?.names[0] !== "Symbol" || path.names.length !== 1) return [symbol];
+    // A computed property such as Symbol[name] can get its name from a declaration alone.
+    const name = getReadName(site, sourceCode) ?? symbol.prop.slice(2);
+    const replaced = inquiry.isReplaced([
+      ...questionsFor(path.reads),
+      { site, object: site.object, name, types: [] },
+    ]);
+    return replaced ? [] : [symbol];
+  }
+
   return {
     types,
     holdersAt,
+    hasProgramMember,
     selectMembers(site) {
       const selections = keysOf(site).map((key) => selectForKey(site, key));
+      if (!selections.length) return { descriptors: [], isOneOfSeveral: false };
+      if (selections.length === 1 && selections[0].length <= 1)
+        return { descriptors: selections[0], isOneOfSeveral: false };
       const features = selections.map((found) => new Set(found.map(({ featureId }) => featureId)));
       const descriptors = new Set(selections.flat());
       return {
@@ -195,15 +268,16 @@ export function createMemberResolver(
         isOneOfSeveral: selections.length > 1,
       };
     },
-    provesOwner(member, iface) {
+    provesOwner(member, ...ifaces) {
       const prop = getStaticMemberName(member, sourceCode);
       if (prop === null) return false;
       const branches = receiverBranches(member.object);
-      const isProven = branches.every((branch) => types.provesOwner(branch, { prop }, iface));
+      const isProven = branches.every((branch) =>
+        ifaces.some((iface) => types.provesOwner(branch, { prop }, iface)),
+      );
       if (!branches.length || !isProven) return false;
       if (!inquiry.mayChange(prop)) return true;
-      const question = { site: member, object: member.object, name: prop, types: branches };
-      return !inquiry.answer(question).hasProgramMember;
+      return !hasProgramMember(member, member.object, prop, undefined, branches);
     },
     interfacesOf(member) {
       const prop = getStaticMemberName(member, sourceCode);
@@ -218,14 +292,9 @@ export function createMemberResolver(
       receiverBranches(expression)
         .flatMap((type) => [type, ...types.branches(type.getNumberIndexType())])
         .flatMap((type) => types.interfacesOf(type).slice(0, 1)),
-    isReplaced: (reads) =>
-      inquiry.isReplaced(
-        reads.flatMap((site) => {
-          const name = getReadName(site, sourceCode);
-          return name === null ? [] : [{ site, object: objectOf(site), name, types: [] }];
-        }),
-      ),
-    spreadLength: (spread) => inquiry.spreadLength(spread),
+    isReplaced: (reads, check) => inquiry.isReplaced(questionsFor(reads), check),
+    spreadLengthFor: (descriptor) =>
+      !services || typed.has(descriptor) ? inquiry.spreadLength : untypedLength,
     index,
   };
 }

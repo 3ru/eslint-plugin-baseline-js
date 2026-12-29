@@ -3,13 +3,15 @@ import type { Class, Identifier, Node } from "estree";
 import {
   accessOf,
   bindingOf,
+  getConstantString,
   getGlobalPath,
   getStaticPropertyName,
+  getValueSource,
   isTypeSyntax,
   unwrap,
   usesGlobal,
 } from "../../util/ast";
-import { maxUses } from "./evaluation/limits";
+import { maxSources, maxUses } from "./evaluation/limits";
 import { enclosingFunction, type FunctionNode, isClass, isFunction } from "./evaluation/syntax";
 import { entryOf, memoize, once } from "./memoize";
 
@@ -29,11 +31,15 @@ export interface ThrowingCall {
  */
 export interface SourceIndex {
   readonly sourceCode: SourceCode;
+  /** Component scripts whose top-level statements can run independently. */
+  readonly scripts?: readonly Node[];
   /** The members, properties, class members, global names and strings that spell a name. */
   sitesOf(name: string): readonly Child[];
   /** Those of the sites that are more than a read of a member. */
   changesOf(name: string): readonly Child[];
   hasChange(name: string): boolean;
+  /** A type can give a computed key a fixed name without naming it at the write. */
+  hasTypeName(name: string): boolean;
   /** Whether more places spell the name than an evaluation can follow. */
   isCommon(name: string): boolean;
   /** The nodes at the tokens with a text inside a node or another stretch of the file. */
@@ -76,16 +82,19 @@ const declaring: ReadonlySet<string> = new Set(["const", "let", "var"]);
 export function createSourceIndex(sourceCode: SourceCode): SourceIndex {
   const { ast, visitorKeys } = sourceCode;
   const { tokens } = ast;
-  const texts = once(() => createTextIndex(tokens));
+  const texts = once(() => createTextIndex(tokens, nodeAt));
 
   // Tokens
 
   /** Where a word stands as a token, or alone in a string or in a template. */
   const positionsOf = memoize((text: string): readonly number[] => {
-    const found = [text, `"${text}"`, `'${text}'`, `\`${text}\``].flatMap(
-      (token) => texts().get(token) ?? [],
-    );
-    return found.sort((a, b) => a - b);
+    const { positions } = texts();
+    const direct = positions.get(text) ?? [];
+    const double = positions.get(`"${text}"`);
+    const single = positions.get(`'${text}'`);
+    const template = positions.get(`\`${text}\``);
+    if (!double && !single && !template) return direct;
+    return direct.concat(double ?? [], single ?? [], template ?? []).sort((a, b) => a - b);
   });
 
   function positionsIn([start, end]: Range, text: string): readonly number[] {
@@ -220,6 +229,48 @@ export function createSourceIndex(sourceCode: SourceCode): SourceIndex {
 
   // Names
 
+  // The fast token check misses a write such as window["fet" + "ch"] = shim.
+  // Only ask the evaluator about the assembled name. It decides whether the
+  // expression actually writes the object before this particular read.
+  const assembledNames = once(() => {
+    const names = new Set<string>();
+    for (const node of nodesOf(texts().assembled)) {
+      const expression = node.type === "TemplateElement" ? node.parent : node;
+      const { parent } = expression;
+      if (parent.type === "BinaryExpression" && parent.operator === "+") continue;
+      const name = assembledName(expression);
+      if (name !== null) names.add(name);
+    }
+    return names;
+  });
+
+  function assembledName(expression: Node): string | null {
+    // Count both branches. An initializer can use its predecessor twice or refer to itself.
+    let remaining = maxSources;
+    function partOf(node: Node): string | null {
+      if (remaining-- <= 0) return null;
+      const value = getValueSource(node, sourceCode);
+      if (value.type === "BinaryExpression" && value.operator === "+") {
+        const left = partOf(value.left);
+        if (left === null) return null;
+        const right = partOf(value.right);
+        return right === null ? null : left + right;
+      }
+      if (value.type === "TemplateLiteral") {
+        let text = value.quasis[0].value.cooked;
+        for (const [index, part] of value.expressions.entries()) {
+          const next = partOf(part);
+          const suffix = value.quasis[index + 1].value.cooked;
+          if (text == null || next === null || suffix == null) return null;
+          text += next + suffix;
+        }
+        return text ?? null;
+      }
+      return getConstantString(value, sourceCode);
+    }
+    return partOf(expression);
+  }
+
   /** The nodes that spell a name at a position: a member or a property instead of its key. */
   function sitesAt(position: number, name: string): readonly Child[] {
     const node = isSymbol(name) ? nodeAt(position)?.parent : nodeAt(position);
@@ -254,17 +305,23 @@ export function createSourceIndex(sourceCode: SourceCode): SourceIndex {
         for (const site of sitesAt(position, name))
           if (!/^(?:MemberExpression|Identifier)$/.test(site.type) || isTarget(site)) yield site;
           else if (site.type === "Identifier" && accessOf(site) === "delete") yield site;
-    for (const member of operands()) if (keyOf(member) === name) yield member;
+    const members = operands().get(name);
+    if (members) yield* members;
   }
 
   /** The members that `delete`, `++` or `--` changes from before. */
-  const operands = once((): readonly Child[] => {
+  const operands = once(() => {
     const deletes = positionsOf("delete").filter((position) => !isAfterDot(position));
     const updates = ["++", "--"].flatMap(positionsOf).filter(isBeforeMember);
-    return nodesOf([...deletes, ...updates]).flatMap((node) => {
-      const operand = "prefix" in node && node.prefix && unwrap(node.argument);
-      return operand && operand.type === "MemberExpression" ? [operand as Child] : [];
-    });
+    const byName = new Map<string, Child[]>();
+    for (const node of nodesOf([...deletes, ...updates])) {
+      if (!("prefix" in node) || !node.prefix) continue;
+      const operand = unwrap(node.argument);
+      if (operand.type !== "MemberExpression") continue;
+      const name = keyOf(operand);
+      if (name !== null) entryOf(byName, name, (): Child[] => []).push(operand as Child);
+    }
+    return byName;
   });
 
   /** Whether more than one name follows an operator. */
@@ -295,6 +352,7 @@ export function createSourceIndex(sourceCode: SourceCode): SourceIndex {
   let classList: readonly Class[] | undefined;
   return {
     sourceCode,
+    scripts: isolatedScripts(sourceCode),
     sitesOf: memoize((name: string) =>
       positionsOf(textOf(name)).flatMap((position) =>
         isVariable(position, name) ? [] : sitesAt(position, name),
@@ -302,9 +360,12 @@ export function createSourceIndex(sourceCode: SourceCode): SourceIndex {
     ),
     isCommon: (name) => positionsOf(textOf(name)).length > maxUses,
     changesOf,
+    hasTypeName: memoize((name: string) =>
+      positionsOf(name).some((position) => mayChange(position) && !nodeAt(position)),
+    ),
     hasChange: memoize((name: string) => {
       for (const _site of changesAt(name)) return true;
-      return false;
+      return assembledNames().has(name);
     }),
     countTokens: (range, text) => (range ? positionsIn(range, text).length : 0),
     nodesWithin: (owner, text) => nodesOf(positionsIn(owner.range ?? [0, 0], text)),
@@ -338,6 +399,40 @@ export function createSourceIndex(sourceCode: SourceCode): SourceIndex {
   };
 }
 
+/**
+ * Svelte runs module and instance scripts in different phases. Props, stores and reactive
+ * statements can also change the value an ordinary JavaScript initialization would give.
+ */
+function isolatedScripts({
+  ast,
+  visitorKeys,
+  scopeManager,
+}: SourceCode): readonly Node[] | undefined {
+  if (!visitorKeys?.SvelteScriptElement) return;
+  const scripts = ast.body.filter(({ type }) => (type as string) === "SvelteScriptElement");
+  if (!scripts.length || scripts.length > 2) return;
+  // The TypeScript parser can leave an initial dollar sign escaped in the token text.
+  const special = ast.tokens.some(
+    ({ type, value }) =>
+      value === "export" || value === "await" || (type === "Identifier" && /^[\\$]/.test(value)),
+  );
+  if (special) return;
+  if (scripts.length === 1) return scripts;
+
+  // The parser shares a module scope across scripts. Even a constant that the region
+  // need not run can shadow a global in the other script.
+  const scope = scopeManager.acquire(ast, true);
+  if (scope?.type !== "module") return;
+  const owner = ({ range }: Pick<Node, "range">) => range && itemAt(scripts, range[0]);
+  for (const { defs, references } of scope.variables) {
+    if (!defs.length) continue;
+    const script = owner(defs[0].name);
+    if (!script || defs.some(({ name }) => owner(name) !== script)) return;
+    if (references.some(({ identifier }) => owner(identifier) !== script)) return;
+  }
+  return scripts;
+}
+
 /** The text of the token that spells a name. A private name has no token with its `#`. */
 function textOf(name: string): string {
   if (isSymbol(name)) return name.slice(2);
@@ -348,17 +443,37 @@ function isSymbol(name: string): boolean {
   return name.startsWith("@@");
 }
 
-function createTextIndex(tokens: SourceCode["ast"]["tokens"]): ReadonlyMap<string, number[]> {
+function createTextIndex(
+  tokens: SourceCode["ast"]["tokens"],
+  nodeAt: (position: number) => Child | undefined,
+) {
   const positions = new Map<string, number[]>();
+  const assembled: number[] = [];
   function addText(text: string): number[] {
     const found: number[] = [];
     positions.set(text, found);
     return found;
   }
-  tokens.forEach(({ value }, position) => {
-    (positions.get(value) ?? addText(value)).push(position);
+  tokens.forEach(({ type: tokenType, value }, position) => {
+    // Babel can give a tagged template with an invalid escape a null token value.
+    if (typeof value !== "string") return;
+    // ESLint 9 parsers emit Template tokens even though its TokenType omits them.
+    const type: string = tokenType;
+    // TypeScript keeps escapes on tokens but decodes them on the identifier.
+    const node = type === "Identifier" && value.includes("\\") ? nodeAt(position) : undefined;
+    const text = node?.type === "Identifier" ? node.name : value;
+    (positions.get(text) ?? addText(text)).push(position);
+    // Queue a template only once, even when many of its parts have escapes.
+    if (
+      value === "+" ||
+      (type === "String" && value.includes("\\")) ||
+      (type === "Template" &&
+        value.startsWith("`") &&
+        (value.endsWith("${") || value.includes("\\")))
+    )
+      assembled.push(position);
   });
-  return positions;
+  return { positions, assembled };
 }
 
 export function contains({ range }: Node, offset: number): boolean {

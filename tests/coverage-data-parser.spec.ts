@@ -20,7 +20,9 @@ describe("generated feature data parser", () => {
   });
 
   it("reads every generated feature record", () => {
-    const entries = Object.entries(webFeatures);
+    const entries = Object.entries(webFeatures).flatMap(([id, feature]) =>
+      feature.kind === "feature" ? [[id, feature] as const] : [],
+    );
     for (const [path, expectedIds] of [
       [
         "src/baseline/data/features.javascript.ts",
@@ -50,7 +52,7 @@ describe("generated feature data parser", () => {
       const features = readGeneratedFeatures(path);
       expect(Object.keys(features).sort()).toEqual(expectedIds.sort());
       for (const [id, feature] of Object.entries(features)) {
-        expect((feature as { id?: string }).id).toBe(id);
+        expect(feature).toHaveProperty("id", id);
       }
     }
   });

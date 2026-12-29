@@ -37,6 +37,7 @@ export type DescriptorKind =
   | "staticMember"
   | "member"
   | "instanceMember"
+  | "awaitedMember"
   | "callMemberWithArgs"
   | "newWithOptions"
   | "event";
@@ -51,6 +52,8 @@ export interface NewIdentDescriptor extends BaseDescriptor {
   kind: "newIdent";
   name: string; // e.g. 'PaymentRequest'
   withoutArguments?: true; // e.g. `new Uint8Array()`
+  /** A non-registered symbol, directly or in the constructor's iterable. */
+  weakSymbol?: "target" | "entries" | "values";
 }
 
 export interface NewMemberDescriptor extends BaseDescriptor {
@@ -68,6 +71,7 @@ export interface CallStaticDescriptor extends BaseDescriptor, PropertyTraits {
 export interface CallGlobalDescriptor extends BaseDescriptor {
   kind: "callGlobal";
   name: string; // e.g. 'structuredClone', 'queueMicrotask'
+  objectArg?: ObjectArg; // e.g. the RequestInit argument of fetch()
 }
 
 /**
@@ -110,6 +114,7 @@ export type Descriptor =
   | StaticMemberDescriptor
   | MemberDescriptor
   | InstanceMemberDescriptor
+  | AwaitedMemberDescriptor
   | CallMemberWithArgsDescriptor
   | NewWithOptionsDescriptor
   | EventDescriptor;
@@ -134,11 +139,26 @@ export interface InstanceMemberDescriptor extends ReceiverDescriptor, MemberTrai
 /** A member that objects of an interface have. A global object has the members of its interface. */
 export type TypedDescriptor = InstanceMemberDescriptor | MemberDescriptor;
 
+/** A property of the result of awaiting a method on one of the listed globals. */
+export interface AwaitedMemberDescriptor extends ReceiverDescriptor {
+  kind: "awaitedMember";
+  globals: [string, ...string[]];
+  method: string;
+  prop: string;
+  typedOnly: true;
+}
+
 export interface CallMemberWithArgsDescriptor extends ReceiverDescriptor {
   kind: "callMemberWithArgs";
   prop: string; // method name on the receiver, e.g. 'getContext', 'includes'
+  /** Any of these arguments holds a non-registered symbol weakly. */
+  weakSymbolArgs?: number[];
   stringArg?: { index: number; values: string[] };
   objectArg?: ObjectArg;
+  /** Only a call that uses the result as a promise, such as scrollTo().then(done). */
+  promiseResult?: true;
+  /** Also prove the property that supplied the receiver, such as GPUAdapter.features. */
+  viaMember?: { prop: string; ifaces: [string, ...string[]] };
   viaCall?: { prop: string }; // receiver is a call result like obj.getSupportedExtensions()
 }
 
@@ -157,6 +177,9 @@ export interface EventDescriptor extends ReceiverDescriptor {
 
 export interface ObjectArg {
   index: number;
+  /** A literal member of a sequence, such as a report type in ReportingObserverOptions. */
+  arrayIncludes?: { key: string; value: string };
+  clipboardType?: "image/svg+xml" | "web"; // MIME type or custom format in a ClipboardItem record
   hasKeys?: string[]; // with any value but `undefined`
   knownDefinedKeys?: string[];
   nameKeys?: string[]; // keys whose value is a literal, non-empty string

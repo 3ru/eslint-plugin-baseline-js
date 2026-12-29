@@ -25,6 +25,8 @@ export interface Question {
   readonly types: readonly ts.Type[];
   /** Whether an assignment runs a setter of the platform and leaves the member in place. */
   readonly hasSetter?: boolean;
+  /** The interface whose argument positions the check requires. */
+  readonly methodOwner?: string;
 }
 
 /** What the values at a place have under the name. */
@@ -36,6 +38,15 @@ export interface Answer {
   readonly hasProgramMember: boolean;
 }
 
+export interface ReplacementCheck {
+  /** Check the receiver even when a write computes the method name. */
+  readonly checkMethod?: boolean;
+  /** A bound function may already have the argument of interest. */
+  readonly checkArguments?: boolean;
+  /** Other built-ins whose calls use the same feature at the same argument position. */
+  readonly equivalentGlobals?: ReadonlySet<string>;
+}
+
 /** Decides what a place reads. It runs the part of the file that can change the declared answer. */
 export interface Inquiry {
   /** Whether some statement can give an object another member under the name, also by a copy. */
@@ -45,7 +56,7 @@ export interface Inquiry {
    * Whether the last of some reads finds what the program supplied. Each read has the object of the
    * next one, and an object of the program can have the platform's member too.
    */
-  isReplaced(path: readonly Question[]): boolean;
+  isReplaced(path: readonly Question[], check?: ReplacementCheck): boolean;
   /** How many values a spread gives, if every run agrees. */
   spreadLength(spread: SpreadElement): number | undefined;
 }
@@ -62,7 +73,7 @@ export function createInquiry(
   /** The names of the members that a platform interface has. */
   members: ReadonlySet<string>,
 ): Inquiry {
-  const aliases = new Aliases(index);
+  const aliases = new Aliases(index, types);
   const callers = new Callers(aliases, index, types);
   const gaps = new Gaps(callers);
   /** The last evaluation for each group of a region. */
@@ -83,6 +94,11 @@ export function createInquiry(
       for (const name of held) names.add(name);
     }
     return names;
+  }
+
+  /** A declared key can name a write even though its only literal is erased. */
+  function hasWrite(name: string): boolean {
+    return index.hasChange(name) || index.hasTypeName(name);
   }
 
   /** Whether every place that spells the name to change a member is an assignment. */
@@ -190,6 +206,8 @@ export function createInquiry(
 
   /** Whether a statement of the file can change the member on an object of the group. */
   function isChanged(group: Group, name: string, hasSetter = false): boolean {
+    // A computed write can take a symbol, which has no string spelling in the group of the key.
+    if (group.keys.size && name.startsWith("@@")) return true;
     const mayName = (keys: Group) => {
       const { changed, isComputed, strings, supplied } = find(keys);
       return isComputed || strings.has(name) || supplied.has(name) || changed.has(name);
@@ -225,6 +243,8 @@ export function createInquiry(
     const [group] = groups;
     if (groups.some((it) => it.isCrowded)) return [];
     const isDirect =
+      // A strong collection can satisfy a WeakMap or WeakSet type without any write.
+      question.methodOwner !== undefined ||
       isChanged(group, name, hasSetter) ||
       isMade(group, question) ||
       (!object && index.changesOf(name).some(({ type }) => type === "Identifier"));
@@ -234,7 +254,14 @@ export function createInquiry(
     const patched = (isDirect ? [name, ...namesOn(group)] : [name]).filter((used) =>
       isChanged(prototypes, used),
     );
-    if (patched.length) groups.push(prototypes, ...patched.map((used) => aliases.at(used)));
+    // A freeze changes no value, but can stop an assignment on an instance from taking effect.
+    const mayRefuse =
+      isDirect &&
+      [...prototypes.handed].some(
+        (site) => site.type === "CallExpression" && aliases.operationOf(site) === "Object.freeze",
+      );
+    if (patched.length || mayRefuse)
+      groups.push(prototypes, ...patched.map((used) => aliases.at(used)));
     return isDirect || patched.length ? groups : [];
   }
 
@@ -301,6 +328,14 @@ export function createInquiry(
     const reads = evaluationFor(decidingGroups(question), question).readsAt(site);
     if (!reads) return;
     const { described, kept, members: found, program } = reads;
+    const owner = question.methodOwner;
+    const differentMethod =
+      owner &&
+      (reads.prependsArguments ||
+        [...(reads.methods ?? [])].some(
+          (method) =>
+            method.endsWith(`.prototype.${name}`) && method !== `${owner}.prototype.${name}`,
+        ));
     const open = described ? declared.filter((branch) => !isSupplied(branch, reads, name)) : [];
     return {
       types: [
@@ -309,18 +344,24 @@ export function createInquiry(
         ...open,
       ],
       hasPlatformMember: described || found.size > 0 || kept.size > 0,
-      hasProgramMember: program,
+      hasProgramMember: program || !!differentMethod,
     };
   }
 
-  function isReplaced(path: readonly Question[]): boolean {
+  function isReplaced(path: readonly Question[], check?: ReplacementCheck): boolean {
     const last = path[path.length - 1];
     for (const question of path) {
-      if (!index.hasChange(question.name)) continue;
+      // A computed write can build the method name out of several strings.
+      if (!(check?.checkMethod && question === last) && !hasWrite(question.name)) continue;
       const evaluation = evaluationFor(decidingGroups(question), question, last.name);
       const isPlatform = ({ platform }: Reads) =>
         platform.has(true) || path.some(({ name }) => platform.has(name));
       const found = evaluation.readsAt(last.site);
+      if (check?.equivalentGlobals && found?.assignedGlobals) {
+        for (const name of found.assignedGlobals)
+          if (check.equivalentGlobals.has(name)) return false;
+      }
+      if (check?.checkArguments && found?.prependsArguments) return true;
       if (found && isPlatform(found)) return false;
       // What an unknown object has depends on whose object it is.
       const isUnknown = !found || found.unknown || found.platform.size > 0;
@@ -342,7 +383,7 @@ export function createInquiry(
 
   return {
     mayChange(name) {
-      if (index.hasChange(name)) return true;
+      if (hasWrite(name)) return true;
       copied ??= namesInCopies();
       return copied === "any" || copied.has(name);
     },
@@ -350,7 +391,7 @@ export function createInquiry(
       guarded(() => answer(question), undefined) ?? {
         ...{ types: question.types, hasPlatformMember: true, hasProgramMember: false },
       },
-    isReplaced: (path) => guarded(() => isReplaced(path), false),
+    isReplaced: (path, check) => guarded(() => isReplaced(path, check), false),
     spreadLength: (spread) =>
       guarded(() => {
         const group = aliases.groupAt(spread.argument);

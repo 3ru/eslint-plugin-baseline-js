@@ -14,6 +14,7 @@ import {
   type Thing,
   type Value,
 } from "./objects";
+import { canSupplyKey } from "./operation";
 import { Cell, union, unseen } from "./state";
 import { isClass } from "./syntax";
 
@@ -98,9 +99,21 @@ export class Heap {
     return Object.assign(earlier, { isOpen, mayRefuse, place, isSeveral: true });
   }
 
+  /** A declared unique symbol can name a member even when the file never makes the key. */
+  declared(node: Node): Origin {
+    const { index, types } = this.machine;
+    return {
+      type: () => types.typeAt(node),
+      get key() {
+        const symbol = types.symbolKey(node);
+        return symbol && canSupplyKey(index, types, node) ? symbol.prop : undefined;
+      },
+    };
+  }
+
   /** The value of a place that only its declared type describes. */
   typed(node: Node): AbstractObject {
-    return this.make(node, { type: () => this.machine.types.typeAt(node) }, "typed", "type");
+    return this.make(node, this.declared(node), "typed", "type");
   }
 
   /** What a call of the platform gives. Some calls give an object that exists only since then. */
@@ -190,10 +203,9 @@ export class Heap {
   /** A symbol. No other place makes a key of the same name. */
   makeSymbol(site: Node): AbstractObject {
     const symbol = this.instance(site);
-    symbol.origin = {
-      ...symbol.origin,
-      key: entryOf(this.symbols, symbol, () => `@@${this.symbols.size}`),
-    };
+    const key = entryOf(this.symbols, symbol, () => `@@${this.symbols.size}`);
+    this.machine.realm.symbols.set(key, symbol);
+    symbol.origin = { ...symbol.origin, key };
     return symbol;
   }
 

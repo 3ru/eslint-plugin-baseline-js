@@ -12,8 +12,15 @@ export function memoize<Key, Result>(compute: (key: Key) => Result): (key: Key) 
 }
 
 export function once<Result>(compute: () => Result): () => Result {
-  const get = memoize((_key: undefined) => compute());
-  return () => get(undefined);
+  let ready = false;
+  let value: Result;
+  return () => {
+    if (!ready) {
+      value = compute();
+      ready = true;
+    }
+    return value;
+  };
 }
 
 /** The value of a key in a map, which gets a new one if it has none. */
