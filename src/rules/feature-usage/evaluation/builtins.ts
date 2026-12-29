@@ -3,7 +3,7 @@ import { getGlobalPath } from "../../../util/ast";
 import type { PlatformTypes } from "../platform-types";
 import type { SourceIndex } from "../source-index";
 import { copies } from "./copies";
-import { maxElements } from "./limits";
+import { maxAlternatives, maxElements } from "./limits";
 import { listMethods } from "./lists";
 import type { Machine } from "./machine";
 import { mapMethods } from "./maps";
@@ -46,7 +46,7 @@ function readDescriptors(
   const [source] = value;
   if (value.length !== 1 || !(source instanceof AbstractObject)) return [undefined];
   let choices: Record<string, Value | boolean>[] = [{}];
-  // ToPropertyDescriptor reads each field once, in this order. Only the three flags can split.
+  // ToPropertyDescriptor reads each field once, in this order.
   for (const field of ["enumerable", "configurable", "value", "writable", "get", "set"]) {
     const found = model.find(source, field);
     if (found.every((end) => typeof end === "string")) continue;
@@ -56,18 +56,18 @@ function readDescriptors(
       if (typeof end === "object") supplied.push(...items);
     });
     const isFlag = field !== "value" && field !== "get" && field !== "set";
-    const result = isFlag ? unanimous(supplied, truthOf) : held;
+    const result = isFlag ? unanimous(supplied, truthOf) : supplied.length ? supplied : held;
     if (result === undefined)
       choices = choices.flatMap((known) => [
         { ...known, [field]: true },
         { ...known, [field]: false },
       ]);
-    // Omitting a flag keeps its old value, while supplying undefined sets it to false.
-    else if (isFlag && found.some((end) => typeof end === "string"))
+    // An omitted field can keep a native method. An explicit undefined value replaces it.
+    else if (found.some((end) => typeof end === "string"))
       choices = choices.flatMap((known) => [known, { ...known, [field]: result }]);
     else for (const known of choices) known[field] = result;
   }
-  return choices;
+  return choices.length > maxAlternatives ? [undefined] : choices;
 }
 
 function writeDescriptor(machine: Machine, slot: Slot, at: Node, role: string): Value {

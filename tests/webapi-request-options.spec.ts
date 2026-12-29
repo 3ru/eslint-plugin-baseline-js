@@ -238,6 +238,28 @@ describe("RequestInit options", () => {
       expect(await check(setup), setup).toEqual([]);
   });
 
+  it("distinguishes omitted descriptor fields from explicit undefined values", async () => {
+    const check = (setup: string) =>
+      fetchReports(
+        `const d = {}; ${setup} Object.defineProperty(window, 'fetch', d); fetch('/', { priority: 'high' });`,
+      );
+    const native = await check("");
+    expect(native).toHaveLength(2);
+    for (const update of [
+      "if (maybe) d.value = mock;",
+      "if (maybe) d.get = () => mock;",
+      "if (maybe) d.set = mock;",
+      "d.value = mock; if (maybe) delete d.value;",
+    ])
+      expect(await check(update), update).toEqual(native);
+    for (const update of [
+      "d.value = undefined;",
+      "d.get = undefined;",
+      "if (maybe) d.value = mock; else d.value = other;",
+    ])
+      expect(await check(update), update).toEqual([]);
+  });
+
   it("keeps both outcomes when a property descriptor flag can vary", async () => {
     const check = (setup: string) => fetchReports(`${setup} fetch('/', { priority: 'high' });`);
     const native = await check("");
