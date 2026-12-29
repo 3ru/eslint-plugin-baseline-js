@@ -86,6 +86,7 @@ describe("[local-network-access] Permissions and RequestInit", () => {
       'const { query } = navigator.permissions; query({ name: "local-network" });',
       'const p = navigator.permissions; p.query = fake; p.query({ name: "local-network" });',
       'Object.defineProperty(navigator, "permissions", { value: fake }); navigator.permissions.query({ name: "local-network" });',
+      'Object.defineProperty(Object.getPrototypeOf(navigator), "permissions", { value: fake }); navigator.permissions.query({ name: "local-network" });',
       // web-features does not yet provide a compatibility key for this permission.
       'navigator.permissions.query({ name: "loopback-network" });',
       'navigator.permissions.query({ name: "LOCAL-NETWORK" });',

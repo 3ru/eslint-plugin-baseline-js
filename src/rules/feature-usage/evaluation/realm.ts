@@ -12,6 +12,7 @@ import {
   isDeletableBinding,
   type PlatformProperty,
   propertyAt,
+  receiverInterface,
 } from "../write-effects";
 import { builtinMethods, builtins as operations } from "./builtins";
 import type { Heap } from "./heap";
@@ -108,7 +109,10 @@ export function createRealm(
     if (!type || name === "Function.prototype") return [builtin("Object.prototype")];
     if (name && isTypedArray(name)) return [builtin("TypedArray")];
     const chain = chainsOf(object);
-    if (chain.length === 0) return [iface ? builtin(`${iface}.prototype`) : unseen];
+    if (chain.length === 0) {
+      const owner = iface ?? (name && receiverInterface(name));
+      return [owner ? builtin(`${owner}.prototype`) : unseen];
+    }
     if (!name?.endsWith(".prototype")) return chain.map(([next]) => nextPrototype(next));
     return chain.map(([current, next]) => {
       if (name !== "TypedArray.prototype" && inheritsFromTypedArray(current, key))
@@ -255,6 +259,8 @@ export function createRealm(
     const isLanguage = names.some((name) => isLanguageObject(name));
     const holder = pathOf(describedBy);
     const path = holder && `${holder}.${key}`;
+    // Both navigator.serviceWorker and navigator.permissions have [SameObject] in Web IDL.
+    if (path && receiverInterface(path)) return builtin(path, { type, member });
     const made = { type, member, path, suppliedBy: origin.type?.(), isLanguage };
     const isUnknown = object.knownBy === "nothing" && !member;
     return adopt(new AbstractObject(made, isUnknown ? "nothing" : "type"), at);

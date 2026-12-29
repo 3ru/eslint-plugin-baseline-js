@@ -71,8 +71,8 @@ export interface MemberResolver {
   declares(expression: Node, prop: string): boolean;
   /** The nearest interface of the library for each type of an expression, and of a list's items. */
   nearestInterfaces(expression: Node): readonly string[];
-  /** Whether the program replaced what one of the places reads. */
-  isReplaced(reads: readonly Node[]): boolean;
+  /** For method options, check the actual receiver even if a write computes the method name. */
+  isReplaced(reads: readonly Node[], checkMethod?: boolean): boolean;
   spreadLength(spread: SpreadElement): number | undefined;
   /** The names in the file, for other questions about it. */
   readonly index: SourceIndex;
@@ -224,12 +224,13 @@ export function createMemberResolver(
       receiverBranches(expression)
         .flatMap((type) => [type, ...types.branches(type.getNumberIndexType())])
         .flatMap((type) => types.interfacesOf(type).slice(0, 1)),
-    isReplaced: (reads) =>
+    isReplaced: (reads, checkMethod) =>
       inquiry.isReplaced(
         reads.flatMap((site) => {
           const name = getReadName(site, sourceCode);
           return name === null ? [] : [{ site, object: objectOf(site), name, types: [] }];
         }),
+        checkMethod,
       ),
     spreadLength: (spread) => inquiry.spreadLength(spread),
     index,

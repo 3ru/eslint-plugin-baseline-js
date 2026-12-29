@@ -45,7 +45,7 @@ export interface Inquiry {
    * Whether the last of some reads finds what the program supplied. Each read has the object of the
    * next one, and an object of the program can have the platform's member too.
    */
-  isReplaced(path: readonly Question[]): boolean;
+  isReplaced(path: readonly Question[], checkMethod?: boolean): boolean;
   /** How many values a spread gives, if every run agrees. */
   spreadLength(spread: SpreadElement): number | undefined;
 }
@@ -322,10 +322,11 @@ export function createInquiry(
     };
   }
 
-  function isReplaced(path: readonly Question[]): boolean {
+  function isReplaced(path: readonly Question[], checkMethod: boolean): boolean {
     const last = path[path.length - 1];
     for (const question of path) {
-      if (!index.hasChange(question.name)) continue;
+      // A computed write can build the method name out of several strings.
+      if (!(checkMethod && question === last) && !index.hasChange(question.name)) continue;
       const evaluation = evaluationFor(decidingGroups(question), question, last.name);
       const isPlatform = ({ platform }: Reads) =>
         platform.has(true) || path.some(({ name }) => platform.has(name));
@@ -359,7 +360,7 @@ export function createInquiry(
       guarded(() => answer(question), undefined) ?? {
         ...{ types: question.types, hasPlatformMember: true, hasProgramMember: false },
       },
-    isReplaced: (path) => guarded(() => isReplaced(path), false),
+    isReplaced: (path, checkMethod = false) => guarded(() => isReplaced(path, checkMethod), false),
     spreadLength: (spread) =>
       guarded(() => {
         const group = aliases.groupAt(spread.argument);

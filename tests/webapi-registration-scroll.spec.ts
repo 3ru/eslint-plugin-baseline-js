@@ -56,6 +56,7 @@ describe("service worker script types", () => {
     `function local(navigator) { ${call} }`,
     `navigator.serviceWorker.register = register; ${call}`,
     `Object.defineProperty(navigator, "serviceWorker", { value: local }); ${call}`,
+    `Object.defineProperty(Navigator.prototype, "serviceWorker", { value: local }); ${call}`,
     `Object.defineProperty(window, "navigator", { value: local }); ${call}`,
   ])("leaves non-module, uncertain and replaced registrations alone in %s", async (code) => {
     expect(await lint(code)).toEqual([]);

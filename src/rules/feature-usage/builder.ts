@@ -231,8 +231,7 @@ export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Ru
       case "callMemberWithArgs": {
         const isUntyped = descriptor.globals && !webServices;
         const typedMembers = isUntyped ? undefined : resolver;
-        const match = matchMethodCall(sourceCode, receivers, typedMembers, node, descriptor);
-        return match && isUntyped && ownMembers.canSupply(descriptor.prop) ? undefined : match;
+        return matchMethodCall(sourceCode, receivers, typedMembers, node, descriptor);
       }
       case "newIdent":
       case "newMember":
@@ -331,7 +330,8 @@ export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Ru
   }
 
   function report({ path, ...match }: DescriptorMatch) {
-    if (path && resolver.isReplaced(path.reads)) return;
+    if (path && resolver.isReplaced(path.reads, match.descriptor.kind === "callMemberWithArgs"))
+      return;
     // The rule for `Temporal` reports where the code reads it, if nothing can replace it.
     if (path?.names[0] === "Temporal" && !isSpelledOut(path)) return;
     if (isCalledLater(match)) return;

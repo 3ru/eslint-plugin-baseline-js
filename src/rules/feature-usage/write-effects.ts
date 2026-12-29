@@ -32,7 +32,10 @@ export function effectOnName(prop: string): WriteEffect {
 
 /** The member of the object that a path such as `navigator`, `document.body` or `Symbol` names. */
 export function propertyAt(path: string, prop: string): PlatformProperty | undefined {
-  return propertiesNamed(prop).find((property) => pathsOf(property).includes(path));
+  const prototype = path.endsWith(".prototype");
+  return propertiesNamed(prop).find((property) =>
+    prototype ? deletableFrom(property) === path : pathsOf(property).includes(path),
+  );
 }
 
 /** The path of the object from which a program can delete the member. None if the member stays. */
@@ -55,9 +58,15 @@ export function isDeletableBinding(path: string, key: string): boolean {
   return properties().bindings.get(path)?.has(key) ?? false;
 }
 
+/** The interface of a listed method receiver, even when the parser supplies no types. */
+export function receiverInterface(path: string): string | undefined {
+  return properties().receivers.get(path);
+}
+
 const properties = once(() => {
   const members = new Map<string, PlatformProperty[]>();
   const bindings = new Map<string, Set<string>>();
+  const receivers = new Map([["navigator", "Navigator"]]);
   function addBinding(name: string) {
     const dot = name.lastIndexOf(".");
     const owner = dot < 0 ? "window" : name.slice(0, dot);
@@ -68,6 +77,9 @@ const properties = once(() => {
   addBinding("Math.sumPrecise");
   for (const descriptor of [...webApiDescriptors, ...builtInDescriptors])
     switch (descriptor.kind) {
+      case "callMemberWithArgs":
+        for (const path of descriptor.globals ?? []) receivers.set(path, descriptor.iface);
+        break;
       case "callGlobal":
       case "newIdent":
       case "newWithOptions":
@@ -85,7 +97,7 @@ const properties = once(() => {
           addBinding(descriptor.base);
         entryOf(members, descriptor.prop, () => []).push(descriptor);
     }
-  return { members, bindings };
+  return { members, bindings, receivers };
 });
 
 /** The paths of the global objects that have the member. */
