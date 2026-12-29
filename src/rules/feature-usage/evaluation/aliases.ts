@@ -681,8 +681,12 @@ export class Aliases extends Groups {
 
   /** Notes that a member changes whose name an expression gives. */
   private changeUnder(group: Group, key: Node): void {
-    if (key.type === "Identifier" && canNameMember(key, this.index.sourceCode))
-      for (const name of this.types.literalKeys(key)) find(group).changed.add(name);
+    const source = unwrap(key);
+    if (
+      (source.type === "Identifier" || source.type === "MemberExpression") &&
+      canNameMember(source, this.index.sourceCode)
+    )
+      for (const name of this.types.literalKeys(source)) find(group).changed.add(name);
     const keys = this.valueOf(key);
     find(group).keys.add(keys);
     this.need(group, keys);

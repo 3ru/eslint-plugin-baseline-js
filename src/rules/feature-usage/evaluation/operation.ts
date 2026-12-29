@@ -1,5 +1,5 @@
 import type { Node } from "estree";
-import { getValueSource } from "../../../util/ast";
+import { getValueSource, unwrap } from "../../../util/ast";
 import type { PlatformTypes } from "../platform-types";
 import type { SourceIndex } from "../source-index";
 import { maxAlternatives } from "./limits";
@@ -72,12 +72,13 @@ export function canSupplyKey(index: SourceIndex, types: PlatformTypes, place: No
 export function typedKeys(
   index: SourceIndex,
   types: PlatformTypes,
-  key: Node,
+  expression: Node,
   value?: Value,
 ): Keys {
+  const key = unwrap(expression);
   if (key.type !== "Identifier" && key.type !== "MemberExpression") return "any";
   const symbol = types.symbolKey(key);
-  const names = !symbol && key.type === "Identifier" ? types.literalKeys(key) : [];
+  const names = symbol ? [] : types.literalKeys(key);
   if (!symbol && (!names.length || names.length > maxAlternatives)) return "any";
   const keys = symbol ? [symbol.prop] : keysIn(names);
   // Alias analysis only needs possible names. A definite write must agree with the value
@@ -93,20 +94,18 @@ export function typedKeys(
   function narrowed(node: Node): boolean {
     if (node.type !== "Identifier") return false;
     const variable = index.variableOf(node);
-    if (!variable || variable.defs.length !== 1 || index.changesTo(variable).length) return false;
+    if (variable?.defs.length !== 1 || index.changesTo(variable).length) return false;
     const [definition] = variable.defs;
     const init = definition.type === "Variable" && definition.node.init;
     return !agrees(definition.name) && !(init && agrees(init)) && agrees(node);
   }
 
-  const matches = value.every(
-    (item) =>
-      item instanceof AbstractObject &&
-      item.knownBy === "type" &&
-      item.place &&
-      agrees(item.place) &&
-      canSupplyKey(index, types, item.place),
-  );
+  // A default or a branch can supply the same name as a declared key.
+  const matches = value.every((item) => {
+    if (!(item instanceof AbstractObject)) return !symbol && item === names[0];
+    const { place } = item;
+    return item.knownBy === "type" && place && agrees(place) && canSupplyKey(index, types, place);
+  });
   return matches || narrowed(key) || narrowed(getValueSource(key, index.sourceCode)) ? keys : "any";
 }
 
