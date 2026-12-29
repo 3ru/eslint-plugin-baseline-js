@@ -281,6 +281,18 @@ describe("Web API global access forms", () => {
     expect(await messages(`${nested} copy({}); copy({});`, "structured-clone")).toEqual([]);
   });
 
+  it("keeps a deletion separate from other prefix operations on the same key", async () => {
+    const use = "structuredClone({});";
+    const before = "const key = 'structuredClone'; ++local.structuredClone;";
+    const after = "--local[key];";
+    const lint = (operation: string) =>
+      messages(`${before} ${operation} ${after} ${use}`, "structured-clone");
+    expect(await lint("delete window[key];")).toEqual([]);
+    expect(await lint("delete (window.structuredClone);")).toEqual([]);
+    expect(await lint("delete other.structuredClone;")).toHaveLength(1);
+    expect(await lint("if (reset) delete window.structuredClone;")).toHaveLength(1);
+  });
+
   it("follows a path of any length to a global", async () => {
     const length = 8000;
     const patterns = Array.from({ length }, (_, i) => `const { window: w${i + 1} } = w${i};`);
