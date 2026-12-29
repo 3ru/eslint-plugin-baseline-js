@@ -150,10 +150,11 @@ const rule: Rule.RuleModule = {
       descriptors: plan.descriptors,
       typed: plan.typed && services ? { ...plan.typed, services, resolver: resolver() } : undefined,
       onMatch({ node, reference, descriptor, isAlias, isOneOfSeveral, calledWithoutNew }) {
-        if (mappedFeatureIds.has(descriptor.featureId)) {
+        const checksCause = descriptor.featureId === "error-cause";
+        if (checksCause || mappedFeatureIds.has(descriptor.featureId)) {
           // Most delegates report the global where the alias reads it. Error cause depends
           // on the arguments of each invocation, so a read alone gets no report.
-          if (isAlias && descriptor.featureId !== "error-cause") return;
+          if (isAlias && !checksCause) return;
           claimReference(reference, descriptor.featureId);
         }
         if (!reported.has(descriptor)) return;
@@ -191,9 +192,11 @@ const rule: Rule.RuleModule = {
     }
 
     /** no-error-cause reports a whole construction or super() without naming the constructor. */
-    function usesReplacedError(reference: Node) {
-      const callee = reference.type === "Super" ? superclassOf(sourceCode, reference) : reference;
-      const path = callee && getGlobalPath(getValueSource(callee, sourceCode), sourceCode);
+    function skipsErrorCause(reference: Node) {
+      const callee =
+        reference.type === "Super" ? superclassOf(sourceCode, reference, true) : reference;
+      if (!callee) return true;
+      const path = getGlobalPath(getValueSource(callee, sourceCode), sourceCode);
       return path && resolver().isReplaced(path.reads);
     }
 
@@ -202,7 +205,11 @@ const rule: Rule.RuleModule = {
         if ("node" in report) {
           const reference = delegateReference(report.node as Node);
           if (claimedFeatures.get(reference)?.has(featureId)) continue;
-          if (featureId === "error-cause" && usesReplacedError(reference)) continue;
+          if (featureId === "error-cause") {
+            if (skipsErrorCause(reference)) continue;
+            // es-x can reach the same construction from several assignments to its alias.
+            addFeature(claimedFeatures, reference, featureId);
+          }
           if (
             !delegate.find &&
             delegate.plugin === "es-x" &&

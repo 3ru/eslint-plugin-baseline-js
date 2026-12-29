@@ -219,7 +219,12 @@ const mapping: SyntaxMapping = {
   bigint64array: [{ plugin: "self", rule: "no-bigint64array" }],
   "accessor-methods": [{ plugin: "es-x", rule: "no-legacy-object-prototype-accessor-methods" }],
   "date-to-gmt-string": [prototypeRule("no-date-prototype-togmtstring")],
-  "error-cause": [{ plugin: "es-x", rule: "no-error-cause" }],
+  "error-cause": [
+    key("javascript.builtins.Error.Error.options_cause_parameter", "Error cause", {
+      plugin: "es-x",
+      rule: "no-error-cause",
+    }),
+  ],
   "is-error": [{ plugin: "es-x", rule: "no-error-iserror" }],
   "object-hasown": [{ plugin: "es-x", rule: "no-object-hasown" }],
   proto: [{ plugin: "core", rule: "no-proto" }],

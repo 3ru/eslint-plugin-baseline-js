@@ -43,6 +43,7 @@ import {
 } from "./detectors/safe-args";
 import {
   type DescriptorMatch,
+  ERROR_CAUSE_CONSTRUCTORS,
   getPatternSource,
   type Match,
   matchGlobalReference,
@@ -82,14 +83,7 @@ const NAMESPACES: ReadonlySet<string> = new Set(["Atomics", "Intl", "JSON", "Mat
 /** Constructor checks that also apply to ordinary calls. */
 const CALLABLE_CONSTRUCTORS: ReadonlySet<string> = new Set([
   // https://tc39.es/ecma262/#sec-error-objects
-  "Error",
-  "EvalError",
-  "RangeError",
-  "ReferenceError",
-  "SyntaxError",
-  "TypeError",
-  "URIError",
-  "AggregateError",
+  ...ERROR_CAUSE_CONSTRUCTORS,
   "SuppressedError",
   // https://tc39.es/ecma402/#sec-api-conventions
   "Intl.Collator",

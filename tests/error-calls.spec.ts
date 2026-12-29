@@ -107,6 +107,21 @@ describe("[error-cause] error constructors", () => {
       ]);
   });
 
+  it.each([false, safe])(
+    "reports each delegated construction once with includeJsBuiltins=%j",
+    async (includeJsBuiltins) => {
+      const code = `var E; if (ok) E = Error; else E = TypeError;
+        new E(${args}); new E("bad", { ["cau" + "se"]: err });`;
+      const report = yearPolicyMessage(feature, available);
+      const config = { includeJsBuiltins };
+      expect(await lint(code, config)).toEqual([report, report]);
+      expect(await lint(code, { ...config, ignoreNodeTypes: ["NewExpression"] })).toEqual([]);
+      expect(await lint(code, { ...config, ignoreFeatures: [key] })).toEqual([]);
+      const ignoreFeatures = ["javascript.builtins.Error.cause", "/options_cause_parameter/"];
+      expect(await lint(code, { ...config, ignoreFeatures })).toEqual([report, report]);
+    },
+  );
+
   it("reports only the saved constructor behind TypeScript syntax", async () => {
     const code = [
       "const E = TypeError;",
@@ -185,6 +200,24 @@ describe("[error-cause] super calls", () => {
     expect(await lint(code)).toEqual([report, report]);
     expect(await lint(code, { ...options, ignoreNodeTypes: ["CallExpression"] })).toEqual([]);
     expect(await lint(code, { ...options, ignoreFeatures: [key] })).toEqual([]);
+  });
+
+  it("uses the outer constructor when a nested class evaluates a computed key", async () => {
+    const nested = (outer: string, inner: string) => `
+      const Base = TypeError;
+      class Fail extends ${outer} {
+        constructor() {
+          class Nested extends ${inner} { [super(${args})]() {} }
+        }
+      }`;
+    expect(await lint(nested("Custom", "Base"))).toEqual([]);
+    expect(await lint(nested("Base", "Custom"))).toEqual([report]);
+    for (const includeJsBuiltins of [false, safe]) {
+      const config = { includeJsBuiltins };
+      expect(await lint(nested("Custom", "Error"), config)).toEqual([]);
+      expect(await lint(nested("AggregateError", "Error"), config)).toEqual([]);
+      expect(await lint(nested("Error", "TypeError"), config)).toEqual([report]);
+    }
   });
 
   it("skips local, replaced, reassigned and indirect bases", async () => {
