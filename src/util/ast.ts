@@ -389,12 +389,16 @@ function readOnlyValue({ defs, references }: Scope.Variable): Node | null {
   return init ?? null;
 }
 
-function staticKeyValue(key: Node): string | null {
-  const node = unwrap(key);
-  if (node.type === "Literal" && typeof node.value === "number") return String(node.value);
+function literalString(node: Node): string | null {
   if (node.type === "TemplateLiteral" && node.expressions.length === 0)
     return node.quasis[0].value.cooked ?? null;
   return staticPropertyName(node, true);
+}
+
+function staticKeyValue(key: Node): string | null {
+  const node = unwrap(key);
+  if (node.type === "Literal" && typeof node.value === "number") return String(node.value);
+  return literalString(node);
 }
 
 /** The name that a key spells, without the values of variables. */
@@ -666,7 +670,7 @@ export function getCallStringArg(
   index: number,
 ): string | null {
   const argument = argumentAt(call, index);
-  return argument?.type === "Literal" && typeof argument.value === "string" ? argument.value : null;
+  return argument ? literalString(unwrap(argument)) : null;
 }
 
 export function getCallObjectArg(
@@ -722,15 +726,40 @@ function isUndefined(value: Node): boolean {
   );
 }
 
-/** The values that an object literal gives to a key, also with other literals that it spreads. */
-function valuesOfKey(object: ObjectExpression, key: string): Node[] {
-  return object.properties.flatMap((property) => {
+/**
+ * The last property that supplies a key. An unknown spread or computed name can change an exact
+ * value (null), while a literal with no such property (undefined) leaves the earlier value alone.
+ */
+function lastProperty(
+  object: ObjectExpression,
+  name: string,
+  exact: boolean,
+): Property | null | undefined {
+  let setter: Property | undefined;
+  for (let index = object.properties.length - 1; index >= 0; index--) {
+    const property = object.properties[index];
     if (property.type === "SpreadElement") {
       const source = unwrap(property.argument);
-      return source.type === "ObjectExpression" ? valuesOfKey(source, key) : [];
+      const copied = source.type === "ObjectExpression" ? lastProperty(source, name, exact) : null;
+      if (copied || (exact && copied === null)) return setter ?? copied;
+      continue;
     }
-    return staticPropertyName(property.key, property.computed) === key ? property.value : [];
-  });
+    const key = spelledKey(property.key, property.computed);
+    if (exact && key === null && property.computed && unwrap(property.key).type !== "Literal")
+      return null;
+    if (key !== name) continue;
+    // Defining a setter keeps an earlier getter, but replaces a data property.
+    if (property.kind === "get") return property;
+    if (property.kind === "init") return setter ?? property;
+    setter = property;
+  }
+  return setter;
+}
+
+/** The value as written in the file. Type assertions cannot turn a variable into a literal. */
+function optionValue(object: ObjectExpression, key: string): Node | undefined {
+  const property = finalObjectProperty(object, key);
+  if (property?.kind === "init" && !property.method) return unwrap(property.value);
 }
 
 /**
@@ -738,40 +767,32 @@ function valuesOfKey(object: ObjectExpression, key: string): Node[] {
  * as absent. An unknown object that is spread later can only take the option away by setting it so.
  */
 export function objectHasKey(object: ObjectExpression, key: string): boolean {
-  const value = valuesOfKey(object, key).pop();
-  return value !== undefined && !isUndefined(value);
+  const property = lastProperty(object, key, false);
+  return !!property && property.kind !== "set" && !isUndefined(property.value);
 }
 
 export function objectHasKeyWithValues(
   object: ObjectExpression,
   config: { key: string; values?: string[] },
 ): boolean {
-  if (!config.values?.length) return valuesOfKey(object, config.key).length > 0;
-  const value = finalObjectProperty(object, config.key)?.value;
-  return value?.type === "Literal" && config.values.includes(String(value.value));
+  if (!config.values?.length) return !!lastProperty(object, config.key, false);
+  const value = optionValue(object, config.key);
+  const text = value && literalString(value);
+  return text != null && config.values.includes(text);
 }
 
 export function objectHasKnownDefinedKey(object: ObjectExpression, key: string): boolean {
-  const property = finalObjectProperty(object, key);
+  const value = optionValue(object, key);
   return (
-    property?.kind === "init" &&
-    !property.method &&
-    property.value.type === "Literal" &&
-    !("regex" in property.value)
+    !!value && ((value.type === "Literal" && !("regex" in value)) || literalString(value) !== null)
   );
 }
 
 export function objectHasName(object: ObjectExpression, key: string): boolean {
-  const value = finalObjectProperty(object, key)?.value;
-  return value?.type === "Literal" && typeof value.value === "string" && value.value !== "";
+  const value = optionValue(object, key);
+  return !!value && !!literalString(value);
 }
 
 export function finalObjectProperty(object: ObjectExpression, name: string): Property | undefined {
-  for (let index = object.properties.length - 1; index >= 0; index--) {
-    const property = object.properties[index];
-    if (property.type !== "Property") return;
-    const key = staticPropertyName(property.key, property.computed);
-    if (key === null && property.computed && property.key.type !== "Literal") return;
-    if (key === name) return property;
-  }
+  return lastProperty(object, name, true) ?? undefined;
 }
