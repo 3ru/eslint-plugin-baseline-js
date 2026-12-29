@@ -52,17 +52,8 @@ export default {
       // The name of the feature is a string argument or an option that no descriptor reads.
       "clipboard-custom-format": { memo: "Not checked: `web` types of a `ClipboardItem`" },
       "clipboard-svg": { memo: "Not checked: the `image/svg+xml` type of a `ClipboardItem`" },
-      "js-modules-service-workers": {
-        memo: 'Not checked: `type: "module"` in `navigator.serviceWorker.register()`',
-      },
       "local-network-access": { memo: "Not checked: the names of permissions" },
       "webgpu-subgroups": { memo: "Not checked: the names of GPU features" },
-
-      // scrollIntoView() option semantics — requires typed receiver validation
-      "scroll-into-view-container": {
-        memo: "Option detection requires typed receiver validation (Element.scrollIntoView) — future enhancement",
-        exclude: true,
-      },
     },
   },
   jsbi: {

@@ -60569,6 +60569,46 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     }
   },
   {
+    "featureId": "js-modules-service-workers",
+    "compatKey": "api.ServiceWorker.ecmascript_modules",
+    "kind": "callMemberWithArgs",
+    "iface": "ServiceWorkerContainer",
+    "globals": [
+      "navigator.serviceWorker"
+    ],
+    "prop": "register",
+    "objectArg": {
+      "index": 1,
+      "keyValues": [
+        {
+          "key": "type",
+          "values": [
+            "module"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "featureId": "scroll-into-view-container",
+    "compatKey": "api.Element.scrollIntoView.options_parameter.container_option",
+    "kind": "callMemberWithArgs",
+    "iface": "Element",
+    "prop": "scrollIntoView",
+    "objectArg": {
+      "index": 0,
+      "keyValues": [
+        {
+          "key": "container",
+          "values": [
+            "nearest",
+            "all"
+          ]
+        }
+      ]
+    }
+  },
+  {
     "featureId": "js-modules-shared-workers",
     "compatKey": "api.SharedWorker.SharedWorker.ecmascript_modules",
     "kind": "newWithOptions",

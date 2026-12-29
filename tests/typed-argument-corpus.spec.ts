@@ -59,7 +59,18 @@ describe("typed argument descriptor corpus", () => {
     async (native) => {
       expect(descriptors.length).toBeGreaterThan(0);
       const lines = [
-        "var custom = { focus(_options: FocusOptions) {}, getContext(_mode: string, _options: object) {}, getExtension(_name: string) {}, getSupportedExtensions(): string[] { return []; }, define(..._args: unknown[]) {}, createElement(..._args: unknown[]) {}, createElementNS(..._args: unknown[]) {} };",
+        'declare global { interface ScrollIntoViewOptions { container?: "nearest" | "all" } }',
+        "var custom = {",
+        "  focus(_options: FocusOptions) {},",
+        "  register(..._args: unknown[]) {},",
+        "  scrollIntoView(_options: ScrollIntoViewOptions) {},",
+        "  getContext(_mode: string, _options: object) {},",
+        "  getExtension(_name: string) {},",
+        "  getSupportedExtensions(): string[] { return []; },",
+        "  define(..._args: unknown[]) {},",
+        "  createElement(..._args: unknown[]) {},",
+        "  createElementNS(..._args: unknown[]) {},",
+        "};",
       ];
       const expected: Array<{ line: number; featureId: string }> = [];
       for (const [index, descriptor] of descriptors.entries()) {

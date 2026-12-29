@@ -11,6 +11,8 @@
     "fetch",
     "fetch-priority",
     "js-modules-workers",
+    "js-modules-service-workers",
+    "scroll-into-view-container",
     "js-modules-shared-workers",
     "transformstream-transformer-cancel",
     "ext-srgb"

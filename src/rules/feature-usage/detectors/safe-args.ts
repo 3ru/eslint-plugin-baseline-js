@@ -8,6 +8,7 @@ import type {
 import {
   getCallObjectArg,
   getCallStringArg,
+  getGlobalPath,
   getMethodOptions,
   getStaticMemberName,
   objectHasKey,
@@ -80,7 +81,10 @@ export function matchMethodCall(
   )
     return;
 
-  return { node, reference: callee };
+  // A typed global can still have a replacement at an intermediate step such as
+  // navigator.serviceWorker. Check the whole path to the method at the time of the call.
+  const path = getGlobalPath(ownedMember, sourceCode) ?? undefined;
+  return { node, reference: callee, path };
 }
 
 export function matchConstructorOptions(
