@@ -67,7 +67,7 @@ describe("RequestInit options", () => {
       "api.fetch",
     ],
     ["Object.assign(window, { ['Re' + 'quest']: Shim });", "new Request", "api.Request.Request"],
-    ["const end = 'quest'; window[`Re${end}`] = Shim;", "new Request", "api.Request.Request"],
+    [`const end = 'quest'; window[\`Re\${end}\`] = Shim;`, "new Request", "api.Request.Request"],
     ["window['Re\\u0071uest'] = Shim;", "new Request", "api.Request.Request"],
   ])(
     "checks a computed replacement before reporting the operation or its options in %s",

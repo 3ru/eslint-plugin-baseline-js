@@ -79,7 +79,7 @@ const declaring: ReadonlySet<string> = new Set(["const", "let", "var"]);
 export function createSourceIndex(sourceCode: SourceCode): SourceIndex {
   const { ast, visitorKeys } = sourceCode;
   const { tokens } = ast;
-  const texts = once(() => createTextIndex(tokens));
+  const texts = once(() => createTextIndex(tokens, nodeAt));
 
   // Tokens
 
@@ -391,7 +391,10 @@ function isSymbol(name: string): boolean {
   return name.startsWith("@@");
 }
 
-function createTextIndex(tokens: SourceCode["ast"]["tokens"]) {
+function createTextIndex(
+  tokens: SourceCode["ast"]["tokens"],
+  nodeAt: (position: number) => Child | undefined,
+) {
   const positions = new Map<string, number[]>();
   const assembled: number[] = [];
   function addText(text: string): number[] {
@@ -400,11 +403,19 @@ function createTextIndex(tokens: SourceCode["ast"]["tokens"]) {
     return found;
   }
   tokens.forEach(({ type, value }, position) => {
-    (positions.get(value) ?? addText(value)).push(position);
+    // Babel can give a tagged template with an invalid escape a null token value.
+    if (typeof value !== "string") return;
+    // TypeScript keeps escapes on tokens but decodes them on the identifier.
+    const node = type === "Identifier" && value.includes("\\") ? nodeAt(position) : undefined;
+    const text = node?.type === "Identifier" ? node.name : value;
+    (positions.get(text) ?? addText(text)).push(position);
+    // Queue a template only once, even when many of its parts have escapes.
     if (
       value === "+" ||
-      (type === "Template" && value.startsWith("`") && value.endsWith("${")) ||
-      ((type === "String" || type === "Template") && value.includes("\\"))
+      (type === "String" && value.includes("\\")) ||
+      (type === "Template" &&
+        value.startsWith("`") &&
+        (value.endsWith("${") || value.includes("\\")))
     )
       assembled.push(position);
   });
