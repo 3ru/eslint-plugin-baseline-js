@@ -202,6 +202,17 @@ export default {
       }
     }
   },
+  "bigint-math": {
+    "id": "bigint-math",
+    "name": "BigInt math methods",
+    "group": [
+      "javascript"
+    ],
+    "status": {
+      "baseline": false,
+      "support": {}
+    }
+  },
   "bigint64array": {
     "id": "bigint64array",
     "name": "BigInt64Array",
@@ -383,13 +394,16 @@ export default {
     "id": "explicit-resource-management",
     "name": "Explicit resource management",
     "status": {
-      "baseline": false,
+      "baseline": "low",
+      "baseline_low_date": "2026-12-14",
       "support": {
         "chrome": "134",
         "chrome_android": "134",
         "edge": "134",
         "firefox": "141",
-        "firefox_android": "141"
+        "firefox_android": "141",
+        "safari": "27.3",
+        "safari_ios": "27.3"
       }
     }
   },
@@ -584,7 +598,10 @@ export default {
     ],
     "status": {
       "baseline": false,
-      "support": {}
+      "support": {
+        "safari": "27.3",
+        "safari_ios": "27.3"
+      }
     }
   },
   "is-error": {
@@ -1111,13 +1128,16 @@ export default {
       "javascript"
     ],
     "status": {
-      "baseline": false,
+      "baseline": "low",
+      "baseline_low_date": "2026-12-14",
       "support": {
         "chrome": "144",
         "chrome_android": "144",
         "edge": "144",
         "firefox": "139",
-        "firefox_android": "139"
+        "firefox_android": "139",
+        "safari": "27.3",
+        "safari_ios": "27.3"
       }
     }
   },
@@ -1128,13 +1148,16 @@ export default {
       "js-modules"
     ],
     "status": {
-      "baseline": false,
+      "baseline": "low",
+      "baseline_low_date": "2026-12-14",
       "support": {
         "chrome": "155",
         "chrome_android": "155",
         "edge": "155",
         "firefox": "153",
-        "firefox_android": "153"
+        "firefox_android": "153",
+        "safari": "27.3",
+        "safari_ios": "27.3"
       }
     }
   },

@@ -66,6 +66,7 @@ describe("uses of a built-in member", () => {
     ["Error.cause", "value.cause;"],
     ["Function.name", "value.name;"],
     ["Intl.Locale", "new Intl.Locale();"],
+    ["BigInt.sqrt", "BigInt.sqrt();"],
     ["Iterator.zip", "Iterator.zip();"],
     ["Set.isDisjointFrom", "value.isDisjointFrom;"],
     ["Symbol.dispose", "Symbol.dispose;"],

@@ -287,6 +287,7 @@ const INSTANCE_TYPES = new Map([
 export const UNSEEN_MEMBERS = {
   static: {
     Atomics: ["pause"],
+    BigInt: ["abs", "cbrt", "max", "min", "pow", "sign", "sqrt"],
     Error: ["isError"],
     Intl: ["DurationFormat"],
     "Intl.DurationFormat": ["supportedLocalesOf"],

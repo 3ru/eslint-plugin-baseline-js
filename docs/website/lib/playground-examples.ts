@@ -63,7 +63,7 @@ location.assign(url.href);`,
     compatKey: "javascript.builtins.Temporal.Now.instant",
     reference:
       "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal/Now/instant#browser_compatibility",
-    reason: "Safari has no recorded support for Temporal.Now.instant().",
+    reason: "Temporal.Now.instant() returns the current time as a Temporal.Instant.",
     code: `export function timestamp() {
   const instant = Temporal.Now.instant();
   return instant.toString();

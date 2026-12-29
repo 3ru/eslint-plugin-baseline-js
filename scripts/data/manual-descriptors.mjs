@@ -432,6 +432,13 @@ export const manualApi = [
  * @type {GeneratedDescriptor[]}
  */
 export const manualJsbi = [
+  ...["abs", "cbrt", "max", "min", "pow", "sign", "sqrt"].map((prop) => ({
+    featureId: "bigint-math",
+    compatKey: `javascript.builtins.BigInt.${prop}`,
+    kind: /** @type {const} */ ("callStatic"),
+    base: "BigInt",
+    prop,
+  })),
   // https://tc39.es/ecma262/#sec-canbeheldweakly
   // WeakMap and WeakSet call their insertion methods for each entry of the iterable.
   ...["WeakMap", "WeakSet"].flatMap(

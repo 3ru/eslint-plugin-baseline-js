@@ -2403,7 +2403,8 @@ const statuses: CompatStatusOverrides = {
       "baseline_high_date": "2020-12-26"
     },
     "api.Request.duplex": {
-      "baseline": false
+      "baseline": "low",
+      "baseline_low_date": "2026-12-14"
     },
     "api.Request.isHistoryNavigation": {
       "baseline": false
@@ -2451,6 +2452,12 @@ const statuses: CompatStatusOverrides = {
     "api.Request.Request.options_parameter.keepalive": {
       "baseline": "low",
       "baseline_low_date": "2024-11-26"
+    }
+  },
+  "fetch-request-streams": {
+    "api.Request.body": {
+      "baseline": "low",
+      "baseline_low_date": "2026-12-08"
     }
   },
   "fieldset": {
@@ -3036,6 +3043,9 @@ const statuses: CompatStatusOverrides = {
     }
   },
   "image-maps": {
+    "api.HTMLAreaElement.hreflang": {
+      "baseline": false
+    },
     "api.HTMLAreaElement.origin": {
       "baseline": "high",
       "baseline_low_date": "2018-04-30",
@@ -3060,6 +3070,9 @@ const statuses: CompatStatusOverrides = {
       "baseline": "high",
       "baseline_low_date": "2017-03-27",
       "baseline_high_date": "2019-09-27"
+    },
+    "api.HTMLAreaElement.type": {
+      "baseline": false
     },
     "api.HTMLAreaElement.username": {
       "baseline": "high",
@@ -4532,6 +4545,15 @@ const statuses: CompatStatusOverrides = {
       "baseline": "high",
       "baseline_low_date": "2020-09-16",
       "baseline_high_date": "2023-03-16"
+    },
+    "api.SVGFEImageElement.referrerPolicy": {
+      "baseline": false
+    },
+    "api.SVGImageElement.referrerPolicy": {
+      "baseline": false
+    },
+    "api.SVGScriptElement.referrerPolicy": {
+      "baseline": false
     }
   },
   "resize-observer": {
@@ -5884,11 +5906,6 @@ const statuses: CompatStatusOverrides = {
       "baseline_low_date": "2015-07-29",
       "baseline_high_date": "2018-01-29"
     },
-    "api.SVGElement.tabIndex": {
-      "baseline": "high",
-      "baseline_low_date": "2018-04-30",
-      "baseline_high_date": "2020-10-30"
-    },
     "api.SVGElement.viewportElement": {
       "baseline": "high",
       "baseline_low_date": "2015-07-29",
@@ -6741,26 +6758,6 @@ const statuses: CompatStatusOverrides = {
       "baseline_low_date": "2015-07-29",
       "baseline_high_date": "2018-01-29"
     },
-    "api.SVGTextPathElement.href": {
-      "baseline": "high",
-      "baseline_low_date": "2015-07-29",
-      "baseline_high_date": "2018-01-29"
-    },
-    "api.SVGTextPathElement.method": {
-      "baseline": "high",
-      "baseline_low_date": "2015-07-29",
-      "baseline_high_date": "2018-01-29"
-    },
-    "api.SVGTextPathElement.spacing": {
-      "baseline": "high",
-      "baseline_low_date": "2015-07-29",
-      "baseline_high_date": "2018-01-29"
-    },
-    "api.SVGTextPathElement.startOffset": {
-      "baseline": "high",
-      "baseline_low_date": "2015-07-29",
-      "baseline_high_date": "2018-01-29"
-    },
     "api.SVGTextPositioningElement.dx": {
       "baseline": "high",
       "baseline_low_date": "2015-07-29",
@@ -6995,6 +6992,18 @@ const statuses: CompatStatusOverrides = {
       "baseline_high_date": "2026-09-05"
     }
   },
+  "tabindex": {
+    "api.MathMLElement.tabIndex": {
+      "baseline": "high",
+      "baseline_low_date": "2023-01-12",
+      "baseline_high_date": "2025-07-12"
+    },
+    "api.SVGElement.tabIndex": {
+      "baseline": "high",
+      "baseline_low_date": "2018-04-30",
+      "baseline_high_date": "2020-10-30"
+    }
+  },
   "text-encoding": {
     "api.TextDecoderStream.TextDecoderStream": {
       "baseline": "high",
@@ -7112,6 +7121,28 @@ const statuses: CompatStatusOverrides = {
       "baseline": "high",
       "baseline_low_date": "2018-04-30",
       "baseline_high_date": "2020-10-30"
+    }
+  },
+  "textpath": {
+    "api.SVGTextPathElement.href": {
+      "baseline": "high",
+      "baseline_low_date": "2015-07-29",
+      "baseline_high_date": "2018-01-29"
+    },
+    "api.SVGTextPathElement.method": {
+      "baseline": "high",
+      "baseline_low_date": "2015-07-29",
+      "baseline_high_date": "2018-01-29"
+    },
+    "api.SVGTextPathElement.spacing": {
+      "baseline": "high",
+      "baseline_low_date": "2015-07-29",
+      "baseline_high_date": "2018-01-29"
+    },
+    "api.SVGTextPathElement.startOffset": {
+      "baseline": "high",
+      "baseline_low_date": "2015-07-29",
+      "baseline_high_date": "2018-01-29"
     }
   },
   "transitions": {
@@ -7419,25 +7450,32 @@ const statuses: CompatStatusOverrides = {
   },
   "view-transitions": {
     "api.PageRevealEvent.PageRevealEvent": {
-      "baseline": false
+      "baseline": "low",
+      "baseline_low_date": "2026-12-08"
     },
     "api.PageRevealEvent.viewTransition": {
-      "baseline": false
+      "baseline": "low",
+      "baseline_low_date": "2026-12-08"
     },
     "api.PageSwapEvent.PageSwapEvent": {
-      "baseline": false
+      "baseline": "low",
+      "baseline_low_date": "2026-12-08"
     },
     "api.PageSwapEvent.activation": {
-      "baseline": false
+      "baseline": "low",
+      "baseline_low_date": "2026-12-08"
     },
     "api.PageSwapEvent.viewTransition": {
-      "baseline": false
+      "baseline": "low",
+      "baseline_low_date": "2026-12-08"
     },
     "api.Window.pagereveal_event": {
-      "baseline": false
+      "baseline": "low",
+      "baseline_low_date": "2026-12-08"
     },
     "api.Window.pageswap_event": {
-      "baseline": false
+      "baseline": "low",
+      "baseline_low_date": "2026-12-08"
     }
   },
   "visual-viewport": {
@@ -8188,6 +8226,74 @@ const statuses: CompatStatusOverrides = {
     }
   },
   "webcodecs": {
+    "api.ImageDecoder.ImageDecoder": {
+      "baseline": "low",
+      "baseline_low_date": "2026-12-14"
+    },
+    "api.ImageDecoder.close": {
+      "baseline": "low",
+      "baseline_low_date": "2026-12-14"
+    },
+    "api.ImageDecoder.complete": {
+      "baseline": "low",
+      "baseline_low_date": "2026-12-14"
+    },
+    "api.ImageDecoder.completed": {
+      "baseline": "low",
+      "baseline_low_date": "2026-12-14"
+    },
+    "api.ImageDecoder.decode": {
+      "baseline": "low",
+      "baseline_low_date": "2026-12-14"
+    },
+    "api.ImageDecoder.isTypeSupported_static": {
+      "baseline": "low",
+      "baseline_low_date": "2026-12-14"
+    },
+    "api.ImageDecoder.reset": {
+      "baseline": "low",
+      "baseline_low_date": "2026-12-14"
+    },
+    "api.ImageDecoder.tracks": {
+      "baseline": "low",
+      "baseline_low_date": "2026-12-14"
+    },
+    "api.ImageDecoder.type": {
+      "baseline": "low",
+      "baseline_low_date": "2026-12-14"
+    },
+    "api.ImageTrack.animated": {
+      "baseline": "low",
+      "baseline_low_date": "2026-12-14"
+    },
+    "api.ImageTrack.frameCount": {
+      "baseline": "low",
+      "baseline_low_date": "2026-12-14"
+    },
+    "api.ImageTrack.repetitionCount": {
+      "baseline": "low",
+      "baseline_low_date": "2026-12-14"
+    },
+    "api.ImageTrack.selected": {
+      "baseline": "low",
+      "baseline_low_date": "2026-12-14"
+    },
+    "api.ImageTrackList.length": {
+      "baseline": "low",
+      "baseline_low_date": "2026-12-14"
+    },
+    "api.ImageTrackList.ready": {
+      "baseline": "low",
+      "baseline_low_date": "2026-12-14"
+    },
+    "api.ImageTrackList.selectedIndex": {
+      "baseline": "low",
+      "baseline_low_date": "2026-12-14"
+    },
+    "api.ImageTrackList.selectedTrack": {
+      "baseline": "low",
+      "baseline_low_date": "2026-12-14"
+    },
     "api.VideoColorSpace.VideoColorSpace": {
       "baseline": "low",
       "baseline_low_date": "2024-09-03"
@@ -8874,7 +8980,8 @@ const statuses: CompatStatusOverrides = {
   },
   "webtransport": {
     "api.WebTransport.congestionControl": {
-      "baseline": false
+      "baseline": "low",
+      "baseline_low_date": "2026-12-10"
     },
     "api.WebTransport.createUnidirectionalStream": {
       "baseline": false
@@ -8891,16 +8998,20 @@ const statuses: CompatStatusOverrides = {
       "baseline_low_date": "2026-11-05"
     },
     "api.WebTransportReceiveStream.getStats": {
-      "baseline": false
+      "baseline": "low",
+      "baseline_low_date": "2026-12-10"
     },
     "api.WebTransportSendStream.getStats": {
-      "baseline": false
+      "baseline": "low",
+      "baseline_low_date": "2026-12-10"
     },
     "api.WebTransportSendStream.getWriter": {
-      "baseline": false
+      "baseline": "low",
+      "baseline_low_date": "2026-12-10"
     },
     "api.WebTransportSendStream.sendOrder": {
-      "baseline": false
+      "baseline": "low",
+      "baseline_low_date": "2026-12-10"
     }
   },
   "webvtt": {
@@ -9022,6 +9133,12 @@ const statuses: CompatStatusOverrides = {
       "baseline": "high",
       "baseline_low_date": "2016-08-02",
       "baseline_high_date": "2019-02-02"
+    }
+  },
+  "reporting-integrity-violations": {
+    "api.ReportingObserver.ReportingObserver.options_parameter.types_property.integrity-violation": {
+      "baseline": "low",
+      "baseline_low_date": "2026-03-24"
     }
   },
   "array-copywithin": {
@@ -9606,6 +9723,17 @@ const statuses: CompatStatusOverrides = {
       "baseline": "high",
       "baseline_low_date": "2017-04-05",
       "baseline_high_date": "2019-10-05"
+    }
+  },
+  "temporal": {
+    "javascript.builtins.Temporal.PlainDate.withCalendar": {
+      "baseline": false
+    },
+    "javascript.builtins.Temporal.PlainDateTime.withCalendar": {
+      "baseline": false
+    },
+    "javascript.builtins.Temporal.ZonedDateTime.withCalendar": {
+      "baseline": false
     }
   },
   "typed-arrays": {

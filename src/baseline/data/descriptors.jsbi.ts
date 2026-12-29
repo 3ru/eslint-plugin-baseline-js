@@ -9666,6 +9666,55 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     "fixed": true
   },
   {
+    "featureId": "bigint-math",
+    "compatKey": "javascript.builtins.BigInt.abs",
+    "kind": "callStatic",
+    "base": "BigInt",
+    "prop": "abs"
+  },
+  {
+    "featureId": "bigint-math",
+    "compatKey": "javascript.builtins.BigInt.cbrt",
+    "kind": "callStatic",
+    "base": "BigInt",
+    "prop": "cbrt"
+  },
+  {
+    "featureId": "bigint-math",
+    "compatKey": "javascript.builtins.BigInt.max",
+    "kind": "callStatic",
+    "base": "BigInt",
+    "prop": "max"
+  },
+  {
+    "featureId": "bigint-math",
+    "compatKey": "javascript.builtins.BigInt.min",
+    "kind": "callStatic",
+    "base": "BigInt",
+    "prop": "min"
+  },
+  {
+    "featureId": "bigint-math",
+    "compatKey": "javascript.builtins.BigInt.pow",
+    "kind": "callStatic",
+    "base": "BigInt",
+    "prop": "pow"
+  },
+  {
+    "featureId": "bigint-math",
+    "compatKey": "javascript.builtins.BigInt.sign",
+    "kind": "callStatic",
+    "base": "BigInt",
+    "prop": "sign"
+  },
+  {
+    "featureId": "bigint-math",
+    "compatKey": "javascript.builtins.BigInt.sqrt",
+    "kind": "callStatic",
+    "base": "BigInt",
+    "prop": "sqrt"
+  },
+  {
     "featureId": "weakmap",
     "compatKey": "javascript.builtins.WeakMap.symbol_as_keys",
     "kind": "newIdent",

@@ -522,6 +522,17 @@ export default {
       }
     }
   },
+  "bigint-math": {
+    "id": "bigint-math",
+    "name": "BigInt math methods",
+    "group": [
+      "javascript"
+    ],
+    "status": {
+      "baseline": false,
+      "support": {}
+    }
+  },
   "bigint64array": {
     "id": "bigint64array",
     "name": "BigInt64Array",
@@ -668,13 +679,16 @@ export default {
     "id": "explicit-resource-management",
     "name": "Explicit resource management",
     "status": {
-      "baseline": false,
+      "baseline": "low",
+      "baseline_low_date": "2026-12-14",
       "support": {
         "chrome": "134",
         "chrome_android": "134",
         "edge": "134",
         "firefox": "141",
-        "firefox_android": "141"
+        "firefox_android": "141",
+        "safari": "27.3",
+        "safari_ios": "27.3"
       }
     }
   },
@@ -1067,13 +1081,16 @@ export default {
       "iterators"
     ],
     "status": {
-      "baseline": false,
+      "baseline": "low",
+      "baseline_low_date": "2026-12-14",
       "support": {
         "chrome": "154",
         "chrome_android": "154",
         "edge": "154",
         "firefox": "154",
-        "firefox_android": "154"
+        "firefox_android": "154",
+        "safari": "27.3",
+        "safari_ios": "27.3"
       }
     }
   },
@@ -1084,13 +1101,16 @@ export default {
       "iterators"
     ],
     "status": {
-      "baseline": false,
+      "baseline": "low",
+      "baseline_low_date": "2026-12-14",
       "support": {
         "chrome": "153",
         "chrome_android": "153",
         "edge": "153",
         "firefox": "154",
-        "firefox_android": "154"
+        "firefox_android": "154",
+        "safari": "27.3",
+        "safari_ios": "27.3"
       }
     }
   },
@@ -1121,13 +1141,16 @@ export default {
       "iterators"
     ],
     "status": {
-      "baseline": false,
+      "baseline": "low",
+      "baseline_low_date": "2026-12-14",
       "support": {
         "chrome": "153",
         "chrome_android": "153",
         "edge": "153",
         "firefox": "148",
-        "firefox_android": "148"
+        "firefox_android": "148",
+        "safari": "27.3",
+        "safari_ios": "27.3"
       }
     }
   },
@@ -1645,8 +1668,9 @@ export default {
       "sets"
     ],
     "status": {
-      "baseline": "low",
+      "baseline": "high",
       "baseline_low_date": "2024-06-11",
+      "baseline_high_date": "2026-12-11",
       "support": {
         "chrome": "122",
         "chrome_android": "122",
@@ -2053,13 +2077,16 @@ export default {
       "javascript"
     ],
     "status": {
-      "baseline": false,
+      "baseline": "low",
+      "baseline_low_date": "2026-12-14",
       "support": {
         "chrome": "144",
         "chrome_android": "144",
         "edge": "144",
         "firefox": "139",
-        "firefox_android": "139"
+        "firefox_android": "139",
+        "safari": "27.3",
+        "safari_ios": "27.3"
       }
     }
   },

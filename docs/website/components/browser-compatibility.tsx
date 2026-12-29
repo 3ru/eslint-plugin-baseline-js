@@ -1,7 +1,10 @@
 import { Check, ExternalLink, Monitor, Smartphone } from "lucide-react";
 import Image from "next/image";
 import { baselineAvailability, type PlaygroundExample } from "@/lib/editor-lint";
+import site from "../package.json";
 import styles from "./browser-compatibility.module.css";
+
+const dataVersion = site.dependencies["web-features"];
 
 export function BrowserCompatibility({
   example,
@@ -98,8 +101,8 @@ export function BrowserCompatibility({
         <span>
           <Check size={12} aria-hidden="true" /> First supported version
         </span>
-        <a href="https://github.com/web-platform-dx/web-features/tree/v3.44.0">
-          WebDX data 3.44.0 <ExternalLink size={10} aria-hidden="true" />
+        <a href={`https://github.com/web-platform-dx/web-features/tree/v${dataVersion}`}>
+          WebDX data {dataVersion} <ExternalLink size={10} aria-hidden="true" />
         </a>
         <a href="#targets">Baseline levels</a>
       </div>

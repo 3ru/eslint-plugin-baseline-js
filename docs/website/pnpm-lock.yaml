@@ -75,8 +75,8 @@ importers:
         specifier: ^4.5.0
         version: 4.5.0
       web-features:
-        specifier: 3.44.0
-        version: 3.44.0
+        specifier: 3.51.0
+        version: 3.51.0
     devDependencies:
       '@tailwindcss/postcss':
         specifier: ^4.3.3
@@ -2646,8 +2646,8 @@ packages:
   w3c-keyname@2.2.8:
     resolution: {integrity: sha512-dpojBhNsCNN7T82Tm7k26A6G9ML3NkhDsnw9n/eoxSRlVBB4CEtIQ/KTCLI2Fwf3ataSXRhYFkQi3SlnFwPvPQ==}
 
-  web-features@3.44.0:
-    resolution: {integrity: sha512-K/+YJI7uVE/b4G8SU67/F/4j81/ajJ6MfBCZyuQaqyuPlVXF8cd6dLqBznXIWJI9nwnvuY2dapKK08OHzTjYww==}
+  web-features@3.51.0:
+    resolution: {integrity: sha512-cQ5ukSa2VlHO8aUog12K4oEJhAZwDLSI8yyD+7ig/f6wDDmf8MzbJbpjTga0O22LGuWJ1/EkMkH5Q+8bTdlfrg==}
 
   web-namespaces@2.0.1:
     resolution: {integrity: sha512-bKr1DkiNa2krS7qxNtdrtHAmzuYGFQLiQ13TsorsdT6ULTkPLKuu5+GsFpDlg6JFjUTwX2DyhMPG2be8uPrqsQ==}
@@ -5464,7 +5464,7 @@ snapshots:
 
   w3c-keyname@2.2.8: {}
 
-  web-features@3.44.0: {}
+  web-features@3.51.0: {}
 
   web-namespaces@2.0.1: {}
 
