@@ -30,7 +30,7 @@ export type Presets = {
   /** Mapped rules, Web APIs and built-ins for JavaScript. */
   recommended: Preset<PresetConfig<["**/*.{js,cjs,mjs,jsx}"]>>;
   /** The same checks for TypeScript, plus those that need the parser's type information. */
-  "recommended-ts": Preset<PresetConfig<["**/*.{ts,tsx}"]>>;
+  "recommended-ts": Preset<PresetConfig<["**/*.{ts,tsx,mts,cts}"]>>;
 };
 
 function definePreset<Pattern extends string>(pattern: Pattern, detection?: "auto" | "type-aware") {
@@ -51,9 +51,9 @@ function definePreset<Pattern extends string>(pattern: Pattern, detection?: "aut
   });
 }
 
-const baseline = definePreset("**/*.{js,cjs,mjs,jsx,ts,tsx}");
+const baseline = definePreset("**/*.{js,cjs,mjs,jsx,ts,tsx,mts,cts}");
 const recommended = definePreset("**/*.{js,cjs,mjs,jsx}", "auto");
-const recommendedTs = definePreset("**/*.{ts,tsx}", "type-aware");
+const recommendedTs = definePreset("**/*.{ts,tsx,mts,cts}", "type-aware");
 
 export const configs: Presets = {
   baseline: Object.assign((options?: PresetOptions) => [baseline(options)], baseline()),

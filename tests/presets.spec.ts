@@ -69,25 +69,26 @@ describe.each([
   ["baseline", bigint],
   ["recommended-ts", difference],
 ] as const)("%s in TypeScript files", (name, usage) => {
-  const everyExtension = ["**/*.{ts,tsx,mts,cts}"];
   const [preset] = [
     plugin.configs[name]({ available: reportingPolicyFor(usage.featureId) }),
   ].flat();
 
-  it("checks every extension that `files` lists", async () => {
+  it("checks .ts, .tsx, .mts and .cts by default", async () => {
     const root = await project(everySource(usage.code));
-    const languageOptions = typedLanguageOptions(root);
-    const config = { ...preset, files: everyExtension, languageOptions };
+    const config = { ...preset, languageOptions: typedLanguageOptions(root) };
     expect(await lint(root, [register, config])).toEqual(everySource(report(usage)));
   });
 
-  it("selects only .ts and .tsx by itself", async () => {
+  it("respects a narrower parser project with an explicit `files` scope", async () => {
     const root = await project(everySource(usage.code), ["*.ts", "*.tsx"]);
-    const typed = [register, { ...preset, languageOptions: typedLanguageOptions(root) }];
+    const scope = { files: ["**/*.{ts,tsx}"], languageOptions: typedLanguageOptions(root) };
+    const typed = [register, { ...preset, ...scope }];
     const checked = { "source.ts": report(usage), "component.tsx": report(usage) };
     expect(await lint(root, typed)).toEqual(checked);
+    const extended = defineConfig({ ...register, ...scope, extends: [preset] });
+    expect(await lint(root, extended)).toEqual(checked);
 
-    const untyped = { files: everyExtension, languageOptions: { parser } };
+    const untyped = { files: ["**/*.{ts,tsx,mts,cts}"], languageOptions: { parser } };
     expect(await lint(root, [untyped, ...typed])).toEqual({ ...everySource([]), ...checked });
   });
 });
@@ -133,7 +134,7 @@ describe("plugin configs", () => {
 
   async function rulesOf(file: string, config: Linter.Config[]) {
     const eslint = new ESLint({ overrideConfigFile: true, overrideConfig: config });
-    return (await eslint.calculateConfigForFile(file)).rules;
+    return (await eslint.calculateConfigForFile(file))?.rules;
   }
 
   it.each(usages)("%s ignores an option that is null or undefined", async (name, file) => {
@@ -157,8 +158,11 @@ describe("plugin configs", () => {
     const rules = await rulesOf(file, [register, ...[preset].flat()]);
 
     expect(rules).toHaveProperty(["baseline-js/use-baseline"]);
-    expect(await rulesOf(file, byName)).toEqual(rules);
-    expect(await rulesOf(file, byCall)).toEqual(rules);
+    const files = name === "recommended" ? [file] : [file, "module.mts", "common.cts"];
+    for (const path of files) {
+      expect(await rulesOf(path, byName), path).toEqual(rules);
+      expect(await rulesOf(path, byCall), path).toEqual(rules);
+    }
     expect(byName.map((config) => config.name)).toContainEqual(
       expect.stringContaining(`baseline-js/${name}`),
     );

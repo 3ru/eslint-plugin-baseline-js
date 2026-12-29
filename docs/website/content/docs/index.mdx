@@ -196,7 +196,6 @@ export default [
   baselineJs.configs.recommended({ available: 'widely', level: 'warn' }),
   {
     ...baselineJs.configs['recommended-ts']({ available: 'widely', level: 'warn' }), // [!code ++]
-    files: ['**/*.{ts,tsx,mts,cts}'], // [!code ++]
     languageOptions: {
       parser: tsParser, // [!code ++]
       parserOptions: {
@@ -269,7 +268,7 @@ If ESLint prints a parsing error instead, see [Why was a file "not found by the 
 <summary>File scopes and checks that need types</summary>
 
 `recommended` matches `.js`, `.cjs`, `.mjs`, and `.jsx`. JSX also needs [parser settings](/docs/examples#javascript).
-`recommended-ts` matches `.ts` and `.tsx`, and the `files` line adds `.mts` and `.cts`. Use both presets for a mixed project.
+`recommended-ts` matches `.ts`, `.tsx`, `.mts`, and `.cts`. Use both presets for a mixed project.
 
 Without parser type information, the rule skips instance-member and other type-dependent checks.
 The preset does not configure a parser or throw an error itself. See [Configuration](/docs/config) for the detection options.

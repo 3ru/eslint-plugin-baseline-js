@@ -91,7 +91,6 @@ export default [
   baselineJs.configs.recommended({ available: "widely" }),
   {
     ...baselineJs.configs["recommended-ts"]({ available: "widely" }),
-    files: ["**/*.{ts,tsx,mts,cts}"],
     languageOptions: {
       parser: tsParser,
       parserOptions: {
@@ -139,10 +138,12 @@ If ESLint says that a file `was not found by the project service`, see [the FAQ]
 | Preset | Files | Checks |
 | --- | --- | --- |
 | `recommended()` | `.js`, `.cjs`, `.mjs`, `.jsx` | Syntax, built-ins, and Web APIs. |
-| `recommended-ts()` | `.ts`, `.tsx`. To add `.mts` and `.cts`, set `files` as in the [Quick Start](#typescript). | The same checks, plus those that need types. |
+| `recommended-ts()` | `.ts`, `.tsx`, `.mts`, `.cts` | The same checks, plus those that need types. |
 | `baseline()` | The files of both | Syntax and some built-ins. It returns an array, so spread it into your config. |
 
 Each preset accepts `available` (default `"widely"`) and `level` (default `"error"`). Register the plugin under the name `baseline-js`, because the presets refer to that name.
+
+If your TypeScript project only includes `.ts` and `.tsx` files, add `files: ["**/*.{ts,tsx}"]` after spreading `recommended-ts()` in the [TypeScript config](#typescript).
 
 See the [configuration guide](https://baselinejs.vercel.app/docs/config) for details and [`examples/`](https://github.com/3ru/eslint-plugin-baseline-js/tree/main/examples) for complete files.
 
