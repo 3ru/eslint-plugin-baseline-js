@@ -3,7 +3,7 @@ import { execFileSync } from "node:child_process";
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { basename, join } from "node:path";
 import { pathToFileURL } from "node:url";
 import parser from "@typescript-eslint/parser";
 import { ESLint } from "eslint";
@@ -11,7 +11,7 @@ import { ESLint } from "eslint";
 const ts7 = "7.1.2";
 const backend = process.env.BASELINE_TEST_BACKEND ?? "classic";
 const project = await mkdtemp(join(tmpdir(), "baseline-packed-"));
-const sample = join(project, "sample.ts");
+const manifest = join(project, "package.json");
 
 async function install() {
   const [pack] = JSON.parse(
@@ -20,7 +20,7 @@ async function install() {
       encoding: "utf8",
     }),
   );
-  await writeFile(join(project, "package.json"), JSON.stringify({ private: true }));
+  await writeFile(manifest, JSON.stringify({ private: true }));
   execFileSync(
     "npm",
     [
@@ -38,7 +38,7 @@ async function install() {
 
   // An @typescript/native alias does not exercise the package named "typescript"
   // that the type tracer loads relative to its own entry point.
-  const entry = createRequire(sample).resolve(pack.name);
+  const entry = createRequire(manifest).resolve(pack.name);
   const esx = createRequire(entry).resolve("eslint-plugin-es-x");
   const tracer = createRequire(esx).resolve("eslint-type-tracer");
   assert.equal(createRequire(tracer)("typescript").version, ts7);
@@ -62,64 +62,107 @@ const code = [
   "item.link; item.getYear(); item.toGMTString(); item.detached;",
 ].join("\n");
 
+const modules = ["common.cts", "module.mts"];
+const moduleCode = [
+  "Atomics.pause();",
+  "const stream = new ReadableStream<number>();",
+  "declare const key: typeof Symbol.asyncIterator;",
+  "Object.assign(stream, { '@@asyncIterator': () => 0 });",
+  "stream[key]();",
+  "Object.assign(stream, { [key]: () => 0 });",
+  "stream[Symbol.asyncIterator]();",
+  "const map = new Map<string, number>();",
+  "declare const op: 'getOrInsert';",
+  "map[op]('id', 1);",
+  "Reflect.set(map, op, () => 0);",
+  "map.getOrInsert('id', 1);",
+].join("\n");
+
 /**
  * @param {import("eslint").ESLint.Plugin} plugin
- * @param {"off" | "require"} useTypes
+ * @param {import("eslint").Linter.Config[]} configs
+ * @param {string[]} files
+ * @param {[line: number, column: number, endColumn: number, feature: string][]} expected
  */
-async function lint(plugin, useTypes) {
+async function lint(plugin, configs, files, expected) {
   // The parser uses its supported compiler from this checkout. Only the packed
   // plugin and its dependencies resolve TypeScript by name from the consumer.
   const eslint = new ESLint({
     cwd: project,
     overrideConfigFile: true,
-    overrideConfig: {
-      files: ["*.ts"],
-      languageOptions: {
-        parser,
-        parserOptions: {
-          projectService: backend === "tsgo" ? { EXPERIMENTAL_backend: "tsgo" } : true,
-          disallowAutomaticSingleRunInference: true,
-          tsconfigRootDir: project,
+    overrideConfig: [
+      {
+        languageOptions: {
+          parser,
+          parserOptions: {
+            projectService: backend === "tsgo" ? { EXPERIMENTAL_backend: "tsgo" } : true,
+            disallowAutomaticSingleRunInference: true,
+            tsconfigRootDir: project,
+          },
         },
+        plugins: { "baseline-js": plugin },
       },
-      plugins: { "baseline-js": plugin },
-      rules: {
-        "baseline-js/use-baseline": ["error", { available: 2023, includeJsBuiltins: { useTypes } }],
-      },
-    },
+      ...configs,
+    ],
   });
-  const [result] = await eslint.lintFiles([sample]);
-  assert.equal(result.fatalErrorCount, 0, JSON.stringify(result.messages));
-  assert.deepEqual(
-    result.messages.map(({ ruleId, line, column, endColumn, message }) => [
-      ruleId,
-      line,
-      column,
-      endColumn,
-      /Feature ID: (.+)\.$/.exec(message)?.[1],
-    ]),
-    uses.map(([ref, featureId], i) => [
-      "baseline-js/use-baseline",
-      i + 1,
-      useTypes === "off" ? 6 : 8,
-      6 + ref.length,
-      featureId,
-    ]),
-  );
+  const results = await eslint.lintFiles(files);
+  assert.deepEqual(results.map(({ filePath }) => basename(filePath)).sort(), [...files].sort());
+  for (const result of results) {
+    assert.equal(result.fatalErrorCount, 0, JSON.stringify(result.messages));
+    assert.deepEqual(
+      result.messages.map(({ ruleId, severity, line, column, endLine, endColumn, message }) => [
+        ruleId,
+        severity,
+        line,
+        column,
+        endLine,
+        endColumn,
+        /Feature ID: (.+)\.$/.exec(message)?.[1],
+      ]),
+      expected.map(([line, column, endColumn, id]) => [
+        "baseline-js/use-baseline",
+        2,
+        line,
+        column,
+        line,
+        endColumn,
+        id,
+      ]),
+      result.filePath,
+    );
+  }
 }
 
 try {
   const plugin = await install();
-  await writeFile(sample, code);
+  await writeFile(join(project, "sample.ts"), code);
+  for (const file of modules) await writeFile(join(project, file), moduleCode);
   await writeFile(
     join(project, "tsconfig.json"),
     JSON.stringify({
       compilerOptions: { target: "ESNext", strict: true, types: [], noEmit: true },
-      files: ["sample.ts"],
+      files: ["sample.ts", ...modules],
     }),
   );
-  await lint(plugin, "off");
-  await lint(plugin, "require");
+  for (const useTypes of ["off", "require"]) {
+    const options = { available: 2023, includeJsBuiltins: { useTypes } };
+    await lint(
+      plugin,
+      [{ files: ["*.ts"], rules: { "baseline-js/use-baseline": ["error", options] } }],
+      ["sample.ts"],
+      uses.map(([ref, id], i) => [i + 1, useTypes === "off" ? 6 : 8, 6 + ref.length, id]),
+    );
+  }
+
+  // Leave file matching to each packed preset.
+  await lint(plugin, plugin.configs.baseline({ available: 2023 }), modules, [
+    [1, 9, 14, "atomics-pause"],
+  ]);
+  await lint(plugin, [plugin.configs["recommended-ts"]({ available: 2023 })], modules, [
+    [1, 9, 14, "atomics-pause"],
+    [5, 8, 11, "async-iterable-streams"],
+    [10, 5, 7, "getorinsert"],
+  ]);
   console.log(
     `Packed plugin passed with ESLint ${ESLint.version}, ${backend} parser, typescript@${ts7}.`,
   );
