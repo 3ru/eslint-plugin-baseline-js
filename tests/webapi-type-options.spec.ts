@@ -3,7 +3,12 @@ import ts from "typescript";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { CommonRuleOptions } from "../src/config";
 import { reportingPolicyFor } from "./utils/policy";
-import { createTypedFixture, lintTypedFixture, type TypedFixture } from "./utils/typed-fixture";
+import {
+  createTypedFixture,
+  lintTypedFixture,
+  lintTypedSource,
+  type TypedFixture,
+} from "./utils/typed-fixture";
 
 const webFeatures = ["check-visibility", "abortsignal-any"];
 const jsFeatures = ["set-methods", "array-group"];
@@ -118,5 +123,30 @@ describe("independent Web API and JS builtin type options", () => {
         .filter((message) => message.ruleId === "baseline-js/use-baseline")
         .map((message) => message.message.match(/\. Feature ID: ([a-z0-9-]+)\.$/)?.[1]),
     ).toEqual(expected);
+  });
+
+  it.each([
+    ["off", "auto", [6, 10, 11]],
+    ["auto", "off", [3, 4, 5, 7, 8, 10, 11]],
+  ] as const)("checks tuple lengths with JS types %s and Web types %s", async (js, web, lines) => {
+    const code = [
+      "declare const args: [string], empty: [];",
+      "const copy = [...args] as const;",
+      "TypeError(...args, { cause: 1 });",
+      "new TypeError(...copy, { cause: 1 });",
+      "class Failure extends TypeError { constructor() { super(...args, { cause: 1 }); } }",
+      'new Worker(...args, { type: "module" });',
+      "new WeakSet(...empty, [Symbol()]);",
+      "new WeakSet().add(...empty, Symbol());",
+      'const fixed = ["file.js"] as const;',
+      "TypeError(...fixed, { cause: 1 });",
+      'new Worker(...fixed, { type: "module" });',
+    ].join("\n");
+    const reports = await lintTypedSource(code, {
+      available: reportingPolicyFor("error-cause", "js-modules-workers"),
+      includeJsBuiltins: { useTypes: js, only: ["error-cause", "weakset"] },
+      includeWebApis: { useTypes: web, only: ["js-modules-workers"] },
+    });
+    expect(reports.map(({ line }) => line)).toEqual(lines);
   });
 });

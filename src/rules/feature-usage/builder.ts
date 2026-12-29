@@ -102,8 +102,9 @@ export interface DescriptorIndex {
   readonly constructions: ReadonlyMap<string, readonly ConstructionDescriptor[]>;
   readonly members: ReadonlyMap<string, readonly GlobalMemberDescriptor[]>;
   readonly events: ReadonlyMap<string, readonly EventDescriptor[]>;
-  /** The members to look up by the type of their receiver, and their names. */
-  readonly typed: ReadonlySet<TypedDescriptor>;
+  /** Descriptors whose detector allows type information, including for argument positions. */
+  readonly typed: ReadonlySet<Descriptor>;
+  /** The members to look up by the type of their receiver. */
   readonly typedNames: ReadonlySet<string>;
   /** The names of all members whose receiver decides, with those that need an argument too. */
   readonly receiverNames: ReadonlySet<string>;
@@ -124,18 +125,17 @@ export function indexDescriptors(
   const constructions = new Map<string, ConstructionDescriptor[]>();
   const members = new Map<string, GlobalMemberDescriptor[]>();
   const events = new Map<string, EventDescriptor[]>();
-  const typed = new Set<TypedDescriptor>();
+  const typed = new Set<Descriptor>();
   const typedNames = new Set<string>();
   const receiverNames = new Set(prototypeNames);
 
   function addTyped(descriptor: TypedDescriptor) {
     receiverNames.add(descriptor.prop);
-    if (!usesTypes(descriptor)) return;
-    typed.add(descriptor);
-    typedNames.add(descriptor.prop);
+    if (typed.has(descriptor)) typedNames.add(descriptor.prop);
   }
 
   for (const descriptor of descriptors) {
+    if (usesTypes(descriptor)) typed.add(descriptor);
     switch (descriptor.kind) {
       case "callGlobal":
         add(calls, descriptor.name, descriptor);
@@ -213,7 +213,7 @@ export interface BuildOptions {
 
 export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Rule.RuleListener {
   const { sourceCode } = context;
-  const { calls, constructions, members, events, typed, typedNames } = opt.descriptors;
+  const { calls, constructions, members, events, typedNames } = opt.descriptors;
   const resolver =
     opt.typed?.resolver ?? createMemberResolver(sourceCode, undefined, opt.descriptors);
   const webServices = opt.typed?.webApis ? opt.typed.services : undefined;
@@ -259,17 +259,18 @@ export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Ru
   ) {
     switch (descriptor.kind) {
       case "newIdent":
-        if (
-          descriptor.weakSymbol &&
-          !hasWeakSymbol(sourceCode, resolver, node, descriptor.weakSymbol)
-        )
-          return;
+        if (descriptor.weakSymbol && !hasWeakSymbol(sourceCode, resolver, node, descriptor)) return;
         if (descriptor.withoutArguments && node.arguments.length > 0) return;
         return matchGlobalReference(sourceCode, node.callee, descriptor.name);
       case "newMember":
         return matchGlobalReference(sourceCode, node.callee, nameOf(descriptor));
       case "newWithOptions":
-        return matchConstructorOptions(sourceCode, node, descriptor, resolver.spreadLength);
+        return matchConstructorOptions(
+          sourceCode,
+          node,
+          descriptor,
+          resolver.spreadLengthFor(descriptor),
+        );
     }
   }
 
@@ -298,7 +299,7 @@ export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Ru
         sourceCode,
         node,
         descriptor,
-        resolver.spreadLength,
+        resolver.spreadLengthFor(descriptor),
         base,
       );
       if (match) report({ node, reference: node.callee, path: match.path, descriptor });
@@ -429,7 +430,7 @@ export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Ru
   /** Whether the types can lead to a listed member. A key without a name may be a symbol. */
   function mayBeTyped(name: string | null, key: Node, computed: boolean): boolean {
     if (name !== null) return typedNames.has(name);
-    return typed.size > 0 && computed && canNameMember(key as Expression, sourceCode);
+    return typedNames.size > 0 && computed && canNameMember(key as Expression, sourceCode);
   }
 
   function reportTypedMembers(site: MemberSite) {
@@ -476,7 +477,7 @@ export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Ru
     listeners.ClassDeclaration = checkSuperclass;
     listeners.ClassExpression = checkSuperclass;
   }
-  if (members.size > 0 || typed.size > 0) {
+  if (members.size > 0 || typedNames.size > 0) {
     listeners.MemberExpression = (node) => {
       const { property, computed } = node;
       const name = getStaticPropertyName(property, computed, sourceCode);

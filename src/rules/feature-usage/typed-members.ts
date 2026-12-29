@@ -1,7 +1,7 @@
 import type { SourceCode } from "eslint";
-import type { MemberExpression, Node, SpreadElement } from "estree";
+import type { MemberExpression, Node } from "estree";
 import type ts from "typescript";
-import type { TypedDescriptor } from "../../baseline/types";
+import type { Descriptor, TypedDescriptor } from "../../baseline/types";
 import {
   getGlobalPath,
   getInferredInitializer,
@@ -11,11 +11,13 @@ import {
   getValueSource,
   innerExpression,
   isMemberUse,
+  type SpreadLength,
 } from "../../util/ast";
 import type { TypedParserServices } from "../../util/typed-parser-services";
 import type { DescriptorIndex } from "./builder";
 import { getPatternSource } from "./detectors/safe-core";
 import { createInquiry, type Question, type ReplacementCheck } from "./evaluation/inquiry";
+import { once } from "./memoize";
 import { createPlatformTypes, noTypes, type PlatformTypes } from "./platform-types";
 import type { MemberKey } from "./program-types";
 import { createSourceIndex, type SourceIndex } from "./source-index";
@@ -77,7 +79,7 @@ export interface MemberResolver {
   nearestInterfaces(expression: Node): readonly string[];
   /** Whether a write replaced the platform value that the check needs. */
   isReplaced(reads: readonly Node[], check?: ReplacementCheck): boolean;
-  spreadLength(spread: SpreadElement): number | undefined;
+  spreadLengthFor(descriptor: Descriptor): SpreadLength;
   /** The names in the file, for other questions about it. */
   readonly index: SourceIndex;
 }
@@ -90,6 +92,9 @@ export function createMemberResolver(
   const types = services ? createPlatformTypes(services, sourceCode.ast) : noTypes;
   const index = createSourceIndex(sourceCode);
   const inquiry = createInquiry(index, types, receiverNames);
+  // Evaluation can infer tuple lengths inside local arrays as well as on the spread itself.
+  const untyped = once(() => createInquiry(index, noTypes, receiverNames));
+  const untypedLength: SpreadLength = (spread) => untyped().spreadLength(spread);
 
   function keysOf({ key, computed }: MemberSite): readonly MemberKey[] {
     const prop = getStaticPropertyName(key, computed, sourceCode);
@@ -282,7 +287,8 @@ export function createMemberResolver(
         .flatMap((type) => [type, ...types.branches(type.getNumberIndexType())])
         .flatMap((type) => types.interfacesOf(type).slice(0, 1)),
     isReplaced: (reads, check) => inquiry.isReplaced(questionsFor(reads), check),
-    spreadLength: (spread) => inquiry.spreadLength(spread),
+    spreadLengthFor: (descriptor) =>
+      !services || typed.has(descriptor) ? inquiry.spreadLength : untypedLength,
     index,
   };
 }

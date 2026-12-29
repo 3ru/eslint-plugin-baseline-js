@@ -41,8 +41,9 @@ function weakArgument(
   node: NewExpression | CallExpression,
   index: number,
   resolver: MemberResolver,
+  descriptor: NewIdentDescriptor | CallMemberWithArgsDescriptor,
 ) {
-  return argumentAt(node, index, resolver.spreadLength, (spread) =>
+  return argumentAt(node, index, resolver.spreadLengthFor(descriptor), (spread) =>
     resolver.hasProgramMember(spread, spread.argument, "@@iterator"),
   );
 }
@@ -51,9 +52,10 @@ export function hasWeakSymbol(
   sourceCode: SourceCode,
   resolver: MemberResolver,
   node: NewExpression | CallExpression,
-  kind: NonNullable<NewIdentDescriptor["weakSymbol"]>,
+  descriptor: NewIdentDescriptor,
 ): boolean {
-  const argument = weakArgument(node, 0, resolver);
+  const kind = descriptor.weakSymbol;
+  const argument = weakArgument(node, 0, resolver, descriptor);
   if (!argument) return false;
   if (kind === "target") return isWeakSymbol(sourceCode, resolver, argument);
   const iterable = unwrap(argument);
@@ -78,13 +80,14 @@ export function matchWeakMethod(
   resolver: MemberResolver,
   typed: boolean,
   node: CallExpression,
-  { iface, prop, weakSymbolArgs }: CallMemberWithArgsDescriptor,
+  descriptor: CallMemberWithArgsDescriptor,
 ): Match | undefined {
+  const { iface, prop, weakSymbolArgs } = descriptor;
   const member = unwrap(node.callee);
   if (member.type !== "MemberExpression") return;
   if (
     !weakSymbolArgs?.some((index) =>
-      isWeakSymbol(sourceCode, resolver, weakArgument(node, index, resolver)),
+      isWeakSymbol(sourceCode, resolver, weakArgument(node, index, resolver, descriptor)),
     )
   )
     return;
