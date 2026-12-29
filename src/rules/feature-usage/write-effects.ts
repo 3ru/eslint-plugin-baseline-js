@@ -78,6 +78,7 @@ const properties = once(() => {
   for (const descriptor of [...webApiDescriptors, ...builtInDescriptors])
     switch (descriptor.kind) {
       case "callMemberWithArgs":
+      case "awaitedMember":
         for (const path of descriptor.globals ?? []) receivers.set(path, descriptor.iface);
         break;
       case "callGlobal":

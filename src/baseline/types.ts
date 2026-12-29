@@ -37,6 +37,7 @@ export type DescriptorKind =
   | "staticMember"
   | "member"
   | "instanceMember"
+  | "awaitedMember"
   | "callMemberWithArgs"
   | "newWithOptions"
   | "event";
@@ -111,6 +112,7 @@ export type Descriptor =
   | StaticMemberDescriptor
   | MemberDescriptor
   | InstanceMemberDescriptor
+  | AwaitedMemberDescriptor
   | CallMemberWithArgsDescriptor
   | NewWithOptionsDescriptor
   | EventDescriptor;
@@ -134,6 +136,15 @@ export interface InstanceMemberDescriptor extends ReceiverDescriptor, MemberTrai
 
 /** A member that objects of an interface have. A global object has the members of its interface. */
 export type TypedDescriptor = InstanceMemberDescriptor | MemberDescriptor;
+
+/** A property of the result of awaiting a method on one of the listed globals. */
+export interface AwaitedMemberDescriptor extends ReceiverDescriptor {
+  kind: "awaitedMember";
+  globals: [string, ...string[]];
+  method: string;
+  prop: string;
+  typedOnly: true;
+}
 
 export interface CallMemberWithArgsDescriptor extends ReceiverDescriptor {
   kind: "callMemberWithArgs";

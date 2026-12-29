@@ -149,6 +149,12 @@ function matchesApiDescriptor(desc, keys, feature) {
           (desc.prop.startsWith("on") &&
             matchesEvent(desc.iface, desc.prop.slice(2), desc.compatKey)))
       );
+    case "awaitedMember":
+      return (
+        !!instanceMembers.get(desc.iface)?.get(desc.method)?.isOperation &&
+        keys.has(`api.${desc.iface}.${desc.method}.${desc.prop}_return_property`) &&
+        isReviewed(desc)
+      );
     case "callMemberWithArgs": {
       if ("group" in feature && feature.group?.includes("webgl-extensions")) {
         const { featureId, compatKey, kind, iface, prop, stringArg, ...path } = desc;

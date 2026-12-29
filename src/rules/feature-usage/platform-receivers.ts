@@ -56,7 +56,7 @@ export function createPlatformReceivers(
   const isPlatformGlobal = services && createGlobalCheck(services, sourceCode);
 
   return {
-    isListedGlobal(reference, { globals }) {
+    isListedGlobal(reference, { globals, kind }) {
       if (!globals) return false;
       const isBare = reference.type === "Identifier";
       const receiver = isBare ? reference : receiverOf(reference);
@@ -64,7 +64,8 @@ export function createPlatformReceivers(
       if (!path || (isBare && path.names.length > 1)) return false;
       const holder = isBare ? { ...path, names: [] } : path;
       if (!globals.includes(listedName(holder, sourceCode))) return false;
-      if (members.isReplaced([...readsOfGlobal(path), reference])) return false;
+      if (members.isReplaced([...readsOfGlobal(path), reference], kind === "awaitedMember"))
+        return false;
       return !isPlatformGlobal || isPlatformGlobal(path);
     },
     trustsType(reference, descriptor) {

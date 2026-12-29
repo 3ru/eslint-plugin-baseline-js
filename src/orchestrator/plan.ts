@@ -37,8 +37,8 @@ const plans = new Map<string, RulePlan>();
 
 /** Whether the rule can match the descriptor only with type information. */
 function needsTypes(descriptor: Descriptor): boolean {
-  if ("iface" in descriptor) return !descriptor.globals;
-  return descriptor.kind === "newWithOptions" && !!descriptor.typedOnly;
+  if ("typedOnly" in descriptor && descriptor.typedOnly) return true;
+  return "iface" in descriptor && !descriptor.globals;
 }
 
 function usesTypes(

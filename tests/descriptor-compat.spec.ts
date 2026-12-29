@@ -64,6 +64,20 @@ describe("descriptor compatibility validation", () => {
     expect(checkDescriptors(invalid, webFeatures, "api.")).toHaveLength(invalid.length);
   });
 
+  it("ties returned metadata to the reviewed method and property", () => {
+    const returned = apiDescriptors.filter((desc) => desc.kind === "awaitedMember");
+    expect(returned.length).toBeGreaterThan(0);
+    expect(checkDescriptors(returned, webFeatures, "api.")).toEqual([]);
+    const invalid = returned.flatMap((desc) => [
+      { ...desc, iface: "Map" },
+      { ...desc, method: "getAll" },
+      { ...desc, prop: "value" },
+      { ...desc, globals: ["document"] },
+      { ...desc, typedOnly: false },
+    ]);
+    expect(checkDescriptors(invalid, webFeatures, "api.")).toHaveLength(invalid.length);
+  });
+
   it("rejects swapped report types, permission names and request option positions", () => {
     const patterns = apiDescriptors
       .filter(

@@ -57,6 +57,8 @@ export interface MemberResolver {
     key: MemberKey,
   ): readonly ts.Type[];
   selectMembers(site: MemberSite): SelectedMembers;
+  /** Whether the program supplied the member on any object that reaches this read. */
+  hasProgramMember(site: Node, object: Node, name: string): boolean;
   /** Whether every value at the place has the platform member of one of the interfaces. */
   provesOwner(member: MemberExpression, ...ifaces: [string, ...string[]]): boolean;
   /**
@@ -186,9 +188,19 @@ export function createMemberResolver(
     return inquiry.answer({ site, object, name: key.prop, types: branches, hasSetter }).types;
   }
 
+  function hasProgramMember(
+    site: Node,
+    object: Node,
+    name: string,
+    types = receiverBranches(object),
+  ) {
+    return inquiry.answer({ site, object, name, types }).hasProgramMember;
+  }
+
   return {
     types,
     holdersAt,
+    hasProgramMember,
     selectMembers(site) {
       const selections = keysOf(site).map((key) => selectForKey(site, key));
       const features = selections.map((found) => new Set(found.map(({ featureId }) => featureId)));
@@ -210,8 +222,7 @@ export function createMemberResolver(
       );
       if (!branches.length || !isProven) return false;
       if (!inquiry.mayChange(prop)) return true;
-      const question = { site: member, object: member.object, name: prop, types: branches };
-      return !inquiry.answer(question).hasProgramMember;
+      return !hasProgramMember(member, member.object, prop, branches);
     },
     interfacesOf(member) {
       const prop = getStaticMemberName(member, sourceCode);

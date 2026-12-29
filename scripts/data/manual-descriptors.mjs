@@ -201,6 +201,21 @@ export const manualApi = [
     prop: "read",
     objectArg: { index: 0, arrayIncludes: { key: "unsanitized", value: "text/html" } },
   },
+  // https://github.com/whatwg/cookiestore/pull/274
+  // These historical properties have keys only for get(). The CookieListItem dictionary is
+  // also used by getAll() and change events, and no longer declares them.
+  ...["domain", "expires", "path", "sameSite", "secure"].map(
+    /** @returns {GeneratedDescriptor} */ (prop) => ({
+      featureId: "cookie-store-get-metadata",
+      compatKey: `api.CookieStore.get.${prop}_return_property`,
+      kind: "awaitedMember",
+      iface: "CookieStore",
+      globals: ["cookieStore"],
+      method: "get",
+      prop,
+      typedOnly: true,
+    }),
+  ),
   // https://w3c.github.io/reporting/#dom-reportingobserveroptions-types
   // types is a sequence. Each distinct report type has its own compatibility key.
   ...[

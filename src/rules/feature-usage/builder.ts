@@ -9,6 +9,7 @@ import type {
   Property,
 } from "estree";
 import type {
+  AwaitedMemberDescriptor,
   CallGlobalDescriptor,
   CallMemberWithArgsDescriptor,
   CallStaticDescriptor,
@@ -26,6 +27,7 @@ import {
   getGlobalPath,
   getStaticMemberName,
   getStaticPropertyName,
+  getValueSource,
   isGlobalBaseNotShadowed,
   isMemberUse,
   isSpelledOut,
@@ -49,6 +51,7 @@ import {
   matchGlobalReference,
   matchPatternProperty,
   nameOf,
+  receiverOf,
   superclassOf,
 } from "./detectors/safe-core";
 import { canNameMember } from "./member-keys";
@@ -69,6 +72,7 @@ type CallDescriptor =
 type ConstructionDescriptor = NewIdentDescriptor | NewMemberDescriptor | NewWithOptionsDescriptor;
 type GlobalMemberDescriptor =
   | MemberDescriptor
+  | AwaitedMemberDescriptor
   | StaticMemberDescriptor
   | CallStaticDescriptor
   | InstanceMemberDescriptor;
@@ -156,6 +160,11 @@ export function indexDescriptors(
         break;
       case "staticMember":
         add(members, descriptor.prop, descriptor);
+        break;
+      case "awaitedMember":
+        add(members, descriptor.prop, descriptor);
+        receiverNames.add(descriptor.method);
+        receiverNames.add(descriptor.prop);
         break;
       case "member":
         add(members, descriptor.prop, descriptor);
@@ -283,7 +292,32 @@ export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Ru
     }
   }
 
+  /** The result type alone cannot distinguish get() from getAll() or a user-defined method. */
+  function matchAwaitedMember(
+    node: MemberExpression | Property,
+    descriptor: AwaitedMemberDescriptor,
+  ): Match | undefined {
+    const source = receiverOf(node);
+    if (!source) return;
+    const result = getValueSource(source, sourceCode);
+    if (result.type !== "AwaitExpression") return;
+    const call = getValueSource(result.argument, sourceCode);
+    if (call.type !== "CallExpression") return;
+    const method = unwrap(call.callee);
+    if (
+      method.type !== "MemberExpression" ||
+      getStaticMemberName(method, sourceCode) !== descriptor.method ||
+      !receivers.isListedGlobal(method, descriptor) ||
+      !resolver.provesOwner(method, descriptor.iface) ||
+      resolver.hasProgramMember(node, source, descriptor.prop)
+    )
+      return;
+    return { node: node.type === "Property" ? node.key : node.property, reference: node };
+  }
+
   function matchMember(node: MemberExpression, descriptor: GlobalMemberDescriptor) {
+    if (descriptor.kind === "awaitedMember")
+      return isMemberUse(node, () => false) ? matchAwaitedMember(node, descriptor) : undefined;
     if (!isMemberUse(node, () => descriptor.write === "sets")) return;
     if (descriptor.kind !== "instanceMember")
       return matchGlobalReference(sourceCode, node, nameOf(descriptor));
@@ -294,6 +328,7 @@ export function buildListeners(context: Rule.RuleContext, opt: BuildOptions): Ru
     node: Property & Rule.NodeParentExtension,
     descriptor: GlobalMemberDescriptor,
   ) {
+    if (descriptor.kind === "awaitedMember") return matchAwaitedMember(node, descriptor);
     if (descriptor.kind !== "instanceMember")
       return matchPatternProperty(sourceCode, node, nameOf(descriptor));
     if (receivers.isListedGlobal(node, descriptor)) return { node: node.key, reference: node };

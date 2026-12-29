@@ -60502,6 +60502,66 @@ const descriptors: ReadonlyArray<GeneratedDescriptor> = [
     }
   },
   {
+    "featureId": "cookie-store-get-metadata",
+    "compatKey": "api.CookieStore.get.domain_return_property",
+    "kind": "awaitedMember",
+    "iface": "CookieStore",
+    "globals": [
+      "cookieStore"
+    ],
+    "method": "get",
+    "prop": "domain",
+    "typedOnly": true
+  },
+  {
+    "featureId": "cookie-store-get-metadata",
+    "compatKey": "api.CookieStore.get.expires_return_property",
+    "kind": "awaitedMember",
+    "iface": "CookieStore",
+    "globals": [
+      "cookieStore"
+    ],
+    "method": "get",
+    "prop": "expires",
+    "typedOnly": true
+  },
+  {
+    "featureId": "cookie-store-get-metadata",
+    "compatKey": "api.CookieStore.get.path_return_property",
+    "kind": "awaitedMember",
+    "iface": "CookieStore",
+    "globals": [
+      "cookieStore"
+    ],
+    "method": "get",
+    "prop": "path",
+    "typedOnly": true
+  },
+  {
+    "featureId": "cookie-store-get-metadata",
+    "compatKey": "api.CookieStore.get.sameSite_return_property",
+    "kind": "awaitedMember",
+    "iface": "CookieStore",
+    "globals": [
+      "cookieStore"
+    ],
+    "method": "get",
+    "prop": "sameSite",
+    "typedOnly": true
+  },
+  {
+    "featureId": "cookie-store-get-metadata",
+    "compatKey": "api.CookieStore.get.secure_return_property",
+    "kind": "awaitedMember",
+    "iface": "CookieStore",
+    "globals": [
+      "cookieStore"
+    ],
+    "method": "get",
+    "prop": "secure",
+    "typedOnly": true
+  },
+  {
     "featureId": "connection-allowlists",
     "compatKey": "api.ReportingObserver.ReportingObserver.options_parameter.types_property.connection-allowlist",
     "kind": "newWithOptions",

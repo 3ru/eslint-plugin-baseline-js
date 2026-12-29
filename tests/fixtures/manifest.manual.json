@@ -11,6 +11,7 @@
     "clipboard-svg",
     "clipboard-custom-format",
     "clipboard-unsanitized-formats",
+    "cookie-store-get-metadata",
     "connection-allowlists",
     "reporting-coep-violations",
     "reporting-csp-violations",

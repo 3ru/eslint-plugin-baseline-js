@@ -167,6 +167,7 @@ function untypedCandidate(d: BenchDescriptor): Candidate | null {
 
     // A listener call would report `addEventListener` too, and a snippet reports exactly once.
     case "event":
+    case "awaitedMember":
     case "callMemberWithArgs":
       return null;
     default:

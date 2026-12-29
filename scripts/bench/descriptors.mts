@@ -90,6 +90,14 @@ const DescriptorSchema = z.discriminatedUnion("kind", [
   }),
   z.strictObject({
     ...receiver,
+    kind: z.literal("awaitedMember"),
+    globals: z.tuple([z.string()], z.string()),
+    method: z.string(),
+    prop: z.string(),
+    typedOnly: z.literal(true),
+  }),
+  z.strictObject({
+    ...receiver,
     kind: z.literal("callMemberWithArgs"),
     prop: z.string(),
     stringArg: z.strictObject({ index: z.number(), values: z.array(z.string()) }).exactOptional(),
@@ -205,6 +213,9 @@ export function listenerBuckets(list: readonly BenchDescriptor[]): ListenerBucke
       case "member":
       case "staticMember":
         add(buckets.members, d.prop, d);
+        break;
+      case "awaitedMember":
+        add(buckets.typedMembers, d.prop, d);
         break;
       case "instanceMember":
         add(buckets.typedMembers, d.prop, d);

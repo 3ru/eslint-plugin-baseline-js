@@ -8,7 +8,7 @@ import { buildListeners, indexDescriptors } from "../src/rules/feature-usage/bui
 
 type SafeDescriptor = Exclude<
   Descriptor,
-  { kind: "instanceMember" | "callMemberWithArgs" | "event" }
+  { kind: "instanceMember" | "awaitedMember" | "callMemberWithArgs" | "event" }
 >;
 const roots = ["window", "globalThis", "self"];
 
@@ -121,6 +121,7 @@ describe("safe descriptor AST corpus", () => {
     const safe = descriptors.filter(
       (d): d is SafeDescriptor =>
         d.kind !== "instanceMember" &&
+        d.kind !== "awaitedMember" &&
         d.kind !== "callMemberWithArgs" &&
         d.kind !== "event" &&
         !d.typedOnly,

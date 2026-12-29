@@ -71,6 +71,8 @@ export function descriptorSubject(
         : descriptor.prop;
       return `The '${member}' member of ${descriptor.iface} instances`;
     }
+    case "awaitedMember":
+      return `The '${descriptor.prop}' property returned by ${descriptor.globals[0]}.${descriptor.method}()`;
     case "event":
       return `The '${descriptor.type}' event on ${descriptor.iface}`;
     case "callMemberWithArgs":
