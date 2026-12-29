@@ -238,6 +238,44 @@ describe("RequestInit options", () => {
       expect(await check(setup), setup).toEqual([]);
   });
 
+  it("keeps both outcomes when a property descriptor flag can vary", async () => {
+    const check = (setup: string) => fetchReports(`${setup} fetch('/', { priority: 'high' });`);
+    const native = await check("");
+    expect(native).toHaveLength(2);
+    for (const [writable, expected] of [
+      ["maybe", native],
+      ["maybe ? true : false", native],
+      ["false", native],
+      ["0", native],
+      ["null", native],
+      ["''", native],
+      ["true", []],
+      ["'false'", []],
+      ["maybe ? 1 : {}", []],
+    ] as const) {
+      for (const setup of [
+        `const t = {}; Object.defineProperty(t, 'fetch', { value: mock, writable: ${writable} }); Reflect.set(t, 'fetch', mock, window);`,
+        `Reflect.defineProperty(window, 'fetch', { writable: ${writable} }); Reflect.set({}, 'fetch', mock, window);`,
+      ])
+        expect(await check(setup), setup).toEqual(expected);
+    }
+    for (const setup of [
+      "const t = {}; Object.defineProperty(t, 'fetch', { value: mock }); Reflect.set(t, 'fetch', mock, window);",
+      "Object.defineProperties(window, { fetch: { writable: maybe } }); Reflect.set({}, 'fetch', mock, window);",
+      "const original = window.fetch; window.fetch = mock; Object.defineProperty(window, 'fetch', { writable: maybe }); Reflect.set({}, 'fetch', original, window);",
+      "Object.defineProperty(window, 'fetch', { configurable: maybe }); Reflect.deleteProperty(window, 'fetch');",
+      "const t = {}; Object.defineProperty(t, 'fetch', { value: mock, enumerable: maybe }); Object.assign(window, t);",
+    ])
+      expect(await check(setup), setup).toEqual(native);
+    for (const setup of [
+      "Object.defineProperty(window, 'fetch', { enumerable: maybe }); Reflect.set({}, 'fetch', mock, window);",
+      "const d = {}; if (maybe) d.writable = true; Object.defineProperty(window, 'fetch', d); Reflect.set({}, 'fetch', mock, window);",
+      "Object.defineProperty(window, 'fetch', { get enumerable() { this.value = mock; return maybe; } });",
+      "Object.defineProperties(window, { fetch: { value: mock, writable: maybe, configurable: flag, enumerable: other } });",
+    ])
+      expect(await check(setup), setup).toEqual([]);
+  });
+
   it("keeps one report for the underlying API if the target already excludes it", async () => {
     for (const [call, key, subject] of [
       ["fetch", "api.fetch", "'fetch'"],

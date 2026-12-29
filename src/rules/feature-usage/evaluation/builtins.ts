@@ -31,26 +31,43 @@ import {
   typedKeys,
   undefinedValue,
 } from "./operation";
-import { truthOf } from "./operators";
+import { truthOf, unanimous } from "./operators";
 import { Cell, union, unseen } from "./state";
 import { textMethods } from "./texts";
 import { isVisibleFunction, webBuiltins } from "./web-builtins";
 
 const noType = () => undefined;
 
-function readDescriptor({ model }: Machine, value: Value, at: Node): Descriptor | undefined {
+function readDescriptors(
+  { model }: Machine,
+  value: Value,
+  at: Node,
+): readonly (Descriptor | undefined)[] {
   const [source] = value;
-  if (value.length !== 1 || !(source instanceof AbstractObject)) return;
-  const fields: Record<string, unknown> = {};
-  for (const field of ["value", "get", "set", "enumerable", "writable", "configurable"]) {
+  if (value.length !== 1 || !(source instanceof AbstractObject)) return [undefined];
+  let choices: Record<string, Value | boolean>[] = [{}];
+  // ToPropertyDescriptor reads each field once, in this order. Only the three flags can split.
+  for (const field of ["enumerable", "configurable", "value", "writable", "get", "set"]) {
     const found = model.find(source, field);
-    if (found.length === 1 && found[0] === "absent") continue;
-    if (found.some((end) => typeof end === "object" && "describedBy" in end)) return;
-    const held = model.get(source, field, at);
+    if (found.every((end) => typeof end === "string")) continue;
+    if (found.some((end) => typeof end === "object" && "describedBy" in end)) return [undefined];
+    const supplied: Thing[] = [];
+    const held = model.get(source, field, at, (end, items) => {
+      if (typeof end === "object") supplied.push(...items);
+    });
     const isFlag = field !== "value" && field !== "get" && field !== "set";
-    fields[field] = isFlag ? held.some((item) => item !== false && item !== undefined) : held;
+    const result = isFlag ? unanimous(supplied, truthOf) : held;
+    if (result === undefined)
+      choices = choices.flatMap((known) => [
+        { ...known, [field]: true },
+        { ...known, [field]: false },
+      ]);
+    // Omitting a flag keeps its old value, while supplying undefined sets it to false.
+    else if (isFlag && found.some((end) => typeof end === "string"))
+      choices = choices.flatMap((known) => [known, { ...known, [field]: result }]);
+    else for (const known of choices) known[field] = result;
   }
-  return fields;
+  return choices;
 }
 
 function writeDescriptor(machine: Machine, slot: Slot, at: Node, role: string): Value {
@@ -90,14 +107,17 @@ function defineProperty(onFailure: "throw" | "ignore"): Operation {
     const { model } = machine;
     const [target, key, field] = [0, 1, 2].map((index) => argument(invocation, index, machine));
     const objects = present(target);
-    const descriptor = readDescriptor(machine, field, invocation.at);
-    const defineAny = () => {
-      machine.calls.callUnseen(invocation.args, invocation.at);
-      model.each(objects, (thing) => model.defineAny(thing, descriptor, onFailure));
+    const descriptors = readDescriptors(machine, field, invocation.at);
+    const define = (name?: string) => {
+      if (name === undefined) machine.calls.callUnseen(invocation.args, invocation.at);
+      model.each(objects, (thing) =>
+        model.each(descriptors, (descriptor) => {
+          if (name === undefined) model.defineAny(thing, descriptor, onFailure);
+          else model.define(thing, name, descriptor, onFailure);
+        }),
+      );
     };
-    const define = (name: string) =>
-      model.each(objects, (thing) => model.define(thing, name, descriptor, onFailure));
-    eachKey(machine, writtenKeys(machine, invocation.at, key), define, defineAny);
+    eachKey(machine, writtenKeys(machine, invocation.at, key), define, define);
     return onFailure === "throw" ? objects : [unseen];
   };
 }
@@ -108,9 +128,12 @@ function defineAll(machine: Machine, target: Value, descriptors: Value, at: Node
     const names =
       source instanceof AbstractObject ? model.namesOf(source, "enumerable") : undefined;
     const define = (name: string) => {
-      const descriptor = readDescriptor(machine, model.get(source, name, at), at);
+      const choices = readDescriptors(machine, model.get(source, name, at), at);
       model.each(names?.isExact ? [true] : [true, false], (isDefined) => {
-        if (isDefined) model.each(target, (thing) => model.define(thing, name, descriptor));
+        if (isDefined)
+          model.each(target, (thing) =>
+            model.each(choices, (descriptor) => model.define(thing, name, descriptor)),
+          );
       });
     };
     const defineAny = () => model.each(target, (thing) => model.setAny(thing, [unseen]));
