@@ -151,7 +151,7 @@ describe("ClipboardItem representations", () => {
       'ClipboardItem({ "image/svg+xml": blob });',
       'new ClipboardItem({ "text/plain": "image/svg+xml" }, { "web text/csv": blob });',
       'new ClipboardItem(...args, { "image/svg+xml": blob });',
-      "new ClipboardItem({ ...items, [mime]: blob, [`web ${value}`]: data });",
+      `new ClipboardItem({ ...items, [mime]: blob, [\`web \${value}\`]: data });`,
       'new ClipboardItem({ "text/plain": { "image/svg+xml": blob } });',
       'const items = { "web text/csv": blob }; edit(items); new ClipboardItem(items);',
       'new Blob([text], { type: "image/svg+xml" });',
@@ -217,7 +217,7 @@ describe("unsanitized HTML reads", () => {
       call,
       'const { clipboard } = navigator; clipboard?.read({ unsanitized: [...["text/html"]] });',
       'const opts = { unsanitized: ["text/html", "text/html"] }; window.navigator.clipboard.read(opts);',
-      "const mine = { read() {} }; " + call,
+      `const mine = { read() {} }; ${call}`,
     ])
       expect(await lint(source, options), source).toEqual([report]);
     expect(await lint(call, { ...options, ignoreFeatures: [key] })).toEqual([]);

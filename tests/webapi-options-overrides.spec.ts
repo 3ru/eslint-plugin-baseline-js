@@ -52,7 +52,7 @@ describe("Web API option overrides", () => {
     "{ type: 'module', ...{ type: undefined } }",
     "{ type: 'module', [`type`]: 'classic' }",
     "{ type: 'module', ...{ get type() { return 'classic' } } }",
-    "{ type: `${mode}` }",
+    `{ type: \`\${mode}\` }`,
   ])("ignores overwritten or uncertain module worker options: %s", async (options) => {
     expect(await workerMessages(options)).toEqual([]);
   });
