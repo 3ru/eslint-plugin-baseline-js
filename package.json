@@ -59,7 +59,7 @@
     "@types/webidl2": "24.4.4",
     "@typescript-eslint/parser": "^8.75.0",
     "@typescript-eslint/types": "^8.75.0",
-    "@typescript-eslint/typescript-estree": "^8.75.0",
+    "@typescript-eslint/typescript-estree": "^8.79.0",
     "@webref/idl": "3.88.0",
     "eslint": "^10.14.0",
     "semantic-release": "^26.0.1",
