@@ -61,7 +61,7 @@
     "@typescript-eslint/types": "^8.75.0",
     "@typescript-eslint/typescript-estree": "^8.75.0",
     "@webref/idl": "3.88.0",
-    "eslint": "^10.14.0",
+    "eslint": "^10.17.0",
     "semantic-release": "^26.0.1",
     "tsdown": "0.23.7",
     "typescript": "^6.0.3",
